@@ -1263,7 +1263,8 @@
       "answer": "Quería que vinieras pronto.",
       "accept": [
         "Quería que vinieses pronto.",
-        "Yo quería que vinieras pronto."
+        "Yo quería que vinieras pronto.",
+        "Yo quería que vinieses pronto."
       ],
       "wordIds": [
         "23",
@@ -1289,7 +1290,8 @@
       "answer": "Era necesario que todos ayudaran.",
       "accept": [
         "Era necesario que todos ayudasen.",
-        "Era necesario que ayudaran todos."
+        "Era necesario que ayudaran todos.",
+        "Era necesario que ayudasen todos."
       ],
       "wordIds": [
         "408",
@@ -1388,7 +1390,8 @@
       "answer": "Temía que el perro se escapara.",
       "accept": [
         "Temía que el perro se escapase.",
-        "Temía que se escapara el perro."
+        "Temía que se escapara el perro.",
+        "Temía que se escapase el perro."
       ],
       "wordIds": [
         "1654",
@@ -1464,7 +1467,8 @@
       "answer": "Sentí que hubieran perdido el vuelo.",
       "accept": [
         "Sentí que hubiesen perdido el vuelo.",
-        "Sentía que hubieran perdido el vuelo."
+        "Sentía que hubieran perdido el vuelo.",
+        "Sentía que hubiesen perdido el vuelo."
       ],
       "wordIds": [
         "222",
@@ -1491,7 +1495,8 @@
       "answer": "Me extrañó que nadie hubiera llamado.",
       "accept": [
         "Me extrañó que nadie hubiese llamado.",
-        "Me extrañaba que nadie hubiera llamado."
+        "Me extrañaba que nadie hubiera llamado.",
+        "Me extrañaba que nadie hubiese llamado."
       ],
       "wordIds": [
         "1061",
@@ -1582,9 +1587,14 @@
         "vinieras"
       ],
       "accept": [
-        [],
         [
-          "vinieses"
+          "gusta",
+          "gustó",
+          "gustaba"
+        ],
+        [
+          "vinieses",
+          "vengas"
         ]
       ],
       "tr": {
@@ -1644,20 +1654,22 @@
       "id": "ct-cloze-07",
       "kind": "opencloze",
       "trial": true,
-      "text": "No ___ nadie que ___ la respuesta. (haber; saber)",
+      "text": "En la clase de ayer no ___ nadie que ___ la respuesta. (haber; saber)",
       "answers": [
         "había",
         "supiera"
       ],
       "accept": [
-        [],
+        [
+          "hubo"
+        ],
         [
           "supiese"
         ]
       ],
       "tr": {
-        "en": "There was nobody who knew the answer.",
-        "es": "No había nadie que supiera la respuesta. (haber; saber)"
+        "en": "In yesterday's class there was nobody who knew the answer.",
+        "es": "En la clase de ayer no había nadie que supiera la respuesta. (haber; saber)"
       },
       "why": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (no había nadie que supiera).",
@@ -1675,7 +1687,8 @@
       ],
       "accept": [
         [
-          "estuviesen"
+          "estuviesen",
+          "hayan estado"
         ],
         []
       ],
@@ -1684,7 +1697,7 @@
         "es": "Dudo que ayer estuvieran en casa; no creo que mientan ahora. (estar; mentir, ellos)"
       },
       "why": {
-        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (ahora: que mientan).",
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (now: que mientan).",
         "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (ahora: que mientan)."
       }
     },
@@ -1692,7 +1705,7 @@
       "id": "ct-cloze-09",
       "kind": "opencloze",
       "trial": true,
-      "text": "Le ___ un abrigo para que no ___ frío. (comprar, yo; tener)",
+      "text": "El año pasado le ___ un abrigo para que no ___ frío. (comprar, yo; tener)",
       "answers": [
         "compré",
         "tuviera"
@@ -1704,8 +1717,8 @@
         ]
       ],
       "tr": {
-        "en": "I bought him a coat so that he wouldn't be cold.",
-        "es": "Le compré un abrigo para que no tuviera frío. (comprar, yo; tener)"
+        "en": "Last year I bought him a coat so that he wouldn't be cold.",
+        "es": "El año pasado le compré un abrigo para que no tuviera frío. (comprar, yo; tener)"
       },
       "why": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (compré para que tuviera).",
@@ -1723,7 +1736,8 @@
       ],
       "accept": [
         [
-          "hubiese"
+          "hubiese",
+          "haya"
         ],
         []
       ],
@@ -1743,6 +1757,9 @@
       "es": "Quería que tú me ayudes.",
       "wrongIndex": 4,
       "answer": "ayudaras",
+      "accept": [
+        "ayudases"
+      ],
       "explain": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (quería que ayudaras).",
         "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (quería que ayudaras)."
@@ -1775,6 +1792,9 @@
       "es": "Me mira como si soy un fantasma.",
       "wrongIndex": 4,
       "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
       "explain": {
         "en": "Como si always takes the imperfect or past perfect subjunctive: como si fuera.",
         "es": "Como si lleva siempre imperfecto o pluscuamperfecto de subjuntivo: como si fuera."
@@ -1791,6 +1811,9 @@
       "es": "Era importante que ellos lleguen temprano.",
       "wrongIndex": 4,
       "answer": "llegaran",
+      "accept": [
+        "llegasen"
+      ],
       "explain": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (era importante que llegaran).",
         "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (era importante que llegaran)."
@@ -1823,6 +1846,9 @@
       "es": "Nos pidieron que salgamos del edificio.",
       "wrongIndex": 3,
       "answer": "saliéramos",
+      "accept": [
+        "saliésemos"
+      ],
       "explain": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (pidieron que saliéramos).",
         "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (pidieron que saliéramos)."
@@ -1855,6 +1881,9 @@
       "es": "Preferiría que no fumas aquí.",
       "wrongIndex": 3,
       "answer": "fumaras",
+      "accept": [
+        "fumases"
+      ],
       "explain": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (preferiría que no fumaras).",
         "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (preferiría que no fumaras)."
@@ -1871,6 +1900,10 @@
       "es": "Me sorprendió que el tren ya ha salido.",
       "wrongIndex": 6,
       "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
       "explain": {
         "en": "Main verb in the past, earlier action: hubiera + participle (me sorprendió que hubiera salido).",
         "es": "Principal en pasado y acción anterior: hubiera + participio (me sorprendió que hubiera salido)."
@@ -1887,6 +1920,9 @@
       "es": "Buscaban a alguien que habla francés.",
       "wrongIndex": 4,
       "answer": "hablara",
+      "accept": [
+        "hablase"
+      ],
       "explain": {
         "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (buscaban a alguien que hablara).",
         "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (buscaban a alguien que hablara)."
@@ -1908,6 +1944,10 @@
       "es": "Ahorraron para que su hija ___ estudiar.",
       "word": "poder",
       "answer": "pudiera",
+      "accept": [
+        "pueda",
+        "pudiese"
+      ],
       "tr": {
         "en": "They saved so that their daughter could study.",
         "es": "Ahorraron para que su hija pudiera estudiar."
@@ -1950,12 +1990,16 @@
       "es": "Ojalá no ___ guerras en el mundo.",
       "word": "haber",
       "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
       "tr": {
         "en": "I wish there were no wars in the world.",
         "es": "Ojalá no hubiera guerras en el mundo."
       },
       "why": {
-        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (ojalá + algo no real ahora: hubiera).",
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (ojalá + something not real now: hubiera).",
         "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (ojalá + algo no real ahora: hubiera)."
       }
     },
@@ -1971,6 +2015,9 @@
       "es": "Les dije a los niños que ___ a la cama.",
       "word": "irse",
       "answer": "se fueran",
+      "accept": [
+        "se fuesen"
+      ],
       "tr": {
         "en": "I told the children to go to bed.",
         "es": "Les dije a los niños que se fueran a la cama."
@@ -2013,6 +2060,9 @@
       "es": "La policía ordenó que el hombre ___ el coche.",
       "word": "abrir",
       "answer": "abriera",
+      "accept": [
+        "abriese"
+      ],
       "tr": {
         "en": "The police ordered the man to open the car.",
         "es": "La policía ordenó que el hombre abriera el coche."
@@ -2034,6 +2084,9 @@
       "es": "No hagas ruido para que el bebé ___.",
       "word": "dormir",
       "answer": "duerma",
+      "accept": [
+        "se duerma"
+      ],
       "tr": {
         "en": "Don't make any noise so that the baby sleeps.",
         "es": "No hagas ruido para que el bebé duerma."
@@ -2055,6 +2108,9 @@
       "es": "Actuó como si no ___ nada.",
       "word": "saber",
       "answer": "supiera",
+      "accept": [
+        "supiese"
+      ],
       "tr": {
         "en": "She acted as if she knew nothing.",
         "es": "Actuó como si no supiera nada."
@@ -2097,6 +2153,10 @@
       "es": "Negó que su hermano ___ estado allí esa noche.",
       "word": "hubiera",
       "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
       "tr": {
         "en": "He denied that his brother had been there that night.",
         "es": "Negó que su hermano hubiera estado allí esa noche."
@@ -2160,7 +2220,10 @@
         "en": "It is better that we talk tomorrow.",
         "es": "Es mejor que hablemos mañana."
       },
-      "es": "Es mejor que hablemos mañana."
+      "es": "Es mejor que hablemos mañana.",
+      "accept": [
+        "Es mejor que mañana hablemos"
+      ]
     },
     {
       "id": "ct-order-06",

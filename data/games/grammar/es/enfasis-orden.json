@@ -1323,7 +1323,9 @@
       "accept": [
         "Luis fue quien pagó la cena.",
         "Fue Luis el que pagó la cena.",
-        "Quien pagó la cena fue Luis."
+        "Quien pagó la cena fue Luis.",
+        "Luis fue el que pagó la cena.",
+        "El que pagó la cena fue Luis."
       ],
       "wordIds": [
         "205",
@@ -1405,7 +1407,8 @@
       "accept": [
         "Fueron mis hermanos los que rompieron la ventana.",
         "Mis hermanos fueron quienes rompieron la ventana.",
-        "Quienes rompieron la ventana fueron mis hermanos."
+        "Quienes rompieron la ventana fueron mis hermanos.",
+        "Mis hermanos fueron los que rompieron la ventana."
       ],
       "wordIds": [
         "42",
@@ -1513,6 +1516,14 @@
         "Fue",
         "quien"
       ],
+      "accept": [
+        [
+          "Es"
+        ],
+        [
+          "la que"
+        ]
+      ],
       "tr": {
         "en": "It was my grandmother who taught me to cook.",
         "es": "Fue mi abuela quien me enseñó a cocinar. (ser)"
@@ -1549,6 +1560,12 @@
         "siquiera",
         "hasta"
       ],
+      "accept": [
+        [],
+        [
+          "incluso"
+        ]
+      ],
       "tr": {
         "en": "She ate nothing, not even dessert; even the dog was worried.",
         "es": "No comió nada, ni siquiera el postre; hasta el perro se preocupó."
@@ -1566,6 +1583,12 @@
       "answers": [
         "sí",
         "hasta"
+      ],
+      "accept": [
+        [],
+        [
+          "incluso"
+        ]
       ],
       "tr": {
         "en": "You don't believe me, but I did see the thief and I even spoke to him.",
@@ -1621,6 +1644,12 @@
         "Son",
         "quienes"
       ],
+      "accept": [
+        [],
+        [
+          "los que"
+        ]
+      ],
       "tr": {
         "en": "It is you who have to decide.",
         "es": "Son ustedes quienes tienen que decidir. (ser)"
@@ -1671,6 +1700,9 @@
       "es": "Fue Ana que llamó.",
       "wrongIndex": 2,
       "answer": "quien",
+      "accept": [
+        "la que"
+      ],
       "explain": {
         "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue Ana quien llamó.",
         "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue Ana quien llamó."
@@ -1687,6 +1719,9 @@
       "es": "Fue en la playa que lo encontré.",
       "wrongIndex": 4,
       "answer": "donde",
+      "accept": [
+        "en donde"
+      ],
       "explain": {
         "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue en la playa donde.",
         "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue en la playa donde."
@@ -1736,7 +1771,7 @@
       "wrongIndex": 1,
       "answer": "sí",
       "explain": {
-        "en": "Sí before the verb insists against a doubt or a \"no\": sí con tilde.",
+        "en": "Sí before the verb insists against a doubt or a \"no\": sí with an accent.",
         "es": "Sí delante del verbo insiste frente a una duda o a un \"no\": sí con tilde."
       },
       "tr": {
@@ -2046,7 +2081,9 @@
       "es": "Ayer se murió el gato del vecino.",
       "accept": [
         "Se murió ayer el gato del vecino",
-        "Se murió el gato del vecino ayer"
+        "Se murió el gato del vecino ayer",
+        "Ayer el gato del vecino se murió",
+        "El gato del vecino se murió ayer"
       ]
     },
     {
@@ -2071,7 +2108,10 @@
         "en": "I saw that dress in another shop.",
         "es": "Ese vestido lo vi en otra tienda."
       },
-      "es": "Ese vestido lo vi en otra tienda."
+      "es": "Ese vestido lo vi en otra tienda.",
+      "accept": [
+        "Lo vi en otra tienda ese vestido"
+      ]
     },
     {
       "id": "eo-order-05",
@@ -2144,7 +2184,10 @@
         "en": "My grandfather made the soup.",
         "es": "La sopa la hizo mi abuelo."
       },
-      "es": "La sopa la hizo mi abuelo."
+      "es": "La sopa la hizo mi abuelo.",
+      "accept": [
+        "La sopa mi abuelo la hizo"
+      ]
     }
   ]
 }

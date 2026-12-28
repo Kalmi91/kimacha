@@ -1571,6 +1571,12 @@
         "para",
         "la"
       ],
+      "accept": [
+        [
+          "en"
+        ],
+        []
+      ],
       "tr": {
         "en": "The company I work for is in the centre.",
         "es": "La empresa para la que trabajo está en el centro."
@@ -1881,6 +1887,9 @@
       "es": "Este es el tema por que quería hablarte.",
       "wrongIndex": 4,
       "answer": "del",
+      "accept": [
+        "sobre el"
+      ],
       "explain": {
         "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: hablar de un tema → del que.",
         "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: hablar de un tema → del que."
@@ -2061,7 +2070,7 @@
         "es": "Canceló la boda, lo cual entristeció a la novia."
       },
       "why": {
-        "en": "Lo cual or lo que refer to the whole sentence before: toda la frase → lo cual.",
+        "en": "Lo cual or lo que refer to the whole sentence before: the whole sentence → lo cual.",
         "es": "Lo cual o lo que recogen toda la frase anterior: toda la frase → lo cual."
       }
     },
@@ -2145,7 +2154,10 @@
         "en": "There is no one I trust more.",
         "es": "No hay nadie en quien confíe más."
       },
-      "es": "No hay nadie en quien confíe más."
+      "es": "No hay nadie en quien confíe más.",
+      "accept": [
+        "No hay nadie en quien más confíe"
+      ]
     },
     {
       "id": "rc-order-05",

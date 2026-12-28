@@ -1272,6 +1272,12 @@
         "El",
         "la"
       ],
+      "accept": [
+        [
+          "Los"
+        ],
+        []
+      ],
       "tr": {
         "en": "On Monday I work in the afternoon.",
         "es": "El lunes trabajo por la tarde."
@@ -1291,6 +1297,17 @@
         "el",
         "las"
       ],
+      "accept": [
+        [
+          "Unos"
+        ],
+        [
+          "un"
+        ],
+        [
+          "unas"
+        ]
+      ],
       "tr": {
         "en": "The children eat the bread and the apples.",
         "es": "Los niños comen el pan y las manzanas."
@@ -1308,6 +1325,12 @@
       "answers": [
         "un",
         "la"
+      ],
+      "accept": [
+        [],
+        [
+          "una"
+        ]
       ],
       "tr": {
         "en": "There is a problem with the key to my house.",
@@ -1345,6 +1368,14 @@
         "una",
         "un"
       ],
+      "accept": [
+        [
+          "la"
+        ],
+        [
+          "el"
+        ]
+      ],
       "tr": {
         "en": "I want a beer and a coffee.",
         "es": "Quiero una cerveza y un café."
@@ -1363,6 +1394,12 @@
         "El",
         "la"
       ],
+      "accept": [
+        [
+          "Un"
+        ],
+        []
+      ],
       "tr": {
         "en": "The train arrives at the station at eight.",
         "es": "El tren llega a la estación a las ocho."
@@ -1380,6 +1417,12 @@
       "answers": [
         "Las",
         "el"
+      ],
+      "accept": [
+        [],
+        [
+          "un"
+        ]
       ],
       "tr": {
         "en": "The keys are in the car.",
@@ -1607,6 +1650,9 @@
       "es": "___ martes voy al cine.",
       "word": "los",
       "answer": "Los",
+      "accept": [
+        "El"
+      ],
       "tr": {
         "en": "On Tuesdays I go to the cinema.",
         "es": "Los martes voy al cine."
@@ -1713,6 +1759,9 @@
       "es": "Escucho ___ radio por la mañana.",
       "word": "la",
       "answer": "la",
+      "accept": [
+        "el"
+      ],
       "tr": {
         "en": "I listen to the radio in the morning.",
         "es": "Escucho la radio por la mañana."

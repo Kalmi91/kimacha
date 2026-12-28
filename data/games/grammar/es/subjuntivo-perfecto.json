@@ -1546,11 +1546,11 @@
       },
       "prompt": {
         "en": "Someone has seen my dog. (Begin: Espero que…)",
-        "es": "Alguien ha visto mi perro."
+        "es": "Alguien ha visto a mi perro."
       },
-      "answer": "Espero que alguien haya visto mi perro.",
+      "answer": "Espero que alguien haya visto a mi perro.",
       "accept": [
-        "Espero que alguien haya visto a mi perro."
+        "Espero que alguien haya visto mi perro."
       ],
       "wordIds": [
         "163",
@@ -1925,6 +1925,9 @@
       "es": "Ojalá lo había sabido yo antes.",
       "wrongIndex": 2,
       "answer": "hubiera",
+      "accept": [
+        "hubiese"
+      ],
       "explain": {
         "en": "Something that did not happen in the past: hubiera + participle (ojalá lo hubiera sabido).",
         "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá lo hubiera sabido)."
@@ -1938,9 +1941,13 @@
       "id": "sp2-fix-03",
       "kind": "fix",
       "trial": true,
-      "es": "Me gustó que hayas preparado la cena.",
+      "es": "Me gustó que habías preparado la cena.",
       "wrongIndex": 3,
       "answer": "hubieras",
+      "accept": [
+        "hayas",
+        "hubieses"
+      ],
       "explain": {
         "en": "The main verb is past and the action is earlier: hubiera + participle (me gustó que hubieras).",
         "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (me gustó que hubieras)."
@@ -2018,9 +2025,13 @@
       "id": "sp2-fix-08",
       "kind": "fix",
       "trial": true,
-      "es": "Dudaba que el tren haya salido.",
+      "es": "Dudaba que el tren había salido.",
       "wrongIndex": 4,
       "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
       "explain": {
         "en": "The main verb is past and the action is earlier: hubiera + participle (dudaba que hubiera salido).",
         "es": "El verbo principal está en pasado y la acción es anterior: hubiera + participio (dudaba que hubiera salido)."
@@ -2038,7 +2049,7 @@
       "wrongIndex": 3,
       "answer": "perdido",
       "explain": {
-        "en": "The main verb is present or future and the action is earlier: haya + participle (se hayan perdido, el participio no cambia).",
+        "en": "The main verb is present or future and the action is earlier: haya + participle (se hayan perdido, the participle stays the same).",
         "es": "El verbo principal está en presente o futuro y la acción es anterior: haya + participio (se hayan perdido, el participio no cambia)."
       },
       "tr": {
@@ -2053,6 +2064,9 @@
       "es": "Ojalá yo he nacido en otra época.",
       "wrongIndex": 2,
       "answer": "hubiera",
+      "accept": [
+        "hubiese"
+      ],
       "explain": {
         "en": "Something that did not happen in the past: hubiera + participle (ojalá hubiera nacido).",
         "es": "Algo que no pasó en el pasado: hubiera + participio (ojalá hubiera nacido)."
@@ -2095,6 +2109,10 @@
       "es": "Siento que se te ___ el reloj.",
       "word": "romper",
       "answer": "haya roto",
+      "accept": [
+        "rompiera",
+        "rompiese"
+      ],
       "tr": {
         "en": "I'm sorry that your watch has broken.",
         "es": "Siento que se te haya roto el reloj."
@@ -2116,6 +2134,10 @@
       "es": "Es una pena que tu perro ___.",
       "word": "morir",
       "answer": "haya muerto",
+      "accept": [
+        "muriera",
+        "muriese"
+      ],
       "tr": {
         "en": "It is a pity that your dog has died.",
         "es": "Es una pena que tu perro haya muerto."
@@ -2134,12 +2156,16 @@
         "comer",
         "ver"
       ],
-      "es": "Me alegra mucho que me ___.",
+      "es": "Me alegra mucho que ayer tú me ___.",
       "word": "ayudar",
       "answer": "hayas ayudado",
+      "accept": [
+        "ayudaras",
+        "ayudases"
+      ],
       "tr": {
-        "en": "I am very glad that you have helped me.",
-        "es": "Me alegra mucho que me hayas ayudado."
+        "en": "I am very glad that you helped me yesterday.",
+        "es": "Me alegra mucho que ayer tú me hayas ayudado."
       },
       "why": {
         "en": "The main verb is present or future and the action is earlier: haya + participle (me hayas ayudado).",
@@ -2155,12 +2181,15 @@
         "comer",
         "ver"
       ],
-      "es": "Ojalá no ___ tanto anoche.",
+      "es": "Ojalá nosotros no ___ tanto anoche.",
       "word": "comer",
       "answer": "hubiéramos comido",
+      "accept": [
+        "hubiésemos comido"
+      ],
       "tr": {
         "en": "I wish we hadn't eaten so much last night.",
-        "es": "Ojalá no hubiéramos comido tanto anoche."
+        "es": "Ojalá nosotros no hubiéramos comido tanto anoche."
       },
       "why": {
         "en": "Something that did not happen in the past: hubiera + participle (ojalá no hubiéramos comido).",
@@ -2179,6 +2208,9 @@
       "es": "Es la persona más amable que yo ___.",
       "word": "ver",
       "answer": "haya visto",
+      "accept": [
+        "he visto"
+      ],
       "tr": {
         "en": "She is the kindest person I have ever seen.",
         "es": "Es la persona más amable que yo haya visto."
@@ -2200,6 +2232,10 @@
       "es": "Mi padre negó que ___ vendido el terreno.",
       "word": "hubiera",
       "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
       "tr": {
         "en": "My father denied that he had sold the land.",
         "es": "Mi padre negó que hubiera vendido el terreno."
@@ -2263,6 +2299,12 @@
       "es": "Me extrañó que Ana no me ___ la verdad.",
       "word": "decir",
       "answer": "hubiera dicho",
+      "accept": [
+        "dijera",
+        "haya dicho",
+        "hubiese dicho",
+        "dijese"
+      ],
       "tr": {
         "en": "I found it odd that Ana hadn't told me the truth.",
         "es": "Me extrañó que Ana no me hubiera dicho la verdad."
@@ -2300,7 +2342,10 @@
         "en": "It is possible that they have already left.",
         "es": "Es posible que ya se hayan ido."
       },
-      "es": "Es posible que ya se hayan ido."
+      "es": "Es posible que ya se hayan ido.",
+      "accept": [
+        "Es posible que se hayan ido ya"
+      ]
     },
     {
       "id": "sp2-order-04",

@@ -2107,7 +2107,7 @@
         "es": "Es una gran ciudad."
       },
       "why": {
-        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: delante de cualquier singular, grande → gran.",
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: before any singular noun, grande → gran.",
         "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: delante de cualquier singular, grande → gran."
       }
     },
@@ -2249,7 +2249,10 @@
         "en": "We have two old cars.",
         "es": "Tenemos dos coches viejos."
       },
-      "es": "Tenemos dos coches viejos."
+      "es": "Tenemos dos coches viejos.",
+      "accept": [
+        "Tenemos dos viejos coches"
+      ]
     },
     {
       "id": "ac-order-08",

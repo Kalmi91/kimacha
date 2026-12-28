@@ -263,6 +263,13 @@
         "en": "you prefer",
         "es": "prefieres, eliges"
       }
+    },
+    {
+      "word": "fiesta",
+      "gloss": {
+        "en": "party",
+        "es": "reunión para divertirse"
+      }
     }
   ],
   "items": [
@@ -1431,6 +1438,457 @@
         "es": "¿Cuándo llegas?"
       },
       "es": "¿Cuándo llegas?"
+    },
+    {
+      "id": "int-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "Who is your friend?",
+        "es": "¿Quién es tu amigo?"
+      },
+      "answer": "¿Quiénes son tus amigos?",
+      "wordIds": [
+        "93",
+        "11",
+        "40"
+      ],
+      "why": {
+        "en": "Quién and cuál have a plural: quién es, quiénes son.",
+        "es": "Quién y cuál tienen plural: quién es, quiénes son."
+      }
+    },
+    {
+      "id": "int-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "Which is your book?",
+        "es": "¿Cuál es tu libro?"
+      },
+      "answer": "¿Cuáles son tus libros?",
+      "wordIds": [
+        "160",
+        "11",
+        "124"
+      ],
+      "why": {
+        "en": "Quién and cuál have a plural: cuál es, cuáles son.",
+        "es": "Quién y cuál tienen plural: cuál es, cuáles son."
+      }
+    },
+    {
+      "id": "int-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Where are the keys?",
+        "es": "¿Dónde están las llaves?"
+      },
+      "answer": "¿Dónde está la llave?",
+      "wordIds": [
+        "91",
+        "2",
+        "271"
+      ],
+      "why": {
+        "en": "Each word asks about something different: dónde = el lugar.",
+        "es": "Cada palabra pregunta por otra cosa: dónde = el lugar."
+      }
+    },
+    {
+      "id": "int-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "How much do the shirts cost?",
+        "es": "¿Cuánto cuestan las camisas?"
+      },
+      "answer": "¿Cuánto cuesta la camisa?",
+      "wordIds": [
+        "162",
+        "672",
+        "603"
+      ],
+      "why": {
+        "en": "Each word asks about something different: cuánto = el precio.",
+        "es": "Cada palabra pregunta por otra cosa: cuánto = el precio."
+      }
+    },
+    {
+      "id": "int-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "How is your sister?",
+        "es": "¿Cómo está tu hermana?"
+      },
+      "answer": "¿Cómo están tus hermanas?",
+      "wordIds": [
+        "90",
+        "2",
+        "4368"
+      ],
+      "why": {
+        "en": "Each word asks about something different: cómo = el estado.",
+        "es": "Cada palabra pregunta por otra cosa: cómo = el estado."
+      }
+    },
+    {
+      "id": "int-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ comes? Como una manzana. ¿___ comes? Como a las dos.",
+      "answers": [
+        "Qué",
+        "Cuándo"
+      ],
+      "tr": {
+        "en": "What are you eating? I'm eating an apple. When do you eat? I eat at two.",
+        "es": "¿Qué comes? Como una manzana. ¿Cuándo comes? Como a las dos."
+      },
+      "why": {
+        "en": "Each word asks about something different: qué = la cosa, cuándo = la hora.",
+        "es": "Cada palabra pregunta por otra cosa: qué = la cosa, cuándo = la hora."
+      }
+    },
+    {
+      "id": "int-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ es ella? Es mi hermana. ¿___ está? Está muy bien.",
+      "answers": [
+        "Quién",
+        "Cómo"
+      ],
+      "tr": {
+        "en": "Who is she? She's my sister. How is she? She's very well.",
+        "es": "¿Quién es ella? Es mi hermana. ¿Cómo está? Está muy bien."
+      },
+      "why": {
+        "en": "Each word asks about something different: quién = la persona, cómo = el estado.",
+        "es": "Cada palabra pregunta por otra cosa: quién = la persona, cómo = el estado."
+      }
+    },
+    {
+      "id": "int-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿De ___ eres? Soy de España. ¿Con ___ vives? Vivo con mis padres.",
+      "answers": [
+        "dónde",
+        "quién"
+      ],
+      "tr": {
+        "en": "Where are you from? I'm from Spain. Who do you live with? I live with my parents.",
+        "es": "¿De dónde eres? Soy de España. ¿Con quién vives? Vivo con mis padres."
+      },
+      "why": {
+        "en": "The preposition goes before the question word: de dónde, con quién.",
+        "es": "La preposición va delante de la palabra de pregunta: de dónde, con quién."
+      }
+    },
+    {
+      "id": "int-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ camisas tienes? Tengo cinco. ¿___ cuestan? Diez pesos.",
+      "answers": [
+        "Cuántas",
+        "Cuánto"
+      ],
+      "tr": {
+        "en": "How many shirts do you have? I have five. How much do they cost? Ten pesos.",
+        "es": "¿Cuántas camisas tienes? Tengo cinco. ¿Cuánto cuestan? Diez pesos."
+      },
+      "why": {
+        "en": "Cuánto agrees with the thing: cuántas camisas, cuánto cuestan.",
+        "es": "Cuánto concuerda con la cosa: cuántas camisas, cuánto cuestan."
+      }
+    },
+    {
+      "id": "int-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ no comes? Porque no tengo hambre. ¿___ vas? Voy a mi casa.",
+      "answers": [
+        "Por qué",
+        "Adónde"
+      ],
+      "accept": [
+        [],
+        [
+          "Dónde",
+          "A dónde"
+        ]
+      ],
+      "tr": {
+        "en": "Why aren't you eating? Because I'm not hungry. Where are you going? I'm going home.",
+        "es": "¿Por qué no comes? Porque no tengo hambre. ¿Adónde vas? Voy a mi casa."
+      },
+      "why": {
+        "en": "Each word asks about something different: por qué = la causa, adónde = el lugar.",
+        "es": "Cada palabra pregunta por otra cosa: por qué = la causa, adónde = el lugar."
+      }
+    },
+    {
+      "id": "int-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿De que hablan ustedes?",
+      "wrongIndex": 1,
+      "answer": "qué",
+      "explain": {
+        "en": "The question word has an accent, also inside a sentence: de qué hablan.",
+        "es": "La palabra de pregunta lleva tilde, también dentro de una frase: de qué hablan."
+      },
+      "tr": {
+        "en": "What are you talking about?",
+        "es": "¿De qué hablan ustedes?"
+      }
+    },
+    {
+      "id": "int-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Y cuánto hermanos tienes?",
+      "wrongIndex": 1,
+      "answer": "cuántos",
+      "explain": {
+        "en": "Cuánto agrees with the thing: cuántos hermanos.",
+        "es": "Cuánto concuerda con la cosa: cuántos hermanos."
+      },
+      "tr": {
+        "en": "And how many siblings do you have?",
+        "es": "¿Y cuántos hermanos tienes?"
+      }
+    },
+    {
+      "id": "int-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Y quién son tus padres?",
+      "wrongIndex": 1,
+      "answer": "quiénes",
+      "explain": {
+        "en": "Quién and cuál have a plural: quiénes son.",
+        "es": "Quién y cuál tienen plural: quiénes son."
+      },
+      "tr": {
+        "en": "And who are your parents?",
+        "es": "¿Y quiénes son tus padres?"
+      }
+    },
+    {
+      "id": "int-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "No sé cual es tu casa.",
+      "wrongIndex": 2,
+      "answer": "cuál",
+      "explain": {
+        "en": "The question word has an accent, also inside a sentence: cuál es.",
+        "es": "La palabra de pregunta lleva tilde, también dentro de una frase: cuál es."
+      },
+      "tr": {
+        "en": "I don't know which is your house.",
+        "es": "No sé cuál es tu casa."
+      }
+    },
+    {
+      "id": "int-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "No sé cuando llega Ana.",
+      "wrongIndex": 2,
+      "answer": "cuándo",
+      "explain": {
+        "en": "The question word has an accent, also inside a sentence: cuándo llega.",
+        "es": "La palabra de pregunta lleva tilde, también dentro de una frase: cuándo llega."
+      },
+      "tr": {
+        "en": "I don't know when Ana arrives.",
+        "es": "No sé cuándo llega Ana."
+      }
+    },
+    {
+      "id": "int-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dónde",
+        "cuándo",
+        "quién"
+      ],
+      "es": "¿___ está mi mochila? En la sala.",
+      "word": "dónde",
+      "answer": "Dónde",
+      "tr": {
+        "en": "Where is my backpack? In the living room.",
+        "es": "¿Dónde está mi mochila? En la sala."
+      },
+      "why": {
+        "en": "Each word asks about something different: dónde = el lugar.",
+        "es": "Cada palabra pregunta por otra cosa: dónde = el lugar."
+      }
+    },
+    {
+      "id": "int-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cuándo",
+        "cómo",
+        "cuál"
+      ],
+      "es": "¿___ es la fiesta? El sábado.",
+      "word": "cuándo",
+      "answer": "Cuándo",
+      "tr": {
+        "en": "When is the party? On Saturday.",
+        "es": "¿Cuándo es la fiesta? El sábado."
+      },
+      "why": {
+        "en": "Each word asks about something different: cuándo = el día.",
+        "es": "Cada palabra pregunta por otra cosa: cuándo = el día."
+      }
+    },
+    {
+      "id": "int-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "qué",
+        "quién",
+        "cuánto"
+      ],
+      "es": "¿___ hay en la mesa? Hay un libro.",
+      "word": "qué",
+      "answer": "Qué",
+      "tr": {
+        "en": "What is on the table? There is a book.",
+        "es": "¿Qué hay en la mesa? Hay un libro."
+      },
+      "why": {
+        "en": "Each word asks about something different: qué = la cosa.",
+        "es": "Cada palabra pregunta por otra cosa: qué = la cosa."
+      }
+    },
+    {
+      "id": "int-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cuánto",
+        "cuánta",
+        "cuántas"
+      ],
+      "es": "¿___ agua bebes? Un vaso.",
+      "word": "cuánta",
+      "answer": "Cuánta",
+      "tr": {
+        "en": "How much water do you drink? One glass.",
+        "es": "¿Cuánta agua bebes? Un vaso."
+      },
+      "why": {
+        "en": "Cuánto agrees with the thing: cuánta agua.",
+        "es": "Cuánto concuerda con la cosa: cuánta agua."
+      }
+    },
+    {
+      "id": "int-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cómo",
+        "cuándo",
+        "quién"
+      ],
+      "es": "¿___ está tu mamá? Muy bien, gracias.",
+      "word": "cómo",
+      "answer": "Cómo",
+      "tr": {
+        "en": "How is your mom? Very well, thank you.",
+        "es": "¿Cómo está tu mamá? Muy bien, gracias."
+      },
+      "why": {
+        "en": "Each word asks about something different: cómo = el estado.",
+        "es": "Cada palabra pregunta por otra cosa: cómo = el estado."
+      }
+    },
+    {
+      "id": "int-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Who are you talking to?",
+        "es": "¿Con quién hablas?"
+      },
+      "es": "¿Con quién hablas?"
+    },
+    {
+      "id": "int-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What day is it today?",
+        "es": "¿Qué día es hoy?"
+      },
+      "es": "¿Qué día es hoy?",
+      "accept": [
+        "¿Hoy qué día es?"
+      ]
+    },
+    {
+      "id": "int-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What is your sister's name?",
+        "es": "¿Cómo se llama tu hermana?"
+      },
+      "es": "¿Cómo se llama tu hermana?",
+      "accept": [
+        "¿Tu hermana cómo se llama?"
+      ]
+    },
+    {
+      "id": "int-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How many people are there in the room?",
+        "es": "¿Cuántas personas hay en la sala?"
+      },
+      "es": "¿Cuántas personas hay en la sala?",
+      "accept": [
+        "¿En la sala cuántas personas hay?"
+      ]
+    },
+    {
+      "id": "int-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't know where my keys are.",
+        "es": "No sé dónde están mis llaves."
+      },
+      "es": "No sé dónde están mis llaves."
     }
   ]
 }

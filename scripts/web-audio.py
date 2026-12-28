@@ -10,6 +10,7 @@ Commands:
   gen --lang hu --models DIR [--shard I/N] [--limit N] [--threads 1] [--listener DIR]
                                 Supertonic 3 clips into STORE/clips/hu/supertonic/ (resumable). --listener = the folder of
                                 sherpa-onnx-whisper-turbo: a clip it hears wrong is said again, the best of 3 is kept
+  recheck [--drop]              lists the Hungarian clips that say an s as sz; --drop moves them aside, so that gen makes them again
   gen --lang de --models DIR [--shard I/N] [--limit N] [--threads 1] [--gain 1.0]
                                 Piper clips into STORE/clips/<lang>/<voice>/<name>.mp3 (resumable)
   gen --lang es|en [--shard I/N] [--limit N] [--threads 1]
@@ -472,7 +473,9 @@ def cmd_selftest(args):
         ok = gh == h and gc == c
         bad += not ok
         print(("ok   " if ok else "FAIL ") + f"{k!r}: hash {gh:08x} check {gc:08x}")
-    said = {"az apa": "Az apa.", "a dzsem": "A džem.", "Zsuzsa": "Žuža.", "ő (férfi)": "Ő, férfi.", "jó napot / szia": "Jó napot, szia.", "Ki az?": "Ki az?"}
+    said = {"az apa": "Az apa.", "a dzsem": "A džem.", "Zsuzsa": "Žuža.", "ő (férfi)": "Ő, férfi.", "jó napot / szia": "Jó napot, szia.", "Ki az?": "Ki az?",
+            "friss": "Frišš.", "Sas": "Šaš.", "kisasszony": "Kišasszony.", "szabadság": "Szabadšág.", "kulcs": "Kulcs.", "tízszer": "Tízszer.",
+            "húszszor": "Húszszor.", "igazság": "Igazšág.", "egészség": "Egéššég.", "rizzsel": "Rižžel.", "játsszon": "Játsszon.", "salsa": "Salsa."}
     bare = {"az alma": "alma", "a kutya": "kutya", "az": "az", "alma": "alma", "az (ott)": "az (ott)"}
     ok = all(supertonic_text(k) == v for k, v in said.items()) and all(bare_noun(k) == v for k, v in bare.items())
     print("ok   spoken forms" if ok else "FAIL spoken forms")
@@ -647,14 +650,99 @@ def cmd_gen_kokoro(args):
     return 0
 
 
+# words that keep a foreign s (an sz): salsa, quesadilla, a milkshake
+FOREIGN_S = re.compile(r"\w*sh\w*|(?:salsa|quesadilla|nachos|chilaquiles|metrobús|steak)\w*", re.I)
+# the letters of a Hungarian word, longest first; zsz = ház + szám, tíz + szer
+HU_LETTERS = re.compile(r"ddzs|dzs|zsz|zzs|zs|ssz|szs(?!z)|sz|ccs|cs|ss|s|.", re.I | re.S)
+
+
+def spoken_word(word: str) -> str:
+    """A Hungarian word as the voice reads it right. It says zs as s, and s often as sz ("friss" as "frisz"): ž and š come out right."""
+    if len(word) == 1 or FOREIGN_S.fullmatch(word):
+        return word
+    word = re.sub(r"^(igaz|nehéz|köz(?=ség)|víz(?=sug))s", r"\1š", word, flags=re.I)  # igaz + ság, no zs in it
+    out = []
+    for x in HU_LETTERS.findall(word):
+        low = x.lower()
+        if low == "szs":  # egész + ség
+            x = "šš"
+        elif low in ("s", "ss"):
+            x = x.replace("s", "š").replace("S", "Š")
+        elif low.endswith("zs"):
+            x = re.sub("zs", "ž", x).replace("Zs", "Ž").replace("zž", "žž")
+        out.append(x)
+    return "".join(out)
+
+
 def supertonic_text(key: str) -> str:
-    """What the voice is given. It says a Hungarian zs as s but a ž right, and it needs a sentence, not a bare word."""
+    """What the voice is given: the spoken words, and a sentence, not a bare word."""
     text = re.sub(r"\s*/\s*", ", ", key)
     text = re.sub(r"\s*\(([^)]*)\)", r", \1", text).strip(" ,")
-    for written, said in (("ddzs", "ddž"), ("dzs", "dž"), ("Dzs", "Dž"), ("zzs", "žž"), ("zs", "ž"), ("Zs", "Ž")):
-        text = text.replace(written, said)
+    text = re.sub(r"[^\W\d_]+", lambda m: spoken_word(m[0]), text)
     text = text[:1].upper() + text[1:]
     return text if text[-1:] in (".", "?", "!") else text.rstrip(",:;") + "."
+
+
+def hisses(samples, rate):
+    """(how many s, how many sz) are heard: a Hungarian s hisses around 4 kHz, an sz around 8 kHz."""
+    import numpy as np
+
+    size, hop = int(0.02 * rate), int(0.005 * rate)
+    window = np.hanning(size)
+    hz = np.fft.rfftfreq(size, 1 / rate)
+    power = [np.abs(np.fft.rfft(samples[i:i + size] * window)) ** 2 for i in range(0, len(samples) - size, hop)]
+    loudest = max((p.sum() for p in power), default=0)
+    found = [0, 0]
+    run = []
+    for p in [*power, None]:
+        if p is not None and p.sum() > loudest * 2e-4 and p[hz > 1800].sum() > 4 * p[hz < 1000].sum():
+            run.append(p)
+            continue
+        if len(run) >= 11:  # 55 ms, shorter ones are bursts of t and k
+            total = sum(run[1:-1])
+            low = total[(hz > 1800) & (hz < 4200)].sum() / total[(hz > 1800) & (hz < 11000)].sum()
+            found[0 if low >= 0.35 else 1] += 1
+        run = []
+    return tuple(found)
+
+
+def wrong_hiss(key: str, samples, rate) -> bool:
+    """True if the clip has fewer s or more sz than the Hungarian text can have."""
+    text = supertonic_text(key).lower()
+    least_s = len(re.findall("š+", text))
+    most_sz = len(re.findall(r"s+z|x|c(?!s)|(?<=t)s|z(?![aeiouáéíóöőúüűbdgvmnlrjzs])", text)) + len(FOREIGN_S.findall(text))
+    s, sz = hisses(samples, rate)
+    return s < least_s or sz > most_sz
+
+
+def cmd_recheck(args):
+    """The Hungarian clips that say an s wrong, or were recorded from a wrong spelling; --drop moves them aside for gen."""
+    import soundfile as sf
+
+    units, _ = collect()
+    first = first_appearance(units)["hu"]
+    own = {key for u in units for l, key, kind in u["items"] if l == "hu" and not kind.startswith("readaloud-")}
+    names = clip_names(list(first))
+    folder = clip_dir("hu")
+    aside = folder.with_name(folder.name + "-aside")
+    checked = 0
+    wrong = []
+    for key in first:
+        path = folder / f"{names[key]}.mp3"
+        # igazság, egészség, házszám: the spelling given to the voice was wrong
+        respelled = re.search(r"(?:igaz|nehéz|köz(?=ség)|víz(?=sug))s|szs(?!z)|zsz", key, re.I)
+        if key not in own or not path.is_file() or not (respelled or re.search("[sz]", key, re.I)):
+            continue
+        checked += 1
+        # those are only moved aside, once: a second look after gen goes without --drop
+        if (respelled and args.drop) or wrong_hiss(key, *sf.read(str(path), dtype="float32")):
+            wrong.append(key)
+            if args.drop:
+                aside.mkdir(parents=True, exist_ok=True)
+                os.replace(path, aside / path.name)
+    (STORE / "clips" / "hu-supertonic.hiss.txt").write_text("\n".join(wrong), encoding="utf-8")
+    print(f"hu: {checked} clips checked, {len(wrong)} wrong{', moved aside: run gen' if args.drop else ''}")
+    return 0
 
 
 def cmd_gen_supertonic(args):
@@ -720,6 +808,8 @@ def cmd_gen_supertonic(args):
             s = s * (0.8 / peak)
             text_heard = heard(s, rate, spoken) if listen else key
             match = difflib.SequenceMatcher(None, letters(key), letters(text_heard)).ratio()
+            if spoken == lang and wrong_hiss(key, s, rate):
+                match -= 0.5  # Whisper writes "friss" even where it hears "frisz"
             if best is None or match > best[0]:
                 best = (match, text_heard, s, rate)
             if match >= 0.85:
@@ -981,13 +1071,15 @@ def main():
     g.add_argument("--limit", type=int, default=0)
     g.add_argument("--threads", type=int, default=1)
     g.add_argument("--gain", type=float, default=1.0)
+    r = sub.add_parser("recheck")
+    r.add_argument("--drop", action="store_true")
     b = sub.add_parser("build")
     b.add_argument("--voices", default="es-f,es-m,en-f,en-m,hu-x,de-x")
     b.add_argument("--pack-kb", type=int, default=192)
     v = sub.add_parser("verify")
     v.add_argument("--sample", type=int, default=200)
     args = ap.parse_args()
-    sys.exit({"selftest": cmd_selftest, "count": cmd_count, "gen": cmd_gen, "build": cmd_build, "verify": cmd_verify}[args.cmd](args))
+    sys.exit({"selftest": cmd_selftest, "count": cmd_count, "gen": cmd_gen, "recheck": cmd_recheck, "build": cmd_build, "verify": cmd_verify}[args.cmd](args))
 
 
 if __name__ == "__main__":

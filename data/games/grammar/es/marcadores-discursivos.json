@@ -454,6 +454,13 @@
         "en": "part of \"o sea\" = that is to say (a subjunctive form of ser, fixed here as a connector)",
         "es": "parte de «o sea» = es decir (forma de subjuntivo de ser, fijada aquí como nexo)"
       }
+    },
+    {
+      "word": "vegetariano",
+      "gloss": {
+        "en": "vegetarian",
+        "es": "persona que no come carne"
+      }
     }
   ],
   "items": [
@@ -1844,6 +1851,469 @@
         "es": "Dicho esto, seguimos adelante."
       },
       "es": "Dicho esto, seguimos adelante."
+    },
+    {
+      "id": "md-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "He lives alone; however, he is never sad.",
+        "es": "Vive solo; sin embargo, nunca está triste."
+      },
+      "answer": "Vivía solo; sin embargo, nunca estaba triste.",
+      "wordIds": [
+        "48",
+        "141",
+        "96",
+        "103",
+        "2"
+      ],
+      "why": {
+        "en": "The verbs change; the marker stays the same: vivía, estaba.",
+        "es": "Cambian los verbos; el marcador se queda igual: vivía, estaba."
+      }
+    },
+    {
+      "id": "md-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "There are no trains, so we go by bus.",
+        "es": "No hay trenes, así que vamos en autobús."
+      },
+      "answer": "No hubo trenes, así que fuimos en autobús.",
+      "accept": [
+        "No había trenes, así que fuimos en autobús.",
+        "No hubo trenes, así que nosotros fuimos en autobús."
+      ],
+      "wordIds": [
+        "628",
+        "598",
+        "33",
+        "105",
+        "11"
+      ],
+      "why": {
+        "en": "The verbs change; the marker stays the same: hubo, fuimos.",
+        "es": "Cambian los verbos; el marcador se queda igual: hubo, fuimos."
+      }
+    },
+    {
+      "id": "md-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "My sister earns little; even so, she saves every month.",
+        "es": "Mi hermana gana poco; aun así, ahorra cada mes."
+      },
+      "answer": "Mi hermana ganaba poco; aun así, ahorraba cada mes.",
+      "wordIds": [
+        "232",
+        "153",
+        "598",
+        "498",
+        "155"
+      ],
+      "why": {
+        "en": "The verbs change; the marker stays the same: ganaba, ahorraba.",
+        "es": "Cambian los verbos; el marcador se queda igual: ganaba, ahorraba."
+      }
+    },
+    {
+      "id": "md-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "The hotel is cheap; besides, it's near the sea.",
+        "es": "El hotel es barato; además, está cerca del mar."
+      },
+      "answer": "El hotel era barato; además, estaba cerca del mar.",
+      "wordIds": [
+        "136",
+        "437",
+        "2",
+        "180",
+        "11"
+      ],
+      "why": {
+        "en": "The verbs change; the marker stays the same: era, estaba.",
+        "es": "Cambian los verbos; el marcador se queda igual: era, estaba."
+      }
+    },
+    {
+      "id": "md-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "Luis doesn't study; consequently, he doesn't pass the exam.",
+        "es": "Luis no estudia; por consiguiente, no aprueba el examen."
+      },
+      "answer": "Luis no estudió; por consiguiente, no aprobó el examen.",
+      "accept": [
+        "Luis no estudiaba",
+        "por consiguiente, no aprobó el examen."
+      ],
+      "wordIds": [
+        "212",
+        "781"
+      ],
+      "why": {
+        "en": "The verbs change; the marker stays the same: estudió, aprobó.",
+        "es": "Cambian los verbos; el marcador se queda igual: estudió, aprobó."
+      }
+    },
+    {
+      "id": "md-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La ciudad es bonita; ___ embargo, es muy cara. Por lo ___, mucha gente joven se va.",
+      "answers": [
+        "sin",
+        "tanto"
+      ],
+      "tr": {
+        "en": "The city is pretty; however, it is very expensive. Therefore, many young people leave.",
+        "es": "La ciudad es bonita; sin embargo, es muy cara. Por lo tanto, mucha gente joven se va."
+      },
+      "why": {
+        "en": "The expression is fixed: sin embargo, por lo tanto.",
+        "es": "La expresión es fija: sin embargo, por lo tanto."
+      }
+    },
+    {
+      "id": "md-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En primer ___, no tenemos tiempo. En segundo ___, no tenemos dinero. Por ___, nadie quiere hacerlo.",
+      "answers": [
+        "lugar",
+        "lugar",
+        "último"
+      ],
+      "tr": {
+        "en": "Firstly, we have no time. Secondly, we have no money. Finally, nobody wants to do it.",
+        "es": "En primer lugar, no tenemos tiempo. En segundo lugar, no tenemos dinero. Por último, nadie quiere hacerlo."
+      },
+      "why": {
+        "en": "This marker adds or orders information: en primer lugar, en segundo lugar, por último.",
+        "es": "Este marcador añade u ordena información: en primer lugar, en segundo lugar, por último."
+      }
+    },
+    {
+      "id": "md-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En cuanto ___ la comida, todo estuvo bien. El hotel, ___ cambio, era horrible.",
+      "answers": [
+        "a",
+        "en"
+      ],
+      "tr": {
+        "en": "As for the food, everything was fine. The hotel, on the other hand, was horrible.",
+        "es": "En cuanto a la comida, todo estuvo bien. El hotel, en cambio, era horrible."
+      },
+      "why": {
+        "en": "The expression is fixed: en cuanto a, en cambio.",
+        "es": "La expresión es fija: en cuanto a, en cambio."
+      }
+    },
+    {
+      "id": "md-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El río está muy sucio; de ___ que nadie ___ (nadar) en él.",
+      "answers": [
+        "ahí",
+        "nade"
+      ],
+      "tr": {
+        "en": "The river is very dirty; that's why nobody swims in it.",
+        "es": "El río está muy sucio; de ahí que nadie nade (nadar) en él."
+      },
+      "why": {
+        "en": "De ahí que takes the subjunctive: de ahí que nadie nade.",
+        "es": "De ahí que lleva subjuntivo: de ahí que nadie nade."
+      }
+    },
+    {
+      "id": "md-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuelo es vegetariano, es ___, no come carne. Come, por ___, mucho arroz con verduras.",
+      "answers": [
+        "decir",
+        "ejemplo"
+      ],
+      "tr": {
+        "en": "My grandfather is a vegetarian, that is, he doesn't eat meat. He eats, for example, a lot of rice with vegetables.",
+        "es": "Mi abuelo es vegetariano, es decir, no come carne. Come, por ejemplo, mucho arroz con verduras."
+      },
+      "why": {
+        "en": "This marker explains or gives an example: es decir, por ejemplo.",
+        "es": "Este marcador explica o da un ejemplo: es decir, por ejemplo."
+      }
+    },
+    {
+      "id": "md-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hacía frío, sino salimos a caminar.",
+      "wrongIndex": 2,
+      "answer": "pero",
+      "explain": {
+        "en": "This marker introduces a contrast: hacía frío, pero salimos.",
+        "es": "Este marcador introduce una oposición: hacía frío, pero salimos."
+      },
+      "tr": {
+        "en": "It was cold, but we went out for a walk.",
+        "es": "Hacía frío, pero salimos a caminar."
+      }
+    },
+    {
+      "id": "md-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Trabajó toda la noche; de ahí que está cansada.",
+      "wrongIndex": 7,
+      "answer": "esté",
+      "explain": {
+        "en": "De ahí que takes the subjunctive: de ahí que esté.",
+        "es": "De ahí que lleva subjuntivo: de ahí que esté."
+      },
+      "tr": {
+        "en": "She worked all night; that's why she is tired.",
+        "es": "Trabajó toda la noche; de ahí que esté cansada."
+      }
+    },
+    {
+      "id": "md-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llovía; por embargo, fuimos a la playa.",
+      "wrongIndex": 1,
+      "answer": "sin",
+      "explain": {
+        "en": "The expression is fixed: sin embargo.",
+        "es": "La expresión es fija: sin embargo."
+      },
+      "tr": {
+        "en": "It was raining; however, we went to the beach.",
+        "es": "Llovía; sin embargo, fuimos a la playa."
+      }
+    },
+    {
+      "id": "md-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "En primer lado, quiero darles las gracias.",
+      "wrongIndex": 2,
+      "answer": "lugar",
+      "explain": {
+        "en": "The expression is fixed: en primer lugar.",
+        "es": "La expresión es fija: en primer lugar."
+      },
+      "tr": {
+        "en": "First of all, I want to thank you.",
+        "es": "En primer lugar, quiero darles las gracias."
+      }
+    },
+    {
+      "id": "md-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "No tengo carro, así como voy en autobús.",
+      "wrongIndex": 4,
+      "answer": "que",
+      "explain": {
+        "en": "This marker introduces a consequence: así que voy.",
+        "es": "Este marcador introduce una consecuencia: así que voy."
+      },
+      "tr": {
+        "en": "I don't have a car, so I go by bus.",
+        "es": "No tengo carro, así que voy en autobús."
+      }
+    },
+    {
+      "id": "md-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "además",
+        "sin embargo",
+        "es decir"
+      ],
+      "es": "La casa es grande y, ___, tiene jardín.",
+      "word": "además",
+      "answer": "además",
+      "tr": {
+        "en": "The house is big and, what's more, it has a garden.",
+        "es": "La casa es grande y, además, tiene jardín."
+      },
+      "why": {
+        "en": "This marker adds or orders information: además.",
+        "es": "Este marcador añade u ordena información: además."
+      }
+    },
+    {
+      "id": "md-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "aun así",
+        "por lo tanto",
+        "es decir"
+      ],
+      "es": "Estaba enfermo; ___, fue a trabajar.",
+      "word": "aun así",
+      "answer": "aun así",
+      "tr": {
+        "en": "He was ill; even so, he went to work.",
+        "es": "Estaba enfermo; aun así, fue a trabajar."
+      },
+      "why": {
+        "en": "This marker introduces a contrast: aun así.",
+        "es": "Este marcador introduce una oposición: aun así."
+      }
+    },
+    {
+      "id": "md-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "así que",
+        "sin embargo",
+        "en cambio"
+      ],
+      "es": "El restaurante estaba cerrado, ___ comimos en casa.",
+      "word": "así que",
+      "answer": "así que",
+      "tr": {
+        "en": "The restaurant was closed, so we ate at home.",
+        "es": "El restaurante estaba cerrado, así que comimos en casa."
+      },
+      "why": {
+        "en": "This marker introduces a consequence: así que.",
+        "es": "Este marcador introduce una consecuencia: así que."
+      }
+    },
+    {
+      "id": "md-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por ejemplo",
+        "aun así",
+        "por lo tanto"
+      ],
+      "es": "Me gustan los deportes de agua, ___, nadar.",
+      "word": "por ejemplo",
+      "answer": "por ejemplo",
+      "tr": {
+        "en": "I like water sports, for example, swimming.",
+        "es": "Me gustan los deportes de agua, por ejemplo, nadar."
+      },
+      "why": {
+        "en": "This marker explains or gives an example: por ejemplo.",
+        "es": "Este marcador explica o da un ejemplo: por ejemplo."
+      }
+    },
+    {
+      "id": "md-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "en cuanto a",
+        "es decir",
+        "así que"
+      ],
+      "es": "___ tu pregunta, no sé la respuesta.",
+      "word": "en cuanto a",
+      "answer": "En cuanto a",
+      "tr": {
+        "en": "As for your question, I don't know the answer.",
+        "es": "En cuanto a tu pregunta, no sé la respuesta."
+      },
+      "why": {
+        "en": "This marker adds or orders information: en cuanto a.",
+        "es": "Este marcador añade u ordena información: en cuanto a."
+      }
+    },
+    {
+      "id": "md-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I, on the other hand, love it.",
+        "es": "En cambio, a mí me encanta."
+      },
+      "es": "En cambio, a mí me encanta.",
+      "accept": [
+        "A mí en cambio me encanta",
+        "A mí me encanta en cambio"
+      ]
+    },
+    {
+      "id": "md-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Therefore, we can't wait any longer.",
+        "es": "Por lo tanto, no podemos esperar más."
+      },
+      "es": "Por lo tanto, no podemos esperar más.",
+      "accept": [
+        "No podemos por lo tanto esperar más",
+        "No podemos esperar más por lo tanto"
+      ]
+    },
+    {
+      "id": "md-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "As for me, I prefer to stay.",
+        "es": "En cuanto a mí, prefiero quedarme."
+      },
+      "es": "En cuanto a mí, prefiero quedarme."
+    },
+    {
+      "id": "md-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "That is, you don't want to come with me.",
+        "es": "Es decir, no quieres venir conmigo."
+      },
+      "es": "Es decir, no quieres venir conmigo."
+    },
+    {
+      "id": "md-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Even so, nobody believed him.",
+        "es": "Aun así, nadie le creyó."
+      },
+      "es": "Aun así, nadie le creyó.",
+      "accept": [
+        "Nadie aun así le creyó",
+        "Nadie le creyó aun así"
+      ]
     }
   ]
 }

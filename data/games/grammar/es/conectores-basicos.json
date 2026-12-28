@@ -496,6 +496,34 @@
         "en": "so (introduces the result)",
         "es": "de modo que, por eso"
       }
+    },
+    {
+      "word": "cuartos",
+      "gloss": {
+        "en": "rooms",
+        "es": "habitaciones de una casa"
+      }
+    },
+    {
+      "word": "inglés",
+      "gloss": {
+        "en": "English",
+        "es": "la lengua de Inglaterra"
+      }
+    },
+    {
+      "word": "otro",
+      "gloss": {
+        "en": "another, other",
+        "es": "uno diferente"
+      }
+    },
+    {
+      "word": "quedo",
+      "gloss": {
+        "en": "I stay (me quedo)",
+        "es": "del verbo quedarse"
+      }
     }
   ],
   "items": [
@@ -1889,6 +1917,471 @@
         "es": "Mi madre es amable e inteligente."
       },
       "es": "Mi madre es amable e inteligente."
+    },
+    {
+      "id": "cb-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I'm at home. I'm ill. (because)",
+        "es": "Estoy en casa. Estoy enferma. (porque)"
+      },
+      "answer": "Estoy en casa porque estoy enferma.",
+      "accept": [
+        "Yo estoy en casa porque estoy enferma.",
+        "Porque estoy enferma, estoy en casa."
+      ],
+      "wordIds": [
+        "2",
+        "142",
+        "72"
+      ],
+      "why": {
+        "en": "Porque gives the cause; por eso and así que give the result: porque estoy enferma.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: porque estoy enferma."
+      }
+    },
+    {
+      "id": "cb-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I want to go to the beach. I don't have a car. (but)",
+        "es": "Quiero ir a la playa. No tengo carro. (pero)"
+      },
+      "answer": "Quiero ir a la playa, pero no tengo carro.",
+      "accept": [
+        "Yo quiero ir a la playa, pero no tengo carro."
+      ],
+      "wordIds": [
+        "23",
+        "33",
+        "16",
+        "71"
+      ],
+      "why": {
+        "en": "Pero joins two contrasting ideas: quiero, pero no tengo.",
+        "es": "Pero une dos ideas contrarias: quiero, pero no tengo."
+      }
+    },
+    {
+      "id": "cb-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I'm thirsty. I drink water. (that's why)",
+        "es": "Tengo sed. Bebo agua. (por eso)"
+      },
+      "answer": "Tengo sed, por eso bebo agua.",
+      "accept": [
+        "Tengo sed, y por eso bebo agua.",
+        "Tengo sed y por eso bebo agua.",
+        "Yo tengo sed, por eso bebo agua."
+      ],
+      "wordIds": [
+        "16",
+        "29",
+        "158"
+      ],
+      "why": {
+        "en": "Porque gives the cause; por eso and así que give the result: por eso bebo agua.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: por eso bebo agua."
+      }
+    },
+    {
+      "id": "cb-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "My sister sings. My sister dances. (and)",
+        "es": "Mi hermana canta. Mi hermana baila. (y)"
+      },
+      "answer": "Mi hermana canta y baila.",
+      "accept": [
+        "Mi hermana canta y mi hermana baila.",
+        "Mi hermana baila y canta."
+      ],
+      "wordIds": [
+        "228",
+        "653"
+      ],
+      "why": {
+        "en": "Y adds; before the sound i you use e: canta y baila.",
+        "es": "Y suma; delante del sonido i se usa e: canta y baila."
+      }
+    },
+    {
+      "id": "cb-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Do you want coffee? Do you want tea? (or)",
+        "es": "¿Quieres café? ¿Quieres té? (o)"
+      },
+      "answer": "¿Quieres café o té?",
+      "accept": [
+        "¿Quieres té o café?",
+        "¿Quieres café o quieres té?",
+        "¿Tú quieres café o té?"
+      ],
+      "wordIds": [
+        "23"
+      ],
+      "why": {
+        "en": "O gives two options; before the sound o you use u: café o té.",
+        "es": "O da dos opciones; delante del sonido o se usa u: café o té."
+      }
+    },
+    {
+      "id": "cb-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi casa es pequeña, ___ es bonita. Hay una cocina ___ dos cuartos.",
+      "answers": [
+        "pero",
+        "y"
+      ],
+      "tr": {
+        "en": "My house is small, but it's pretty. There is a kitchen and two rooms.",
+        "es": "Mi casa es pequeña, pero es bonita. Hay una cocina y dos cuartos."
+      },
+      "why": {
+        "en": "Pero joins two contrasting ideas: pequeña, pero bonita.",
+        "es": "Pero une dos ideas contrarias: pequeña, pero bonita."
+      }
+    },
+    {
+      "id": "cb-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No voy al cine ___ no tengo dinero. Mi amigo no tiene tiempo ___ dinero.",
+      "answers": [
+        "porque",
+        "ni"
+      ],
+      "tr": {
+        "en": "I'm not going to the cinema because I don't have any money. My friend has neither time nor money.",
+        "es": "No voy al cine porque no tengo dinero. Mi amigo no tiene tiempo ni dinero."
+      },
+      "why": {
+        "en": "In a negative sentence y becomes ni: ni tiempo ni dinero.",
+        "es": "En una frase negativa y pasa a ni: ni tiempo ni dinero."
+      }
+    },
+    {
+      "id": "cb-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hablo español ___ inglés. Mi papá habla español ___ francés.",
+      "answers": [
+        "e",
+        "y"
+      ],
+      "tr": {
+        "en": "I speak Spanish and English. My dad speaks Spanish and French.",
+        "es": "Hablo español e inglés. Mi papá habla español y francés."
+      },
+      "why": {
+        "en": "Y adds; before the sound i you use e: e inglés, y francés.",
+        "es": "Y suma; delante del sonido i se usa e: e inglés, y francés."
+      }
+    },
+    {
+      "id": "cb-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Vas en metro ___ en autobús? ¿Son siete ___ ocho paradas?",
+      "answers": [
+        "o",
+        "u"
+      ],
+      "tr": {
+        "en": "Are you going by metro or by bus? Is it seven or eight stops?",
+        "es": "¿Vas en metro o en autobús? ¿Son siete u ocho paradas?"
+      },
+      "why": {
+        "en": "O gives two options; before the sound o you use u: o en autobús, u ocho.",
+        "es": "O da dos opciones; delante del sonido o se usa u: o en autobús, u ocho."
+      }
+    },
+    {
+      "id": "cb-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Por qué no vienes? ___ tengo clase. Hoy no puedo, ___ mañana sí.",
+      "answers": [
+        "Porque",
+        "pero"
+      ],
+      "tr": {
+        "en": "Why aren't you coming? Because I have class. I can't today, but I can tomorrow.",
+        "es": "¿Por qué no vienes? Porque tengo clase. Hoy no puedo, pero mañana sí."
+      },
+      "why": {
+        "en": "Porque gives the cause; por eso and así que give the result: porque tengo clase.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: porque tengo clase."
+      }
+    },
+    {
+      "id": "cb-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ana es bonita y inteligente.",
+      "wrongIndex": 3,
+      "answer": "e",
+      "explain": {
+        "en": "Y adds; before the sound i you use e: e inteligente.",
+        "es": "Y suma; delante del sonido i se usa e: e inteligente."
+      },
+      "tr": {
+        "en": "Ana is pretty and intelligent.",
+        "es": "Ana es bonita e inteligente."
+      }
+    },
+    {
+      "id": "cb-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "El examen es mañana o otro día.",
+      "wrongIndex": 4,
+      "answer": "u",
+      "explain": {
+        "en": "O gives two options; before the sound o you use u: u otro día.",
+        "es": "O da dos opciones; delante del sonido o se usa u: u otro día."
+      },
+      "tr": {
+        "en": "The exam is tomorrow or another day.",
+        "es": "El examen es mañana u otro día."
+      }
+    },
+    {
+      "id": "cb-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Como mucho pero tengo hambre.",
+      "wrongIndex": 2,
+      "answer": "porque",
+      "explain": {
+        "en": "Porque gives the cause; por eso and así que give the result: porque tengo hambre.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: porque tengo hambre."
+      },
+      "tr": {
+        "en": "I'm eating a lot because I'm hungry.",
+        "es": "Como mucho porque tengo hambre."
+      }
+    },
+    {
+      "id": "cb-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "El carro es viejo, porque es bueno.",
+      "wrongIndex": 4,
+      "answer": "pero",
+      "explain": {
+        "en": "Pero joins two contrasting ideas: viejo, pero bueno.",
+        "es": "Pero une dos ideas contrarias: viejo, pero bueno."
+      },
+      "tr": {
+        "en": "The car is old, but it's good.",
+        "es": "El carro es viejo, pero es bueno."
+      }
+    },
+    {
+      "id": "cb-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Luis e Ana son amigos.",
+      "wrongIndex": 1,
+      "answer": "y",
+      "explain": {
+        "en": "Y adds; before the sound i you use e: Luis y Ana.",
+        "es": "Y suma; delante del sonido i se usa e: Luis y Ana."
+      },
+      "tr": {
+        "en": "Luis and Ana are friends.",
+        "es": "Luis y Ana son amigos."
+      }
+    },
+    {
+      "id": "cb-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "y",
+        "o",
+        "pero"
+      ],
+      "es": "¿Quieres carne ___ pescado?",
+      "word": "o",
+      "answer": "o",
+      "tr": {
+        "en": "Do you want meat or fish?",
+        "es": "¿Quieres carne o pescado?"
+      },
+      "why": {
+        "en": "O gives two options; before the sound o you use u: carne o pescado.",
+        "es": "O da dos opciones; delante del sonido o se usa u: carne o pescado."
+      }
+    },
+    {
+      "id": "cb-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pero",
+        "porque",
+        "o"
+      ],
+      "es": "Tengo un perro, ___ no tengo gatos.",
+      "word": "pero",
+      "answer": "pero",
+      "tr": {
+        "en": "I have a dog, but I don't have any cats.",
+        "es": "Tengo un perro, pero no tengo gatos."
+      },
+      "why": {
+        "en": "Pero joins two contrasting ideas: tengo, pero no tengo.",
+        "es": "Pero une dos ideas contrarias: tengo, pero no tengo."
+      }
+    },
+    {
+      "id": "cb-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "porque",
+        "así que",
+        "pero"
+      ],
+      "es": "Hoy es domingo, ___ no trabajo.",
+      "word": "así que",
+      "answer": "así que",
+      "tr": {
+        "en": "Today is Sunday, so I'm not working.",
+        "es": "Hoy es domingo, así que no trabajo."
+      },
+      "why": {
+        "en": "Porque gives the cause; por eso and así que give the result: domingo, así que no trabajo.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: domingo, así que no trabajo."
+      }
+    },
+    {
+      "id": "cb-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "y",
+        "e",
+        "o"
+      ],
+      "es": "Voy al parque con mis padres ___ hijos.",
+      "word": "e",
+      "answer": "e",
+      "tr": {
+        "en": "I'm going to the park with my parents and children.",
+        "es": "Voy al parque con mis padres e hijos."
+      },
+      "why": {
+        "en": "Y adds; before the sound i you use e: e hijos.",
+        "es": "Y suma; delante del sonido i se usa e: e hijos."
+      }
+    },
+    {
+      "id": "cb-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "porque",
+        "pero",
+        "por eso"
+      ],
+      "es": "Bebo mucha agua ___ hace calor.",
+      "word": "porque",
+      "answer": "porque",
+      "tr": {
+        "en": "I drink a lot of water because it's hot.",
+        "es": "Bebo mucha agua porque hace calor."
+      },
+      "why": {
+        "en": "Porque gives the cause; por eso and así que give the result: porque hace calor.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: porque hace calor."
+      }
+    },
+    {
+      "id": "cb-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandfather and my grandmother live here.",
+        "es": "Mi abuelo y mi abuela viven aquí."
+      },
+      "es": "Mi abuelo y mi abuela viven aquí.",
+      "accept": [
+        "Aquí viven mi abuelo y mi abuela",
+        "Mi abuela y mi abuelo viven aquí",
+        "Aquí viven mi abuela y mi abuelo"
+      ]
+    },
+    {
+      "id": "cb-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm hungry because I don't eat anything.",
+        "es": "Tengo hambre porque no como nada."
+      },
+      "es": "Tengo hambre porque no como nada.",
+      "accept": [
+        "Porque no como nada tengo hambre"
+      ]
+    },
+    {
+      "id": "cb-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you want water or milk?",
+        "es": "¿Quieres agua o leche?"
+      },
+      "es": "¿Quieres agua o leche?",
+      "accept": [
+        "¿Quieres leche o agua?"
+      ]
+    },
+    {
+      "id": "cb-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It's cold, so I'm staying at home.",
+        "es": "Hace frío, así que me quedo en casa."
+      },
+      "es": "Hace frío, así que me quedo en casa."
+    },
+    {
+      "id": "cb-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The house is pretty, but very expensive.",
+        "es": "La casa es bonita, pero muy cara."
+      },
+      "es": "La casa es bonita, pero muy cara."
     }
   ]
 }

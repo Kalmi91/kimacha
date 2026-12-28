@@ -18,7 +18,7 @@ jest.mock('expo-router', () => ({
 }));
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { TextInput } from 'react-native';
+import { Keyboard, TextInput } from 'react-native';
 
 import { getDb } from '@/lib/database.web';
 import TableDeckScreen from '../[topic]';
@@ -32,6 +32,8 @@ describe('table-deck: a fresh input field for every cell', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     focusSpy.mockClear();
+    // the keyboard is up after the first try: on a slow machine the 450 ms retry could fall into the 250 ms wait below
+    jest.spyOn(Keyboard, 'isVisible').mockReturnValue(true);
     const db = getDb();
     await db.setOnboarding('en', 'es');
     await db.setGameProgress('grammar', 'ser-estar:tabledeck', 'progress', undefined as never).catch(() => {});

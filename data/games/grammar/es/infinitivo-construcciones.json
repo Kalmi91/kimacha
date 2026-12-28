@@ -1489,7 +1489,8 @@
       },
       "answer": "Cuando salí del metro, me perdí.",
       "accept": [
-        "Me perdí cuando salí del metro."
+        "Me perdí cuando salí del metro.",
+        "Cuando salía del metro, me perdí."
       ],
       "wordIds": [
         "199",
@@ -1571,6 +1572,12 @@
       "answers": [
         "discutir",
         "salir"
+      ],
+      "accept": [
+        [
+          "discutiendo"
+        ],
+        []
       ],
       "tr": {
         "en": "I heard the neighbours arguing and then I saw them run out.",
@@ -1686,6 +1693,12 @@
         "por",
         "robar"
       ],
+      "accept": [
+        [],
+        [
+          "haber robado"
+        ]
+      ],
       "tr": {
         "en": "They fired him for stealing in the shop.",
         "es": "Lo echaron por robar en la tienda. (robar)"
@@ -1800,6 +1813,9 @@
       "es": "Oí a mi hijo llorado en su cama.",
       "wrongIndex": 4,
       "answer": "llorar",
+      "accept": [
+        "llorando"
+      ],
       "explain": {
         "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: oí llorar.",
         "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: oí llorar."
@@ -2011,6 +2027,9 @@
       "es": "Me encanta oírte ___ en la ducha.",
       "word": "cantar",
       "answer": "cantar",
+      "accept": [
+        "cantando"
+      ],
       "tr": {
         "en": "I love hearing you sing in the shower.",
         "es": "Me encanta oírte cantar en la ducha."
@@ -2071,12 +2090,15 @@
         "conocer",
         "ayudar"
       ],
-      "es": "Me alegro de ___ por fin.",
+      "es": "¡Hola, Ana! Me alegro de ___ por fin.",
       "word": "conocer",
       "answer": "conocerte",
+      "accept": [
+        "conocerla"
+      ],
       "tr": {
-        "en": "I'm glad to meet you at last.",
-        "es": "Me alegro de conocerte por fin."
+        "en": "Hi, Ana! I'm glad to meet you at last.",
+        "es": "¡Hola, Ana! Me alegro de conocerte por fin."
       },
       "why": {
         "en": "If both actions belong to the same person, use the infinitive: me alegro de conocerte.",

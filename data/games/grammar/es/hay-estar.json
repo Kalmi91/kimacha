@@ -1517,6 +1517,460 @@
       "trial": true,
       "prompt": { "en": "Where is my book?", "es": "¿Dónde está mi libro?" },
       "es": "¿Dónde está mi libro?"
+    },
+    {
+      "id": "he-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The girl is on the beach.",
+        "es": "La niña está en la playa."
+      },
+      "answer": "Las niñas están en la playa.",
+      "wordIds": [
+        "2",
+        "4369"
+      ],
+      "why": {
+        "en": "Estar changes with the person: la niña está, las niñas están.",
+        "es": "Estar cambia con la persona: la niña está, las niñas están."
+      }
+    },
+    {
+      "id": "he-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "There is a chair in the kitchen.",
+        "es": "Hay una silla en la cocina."
+      },
+      "answer": "Hay unas sillas en la cocina.",
+      "accept": [
+        "Hay sillas en la cocina.",
+        "En la cocina hay unas sillas.",
+        "En la cocina hay sillas."
+      ],
+      "wordIds": [
+        "226",
+        "612"
+      ],
+      "why": {
+        "en": "Hay does not change in the plural: hay una silla, hay unas sillas.",
+        "es": "Hay no cambia en plural: hay una silla, hay unas sillas."
+      }
+    },
+    {
+      "id": "he-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The keys are on the table.",
+        "es": "Las llaves están en la mesa."
+      },
+      "answer": "La llave está en la mesa.",
+      "wordIds": [
+        "271",
+        "2"
+      ],
+      "why": {
+        "en": "Estar changes with the person: las llaves están, la llave está.",
+        "es": "Estar cambia con la persona: las llaves están, la llave está."
+      }
+    },
+    {
+      "id": "he-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "There is milk in the kitchen.",
+        "es": "Hay leche en la cocina."
+      },
+      "answer": "No hay leche en la cocina.",
+      "accept": [
+        "En la cocina no hay leche."
+      ],
+      "wordIds": [
+        "226"
+      ],
+      "why": {
+        "en": "Hay introduces something new, with un, una, numbers or no article: no hay leche.",
+        "es": "Hay presenta algo nuevo, con un, una, números o sin artículo: no hay leche."
+      }
+    },
+    {
+      "id": "he-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My dad is at home.",
+        "es": "Mi papá está en casa."
+      },
+      "answer": "Mi papá no está en casa.",
+      "accept": [
+        "No está en casa mi papá."
+      ],
+      "wordIds": [
+        "2"
+      ],
+      "why": {
+        "en": "Estar says where something we already know is: mi papá no está.",
+        "es": "Estar dice dónde está algo que ya conocemos: mi papá no está."
+      }
+    },
+    {
+      "id": "he-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En mi ciudad ___ dos hospitales. El hospital grande ___ cerca del parque.",
+      "answers": [
+        "hay",
+        "está"
+      ],
+      "tr": {
+        "en": "In my city there are two hospitals. The big hospital is near the park.",
+        "es": "En mi ciudad hay dos hospitales. El hospital grande está cerca del parque."
+      },
+      "why": {
+        "en": "Estar says where something we already know is: hay dos hospitales, el hospital está.",
+        "es": "Estar dice dónde está algo que ya conocemos: hay dos hospitales, el hospital está."
+      }
+    },
+    {
+      "id": "he-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Dónde ___ mis zapatos? En la sala no ___ zapatos.",
+      "answers": [
+        "están",
+        "hay"
+      ],
+      "tr": {
+        "en": "Where are my shoes? There are no shoes in the living room.",
+        "es": "¿Dónde están mis zapatos? En la sala no hay zapatos."
+      },
+      "why": {
+        "en": "Estar says where something we already know is: están mis zapatos, no hay zapatos.",
+        "es": "Estar dice dónde está algo que ya conocemos: están mis zapatos, no hay zapatos."
+      }
+    },
+    {
+      "id": "he-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En mi mochila ___ un libro y tres lápices. Mi teléfono no ___ en la mochila.",
+      "answers": [
+        "hay",
+        "está"
+      ],
+      "tr": {
+        "en": "In my backpack there is a book and three pencils. My phone isn't in the backpack.",
+        "es": "En mi mochila hay un libro y tres lápices. Mi teléfono no está en la mochila."
+      },
+      "why": {
+        "en": "Estar says where something we already know is: hay un libro, mi teléfono está.",
+        "es": "Estar dice dónde está algo que ya conocemos: hay un libro, mi teléfono está."
+      }
+    },
+    {
+      "id": "he-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy no ___ clase. Los estudiantes ___ en casa.",
+      "answers": [
+        "hay",
+        "están"
+      ],
+      "tr": {
+        "en": "There is no class today. The students are at home.",
+        "es": "Hoy no hay clase. Los estudiantes están en casa."
+      },
+      "why": {
+        "en": "Estar says where something we already know is: no hay clase, los estudiantes están.",
+        "es": "Estar dice dónde está algo que ya conocemos: no hay clase, los estudiantes están."
+      }
+    },
+    {
+      "id": "he-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ en la calle y no veo tu casa. ¿___ un parque cerca?",
+      "answers": [
+        "estoy",
+        "Hay"
+      ],
+      "tr": {
+        "en": "I'm in the street and I can't see your house. Is there a park nearby?",
+        "es": "Yo estoy en la calle y no veo tu casa. ¿Hay un parque cerca?"
+      },
+      "why": {
+        "en": "Estar says where something we already know is: yo estoy, hay un parque.",
+        "es": "Estar dice dónde está algo que ya conocemos: yo estoy, hay un parque."
+      }
+    },
+    {
+      "id": "he-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "En la mesa está un vaso de agua.",
+      "wrongIndex": 3,
+      "answer": "hay",
+      "explain": {
+        "en": "Hay introduces something new, with un, una, numbers or no article: hay un vaso.",
+        "es": "Hay presenta algo nuevo, con un, una, números o sin artículo: hay un vaso."
+      },
+      "tr": {
+        "en": "There is a glass of water on the table.",
+        "es": "En la mesa hay un vaso de agua."
+      }
+    },
+    {
+      "id": "he-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana hay en la escuela.",
+      "wrongIndex": 2,
+      "answer": "está",
+      "explain": {
+        "en": "Estar says where something we already know is: mi hermana está.",
+        "es": "Estar dice dónde está algo que ya conocemos: mi hermana está."
+      },
+      "tr": {
+        "en": "My sister is at school.",
+        "es": "Mi hermana está en la escuela."
+      }
+    },
+    {
+      "id": "he-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "En el jardín están tres gatos.",
+      "wrongIndex": 3,
+      "answer": "hay",
+      "explain": {
+        "en": "Hay introduces something new, with un, una, numbers or no article: hay tres gatos.",
+        "es": "Hay presenta algo nuevo, con un, una, números o sin artículo: hay tres gatos."
+      },
+      "tr": {
+        "en": "There are three cats in the garden.",
+        "es": "En el jardín hay tres gatos."
+      }
+    },
+    {
+      "id": "he-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Dónde hay tus hijos?",
+      "wrongIndex": 1,
+      "answer": "están",
+      "explain": {
+        "en": "Estar says where something we already know is: tus hijos están.",
+        "es": "Estar dice dónde está algo que ya conocemos: tus hijos están."
+      },
+      "tr": {
+        "en": "Where are your children?",
+        "es": "¿Dónde están tus hijos?"
+      }
+    },
+    {
+      "id": "he-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres está en el hospital.",
+      "wrongIndex": 2,
+      "answer": "están",
+      "explain": {
+        "en": "Estar changes with the person: mis padres están.",
+        "es": "Estar cambia con la persona: mis padres están."
+      },
+      "tr": {
+        "en": "My parents are at the hospital.",
+        "es": "Mis padres están en el hospital."
+      }
+    },
+    {
+      "id": "he-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hay",
+        "está",
+        "están"
+      ],
+      "es": "En la clase ___ diez sillas.",
+      "word": "hay",
+      "answer": "hay",
+      "tr": {
+        "en": "There are ten chairs in the classroom.",
+        "es": "En la clase hay diez sillas."
+      },
+      "why": {
+        "en": "Hay introduces something new, with un, una, numbers or no article: hay diez sillas.",
+        "es": "Hay presenta algo nuevo, con un, una, números o sin artículo: hay diez sillas."
+      }
+    },
+    {
+      "id": "he-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hay",
+        "está",
+        "están"
+      ],
+      "es": "Las flores ___ en la cocina.",
+      "word": "están",
+      "answer": "están",
+      "tr": {
+        "en": "The flowers are in the kitchen.",
+        "es": "Las flores están en la cocina."
+      },
+      "why": {
+        "en": "Estar says where something we already know is: las flores están.",
+        "es": "Estar dice dónde está algo que ya conocemos: las flores están."
+      }
+    },
+    {
+      "id": "he-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hay",
+        "está",
+        "están"
+      ],
+      "es": "El perro ___ en el jardín.",
+      "word": "está",
+      "answer": "está",
+      "tr": {
+        "en": "The dog is in the garden.",
+        "es": "El perro está en el jardín."
+      },
+      "why": {
+        "en": "Estar says where something we already know is: el perro está.",
+        "es": "Estar dice dónde está algo que ya conocemos: el perro está."
+      }
+    },
+    {
+      "id": "he-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hay",
+        "estamos",
+        "están"
+      ],
+      "es": "¿___ pan en la casa?",
+      "word": "hay",
+      "answer": "Hay",
+      "tr": {
+        "en": "Is there any bread in the house?",
+        "es": "¿Hay pan en la casa?"
+      },
+      "why": {
+        "en": "Hay introduces something new, with un, una, numbers or no article: hay pan.",
+        "es": "Hay presenta algo nuevo, con un, una, números o sin artículo: hay pan."
+      }
+    },
+    {
+      "id": "he-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hay",
+        "estás",
+        "están"
+      ],
+      "es": "Luis, ¿dónde ___?",
+      "word": "estás",
+      "answer": "estás",
+      "tr": {
+        "en": "Luis, where are you?",
+        "es": "Luis, ¿dónde estás?"
+      },
+      "why": {
+        "en": "Estar changes with the person: tú estás.",
+        "es": "Estar cambia con la persona: tú estás."
+      }
+    },
+    {
+      "id": "he-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is no water on the table.",
+        "es": "No hay agua en la mesa."
+      },
+      "es": "No hay agua en la mesa.",
+      "accept": [
+        "En la mesa no hay agua"
+      ]
+    },
+    {
+      "id": "he-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There are three shops in my street.",
+        "es": "En mi calle hay tres tiendas."
+      },
+      "es": "En mi calle hay tres tiendas.",
+      "accept": [
+        "Hay tres tiendas en mi calle"
+      ]
+    },
+    {
+      "id": "he-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mom is at the market.",
+        "es": "Mi mamá está en el mercado."
+      },
+      "es": "Mi mamá está en el mercado.",
+      "accept": [
+        "En el mercado está mi mamá"
+      ]
+    },
+    {
+      "id": "he-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How many books are there in the backpack?",
+        "es": "¿Cuántos libros hay en la mochila?"
+      },
+      "es": "¿Cuántos libros hay en la mochila?",
+      "accept": [
+        "¿En la mochila cuántos libros hay?"
+      ]
+    },
+    {
+      "id": "he-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are at the beach.",
+        "es": "Nosotros estamos en la playa."
+      },
+      "es": "Nosotros estamos en la playa.",
+      "accept": [
+        "En la playa estamos nosotros"
+      ]
     }
   ]
 }

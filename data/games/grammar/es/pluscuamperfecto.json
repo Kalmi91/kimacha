@@ -1538,14 +1538,14 @@
       "id": "plu-cloze-01",
       "kind": "opencloze",
       "trial": true,
-      "text": "Cuando ___ al cine, la película ya ___. (llegar; empezar)",
+      "text": "Cuando ___ al cine, la película ya ___. (llegar, nosotros; empezar)",
       "answers": [
         "llegamos",
         "había empezado"
       ],
       "tr": {
         "en": "When we got to the cinema, the film had already started.",
-        "es": "Cuando llegamos al cine, la película ya había empezado. (llegar; empezar)"
+        "es": "Cuando llegamos al cine, la película ya había empezado. (llegar, nosotros; empezar)"
       },
       "why": {
         "en": "What happened first goes in the past perfect, what came later in the preterite: había empezado, llegamos.",
@@ -1556,14 +1556,14 @@
       "id": "plu-cloze-02",
       "kind": "opencloze",
       "trial": true,
-      "text": "No ___ hambre porque ya ___. (tener; cenar, yo)",
+      "text": "Anoche no ___ hambre porque ya ___. (tener; cenar, yo)",
       "answers": [
         "tenía",
         "había cenado"
       ],
       "tr": {
-        "en": "I wasn't hungry because I had already had dinner.",
-        "es": "No tenía hambre porque ya había cenado. (tener; cenar, yo)"
+        "en": "I wasn't hungry last night because I had already had dinner.",
+        "es": "Anoche no tenía hambre porque ya había cenado. (tener; cenar, yo)"
       },
       "why": {
         "en": "What happened first goes in the past perfect, what came later in the preterite: había cenado.",
@@ -1574,14 +1574,20 @@
       "id": "plu-cloze-03",
       "kind": "opencloze",
       "trial": true,
-      "text": "Marta ___ triste porque ___ su gato. (estar; perder)",
+      "text": "Ayer Marta ___ triste porque ___ su gato. (estar; perder)",
       "answers": [
         "estaba",
         "había perdido"
       ],
+      "accept": [
+        [],
+        [
+          "perdió"
+        ]
+      ],
       "tr": {
-        "en": "Marta was sad because she had lost her cat.",
-        "es": "Marta estaba triste porque había perdido su gato. (estar; perder)"
+        "en": "Marta was sad yesterday because she had lost her cat.",
+        "es": "Ayer Marta estaba triste porque había perdido su gato. (estar; perder)"
       },
       "why": {
         "en": "What happened first goes in the past perfect, what came later in the preterite: había perdido.",
@@ -1610,14 +1616,14 @@
       "id": "plu-cloze-05",
       "kind": "opencloze",
       "trial": true,
-      "text": "Nunca ___ el mar hasta que ___ a esa playa. (ver; ir)",
+      "text": "Nunca ___ el mar hasta que ___ a esa playa. (ver; ir, nosotros)",
       "answers": [
         "habíamos visto",
         "fuimos"
       ],
       "tr": {
         "en": "We had never seen the sea until we went to that beach.",
-        "es": "Nunca habíamos visto el mar hasta que fuimos a esa playa. (ver; ir)"
+        "es": "Nunca habíamos visto el mar hasta que fuimos a esa playa. (ver; ir, nosotros)"
       },
       "why": {
         "en": "The participle is irregular: ver → visto.",
@@ -1632,6 +1638,12 @@
       "answers": [
         "dijo",
         "había comprado"
+      ],
+      "accept": [
+        [],
+        [
+          "compró"
+        ]
       ],
       "tr": {
         "en": "Luis told me he had bought a motorbike.",
@@ -1664,14 +1676,14 @@
       "id": "plu-cloze-08",
       "kind": "opencloze",
       "trial": true,
-      "text": "La calle ___ mojada porque ___. (estar; llover)",
+      "text": "Cuando salí, la calle ___ mojada porque ___. (estar; llover)",
       "answers": [
         "estaba",
         "había llovido"
       ],
       "tr": {
-        "en": "The street was wet because it had rained.",
-        "es": "La calle estaba mojada porque había llovido. (estar; llover)"
+        "en": "When I went out, the street was wet because it had rained.",
+        "es": "Cuando salí, la calle estaba mojada porque había llovido. (estar; llover)"
       },
       "why": {
         "en": "What happened first goes in the past perfect, what came later in the preterite: había llovido.",
@@ -1704,6 +1716,14 @@
       "answers": [
         "habían comido",
         "quisieron"
+      ],
+      "accept": [
+        [
+          "comieron"
+        ],
+        [
+          "querían"
+        ]
       ],
       "tr": {
         "en": "The children had eaten so much that they didn't want dessert.",
@@ -1753,6 +1773,9 @@
       "es": "Nosotros había salido antes de la lluvia.",
       "wrongIndex": 1,
       "answer": "habíamos",
+      "accept": [
+        "hemos"
+      ],
       "explain": {
         "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: nosotros habíamos salido.",
         "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: nosotros habíamos salido."
@@ -1883,12 +1906,12 @@
         "morir",
         "romper"
       ],
-      "es": "Carlos nunca me ___ la verdad.",
+      "es": "Hasta ese día, Carlos nunca me ___ la verdad.",
       "word": "decir",
       "answer": "había dicho",
       "tr": {
-        "en": "Carlos had never told me the truth.",
-        "es": "Carlos nunca me había dicho la verdad."
+        "en": "Until that day, Carlos had never told me the truth.",
+        "es": "Hasta ese día, Carlos nunca me había dicho la verdad."
       },
       "why": {
         "en": "The participle is irregular: decir → dicho.",
@@ -1928,6 +1951,9 @@
       "es": "Tuve que comprar otro vaso porque ___ el mío.",
       "word": "romper",
       "answer": "había roto",
+      "accept": [
+        "rompí"
+      ],
       "tr": {
         "en": "I had to buy another glass because I had broken mine.",
         "es": "Tuve que comprar otro vaso porque había roto el mío."
@@ -1949,6 +1975,9 @@
       "es": "Aprobé porque ___ mucho.",
       "word": "estudiar",
       "answer": "había estudiado",
+      "accept": [
+        "estudié"
+      ],
       "tr": {
         "en": "I passed because I had studied a lot.",
         "es": "Aprobé porque había estudiado mucho."
@@ -1970,6 +1999,9 @@
       "es": "Volvimos a casa porque ___ las entradas.",
       "word": "olvidar",
       "answer": "habíamos olvidado",
+      "accept": [
+        "olvidamos"
+      ],
       "tr": {
         "en": "We went back home because we had forgotten the tickets.",
         "es": "Volvimos a casa porque habíamos olvidado las entradas."
@@ -2054,6 +2086,9 @@
       "es": "Antes de casarse, mis padres se ___ en el trabajo.",
       "word": "conocer",
       "answer": "habían conocido",
+      "accept": [
+        "conocieron"
+      ],
       "tr": {
         "en": "Before getting married, my parents had met at work.",
         "es": "Antes de casarse, mis padres se habían conocido en el trabajo."
@@ -2075,6 +2110,9 @@
       "es": "No nos dejaron salir porque no ___ la cuenta.",
       "word": "pagar",
       "answer": "habíamos pagado",
+      "accept": [
+        "pagamos"
+      ],
       "tr": {
         "en": "They didn't let us leave because we hadn't paid the bill.",
         "es": "No nos dejaron salir porque no habíamos pagado la cuenta."
@@ -2127,7 +2165,9 @@
       },
       "es": "Cuando me desperté, mi novio se había ido.",
       "accept": [
-        "Mi novio se había ido cuando me desperté"
+        "Mi novio se había ido cuando me desperté",
+        "Cuando me desperté, se había ido mi novio",
+        "Se había ido mi novio cuando me desperté"
       ]
     },
     {

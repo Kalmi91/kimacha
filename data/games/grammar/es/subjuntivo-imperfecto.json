@@ -465,6 +465,13 @@
         "en": "I would go (ir, conditional)",
         "es": "iría (condicional de ir)"
       }
+    },
+    {
+      "word": "condujera",
+      "gloss": {
+        "en": "drove, would drive",
+        "es": "conducir, imperfecto de subjuntivo"
+      }
     }
   ],
   "items": [
@@ -1820,6 +1827,534 @@
         "es": "Ojalá pudiera viajar a Oaxaca."
       },
       "es": "Ojalá pudiera viajar a Oaxaca."
+    },
+    {
+      "id": "sp-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "I hope you win the prize.",
+        "es": "Espero que ganes el premio."
+      },
+      "answer": "Esperaba que ganaras el premio.",
+      "accept": [
+        "Esperaba que ganases el premio.",
+        "Yo esperaba que ganaras el premio.",
+        "Esperaba que tú ganaras el premio."
+      ],
+      "wordIds": [
+        "150",
+        "232",
+        "3680"
+      ],
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: esperaba que ganaras.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: esperaba que ganaras."
+      }
+    },
+    {
+      "id": "sp-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "I don't think it's true.",
+        "es": "No creo que sea verdad."
+      },
+      "answer": "No creía que fuera verdad.",
+      "accept": [
+        "No creía que fuese verdad.",
+        "Yo no creía que fuera verdad."
+      ],
+      "wordIds": [
+        "215",
+        "11"
+      ],
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: no creía que fuera.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: no creía que fuera."
+      }
+    },
+    {
+      "id": "sp-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "It's possible that there are people.",
+        "es": "Es posible que haya gente."
+      },
+      "answer": "Era posible que hubiera gente.",
+      "accept": [
+        "Era posible que hubiese gente."
+      ],
+      "wordIds": [
+        "409",
+        "105",
+        "11"
+      ],
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: era posible que hubiera.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: era posible que hubiera."
+      }
+    },
+    {
+      "id": "sp-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "We like it when you sing at home.",
+        "es": "Nos gusta que cantes en casa."
+      },
+      "answer": "Nos gustaba que cantaras en casa.",
+      "accept": [
+        "Nos gustaba que cantases en casa.",
+        "A nosotros nos gustaba que cantaras en casa.",
+        "Nos gustaba que tú cantaras en casa."
+      ],
+      "wordIds": [
+        "88",
+        "228",
+        "1194"
+      ],
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: nos gustaba que cantaras.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: nos gustaba que cantaras."
+      }
+    },
+    {
+      "id": "sp-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "My boss wants us to work on Saturday.",
+        "es": "Mi jefe quiere que trabajemos el sábado."
+      },
+      "answer": "Mi jefe quería que trabajáramos el sábado.",
+      "accept": [
+        "Mi jefe quería que trabajásemos el sábado.",
+        "Mi jefe quería que nosotros trabajáramos el sábado."
+      ],
+      "wordIds": [
+        "23",
+        "49"
+      ],
+      "why": {
+        "en": "With nosotros there is an accent: quería que trabajáramos.",
+        "es": "Con nosotros hay tilde: quería que trabajáramos."
+      }
+    },
+    {
+      "id": "sp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si yo ___ (vivir) cerca del mar, ___ (nadar) todos los días.",
+      "answers": [
+        "viviera",
+        "nadaría"
+      ],
+      "accept": [
+        [
+          "viviese"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If I lived near the sea, I would swim every day.",
+        "es": "Si yo viviera (vivir) cerca del mar, nadaría (nadar) todos los días."
+      },
+      "why": {
+        "en": "An unreal condition: si + imperfect subjunctive, result in the conditional: si viviera, nadaría.",
+        "es": "Una condición irreal: si + imperfecto de subjuntivo, resultado en condicional: si viviera, nadaría."
+      }
+    },
+    {
+      "id": "sp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El médico me recomendó que ___ (comer, yo) menos y que ___ (caminar, yo) más.",
+      "answers": [
+        "comiera",
+        "caminara"
+      ],
+      "accept": [
+        [
+          "comiese"
+        ],
+        [
+          "caminase"
+        ]
+      ],
+      "tr": {
+        "en": "The doctor recommended that I eat less and walk more.",
+        "es": "El médico me recomendó que comiera (comer, yo) menos y que caminara (caminar, yo) más."
+      },
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: me recomendó que comiera.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: me recomendó que comiera."
+      }
+    },
+    {
+      "id": "sp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis padres no querían que mi hermano ___ (conducir) de noche ni que ___ (volver) tarde.",
+      "answers": [
+        "condujera",
+        "volviera"
+      ],
+      "accept": [
+        [
+          "condujese"
+        ],
+        [
+          "volviese"
+        ]
+      ],
+      "tr": {
+        "en": "My parents didn't want my brother to drive at night or come back late.",
+        "es": "Mis padres no querían que mi hermano condujera (conducir) de noche ni que volviera (volver) tarde."
+      },
+      "why": {
+        "en": "It is formed from the ellos form of the preterite, without ron: condujeron → condujera, volvieron → volviera.",
+        "es": "Se forma con la forma ellos del indefinido, sin ron: condujeron → condujera, volvieron → volviera."
+      }
+    },
+    {
+      "id": "sp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me trata como si yo ___ (ser) un niño y como si no ___ (entender, yo) nada.",
+      "answers": [
+        "fuera",
+        "entendiera"
+      ],
+      "accept": [
+        [
+          "fuese"
+        ],
+        [
+          "entendiese"
+        ]
+      ],
+      "tr": {
+        "en": "He treats me as if I were a child and as if I didn't understand anything.",
+        "es": "Me trata como si yo fuera (ser) un niño y como si no entendiera (entender, yo) nada."
+      },
+      "why": {
+        "en": "Como si always takes this tense or the past perfect subjunctive: como si fuera, como si no entendiera.",
+        "es": "Como si lleva siempre este tiempo o el pluscuamperfecto: como si fuera, como si no entendiera."
+      }
+    },
+    {
+      "id": "sp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me gustaría que mis hijos ___ (aprender) idiomas y que ___ (conocer) otros países.",
+      "answers": [
+        "aprendieran",
+        "conocieran"
+      ],
+      "accept": [
+        [
+          "aprendiesen"
+        ],
+        [
+          "conociesen"
+        ]
+      ],
+      "tr": {
+        "en": "I would like my children to learn languages and get to know other countries.",
+        "es": "Me gustaría que mis hijos aprendieran (aprender) idiomas y que conocieran (conocer) otros países."
+      },
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: me gustaría que aprendieran.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: me gustaría que aprendieran."
+      }
+    },
+    {
+      "id": "sp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quería que tú me llames ayer.",
+      "wrongIndex": 4,
+      "answer": "llamaras",
+      "accept": [
+        "llamases"
+      ],
+      "explain": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: quería que me llamaras.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: quería que me llamaras."
+      },
+      "tr": {
+        "en": "I wanted you to call me yesterday.",
+        "es": "Quería que tú me llamaras ayer."
+      }
+    },
+    {
+      "id": "sp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si tendría tiempo, leería más.",
+      "wrongIndex": 1,
+      "answer": "tuviera",
+      "accept": [
+        "tuviese"
+      ],
+      "explain": {
+        "en": "An unreal condition: si + imperfect subjunctive, result in the conditional: si tuviera, leería.",
+        "es": "Una condición irreal: si + imperfecto de subjuntivo, resultado en condicional: si tuviera, leería."
+      },
+      "tr": {
+        "en": "If I had time, I would read more.",
+        "es": "Si tuviera tiempo, leería más."
+      }
+    },
+    {
+      "id": "sp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me trata como si soy su enemigo.",
+      "wrongIndex": 4,
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "explain": {
+        "en": "Como si always takes this tense or the past perfect subjunctive: como si fuera.",
+        "es": "Como si lleva siempre este tiempo o el pluscuamperfecto: como si fuera."
+      },
+      "tr": {
+        "en": "He treats me as if I were his enemy.",
+        "es": "Me trata como si fuera su enemigo."
+      }
+    },
+    {
+      "id": "sp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "No pensaba que ellos vienen tan pronto.",
+      "wrongIndex": 4,
+      "answer": "vinieran",
+      "accept": [
+        "viniesen"
+      ],
+      "explain": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: no pensaba que vinieran.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: no pensaba que vinieran."
+      },
+      "tr": {
+        "en": "I didn't think they would come so soon.",
+        "es": "No pensaba que ellos vinieran tan pronto."
+      }
+    },
+    {
+      "id": "sp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi abuela nos pidió que hablaramos más alto.",
+      "wrongIndex": 5,
+      "answer": "habláramos",
+      "accept": [
+        "hablásemos"
+      ],
+      "explain": {
+        "en": "With nosotros there is an accent: habláramos.",
+        "es": "Con nosotros hay tilde: habláramos."
+      },
+      "tr": {
+        "en": "My grandmother asked us to speak louder.",
+        "es": "Mi abuela nos pidió que habláramos más alto."
+      }
+    },
+    {
+      "id": "sp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poner",
+        "vivir",
+        "comer"
+      ],
+      "es": "Mi mamá me dijo que ___ la mesa.",
+      "word": "poner",
+      "answer": "pusiera",
+      "accept": [
+        "pusiese"
+      ],
+      "tr": {
+        "en": "My mom told me to set the table.",
+        "es": "Mi mamá me dijo que pusiera la mesa."
+      },
+      "why": {
+        "en": "It is formed from the ellos form of the preterite, without ron: pusieron → pusiera.",
+        "es": "Se forma con la forma ellos del indefinido, sin ron: pusieron → pusiera."
+      }
+    },
+    {
+      "id": "sp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "comer",
+        "abrir"
+      ],
+      "es": "Ojalá yo ___ bailar como tú.",
+      "word": "saber",
+      "answer": "supiera",
+      "accept": [
+        "supiese"
+      ],
+      "tr": {
+        "en": "I wish I could dance like you.",
+        "es": "Ojalá yo supiera bailar como tú."
+      },
+      "why": {
+        "en": "Ojalá with this tense speaks about something difficult or impossible: ojalá supiera.",
+        "es": "Ojalá con este tiempo habla de algo difícil o imposible: ojalá supiera."
+      }
+    },
+    {
+      "id": "sp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dormir",
+        "ser",
+        "abrir"
+      ],
+      "es": "El bebé lloraba como si no ___ nunca.",
+      "word": "dormir",
+      "answer": "durmiera",
+      "accept": [
+        "durmiese"
+      ],
+      "tr": {
+        "en": "The baby was crying as if it never slept.",
+        "es": "El bebé lloraba como si no durmiera nunca."
+      },
+      "why": {
+        "en": "Como si always takes this tense or the past perfect subjunctive: como si no durmiera.",
+        "es": "Como si lleva siempre este tiempo o el pluscuamperfecto: como si no durmiera."
+      }
+    },
+    {
+      "id": "sp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "haber",
+        "ser",
+        "ir"
+      ],
+      "es": "Si ___ un parque aquí, los niños jugarían más.",
+      "word": "haber",
+      "answer": "hubiera",
+      "accept": [
+        "hubiese"
+      ],
+      "tr": {
+        "en": "If there were a park here, the children would play more.",
+        "es": "Si hubiera un parque aquí, los niños jugarían más."
+      },
+      "why": {
+        "en": "An unreal condition: si + imperfect subjunctive, result in the conditional: si hubiera, jugarían.",
+        "es": "Una condición irreal: si + imperfecto de subjuntivo, resultado en condicional: si hubiera, jugarían."
+      }
+    },
+    {
+      "id": "sp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "estar",
+        "ser",
+        "ver"
+      ],
+      "es": "Sería mejor que tú ___ aquí con nosotros.",
+      "word": "estar",
+      "answer": "estuvieras",
+      "accept": [
+        "estuvieses"
+      ],
+      "tr": {
+        "en": "It would be better if you were here with us.",
+        "es": "Sería mejor que tú estuvieras aquí con nosotros."
+      },
+      "why": {
+        "en": "If the first verb is in the past or conditional, the second is in the imperfect subjunctive: sería mejor que estuvieras.",
+        "es": "Si el primer verbo está en pasado o en condicional, el segundo va en imperfecto de subjuntivo: sería mejor que estuvieras."
+      }
+    },
+    {
+      "id": "sp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish we had more holidays.",
+        "es": "Ojalá tuviéramos más vacaciones."
+      },
+      "es": "Ojalá tuviéramos más vacaciones."
+    },
+    {
+      "id": "sp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If I could, I would go with you.",
+        "es": "Si pudiera, me iría contigo."
+      },
+      "es": "Si pudiera, me iría contigo.",
+      "accept": [
+        "Me iría contigo si pudiera"
+      ]
+    },
+    {
+      "id": "sp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody expected it to rain so much.",
+        "es": "Nadie esperaba que lloviera tanto."
+      },
+      "es": "Nadie esperaba que lloviera tanto."
+    },
+    {
+      "id": "sp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I asked them not to make noise.",
+        "es": "Les pedí que no hicieran ruido."
+      },
+      "es": "Les pedí que no hicieran ruido."
+    },
+    {
+      "id": "sp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It was necessary for someone to say it.",
+        "es": "Era necesario que alguien lo dijera."
+      },
+      "es": "Era necesario que alguien lo dijera.",
+      "accept": [
+        "Que alguien lo dijera era necesario"
+      ]
     }
   ]
 }

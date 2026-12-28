@@ -9,16 +9,16 @@ const serEstar = lessonFor('es', 'ser-estar') as LessonV2;
 const negacion = lessonFor('es', 'negacion') as LessonV2;
 
 describe('new task kinds in the two trial lessons', () => {
-  it('ser-estar: no error spotting, dictation 5, word order 5 (E132)', () => {
+  it('ser-estar: no error spotting, dictation 5, word order 10', () => {
     const c = grammarKindCounts(serEstar);
     expect(c.spot).toBe(0);
     expect(c.dictation).toBe(5);
-    expect(c.order).toBe(5);
+    expect(c.order).toBe(10);
   });
 
-  it('negacion: word order 5 + error spotting 5, no dictation', () => {
+  it('negacion: word order 10 + error spotting 5, no dictation', () => {
     const c = grammarKindCounts(negacion);
-    expect(c.order).toBe(5);
+    expect(c.order).toBe(10);
     expect(c.spot).toBe(5);
     expect(c.dictation).toBe(0);
   });
@@ -26,7 +26,7 @@ describe('new task kinds in the two trial lessons', () => {
   it('every new item is marked trial, and the old lessons outside A1 have no new kind', () => {
     for (const lesson of [serEstar, negacion]) {
       const fresh = lesson.items.filter((i) => ['spot', 'order', 'dictation'].includes(i.kind ?? ''));
-      expect(fresh.length).toBe(10); // ser-estar: dictation 5 + order 5 (E132); negacion: order 5 + spot 5
+      expect(fresh.length).toBe(15); // ser-estar: dictation 5 + order 10; negacion: order 10 + spot 5
       expect(fresh.every((i) => isTrialItem(i))).toBe(true);
     }
     const others = ['perfecto']; // (the A1 topics get word order from E132 on; por-para got its task kinds with the A2 content)

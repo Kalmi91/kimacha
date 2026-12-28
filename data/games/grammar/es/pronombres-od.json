@@ -543,6 +543,20 @@
         "en": "car",
         "es": "el carro (el coche)"
       }
+    },
+    {
+      "word": "escucho",
+      "gloss": {
+        "en": "I listen",
+        "es": "oigo con atención"
+      }
+    },
+    {
+      "word": "mensaje",
+      "gloss": {
+        "en": "message",
+        "es": "texto corto en el teléfono"
+      }
     }
   ],
   "items": [
@@ -1510,6 +1524,468 @@
       "trial": true,
       "prompt": { "en": "They help us a lot.", "es": "Ellos nos ayudan mucho." },
       "es": "Ellos nos ayudan mucho."
+    },
+    {
+      "id": "od-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I buy the bread.",
+        "es": "Compro el pan."
+      },
+      "answer": "Lo compro.",
+      "accept": [
+        "Yo lo compro."
+      ],
+      "wordIds": [
+        "144"
+      ],
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: el pan → lo.",
+        "es": "El pronombre toma el género y el número de la palabra: el pan → lo."
+      }
+    },
+    {
+      "id": "od-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I read the letter.",
+        "es": "Leo la carta."
+      },
+      "answer": "La leo.",
+      "accept": [
+        "Yo la leo."
+      ],
+      "wordIds": [
+        "145"
+      ],
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: la carta → la.",
+        "es": "El pronombre toma el género y el número de la palabra: la carta → la."
+      }
+    },
+    {
+      "id": "od-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "We open the windows.",
+        "es": "Abrimos las ventanas."
+      },
+      "answer": "Las abrimos.",
+      "accept": [
+        "Nosotros las abrimos."
+      ],
+      "wordIds": [
+        "147",
+        "270"
+      ],
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: las ventanas → las.",
+        "es": "El pronombre toma el género y el número de la palabra: las ventanas → las."
+      }
+    },
+    {
+      "id": "od-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "My brother sells the books.",
+        "es": "Mi hermano vende los libros."
+      },
+      "answer": "Mi hermano los vende.",
+      "accept": [
+        "Los vende mi hermano.",
+        "Los vende.",
+        "Él los vende."
+      ],
+      "wordIds": [
+        "238",
+        "124"
+      ],
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: los libros → los.",
+        "es": "El pronombre toma el género y el número de la palabra: los libros → los."
+      }
+    },
+    {
+      "id": "od-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I'm buying them today.",
+        "es": "Los compro hoy."
+      },
+      "answer": "No los compro hoy.",
+      "accept": [
+        "Yo no los compro hoy.",
+        "Hoy no los compro."
+      ],
+      "wordIds": [
+        "144",
+        "52"
+      ],
+      "why": {
+        "en": "The pronoun goes before the conjugated verb, and no goes before the pronoun: no los compro.",
+        "es": "El pronombre va delante del verbo conjugado, y no va delante del pronombre: no los compro."
+      }
+    },
+    {
+      "id": "od-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿La camisa? ___ compro hoy. ¿Los zapatos? ___ compro mañana.",
+      "answers": [
+        "La",
+        "Los"
+      ],
+      "tr": {
+        "en": "The shirt? I'm buying it today. The shoes? I'm buying them tomorrow.",
+        "es": "¿La camisa? La compro hoy. ¿Los zapatos? Los compro mañana."
+      },
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: la camisa → la, los zapatos → los.",
+        "es": "El pronombre toma el género y el número de la palabra: la camisa → la, los zapatos → los."
+      }
+    },
+    {
+      "id": "od-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana es mi amiga: ___ veo hoy. Luis es mi amigo: ___ veo mañana.",
+      "answers": [
+        "la",
+        "lo"
+      ],
+      "tr": {
+        "en": "Ana is my friend: I'm seeing her today. Luis is my friend: I'm seeing him tomorrow.",
+        "es": "Ana es mi amiga: la veo hoy. Luis es mi amigo: lo veo mañana."
+      },
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: Ana → la, Luis → lo.",
+        "es": "El pronombre toma el género y el número de la palabra: Ana → la, Luis → lo."
+      }
+    },
+    {
+      "id": "od-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Las cartas? Mi mamá ___ escribe. ¿El libro? Mi papá ___ lee.",
+      "answers": [
+        "las",
+        "lo"
+      ],
+      "tr": {
+        "en": "The letters? My mom writes them. The book? My dad reads it.",
+        "es": "¿Las cartas? Mi mamá las escribe. ¿El libro? Mi papá lo lee."
+      },
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: las cartas → las, el libro → lo.",
+        "es": "El pronombre toma el género y el número de la palabra: las cartas → las, el libro → lo."
+      }
+    },
+    {
+      "id": "od-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo te ayudo y tú ___ ayudas. Ellos nos ayudan y nosotros ___ ayudamos.",
+      "answers": [
+        "me",
+        "los"
+      ],
+      "tr": {
+        "en": "I help you and you help me. They help us and we help them.",
+        "es": "Yo te ayudo y tú me ayudas. Ellos nos ayudan y nosotros los ayudamos."
+      },
+      "why": {
+        "en": "Each person has its own pronoun: yo → me, ellos → los.",
+        "es": "A cada persona, su pronombre: yo → me, ellos → los."
+      }
+    },
+    {
+      "id": "od-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿El agua? No ___ bebo. ¿El café? Sí, ___ bebo.",
+      "answers": [
+        "la",
+        "lo"
+      ],
+      "tr": {
+        "en": "The water? I don't drink it. The coffee? Yes, I drink it.",
+        "es": "¿El agua? No la bebo. ¿El café? Sí, lo bebo."
+      },
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: el agua es femenina → la, el café → lo.",
+        "es": "El pronombre toma el género y el número de la palabra: el agua es femenina → la, el café → lo."
+      }
+    },
+    {
+      "id": "od-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿El pan? La compro en la tienda.",
+      "wrongIndex": 2,
+      "answer": "Lo",
+      "explain": {
+        "en": "The pronoun takes the gender and number of the word: el pan → lo.",
+        "es": "El pronombre toma el género y el número de la palabra: el pan → lo."
+      },
+      "tr": {
+        "en": "The bread? I buy it at the shop.",
+        "es": "¿El pan? Lo compro en la tienda."
+      }
+    },
+    {
+      "id": "od-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Las flores? Los vende mi tía.",
+      "wrongIndex": 2,
+      "answer": "Las",
+      "explain": {
+        "en": "The pronoun takes the gender and number of the word: las flores → las.",
+        "es": "El pronombre toma el género y el número de la palabra: las flores → las."
+      },
+      "tr": {
+        "en": "The flowers? My aunt sells them.",
+        "es": "¿Las flores? Las vende mi tía."
+      }
+    },
+    {
+      "id": "od-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Pedro y Juan? Sí, lo conozco.",
+      "wrongIndex": 4,
+      "answer": "los",
+      "explain": {
+        "en": "The pronoun takes the gender and number of the word: Pedro y Juan → los.",
+        "es": "El pronombre toma el género y el número de la palabra: Pedro y Juan → los."
+      },
+      "tr": {
+        "en": "Pedro and Juan? Yes, I know them.",
+        "es": "¿Pedro y Juan? Sí, los conozco."
+      }
+    },
+    {
+      "id": "od-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tú me llamas y yo me escucho.",
+      "wrongIndex": 5,
+      "answer": "te",
+      "explain": {
+        "en": "Each person has its own pronoun: a ti → te.",
+        "es": "A cada persona, su pronombre: a ti → te."
+      },
+      "tr": {
+        "en": "You call me and I listen to you.",
+        "es": "Tú me llamas y yo te escucho."
+      }
+    },
+    {
+      "id": "od-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿La casa? Mis papás la vende.",
+      "wrongIndex": 5,
+      "answer": "venden",
+      "explain": {
+        "en": "The verb goes with the person who does the action: mis papás venden.",
+        "es": "El verbo va con la persona que hace la acción: mis papás venden."
+      },
+      "tr": {
+        "en": "The house? My parents are selling it.",
+        "es": "¿La casa? Mis papás la venden."
+      }
+    },
+    {
+      "id": "od-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "los"
+      ],
+      "es": "¿La puerta? Yo ___ abro.",
+      "word": "la",
+      "answer": "la",
+      "tr": {
+        "en": "The door? I'll open it.",
+        "es": "¿La puerta? Yo la abro."
+      },
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: la puerta → la.",
+        "es": "El pronombre toma el género y el número de la palabra: la puerta → la."
+      }
+    },
+    {
+      "id": "od-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "los",
+        "las"
+      ],
+      "es": "¿Los tacos? Ana ___ come.",
+      "word": "los",
+      "answer": "los",
+      "tr": {
+        "en": "The tacos? Ana eats them.",
+        "es": "¿Los tacos? Ana los come."
+      },
+      "why": {
+        "en": "The pronoun takes the gender and number of the word: los tacos → los.",
+        "es": "El pronombre toma el género y el número de la palabra: los tacos → los."
+      }
+    },
+    {
+      "id": "od-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "nos"
+      ],
+      "es": "A mi hermana y a mí mi abuela ___ quiere mucho.",
+      "word": "nos",
+      "answer": "nos",
+      "tr": {
+        "en": "My grandmother loves my sister and me very much.",
+        "es": "A mi hermana y a mí mi abuela nos quiere mucho."
+      },
+      "why": {
+        "en": "Each person has its own pronoun: a mi hermana y a mí → nos.",
+        "es": "A cada persona, su pronombre: a mi hermana y a mí → nos."
+      }
+    },
+    {
+      "id": "od-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comprar",
+        "vivir",
+        "correr"
+      ],
+      "es": "¿Los libros? Ustedes los ___ hoy.",
+      "word": "comprar",
+      "answer": "compran",
+      "tr": {
+        "en": "The books? You are buying them today.",
+        "es": "¿Los libros? Ustedes los compran hoy."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action: ustedes compran.",
+        "es": "El verbo va con la persona que hace la acción: ustedes compran."
+      }
+    },
+    {
+      "id": "od-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "escribir",
+        "vivir",
+        "beber"
+      ],
+      "es": "¿El mensaje? Yo lo ___ ahora.",
+      "word": "escribir",
+      "answer": "escribo",
+      "tr": {
+        "en": "The message? I'm writing it now.",
+        "es": "¿El mensaje? Yo lo escribo ahora."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action: yo escribo.",
+        "es": "El verbo va con la persona que hace la acción: yo escribo."
+      }
+    },
+    {
+      "id": "od-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mom is calling her today.",
+        "es": "Mi mamá la llama hoy."
+      },
+      "es": "Mi mamá la llama hoy.",
+      "accept": [
+        "Hoy la llama mi mamá",
+        "La llama hoy mi mamá",
+        "Hoy mi mamá la llama",
+        "Mi mamá hoy la llama"
+      ]
+    },
+    {
+      "id": "od-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Where do you buy them?",
+        "es": "¿Dónde los compras?"
+      },
+      "es": "¿Dónde los compras?"
+    },
+    {
+      "id": "od-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We sell them here.",
+        "es": "Nosotros las vendemos aquí."
+      },
+      "es": "Nosotros las vendemos aquí.",
+      "accept": [
+        "Aquí las vendemos nosotros",
+        "Aquí nosotros las vendemos",
+        "Nosotros aquí las vendemos",
+        "Las vendemos aquí nosotros",
+        "Las vendemos nosotros aquí"
+      ]
+    },
+    {
+      "id": "od-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The coffee? I want it with milk.",
+        "es": "¿El café? Lo quiero con leche."
+      },
+      "es": "¿El café? Lo quiero con leche."
+    },
+    {
+      "id": "od-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She doesn't know you well.",
+        "es": "Ella no te conoce bien."
+      },
+      "es": "Ella no te conoce bien.",
+      "accept": [
+        "No te conoce bien ella"
+      ]
     }
   ]
 }

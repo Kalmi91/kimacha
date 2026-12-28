@@ -364,6 +364,62 @@
         "en": "Puebla (a Mexican city)",
         "es": "Puebla (ciudad de México)"
       }
+    },
+    {
+      "word": "radio",
+      "gloss": {
+        "en": "radio",
+        "es": "aparato para oír música y noticias"
+      }
+    },
+    {
+      "word": "universidad",
+      "gloss": {
+        "en": "university",
+        "es": "escuela para adultos después de la secundaria"
+      }
+    },
+    {
+      "word": "poco",
+      "gloss": {
+        "en": "little, not much",
+        "es": "lo contrario de mucho"
+      }
+    },
+    {
+      "word": "señores",
+      "gloss": {
+        "en": "gentlemen, men",
+        "es": "plural de señor"
+      }
+    },
+    {
+      "word": "fiestas",
+      "gloss": {
+        "en": "parties",
+        "es": "plural de fiesta"
+      }
+    },
+    {
+      "word": "escuchar",
+      "gloss": {
+        "en": "to listen",
+        "es": "oír con atención"
+      }
+    },
+    {
+      "word": "escuchamos",
+      "gloss": {
+        "en": "we listen",
+        "es": "nosotros, del verbo escuchar"
+      }
+    },
+    {
+      "word": "cuarto",
+      "gloss": {
+        "en": "room",
+        "es": "habitación de una casa"
+      }
     }
   ],
   "items": [
@@ -1420,6 +1476,463 @@
       "trial": true,
       "prompt": { "en": "My grandparents write letters.", "es": "Mis abuelos escriben cartas." },
       "es": "Mis abuelos escriben cartas."
+    },
+    {
+      "id": "pr-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "My friend lives here.",
+        "es": "Mi amigo vive aquí."
+      },
+      "answer": "Mis amigos viven aquí.",
+      "accept": [
+        "Aquí viven mis amigos."
+      ],
+      "wordIds": [
+        "48",
+        "9",
+        "40"
+      ],
+      "why": {
+        "en": "With two or more people the verb is plural: mi amigo vive, mis amigos viven.",
+        "es": "Con dos o más personas el verbo va en plural: mi amigo vive, mis amigos viven."
+      }
+    },
+    {
+      "id": "pr-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I work at home.",
+        "es": "Trabajo en casa."
+      },
+      "answer": "Trabajamos en casa.",
+      "accept": [
+        "Nosotros trabajamos en casa."
+      ],
+      "wordIds": [
+        "49"
+      ],
+      "why": {
+        "en": "With two or more people the verb is plural: trabajo, trabajamos.",
+        "es": "Con dos o más personas el verbo va en plural: trabajo, trabajamos."
+      }
+    },
+    {
+      "id": "pr-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The girls sing a song.",
+        "es": "Las niñas cantan una canción."
+      },
+      "answer": "La niña canta una canción.",
+      "wordIds": [
+        "4369",
+        "228"
+      ],
+      "why": {
+        "en": "The ending of the verb shows the person: las niñas cantan, la niña canta.",
+        "es": "La terminación del verbo dice la persona: las niñas cantan, la niña canta."
+      }
+    },
+    {
+      "id": "pr-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We drink coffee with milk.",
+        "es": "Bebemos café con leche."
+      },
+      "answer": "Bebo café con leche.",
+      "accept": [
+        "Yo bebo café con leche."
+      ],
+      "wordIds": [
+        "29"
+      ],
+      "why": {
+        "en": "The ending of the verb shows the person: bebemos, bebo.",
+        "es": "La terminación del verbo dice la persona: bebemos, bebo."
+      }
+    },
+    {
+      "id": "pr-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My father eats meat.",
+        "es": "Mi padre come carne."
+      },
+      "answer": "Mi padre no come carne.",
+      "wordIds": [
+        "25"
+      ],
+      "why": {
+        "en": "No goes before the verb and the verb does not change: come, no come.",
+        "es": "No va delante del verbo y el verbo no cambia: come, no come."
+      }
+    },
+    {
+      "id": "pr-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hermana ___ (estudiar) en la universidad y mis padres ___ (trabajar) en una tienda.",
+      "answers": [
+        "estudia",
+        "trabajan"
+      ],
+      "tr": {
+        "en": "My sister studies at university and my parents work in a shop.",
+        "es": "Mi hermana estudia (estudiar) en la universidad y mis padres trabajan (trabajar) en una tienda."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: ella estudia, ellos trabajan.",
+        "es": "La terminación del verbo dice la persona: ella estudia, ellos trabajan."
+      }
+    },
+    {
+      "id": "pr-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Dónde ___ (vivir, tú)? Yo ___ (vivir) cerca del parque.",
+      "answers": [
+        "vives",
+        "vivo"
+      ],
+      "tr": {
+        "en": "Where do you live? I live near the park.",
+        "es": "¿Dónde vives (vivir, tú)? Yo vivo (vivir) cerca del parque."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: tú vives, yo vivo.",
+        "es": "La terminación del verbo dice la persona: tú vives, yo vivo."
+      }
+    },
+    {
+      "id": "pr-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los sábados mi papá ___ (cocinar) y nosotros ___ (comer) juntos.",
+      "answers": [
+        "cocina",
+        "comemos"
+      ],
+      "tr": {
+        "en": "On Saturdays my dad cooks and we eat together.",
+        "es": "Los sábados mi papá cocina (cocinar) y nosotros comemos (comer) juntos."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: él cocina, nosotros comemos.",
+        "es": "La terminación del verbo dice la persona: él cocina, nosotros comemos."
+      }
+    },
+    {
+      "id": "pr-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ustedes ___ (leer) mucho, pero yo ___ (leer) poco.",
+      "answers": [
+        "leen",
+        "leo"
+      ],
+      "tr": {
+        "en": "You read a lot, but I read little.",
+        "es": "Ustedes leen (leer) mucho, pero yo leo (leer) poco."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: ustedes leen, yo leo.",
+        "es": "La terminación del verbo dice la persona: ustedes leen, yo leo."
+      }
+    },
+    {
+      "id": "pr-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi amigo y yo ___ (caminar) al trabajo y ___ (hablar) mucho.",
+      "answers": [
+        "caminamos",
+        "hablamos"
+      ],
+      "tr": {
+        "en": "My friend and I walk to work and talk a lot.",
+        "es": "Mi amigo y yo caminamos (caminar) al trabajo y hablamos (hablar) mucho."
+      },
+      "why": {
+        "en": "With two or more people the verb is plural: mi amigo y yo = nosotros.",
+        "es": "Con dos o más personas el verbo va en plural: mi amigo y yo = nosotros."
+      }
+    },
+    {
+      "id": "pr-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo come una manzana.",
+      "wrongIndex": 1,
+      "answer": "como",
+      "explain": {
+        "en": "The ending of the verb shows the person: yo como.",
+        "es": "La terminación del verbo dice la persona: yo como."
+      },
+      "tr": {
+        "en": "I'm eating an apple.",
+        "es": "Yo como una manzana."
+      }
+    },
+    {
+      "id": "pr-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tú trabaja mucho.",
+      "wrongIndex": 1,
+      "answer": "trabajas",
+      "explain": {
+        "en": "The ending of the verb shows the person: tú trabajas.",
+        "es": "La terminación del verbo dice la persona: tú trabajas."
+      },
+      "tr": {
+        "en": "You work a lot.",
+        "es": "Tú trabajas mucho."
+      }
+    },
+    {
+      "id": "pr-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ana y Luis vive en una casa pequeña.",
+      "wrongIndex": 3,
+      "answer": "viven",
+      "explain": {
+        "en": "With two or more people the verb is plural: Ana y Luis viven.",
+        "es": "Con dos o más personas el verbo va en plural: Ana y Luis viven."
+      },
+      "tr": {
+        "en": "Ana and Luis live in a small house.",
+        "es": "Ana y Luis viven en una casa pequeña."
+      }
+    },
+    {
+      "id": "pr-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros hablan por teléfono.",
+      "wrongIndex": 1,
+      "answer": "hablamos",
+      "explain": {
+        "en": "The ending of the verb shows the person: nosotros hablamos.",
+        "es": "La terminación del verbo dice la persona: nosotros hablamos."
+      },
+      "tr": {
+        "en": "We are talking on the phone.",
+        "es": "Nosotros hablamos por teléfono."
+      }
+    },
+    {
+      "id": "pr-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Usted cantas muy bien.",
+      "wrongIndex": 1,
+      "answer": "canta",
+      "explain": {
+        "en": "The ending of the verb shows the person: usted canta.",
+        "es": "La terminación del verbo dice la persona: usted canta."
+      },
+      "tr": {
+        "en": "You sing very well.",
+        "es": "Usted canta muy bien."
+      }
+    },
+    {
+      "id": "pr-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comprar",
+        "vivir",
+        "beber"
+      ],
+      "es": "Mi mamá ___ pan en el mercado.",
+      "word": "comprar",
+      "answer": "compra",
+      "tr": {
+        "en": "My mom buys bread at the market.",
+        "es": "Mi mamá compra pan en el mercado."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: mi mamá compra.",
+        "es": "La terminación del verbo dice la persona: mi mamá compra."
+      }
+    },
+    {
+      "id": "pr-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "leer",
+        "vender",
+        "caminar"
+      ],
+      "es": "Esos señores ___ frutas en la calle.",
+      "word": "vender",
+      "answer": "venden",
+      "tr": {
+        "en": "Those men sell fruit in the street.",
+        "es": "Esos señores venden frutas en la calle."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: esos señores venden.",
+        "es": "La terminación del verbo dice la persona: esos señores venden."
+      }
+    },
+    {
+      "id": "pr-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bailar",
+        "comer",
+        "abrir"
+      ],
+      "es": "¿Tú ___ en las fiestas?",
+      "word": "bailar",
+      "answer": "bailas",
+      "tr": {
+        "en": "Do you dance at parties?",
+        "es": "¿Tú bailas en las fiestas?"
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: tú bailas.",
+        "es": "La terminación del verbo dice la persona: tú bailas."
+      }
+    },
+    {
+      "id": "pr-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "aprender",
+        "vivir",
+        "comprar"
+      ],
+      "es": "Yo ___ español en la escuela.",
+      "word": "aprender",
+      "answer": "aprendo",
+      "tr": {
+        "en": "I'm learning Spanish at school.",
+        "es": "Yo aprendo español en la escuela."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: yo aprendo.",
+        "es": "La terminación del verbo dice la persona: yo aprendo."
+      }
+    },
+    {
+      "id": "pr-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "escuchar",
+        "beber",
+        "leer"
+      ],
+      "es": "Nosotros ___ música en la radio.",
+      "word": "escuchar",
+      "answer": "escuchamos",
+      "tr": {
+        "en": "We listen to music on the radio.",
+        "es": "Nosotros escuchamos música en la radio."
+      },
+      "why": {
+        "en": "The ending of the verb shows the person: nosotros escuchamos.",
+        "es": "La terminación del verbo dice la persona: nosotros escuchamos."
+      }
+    },
+    {
+      "id": "pr-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My parents live in Mexico.",
+        "es": "Mis padres viven en México."
+      },
+      "es": "Mis padres viven en México.",
+      "accept": [
+        "En México viven mis padres"
+      ]
+    },
+    {
+      "id": "pr-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What time do you eat?",
+        "es": "¿A qué hora comes?"
+      },
+      "es": "¿A qué hora comes?",
+      "accept": [
+        "¿Comes a qué hora?"
+      ]
+    },
+    {
+      "id": "pr-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't work on Sundays.",
+        "es": "No trabajo los domingos."
+      },
+      "es": "No trabajo los domingos.",
+      "accept": [
+        "Los domingos no trabajo"
+      ]
+    },
+    {
+      "id": "pr-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brother studies in his room.",
+        "es": "Mi hermano estudia en su cuarto."
+      },
+      "es": "Mi hermano estudia en su cuarto.",
+      "accept": [
+        "Estudia en su cuarto mi hermano",
+        "En su cuarto estudia mi hermano"
+      ]
+    },
+    {
+      "id": "pr-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you speak Spanish at home?",
+        "es": "¿Ustedes hablan español en casa?"
+      },
+      "es": "¿Ustedes hablan español en casa?",
+      "accept": [
+        "¿Hablan ustedes español en casa?",
+        "¿En casa hablan ustedes español?",
+        "¿En casa ustedes hablan español?",
+        "¿Hablan español ustedes en casa?",
+        "¿Hablan español en casa ustedes?"
+      ]
     }
   ]
 }

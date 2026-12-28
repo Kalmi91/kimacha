@@ -296,7 +296,21 @@
     { "word": "detrás", "gloss": { "en": "behind", "es": "en la parte de atrás" } },
     { "word": "delante", "gloss": { "en": "in front of", "es": "en la parte de adelante" } },
     { "word": "enfrente", "gloss": { "en": "across from, opposite", "es": "en el lado opuesto" } },
-    { "word": "cruzar", "gloss": { "en": "to cross, to go to the other side", "es": "pasar de un lado al otro" } }
+    { "word": "cruzar", "gloss": { "en": "to cross, to go to the other side", "es": "pasar de un lado al otro" } },
+    {
+      "word": "río",
+      "gloss": {
+        "en": "river",
+        "es": "agua que va hasta el mar"
+      }
+    },
+    {
+      "word": "avión",
+      "gloss": {
+        "en": "plane",
+        "es": "vuela con muchas personas"
+      }
+    }
   ],
   "items": [
     {
@@ -1446,6 +1460,467 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "ld-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The book is under the chair.",
+        "es": "El libro está debajo de la silla."
+      },
+      "answer": "Los libros están debajo de la silla.",
+      "accept": [
+        "Los libros están debajo de las sillas."
+      ],
+      "wordIds": [
+        "2",
+        "660",
+        "124"
+      ],
+      "why": {
+        "en": "The verb goes with the thing: los libros están.",
+        "es": "El verbo va con la cosa: los libros están."
+      }
+    },
+    {
+      "id": "ld-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The shop is near the park.",
+        "es": "La tienda está cerca del parque."
+      },
+      "answer": "Las tiendas están cerca del parque.",
+      "accept": [
+        "Las tiendas están cerca de los parques."
+      ],
+      "wordIds": [
+        "2",
+        "119"
+      ],
+      "why": {
+        "en": "The verb goes with the thing: las tiendas están.",
+        "es": "El verbo va con la cosa: las tiendas están."
+      }
+    },
+    {
+      "id": "ld-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "The bank is far from here.",
+        "es": "El banco está lejos de aquí."
+      },
+      "answer": "El banco no está lejos de aquí.",
+      "accept": [
+        "No está lejos de aquí el banco."
+      ],
+      "wordIds": [
+        "2",
+        "9"
+      ],
+      "why": {
+        "en": "These place words take de: no está lejos de aquí.",
+        "es": "Estas palabras de lugar llevan de: no está lejos de aquí."
+      }
+    },
+    {
+      "id": "ld-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The cats are behind the door.",
+        "es": "Los gatos están detrás de la puerta."
+      },
+      "answer": "El gato está detrás de la puerta.",
+      "wordIds": [
+        "113",
+        "2"
+      ],
+      "why": {
+        "en": "The verb goes with the thing: el gato está.",
+        "es": "El verbo va con la cosa: el gato está."
+      }
+    },
+    {
+      "id": "ld-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "There is a pharmacy in this street.",
+        "es": "Hay una farmacia en esta calle."
+      },
+      "answer": "No hay una farmacia en esta calle.",
+      "accept": [
+        "No hay farmacia en esta calle.",
+        "No hay ninguna farmacia en esta calle.",
+        "En esta calle no hay una farmacia.",
+        "En esta calle no hay farmacia.",
+        "En esta calle no hay ninguna farmacia."
+      ],
+      "wordIds": [
+        "2"
+      ],
+      "why": {
+        "en": "Hay introduces something new; estar says where something known is: no hay farmacia.",
+        "es": "Hay presenta algo nuevo; estar dice dónde está algo conocido: no hay farmacia."
+      }
+    },
+    {
+      "id": "ld-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi casa está cerca ___ mercado y lejos ___ la playa.",
+      "answers": [
+        "del",
+        "de"
+      ],
+      "tr": {
+        "en": "My house is near the market and far from the beach.",
+        "es": "Mi casa está cerca del mercado y lejos de la playa."
+      },
+      "why": {
+        "en": "De + el = del: cerca del mercado, lejos de la playa.",
+        "es": "De + el = del: cerca del mercado, lejos de la playa."
+      }
+    },
+    {
+      "id": "ld-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En la calle ___ un restaurante. El restaurante ___ enfrente del cine.",
+      "answers": [
+        "hay",
+        "está"
+      ],
+      "tr": {
+        "en": "There is a restaurant in the street. The restaurant is opposite the cinema.",
+        "es": "En la calle hay un restaurante. El restaurante está enfrente del cine."
+      },
+      "why": {
+        "en": "Hay introduces something new; estar says where something known is: hay un restaurante, el restaurante está.",
+        "es": "Hay presenta algo nuevo; estar dice dónde está algo conocido: hay un restaurante, el restaurante está."
+      }
+    },
+    {
+      "id": "ld-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La silla está ___ la derecha de la mesa y la ventana está a la izquierda ___ la puerta.",
+      "answers": [
+        "a",
+        "de"
+      ],
+      "tr": {
+        "en": "The chair is to the right of the table and the window is to the left of the door.",
+        "es": "La silla está a la derecha de la mesa y la ventana está a la izquierda de la puerta."
+      },
+      "why": {
+        "en": "Direction goes with a: a la derecha de, a la izquierda de.",
+        "es": "La dirección va con a: a la derecha de, a la izquierda de."
+      }
+    },
+    {
+      "id": "ld-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La escuela está al lado ___ hospital. El parque está entre la escuela ___ el río.",
+      "answers": [
+        "del",
+        "y"
+      ],
+      "tr": {
+        "en": "The school is next to the hospital. The park is between the school and the river.",
+        "es": "La escuela está al lado del hospital. El parque está entre la escuela y el río."
+      },
+      "why": {
+        "en": "De + el = del: al lado del hospital, entre la escuela y el río.",
+        "es": "De + el = del: al lado del hospital, entre la escuela y el río."
+      }
+    },
+    {
+      "id": "ld-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los zapatos ___ debajo de la cama y la camisa ___ encima de la cama.",
+      "answers": [
+        "están",
+        "está"
+      ],
+      "tr": {
+        "en": "The shoes are under the bed and the shirt is on the bed.",
+        "es": "Los zapatos están debajo de la cama y la camisa está encima de la cama."
+      },
+      "why": {
+        "en": "The verb goes with the thing: los zapatos están, la camisa está.",
+        "es": "El verbo va con la cosa: los zapatos están, la camisa está."
+      }
+    },
+    {
+      "id": "ld-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "El cine está al lado de al escuela.",
+      "wrongIndex": 6,
+      "answer": "la",
+      "explain": {
+        "en": "These place words take de: al lado de la escuela.",
+        "es": "Estas palabras de lugar llevan de: al lado de la escuela."
+      },
+      "tr": {
+        "en": "The cinema is next to the school.",
+        "es": "El cine está al lado de la escuela."
+      }
+    },
+    {
+      "id": "ld-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi carro está enfrente de banco.",
+      "wrongIndex": 4,
+      "answer": "del",
+      "explain": {
+        "en": "De + el = del: enfrente del banco.",
+        "es": "De + el = del: enfrente del banco."
+      },
+      "tr": {
+        "en": "My car is opposite the bank.",
+        "es": "Mi carro está enfrente del banco."
+      }
+    },
+    {
+      "id": "ld-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "El perro duerme encima a la cama.",
+      "wrongIndex": 4,
+      "answer": "de",
+      "explain": {
+        "en": "These place words take de: encima de la cama.",
+        "es": "Estas palabras de lugar llevan de: encima de la cama."
+      },
+      "tr": {
+        "en": "The dog sleeps on the bed.",
+        "es": "El perro duerme encima de la cama."
+      }
+    },
+    {
+      "id": "ld-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Dónde hay el hotel?",
+      "wrongIndex": 1,
+      "answer": "está",
+      "explain": {
+        "en": "Hay introduces something new; estar says where something known is: dónde está el hotel.",
+        "es": "Hay presenta algo nuevo; estar dice dónde está algo conocido: dónde está el hotel."
+      },
+      "tr": {
+        "en": "Where is the hotel?",
+        "es": "¿Dónde está el hotel?"
+      }
+    },
+    {
+      "id": "ld-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis libros está detrás de la silla.",
+      "wrongIndex": 2,
+      "answer": "están",
+      "explain": {
+        "en": "The verb goes with the thing: mis libros están.",
+        "es": "El verbo va con la cosa: mis libros están."
+      },
+      "tr": {
+        "en": "My books are behind the chair.",
+        "es": "Mis libros están detrás de la silla."
+      }
+    },
+    {
+      "id": "ld-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cerca",
+        "lejos",
+        "entre"
+      ],
+      "es": "Mi trabajo está muy ___: voy en avión.",
+      "word": "lejos",
+      "answer": "lejos",
+      "tr": {
+        "en": "My work is very far away: I go by plane.",
+        "es": "Mi trabajo está muy lejos: voy en avión."
+      },
+      "why": {
+        "en": "They are opposites: cerca y lejos.",
+        "es": "Son palabras contrarias: cerca y lejos."
+      }
+    },
+    {
+      "id": "ld-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "entre",
+        "encima",
+        "cerca"
+      ],
+      "es": "Mi casa está ___ el parque y la escuela.",
+      "word": "entre",
+      "answer": "entre",
+      "tr": {
+        "en": "My house is between the park and the school.",
+        "es": "Mi casa está entre el parque y la escuela."
+      },
+      "why": {
+        "en": "They are opposites: entre una cosa y otra.",
+        "es": "Son palabras contrarias: entre una cosa y otra."
+      }
+    },
+    {
+      "id": "ld-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "del",
+        "de la",
+        "de los"
+      ],
+      "es": "La escuela está detrás ___ mercado.",
+      "word": "del",
+      "answer": "del",
+      "tr": {
+        "en": "The school is behind the market.",
+        "es": "La escuela está detrás del mercado."
+      },
+      "why": {
+        "en": "De + el = del: detrás del mercado.",
+        "es": "De + el = del: detrás del mercado."
+      }
+    },
+    {
+      "id": "ld-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "derecha",
+        "encima",
+        "cerca"
+      ],
+      "es": "La puerta no está a la izquierda, está a la ___.",
+      "word": "derecha",
+      "answer": "derecha",
+      "tr": {
+        "en": "The door isn't on the left, it's on the right.",
+        "es": "La puerta no está a la izquierda, está a la derecha."
+      },
+      "why": {
+        "en": "They are opposites: izquierda y derecha.",
+        "es": "Son palabras contrarias: izquierda y derecha."
+      }
+    },
+    {
+      "id": "ld-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "está",
+        "están",
+        "hay"
+      ],
+      "es": "Las llaves ___ encima de la mesa.",
+      "word": "están",
+      "answer": "están",
+      "tr": {
+        "en": "The keys are on the table.",
+        "es": "Las llaves están encima de la mesa."
+      },
+      "why": {
+        "en": "The verb goes with the thing: las llaves están.",
+        "es": "El verbo va con la cosa: las llaves están."
+      }
+    },
+    {
+      "id": "ld-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My house is near the park.",
+        "es": "Mi casa está cerca del parque."
+      },
+      "es": "Mi casa está cerca del parque.",
+      "accept": [
+        "Está cerca del parque mi casa"
+      ]
+    },
+    {
+      "id": "ld-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The cat is on the bed.",
+        "es": "El gato está encima de la cama."
+      },
+      "es": "El gato está encima de la cama.",
+      "accept": [
+        "Encima de la cama está el gato"
+      ]
+    },
+    {
+      "id": "ld-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The bank is on the left.",
+        "es": "El banco está a la izquierda."
+      },
+      "es": "El banco está a la izquierda.",
+      "accept": [
+        "A la izquierda está el banco"
+      ]
+    },
+    {
+      "id": "ld-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Is there a hotel near here?",
+        "es": "¿Hay un hotel cerca de aquí?"
+      },
+      "es": "¿Hay un hotel cerca de aquí?",
+      "accept": [
+        "¿Cerca de aquí hay un hotel?"
+      ]
+    },
+    {
+      "id": "ld-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Ana is behind the door.",
+        "es": "Ana está detrás de la puerta."
+      },
+      "es": "Ana está detrás de la puerta.",
+      "accept": [
+        "Detrás de la puerta está Ana"
+      ]
     }
   ]
 }
