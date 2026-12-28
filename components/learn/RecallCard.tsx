@@ -11,6 +11,7 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
+import { rowText } from '@/components/learn/wordCardParts';
 import DockedAction from '@/components/learn/DockedAction';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
@@ -109,6 +110,6 @@ const styles = StyleSheet.create({
   source: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginBottom: 8 },
   sourceExample: { textAlign: 'center', marginTop: 12 },
   revealBlock: { marginTop: 16, alignItems: 'center', gap: 8 },
-  word: { fontSize: 36, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
-  example: { fontSize: 18, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  word: { ...rowText.centered, fontSize: 36, fontWeight: '700', textAlign: 'center' },
+  example: { ...rowText.centered, fontSize: 18, lineHeight: 26, textAlign: 'center' },
 });

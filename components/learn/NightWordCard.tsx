@@ -12,7 +12,7 @@ import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
-import { wordSpeakers } from '@/components/learn/wordCardParts';
+import { rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
@@ -121,9 +121,9 @@ const styles = StyleSheet.create({
   meaning: { fontSize: 22, lineHeight: 30 },
   badge: { alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 3, fontSize: 15, fontWeight: '600', overflow: 'hidden' },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  word: { fontWeight: '600', flexShrink: 1 },
+  word: { ...rowText.wide, fontWeight: '600' },
   exampleBlock: { marginTop: 6, gap: 2 },
   exampleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  example: { fontSize: 18, lineHeight: 26, fontWeight: '600', flexShrink: 1 },
+  example: { ...rowText.wide, fontSize: 18, lineHeight: 26, fontWeight: '600' },
   exampleTr: { fontSize: 16, lineHeight: 22 },
 });

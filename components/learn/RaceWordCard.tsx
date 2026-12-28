@@ -15,7 +15,7 @@ import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
 import PlainWordArt from '@/components/learn/PlainWordArt';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { ownWordArtFor } from '@/data/wordArt';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   tag: { alignSelf: 'flex-start', paddingVertical: 2, paddingHorizontal: 16 },
   tagText: { fontSize: 16, lineHeight: 20, fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  word: { flexShrink: 1 },
+  word: rowText.wide,
   meaning: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
   example: { flex: 1, fontSize: 20, lineHeight: 26, paddingTop: 6 },
   exampleTr: { fontSize: 18, lineHeight: 24, paddingRight: CORNER },
