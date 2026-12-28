@@ -72,11 +72,18 @@ function ingBases(word: string): string[] {
 const thirdPerson = (verb: string): string =>
   /[^aeiou]y$/.test(verb) ? `${verb.slice(0, -1)}ies` : /(s|x|z|ch|sh|o)$/.test(verb) ? `${verb}es` : `${verb}s`;
 
+// When something happens may open or close the sentence: "Today I'm working" = "I'm working today".
+const DAYS_EN = 'mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekends?|the weekend';
+const EN_WHEN = `(?:today|tonight|now|right now|tomorrow|yesterday|sometimes|usually|soon|every (?:day|morning|evening|night|week|month|year|summer|winter|weekend|\\w+day)|in the (?:morning|afternoon|evening|summer|winter|spring|fall|autumn)|in (?:january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring|fall|autumn)|at (?:night|noon|home|work|school)|on (?:${DAYS_EN})|(?:next|last|this) (?:week|month|year|summer|winter|weekend|\\w+day|morning|evening|afternoon))`;
+const EN_WHEN_FIRST = new RegExp(`^(${EN_WHEN}) (.+ .+)$`);
+
 /** The sentence and, when it is progressive, its simple form(s): Spanish "como" is both "I eat" and "I'm eating". */
 function englishForms(sentence: string): Set<string> {
   const base = canonicalEnglish(sentence);
   const forms = new Set([base]);
   const add = (text: string) => forms.add(text.replace(/\s+/g, ' ').trim());
+  const when = EN_WHEN_FIRST.exec(base);
+  if (when) return new Set([base, ...englishForms(`${when[2]} ${when[1]}`)]);
   // "i like eating" = "i like to eat"
   const liking = /^(.*\b(?:like|likes|love|loves|hate|hates)) (\w{2,}ing)\b(.*)$/.exec(base);
   if (liking && !/^(?:thing|nothing|something|everything|morning|evening|building|king)$/.test(liking[2])) for (const v of ingBases(liking[2])) add(`${liking[1]} to ${v}${liking[3]}`);
@@ -108,6 +115,9 @@ const ES_SAME: readonly (readonly string[])[] = [
   ['feliz', 'contento', 'contenta'], ['bebo', 'tomo'], ['bebe', 'toma'], ['beber', 'tomar'], ['profesor', 'maestro'], ['profesora', 'maestra'], ['médico', 'doctor'],
   ['televisión', 'tele'], ['supermercado', 'súper'], ['manejar', 'conducir'], ['mamá', 'madre'], ['papá', 'padre'], ['nunca', 'jamás'], ['habitación', 'recámara'], ['rápido', 'rápidamente'],
   ['estudio', 'aprendo'], ['quiero', 'deseo'], ['allí', 'allá', 'ahí'], ['aquí', 'acá'], ['responde', 'contesta'], ['esposa', 'mujer'], ['esposo', 'marido'], ['ducho', 'baño'],
+  ['hermoso', 'bonito', 'lindo'], ['hermosa', 'bonita', 'linda'], ['rico', 'delicioso', 'sabroso', 'bueno'], ['rica', 'deliciosa', 'sabrosa', 'buena'], ['cuarto', 'dormitorio'], ['lentes', 'anteojos'], ['boleto', 'billete'],
+  ['jugo', 'zumo'], ['papa', 'patata'], ['papas', 'patatas'], ['refrigerador', 'refri', 'frigorífico'], ['alberca', 'piscina'], ['departamento', 'apartamento', 'piso'], ['playera', 'camiseta'], ['chamarra', 'chaqueta'],
+  ['pluma', 'lapicera'], ['tina', 'bañera'], ['durazno', 'melocotón'], ['enojado', 'enfadado'], ['enojada', 'enfadada'], ['suéter', 'jersey'], ['tenis', 'zapatillas'], ['mesero', 'camarero'], ['mesera', 'camarera'], ['pantalón', 'pantalones'],
 ];
 const ES_GENDER: readonly (readonly [string, string])[] = [
   ['amigo', 'amiga'], ['primo', 'prima'], ['vecino', 'vecina'], ['maestro', 'maestra'], ['profesor', 'profesora'], ['gato', 'gata'], ['perro', 'perra'], ['un', 'una'], ['novio', 'novia'], ['jefe', 'jefa'],
@@ -117,6 +127,7 @@ const PRONOUNS: Record<string, readonly string[]> = {
   i: ['yo'], "i'm": ['yo'], we: ['nosotros', 'nosotras'], "we're": ['nosotros', 'nosotras'], you: ['tú'], "you're": ['tú'],
   he: ['él'], "he's": ['él'], she: ['ella'], "she's": ['ella'], they: ['ellos', 'ellas'], "they're": ['ellos', 'ellas'],
 };
+const ES_WHEN = /^((?:hoy|mañana|ayer|ahora|esta (?:noche|mañana|tarde|semana)|este (?:año|mes|fin de semana)|a veces|todos los (?:días|años|meses|domingos)|todas las (?:mañanas|noches|semanas)|(?:en|por) la (?:mañana|tarde|noche)|en (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|primavera|otoño|casa)|los? (?:lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|fines? de semana)|la (?:semana|noche) (?:pasada|que viene|próxima)|el (?:año|mes) (?:pasado|que viene|próximo)|al mediodía|pronto)) (.+ .+|\S+)$/;
 const MOVABLE = ['hoy', 'ahora', 'mañana', 'ahorita', 'aquí', 'también', 'siempre'];
 // Words that may stand before a verb with no subject of its own ("Hoy no estoy cansado").
 const NO_SUBJECT = new Set(['no', 'hoy', 'ya', 'sí', 'hola', 'gracias', 'ahora', 'ahorita', 'pero', 'también', 'yo', 'tú']);
@@ -175,6 +186,18 @@ function spanishForms(sentence: string, prompt: string): string[] {
       }
     });
   }
+  // "Por la mañana trabajo" = "Trabajo por la mañana"
+  if (!sentence.includes('?')) {
+    grow((words) => {
+      const text = words.join(' ');
+      const first = ES_WHEN.exec(text);
+      if (first) add(`${first[2]} ${first[1]}`.split(' '));
+      for (let at = 1; at < words.length; at++) {
+        const last = ES_WHEN.exec([...words.slice(at), ...words.slice(0, at)].join(' '));
+        if (last && last[1] === words.slice(at).join(' ')) add([...words.slice(at), ...words.slice(0, at)]);
+      }
+    });
+  }
   grow((words) => {
     for (const same of ES_SAME) {
       words.forEach((w, at) => {
@@ -197,10 +220,57 @@ function spanishForms(sentence: string, prompt: string): string[] {
 
 // ---- Hungarian ----
 
+// Hungarian word order is free between the parts of a sentence, not inside them. The data puts PART between the parts that may
+// change places ("A kulcs ~ az asztalon ~ van."): every order of them is right.
+const PART = ' ~ ';
+const FIRST_VERB = /^(?:van|vannak|volt|voltak|lesz|lesznek)$/i;
+
+/** The sentence as it is shown. */
+export const shownHungarian = (text: string): string => text.split(PART).join(' ');
+
+/** The same sentence with "egy" where its translation has an article: "Levelet ~ írok" = "Egy levelet ~ írok", "Ez jó hír" = "Ez egy jó hír". */
+export function withArticle(text: string, translation: string): string[] {
+  if (!/(?:^|[^\p{L}])(?:an?|una?)(?= )/iu.test(translation) || /(?:^| )egy(?: |$)/i.test(text)) return [text];
+  const lower = (part: string) => (/^(?:Péter|Anna|Budapest|Mexikó|Magyar)/.test(part) ? part : part.charAt(0).toLowerCase() + part.slice(1));
+  const end = /[.!?]+$/.exec(text)?.[0] ?? '';
+  const parts = text.slice(0, text.length - end.length).split(PART);
+  const out = [text];
+  if (/^Ez [^ ]+ [^ ]+$/.test(parts.join(' ')) && !/^Ez (?:az?|nem|is|csak|itt|már) /.test(text)) out.push(text.replace(/^Ez (?:~ )?/, 'Ez egy '));
+  else if (parts.length === 1 && /^[¿¡]?(?:An?|Una?) /.test(translation) && !/^az? /i.test(text)) out.push(`Egy ${lower(text)}`);
+  parts.forEach((part, i) => {
+    // the object: "levelet", "piros cipőt"
+    if (parts.length > 1 && /[aáeéoöőuűiíú]t$/.test(part) && !/^(?:az?|ezt|azt|sok|kevés|néhány|két|három|négy|öt|hat|hét|tíz|húsz|minden|mit|fél|(?:szeret|fizet|vezet|siet|nevet|mutat|ugat|hallgat|beszélget|simogat|látogat|ültet)$|.*(?:ott|ett|ött)$) ?/i.test(part)) {
+      out.push(parts.map((other, k) => (k === i ? `${i === 0 ? 'Egy' : 'egy'} ${i === 0 ? lower(part) : part}` : other)).join(PART) + end);
+    }
+  });
+  return out;
+}
+
+/** Every right order of a sentence of the data, the shown one first. */
+export function hungarianOrders(text: string): string[] {
+  const end = /[.!?]+$/.exec(text)?.[0] ?? '';
+  const parts = text.slice(0, text.length - end.length).split(PART);
+  if (parts.length === 1) return [text];
+  const orders = (left: string[]): string[][] => (left.length < 2 ? [left] : left.flatMap((part, i) => orders(left.filter((_, k) => k !== i)).map((rest) => [part, ...rest])));
+  // "Van egy kulcs az asztalon" is right, "Van a kulcs az asztalon" is not.
+  const verbMayOpen = FIRST_VERB.test(parts[0]) || parts.some((part) => /^(?:egy|két|sok|kevés|néhány) /i.test(part));
+  const right = orders(parts).filter((order) => verbMayOpen || !FIRST_VERB.test(order[0]));
+  return right.map((order) => `${order.join(' ')}${end}`);
+}
+
 const HU_SAME: readonly (readonly string[])[] = [
   ['anya', 'anyu', 'anyuka'], ['apa', 'apu', 'apuka'], ['szia', 'helló'], ['köszönöm', 'köszi'], ['otthon', 'itthon'], ['bicikli', 'kerékpár'], ['biciklivel', 'kerékpárral'],
   ['megint', 'újra', 'ismét'], ['iszom', 'iszok'], ['eszem', 'eszek'], ['alszom', 'alszok'], ['dolgozom', 'dolgozok'],
+  ['nagymama', 'nagyi', 'nagymamám', 'nagyanyám'], ['nagyapám', 'nagypapám', 'nagypapa'], ['gyerek', 'gyermek'], ['gyerekek', 'gyermekek'], ['tévé', 'televízió'], ['tévét', 'televíziót'],
+  ['hűtő', 'hűtőszekrény'], ['hűtőben', 'hűtőszekrényben'], ['hűtőbe', 'hűtőszekrénybe'], ['bolt', 'üzlet'], ['boltban', 'üzletben'], ['boltba', 'üzletbe'], ['krumpli', 'burgonya'], ['krumplit', 'burgonyát'],
+  ...['', 't', 'm', 'd', 'nk', 'ja', 'mat', 'ban', 'ba', 'ból', 'val', 'hoz', 'k'].map((end) => [`autó${end}`, `kocsi${end}`]),
 ];
+// English and Spanish do not tell the elder from the younger one unless they say so ("My sister" is "a nővérem" and "a húgom").
+const HU_SIBLINGS: readonly (readonly [RegExp, readonly (readonly string[])[]])[] = [
+  [/\bsisters?\b/, [['nővérem', 'húgom'], ['nővéred', 'húgod'], ['nővére', 'húga'], ['nővéremmel', 'húgommal'], ['nővéremnek', 'húgomnak'], ['nővéremet', 'húgomat']]],
+  [/\bbrothers?\b/, [['bátyám', 'öcsém', 'fivérem'], ['bátyád', 'öcséd', 'fivéred'], ['bátyja', 'öccse', 'fivére'], ['bátyámmal', 'öcsémmel', 'fivéremmel'], ['bátyámnak', 'öcsémnek', 'fivéremnek'], ['bátyámat', 'öcsémet', 'fivéremet']]],
+];
+const HU_WISH: readonly (readonly string[])[] = [['kérek', 'szeretnék'], ['kérünk', 'szeretnénk'], ['kérsz', 'szeretnél']];
 // The person of the English sentence and the Hungarian pronoun that may stand in front ("Kávét kérek." = "Én kávét kérek.").
 const HU_PRONOUNS: Record<string, string> = { i: 'én', you: 'te', we: 'mi', they: 'ők', he: 'ő', she: 'ő' };
 
@@ -211,6 +281,11 @@ function hungarianForms(sentence: string, english: string): string[] {
   const grow = (step: (words: string[]) => void) => [...forms.values()].forEach(step);
   const [, person = ''] = /^(?:(?:do|are|can|where do|where are|what do|what are) )?(i|you|we|they|he|she)\b/.exec(english.toLowerCase()) ?? [];
   const pronoun = HU_PRONOUNS[person];
+  const prompt = english.toLowerCase();
+  const same = [...HU_SAME];
+  if (!/\b(?:older|elder|big|younger|little|baby)\b/.test(prompt)) for (const [word, siblings] of HU_SIBLINGS) if (word.test(prompt)) same.push(...siblings);
+  // "I'd like a coffee" is asked for with both verbs; "I'd like to sleep" only with szeretnék
+  if (/\b(?:i'd like|we'd like|would you like|do you want)\b/.test(prompt) && !start.some((w) => /ni$/.test(w))) same.push(...HU_WISH);
   // The verb's ending says who it is: én, te, mi and ti may stay out ("Ő orvos." without its pronoun is no sentence).
   if (/^(én|te|mi|ti)$/.test(start[0]) && start.length > 2 && start[1] !== 'is') add(start.slice(1));
   else if (pronoun && !start.includes(pronoun)) add([pronoun, ...start]);
@@ -218,9 +293,13 @@ function hungarianForms(sentence: string, english: string): string[] {
     const at = words.indexOf('kicsi');
     // "kis" stands only in front of its noun
     if (at >= 0 && words[at + 1] && !/^(az?|ez|de|és)$/.test(words[at + 1])) add(words.map((w, i) => (i === at ? 'kis' : w)));
-    for (const same of HU_SAME) {
+    // "Írok egy levelet" = "Írok levelet"
+    if (/\ban? /.test(prompt)) words.forEach((w, i) => w === 'egy' && words.length > 2 && add(words.filter((_, j) => j !== i)));
+  });
+  grow((words) => {
+    for (const group of same) {
       words.forEach((w, i) => {
-        if (same.includes(w)) for (const other of same) if (other !== w) add(words.map((x, j) => (j === i ? other : x)));
+        if (group.includes(w)) for (const other of group) if (other !== w) add(words.map((x, j) => (j === i ? other : x)));
       });
     }
   });

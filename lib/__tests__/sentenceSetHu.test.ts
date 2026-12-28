@@ -6,7 +6,7 @@ import talksHu from '@/data/sentences/talks-hu.json';
 import { normOrderKey } from '@/lib/huWordOrder';
 import { unknownTokensIn } from '@/lib/knownSentence';
 import { MAX_WORDS, MIN_WORDS, START } from '@/lib/sentenceAdapt';
-import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
+import { acceptedAnswers, checkTranslation, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
 import { buildGrowRound, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
@@ -42,13 +42,14 @@ describe('which pairs have sentences', () => {
 describe('the data', () => {
   type Row = [string, string, string];
   const grow = growHu as unknown as Record<string, Row[]>;
+  const shown = (hu: string) => shownHungarian(acceptedAnswers(hu)[0]);
   const talks = talksHu as unknown as { id: string; level: 'A1' | 'A2'; turns: { who: string; lines: Row[] }[] }[];
 
   it('every sentence has 2 to 5 words and only words of its level', () => {
     const known = { A1: vocabOf(levelItems('A1').map((i) => learned(i.id))).known, A2: vocabOf(levelItems('A2').map((i) => learned(i.id))).known };
     const bad: string[] = [];
     const sentence = (where: string, [hu, en, es]: Row, level: 'A1' | 'A2') => {
-      const [text] = acceptedAnswers(hu);
+      const text = shown(hu);
       const unknown = unknownTokensIn(text, 'hu', known[level]);
       if (unknown.length > 0) bad.push(`${where}: ${text} [${unknown}]`);
       if (wordCount(text) < MIN_WORDS || wordCount(text) > MAX_WORDS || !en || !es) bad.push(`${where}: ${text} (${wordCount(text)} words)`);
@@ -58,7 +59,7 @@ describe('the data', () => {
       if (level !== 'A1' && level !== 'A2') bad.push(`${id}: ${level}`);
       if (rows.length < 2) bad.push(`${id}: too few`);
       for (const at of [1, 2]) if (new Set(rows.map((row) => acceptedAnswers(row[at])[0])).size !== rows.length) bad.push(`${id}: same translation twice`);
-      const sizes = rows.map(([hu]) => wordCount(acceptedAnswers(hu)[0]));
+      const sizes = rows.map(([hu]) => wordCount(shown(hu)));
       if (sizes.some((n, i) => i > 0 && n < sizes[i - 1])) bad.push(`${id}: gets shorter (${sizes})`);
       for (const row of rows) sentence(id, row, level);
     }
@@ -76,8 +77,8 @@ describe('the data', () => {
     const rows = [...Object.values(grow).flat(), ...talks.flatMap((talk) => talk.turns.flatMap((turn) => turn.lines))];
     for (const source of ['en', 'es'] as const) {
       for (const [hu, en, es] of rows) {
-        const pair: SentencePair = [acceptedAnswers(hu)[0], source === 'en' ? en : es, acceptedAnswers(en)[0]];
-        for (const typed of acceptedAnswers(hu)) if (!check(setOf(source), pair, typed, true).ok) bad.push(typed);
+        const pair: SentencePair = [shown(hu), source === 'en' ? en : es, acceptedAnswers(en)[0]];
+        for (const typed of acceptedAnswers(hu).map(shownHungarian)) if (!check(setOf(source), pair, typed, true).ok) bad.push(typed);
         for (const typed of acceptedAnswers(pair[1])) if (!check(setOf(source), pair, typed, false).ok) bad.push(typed);
       }
     }
@@ -86,7 +87,7 @@ describe('the data', () => {
 
   it('lists a word order only once', () => {
     const twice = [...Object.values(grow).flat(), ...talks.flatMap((talk) => talk.turns.flatMap((turn) => turn.lines))].filter(([hu]) => {
-      const all = acceptedAnswers(hu).map(normOrderKey);
+      const all = acceptedAnswers(hu).map(shownHungarian).map(normOrderKey);
       return new Set(all).size !== all.length;
     });
     expect(twice).toEqual([]);
@@ -106,6 +107,39 @@ describe('the answers', () => {
     ['iszom nem kávét', false],
     ['', false],
   ])('"%s" for "Nem iszom kávét."', (typed, ok) => expect(check(setOf('en'), water, typed, true).ok).toBe(ok));
+
+  it('takes every order of the parts, but no "Van a kulcs"', () => {
+    expect(hungarianOrders('A kulcs ~ az asztalon ~ van.').map((o) => o.toLowerCase())).toEqual([
+      'a kulcs az asztalon van.', 'a kulcs van az asztalon.', 'az asztalon a kulcs van.', 'az asztalon van a kulcs.',
+    ]);
+    expect(hungarianOrders('Egy kulcs ~ van ~ az asztalon.').map((o) => o.toLowerCase())).toContain('van egy kulcs az asztalon.');
+    expect(hungarianOrders('Jó hír!')).toEqual(['Jó hír!']);
+  });
+
+  it('takes "egy" where the translation has an article, and only there', () => {
+    expect(withArticle('Levelet ~ írok.', "I'm writing a letter.")).toEqual(['Levelet ~ írok.', 'Egy levelet ~ írok.']);
+    expect(withArticle('Levelet ~ írok.', 'Escribo una carta.')).toContain('Egy levelet ~ írok.');
+    expect(withArticle('Ez jó hír.', 'This is a good news.')).toContain('Ez egy jó hír.');
+    expect(withArticle('Vizet ~ iszom.', 'I drink water.')).toEqual(['Vizet ~ iszom.']);
+    expect(withArticle('Péter ~ szeret ~ főzni.', 'Péter likes a drink.')).toEqual(['Péter ~ szeret ~ főzni.']);
+  });
+
+  const letter: SentencePair = ['Írok egy levelet.', "I'm writing a letter.", "I'm writing a letter."];
+  const sister: SentencePair = ['A nővérem alszik.', 'My sister is sleeping.', 'My sister is sleeping.'];
+  const older: SentencePair = ['A nővérem alszik.', 'My older sister is sleeping.', 'My older sister is sleeping.'];
+  const wish: SentencePair = ['Két almát kérek.', "I'd like two apples.", "I'd like two apples."];
+  it.each<[SentencePair, string, boolean]>([
+    [letter, 'írok levelet', true],
+    [sister, 'a húgom alszik', true],
+    [older, 'a húgom alszik', false],
+    [wish, 'két almát szeretnék', true],
+    [wish, 'három almát szeretnék', false],
+  ])('%j: "%s"', (pair, typed, ok) => expect(check(setOf('en'), pair, typed, true).ok).toBe(ok));
+
+  it('a time may open or close an English or Spanish sentence', () => {
+    expect(checkTranslation('tomorrow I work', "I work tomorrow.", 'en', 'I work tomorrow.').ok).toBe(true);
+    expect(checkTranslation('trabajo por la mañana', 'Por la mañana trabajo.', 'es', 'I work in the morning.').ok).toBe(true);
+  });
 
   it('tells when only the order is another one', () => {
     expect(check(setOf('en'), water, 'iszom nem kávét', true)).toEqual({ ok: false, best: 'Nem iszom kávét.', sameWords: true });
