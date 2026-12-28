@@ -29,6 +29,7 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { START, adapt, loadAdapt, saveAdapt, type Adapt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
+import { vocabularyWithBelow } from '@/lib/sentenceBelow';
 import { answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type Direction, type GrowRound, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import type { SentenceLevel } from '@/lib/sentenceLevel';
 import { similarTo } from '@/lib/sentenceSimilar';
@@ -123,7 +124,13 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
     const cards = dropOrphanCards(await db.getPcicCards(), (id) => findPcicItem(id) !== undefined);
     const items = pcicItemsForLevel(level);
     const lessons = resolvedTensesFromLessons(doneGrammarTopicProgress('es', await db.getGameProgress(GRAMMAR_PROGRESS_KEY)).keys());
-    const who: Learner = { cards, items, vocab: vocabularyOf(cards, items, findPcicItem, lessons), tenses: new Set<ResolvedTense>([...lessons, 'presente']), day, srsDay: await loadSrsDay(db, day) };
+    const vocab = vocabularyWithBelow(
+      cards,
+      PCIC_LEVELS.slice(0, PCIC_LEVELS.indexOf(level)).flatMap((l) => pcicItemsForLevel(l)),
+      (known) => vocabularyOf(known, items, findPcicItem, lessons),
+      (words) => buildGrowRound({ cards, items, vocab: words, day, level, adapt: START }),
+    );
+    const who: Learner = { cards, items, vocab, tenses: new Set<ResolvedTense>([...lessons, 'presente']), day, srsDay: await loadSrsDay(db, day) };
     setLearner(who);
     // The same level on the same day: what is on screen stays (only the words the learner knows were read again).
     const key = `${level} ${day}`;
