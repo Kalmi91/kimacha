@@ -261,8 +261,15 @@ def collect():
                     put(u, d, it.get("sentence"), "gitem")
                 elif kind in ("why", "order", "dictation", "write"):
                     put(u, d, it.get("es"), "gitem")
-                elif kind == "transform":
+                elif kind in ("transform", "noun"):
                     put(u, d, it.get("answer"), "gitem")
+                # the whole sentence is said after the typed word (components/grammar/TypedKinds.tsx); an open cloze is not said
+                elif kind == "fix":
+                    if all(isinstance(it.get(k), t) for k, t in (("es", str), ("wrongIndex", int), ("answer", str))):
+                        put(u, d, tp.fixed_sentence(it["es"], it["wrongIndex"], it["answer"]), "gitem")
+                elif kind == "bank":
+                    if isinstance(it.get("es"), str) and isinstance(it.get("answer"), str):
+                        put(u, d, it["es"].replace("___", it["answer"], 1), "gitem")
                 elif kind == "spot":
                     opts, ci, wi = it.get("options"), it.get("correctIndex"), it.get("wrongIndex")
                     if isinstance(it.get("es"), str) and isinstance(opts, list) and isinstance(ci, int) and isinstance(wi, int) and 0 <= ci < len(opts):
