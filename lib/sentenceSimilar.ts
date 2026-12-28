@@ -65,12 +65,14 @@ export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = A
   const size = wordCount(pair[0]);
   let found: { pair: SentencePair; score: number } | null = null;
   for (const one of pairs) {
-    if (one[0] === pair[0] || one[0] === best || avoid.includes(one[0]) || acceptedAnswers(one[1]).some((meaning) => meanings.includes(meaning))) continue;
+    if (one[0] === pair[0] || one[0] === best || avoid.includes(one[0])) continue;
     const longer = wordCount(one[0]) - Math.max(size, SHORT);
     if (longer > 1) continue;
     const answer = new Set(wordsOf(side === lang ? one[0] : acceptedAnswers(one[1])[0], side));
     const covers = missed.filter((w) => answer.has(w)).length;
     if (covers === 0) continue;
+    // the same meaning is no other sentence (asked here, not first: it is the slow question, and most sentences are out by now)
+    if (acceptedAnswers(one[1]).some((meaning) => meanings.includes(meaning))) continue;
     const words = wordsOf(one[0], lang);
     if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
     const fresh = words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
