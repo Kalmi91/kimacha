@@ -6,7 +6,7 @@
 // The other looks' sets (wordArtLooks.ts) lie as files in the APK on Android: run node scripts/word-art-keys.mjs after a change there.
 // The pictures are shared by every learned language: the ids are the card ids of the same meaning in the word lists, A0 to C1
 // (h = Hungarian, o = Spanish, e = English, d = German). Same meaning, not the same spelling; no word list is changed.
-// Every card has a picture or a photo; the test fails when a new card comes without one.
+// Every card has a picture, a card with a photo too (its photo is not on the answer); the test fails when a new card comes without one.
 import type { ImageSourcePropType } from 'react-native';
 import { WORD_ART_1 } from './wordArtMap1';
 import { WORD_ART_2 } from './wordArtMap2';
