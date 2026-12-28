@@ -10,7 +10,7 @@ import { useBarNote } from '@/lib/usageNote';
 import { useSkin } from '@/lib/useSkin';
 
 // The short usage message over a progress bar. A child of the view around the bar: out of the flow, so nothing moves, and as
-// wide as the bar, so it stays clear of what stands beside it. No `top`: Android gives a text only the height its box may have.
+// wide as the bar, so it stays clear of what stands beside it.
 export default function BarNote() {
   const [width, setWidth] = useState(0); // 0: not measured yet
   const note = useBarNote(width === 0 || width >= ROOM);
@@ -32,8 +32,10 @@ export default function BarNote() {
 
 const ROOM = 80; // a round with a long counter beside its bar leaves less: the 💬 button says it there
 const WIDE = 150;
+const HEIGHT = 20; // room for one line in every look's font
 
 const styles = StyleSheet.create({
-  place: { position: 'absolute', left: 0, right: 0, bottom: '100%', alignItems: 'center' },
+  // Measured from the bar's top, not `bottom: '100%'`: React Native takes that percent of the whole header row, and the text stood 42 px too high.
+  place: { position: 'absolute', left: 0, right: 0, top: -HEIGHT, height: HEIGHT, justifyContent: 'flex-end', alignItems: 'center' },
   text: { fontSize: 13, lineHeight: 15, marginBottom: 2, fontWeight: '700' },
 });

@@ -60,7 +60,7 @@ it('a full minute stands over the progress bar, out of the flow, and the button 
   act(() => timer().__fireMinute());
   const note = screen.getByTestId('bar-note');
   expect(note).toHaveTextContent('+1 perc');
-  expect(StyleSheet.flatten(screen.getByTestId('bar-note-place', { includeHiddenElements: true }).props.style)).toMatchObject({ position: 'absolute', bottom: '100%' });
+  expect(StyleSheet.flatten(screen.getByTestId('bar-note-place', { includeHiddenElements: true }).props.style)).toMatchObject({ position: 'absolute', top: -20, height: 20 });
   expect(screen.queryByTestId('minute-note')).toBeNull();
   screen.rerender(<>{toast}{round('two')}</>); // the next card mounts the header again
   expect(screen.getByTestId('bar-note')).toBeTruthy();
