@@ -115,6 +115,7 @@ const THEMES = {
   'diszlexia-light': skinColors('diszlexia', 'light'),
   'diszlexia-dark': skinColors('diszlexia', 'dark'),
   'szocreal-light': skinColors('szocreal', 'light'),
+  'szocreal-dark': skinColors('szocreal', 'dark'),
   'plakat-light': skinColors('plakat', 'light'),
   'plakat-dark': skinColors('plakat', 'dark'),
   'csillampony-light': skinColors('csillampony', 'light'),

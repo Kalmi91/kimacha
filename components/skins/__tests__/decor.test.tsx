@@ -97,6 +97,18 @@ describe('decor of the 4 starter themes', () => {
     view.unmount();
   });
 
+  it('szocreal at night: a crescent moon and stars instead of the sun, the frame in the night gold', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('szocreal');
+    const night = SKINS.szocreal.colors.dark;
+    expect(night).toBeDefined();
+    expect(view.queryByTestId('decor-szocreal-sun')).toBeNull();
+    expect(view.getByTestId('decor-szocreal-moon')).toBeTruthy();
+    expect(view.getAllByTestId('decor-szocreal-stars-ray')).toHaveLength(7);
+    expect(flat(view.getByTestId('decor-szocreal-inner').props.style).borderColor).toBe(night?.b);
+    view.unmount();
+  });
+
   it("szocreal: the Daily plan computes from today's minutes, the label goes above 100% too, the bar stops at 100%", async () => {
     await getDb().setWeeklyGoalMinutes(60);
     for (let i = 0; i < 9; i++) await getDb().addUsageMinute();
