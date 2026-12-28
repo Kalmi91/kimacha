@@ -29,11 +29,13 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { START, adapt, loadAdapt, saveAdapt, type Adapt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
+import { vocabularyWithBelow } from '@/lib/sentenceBelow';
 import { answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type Direction, type GrowRound, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import type { SentenceLevel } from '@/lib/sentenceLevel';
+import type { SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { buildSentenceQueue, recordTypedWords } from '@/lib/sentenceTab';
-import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spanishFor, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
+import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { gradeTypedWords } from '@/lib/sentenceTyping';
 import { hashString } from '@/lib/shuffle';
 import type { Sm2Card } from '@/lib/sm2';
@@ -44,9 +46,10 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { awardXp, isHardSentence } from '@/lib/xpAward';
 
-// The Sentences tab for English speakers learning Spanish at A1 and A2 (Kálmán 2026-12-27): two modes, both typed, both in the two
+// The Sentences tab at A1 and A2 of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
+// English or Spanish; Kálmán 2026-12-27): two modes, both typed, both in the two
 // directions. "Growing sentence" (lib/sentenceGrow.ts) builds up a sentence around a freshly learned word; "Conversation"
-// (lib/sentenceTalk.ts) is a short talk with Ana. The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
+// (lib/sentenceTalk.ts) is a short talk with Ana (Anna in Hungarian). The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
 // other level and language pair keeps the ladder of app/(tabs)/sentences.tsx.
 
 type Mode = 'grow' | 'talk';
@@ -67,20 +70,24 @@ interface Learner {
   srsDay: string;
 }
 
-/** A sentence that was typed in Spanish credits its learned words, like the typing step of the ladder. */
-async function creditWords(learner: Learner, [es, en]: SentencePair, typed: string, correct: boolean, strictAccents: boolean): Promise<void> {
-  const item = { ...learner.items[0], id: 'sentence-mode', exampleEs: es, exampleEn: acceptedAnswers(en)[0] };
-  const [entry] = buildSentenceQueue({ target: 'es', cards: learner.cards, tenses: learner.tenses, items: [item], findItem: findPcicItem, levelOf: levelOfItem, today: learner.srsDay });
+/** A sentence that was typed in the learned language credits its learned words, like the typing step of the ladder. */
+async function creditWords(learner: Learner, { target, source }: SentenceSet, [text, translations]: SentencePair, typed: string, correct: boolean, strictAccents: boolean): Promise<void> {
+  const example = { en: 'exampleEn', es: 'exampleEs', hu: 'exampleHu' } as const;
+  const item = { ...learner.items[0], id: 'sentence-mode', [example[target]]: text, [example[source]]: acceptedAnswers(translations)[0] };
+  const [entry] = buildSentenceQueue({ target, cards: learner.cards, tenses: learner.tenses, items: [item], findItem: findPcicItem, levelOf: levelOfItem, today: learner.srsDay });
   if (!entry) return;
-  const verdicts = gradeTypedWords(typed, entry, 'es', strictAccents);
+  const verdicts = gradeTypedWords(typed, entry, target, strictAccents);
   await recordTypedWords(correct ? verdicts.map((v) => ({ ...v, right: true })) : verdicts);
 }
 
-export default function SentenceModes({ level, levels, onPickLevel }: { level: PcicLevel; levels: readonly PcicLevel[]; onPickLevel: (level: SentenceLevel) => void }) {
+export default function SentenceModes({ set, level, levels, onPickLevel }: { set: SentenceSet; level: PcicLevel; levels: readonly PcicLevel[]; onPickLevel: (level: SentenceLevel) => void }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const s = t().sentenceModes;
+  const { target, source } = set;
+  // Every saved value is kept per pair and level.
+  const scope = `${pairOf(target)}:${level}`;
   const { strictAccents, refresh } = useLearner();
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<Mode>('grow');
@@ -97,24 +104,24 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
 
   const newGrow = useCallback(async (who: Learner, state: Adapt) => {
     const db = getDb();
-    const recent = strings(await loadResumeValue(db, `sentences-grow-recent:${level}`));
-    const missed = strings(await loadResumeValue(db, `sentences-grow-missed:${level}`));
-    const next = buildGrowRound({ cards: who.cards, items: who.items, vocab: who.vocab, day: who.day, level, adapt: state, recent, missed });
+    const recent = strings(await loadResumeValue(db, `sentences-grow-recent:${scope}`));
+    const missed = strings(await loadResumeValue(db, `sentences-grow-missed:${scope}`));
+    const next = buildGrowRound({ cards: who.cards, items: who.items, vocab: who.vocab, day: who.day, level, adapt: state, recent, missed, data: set.grow });
     // Remembered when the round is made: a learner who starts and leaves gets other words next time too.
-    if (next) await saveResumeValue(db, `sentences-grow-recent:${level}`, [...recent, ...next.words.map((w) => w.id)].slice(-RECENT_WORDS));
-    await saveResumeValue(db, `sentences-grow:${level}`, next);
+    if (next) await saveResumeValue(db, `sentences-grow-recent:${scope}`, [...recent, ...next.words.map((w) => w.id)].slice(-RECENT_WORDS));
+    await saveResumeValue(db, `sentences-grow:${scope}`, next);
     return next;
-  }, [level]);
+  }, [level, scope, set]);
 
   const newTalk = useCallback(async (who: Learner, state: Adapt) => {
     const db = getDb();
-    const recent = strings(await loadResumeValue(db, `sentences-talk-recent:${level}`));
-    const picked = pickTalk(level, who.vocab, recent);
+    const recent = strings(await loadResumeValue(db, `sentences-talk-recent:${scope}`));
+    const picked = pickTalk(level, who.vocab, recent, set.talks);
     const next = picked ? startTalk(picked, who.day, state) : null;
-    if (next) await saveResumeValue(db, `sentences-talk-recent:${level}`, [...recent.filter((id) => id !== next.talkId), next.talkId].slice(-RECENT_TALKS));
-    await saveResumeValue(db, `sentences-talk:${level}`, next);
+    if (next) await saveResumeValue(db, `sentences-talk-recent:${scope}`, [...recent.filter((id) => id !== next.talkId), next.talkId].slice(-RECENT_TALKS));
+    await saveResumeValue(db, `sentences-talk:${scope}`, next);
     return next;
-  }, [level]);
+  }, [level, scope, set]);
 
   const load = useCallback(async () => {
     const db = getDb();
@@ -122,22 +129,28 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
     const day = localDateString();
     const cards = dropOrphanCards(await db.getPcicCards(), (id) => findPcicItem(id) !== undefined);
     const items = pcicItemsForLevel(level);
-    const lessons = resolvedTensesFromLessons(doneGrammarTopicProgress('es', await db.getGameProgress(GRAMMAR_PROGRESS_KEY)).keys());
-    const who: Learner = { cards, items, vocab: vocabularyOf(cards, items, findPcicItem, lessons), tenses: new Set<ResolvedTense>([...lessons, 'presente']), day, srsDay: await loadSrsDay(db, day) };
+    const lessons = resolvedTensesFromLessons(doneGrammarTopicProgress(target, await db.getGameProgress(GRAMMAR_PROGRESS_KEY)).keys());
+    const vocab = vocabularyWithBelow(
+      cards,
+      PCIC_LEVELS.slice(0, PCIC_LEVELS.indexOf(level)).flatMap((l) => pcicItemsForLevel(l)),
+      (known) => vocabularyOf(known, items, findPcicItem, lessons, target),
+      (words) => buildGrowRound({ cards, items, vocab: words, day, level, adapt: START, data: set.grow }),
+    );
+    const who: Learner = { cards, items, vocab, tenses: new Set<ResolvedTense>([...lessons, 'presente']), day, srsDay: await loadSrsDay(db, day) };
     setLearner(who);
     // The same level on the same day: what is on screen stays (only the words the learner knows were read again).
-    const key = `${level} ${day}`;
+    const key = `${scope} ${day}`;
     if (loaded.current !== key) {
-      const state = await loadAdapt(db, level);
+      const state = await loadAdapt(db, scope);
       setMode((await loadResumeValue(db, MODE_KEY)) === 'talk' ? 'talk' : 'grow');
       setLength(state);
-      setGrow(parseGrowRound(await loadResumeValue(db, `sentences-grow:${level}`), day, level) ?? (await newGrow(who, state)));
-      setTalk(parseTalkRound(await loadResumeValue(db, `sentences-talk:${level}`), day, level) ?? (await newTalk(who, state)));
+      setGrow(parseGrowRound(await loadResumeValue(db, `sentences-grow:${scope}`), day, level) ?? (await newGrow(who, state)));
+      setTalk(parseTalkRound(await loadResumeValue(db, `sentences-talk:${scope}`), day, level, set.talks) ?? (await newTalk(who, state)));
       setSeq((n) => n + 1);
       loaded.current = key;
     }
     setLoading(false);
-  }, [level, newGrow, newTalk, refresh]);
+  }, [level, newGrow, newTalk, refresh, scope, set, target]);
 
   useScreenLoad(load, { hasData: learner !== null, setLoading });
 
@@ -157,7 +170,7 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
       setSeq((n) => n + 1);
     });
 
-  const talkData = talk ? findTalk(talk.talkId) : undefined;
+  const talkData = talk ? findTalk(talk.talkId, set.talks) : undefined;
   const line = talk && talkData ? currentLine(talk, talkData) : undefined;
   const word = grow ? currentGrowWord(grow) : undefined;
   const pair = mode === 'grow' ? (grow ? currentGrowPair(grow) : undefined) : line?.pair;
@@ -165,9 +178,10 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
   const tries = (mode === 'grow' ? grow?.tries : talk?.tries) ?? 0;
 
   const check = (typed: string) => {
-    const [es, en] = pair ?? ['', ''];
-    const english = acceptedAnswers(en)[0];
-    return dir === 'en-es' ? checkTranslation(typed, spanishFor(es, english), 'es', english, strictAccents) : checkTranslation(typed, en, 'en', es);
+    const [text, translations, english] = pair ?? ['', ''];
+    const shown = acceptedAnswers(translations)[0];
+    // The prompt is given in English: it says who the sentence speaks about.
+    return dir === 'en-es' ? checkTranslation(typed, set.accepted(text, shown), target, english ?? shown, strictAccents) : checkTranslation(typed, translations, source, english ?? text);
   };
   const alt = (mode === 'grow' ? grow?.alt : talk?.alt) ?? null;
 
@@ -176,24 +190,24 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
       if (!pair || !learner) return;
       const db = getDb();
       const state = adapt(length, correct);
-      await saveAdapt(db, level, state);
+      await saveAdapt(db, scope, state);
       setLength(state);
-      const similar = correct || tries > 0 ? null : similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: grow?.built });
+      const similar = correct || tries > 0 ? null : similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: grow?.built, pairs: set.pairs, source });
       // The next step is saved before anything is credited: a kill in between loses a credit, it never pays one twice.
       if (mode === 'grow' && grow) {
         const next = answerGrow(grow, correct, state, similar);
-        await saveResumeValue(db, `sentences-grow:${level}`, next.done ? null : next);
-        if (next.done) await saveResumeValue(db, `sentences-grow-missed:${level}`, next.missed);
+        await saveResumeValue(db, `sentences-grow:${scope}`, next.done ? null : next);
+        if (next.done) await saveResumeValue(db, `sentences-grow-missed:${scope}`, next.missed);
         setGrow(next);
       } else if (talk && talkData) {
         const next = answerTalk(talk, talkData, correct, state, similar);
-        await saveResumeValue(db, `sentences-talk:${level}`, next.done ? null : next);
+        await saveResumeValue(db, `sentences-talk:${scope}`, next.done ? null : next);
         setTalk(next);
       }
       setSeq((n) => n + 1);
       // The same sentence once more copies what was just shown: it earns nothing. A similar one is a new sentence.
       if (tries === 0 || alt) {
-        if (dir === 'en-es') await creditWords(learner, pair, typed, correct, strictAccents);
+        if (dir === 'en-es') await creditWords(learner, set, pair, typed, correct, strictAccents);
         if (correct) {
           const { level: own } = await refresh(['level']);
           await awardXp(isHardSentence(pair[0], level, own, PCIC_LEVELS) ? 'sentenceHard' : 'sentence', hashString(pair[0].trim().toLowerCase()).toString(36));
@@ -203,9 +217,9 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
     });
 
   const glosses = pair && learner ? newWordsIn(pair[0], learner.vocab).filter((id) => mode === 'talk' || id !== word?.id) : [];
-  const meaning = (id: string): { es: string; en: string } => {
+  const meaning = (id: string): { word: string; means: string } => {
     const item = findPcicItem(id);
-    return { es: firstForm((item && wordIn(item, 'es')) ?? '', 'es'), en: (item && wordIn(item, 'en')) ?? '' };
+    return { word: firstForm((item && wordIn(item, target)) ?? '', target), means: (item && wordIn(item, source)) ?? '' };
   };
 
   const muted = { color: colors.tabIconDefault };
@@ -213,10 +227,10 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
 
   const bubble = (who: 'ana' | 'me', es: string, key: string, playable = false) => (
     <View key={key} testID={`talk-${who}`} style={[styles.bubble, themedEdgeStyle(g), who === 'ana' ? styles.left : styles.right, { backgroundColor: who === 'ana' ? colors.card : colors.tint, borderColor: who === 'ana' ? colors.border : colors.tint }]}>
-      {who === 'ana' && <Text style={[styles.small, muted]}>Ana</Text>}
+      {who === 'ana' && <Text style={[styles.small, muted]}>{set.partner}</Text>}
       <View style={styles.bubbleRow}>
         <Text style={[styles.said, { color: who === 'ana' ? colors.text : colors.onTint }]}>{es}</Text>
-        {playable && <SpeakButton testID="talk-speak" onPress={() => { stopSpeech(); speak(es, speechLang('es'), { gender: 'f' }); }} style={styles.speak} iconStyle={styles.speakIcon} />}
+        {playable && <SpeakButton testID="talk-speak" onPress={() => { stopSpeech(); speak(es, speechLang(target), { gender: 'f' }); }} style={styles.speak} iconStyle={styles.speakIcon} />}
       </View>
     </View>
   );
@@ -244,7 +258,7 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
     </SkinHeader>
   );
 
-  const feedback = <ScreenFeedback placement="header" level={level} languagePair={pairOf('es')} currentCard={mode === 'grow' ? `sentences-grow:${word?.id ?? 'done'}` : `sentences-talk:${talk?.talkId ?? 'none'}`} />;
+  const feedback = <ScreenFeedback placement="header" level={level} languagePair={pairOf(target)} currentCard={mode === 'grow' ? `sentences-grow:${word?.id ?? 'done'}` : `sentences-talk:${talk?.talkId ?? 'none'}`} />;
 
   if (loading || !learner) {
     return (
@@ -285,12 +299,14 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
     );
   }
 
-  const [es, en] = pair;
-  const english = acceptedAnswers(en)[0];
+  const text = pair[0];
+  const shown = acceptedAnswers(pair[1])[0];
   const item = word ? findPcicItem(word.id) : undefined;
   const focal = word ? meaning(word.id) : null;
   const answering = mode === 'talk' && !alt;
-  const task = dir === 'en-es' ? (answering ? s.answerEs : s.writeEs) : answering ? s.anaSays : s.writeEn;
+  const write = { en: s.writeEn, es: s.writeEs, hu: s.writeHu };
+  const answer = { es: s.answerEs, hu: s.answerHu };
+  const task = dir === 'en-es' ? (answering ? answer[target] : write[target]) : answering ? s.partnerSays(set.partner) : write[source];
 
   const top = (
     <View style={styles.top}>
@@ -298,7 +314,7 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
         <>
           <View style={styles.row}>
             <Text testID="grow-word" style={[styles.word, ink]}>
-              {focal.es} <Text style={[styles.meaning, muted]}>= {focal.en}</Text>
+              {focal.word} <Text style={[styles.meaning, muted]}>= {focal.means}</Text>
             </Text>
             <View style={[styles.badge, themedEdgeStyle(g), { backgroundColor: colors.tint, borderColor: colors.tint }]}>
               <Text style={[styles.badgeText, { color: colors.onTint }]}>{word.soon ? s.soon : s.wordOf(grow.word + 1, grow.words.length)}</Text>
@@ -320,20 +336,20 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
           <Text style={[styles.small, muted]}>{`${talkData.title} · ${talk.lines.length} / ${talkData.turns.length}`}</Text>
           <View style={styles.lines}>
             {spokenLines(talk, talkData).slice(-2).map((l, i) => bubble(l.who, l.es, `${talk.lines.length}-${i}`))}
-            {line.turn.who === 'ana' && !alt && bubble('ana', es, 'now', true)}
+            {line.turn.who === 'ana' && !alt && bubble('ana', text, 'now', true)}
           </View>
         </>
       )}
       <View style={styles.row}>
         <Text testID="sentence-mode-task" style={[styles.task, ink]}>{task}</Text>
-        <Text style={[styles.small, muted]}>{s.words(wordCount(es))}</Text>
+        <Text style={[styles.small, muted]}>{s.words(wordCount(text))}</Text>
       </View>
       {glosses.map((id) => {
         const m = meaning(id);
         return (
           <Text key={id} testID="sentence-mode-gloss" style={[styles.gloss, ink]}>
             <Text style={muted}>{s.newWord}: </Text>
-            {`${m.es} = ${m.en}`}
+            {`${m.word} = ${m.means}`}
           </Text>
         );
       })}
@@ -347,16 +363,16 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
       <TypedSentenceCard
         key={`${mode}-${seq}`}
         top={top}
-        sourceSentence={dir === 'en-es' ? english : es}
-        targetSentence={dir === 'en-es' ? es : english}
+        sourceSentence={dir === 'en-es' ? shown : text}
+        targetSentence={dir === 'en-es' ? text : shown}
         check={check}
         hideSource={mode === 'talk' && dir === 'es-en' && !alt}
-        lang={dir === 'en-es' ? 'es' : 'en'}
+        lang={dir === 'en-es' ? target : source}
         strictAccents={strictAccents}
-        speechLocale={speechLang(dir === 'en-es' ? 'es' : 'en')}
-        sourceSpeechLocale={speechLang(dir === 'en-es' ? 'en' : 'es')}
-        spoken={dir === 'es-en' ? { text: es, locale: speechLang('es') } : undefined}
-        speakerGender={mode === 'grow' && item ? wordSpeakerGender(item, 'es') : undefined}
+        speechLocale={speechLang(dir === 'en-es' ? target : source)}
+        sourceSpeechLocale={speechLang(dir === 'en-es' ? source : target)}
+        spoken={dir === 'es-en' ? { text, locale: speechLang(target) } : undefined}
+        speakerGender={mode === 'grow' && item ? wordSpeakerGender(item, target) : undefined}
         onResult={onResult}
         dockLift={dockLift}
         keyboardOpen={kbHeight > 0}

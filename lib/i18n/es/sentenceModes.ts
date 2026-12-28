@@ -1,4 +1,4 @@
-// The two modes of the Sentences tab for Spanish A1 and A2 (components/sentences/SentenceModes.tsx).
+// The two modes of the Sentences tab at A1 and A2 of Spanish and Hungarian (components/sentences/SentenceModes.tsx).
 import type en from '../en/sentenceModes';
 
 const es: typeof en = {
@@ -8,13 +8,15 @@ const es: typeof en = {
     modesLabel: 'Práctica de frases',
     writeEs: 'Escríbela en español',
     writeEn: 'Escríbela en inglés',
-    anaSays: '¿Qué dice Ana?',
+    writeHu: 'Escríbela en húngaro',
+    partnerSays: (name: string) => `¿Qué dice ${name}?`,
     answerEs: 'Responde en español',
+    answerHu: 'Responde en húngaro',
     wordOf: (n: number, total: number) => `Palabra ${n} de ${total}`,
     words: (n: number) => (n === 1 ? '1 palabra' : `${n} palabras`),
     soon: 'Viene pronto',
     newWord: 'Palabra nueva',
-    again: 'Ahora viene una frase parecida con la misma palabra',
+    again: 'Ahora viene una frase parecida con la palabra que fallaste',
     score: (right: number, all: number) => `${right} de ${all} respuestas correctas`,
     length: (n: number) => `Ahora vas con frases de ${n} palabras`,
     growDone: 'Ronda terminada',

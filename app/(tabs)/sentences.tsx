@@ -9,16 +9,13 @@ import { PCIC_LEVELS, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { activeSourceFor, pairOf } from '@/lib/languagePair';
 import { useLearner } from '@/lib/learner';
-import { GROW } from '@/lib/sentenceGrow';
-import { itemsForSentenceLevel, levelsWithSentences, loadSentenceLevel, resolveSentenceLevel, saveSentenceLevel, type SentenceLevel } from '@/lib/sentenceLevel';
+import { levelsWithSentences, loadSentenceLevel, resolveSentenceLevel, saveSentenceLevel, type SentenceLevel } from '@/lib/sentenceLevel';
+import { MODE_LEVELS, sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet';
 import { useTheme } from '@/lib/ThemeContext';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 
-// The levels the growing sentence and the conversation are written for (data/sentences/grow.json, talks.json), Spanish from English.
-const MODE_LEVELS: readonly SentenceLevel[] = ['A1', 'A2'];
-
-// The tab: at A1 and A2 of Spanish from English the two modes of components/sentences/SentenceModes.tsx, else (another pair, a
-// higher level, or the Practice tab's `focus` words) the ladder
+// The tab: at A1 and A2 of a pair with a sentence set (lib/sentenceSet.ts) the two modes of
+// components/sentences/SentenceModes.tsx, else (another pair, a higher level, or the Practice tab's `focus` words) the ladder
 // (components/sentences/SentenceLadder.tsx).
 export default function SentencesScreen() {
   const { theme } = useTheme();
@@ -26,30 +23,32 @@ export default function SentencesScreen() {
   const { refresh, target } = useLearner();
   const { focus } = useLocalSearchParams<{ focus?: string | string[] }>();
   // undefined = not read yet, null = the ladder
-  const [modes, setModes] = useState<{ level: PcicLevel; levels: PcicLevel[] } | null | undefined>(undefined);
+  const [modes, setModes] = useState<{ set: SentenceSet; level: PcicLevel; levels: PcicLevel[] } | null | undefined>(undefined);
 
-  const decide = useCallback((level: SentenceLevel, levels: PcicLevel[]): boolean => {
-    const written = MODE_LEVELS.includes(level) && itemsForSentenceLevel(level, PCIC_LEVELS, pcicItemsForLevel).some((i) => GROW[i.id]);
-    setModes(written ? { level: level as PcicLevel, levels } : null);
+  const decide = useCallback((set: SentenceSet, level: SentenceLevel, levels: PcicLevel[]): boolean => {
+    const own = MODE_LEVELS.find((l) => l === level);
+    const written = own !== undefined && pcicItemsForLevel(own).some((i) => set.grow[i.id]);
+    setModes(written ? { set, level: own, levels } : null);
     return written;
   }, []);
 
   const load = useCallback(async () => {
     const { target: learning } = await refresh(['direction']);
-    if (focus || learning !== 'es' || activeSourceFor('es') !== 'en') {
+    const set = focus ? null : sentenceSetFor(learning, activeSourceFor(learning));
+    if (!set) {
       setModes(null);
       return;
     }
     const own = await refresh(['level', 'hasLevel']);
-    const levels = levelsWithSentences(PCIC_LEVELS, pcicItemsForLevel, 'es');
-    decide(resolveSentenceLevel(await loadSentenceLevel(getDb(), pairOf('es')), levels, own.hasLevel ? own.level : PCIC_LEVELS[0]), levels);
+    const levels = levelsWithSentences(PCIC_LEVELS, pcicItemsForLevel, learning);
+    decide(set, resolveSentenceLevel(await loadSentenceLevel(getDb(), pairOf(learning)), levels, own.hasLevel ? own.level : PCIC_LEVELS[0]), levels);
   }, [decide, focus, refresh]);
   useScreenLoad(load, { hasData: modes !== undefined });
 
   const pickLevel = (level: SentenceLevel): boolean => {
-    // Only Spanish from English has the modes; the ladder of another pair keeps the level for itself.
-    if (focus || target !== 'es' || activeSourceFor('es') !== 'en') return false;
-    return decide(level, modes?.levels ?? levelsWithSentences(PCIC_LEVELS, pcicItemsForLevel, 'es'));
+    // The ladder of a pair with no sentence set keeps the level for itself.
+    const set = focus ? null : sentenceSetFor(target, activeSourceFor(target));
+    return set !== null && decide(set, level, modes?.levels ?? levelsWithSentences(PCIC_LEVELS, pcicItemsForLevel, target));
   };
 
   if (modes === undefined) {
@@ -62,12 +61,13 @@ export default function SentencesScreen() {
   if (modes === null) return <SentenceLadder onLevel={pickLevel} />;
   return (
     <SentenceModes
-      key={modes.level}
+      key={`${pairOf(target)} ${modes.level}`}
+      set={modes.set}
       level={modes.level}
       levels={modes.levels}
       onPickLevel={(level) => {
         if (level === modes.level) return;
-        void saveSentenceLevel(getDb(), pairOf('es'), level).then(() => pickLevel(level));
+        void saveSentenceLevel(getDb(), pairOf(target), level).then(() => pickLevel(level));
       }}
     />
   );
