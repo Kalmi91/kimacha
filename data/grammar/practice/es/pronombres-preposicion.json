@@ -1229,9 +1229,9 @@
      "sentence": "Este regalo es para ___.",
      "options": [
       "mí",
-      "para yo",
-      "para me",
-      "para mío"
+      "yo",
+      "me",
+      "mío"
      ],
      "cat": 0,
      "why": {
@@ -1305,9 +1305,9 @@
      "sentence": "Pienso en ___ todos los días.",
      "options": [
       "ti",
-      "en tú",
-      "en te",
-      "en tuyo"
+      "tú",
+      "te",
+      "tuyo"
      ],
      "cat": 0,
      "why": {
@@ -1457,9 +1457,9 @@
      "sentence": "No puedo vivir sin ___.",
      "options": [
       "ti",
-      "sin tú",
-      "sin te",
-      "sin tuyo"
+      "tú",
+      "te",
+      "tuyo"
      ],
      "cat": 0,
      "why": {
@@ -1571,9 +1571,9 @@
      "sentence": "Esta carta es para ___.",
      "options": [
       "ella",
-      "para ellas",
-      "para él",
-      "para se"
+      "ellas",
+      "él",
+      "se"
      ],
      "cat": -1,
      "why": {
@@ -1685,9 +1685,9 @@
      "sentence": "Vivo cerca de ___.",
      "options": [
       "ti",
-      "de tú",
-      "de te",
-      "de tuyo"
+      "tú",
+      "te",
+      "tuyo"
      ],
      "cat": 0,
      "why": {

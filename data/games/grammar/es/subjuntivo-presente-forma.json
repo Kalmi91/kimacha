@@ -1458,8 +1458,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I think I talk to my friend today.",
-        "es": "Creo que hablo con mi amigo hoy."
+        "en": "I think I talk to my friend today. (I don't think…)",
+        "es": "Creo que hablo con mi amigo hoy. (No creo que…)"
       },
       "answer": "No creo que hable con mi amigo hoy.",
       "accept": [
@@ -1484,8 +1484,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's true that you speak very fast.",
-        "es": "Es verdad que hablas muy rápido."
+        "en": "It's true that you speak very fast. (It's not true that…)",
+        "es": "Es verdad que hablas muy rápido. (No es verdad que…)"
       },
       "answer": "No es verdad que hables muy rápido.",
       "accept": [
@@ -1509,8 +1509,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know he talks to his family.",
-        "es": "Sé que habla con su familia."
+        "en": "I know he talks to his family. (I doubt that…)",
+        "es": "Sé que habla con su familia. (Dudo que…)"
       },
       "answer": "Dudo que hable con su familia.",
       "accept": [
@@ -1535,8 +1535,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know we don't speak English at home.",
-        "es": "Sé que no hablamos inglés en casa."
+        "en": "I know we don't speak English at home. (It's possible that…)",
+        "es": "Sé que no hablamos inglés en casa. (Es posible que…)"
       },
       "answer": "Es posible que no hablemos inglés en casa.",
       "accept": [
@@ -1551,8 +1551,8 @@
         "409"
       ],
       "why": {
-        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive.. Hablar is a regular -ar verb, the ending swaps: hablemos.",
-        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo.. Hablar es un verbo regular en -ar, la terminación se invierte: hablemos."
+        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive. Hablar is a regular -ar verb, the ending swaps: hablemos.",
+        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo. Hablar es un verbo regular en -ar, la terminación se invierte: hablemos."
       }
     },
     {
@@ -1563,8 +1563,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's clear that they talk to the teacher.",
-        "es": "Está claro que hablan con el profesor."
+        "en": "It's clear that they talk to the teacher. (It's not clear that…)",
+        "es": "Está claro que hablan con el profesor. (No está claro que…)"
       },
       "answer": "No está claro que hablen con el profesor.",
       "accept": [
@@ -1589,8 +1589,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that I eat a lot at the party.",
-        "es": "Es seguro que como mucho en la fiesta."
+        "en": "It's certain that I eat a lot at the party. (It's possible that…)",
+        "es": "Es seguro que como mucho en la fiesta. (Es posible que…)"
       },
       "answer": "Es posible que coma mucho en la fiesta.",
       "accept": [
@@ -1616,8 +1616,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I see that you eat well.",
-        "es": "Veo que comes bien."
+        "en": "I see that you eat well. (I hope that…)",
+        "es": "Veo que comes bien. (Espero que…)"
       },
       "answer": "Espero que comas bien.",
       "accept": [
@@ -1642,8 +1642,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "He says he eats with his family.",
-        "es": "Dice que come con su familia."
+        "en": "He says he eats with his family. (He wants… to…)",
+        "es": "Dice que come con su familia. (Quiere que…)"
       },
       "answer": "Quiere que coma con su familia.",
       "accept": [
@@ -1668,8 +1668,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that we don't eat meat.",
-        "es": "Es seguro que no comemos carne."
+        "en": "It's certain that we don't eat meat. (It's possible that…)",
+        "es": "Es seguro que no comemos carne. (Es posible que…)"
       },
       "answer": "Es posible que no comamos carne.",
       "accept": [
@@ -1695,8 +1695,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "Do you think they eat in the countryside?",
-        "es": "¿Piensas que comen en el campo?"
+        "en": "Do you think they eat in the countryside? (Don't you think…?)",
+        "es": "¿Piensas que comen en el campo? (¿No piensas que…?)"
       },
       "answer": "¿No piensas que coman en el campo?",
       "accept": [
@@ -1721,8 +1721,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I think I live close to the beach.",
-        "es": "Creo que vivo cerca de la playa."
+        "en": "I think I live close to the beach. (I don't think…)",
+        "es": "Creo que vivo cerca de la playa. (No creo que…)"
       },
       "answer": "No creo que viva cerca de la playa.",
       "accept": [
@@ -1747,8 +1747,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's true that you live in the city.",
-        "es": "Es verdad que vives en la ciudad."
+        "en": "It's true that you live in the city. (It's not true that…)",
+        "es": "Es verdad que vives en la ciudad. (No es verdad que…)"
       },
       "answer": "No es verdad que vivas en la ciudad.",
       "accept": [
@@ -1772,8 +1772,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know he lives alone.",
-        "es": "Sé que vive solo."
+        "en": "I know he lives alone. (I doubt that…)",
+        "es": "Sé que vive solo. (Dudo que…)"
       },
       "answer": "Dudo que viva solo.",
       "accept": [
@@ -1798,8 +1798,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know we don't live together.",
-        "es": "Sé que no vivimos juntos."
+        "en": "I know we don't live together. (It's possible that…)",
+        "es": "Sé que no vivimos juntos. (Es posible que…)"
       },
       "answer": "Es posible que no vivamos juntos.",
       "accept": [
@@ -1813,8 +1813,8 @@
         "624"
       ],
       "why": {
-        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive.. Vivir is a regular -ir verb, the ending swaps: vivamos.",
-        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo.. Vivir es un verbo regular en -ir, la terminación se invierte: vivamos."
+        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive. Vivir is a regular -ir verb, the ending swaps: vivamos.",
+        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo. Vivir es un verbo regular en -ir, la terminación se invierte: vivamos."
       }
     },
     {
@@ -1825,8 +1825,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's clear that they live here.",
-        "es": "Está claro que viven aquí."
+        "en": "It's clear that they live here. (It's not clear that…)",
+        "es": "Está claro que viven aquí. (No está claro que…)"
       },
       "answer": "No está claro que vivan aquí.",
       "accept": [
@@ -1851,8 +1851,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that he has a lot of money.",
-        "es": "Es seguro que tiene mucho dinero."
+        "en": "It's certain that he has a lot of money. (It's possible that…)",
+        "es": "Es seguro que tiene mucho dinero. (Es posible que…)"
       },
       "answer": "Es posible que tenga mucho dinero.",
       "accept": [
@@ -1878,8 +1878,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I see that you have a lot of luck.",
-        "es": "Veo que tienes mucha suerte."
+        "en": "I see that you have a lot of luck. (I hope that…)",
+        "es": "Veo que tienes mucha suerte. (Espero que…)"
       },
       "answer": "Espero que tengas mucha suerte.",
       "accept": [
@@ -1904,8 +1904,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know he doesn't have time.",
-        "es": "Sé que no tiene tiempo."
+        "en": "I know he doesn't have time. (It's possible that…)",
+        "es": "Sé que no tiene tiempo. (Es posible que…)"
       },
       "answer": "Es posible que no tenga tiempo.",
       "accept": [
@@ -1919,8 +1919,8 @@
         "409"
       ],
       "why": {
-        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive.. Tener's yo-form (tengo) is irregular, and that carries over: tenga.",
-        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo.. La forma yo de tener (tengo) es irregular, y eso se hereda: tenga."
+        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive. Tener's yo-form (tengo) is irregular, and that carries over: tenga.",
+        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo. La forma yo de tener (tengo) es irregular, y eso se hereda: tenga."
       }
     },
     {
@@ -1931,8 +1931,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "He says we are careful.",
-        "es": "Dice que tenemos cuidado."
+        "en": "He says we are careful. (He wants… to…)",
+        "es": "Dice que tenemos cuidado. (Quiere que…)"
       },
       "answer": "Quiere que tengamos cuidado.",
       "accept": [
@@ -1957,8 +1957,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "Do you think they have a dog?",
-        "es": "¿Piensas que tienen un perro?"
+        "en": "Do you think they have a dog? (Don't you think…?)",
+        "es": "¿Piensas que tienen un perro? (¿No piensas que…?)"
       },
       "answer": "¿No piensas que tengan un perro?",
       "accept": [
@@ -1983,8 +1983,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I think I make the food today.",
-        "es": "Creo que hago la comida hoy."
+        "en": "I think I make the food today. (I don't think…)",
+        "es": "Creo que hago la comida hoy. (No creo que…)"
       },
       "answer": "No creo que haga la comida hoy.",
       "accept": [
@@ -2009,8 +2009,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's true that you take the exam tomorrow.",
-        "es": "Es verdad que haces el examen mañana."
+        "en": "It's true that you take the exam tomorrow. (It's not true that…)",
+        "es": "Es verdad que haces el examen mañana. (No es verdad que…)"
       },
       "answer": "No es verdad que hagas el examen mañana.",
       "accept": [
@@ -2035,8 +2035,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know he is taking a trip.",
-        "es": "Sé que hace un viaje."
+        "en": "I know he is taking a trip. (I doubt that…)",
+        "es": "Sé que hace un viaje. (Dudo que…)"
       },
       "answer": "Dudo que haga un viaje.",
       "accept": [
@@ -2061,8 +2061,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "He says we don't do anything.",
-        "es": "Dice que no hacemos nada."
+        "en": "He says we don't do anything. (He wants… to…)",
+        "es": "Dice que no hacemos nada. (Quiere que…)"
       },
       "answer": "Quiere que no hagamos nada.",
       "accept": [
@@ -2088,8 +2088,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's clear that they're giving a gift.",
-        "es": "Está claro que hacen un regalo."
+        "en": "It's clear that they're giving a gift. (It's not clear that…)",
+        "es": "Está claro que hacen un regalo. (No está claro que…)"
       },
       "answer": "No está claro que hagan un regalo.",
       "accept": [
@@ -2114,8 +2114,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that he is a teacher.",
-        "es": "Es seguro que es profesor."
+        "en": "It's certain that he is a teacher. (It's possible that…)",
+        "es": "Es seguro que es profesor. (Es posible que…)"
       },
       "answer": "Es posible que sea profesor.",
       "accept": [
@@ -2140,8 +2140,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I see that you are my friend.",
-        "es": "Veo que eres mi amigo."
+        "en": "I see that you are my friend. (I hope that…)",
+        "es": "Veo que eres mi amigo. (Espero que…)"
       },
       "answer": "Espero que seas mi amigo.",
       "accept": [
@@ -2166,8 +2166,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know he is from here.",
-        "es": "Sé que es de aquí."
+        "en": "I know he is from here. (I doubt that…)",
+        "es": "Sé que es de aquí. (Dudo que…)"
       },
       "answer": "Dudo que sea de aquí.",
       "accept": [
@@ -2192,8 +2192,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know we're not from the city.",
-        "es": "Sé que no somos de la ciudad."
+        "en": "I know we're not from the city. (It's possible that…)",
+        "es": "Sé que no somos de la ciudad. (Es posible que…)"
       },
       "answer": "Es posible que no seamos de la ciudad.",
       "accept": [
@@ -2207,8 +2207,8 @@
         "409"
       ],
       "why": {
-        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive.. Ser has a completely irregular subjunctive: seamos.",
-        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo.. Ser tiene un subjuntivo totalmente irregular: seamos."
+        "en": "The certainty “sé” becomes the uncertain “es posible”, which takes the subjunctive. Ser has a completely irregular subjunctive: seamos.",
+        "es": "La certeza “sé” pasa a lo incierto “es posible”, que pide subjuntivo. Ser tiene un subjuntivo totalmente irregular: seamos."
       }
     },
     {
@@ -2219,8 +2219,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "Do you think they are good friends?",
-        "es": "¿Piensas que son buenos amigos?"
+        "en": "Do you think they are good friends? (Don't you think…?)",
+        "es": "¿Piensas que son buenos amigos? (¿No piensas que…?)"
       },
       "answer": "¿No piensas que sean buenos amigos?",
       "accept": [
@@ -2246,8 +2246,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I think I'm going to the beach.",
-        "es": "Creo que voy a la playa."
+        "en": "I think I'm going to the beach. (I don't think…)",
+        "es": "Creo que voy a la playa. (No creo que…)"
       },
       "answer": "No creo que vaya a la playa.",
       "accept": [
@@ -2271,8 +2271,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's true that you're going to the party.",
-        "es": "Es verdad que vas a la fiesta."
+        "en": "It's true that you're going to the party. (It's not true that…)",
+        "es": "Es verdad que vas a la fiesta. (No es verdad que…)"
       },
       "answer": "No es verdad que vayas a la fiesta.",
       "accept": [
@@ -2296,8 +2296,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know he goes to class.",
-        "es": "Sé que va a la clase."
+        "en": "I know he goes to class. (I doubt that…)",
+        "es": "Sé que va a la clase. (Dudo que…)"
       },
       "answer": "Dudo que vaya a la clase.",
       "accept": [
@@ -2322,8 +2322,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that we're not going to the cinema.",
-        "es": "Es seguro que no vamos al cine."
+        "en": "It's certain that we're not going to the cinema. (It's possible that…)",
+        "es": "Es seguro que no vamos al cine. (Es posible que…)"
       },
       "answer": "Es posible que no vayamos al cine.",
       "accept": [
@@ -2349,8 +2349,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's clear that they're going to the countryside.",
-        "es": "Está claro que van al campo."
+        "en": "It's clear that they're going to the countryside. (It's not clear that…)",
+        "es": "Está claro que van al campo. (No está claro que…)"
       },
       "answer": "No está claro que vayan al campo.",
       "accept": [
@@ -2375,8 +2375,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that he knows the truth.",
-        "es": "Es seguro que sabe la verdad."
+        "en": "It's certain that he knows the truth. (It's possible that…)",
+        "es": "Es seguro que sabe la verdad. (Es posible que…)"
       },
       "answer": "Es posible que sepa la verdad.",
       "accept": [
@@ -2401,8 +2401,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I see that you know my number.",
-        "es": "Veo que sabes mi número."
+        "en": "I see that you know my number. (I hope that…)",
+        "es": "Veo que sabes mi número. (Espero que…)"
       },
       "answer": "Espero que sepas mi número.",
       "accept": [
@@ -2427,8 +2427,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that he doesn't know anything.",
-        "es": "Es seguro que no sabe nada."
+        "en": "It's certain that he doesn't know anything. (It's possible that…)",
+        "es": "Es seguro que no sabe nada. (Es posible que…)"
       },
       "answer": "Es posible que no sepa nada.",
       "accept": [
@@ -2454,8 +2454,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "He says we know the reason.",
-        "es": "Dice que sabemos la razón."
+        "en": "He says we know the reason. (He wants… to…)",
+        "es": "Dice que sabemos la razón. (Quiere que…)"
       },
       "answer": "Quiere que sepamos la razón.",
       "accept": [
@@ -2480,8 +2480,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "Do you think they know the truth?",
-        "es": "¿Piensas que saben la verdad?"
+        "en": "Do you think they know the truth? (Don't you think…?)",
+        "es": "¿Piensas que saben la verdad? (¿No piensas que…?)"
       },
       "answer": "¿No piensas que sepan la verdad?",
       "accept": [
@@ -2506,8 +2506,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I think I can speak Spanish.",
-        "es": "Creo que puedo hablar español."
+        "en": "I think I can speak Spanish. (I don't think…)",
+        "es": "Creo que puedo hablar español. (No creo que…)"
       },
       "answer": "No creo que pueda hablar español.",
       "accept": [
@@ -2532,8 +2532,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's true that you can come tomorrow.",
-        "es": "Es verdad que puedes venir mañana."
+        "en": "It's true that you can come tomorrow. (It's not true that…)",
+        "es": "Es verdad que puedes venir mañana. (No es verdad que…)"
       },
       "answer": "No es verdad que puedas venir mañana.",
       "accept": [
@@ -2558,8 +2558,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I see that he can't eat.",
-        "es": "Veo que no puede comer."
+        "en": "I see that he can't eat. (It's possible that…)",
+        "es": "Veo que no puede comer. (Es posible que…)"
       },
       "answer": "Es posible que no pueda comer.",
       "accept": [
@@ -2573,8 +2573,8 @@
         "409"
       ],
       "why": {
-        "en": "The factual “veo” becomes the uncertain “es posible”, which takes the subjunctive.. Poder is a stem-changing verb (o→ue), it doesn't change in nosotros: pueda.",
-        "es": "El hecho “veo” pasa a lo incierto “es posible”, que pide subjuntivo.. Poder es un verbo con cambio vocálico (o→ue), no cambia en nosotros: pueda."
+        "en": "The factual “veo” becomes the uncertain “es posible”, which takes the subjunctive. Poder is a stem-changing verb (o→ue), it doesn't change in nosotros: pueda.",
+        "es": "El hecho “veo” pasa a lo incierto “es posible”, que pide subjuntivo. Poder es un verbo con cambio vocálico (o→ue), no cambia en nosotros: pueda."
       }
     },
     {
@@ -2585,8 +2585,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I know we can leave early.",
-        "es": "Sé que podemos salir temprano."
+        "en": "I know we can leave early. (I doubt that…)",
+        "es": "Sé que podemos salir temprano. (Dudo que…)"
       },
       "answer": "Dudo que podamos salir temprano.",
       "accept": [
@@ -2612,8 +2612,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's clear that they can come to the party.",
-        "es": "Está claro que pueden venir a la fiesta."
+        "en": "It's clear that they can come to the party. (It's not clear that…)",
+        "es": "Está claro que pueden venir a la fiesta. (No está claro que…)"
       },
       "answer": "No está claro que puedan venir a la fiesta.",
       "accept": [
@@ -2639,8 +2639,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "It's certain that he is asking for a book.",
-        "es": "Es seguro que pide un libro."
+        "en": "It's certain that he is asking for a book. (It's possible that…)",
+        "es": "Es seguro que pide un libro. (Es posible que…)"
       },
       "answer": "Es posible que pida un libro.",
       "accept": [
@@ -2665,8 +2665,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "I see that you're asking for more time.",
-        "es": "Veo que pides más tiempo."
+        "en": "I see that you're asking for more time. (I hope that…)",
+        "es": "Veo que pides más tiempo. (Espero que…)"
       },
       "answer": "Espero que pidas más tiempo.",
       "accept": [
@@ -2691,8 +2691,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "He says he doesn't ask for anything.",
-        "es": "Dice que no pide nada."
+        "en": "He says he doesn't ask for anything. (He wants… to…)",
+        "es": "Dice que no pide nada. (Quiere que…)"
       },
       "answer": "Quiere que no pida nada.",
       "accept": [
@@ -2718,8 +2718,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "He says we order the food.",
-        "es": "Dice que pedimos la comida."
+        "en": "He says we order the food. (He wants… to…)",
+        "es": "Dice que pedimos la comida. (Quiere que…)"
       },
       "answer": "Quiere que pidamos la comida.",
       "accept": [
@@ -2744,8 +2744,8 @@
         "to": "subjuntivo-presente"
       },
       "prompt": {
-        "en": "Do you think they're asking for more money?",
-        "es": "¿Piensas que piden más dinero?"
+        "en": "Do you think they're asking for more money? (Don't you think…?)",
+        "es": "¿Piensas que piden más dinero? (¿No piensas que…?)"
       },
       "answer": "¿No piensas que pidan más dinero?",
       "accept": [

@@ -1313,6 +1313,7 @@
       "es": "We go to ___ park on Sundays.",
       "word": "the",
       "answer": "the",
+      "accept": ["a"],
       "tr": {
         "en": "We go to the park on Sundays.",
         "es": "Vamos al parque los domingos."

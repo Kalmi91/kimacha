@@ -1158,6 +1158,7 @@
       "verb": "menni",
       "person": "nektek",
       "answer": "mennetek kellett volna",
+      "accept": ["kellett volna mennetek"],
       "table": "kellett-volna"
     },
     {
@@ -1198,6 +1199,7 @@
       "verb": "tanulni",
       "person": "nekem",
       "answer": "tanulnom kellett volna",
+      "accept": ["kellett volna tanulnom"],
       "table": "kellett-volna"
     },
     {

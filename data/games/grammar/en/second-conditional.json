@@ -1101,6 +1101,7 @@
         "won",
         "would"
       ],
+      "accept": [[], ["could", "might"]],
       "tr": {
         "en": "If I won the lottery, I would buy a house.",
         "es": "Si ganara la lotería, compraría una casa."
@@ -1119,6 +1120,7 @@
         "had",
         "would"
       ],
+      "accept": [[], ["could", "might"]],
       "tr": {
         "en": "If she had more time, she would learn Japanese.",
         "es": "Si tuviera más tiempo, aprendería japonés."
@@ -1155,6 +1157,7 @@
         "would",
         "saw"
       ],
+      "accept": [["could"], []],
       "tr": {
         "en": "What would you do if you saw a ghost?",
         "es": "¿Qué harías si vieras un fantasma?"
@@ -1173,6 +1176,7 @@
         "lived",
         "would"
       ],
+      "accept": [[], ["could", "might"]],
       "tr": {
         "en": "If we lived near the sea, we would go swimming every day.",
         "es": "Si viviéramos cerca del mar, iríamos a nadar todos los días."
@@ -1189,6 +1193,7 @@
       "es": "If I had a car, I will drive to work.",
       "wrongIndex": 6,
       "answer": "would",
+      "accept": ["could", "might"],
       "explain": {
         "en": "In the result part of the second conditional we use would + the base verb: I would drive, she would pass. Will belongs to the first conditional.",
         "es": "En la parte del resultado del segundo condicional se usa would + verbo base: I would drive, she would pass. Will es del primer condicional."
@@ -1253,6 +1258,7 @@
       "es": "What will you do if you saw a ghost?",
       "wrongIndex": 1,
       "answer": "would",
+      "accept": ["could"],
       "explain": {
         "en": "Second conditional: if + past simple, would + base verb. It is about an unreal or unlikely situation now: If I won the lottery, I would buy a house.",
         "es": "Segundo condicional: if + pasado simple, would + verbo base. Habla de una situación irreal o poco probable ahora: If I won the lottery, I would buy a house."

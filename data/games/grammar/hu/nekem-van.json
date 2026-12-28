@@ -222,7 +222,7 @@
     },
     {
       "id": "nekem-van-c02",
-      "sentence": "Van ___.",
+      "sentence": "Nekem van ___.",
       "options": ["kutyám", "kutya", "kutyája"],
       "correct": 0,
       "why": {
@@ -439,7 +439,7 @@
     },
     {
       "id": "nekem-van-c08",
-      "sentence": "Gábornak nincs autója, ___ van.",
+      "sentence": "Gábornak nincs autója, ___ van: az én autóm új.",
       "options": ["nekem", "neki", "nekik"],
       "correct": 0,
       "why": {
@@ -457,7 +457,7 @@
         }
       },
       "examples": ["Nekem van, neked nincs.", "Annának van, Péternek nincs."],
-      "tr": { "en": "Gábor has no car, I do.", "es": "Gábor no tiene coche, yo sí." }
+      "tr": { "en": "Gábor has no car, I do: my car is new.", "es": "Gábor no tiene coche, yo sí: mi coche es nuevo." }
     },
     {
       "id": "nekem-van-f08",
@@ -505,7 +505,7 @@
     },
     {
       "id": "nekem-van-c09",
-      "sentence": "Van ___?",
+      "sentence": "Péter, neked van ___?",
       "options": ["kulcsod", "kulcsom", "kulcs"],
       "correct": 0,
       "why": {
@@ -523,7 +523,7 @@
         }
       },
       "examples": ["Van autód?", "Neked van kutyád?"],
-      "tr": { "en": "Do you have a key?", "es": "¿Tienes llave?" }
+      "tr": { "en": "Péter, do you have a key?", "es": "Péter, ¿tienes llave?" }
     },
     {
       "id": "nekem-van-f09",
@@ -588,12 +588,12 @@
     },
     {
       "id": "nekem-van-c12",
-      "sentence": "Van egy ___.",
+      "sentence": "Nekem van egy ___.",
       "options": ["húgom", "húgod", "húga"],
       "correct": 0,
       "why": {
-        "en": "No owner word, so the ending decides: -om means I have a younger sister.",
-        "es": "No hay palabra de poseedor, así que decide la terminación: -om significa que yo tengo una hermana menor."
+        "en": "Nekem names the owner, so the noun takes the ending for I: húgom = my younger sister.",
+        "es": "Nekem nombra al dueño, así que el sustantivo lleva la terminación de yo: húgom = mi hermana menor."
       },
       "wrong": {
         "húgod": {

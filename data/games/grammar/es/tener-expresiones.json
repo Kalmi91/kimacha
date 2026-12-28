@@ -1058,6 +1058,7 @@
       "person": "to feel like (doing)",
       "q": { "en": "How do you say \"to feel like (doing)\" with tener?", "es": "¿Cómo se dice «to feel like (doing)» con tener?" },
       "answer": "tener ganas de",
+      "accept": ["tener ganas"],
       "table": "tener-expresiones",
       "wrong": {
         "tener ganas para": {

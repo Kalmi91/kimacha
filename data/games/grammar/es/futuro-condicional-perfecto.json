@@ -990,6 +990,7 @@
       "kind": "form",
       "verb": "hablar",
       "person": "yo",
+      "q": {"en": "Future perfect of \"hablar\" for \"yo\"?", "es": "¿Futuro perfecto de «hablar», «yo»?"},
       "answer": "habré hablado",
       "table": "fut-perf",
       "wrong": {
@@ -1008,6 +1009,7 @@
       "kind": "form",
       "verb": "comer",
       "person": "tú",
+      "q": {"en": "Future perfect of \"comer\" for \"tú\"?", "es": "¿Futuro perfecto de «comer», «tú»?"},
       "answer": "habrás comido",
       "table": "fut-perf",
       "wrong": {
@@ -1026,6 +1028,7 @@
       "kind": "form",
       "verb": "vivir",
       "person": "él/ella/usted",
+      "q": {"en": "Future perfect of \"vivir\" for \"él/ella/usted\"?", "es": "¿Futuro perfecto de «vivir», «él/ella/usted»?"},
       "answer": "habrá vivido",
       "table": "fut-perf",
       "wrong": {
@@ -1044,6 +1047,7 @@
       "kind": "form",
       "verb": "hacer",
       "person": "nosotros",
+      "q": {"en": "Future perfect of \"hacer\" for \"nosotros\"?", "es": "¿Futuro perfecto de «hacer», «nosotros»?"},
       "answer": "habremos hecho",
       "table": "fut-perf",
       "wrong": {
@@ -1062,6 +1066,7 @@
       "kind": "form",
       "verb": "ver",
       "person": "ellos/ellas/ustedes",
+      "q": {"en": "Future perfect of \"ver\" for \"ellos/ellas/ustedes\"?", "es": "¿Futuro perfecto de «ver», «ellos/ellas/ustedes»?"},
       "answer": "habrán visto",
       "table": "fut-perf",
       "wrong": {
@@ -1080,6 +1085,7 @@
       "kind": "form",
       "verb": "decir",
       "person": "yo",
+      "q": {"en": "Future perfect of \"decir\" for \"yo\"?", "es": "¿Futuro perfecto de «decir», «yo»?"},
       "answer": "habré dicho",
       "table": "fut-perf",
       "wrong": {
@@ -1098,6 +1104,7 @@
       "kind": "form",
       "verb": "escribir",
       "person": "ellos/ellas/ustedes",
+      "q": {"en": "Future perfect of \"escribir\" for \"ellos/ellas/ustedes\"?", "es": "¿Futuro perfecto de «escribir», «ellos/ellas/ustedes»?"},
       "answer": "habrán escrito",
       "table": "fut-perf",
       "wrong": {
@@ -1116,6 +1123,7 @@
       "kind": "form",
       "verb": "volver",
       "person": "tú",
+      "q": {"en": "Future perfect of \"volver\" for \"tú\"?", "es": "¿Futuro perfecto de «volver», «tú»?"},
       "answer": "habrás vuelto",
       "table": "fut-perf",
       "wrong": {

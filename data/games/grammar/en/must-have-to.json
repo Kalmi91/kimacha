@@ -895,12 +895,7 @@
         "do",
         "has"
       ],
-      "accept": [
-        [],
-        [
-          "had"
-        ]
-      ],
+      "accept": [[], ["had", "goes", "needs"]],
       "tr": {
         "en": "You do not have to pay. It is free today. My brother has to work every Saturday.",
         "es": "No tienes que pagar. Hoy es gratis. Mi hermano tiene que trabajar todos los sábados."
@@ -937,6 +932,7 @@
         "had",
         "have"
       ],
+      "accept": [["went", "needed"], ["need", "want"]],
       "tr": {
         "en": "Yesterday I had to work late. Tomorrow I have to get up early.",
         "es": "Ayer tuve que trabajar hasta tarde. Mañana tengo que levantarme temprano."
@@ -997,6 +993,7 @@
       "es": "He have to work on Saturday.",
       "wrongIndex": 1,
       "answer": "has",
+      "accept": ["had", "needs"],
       "explain": {
         "en": "Have to is a normal verb: he / she / it has to, I / you / we / they have to.",
         "es": "Have to es un verbo normal: he / she / it has to, I / you / we / they have to."
@@ -1066,6 +1063,7 @@
       "es": "She ___ to wear a uniform at school.",
       "word": "have",
       "answer": "has",
+      "accept": ["had"],
       "tr": {
         "en": "She has to wear a uniform at school.",
         "es": "Tiene que llevar uniforme en el colegio."
@@ -1087,6 +1085,7 @@
       "es": "We ___ to be at school at eight.",
       "word": "have",
       "answer": "have",
+      "accept": ["had"],
       "tr": {
         "en": "We have to be at school at eight.",
         "es": "Tenemos que estar en la escuela a las ocho."

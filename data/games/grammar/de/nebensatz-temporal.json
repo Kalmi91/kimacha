@@ -398,6 +398,7 @@
       "verb": "Konjunktion",
       "person": "vorher",
       "answer": "bevor",
+      "accept": ["ehe"],
       "table": "zeit-konjunktionen"
     },
     {
@@ -645,8 +646,8 @@
       "es": "Jedes Mal, wenn ich komme, kocht Anna.",
       "target": "wenn",
       "tr": {
-        "en": "Every time I come, Anna is cooking.",
-        "es": "Cada vez que llego, Anna está cocinando."
+        "en": "Every time I come, Anna cooks.",
+        "es": "Cada vez que vengo, Anna cocina."
       },
       "options": [
         {
@@ -680,7 +681,7 @@
     },
     {
       "id": "nebensatz-temporal-c07",
-      "sentence": "Ich höre Musik, ___ ich koche.",
+      "sentence": "Ich höre Musik, ___ ich koche. Ich mache beides zur gleichen Zeit.",
       "options": [
         "bis",
         "während",
@@ -706,8 +707,8 @@
         "Er singt, während er arbeitet."
       ],
       "tr": {
-        "en": "I listen to music while I cook.",
-        "es": "Escucho música mientras cocino."
+        "en": "I listen to music while I cook. I do both at the same time.",
+        "es": "Escucho música mientras cocino. Hago las dos cosas al mismo tiempo."
       }
     },
     {
@@ -756,6 +757,7 @@
       "verb": "Perfekt",
       "person": "er / arbeiten",
       "answer": "gearbeitet hat",
+      "accept": ["seitdem"],
       "table": "verb-ende"
     },
     {
@@ -796,6 +798,7 @@
       "verb": "Konjunktion",
       "person": "jedes Mal",
       "answer": "wenn",
+      "accept": ["immer wenn"],
       "table": "zeit-konjunktionen"
     },
     {

@@ -175,7 +175,7 @@
           "examples": [
             { "es": "A folyó hosszú.", "tr": { "en": "The river is long.", "es": "El río es largo." } },
             { "es": "Jó napot!", "tr": { "en": "Good day!", "es": "¡Buenos días!" } },
-            { "es": "Január hideg.", "tr": { "en": "January is cold.", "es": "Enero es frío." } }
+            { "es": "A január hideg.", "tr": { "en": "January is cold.", "es": "Enero es frío." } }
           ]
         },
         {
@@ -496,7 +496,7 @@
     },
     {
       "id": "kiejtes-abc-c05",
-      "sentence": "Kérek ___.",
+      "sentence": "Kérek ___ a levesbe.",
       "options": ["sót", "szót", "zsót"],
       "correct": 0,
       "why": {
@@ -514,7 +514,7 @@
         }
       },
       "examples": ["A só fehér.", "A sör hideg."],
-      "tr": { "en": "I'd like some salt.", "es": "Quisiera sal." }
+      "tr": { "en": "I'd like some salt in the soup.", "es": "Quisiera sal en la sopa." }
     },
     {
       "id": "kiejtes-abc-f05",

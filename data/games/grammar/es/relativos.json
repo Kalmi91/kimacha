@@ -758,6 +758,7 @@
       "verb": "relativo",
       "person": "El amigo con ___ vivo es de Oaxaca.",
       "answer": "quien",
+      "accept": ["el que", "el cual"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -776,6 +777,7 @@
       "verb": "relativo",
       "person": "Las chicas con ___ estudio son de México.",
       "answer": "quienes",
+      "accept": ["las que", "las cuales"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -794,6 +796,7 @@
       "verb": "relativo",
       "person": "El jefe para ___ trabajo es muy amable.",
       "answer": "quien",
+      "accept": ["el que", "el cual"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -808,6 +811,7 @@
       "verb": "relativo",
       "person": "Las señoras a ___ ayudé son mis vecinas.",
       "answer": "quienes",
+      "accept": ["las que", "las cuales"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -826,6 +830,7 @@
       "verb": "relativo",
       "person": "La ciudad ___ vivo es muy grande.",
       "answer": "donde",
+      "accept": ["en la que", "en donde", "en que"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -840,6 +845,7 @@
       "verb": "relativo",
       "person": "El café ___ trabajo está cerca.",
       "answer": "donde",
+      "accept": ["en el que", "en donde", "en que"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -854,6 +860,7 @@
       "verb": "relativo",
       "person": "La casa ___ nací es muy vieja.",
       "answer": "donde",
+      "accept": ["en la que", "en donde", "en que"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -868,6 +875,7 @@
       "verb": "relativo",
       "person": "Mi tía, a ___ quiero mucho, vive en Madrid.",
       "answer": "quien",
+      "accept": ["la que", "la cual"],
       "table": "relativos",
       "wrong": {
         "quienes": {
@@ -1275,6 +1283,7 @@
         "quien",
         "que"
       ],
+      "accept": [["en la que", "en donde", "en que"], ["el que"], []],
       "tr": {
         "en": "The house where I live is small. The man I talk to is my uncle. The book I am reading is very good.",
         "es": "La casa donde vivo es pequeña. El hombre con quien hablo es mi tío. El libro que leo es muy bueno."
@@ -1294,6 +1303,7 @@
         "donde",
         "que"
       ],
+      "accept": [["los que"], ["en la que", "en donde", "en que"], []],
       "tr": {
         "en": "The friends I met yesterday are from Puebla. The city where I was born is very big. The clothes I bought are cheap.",
         "es": "Los amigos a quienes conocí ayer son de Puebla. La ciudad donde nací es muy grande. La ropa que compré es barata."
@@ -1313,6 +1323,7 @@
         "donde",
         "que"
       ],
+      "accept": [["los que"], ["en la que", "en donde", "en que"], []],
       "tr": {
         "en": "The boys I play football with live nearby. The shop where I buy bread is on the corner. The lady who sells the bread is very kind.",
         "es": "Los chicos con quienes juego al fútbol viven cerca. La tienda donde compro pan está en la esquina. La señora que vende el pan es muy amable."
@@ -1332,6 +1343,7 @@
         "donde",
         "que"
       ],
+      "accept": [["la que"], ["en el que", "en donde", "en que"], []],
       "tr": {
         "en": "My neighbor, whom I know well, works at a bank. The restaurant where we eat today is new. The food my mom cooked is delicious.",
         "es": "Mi vecina, a quien conozco bien, trabaja en un banco. El restaurante donde comemos hoy es nuevo. La comida que cocinó mi mamá es deliciosa."
@@ -1351,6 +1363,7 @@
         "quien",
         "que"
       ],
+      "accept": [["en la que", "en donde", "en que"], ["el que"], []],
       "tr": {
         "en": "This is the school where I studied. The teacher I told you about is very young. The books I read are from the library.",
         "es": "Esta es la escuela donde estudié. El profesor de quien te hablé es muy joven. Los libros que leo son de la biblioteca."
@@ -1367,6 +1380,7 @@
       "es": "La casa que vivo es pequeña.",
       "wrongIndex": 2,
       "answer": "donde",
+      "accept": ["en la que", "en que", "en donde", "en la cual"],
       "explain": {
         "en": "A place needs donde here: the house is where I live, not an object of vivo.",
         "es": "Un lugar necesita donde aquí: la casa es donde vivo, no el objeto de vivo."
@@ -1383,6 +1397,7 @@
       "es": "El señor con que hablé es mi jefe.",
       "wrongIndex": 3,
       "answer": "quien",
+      "accept": ["el que", "el cual"],
       "explain": {
         "en": "A person after a preposition takes quien: con quien, not con que.",
         "es": "Una persona después de una preposición lleva quien: con quien, no con que."
@@ -1399,6 +1414,7 @@
       "es": "Los amigos con quien trabajo son de Oaxaca.",
       "wrongIndex": 3,
       "answer": "quienes",
+      "accept": ["los que", "los cuales"],
       "explain": {
         "en": "Several people take the plural quienes: con quienes, not con quien.",
         "es": "Varias personas llevan el plural quienes: con quienes, no con quien."
@@ -1431,6 +1447,7 @@
       "es": "La señora a que ayudé es muy amable.",
       "wrongIndex": 3,
       "answer": "quien",
+      "accept": ["la que", "la cual"],
       "explain": {
         "en": "A person after a preposition takes quien: a quien, not a que.",
         "es": "Una persona después de una preposición lleva quien: a quien, no a que."

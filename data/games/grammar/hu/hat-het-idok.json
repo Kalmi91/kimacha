@@ -781,6 +781,7 @@
       "kind": "form",
       "verb": "mehet",
       "person": "én",
+      "q": {"en": "Write the PAST of \"mehet\" for \"én\" (could, was allowed to).", "es": "Escribe el PASADO de «mehet» para «én» (podía, pudo)."},
       "answer": "mehettem",
       "table": "hh-past"
     },
@@ -821,6 +822,7 @@
       "kind": "form",
       "verb": "várhat",
       "person": "ti",
+      "q": {"en": "Write the PAST of \"várhat\" for \"ti\" (could, was allowed to).", "es": "Escribe el PASADO de «várhat» para «ti» (podía, pudo)."},
       "answer": "várhattatok",
       "table": "hh-past"
     },
@@ -861,6 +863,7 @@
       "kind": "form",
       "verb": "jöhet",
       "person": "ő",
+      "q": {"en": "Write the PAST of \"jöhet\" for \"ő\" (could, was allowed to).", "es": "Escribe el PASADO de «jöhet» para «ő» (podía, pudo)."},
       "answer": "jöhetett",
       "table": "hh-past"
     },
@@ -901,6 +904,7 @@
       "kind": "form",
       "verb": "kérhet + a számlát",
       "person": "ő",
+      "q": {"en": "Write the PAST of \"kérhet + a számlát\" for \"ő\" (could, was allowed to).", "es": "Escribe el PASADO de «kérhet + a számlát» para «ő» (podía, pudo)."},
       "answer": "kérhette",
       "table": "hh-past-def"
     },
@@ -941,6 +945,7 @@
       "kind": "form",
       "verb": "láthat + a lakást",
       "person": "ti",
+      "q": {"en": "Write the PAST of \"láthat + a lakást\" for \"ti\" (could, was allowed to).", "es": "Escribe el PASADO de «láthat + a lakást» para «ti» (podía, pudo)."},
       "answer": "láthattátok",
       "table": "hh-past-def"
     },
@@ -981,6 +986,7 @@
       "kind": "form",
       "verb": "mehet",
       "person": "én",
+      "q": {"en": "Write the CONDITIONAL of \"mehet\" for \"én\" (could, would be allowed to).", "es": "Escribe el CONDICIONAL de «mehet» para «én» (podría)."},
       "answer": "mehetnék",
       "table": "hh-cond"
     },
@@ -1021,6 +1027,7 @@
       "kind": "form",
       "verb": "várhat",
       "person": "te",
+      "q": {"en": "Write the CONDITIONAL of \"várhat\" for \"te\" (could, would be allowed to).", "es": "Escribe el CONDICIONAL de «várhat» para «te» (podría)."},
       "answer": "várhatnál",
       "table": "hh-cond"
     },
@@ -1061,6 +1068,7 @@
       "kind": "form",
       "verb": "jöhet",
       "person": "ők",
+      "q": {"en": "Write the CONDITIONAL of \"jöhet\" for \"ők\" (could, would be allowed to).", "es": "Escribe el CONDICIONAL de «jöhet» para «ők» (podría)."},
       "answer": "jöhetnének",
       "table": "hh-cond"
     },
@@ -1101,6 +1109,7 @@
       "kind": "form",
       "verb": "kérhet + a számlát",
       "person": "én",
+      "q": {"en": "Write the CONDITIONAL of \"kérhet + a számlát\" for \"én\" (could, would be allowed to).", "es": "Escribe el CONDICIONAL de «kérhet + a számlát» para «én» (podría)."},
       "answer": "kérhetném",
       "table": "hh-cond-def"
     },
@@ -1141,6 +1150,7 @@
       "kind": "form",
       "verb": "láthat + a lakást",
       "person": "te",
+      "q": {"en": "Write the CONDITIONAL of \"láthat + a lakást\" for \"te\" (could, would be allowed to).", "es": "Escribe el CONDICIONAL de «láthat + a lakást» para «te» (podría)."},
       "answer": "láthatnád",
       "table": "hh-cond-def"
     },

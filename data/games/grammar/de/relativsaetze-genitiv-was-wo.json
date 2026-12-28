@@ -530,6 +530,7 @@
       "verb": "Relativwort",
       "person": "die Stadt",
       "answer": "wo",
+      "accept": ["die", "in der"],
       "table": "relativwort-was-wo"
     },
     {

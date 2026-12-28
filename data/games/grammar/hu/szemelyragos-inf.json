@@ -1014,7 +1014,7 @@
       "options": [
         "parkolni",
         "parkolnom",
-        "parkolnod"
+        "parkolok"
       ],
       "correct": 0,
       "why": {
@@ -1026,9 +1026,9 @@
           "en": "parkolnom is \"I\": the sentence would say that only the speaker may not park.",
           "es": "parkolnom es «yo»: la frase diría que solo el hablante no puede estacionarse."
         },
-        "parkolnod": {
-          "en": "parkolnod is \"you\" (one person), not a rule for everybody.",
-          "es": "parkolnod es «tú» (una persona), no una regla para todos."
+        "parkolok": {
+          "en": "parkolok is 'I park', a conjugated verb; after szabad you need an infinitive.",
+          "es": "parkolok es «estaciono», un verbo conjugado; después de szabad hace falta un infinitivo."
         }
       },
       "examples": [

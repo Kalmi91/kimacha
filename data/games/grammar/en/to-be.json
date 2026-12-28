@@ -1210,6 +1210,7 @@
       "es": "We ___ good friends.",
       "word": "be",
       "answer": "are",
+      "accept": ["have"],
       "tr": {
         "en": "We are good friends.",
         "es": "Somos buenos amigos."

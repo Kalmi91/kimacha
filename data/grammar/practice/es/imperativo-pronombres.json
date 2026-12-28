@@ -2641,9 +2641,9 @@
      "sentence": "No ___ ahora, Ana.",
      "options": [
       "me lo digas",
-      "No digasmelo",
-      "No me lo dices",
-      "No lo me digas"
+      "digasmelo",
+      "me lo dices",
+      "lo me digas"
      ],
      "cat": 1,
      "why": {
@@ -2679,9 +2679,9 @@
      "sentence": "No ___ aquí, Luis.",
      "options": [
       "te sientes",
-      "No siéntate",
-      "No te sientas",
-      "No te sentes"
+      "siéntate",
+      "te sientas",
+      "te sentes"
      ],
      "cat": 1,
      "why": {
@@ -2717,9 +2717,9 @@
      "sentence": "No ___, por favor, Marta.",
      "options": [
       "te vayas",
-      "No te vas",
-      "No vayate",
-      "No te vayes"
+      "te vas",
+      "vayate",
+      "te vayes"
      ],
      "cat": 1,
      "why": {
@@ -2755,9 +2755,9 @@
      "sentence": "No ___ con eso, Pedro.",
      "options": [
       "me ayudes",
-      "No ayúdame",
-      "No me ayudas",
-      "No me ayuda"
+      "ayúdame",
+      "me ayudas",
+      "me ayuda"
      ],
      "cat": 1,
      "why": {
@@ -2793,9 +2793,9 @@
      "sentence": "No ___ a él, Luis.",
      "options": [
       "se lo des",
-      "No se lo dés",
-      "No des selo",
-      "No le lo des"
+      "se lo dés",
+      "des selo",
+      "le lo des"
      ],
      "cat": 1,
      "why": {
