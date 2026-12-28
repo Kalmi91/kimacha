@@ -1447,7 +1447,8 @@
       "accept": [
         "¡Ni que fuera millonario!",
         "Ni que fuera millonario.",
-        "¡Ni que fuese millonario!"
+        "¡Ni que fuese millonario!",
+        "¡Ni que yo fuese millonario!"
       ],
       "wordIds": [
         "11",
@@ -1474,7 +1475,8 @@
       "accept": [
         "¡Ni que fuera el rey!",
         "Ni que fuera el rey.",
-        "¡Ni que fuese el rey!"
+        "¡Ni que fuese el rey!",
+        "¡Ni que él fuese el rey!"
       ],
       "wordIds": [
         "12",
@@ -1513,6 +1515,12 @@
         "pase",
         "serás"
       ],
+      "accept": [
+        [],
+        [
+          "eres"
+        ]
+      ],
       "tr": {
         "en": "Whatever happens, you will always be my brother.",
         "es": "Pase lo que pase, tú siempre serás mi hermano. (pasar; ser)"
@@ -1536,7 +1544,7 @@
         "es": "Que yo sepa, Luis no tiene hijos. (saber; tener)"
       },
       "why": {
-        "en": "Que yo sepa and que yo recuerde mean \"as far as I know / remember\": que yo sepa, + indicativo: no tiene.",
+        "en": "Que yo sepa and que yo recuerde mean \"as far as I know / remember\": que yo sepa, + indicative: no tiene.",
         "es": "Que yo sepa y que yo recuerde quieren decir \"según lo que sé\": que yo sepa, + indicativo: no tiene."
       }
     },
@@ -1548,6 +1556,14 @@
       "answers": [
         "Quién",
         "pudiera"
+      ],
+      "accept": [
+        [
+          "Ojalá"
+        ],
+        [
+          "pudiese"
+        ]
       ],
       "tr": {
         "en": "If only I could fly like a bird!",
@@ -1591,6 +1607,12 @@
         "cueste",
         "compraremos"
       ],
+      "accept": [
+        [],
+        [
+          "compramos"
+        ]
+      ],
       "tr": {
         "en": "Whatever it costs, we will buy the house.",
         "es": "Cueste lo que cueste, compraremos la casa. (costar; comprar, nosotros)"
@@ -1622,7 +1644,7 @@
         "es": "Ojalá tuviera alas y pudiera volar. (tener; poder, yo)"
       },
       "why": {
-        "en": "Ojalá + imperfect subjunctive is an unlikely wish; with the present, a possible one: ojalá tuviera, casi imposible.",
+        "en": "Ojalá + imperfect subjunctive is an unlikely wish; with the present, a possible one: ojalá tuviera, almost impossible.",
         "es": "Ojalá + imperfecto de subjuntivo es un deseo difícil; con el presente, un deseo posible: ojalá tuviera, casi imposible."
       }
     },
@@ -1652,6 +1674,13 @@
       "answers": [
         "recordemos",
         "llegó"
+      ],
+      "accept": [
+        [],
+        [
+          "llega",
+          "llegaba"
+        ]
       ],
       "tr": {
         "en": "As far as we remember, she was never late.",
@@ -1703,6 +1732,9 @@
       "es": "¡Quién es tan alto como tú!",
       "wrongIndex": 1,
       "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
       "explain": {
         "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién fuera tan alto!.",
         "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién fuera tan alto!."
@@ -1735,6 +1767,9 @@
       "es": "¡Ni que soy tu criado!",
       "wrongIndex": 2,
       "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
       "explain": {
         "en": "Ni que + imperfect subjunctive rejects something exaggerated: ¡ni que fuera tu criado!.",
         "es": "Ni que + imperfecto de subjuntivo rechaza algo exagerado: ¡ni que fuera tu criado!."
@@ -1780,11 +1815,15 @@
       "id": "si-fix-07",
       "kind": "fix",
       "trial": true,
-      "es": "Ojalá soy verano todo el año.",
+      "es": "Ojalá es verano todo el año.",
       "wrongIndex": 1,
       "answer": "fuera",
+      "accept": [
+        "sea",
+        "fuese"
+      ],
       "explain": {
-        "en": "Ojalá + imperfect subjunctive is an unlikely wish; with the present, a possible one: ojalá fuera, no es posible.",
+        "en": "Ojalá + imperfect subjunctive is an unlikely wish; with the present, a possible one: ojalá fuera, it is not possible.",
         "es": "Ojalá + imperfecto de subjuntivo es un deseo difícil; con el presente, un deseo posible: ojalá fuera, no es posible."
       },
       "tr": {
@@ -1852,6 +1891,9 @@
       "es": "¡___ supiera cantar como ella!",
       "word": "quién",
       "answer": "Quién",
+      "accept": [
+        "Ni que"
+      ],
       "tr": {
         "en": "If only I could sing like her!",
         "es": "¡Quién supiera cantar como ella!"
@@ -2041,6 +2083,9 @@
       "es": "¡Quién ___ ahora en la playa!",
       "word": "estar",
       "answer": "estuviera",
+      "accept": [
+        "estuviese"
+      ],
       "tr": {
         "en": "If only I were on the beach now!",
         "es": "¡Quién estuviera ahora en la playa!"
@@ -2086,7 +2131,8 @@
       },
       "es": "¡Quién tuviera veinte años otra vez!",
       "accept": [
-        "¡Quién otra vez tuviera veinte años!"
+        "¡Quién otra vez tuviera veinte años!",
+        "¡Quién tuviera otra vez veinte años!"
       ]
     },
     {
@@ -2110,7 +2156,10 @@
         "en": "I wish everyone were like you!",
         "es": "¡Ojalá todos fueran como tú!"
       },
-      "es": "¡Ojalá todos fueran como tú!"
+      "es": "¡Ojalá todos fueran como tú!",
+      "accept": [
+        "¡Ojalá fueran todos como tú!"
+      ]
     },
     {
       "id": "si-order-06",

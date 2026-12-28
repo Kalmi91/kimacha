@@ -2,7 +2,7 @@
 // tab, lib/sentenceGrow.ts and lib/sentenceTalk.ts). A sentence has several good translations: the data lists them (' / '
 // between them, the first one is the one shown), and the rules here add what never needs to be written out: English
 // contractions, "I'm eating" for "I eat", mom / mother; Spanish left-out or added pronoun, "Hoy no trabajo" / "No trabajo hoy",
-// the regional word (carro / coche) and the learner's own gender (cansado / cansada); Hungarian left-out or added pronoun, kis /
+// "Tengo perro" / "Tengo un perro", the regional word (carro / coche) and the learner's own gender (cansado / cansada); Hungarian left-out or added pronoun, kis /
 // kicsi, anya / anyu. Pure.
 
 import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
@@ -118,6 +118,14 @@ const PRONOUNS: Record<string, readonly string[]> = {
   he: ['él'], "he's": ['él'], she: ['ella'], "she's": ['ella'], they: ['ellos', 'ellas'], "they're": ['ellos', 'ellas'],
 };
 const MOVABLE = ['hoy', 'ahora', 'mañana', 'ahorita', 'aquí', 'también', 'siempre', 'ayer', 'anoche'];
+// What a person has one of: Spanish says it with or without the article ("Tengo perro" = "Tengo un perro").
+const OWNED: Record<string, 'un' | 'una'> = {
+  casa: 'una', perro: 'un', perra: 'una', gato: 'un', gata: 'una', carro: 'un', coche: 'un', auto: 'un', moto: 'una', bicicleta: 'una', teléfono: 'un',
+  celular: 'un', computadora: 'una', jardín: 'un', novio: 'un', novia: 'una', mapa: 'un', reserva: 'una',
+};
+const HAVE = /^(tengo|tienes|tiene|tenemos|tienen)$/;
+const ARTICLE = /^(el|la|los|las|mi|tu|su)$/;
+const LIKING = /^(gustan?|encantan?|interesan?|molestan?|duelen?)$/;
 // Words that may stand before a verb with no subject of its own ("Hoy no estoy cansado").
 const NO_SUBJECT = new Set(['no', 'hoy', 'ya', 'sí', 'hola', 'gracias', 'ahora', 'ahorita', 'pero', 'también', 'yo', 'tú', 'ayer', 'anoche']);
 
@@ -181,6 +189,41 @@ function spanishForms(sentence: string, prompt: string): string[] {
         if (same.includes(w)) for (const other of same) if (other !== w) add(words.map((x, i) => (i === at ? other : x)));
       });
     }
+  });
+  // "Tengo perro" = "Tengo un perro": without the article only when nothing describes the thing ("Tengo un perro negro")
+  grow((words) => {
+    const at = words.findIndex((w) => HAVE.test(w)) + 1;
+    if (at === 0) return;
+    if (OWNED[words[at]]) add([...words.slice(0, at), OWNED[words[at]], ...words.slice(at)]);
+    const rest = words[at + 2];
+    if (OWNED[words[at + 1]] === words[at] && (rest === undefined || rest === 'aquí')) add([...words.slice(0, at), ...words.slice(at + 1)]);
+  });
+  // "Juego fútbol" = "Juego al fútbol"
+  grow((words) => {
+    const at = words.findIndex((w) => w === 'fútbol' || w === 'tenis');
+    if (at > 0 && /^(jueg|jug)/.test(words[at - 1])) add([...words.slice(0, at), 'al', ...words.slice(at)]);
+  });
+  // "en la noche" = "por la noche" = "de noche"
+  grow((words) => {
+    const at = words.findIndex((w, i) => w === 'en' && words[i + 1] === 'la' && /^(mañana|tarde|noche)$/.test(words[i + 2] ?? ''));
+    if (at < 0) return;
+    add(words.map((w, i) => (i === at ? 'por' : w)));
+    if (words[at + 2] === 'noche') add([...words.slice(0, at), 'de', ...words.slice(at + 2)]);
+  });
+  // "Toco bien la guitarra" = "Toco la guitarra bien", "Me gusta mucho el té" = "Me gusta el té mucho"
+  grow((words) => {
+    const end = words.length;
+    const how = words.findIndex((w, i) => /^(bien|mal)$/.test(w) || (w === 'mucho' && LIKING.test(words[i - 1] ?? '')));
+    if (how >= 0) {
+      const from = words[how - 1] === 'muy' ? how - 1 : how;
+      if (how === end - 3 && from > 0 && ARTICLE.test(words[how + 1])) add([...words.slice(0, from), ...words.slice(how + 1), ...words.slice(from, how + 1)]);
+      if (how === end - 1 && words[how] !== 'mucho' && ARTICLE.test(words[from - 2] ?? '') && from > 2) add([...words.slice(0, from - 2), ...words.slice(from), ...words.slice(from - 2, from)]);
+    }
+  });
+  // "un restaurante bueno" = "un buen restaurante", "un problema grande" = "un gran problema"
+  grow((words) => {
+    const at = words.findIndex((w, i) => words[i - 2] === 'un' && (w === 'bueno' || (w === 'grande' && /^(problema|favor)$/.test(words[i - 1]))));
+    if (at > 0) add([...words.slice(0, at - 1), words[at] === 'bueno' ? 'buen' : 'gran', words[at - 1], ...words.slice(at + 1)]);
   });
   // the pronoun of the person the prompt speaks about
   const own = english.split(/[\s,.!?]+/).find((w) => PRONOUNS[w]);

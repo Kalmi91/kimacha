@@ -102,6 +102,7 @@ describe('Spanish course order: no lesson uses a tense taught later', () => {
   const KNOWN: Record<string, Partial<Record<Structure, number>>> = {
     'sustantivo-numero': { subjuntivo_presente: 1, indefinido: 1 },
     'adjetivo-concordancia': { indefinido: 2, imperativo: 1 },
+    'articulos-genero': { imperativo: 1 }, // the accepted article "unas" on its own, read as a form of unir
     'perifrasis-modales': { subjuntivo_presente: 1 },
     demostrativos: { indefinido: 1 }, // "Aquellos años fueron difíciles."
     'indefinido-regular': { imperfecto: 4 }, // "porque hacía frío"

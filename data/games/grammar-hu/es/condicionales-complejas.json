@@ -154,9 +154,7 @@
  "If you lie again, I'm leaving. (como, as a warning)": "Ha megint hazudsz, elmegyek. (como, figyelmeztetésként)",
  "Como + subjunctive is a threat or a warning: si mientes → como mientas.": "A como + subjuntivo fenyegetés vagy figyelmeztetés: si mientes → como mientas.",
  "If you studied more, you would pass. (Now in the past)": "Ha többet tanulnál, átmennél. (Most múltban)",
- "Unreal condition now: si + imperfect subjunctive, conditional (ahora: si estudiaras).": "Irreális feltétel most: si + imperfecto de subjuntivo, feltételes mód (ahora: si estudiaras).",
  "If we had money, we would travel. (Now in the past)": "Ha lenne pénzünk, utaznánk. (Most múltban)",
- "Unreal condition now: si + imperfect subjunctive, conditional (ahora: si tuviéramos).": "Irreális feltétel most: si + imperfecto de subjuntivo, feltételes mód (ahora: si tuviéramos).",
  "If you had slept last night, you wouldn't be tired now.": "Ha aludtál volna az éjjel, most nem lennél fáradt.",
  "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubieras dormido, no estarías).": "Irreális múltbeli feltétel jelen idejű következménnyel: si + hubiera + participio, egyszerű feltételes mód (si hubieras dormido, no estarías).",
  "Take some money in case we have to pay to get in.": "Vigyél pénzt, hátha fizetni kell a belépőért.",
@@ -176,7 +174,6 @@
  "If it hadn't been for you, I wouldn't live here today.": "Ha te nem lettél volna, ma nem élnék itt.",
  "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si no hubiera sido, no viviría).": "Irreális múltbeli feltétel jelen idejű következménnyel: si + hubiera + participio, egyszerű feltételes mód (si no hubiera sido, no viviría).",
  "I'll do anything to see you happy.": "Bármit megteszek, csak hogy boldognak lássalak.",
- "De + infinitive is the same as a clause with si: misma persona: con tal de + infinitivo.": "A de + főnévi igenév ugyanazt jelenti, mint egy si-s mondat: misma persona: con tal de + infinitivo.",
  "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: a menos que tenga.": "Az a menos que, siempre que, con tal de que, en caso de que és a condición de que után mindig subjuntivo áll: a menos que tenga.",
  "I'll help you unless I have to work.": "Segítek, hacsak nem kell dolgoznom.",
  "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubiera comido, no tendría).": "Irreális múltbeli feltétel jelen idejű következménnyel: si + hubiera + participio, egyszerű feltételes mód (si hubiera comido, no tendría).",
@@ -229,5 +226,8 @@
  "I accept on condition that they pay me.": "Elfogadom azzal a feltétellel, hogy fizetnek.",
  "unhappy": "boldogtalan",
  "start (formal plural order)": "kezdjék",
- "France": "Franciaország"
+ "France": "Franciaország",
+ "Unreal condition now: si + imperfect subjunctive, conditional (now: si estudiaras).": "Irreális feltétel most: si + imperfecto de subjuntivo, feltételes mód (most: si estudiaras).",
+ "Unreal condition now: si + imperfect subjunctive, conditional (now: si tuviéramos).": "Irreális feltétel most: si + imperfecto de subjuntivo, feltételes mód (most: si tuviéramos).",
+ "De + infinitive is the same as a clause with si: same person: con tal de + infinitive.": "A de + főnévi igenév ugyanazt jelenti, mint egy si-s mondat: azonos személynél con tal de + főnévi igenév."
 }

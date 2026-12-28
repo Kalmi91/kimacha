@@ -211,7 +211,6 @@
  "It's a pity that we haven't won.": "Kár, hogy nem nyertünk.",
  "The main verb is past and the action is earlier: hubiera + participle (dudaba que hubiera salido).": "A főige múlt idejű, a cselekvés még korábbi: hubiera + participio (dudaba que hubiera salido).",
  "I doubted that the train had left.": "Kételkedtem benne, hogy a vonat elindult.",
- "The main verb is present or future and the action is earlier: haya + participle (se hayan perdido, el participio no cambia).": "A főige jelen vagy jövő idejű, a cselekvés korábbi: haya + participio (se hayan perdido, el participio no cambia).",
  "Perhaps they have got lost in the forest.": "Talán eltévedtek az erdőben.",
  "Something that did not happen in the past: hubiera + participle (ojalá hubiera nacido).": "Ami a múltban nem történt meg: hubiera + participio (ojalá hubiera nacido).",
  "I wish I had been born in another era.": "Bárcsak más korban születtem volna.",
@@ -221,7 +220,6 @@
  "The main verb is present or future and the action is earlier: haya + participle (se te haya roto).": "A főige jelen vagy jövő idejű, a cselekvés korábbi: haya + participio (se te haya roto).",
  "It is a pity that your dog has died.": "Sajnálom, hogy meghalt a kutyád.",
  "The main verb is present or future and the action is earlier: haya + participle (haya muerto).": "A főige jelen vagy jövő idejű, a cselekvés korábbi: haya + participio (haya muerto).",
- "I am very glad that you have helped me.": "Nagyon örülök, hogy segítettél nekem.",
  "The main verb is present or future and the action is earlier: haya + participle (me hayas ayudado).": "A főige jelen vagy jövő idejű, a cselekvés korábbi: haya + participio (me hayas ayudado).",
  "I wish we hadn't eaten so much last night.": "Bárcsak ne ettünk volna annyit tegnap este.",
  "Something that did not happen in the past: hubiera + participle (ojalá no hubiéramos comido).": "Ami a múltban nem történt meg: hubiera + participio (ojalá no hubiéramos comido).",
@@ -243,5 +241,7 @@
  "When we have had dinner, we'll watch the film.": "Vacsora után megnézzük a filmet.",
  "I'm glad that everyone has come.": "Örülök, hogy mindenki eljött.",
  "He spends as if he had won the lottery.": "Úgy költekezik, mintha megnyerte volna a lottót.",
- "resigned": "lemondott"
+ "resigned": "lemondott",
+ "I am very glad that you helped me yesterday.": "Nagyon örülök, hogy tegnap segítettél nekem.",
+ "The main verb is present or future and the action is earlier: haya + participle (se hayan perdido, the participle stays the same).": "A főige jelen vagy jövő idejű, a cselekvés korábbi: haya + participio (se hayan perdido, a participio marad)."
 }

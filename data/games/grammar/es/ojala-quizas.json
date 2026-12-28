@@ -1488,7 +1488,8 @@
       },
       "answer": "Ojalá mi hermana encuentre trabajo.",
       "accept": [
-        "Ojalá que mi hermana encuentre trabajo."
+        "Ojalá que mi hermana encuentre trabajo.",
+        "Ojalá encuentre trabajo mi hermana."
       ],
       "wordIds": [
         "207",
@@ -1714,6 +1715,16 @@
         "encuentres",
         "sea"
       ],
+      "accept": [
+        [
+          "encontraras",
+          "encontrases"
+        ],
+        [
+          "fuera",
+          "fuese"
+        ]
+      ],
       "tr": {
         "en": "I hope you find a good flat and I hope it isn't expensive.",
         "es": "Ojalá encuentres un buen piso y ojalá no sea caro. (encontrar; ser)"
@@ -1731,6 +1742,13 @@
       "answers": [
         "llego",
         "esperen"
+      ],
+      "accept": [
+        [],
+        [
+          "esperaran",
+          "esperasen"
+        ]
       ],
       "tr": {
         "en": "I may arrive late; I hope they wait for me.",
@@ -1750,6 +1768,15 @@
         "esté",
         "pueda"
       ],
+      "accept": [
+        [
+          "está"
+        ],
+        [
+          "pudiera",
+          "pudiese"
+        ]
+      ],
       "tr": {
         "en": "Perhaps Marta is ill, because she doesn't answer. I hope she can come.",
         "es": "Quizás Marta esté enferma, porque no contesta. Ojalá pueda venir. (estar; poder)"
@@ -1767,6 +1794,12 @@
       "answers": [
         "hay",
         "cuesten"
+      ],
+      "accept": [
+        [],
+        [
+          "cuestan"
+        ]
       ],
       "tr": {
         "en": "There may be tickets, but perhaps they cost a lot.",
@@ -1786,6 +1819,16 @@
         "den",
         "podamos"
       ],
+      "accept": [
+        [
+          "dieran",
+          "diesen"
+        ],
+        [
+          "pudiéramos",
+          "pudiésemos"
+        ]
+      ],
       "tr": {
         "en": "I hope my parents give me permission and we can travel together.",
         "es": "Ojalá mis padres me den permiso y podamos viajar juntos. (dar; poder, nosotros)"
@@ -1803,6 +1846,16 @@
       "answers": [
         "llueva",
         "haga"
+      ],
+      "accept": [
+        [
+          "lloviera",
+          "lloviese"
+        ],
+        [
+          "hiciera",
+          "hiciese"
+        ]
       ],
       "tr": {
         "en": "I hope it doesn't rain on Sunday and it is warm.",
@@ -1840,6 +1893,14 @@
         "quieran",
         "prefieran"
       ],
+      "accept": [
+        [
+          "quieren"
+        ],
+        [
+          "prefieren"
+        ]
+      ],
       "tr": {
         "en": "Perhaps they don't want to talk; perhaps they prefer to be alone.",
         "es": "Tal vez no quieran hablar; quizás prefieran estar solos. (querer; preferir, ellos)"
@@ -1876,6 +1937,16 @@
         "duermas",
         "sientas"
       ],
+      "accept": [
+        [
+          "durmieras",
+          "durmieses"
+        ],
+        [
+          "sintieras",
+          "sintieses"
+        ]
+      ],
       "tr": {
         "en": "I hope you sleep well and feel better tomorrow.",
         "es": "Ojalá duermas bien y mañana te sientas mejor. (dormir; sentirse, tú)"
@@ -1892,6 +1963,10 @@
       "es": "Ojalá vienes a mi fiesta.",
       "wrongIndex": 1,
       "answer": "vengas",
+      "accept": [
+        "vinieras",
+        "vinieses"
+      ],
       "explain": {
         "en": "Ojalá expresses a wish and always takes the subjunctive: vengas.",
         "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: vengas."
@@ -1924,6 +1999,10 @@
       "es": "Ojalá el médico dice que estoy bien.",
       "wrongIndex": 3,
       "answer": "diga",
+      "accept": [
+        "dijera",
+        "dijese"
+      ],
       "explain": {
         "en": "Ojalá expresses a wish and always takes the subjunctive: diga.",
         "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: diga."
@@ -1956,6 +2035,10 @@
       "es": "Ojalá no hay mucho tráfico.",
       "wrongIndex": 2,
       "answer": "haya",
+      "accept": [
+        "hubiera",
+        "hubiese"
+      ],
       "explain": {
         "en": "Ojalá expresses a wish and always takes the subjunctive: haya.",
         "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: haya."
@@ -1988,6 +2071,10 @@
       "es": "Ojalá mi hijo duerme toda la noche.",
       "wrongIndex": 3,
       "answer": "duerma",
+      "accept": [
+        "durmiera",
+        "durmiese"
+      ],
       "explain": {
         "en": "Ojalá expresses a wish and always takes the subjunctive: duerma.",
         "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: duerma."
@@ -2020,6 +2107,10 @@
       "es": "Ojalá podemos comprar la casa.",
       "wrongIndex": 1,
       "answer": "podamos",
+      "accept": [
+        "pudiéramos",
+        "pudiésemos"
+      ],
       "explain": {
         "en": "Ojalá expresses a wish and always takes the subjunctive: podamos.",
         "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: podamos."
@@ -2036,6 +2127,10 @@
       "es": "Ojalá que todo sale bien.",
       "wrongIndex": 3,
       "answer": "salga",
+      "accept": [
+        "saliera",
+        "saliese"
+      ],
       "explain": {
         "en": "Ojalá expresses a wish and always takes the subjunctive: salga.",
         "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: salga."
@@ -2057,6 +2152,9 @@
       "es": "¡___ ganes el premio!",
       "word": "ojalá",
       "answer": "Ojalá",
+      "accept": [
+        "Quizás"
+      ],
       "tr": {
         "en": "I hope you win the prize!",
         "es": "¡Ojalá ganes el premio!"
@@ -2098,6 +2196,10 @@
       "es": "Ojalá Carlos ___ tiempo para ayudarnos.",
       "word": "tener",
       "answer": "tenga",
+      "accept": [
+        "tuviera",
+        "tuviese"
+      ],
       "tr": {
         "en": "I hope Carlos has time to help us.",
         "es": "Ojalá Carlos tenga tiempo para ayudarnos."
@@ -2140,6 +2242,10 @@
       "es": "Ojalá mis hijos ___ a la universidad.",
       "word": "ir",
       "answer": "vayan",
+      "accept": [
+        "fueran",
+        "fuesen"
+      ],
       "tr": {
         "en": "I hope my children go to university.",
         "es": "Ojalá mis hijos vayan a la universidad."
@@ -2161,6 +2267,10 @@
       "es": "Ojalá te ___ el regalo.",
       "word": "gustar",
       "answer": "guste",
+      "accept": [
+        "gustara",
+        "gustase"
+      ],
       "tr": {
         "en": "I hope you like the present.",
         "es": "Ojalá te guste el regalo."
@@ -2182,6 +2292,10 @@
       "es": "Ojalá la carta ___ mañana.",
       "word": "llegar",
       "answer": "llegue",
+      "accept": [
+        "llegara",
+        "llegase"
+      ],
       "tr": {
         "en": "I hope the letter arrives tomorrow.",
         "es": "Ojalá la carta llegue mañana."
@@ -2224,6 +2338,10 @@
       "es": "Ojalá mi gato ___ pronto.",
       "word": "volver",
       "answer": "vuelva",
+      "accept": [
+        "volviera",
+        "volviese"
+      ],
       "tr": {
         "en": "I hope my cat comes back soon.",
         "es": "Ojalá mi gato vuelva pronto."
@@ -2245,6 +2363,10 @@
       "es": "Ojalá ustedes ___ cómodos aquí.",
       "word": "estar",
       "answer": "estén",
+      "accept": [
+        "estuvieran",
+        "estuviesen"
+      ],
       "tr": {
         "en": "I hope you are comfortable here.",
         "es": "Ojalá ustedes estén cómodos aquí."
@@ -2275,7 +2397,8 @@
       "es": "A lo mejor nos vemos el viernes.",
       "accept": [
         "El viernes a lo mejor nos vemos",
-        "A lo mejor el viernes nos vemos"
+        "A lo mejor el viernes nos vemos",
+        "Nos vemos el viernes a lo mejor"
       ]
     },
     {
@@ -2289,7 +2412,10 @@
       "es": "Quizás el tren llegue tarde hoy.",
       "accept": [
         "Quizás hoy el tren llegue tarde",
-        "Quizás hoy llegue tarde el tren"
+        "Quizás hoy llegue tarde el tren",
+        "Quizás llegue tarde hoy el tren",
+        "Quizás el tren hoy llegue tarde",
+        "Hoy quizás el tren llegue tarde"
       ]
     },
     {
@@ -2300,7 +2426,11 @@
         "en": "I hope my team wins the match.",
         "es": "Ojalá mi equipo gane el partido."
       },
-      "es": "Ojalá mi equipo gane el partido."
+      "es": "Ojalá mi equipo gane el partido.",
+      "accept": [
+        "Ojalá gane el partido mi equipo",
+        "Ojalá gane mi equipo el partido"
+      ]
     },
     {
       "id": "oq-order-05",
@@ -2310,7 +2440,11 @@
         "en": "Perhaps my grandmother knows that song.",
         "es": "Tal vez mi abuela conozca esa canción."
       },
-      "es": "Tal vez mi abuela conozca esa canción."
+      "es": "Tal vez mi abuela conozca esa canción.",
+      "accept": [
+        "Tal vez conozca mi abuela esa canción",
+        "Tal vez conozca esa canción mi abuela"
+      ]
     },
     {
       "id": "oq-order-06",
@@ -2322,7 +2456,8 @@
       },
       "es": "A lo mejor hay leche en la nevera.",
       "accept": [
-        "A lo mejor en la nevera hay leche"
+        "A lo mejor en la nevera hay leche",
+        "En la nevera a lo mejor hay leche"
       ]
     },
     {
@@ -2333,7 +2468,10 @@
         "en": "I wish every day were like today.",
         "es": "Ojalá todos los días sean como hoy."
       },
-      "es": "Ojalá todos los días sean como hoy."
+      "es": "Ojalá todos los días sean como hoy.",
+      "accept": [
+        "Ojalá sean todos los días como hoy"
+      ]
     },
     {
       "id": "oq-order-08",
@@ -2366,7 +2504,11 @@
         "en": "Maybe my uncle is selling his car.",
         "es": "A lo mejor mi tío vende su coche."
       },
-      "es": "A lo mejor mi tío vende su coche."
+      "es": "A lo mejor mi tío vende su coche.",
+      "accept": [
+        "A lo mejor vende su coche mi tío",
+        "A lo mejor vende mi tío su coche"
+      ]
     }
   ]
 }

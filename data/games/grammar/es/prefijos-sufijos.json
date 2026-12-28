@@ -2158,7 +2158,7 @@
         "es": "Tuve que rehacer el trabajo porque estaba incompleto. (hacer otra vez; no completo)"
       },
       "why": {
-        "en": "Re- at the front adds the meaning of \"otra vez\": hacer → rehacer.",
+        "en": "Re- at the front adds the meaning of \"again\": hacer → rehacer.",
         "es": "Re- delante quiere decir \"otra vez\": hacer → rehacer."
       }
     },
@@ -2220,14 +2220,14 @@
       "id": "ps-cloze-08",
       "kind": "opencloze",
       "trial": true,
-      "text": "Mi ___ hace un café buenísimo en su ___. (abuela; cocina)",
+      "text": "Mi ___ hace un café buenísimo en su ___. (abuela; cocina: con cariño)",
       "answers": [
         "abuelita",
         "cocinita"
       ],
       "tr": {
         "en": "My granny makes wonderful coffee in her little kitchen.",
-        "es": "Mi abuelita hace un café buenísimo en su cocinita. (abuela; cocina)"
+        "es": "Mi abuelita hace un café buenísimo en su cocinita. (abuela; cocina: con cariño)"
       },
       "why": {
         "en": "-ito, -ita makes something small or dear; -azo and -ote make it big: abuela → abuelita, cocina → cocinita.",
@@ -2278,7 +2278,7 @@
       "wrongIndex": 1,
       "answer": "imposible",
       "explain": {
-        "en": "Im- delante de p at the front negates the adjective or verb: posible → imposible.",
+        "en": "Im- before p at the front negates the adjective or verb: posible → imposible.",
         "es": "Im- delante de p delante niega el adjetivo o el verbo: posible → imposible."
       },
       "tr": {
@@ -2310,7 +2310,7 @@
       "wrongIndex": 5,
       "answer": "panadería",
       "explain": {
-        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: panadero es la persona, panadería es la tienda.",
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: panadero is the person, panadería is the shop.",
         "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: panadero es la persona, panadería es la tienda."
       },
       "tr": {
@@ -2374,7 +2374,7 @@
       "wrongIndex": 3,
       "answer": "ilegible",
       "explain": {
-        "en": "I- delante de l at the front negates the adjective or verb: legible → ilegible.",
+        "en": "I- before l at the front negates the adjective or verb: legible → ilegible.",
         "es": "I- delante de l delante niega el adjetivo o el verbo: legible → ilegible."
       },
       "tr": {
@@ -2447,7 +2447,7 @@
         "es": "Compré la carne en la carnicería."
       },
       "why": {
-        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: carnicero es la persona, carnicería es la tienda.",
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: carnicero is the person, carnicería is the shop.",
         "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: carnicero es la persona, carnicería es la tienda."
       }
     },
@@ -2484,12 +2484,15 @@
       "es": "Me gusta ___ mis libros favoritos.",
       "word": "releer",
       "answer": "releer",
+      "accept": [
+        "leer"
+      ],
       "tr": {
         "en": "I like rereading my favourite books.",
         "es": "Me gusta releer mis libros favoritos."
       },
       "why": {
-        "en": "Re- at the front adds the meaning of \"otra vez\": leer → releer.",
+        "en": "Re- at the front adds the meaning of \"again\": leer → releer.",
         "es": "Re- delante quiere decir \"otra vez\": leer → releer."
       }
     },
@@ -2523,12 +2526,12 @@
         "injusto",
         "justicia"
       ],
-      "es": "Es ___ que ella pague todo.",
+      "es": "Es ___ que ella pague todo y tú nada.",
       "word": "injusto",
       "answer": "injusto",
       "tr": {
-        "en": "It is unfair that she pays for everything.",
-        "es": "Es injusto que ella pague todo."
+        "en": "It is unfair that she pays for everything and you for nothing.",
+        "es": "Es injusto que ella pague todo y tú nada."
       },
       "why": {
         "en": "In- at the front negates the adjective or verb: justo → injusto.",
@@ -2615,7 +2618,7 @@
         "es": "Es fácil enamorarse en primavera."
       },
       "why": {
-        "en": "En- at the front adds the meaning of \"entrar en un estado\": amor → enamorarse.",
+        "en": "En- at the front adds the meaning of \"to enter a state\": amor → enamorarse.",
         "es": "En- delante quiere decir \"entrar en un estado\": amor → enamorarse."
       }
     },
@@ -2662,7 +2665,10 @@
         "en": "My little sister is only two.",
         "es": "Mi hermanita tiene solo dos añitos."
       },
-      "es": "Mi hermanita tiene solo dos añitos."
+      "es": "Mi hermanita tiene solo dos añitos.",
+      "accept": [
+        "Mi hermanita solo tiene dos añitos"
+      ]
     },
     {
       "id": "ps-order-03",
@@ -2685,7 +2691,12 @@
         "en": "The waiter served us quickly.",
         "es": "El mesero nos sirvió rápidamente."
       },
-      "es": "El mesero nos sirvió rápidamente."
+      "es": "El mesero nos sirvió rápidamente.",
+      "accept": [
+        "Rápidamente nos sirvió el mesero",
+        "El mesero rápidamente nos sirvió",
+        "Nos sirvió rápidamente el mesero"
+      ]
     },
     {
       "id": "ps-order-05",
@@ -2720,7 +2731,8 @@
       },
       "es": "El panadero se levanta muy temprano.",
       "accept": [
-        "Muy temprano se levanta el panadero"
+        "Muy temprano se levanta el panadero",
+        "Se levanta muy temprano el panadero"
       ]
     },
     {

@@ -1260,7 +1260,10 @@
       "answer": "De haberlo sabido, te habría llamado.",
       "accept": [
         "Te habría llamado de haberlo sabido.",
-        "De haberlo sabido, te hubiera llamado."
+        "De haberlo sabido, te hubiera llamado.",
+        "De haberlo sabido, te hubiese llamado.",
+        "Te hubiera llamado de haberlo sabido.",
+        "Te hubiese llamado de haberlo sabido."
       ],
       "wordIds": [
         "451",
@@ -1340,7 +1343,9 @@
       "accept": [
         "Si tuviese tiempo, iría contigo.",
         "Iría contigo si tuviera tiempo.",
-        "Si yo tuviera tiempo, iría contigo."
+        "Si yo tuviera tiempo, iría contigo.",
+        "Iría contigo si tuviese tiempo.",
+        "Si yo tuviese tiempo, iría contigo."
       ],
       "wordIds": [
         "16",
@@ -1478,7 +1483,15 @@
       "accept": [
         "Si hubieses estudiado más, habrías aprobado.",
         "Si hubieras estudiado más, hubieras aprobado.",
-        "Habrías aprobado si hubieras estudiado más."
+        "Habrías aprobado si hubieras estudiado más.",
+        "Si hubieras estudiado más, hubieses aprobado.",
+        "Si hubieses estudiado más, hubieras aprobado.",
+        "Si hubieses estudiado más, hubieses aprobado.",
+        "Habrías aprobado si hubieses estudiado más.",
+        "Hubieras aprobado si hubieras estudiado más.",
+        "Hubieras aprobado si hubieses estudiado más.",
+        "Hubieses aprobado si hubieras estudiado más.",
+        "Hubieses aprobado si hubieses estudiado más."
       ],
       "wordIds": [
         "451",
@@ -1487,7 +1500,7 @@
         "105"
       ],
       "why": {
-        "en": "Unreal condition now: si + imperfect subjunctive, conditional (ahora: si estudiaras).",
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (now: si estudiaras).",
         "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (ahora: si estudiaras)."
       }
     },
@@ -1506,7 +1519,15 @@
       "accept": [
         "Si hubiésemos tenido dinero, habríamos viajado.",
         "Si hubiéramos tenido dinero, hubiéramos viajado.",
-        "Habríamos viajado si hubiéramos tenido dinero."
+        "Habríamos viajado si hubiéramos tenido dinero.",
+        "Si hubiéramos tenido dinero, hubiésemos viajado.",
+        "Si hubiésemos tenido dinero, hubiéramos viajado.",
+        "Si hubiésemos tenido dinero, hubiésemos viajado.",
+        "Habríamos viajado si hubiésemos tenido dinero.",
+        "Hubiéramos viajado si hubiéramos tenido dinero.",
+        "Hubiéramos viajado si hubiésemos tenido dinero.",
+        "Hubiésemos viajado si hubiéramos tenido dinero.",
+        "Hubiésemos viajado si hubiésemos tenido dinero."
       ],
       "wordIds": [
         "451",
@@ -1515,7 +1536,7 @@
         "105"
       ],
       "why": {
-        "en": "Unreal condition now: si + imperfect subjunctive, conditional (ahora: si tuviéramos).",
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (now: si tuviéramos).",
         "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (ahora: si tuviéramos)."
       }
     },
@@ -1624,6 +1645,12 @@
         "comas",
         "hay"
       ],
+      "accept": [
+        [],
+        [
+          "habrá"
+        ]
+      ],
       "tr": {
         "en": "If you don't eat the soup, there's no dessert.",
         "es": "Como no comas la sopa, no hay postre. (comer, tú; haber)"
@@ -1707,7 +1734,7 @@
         "es": "Haré lo que sea con tal de verte feliz. (ver)"
       },
       "why": {
-        "en": "De + infinitive is the same as a clause with si: misma persona: con tal de + infinitivo.",
+        "en": "De + infinitive is the same as a clause with si: same person: con tal de + infinitive.",
         "es": "De + infinitivo equivale a una frase con si: misma persona: con tal de + infinitivo."
       }
     },
@@ -1734,6 +1761,9 @@
       "es": "Si habría comido antes, no tendría hambre.",
       "wrongIndex": 1,
       "answer": "hubiera",
+      "accept": [
+        "hubiese"
+      ],
       "explain": {
         "en": "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubiera comido, no tendría).",
         "es": "Condición irreal en el pasado con efecto en el presente: si + hubiera + participio, condicional simple (si hubiera comido, no tendría)."
@@ -1750,6 +1780,10 @@
       "es": "Llévate el abrigo por si haga frío.",
       "wrongIndex": 5,
       "answer": "hace",
+      "accept": [
+        "hiciera",
+        "hiciese"
+      ],
       "explain": {
         "en": "Por si takes the indicative and means \"just in case\": por si hace.",
         "es": "Por si lleva indicativo y quiere decir \"para el caso\": por si hace."
@@ -1814,6 +1848,9 @@
       "es": "Si yo soy rey, no habría impuestos.",
       "wrongIndex": 2,
       "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
       "explain": {
         "en": "Unreal condition now: si + imperfect subjunctive, conditional (si yo fuera, habría).",
         "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (si yo fuera, habría)."
@@ -1946,6 +1983,11 @@
       "es": "Si ___ la lotería, ahora viviría en la playa.",
       "word": "ganar",
       "answer": "hubiera ganado",
+      "accept": [
+        "ganara",
+        "hubiese ganado",
+        "ganase"
+      ],
       "tr": {
         "en": "If I had won the lottery, I would live on the beach now.",
         "es": "Si hubiera ganado la lotería, ahora viviría en la playa."
@@ -1967,6 +2009,9 @@
       "es": "Si yo ___ cocinar, no comería siempre fuera.",
       "word": "saber",
       "answer": "supiera",
+      "accept": [
+        "supiese"
+      ],
       "tr": {
         "en": "If I knew how to cook, I wouldn't always eat out.",
         "es": "Si yo supiera cocinar, no comería siempre fuera."
@@ -1988,6 +2033,9 @@
       "es": "De ___ con él, Ana sería muy infeliz.",
       "word": "casarse",
       "answer": "haberse casado",
+      "accept": [
+        "casarse"
+      ],
       "tr": {
         "en": "Had she married him, Ana would be very unhappy.",
         "es": "De haberse casado con él, Ana sería muy infeliz."
@@ -2030,6 +2078,9 @@
       "es": "Lo haría yo misma si ___.",
       "word": "poder",
       "answer": "pudiera",
+      "accept": [
+        "pudiese"
+      ],
       "tr": {
         "en": "I would do it myself if I could.",
         "es": "Lo haría yo misma si pudiera."
@@ -2102,7 +2153,10 @@
         "en": "They will all come unless it snows.",
         "es": "Vendrán todos a menos que nieve."
       },
-      "es": "Vendrán todos a menos que nieve."
+      "es": "Vendrán todos a menos que nieve.",
+      "accept": [
+        "A menos que nieve vendrán todos"
+      ]
     },
     {
       "id": "cc-order-03",
@@ -2125,7 +2179,10 @@
         "en": "I'll be quiet as long as you stop.",
         "es": "Me callaré con tal de que pares."
       },
-      "es": "Me callaré con tal de que pares."
+      "es": "Me callaré con tal de que pares.",
+      "accept": [
+        "Con tal de que pares me callaré"
+      ]
     },
     {
       "id": "cc-order-05",
