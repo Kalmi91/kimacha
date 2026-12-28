@@ -6,7 +6,8 @@
 import talkData from '@/data/sentences/talks.json';
 import { sentenceTokens } from '@/lib/knownSentence';
 import type { Adapt } from '@/lib/sentenceAdapt';
-import { wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { acceptedAnswers } from '@/lib/sentenceAnswers';
+import { GROW, wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 
 export interface TalkTurn {
   who: 'ana' | 'me';
@@ -93,4 +94,19 @@ export function parseTalkRound(raw: unknown, day: string, level: string, talks: 
   if (!talk || !Array.isArray(r.lines) || r.lines.length === 0 || r.lines.length > talk.turns.length) return null;
   if (!r.lines.every((line, i) => talk.turns[i].lines[line])) return null;
   return r as TalkRound;
+}
+
+const plain = (english: string): string => english.toLowerCase().replace(/[^a-z' ]/g, '').trim();
+let byEnglish: Map<string, string[]> | null = null;
+
+/** Every Spanish sentence of the two modes with this English one among its translations, `es` first (' / ' between them):
+ *  "I'm not well." asks for "Estoy mal.", and "No estoy bien." says the same. */
+export function spanishFor(es: string, english: string): string {
+  if (!byEnglish) {
+    byEnglish = new Map();
+    for (const [spanish, translations] of [...Object.values(GROW).flat(), ...TALKS.flatMap((t) => t.turns.flatMap((turn) => turn.lines))]) {
+      for (const one of acceptedAnswers(translations)) byEnglish.set(plain(one), [...(byEnglish.get(plain(one)) ?? []), spanish]);
+    }
+  }
+  return [...new Set([es, ...(byEnglish.get(plain(english)) ?? [])])].join(' / ');
 }

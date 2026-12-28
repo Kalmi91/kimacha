@@ -32,7 +32,7 @@ import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
 import { answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type Direction, type GrowRound, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import type { SentenceLevel } from '@/lib/sentenceLevel';
 import { buildSentenceQueue, recordTypedWords } from '@/lib/sentenceTab';
-import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
+import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spanishFor, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { gradeTypedWords } from '@/lib/sentenceTyping';
 import { hashString } from '@/lib/shuffle';
 import type { Sm2Card } from '@/lib/sm2';
@@ -339,7 +339,7 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
         top={top}
         sourceSentence={dir === 'en-es' ? english : es}
         targetSentence={dir === 'en-es' ? es : english}
-        check={(typed) => (dir === 'en-es' ? checkTranslation(typed, es, 'es', english, strictAccents) : checkTranslation(typed, en, 'en', es))}
+        check={(typed) => (dir === 'en-es' ? checkTranslation(typed, spanishFor(es, english), 'es', english, strictAccents) : checkTranslation(typed, en, 'en', es))}
         hideSource={mode === 'talk' && dir === 'es-en'}
         lang={dir === 'en-es' ? 'es' : 'en'}
         strictAccents={strictAccents}
