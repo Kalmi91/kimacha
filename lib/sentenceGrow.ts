@@ -6,9 +6,10 @@
 
 import growData from '@/data/sentences/grow.json';
 import type { PcicItem } from '@/data/pcic';
-import { isKnownWord, isSentenceKnownIn, knownTokens, unknownTokensIn, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
+import { isSentenceKnownIn, knownTokens, unknownTokensIn, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
 import { learnedEntries, learnedEntryOf, tileWords } from '@/lib/sentenceCards';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
+import { firstForm } from '@/lib/pcicItemText';
 import type { Adapt } from '@/lib/sentenceAdapt';
 
 /** A sentence: the text in the learned language and its accepted translations (' / ' between the alternatives, the first is
@@ -76,8 +77,8 @@ export interface Vocabulary {
   known: Set<string>;
   /** The same with the next SOON_WORDS words of the level. */
   wider: Set<string>;
-  /** The next words of the level, each with the tokens it brings. */
-  soon: { id: string; tokens: Set<string> }[];
+  /** The next words of the level, each with the tokens it brings; `phrase`: the card shows several words ("how are you"). */
+  soon: { id: string; tokens: Set<string>; phrase?: string }[];
 }
 
 /** The next words of the level that were not started yet, in the Words tab's order. */
@@ -99,7 +100,8 @@ export function vocabularyOf(cards: readonly Sm2Card[], items: readonly PcicItem
     if (!entry) continue;
     const tokens = knownTokens(lang, { learned: [entry], tenses });
     for (const token of tokens) wider.add(token);
-    soon.push({ id: item.id, tokens });
+    const shown = lang === 'en' ? firstForm(entry.text, lang).toLowerCase() : '';
+    soon.push({ id: item.id, tokens, phrase: shown.includes(' ') || entry.text.includes(' / ') ? shown : undefined });
   }
   return { lang, known, wider, soon };
 }
@@ -110,7 +112,9 @@ export function newWordsIn(sentence: string, vocab: Vocabulary): string[] {
   // read with the whole sentence: a German verb may stand apart from its prefix ("Ich stehe um sieben auf.")
   const unknown = unknownTokensIn(sentence, lang, known);
   if (unknown.length === 0) return [];
-  const missing = soon.map(({ id, tokens }) => ({ id, left: new Set(unknownTokensIn(sentence, lang, tokens)) }));
+  // "okay / it is fine" does not explain the "is" of "My name is Alex."
+  const text = ` ${tileWords(sentence).join(' ').toLowerCase()} `;
+  const missing = soon.filter(({ phrase }) => !phrase || text.includes(` ${phrase} `)).map(({ id, tokens }) => ({ id, left: new Set(unknownTokensIn(sentence, lang, tokens)) }));
   return [...new Set(unknown.flatMap((t) => missing.find(({ left }) => !left.has(t))?.id ?? []))];
 }
 

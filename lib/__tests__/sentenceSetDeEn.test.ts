@@ -5,7 +5,7 @@ import { findPcicItem, levelOfItem, pcicItemsForLevel, setPcicTarget } from '@/d
 import { unknownTokensIn } from '@/lib/knownSentence';
 import { MAX_WORDS, MIN_WORDS, START } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
-import { buildGrowRound, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
+import { buildGrowRound, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { pickTalk } from '@/lib/sentenceTalk';
@@ -210,6 +210,17 @@ describe('the answers in English', () => {
     ['Két macskám van.', 'I have two cat'],
     ['Ő beteg.', 'They are sick'],
   ])('%s is not %s', (shown, typed) => expect(rightFor('en', 'hu', shown, typed)).toBe(false));
+});
+
+describe('the new words of a sentence', () => {
+  it('explains a word only with a card that shows it', () => {
+    setPcicTarget('en', 'hu');
+    const vocab = vocabOf('en', []);
+    const shown = (text: string) => newWordsIn(text, vocab).map((id) => findPcicItem(id)!.en);
+    expect(shown('My name is Alex.')).toEqual([]);
+    expect(shown('Good morning, Anna!')).toEqual(['good morning']);
+    expect(shown('Hello, Anna!')).toEqual(['hello / hi']);
+  });
 });
 
 describe('the answers in the own language', () => {
