@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native';
-import { DeviceEventEmitter, Platform } from 'react-native';
+import { DeviceEventEmitter, Keyboard, Platform } from 'react-native';
 import { useDockLift } from '../useDockLift';
 
 // shared out of app/(tabs)/index.tsx (Learn) so the PCIC tab's docked
@@ -25,6 +25,18 @@ describe('useDockLift', () => {
     });
     expect(result.current.kbHeight).toBe(0);
     expect(result.current.dockLift).toBe(0);
+  });
+
+  it('knows a keyboard that was already open when the screen appeared', () => {
+    const metrics = jest.spyOn(Keyboard, 'metrics').mockReturnValue({ screenX: 0, screenY: 600, width: 411, height: 300 });
+    const { result } = renderHook(() => useDockLift());
+    expect(result.current.dockLift).toBe(348); // no keyboardDidShow came
+
+    act(() => {
+      DeviceEventEmitter.emit('keyboardDidHide', {});
+    });
+    expect(result.current.dockLift).toBe(0);
+    metrics.mockRestore();
   });
 
   // the web build: react-native-web fires no Keyboard events, the visual viewport is the only signal.
