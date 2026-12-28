@@ -7,8 +7,7 @@ const de: typeof en = {
   // the usage toasts speak the language being LEARNED (stringsFor in lib/i18n/index.ts), so for
   // de this block is shown to people learning German: simple A1-level German, {placeholders} kept.
   usage: {
-    plusOneMinute: '+1 Minute, super!',
-    plusOneMinuteShort: '+1 Min.',
+    plusOneMinute: '+1 Min.',
     milestoneSession: '🔥 Wow, {min} Minuten ohne Pause!',
     milestoneDaily: '🎉 Heute schon {min} Minuten, du machst das toll!',
     // past the first hour, every quarter of an hour, random line.

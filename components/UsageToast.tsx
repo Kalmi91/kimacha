@@ -10,26 +10,25 @@ import { measureHeaderGap } from '@/lib/headerGap';
 import { t, stringsFor } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
+import { showMinuteNote } from '@/lib/minuteNote';
 import { onActiveMinute, onUsageMilestone, onDayRollover } from '@/lib/usageTimer';
 import { DAILY_XP_GOAL, onDailyGoalReached } from '@/lib/dailyXp';
 import { pickDayRolloverMessage } from '@/lib/dayRollover';
 import { isLongHaulMilestone, pickMilestoneLine } from '@/lib/usageMilestones';
 
-// "+1 minute wauuuuuuuu" popup: fires once per full active minute (usageTimer's
-// onActiveMinute), slides in, sits for a couple seconds, slides out.
+// The usage messages: the milestones (30 min in one go, 30/60 min today), the day's greeting, the midnight line and the daily XP
+// goal, written in the language being LEARNED (the goal in the UI language). It slides in, sits for some seconds, slides out.
 // Mounted once in the root layout, in the flow between the status bar strip and
 // the navigator: it opens a slot of its own height and the screen below gets
-// that much shorter, so it never covers a title or a button on any screen/tab.
+// that much shorter, so it never covers a title or a button.
 // The slot opens and closes in one step and only the box in it moves, on the native side. A slot whose height was animated
-// laid out the whole screen again in every frame: on a long grammar lesson on a phone the message stuttered and got stuck.
+// laid out the whole screen again in every frame.
 // On a phone, on a tab, a message that fits between the header's title and its
 // feedback button goes there instead, and the screen does not move at all.
+// A lesson or an exercise (every screen outside the tabs) never moves: a message that comes there waits for the next tab.
 //
-// the same pill doubles as the milestone celebration (30 min in one go,
-// 30/60 min today). A milestone stays up longer and is written in the language
-// being LEARNED, not the UI language.
+// The "+1 minute" of every full active minute is not one of these: the 💬 button shows it (lib/minuteNote.ts).
 
-const VISIBLE_MS = 2000;
 const MILESTONE_VISIBLE_MS = 4000;
 // the midnight line carries the day's numbers, so it needs reading time.
 const ROLLOVER_VISIBLE_MS = 8000;
@@ -51,25 +50,15 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   const colors = Colors[theme];
   const g = useGrammarColors();
   const { refresh } = useLearner();
-  const [visible, setVisible] = useState(false);
-  // The toast lives in the root layout, so it mounts BEFORE onboarding picks the
-  // native language: reading t() once would freeze the pill in the device locale
-  // (seen on the emulator, Spanish UI with an English "+1 minute" pill). Read the
-  // strings when the toast actually fires instead.
-  const [message, setMessage] = useState(() => t().usage.plusOneMinute);
-  const [shortMessage, setShortMessage] = useState<string | null>(null); // tried when the full one is too wide for the header
-  const [isMilestone, setIsMilestone] = useState(false);
+  const [asked, setAsked] = useState<{ text: string; visibleMs: number } | null>(null); // the newest message, until it has been shown
+  const inLesson = route !== '' && !route.startsWith('(tabs)');
+  const visible = asked !== null && !inLesson;
   const [place, setPlace] = useState<Place>(null);
   const origin = useRef<View>(null);
   // Lazy useState rather than useRef().current: the animated values must
   // survive re-renders, but reading a ref during render is not allowed.
   const [open] = useState(() => new Animated.Value(0)); // 0 = the box is not seen, 1 = in its place
   const [slide] = useState(() => open.interpolate({ inputRange: [0, 1], outputRange: [-SLIDE, 0] }));
-  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // Which toast is up. A slide-out's end callback hides the toast only if it is still its own: a new
-  // toast's own slide ends the old slide-out early, and that callback must not hide it.
-  const toastSeq = useRef(0);
-  const [turn, setTurn] = useState(0); // the same number, for the effect that slides the box in
   // language being learned, for the milestone text. Read once on mount,
   // it only changes on the onboarding screen (before this toast can fire).
   const learnedLang = useRef<string>('es');
@@ -95,49 +84,35 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   }, [refresh]);
 
   useEffect(() => {
-    const show = (text: string, milestone: boolean, visibleMs?: number, short: string | null = null) => {
-      if (hideTimer.current) clearTimeout(hideTimer.current);
-      const seq = ++toastSeq.current;
-      setMessage(text);
-      setShortMessage(short);
-      setIsMilestone(milestone);
-      setVisible(true);
-      setTurn(seq);
-      hideTimer.current = setTimeout(() => {
-        Animated.timing(open, { toValue: 0, duration: ANIM_MS, useNativeDriver: NATIVE }).start(() => {
-          if (toastSeq.current !== seq) return;
-          setVisible(false);
-          setPlace(null);
-        });
-      }, visibleMs ?? (milestone ? MILESTONE_VISIBLE_MS : VISIBLE_MS));
-    };
+    // The strings are read when a message fires: this lives in the root layout and mounts before onboarding picks the language.
+    const show = (text: string, visibleMs = MILESTONE_VISIBLE_MS) => setAsked({ text, visibleMs });
 
-    const unsubscribeMinute = onActiveMinute(() => show(t().usage.plusOneMinute, false, undefined, t().usage.plusOneMinuteShort));
+    const unsubscribeMinute = onActiveMinute(showMinuteNote);
     const unsubscribeMilestone = onUsageMilestone(({ scope, minutes }) => {
       const learned = stringsFor(learnedLang.current).usage;
       // the quarter-hour crossings past the first hour draw from their own
       // pool, so an hours-long day never repeats the same congratulation.
       if (scope === 'daily' && isLongHaulMilestone(minutes)) {
-        show(pickMilestoneLine(learned.milestoneLong, minutes), true);
+        show(pickMilestoneLine(learned.milestoneLong, minutes));
         return;
       }
       const template = scope === 'session' ? learned.milestoneSession : learned.milestoneDaily;
-      show(template.replace('{min}', String(minutes)), true);
+      show(template.replace('{min}', String(minutes)));
     });
     // playing THROUGH midnight, the finished day's stats + a celebration,
     // in the language being learned (same pattern), one line out of a pool.
     const unsubscribeRollover = onDayRollover(({ minutes, words }) => {
       const learned = stringsFor(learnedLang.current).usage;
-      show(pickDayRolloverMessage(learned.dayRollover, { minutes, words }), true, ROLLOVER_VISIBLE_MS);
+      show(pickDayRolloverMessage(learned.dayRollover, { minutes, words }), ROLLOVER_VISIBLE_MS);
     });
     // the daily XP goal, reached once a day (lib/dailyXp.ts), in the UI language
     // like the "+1 minute" pill, read when it fires.
-    const unsubscribeGoal = onDailyGoalReached(() => show(t().usage.dailyGoalReached(DAILY_XP_GOAL), true));
+    const unsubscribeGoal = onDailyGoalReached(() => show(t().usage.dailyGoalReached(DAILY_XP_GOAL)));
     // the day's greeting, shown once per app start (greetedRef keeps a
     // re-subscribe from repeating it).
     if (greeting && !greetedRef.current) {
       greetedRef.current = true;
-      show(greeting, true);
+      show(greeting);
     }
 
     return () => {
@@ -145,33 +120,44 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
       unsubscribeMilestone();
       unsubscribeRollover();
       unsubscribeGoal();
-      if (hideTimer.current) clearTimeout(hideTimer.current);
     };
-    // open is a stable useState value, listed only because show() uses it.
-  }, [greeting, open]);
+  }, [greeting]);
+
+  // A new message, or a lesson opened, ends the one on screen: `over` keeps its slide-out from closing what came after it.
+  useEffect(() => {
+    if (!asked || inLesson) return;
+    let over = false;
+    const timer = setTimeout(() => {
+      Animated.timing(open, { toValue: 0, duration: ANIM_MS, useNativeDriver: NATIVE }).start(() => {
+        if (over) return;
+        setAsked(null);
+        setPlace(null);
+      });
+    }, asked.visibleMs);
+    return () => {
+      over = true;
+      clearTimeout(timer);
+    };
+  }, [asked, inLesson, open]);
 
   // In only when the box has its place. A toast that replaces another one starts from where that one stands.
   const placed = place !== null;
   useEffect(() => {
     if (visible && placed) Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: NATIVE }).start();
-  }, [visible, placed, turn, open]);
+  }, [visible, placed, asked, open]);
 
   const onBoxLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
     const openSlot = () => setPlace(height + 2 * SLOT_PADDING);
     // an open slot stays the place of the message that replaces the one in it
-    if (typeof place === 'number' || windowWidth >= PHONE_MAX || !route.startsWith('(tabs)')) {
+    if (typeof place === 'number' || windowWidth >= PHONE_MAX || route === '') {
       openSlot();
       return;
     }
-    const seq = toastSeq.current;
     measureHeaderGap(origin.current, (gap) => {
-      if (toastSeq.current !== seq) return;
       if (gap && width + 2 * GAP_MARGIN <= gap.width) {
         // the box is centred in the window, so it is shifted from there to the middle of the gap
         setPlace({ route, shiftX: gap.x + gap.width / 2 - windowWidth / 2, top: gap.y + (gap.height - height) / 2 - SLOT_PADDING });
-      } else if (gap && shortMessage && message !== shortMessage) {
-        setMessage(shortMessage); // measured again
       } else {
         openSlot();
       }
@@ -180,9 +166,8 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
 
   const inHeader = place !== null && typeof place !== 'number';
   // the learner has left the header it was placed in: the next one's title may be longer
-  if (!visible || hidden || (inHeader && place.route !== route)) return null;
+  if (!asked || !visible || hidden || (inHeader && place.route !== route)) return null;
 
-  const fill = isMilestone ? 'b' : 'a';
   return (
     <>
     <View ref={origin} collapsable={false} style={styles.origin} />
@@ -195,8 +180,8 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
         {g.brutal ? (
           // brutalist palette: BrutalBox (corner 0, solid shadow), not a pill.
           <View testID="usage-toast" style={styles.toast} onLayout={onBoxLayout}>
-            <BrutalBox fill={fill} boxStyle={isMilestone ? styles.milestoneBox : styles.box}>
-              <Text style={[styles.brutalText, { color: textOnFill(g, fill) }, isMilestone && styles.milestoneText]}>{message}</Text>
+            <BrutalBox fill="b" boxStyle={styles.box}>
+              <Text style={[styles.brutalText, { color: textOnFill(g, 'b') }]}>{asked.text}</Text>
             </BrutalBox>
           </View>
         ) : (
@@ -206,11 +191,11 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
             style={[
               styles.toast,
               styles.pill,
-              isMilestone ? styles.milestoneBox : styles.box,
-              { backgroundColor: isMilestone ? legibleOn(colors.successFill, '#FFFFFF') : colors.tint },
+              styles.box,
+              { backgroundColor: legibleOn(colors.successFill, '#FFFFFF') },
             ]}
           >
-            <Text style={[styles.text, !isMilestone && { color: colors.onTint }, isMilestone && styles.milestoneText]}>{message}</Text>
+            <Text style={styles.text}>{asked.text}</Text>
           </View>
         )}
       </Animated.View>
@@ -231,17 +216,12 @@ const styles = StyleSheet.create({
   inHeader: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
   toast: { maxWidth: '90%' },
   pill: { borderRadius: 999 },
-  box: { paddingHorizontal: 18, paddingVertical: 4 },
-  // a milestone gets a wider, bolder box than the every-minute toast.
-  milestoneBox: { paddingHorizontal: 22, paddingVertical: 8 },
-  brutalText: { fontSize: 15, fontWeight: '500', textTransform: 'uppercase' },
+  box: { paddingHorizontal: 22, paddingVertical: 8 },
+  brutalText: { fontSize: 17, fontWeight: '500', textTransform: 'uppercase', textAlign: 'center' },
   text: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  milestoneText: {
     fontSize: 17,
+    fontWeight: '700',
     textAlign: 'center',
   },
 });

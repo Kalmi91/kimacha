@@ -1,21 +1,21 @@
 // UsageToast has one position, the top one, on every screen (FB757): no `bottom`, no `low` variant. It stands in the
 // layout flow above the navigator and opens a slot of its own height, so it never covers a title or a button.
-// On a phone, on a tab, it goes between the header's title and the feedback button when it fits there.
+// A lesson never moves for it. On a phone, on a tab, it goes between the header's title and the feedback button when it fits there.
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
 jest.mock('@/lib/usageTimer', () => {
-  const listeners: (() => void)[] = [];
+  const listeners: ((m: unknown) => void)[] = [];
   return {
-    onActiveMinute: (cb: () => void) => {
+    onActiveMinute: () => () => {},
+    onUsageMilestone: (cb: (m: unknown) => void) => {
       listeners.push(cb);
       return () => {
         listeners.splice(listeners.indexOf(cb), 1);
       };
     },
-    onUsageMilestone: () => () => {},
     onDayRollover: () => () => {},
-    __fireMinute: () => listeners.forEach((cb) => cb()),
+    __fireMilestone: () => listeners.forEach((cb) => cb({ scope: 'session', minutes: 30 })),
   };
 });
 
@@ -50,13 +50,13 @@ afterEach(() => {
 describe('UsageToast position', () => {
   it('opens a slot as high as its content in the flow, and closes it again', async () => {
     jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
-    const { __fireMinute } = jest.requireMock('@/lib/usageTimer');
+    const { __fireMilestone } = jest.requireMock('@/lib/usageTimer');
     await getDb().claimDailyGreeting();
     await getDb().setGrammarPalette('brand');
     const screen = render(wrap(<UsageToast />));
     await flush();
     expect(screen.queryByTestId('usage-toast-slot')).toBeNull();
-    act(() => __fireMinute());
+    act(() => __fireMilestone());
     const slotStyle = () => StyleSheet.flatten(screen.getByTestId('usage-toast-slot', { includeHiddenElements: true }).props.style);
     expect(slotStyle().height).toBe(0);
     const boxStyle = () => StyleSheet.flatten(screen.getByTestId('usage-toast-content', { includeHiddenElements: true }).props.style);
@@ -73,7 +73,7 @@ describe('UsageToast position', () => {
     expect(slides.mock.calls.map(([, c]) => [c.toValue, c.useNativeDriver])).toEqual([[1, true]]); // the box slides in on the native side
     slides.mockRestore();
     act(() => {
-      jest.advanceTimersByTime(2000);
+      jest.advanceTimersByTime(4000);
     });
     expect(screen.queryByTestId('usage-toast-slot')).toBeNull();
     screen.unmount();
@@ -92,7 +92,7 @@ describe('UsageToast position', () => {
       await getDb().setGrammarPalette('brand');
       const screen = render(wrap(<UsageToast route={route} />));
       await flush();
-      act(() => jest.requireMock('@/lib/usageTimer').__fireMinute());
+      act(() => jest.requireMock('@/lib/usageTimer').__fireMilestone());
       return screen;
     };
     const layout = (screen: ReturnType<typeof render>, width: number) =>
@@ -119,7 +119,7 @@ describe('UsageToast position', () => {
     // A changed zIndex re-sorts the native siblings: Android detaches the navigator for a moment and an open keyboard closes.
     it.each([
       ['the header', '(tabs)', 160, 'usage-toast-header'],
-      ['the slot', 'grammar/random', 160, 'usage-toast-slot'],
+      ['the slot', '(tabs)', 195, 'usage-toast-slot'],
     ])('keeps its zIndex from the first frame to %s, so the keyboard stays open', async (_place, route, width, placed) => {
       const screen = await start(route);
       const zIndex = (id: string) => StyleSheet.flatten(screen.getByTestId(id, hidden).props.style).zIndex;
@@ -130,24 +130,25 @@ describe('UsageToast position', () => {
       screen.unmount();
     });
 
-    it('a too wide message is shortened, and takes the slot when even that does not fit', async () => {
+    it('takes the slot when it does not fit in the gap', async () => {
       const screen = await start('(tabs)/sentences');
-      layout(screen, 195);
-      expect(screen.getByText('+1 min', hidden)).toBeTruthy();
-      expect(screen.queryByTestId('usage-toast-header', hidden)).toBeNull();
       layout(screen, 190);
-      act(() => {
-        jest.advanceTimersByTime(1000);
-      });
       expect(StyleSheet.flatten(screen.getByTestId('usage-toast-slot', hidden).props.style).height).toBe(38);
       screen.unmount();
     });
 
-    it('a screen outside the tabs keeps the slot', async () => {
-      const screen = await start('grammar/random');
-      layout(screen, 160);
-      expect(measure).not.toHaveBeenCalled();
-      expect(screen.getByTestId('usage-toast-slot', hidden)).toBeTruthy();
+    it('never moves a lesson: a message that comes there waits for the next tab', async () => {
+      const screen = await start('grammar/deck/[topic]');
+      expect(screen.queryByTestId('usage-toast', hidden)).toBeNull();
+      act(() => {
+        jest.advanceTimersByTime(60000);
+      });
+      screen.rerender(wrap(<UsageToast route="(tabs)/course" />));
+      expect(screen.getByTestId('usage-toast', hidden)).toBeTruthy();
+      act(() => {
+        jest.advanceTimersByTime(5000);
+      });
+      expect(screen.queryByTestId('usage-toast', hidden)).toBeNull();
       screen.unmount();
     });
   });

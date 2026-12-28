@@ -7,8 +7,7 @@ const hu: typeof en = {
   // the usage toasts speak the language being LEARNED (stringsFor in lib/i18n/index.ts), so for
   // hu this block is shown to people learning Hungarian: simple A1-level Hungarian, {placeholders} kept.
   usage: {
-    plusOneMinute: '+1 perc, hurrá!',
-    plusOneMinuteShort: '+1 perc',
+    plusOneMinute: '+1 perc',
     milestoneSession: '🔥 Hű, {min} perc megállás nélkül!',
     milestoneDaily: '🎉 Ma már {min} perc! Nagyon ügyes vagy!',
     // past the first hour, every quarter of an hour, random line.
