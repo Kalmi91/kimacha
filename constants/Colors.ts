@@ -130,6 +130,7 @@ const THEMES = {
   'memphis-light': skinColors('memphis', 'light'),
   'memphis-dark': skinColors('memphis', 'dark'),
   'kodex-light': skinColors('kodex', 'light'),
+  'kodex-dark': skinColors('kodex', 'dark'),
   'graffiti-dark': skinColors('graffiti', 'dark'),
   'ukiyoe-light': skinColors('ukiyoe', 'light'),
   'ukiyoe-dark': skinColors('ukiyoe', 'dark'),

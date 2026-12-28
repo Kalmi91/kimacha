@@ -157,10 +157,10 @@ describe('theme list', () => {
     expect(SKINS.brutal.fonts).toEqual({ title: null, word: null, body: null });
   });
 
-  it('single-mode themes: gamer, night, szocreal, kodex, graffiti, nepi', () => {
+  it('single-mode themes: gamer, night, szocreal, graffiti, nepi', () => {
     const single = SKIN_IDS.filter((id) => SKINS[id].modes.length === 1).sort();
     expect(single).toEqual(
-      ['gamer', 'night', 'szocreal', 'kodex', 'graffiti', 'nepi'].sort()
+      ['gamer', 'night', 'szocreal', 'graffiti', 'nepi'].sort()
     );
     expect(SKINS.gamer.modes).toEqual(['dark']);
     expect(SKINS.graffiti.modes).toEqual(['dark']);

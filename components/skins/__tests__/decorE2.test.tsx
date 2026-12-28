@@ -292,6 +292,16 @@ describe('decor of the 9 E2 themes', () => {
     view.unmount();
   });
 
+  it('kodex at night: the initial stays gold with a red letter that reads on it', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kodex');
+    const c = SKINS.kodex.colors.dark!;
+    expect(flat(view.getByTestId('skin-kodex-initial').props.style)).toMatchObject({ backgroundColor: c.b, borderColor: c.border });
+    expect(contrastRatio(flat(view.getByText('C').props.style).color as string, c.b!)).toBeGreaterThanOrEqual(4.5);
+    expect(flat(view.getByTestId('decor-kodex-inner').props.style)).toMatchObject({ borderColor: c.border });
+    view.unmount();
+  });
+
   it('graffiti: -2° card, two drips at the bottom of the border, word b, title c color', async () => {
     const view = await mountSkin(
       'graffiti',
