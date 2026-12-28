@@ -745,13 +745,7 @@
       "person": "Aunque ahora ___ (llover) mucho, salimos igual.",
       "answer": "llueve",
       "accept": ["llueva"],
-      "table": "concesivas-forma",
-      "wrong": {
-        "llueva": {
-          "en": "Llueva is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: llueve.",
-          "es": "Llueva es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: llueve."
-        }
-      }
+      "table": "concesivas-forma"
     },
     {
       "kind": "form",
@@ -774,13 +768,7 @@
       "person": "Mira, aunque ya ___ (ser) las once, mi hijo no duerme.",
       "answer": "son",
       "accept": ["sean"],
-      "table": "concesivas-forma",
-      "wrong": {
-        "sean": {
-          "en": "Sean is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: son.",
-          "es": "Sean es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: son."
-        }
-      }
+      "table": "concesivas-forma"
     },
     {
       "kind": "form",
@@ -913,13 +901,7 @@
       "person": "Mira, aunque ___ (tener, ella) dos años, ya habla mucho.",
       "answer": "tiene",
       "accept": ["tenga"],
-      "table": "concesivas-forma",
-      "wrong": {
-        "tenga": {
-          "en": "Tenga is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: tiene.",
-          "es": "Tenga es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: tiene."
-        }
-      }
+      "table": "concesivas-forma"
     },
     {
       "kind": "why",
