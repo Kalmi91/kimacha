@@ -1,0 +1,218 @@
+// Which answers count as right when a whole sentence is translated (the growing sentence and the conversation of the Sentences
+// tab, lib/sentenceGrow.ts and lib/sentenceTalk.ts). A sentence has several good translations: the data lists them (' / '
+// between them, the first one is the one shown), and the rules here add what never needs to be written out: English
+// contractions, "I'm eating" for "I eat", mom / mother; Spanish left-out or added pronoun, "Hoy no trabajo" / "No trabajo hoy",
+// the regional word (carro / coche) and the learner's own gender (cansado / cansada). Pure.
+
+import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
+import { stripSentencePunct } from '@/lib/sentenceCards';
+
+export type AnswerSide = 'en' | 'es';
+
+export interface SentenceCheck {
+  ok: boolean;
+  /** The accepted answer closest to the typed one: what is shown as the right sentence. */
+  best: string;
+}
+
+/** The accepted translations of the data, the shown one first. */
+export const acceptedAnswers = (text: string): string[] => text.split(' / ').map((s) => s.trim()).filter(Boolean);
+
+// ---- English ----
+
+// Contractions typed without the apostrophe. Only the ones that are no other word ("were", "its", "ill" stay out).
+const BARE: Record<string, string> = {
+  im: 'i am', dont: 'do not', doesnt: 'does not', isnt: 'is not', arent: 'are not', cant: 'can not', wont: 'will not', didnt: 'did not',
+  youre: 'you are', theyre: 'they are', whats: 'what is', thats: 'that is', theres: 'there is', ive: 'i have',
+};
+const EN_SAME: Record<string, string> = {
+  mom: 'mother', mum: 'mother', mama: 'mother', dad: 'father', papa: 'father', grandma: 'grandmother', grandpa: 'grandfather',
+  hi: 'hello', hey: 'hello', thanks: 'thank you', bye: 'goodbye', ok: 'okay', grey: 'gray', colour: 'color', neighbour: 'neighbor',
+  neighbourhood: 'neighborhood', film: 'movie', tv: 'television', shop: 'store', big: 'large', little: 'small', pretty: 'beautiful',
+  smart: 'intelligent', hard: 'difficult', sick: 'ill', phone: 'telephone', bike: 'bicycle', speak: 'talk', speaks: 'talks', cafe: 'coffee shop',
+  quickly: 'fast', begin: 'start', begins: 'starts', everybody: 'everyone', somebody: 'someone', nobody: 'no one', anybody: 'anyone',
+  sofa: 'couch', maybe: 'perhaps', kilometre: 'kilometer', kilometres: 'kilometers', travelling: 'traveling',
+};
+// Dropped on both sides: they do not change what the sentence says at this level.
+const EN_FILLER = new Set(['any', 'some']);
+
+export function canonicalEnglish(sentence: string): string {
+  const flat = stripSentencePunct(sentence.normalize('NFC').replace(/[’‘ʼ´`′]/g, "'").replace(/-/g, ' ')).toLowerCase();
+  return flat
+    .replace(/\bcannot\b|\bcan't\b/g, 'can not')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/n't\b/g, ' not')
+    .replace(/\blet's\b/g, 'let us')
+    .replace(/'m\b/g, ' am')
+    .replace(/'re\b/g, ' are')
+    .replace(/'ll\b/g, ' will')
+    .replace(/'ve\b/g, ' have')
+    .replace(/\b(it|he|she|that|this|what|where|who|how|there|here|everything|when)'s\b/g, '$1 is')
+    .split(/\s+/)
+    .map((w) => BARE[w] ?? w)
+    .join(' ')
+    .split(' ')
+    .map((w) => EN_SAME[w] ?? w)
+    .filter((w) => w !== '' && !EN_FILLER.has(w))
+    .join(' ');
+}
+
+/** What a word in -ing may be without it: working -> work, living -> live, running -> run. */
+function ingBases(word: string): string[] {
+  const stem = word.slice(0, -3);
+  const out = [stem, `${stem}e`];
+  if (/([b-df-hj-np-tv-z])\1$/.test(stem)) out.push(stem.slice(0, -1));
+  return out;
+}
+
+const thirdPerson = (verb: string): string =>
+  /[^aeiou]y$/.test(verb) ? `${verb.slice(0, -1)}ies` : /(s|x|z|ch|sh|o)$/.test(verb) ? `${verb}es` : `${verb}s`;
+
+/** The sentence and, when it is progressive, its simple form(s): Spanish "como" is both "I eat" and "I'm eating". */
+function englishForms(sentence: string): Set<string> {
+  const base = canonicalEnglish(sentence);
+  const forms = new Set([base]);
+  const add = (text: string) => forms.add(text.replace(/\s+/g, ' ').trim());
+  // "i like eating" = "i like to eat"
+  const liking = /^(.*\b(?:like|likes|love|loves|hate|hates)) (\w{2,}ing)\b(.*)$/.exec(base);
+  if (liking && !/^(?:thing|nothing|something|everything|morning|evening|building|king)$/.test(liking[2])) for (const v of ingBases(liking[2])) add(`${liking[1]} to ${v}${liking[3]}`);
+  const ing = /^(.*?)\b(am|is|are) (.*?)\b(\w{2,}ing)\b(.*)$/.exec(base);
+  if (!ing) return forms;
+  const [, before, be, middle, verb, after] = ing;
+  const not = /^not\b/.test(middle.trim());
+  const rest = middle.trim().replace(/^not\b\s*/, '');
+  const question = before.trim() === '' || /^(?:what|where|when|who|how|why|which|at what time|what time)\b[^,]*$/.test(before.trim());
+  const helper = be === 'is' ? 'does' : 'do';
+  for (const v of ingBases(verb)) {
+    if (question && rest !== '') add(`${before}${helper} ${rest} ${not ? 'not ' : ''}${v}${after}`);
+    else if (not) add(`${before}${helper} not ${rest} ${v}${after}`);
+    else add(`${before}${rest} ${be === 'is' ? thirdPerson(v) : v}${after}`);
+  }
+  return forms;
+}
+
+function englishRight(typed: string, accepted: readonly string[]): string | undefined {
+  const own = englishForms(typed);
+  return accepted.find((answer) => [...englishForms(answer)].some((form) => own.has(form)));
+}
+
+// ---- Spanish ----
+
+// The same thing said with another word (the grammar around it does not change).
+const ES_SAME: readonly (readonly string[])[] = [
+  ['carro', 'coche', 'auto'], ['teléfono', 'celular'], ['amigo', 'cuate'], ['autobús', 'camión'], ['pequeño', 'chico'], ['pequeña', 'chica'], ['bonito', 'lindo'], ['bonita', 'linda'],
+  ['feliz', 'contento', 'contenta'], ['bebo', 'tomo'], ['bebe', 'toma'], ['beber', 'tomar'], ['profesor', 'maestro'], ['profesora', 'maestra'], ['médico', 'doctor'],
+  ['televisión', 'tele'], ['supermercado', 'súper'], ['manejar', 'conducir'], ['mamá', 'madre'], ['papá', 'padre'], ['nunca', 'jamás'], ['habitación', 'recámara'], ['rápido', 'rápidamente'],
+  ['estudio', 'aprendo'], ['quiero', 'deseo'], ['allí', 'allá', 'ahí'], ['aquí', 'acá'], ['responde', 'contesta'], ['esposa', 'mujer'], ['esposo', 'marido'], ['ducho', 'baño'],
+];
+const ES_GENDER: readonly (readonly [string, string])[] = [
+  ['amigo', 'amiga'], ['primo', 'prima'], ['vecino', 'vecina'], ['maestro', 'maestra'], ['profesor', 'profesora'], ['gato', 'gata'], ['perro', 'perra'], ['un', 'una'], ['novio', 'novia'], ['jefe', 'jefa'],
+];
+// The person of the English sentence and the Spanish pronouns that may stand in front of the verb.
+const PRONOUNS: Record<string, readonly string[]> = {
+  i: ['yo'], "i'm": ['yo'], we: ['nosotros', 'nosotras'], "we're": ['nosotros', 'nosotras'], you: ['tú'], "you're": ['tú'],
+  he: ['él'], "he's": ['él'], she: ['ella'], "she's": ['ella'], they: ['ellos', 'ellas'], "they're": ['ellos', 'ellas'],
+};
+const MOVABLE = ['hoy', 'ahora', 'mañana', 'ahorita', 'aquí', 'también', 'siempre'];
+// Words that may stand before a verb with no subject of its own ("Hoy no estoy cansado").
+const NO_SUBJECT = new Set(['no', 'hoy', 'ya', 'sí', 'hola', 'gracias', 'ahora', 'ahorita', 'pero', 'también', 'yo', 'tú']);
+
+const plainWords = (sentence: string): string[] => stripSentencePunct(sentence).toLowerCase().split(' ').filter(Boolean);
+
+function spanishForms(sentence: string, prompt: string): string[] {
+  const start = plainWords(sentence);
+  const forms = new Map<string, string[]>([[start.join(' '), start]]);
+  const add = (words: string[]) => forms.set(words.join(' '), words);
+  const grow = (step: (words: string[]) => void) => [...forms.values()].forEach(step);
+  const english = prompt.toLowerCase();
+  const male = /\b(he|he's|father|brother|son|husband|uncle|grandfather|boyfriend)\b/.test(english);
+  const female = /\b(she|she's|mother|sister|daughter|wife|aunt|grandmother|girlfriend)\b/.test(english);
+
+  // estoy / soy / es + adjective with nobody named: the learner, or "it", can be either gender
+  if (!male && !female) {
+    grow((words) => {
+      const at = words.findIndex((w) => /^(estoy|soy|eres|estás|es|está)$/.test(w));
+      if (at < 0 || !words.slice(0, at).every((w) => NO_SUBJECT.has(w))) return;
+      const adj = words[at + 1] === 'muy' ? at + 2 : at + 1;
+      const word = words[adj];
+      if (!word || word.length < 4 || (at === adj - 1 && adj < words.length - 1 && /^(mi|un|una|la|el)$/.test(word))) return;
+      const other = /o$/.test(word) ? word.replace(/o$/, 'a') : /a$/.test(word) ? word.replace(/a$/, 'o') : /(or|és)$/.test(word) ? `${word.replace(/és$/, 'es')}a` : null;
+      if (other) add(words.map((w, i) => (i === adj ? other : w)));
+    });
+    // "my friend" is amigo or amiga: the noun, its article and an adjective after es / está change together
+    grow((words) => {
+      for (const [m, f] of ES_GENDER) {
+        if (m === 'un') continue;
+        const at = words.findIndex((w) => w === m || w === f);
+        if (at < 0) continue;
+        const toF = words[at] === m;
+        add(
+          words.map((w, i) => {
+            if (i === at) return toF ? f : m;
+            if (i === at - 1 && (w === 'un' || w === 'una')) return toF ? 'una' : 'un';
+            if (i === at - 1 && (w === 'el' || w === 'la')) return toF ? 'la' : 'el';
+            const agrees = i > at && /^(es|está|muy)$/.test(words[i - 1]);
+            const next = i === at + 1 && /(nuevo|nueva|negro|negra|blanco|blanca)$/.test(w);
+            return agrees || next ? (toF ? w.replace(/o$/, 'a') : w.replace(/a$/, 'o')) : w;
+          }),
+        );
+      }
+    });
+  }
+  // "Hoy no trabajo" = "No trabajo hoy"
+  if (!sentence.includes('?')) {
+    grow((words) => {
+      for (const word of MOVABLE) {
+        const at = words.indexOf(word);
+        if (at < 0 || words.length < 3) continue;
+        const rest = words.filter((_, i) => i !== at);
+        add([word, ...rest]);
+        add([...rest, word]);
+      }
+    });
+  }
+  grow((words) => {
+    for (const same of ES_SAME) {
+      words.forEach((w, at) => {
+        if (same.includes(w)) for (const other of same) if (other !== w) add(words.map((x, i) => (i === at ? other : x)));
+      });
+    }
+  });
+  // the pronoun of the person the prompt speaks about
+  const own = english.split(/[\s,.!?]+/).find((w) => PRONOUNS[w]);
+  if (own) {
+    grow((words) => {
+      if (PRONOUNS[own].some((p) => words.includes(p))) return;
+      const at = words.findIndex((w) => !/^(sí|no|hoy|hola|gracias|ahora|mañana)$/.test(w));
+      const verb = at > 0 && words[at - 1] === 'no' ? at - 1 : Math.max(0, at);
+      for (const p of PRONOUNS[own]) add([...words.slice(0, verb), p, ...words.slice(verb)]);
+    });
+  }
+  return [...forms.keys()];
+}
+
+// ---- both ----
+
+/**
+ * Checks a typed translation. `accepted` = the text of the data, its alternatives between ' / '; `prompt` = the sentence that was
+ * to be translated. An answer that is right by one of the rules is right; else the closest accepted one is shown.
+ */
+export function checkTranslation(typed: string, accepted: string, side: AnswerSide, prompt: string, strictAccents = false): SentenceCheck {
+  const answers = acceptedAnswers(accepted);
+  if (typed.trim() === '') return { ok: false, best: answers[0] };
+  if (side === 'en') {
+    const hit = englishRight(typed, answers);
+    if (hit) return { ok: true, best: hit };
+    const own = new Set(canonicalEnglish(typed).split(' '));
+    const shared = (answer: string) => {
+      const words = canonicalEnglish(answer).split(' ');
+      return words.filter((w) => own.has(w)).length / Math.max(words.length, own.size);
+    };
+    const best = answers.reduce((a, b) => (shared(b) > shared(a) ? b : a));
+    return { ok: false, best };
+  }
+  const right = answers.find((answer) =>
+    [answer, ...spanishForms(answer, prompt)].some((form) => suggestedGrade(gradeSentenceAnswer(stripSentencePunct(typed), stripSentencePunct(form), strictAccents, 'es')) === 'good'),
+  );
+  return right ? { ok: true, best: right } : { ok: false, best: answers[0] };
+}

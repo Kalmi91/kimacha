@@ -270,7 +270,7 @@ def collect_keys():
 #   sentence-tab       the deck example sentences as the sentence cards speak them (TypedSentenceCard, EasySentenceCard:
 #                      the ORIGINAL target sentence and the source-language sentence), with the gender of the card's
 #                      word (the answer field's full-field word-pack voice, the reading's rule), not the sentence's own
-#   sentence-chunks    rule 3: data/sentences/chunks.json (the shorter sentences of the tile steps, es target + en prompt)
+#   sentence-chunks    rule 3: data/sentences/chunks.json (the shorter sentences of the tile steps, es target + en prompt), grow.json, talks.json, similar.json
 #   situation          rule 3: the situation game (lines, pattern examples, words), es
 #   speech-stories     the Speak tab (data/speech/stories.json, components/speech/*): her lines (turn), the "You can say"
 #                      lines (branch say, the blank left out, lib/speech/stories.ts speakable), her reactions and ask-back
@@ -490,6 +490,13 @@ def collect_sentences():
         for p in parts:
             for lang in LANGS:
                 add_own("sentence-chunks", lang, p.get(lang))
+    # rule 3: the two modes of the Sentences tab (the Spanish sentence and the English shown for it)
+    pairs = [x for steps in (read_json(DATA / "sentences" / "grow.json") or {}).values() for x in steps]
+    pairs += [x for talk in read_json(DATA / "sentences" / "talks.json") or [] for turn in talk["turns"] for x in turn["lines"]]
+    pairs += read_json(DATA / "sentences" / "similar.json") or []
+    for es, en in pairs:
+        add_own("sentence-chunks", "es", es)
+        add_own("sentence-chunks", "en", en.split(" / ")[0])
 
     # rule 3: the situation game (es)
     for sit in read_json(DATA / "practice" / "situations.json") or []:

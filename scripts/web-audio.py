@@ -121,6 +121,9 @@ def collect():
             put(u, lang, alt, "word")
 
     chunks = rj(DATA / "sentences" / "chunks.json") or {}
+    # the two modes of the Sentences tab (lib/sentenceGrow.ts, lib/sentenceTalk.ts): the Spanish sentence and the English shown for it
+    grow = rj(DATA / "sentences" / "grow.json") or {}
+    talks = rj(DATA / "sentences" / "talks.json") or []
     card_level = {}
     # ---- decks ----
     for deck, rel in DECKS:
@@ -163,6 +166,21 @@ def collect():
                     for p in chunks.get(ck) or []:
                         for lang in ("es", "en"):
                             put(u, lang, p.get(lang), "chunk")
+                    for es, en in grow.get(ck) or []:
+                        put(u, "es", es, "chunk")
+                        put(u, "en", en.split(" / ")[0], "chunk")
+    # ---- conversations of the Sentences tab ----
+    for talk in talks:
+        u = unit(f"talk/es/{talk['id']}", "sentence-talks")
+        for turn in talk["turns"]:
+            for es, en in turn["lines"]:
+                put(u, "es", es, "sentence")
+                put(u, "en", en.split(" / ")[0], "sentence")
+    # asked after a mistake in either mode (lib/sentenceSimilar.ts)
+    u = unit("similar/es", "sentence-similar")
+    for es, en in rj(DATA / "sentences" / "similar.json") or []:
+        put(u, "es", es, "sentence")
+        put(u, "en", en.split(" / ")[0], "sentence")
     # ---- reading stories ----
     for fname, lang in (("stories.json", "es"), ("stories-en.json", "en"), ("stories-hu.json", "hu"), ("stories-de.json", "de")):
         for story in rj(DATA / "practice" / fname) or []:
