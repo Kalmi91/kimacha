@@ -193,9 +193,10 @@ def collect():
     u = unit("modes/hu", "sentence-modes-hu")
     rows = [r for steps in (rj(DATA / "sentences" / "grow-hu.json") or {}).values() for r in steps]
     rows += [r for talk in rj(DATA / "sentences" / "talks-hu.json") or [] for turn in talk["turns"] for r in turn["lines"]]
+    # " ~ " stands between the Hungarian parts that may change places: it is not shown or said
     for row in rows:
         for lang, text in zip(("hu", "en", "es"), row):
-            put(u, lang, text.split(" / ")[0], "sentence")
+            put(u, lang, text.split(" / ")[0].replace(" ~ ", " "), "sentence")
     # ---- reading stories ----
     for fname, lang in (("stories.json", "es"), ("stories-en.json", "en"), ("stories-hu.json", "hu"), ("stories-de.json", "de")):
         for story in rj(DATA / "practice" / fname) or []:
