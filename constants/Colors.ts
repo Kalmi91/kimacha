@@ -116,6 +116,7 @@ const THEMES = {
   'plakat-light': skinColors('plakat', 'light'),
   'plakat-dark': skinColors('plakat', 'dark'),
   'csillampony-light': skinColors('csillampony', 'light'),
+  'csillampony-dark': skinColors('csillampony', 'dark'),
   'bauhaus-light': skinColors('bauhaus', 'light'),
   'popart-light': skinColors('popart', 'light'),
   'szecesszio-light': skinColors('szecesszio', 'light'),
