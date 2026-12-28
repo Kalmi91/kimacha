@@ -266,9 +266,21 @@ async function showLevel(page, level) {
   await page.settle();
 }
 
+// The list can still move for a moment (seen about a minute after a load): the tap waits until the row stands at the same place twice.
+async function findStill(page, spec) {
+  let pos = await page.find(spec, 10000);
+  for (let i = 0; pos && i < 20; i++) {
+    await sleep(100);
+    const again = await page.find(spec, 1000);
+    if (again && again.x === pos.x && again.y === pos.y) return again;
+    pos = again ?? pos;
+  }
+  return pos;
+}
+
 async function runPair(page, pair, ctx) {
   const t0 = Date.now();
-  const res = { pair, lessons: 0, fails: [], note: null };
+  const res = { pair, lessons: 0, secondTaps: [], fails: [], note: null };
   const fail = (where, errs) => res.fails.push({ where, errs: [...new Set(errs)] });
   try {
     let mark = page.errors.length;
@@ -295,11 +307,23 @@ async function runPair(page, pair, ctx) {
         await showLevel(page, level);
         shown = level;
       }
-      const pos = await page.find({ testId: `grammar-topic-${id}` }, 10000);
+      const row = { testId: `grammar-topic-${id}` };
+      const pos = await findStill(page, row);
       if (!pos) throw new CheckError(`lesson row not found: ${level}/${id}`);
       mark = page.errors.length;
       await page.click(pos);
-      const opened = await page.poll(`location.pathname.startsWith('/grammar/')`, 10000);
+      const isOpen = `location.pathname.startsWith('/grammar/')`;
+      let opened = await page.poll(isOpen, 10000);
+      // A tap that hit the gap beside a moving row leaves the list as it was, without an error. One more tap, as a person would do;
+      // a lesson that stays shut then, or an error on the page, counts as broken.
+      if (!opened && page.errors.length === mark) {
+        const again = await findStill(page, row);
+        if (again) {
+          res.secondTaps.push(`${level}/${id}`);
+          await page.click(again);
+        }
+        opened = await page.poll(isOpen, 10000);
+      }
       await page.settle();
       res.lessons++;
       const errs = page.errors.slice(mark);
@@ -348,6 +372,7 @@ async function main() {
   for (const r of results.sort((a, b) => pairs.indexOf(a.pair) - pairs.indexOf(b.pair))) {
     const status = r.fails.length ? 'BROKEN' : r.checkError ? 'NOT CHECKED' : 'ok';
     console.log(`${r.pair}: ${status}, ${r.lessons} lessons, ${r.seconds} s${r.note ? `, ${r.note}` : ''}${r.checkError ? `, ${r.checkError}` : ''}`);
+    if (r.secondTaps?.length) console.log(`  opened or tried with a second tap: ${r.secondTaps.join(', ')}`);
     for (const f of r.fails) for (const e of f.errs) console.log(`  ${f.where}: ${e}`);
     if (r.fails.length) broken++;
     else if (r.checkError) unchecked++;
