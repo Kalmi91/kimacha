@@ -39,6 +39,7 @@ const EN_SAME: Record<string, string> = {
   quickly: 'fast', begin: 'start', begins: 'starts', everybody: 'everyone', somebody: 'someone', nobody: 'no one', anybody: 'anyone',
   sofa: 'couch', maybe: 'perhaps', flat: 'apartment', football: 'soccer', trousers: 'pants', autumn: 'fall', kid: 'child', kids: 'children', cinema: 'movies',
   airplane: 'plane', aeroplane: 'plane', refrigerator: 'fridge', gift: 'present', picture: 'photo', photograph: 'photo', coworker: 'colleague', coworkers: 'colleagues', town: 'city',
+  favourite: 'favorite', pictures: 'photos', photographs: 'photos', supper: 'dinner', simple: 'easy', medication: 'medicine', medicines: 'medicine', colours: 'colors', neighbours: 'neighbors', films: 'movies', shops: 'stores', gifts: 'presents',
   journey: 'trip', shut: 'close', afraid: 'scared', lovely: 'beautiful', granddad: 'grandfather', granny: 'grandmother', gran: 'grandmother', kilometre: 'kilometer', kilometres: 'kilometers', travelling: 'traveling',
 };
 // Dropped on both sides: they do not change what the sentence says at this level.
@@ -51,6 +52,7 @@ export function canonicalEnglish(sentence: string): string {
     .replace(/\bwon't\b/g, 'will not')
     .replace(/n't\b/g, ' not')
     .replace(/\blet's\b/g, 'let us')
+    .replace(/\b(have|has) (i|you|we|they|he|she|it) (?:got|(?=an?\b|any\b))/g, (_, h: string, who: string) => `${h === 'has' ? 'does' : 'do'} ${who} have `)
     .replace(/\b(have|has|'ve|'s) got\b/g, (_, have: string) => (have === 'has' || have === "'s" ? ' has' : ' have'))
     .replace(/\b(have|has)(?: not|n't) got\b/g, (_, have: string) => (have === 'has' ? 'does not have' : 'do not have'))
     .replace(/\b(?:cell|mobile) ?phone\b/g, 'phone')
@@ -58,6 +60,10 @@ export function canonicalEnglish(sentence: string): string {
     .replace(/\ba (little )?bit( of)?\b/g, 'a little')
     .replace(/\blots\b/g, 'a lot')
     .replace(/\bin the (spring|summer|fall|autumn|winter)\b/g, 'in $1')
+    .replace(/\b(?:on (?:my|his|her|our|their|your) own|by (?:myself|himself|herself|ourselves|themselves|yourself))\b/g, 'alone')
+    .replace(/\bover there\b/g, 'there').replace(/\b(?:right now|at the moment)\b/g, 'now').replace(/\bfar away\b/g, 'far')
+    .replace(/\brailway station\b/g, 'train station').replace(/\be mail/g, 'email').replace(/\bsearching for\b/g, 'looking for')
+    .replace(/\bwhat time (is|are|do|does|will)\b/g, 'when $1').replace(/^(thank you|thanks) very much\b|^many thanks\b/, 'thank you')
     .replace(/'m\b/g, ' am')
     .replace(/'re\b/g, ' are')
     .replace(/'ll\b/g, ' will')
@@ -84,12 +90,14 @@ function ingBases(word: string): string[] {
 const thirdPerson = (verb: string): string =>
   /[^aeiou]y$/.test(verb) ? `${verb.slice(0, -1)}ies` : /(s|x|z|ch|sh|o)$/.test(verb) ? `${verb}es` : `${verb}s`;
 
-const EN_TIME = "(?:today|tomorrow|yesterday|now|tonight|every (?:day|morning|evening|night)|on (?:mon|tues|wednes|thurs|fri|satur|sun)days?|in (?:the (?:morning|afternoon|evening)|spring|summer|fall|winter)|at night)";
+const EN_TIME = "(?:today|tomorrow|yesterday|now|tonight|every (?:day|morning|evening|night)|on (?:mon|tues|wednes|thurs|fri|satur|sun)days?|in (?:the (?:morning|afternoon|evening)|spring|summer|fall|winter)|at night|at (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve))";
 const TIME_FIRST = new RegExp(`^((?:yes |no )?)(${EN_TIME}) (.+)$`);
 /** One order for the words that may stand in several places: "Today I work." = "I work today.", "I also sing." = "I sing too." */
 function englishOrder(text: string): string {
+  text = text.replace(/^it (is|was) (\w+day) (today|tomorrow|yesterday)$/, '$1 $2 $3').replace(/^here (there (?:is|are) .+)$/, '$1 here');
   let out = TIME_FIRST.test(text) ? text.replace(TIME_FIRST, '$1$3 $2') : text;
   for (const [word, last] of [['also', 'too'], ['sometimes', 'sometimes'], ['as well', 'too']]) {
+    if (word === 'sometimes' && !/^(?:\w+ )?sometimes |sometimes$/.test(out)) continue;
     if (` ${out} `.includes(` ${word} `)) out = `${` ${out} `.replace(` ${word} `, ' ').trim()} ${last}`;
   }
   // "today too" = "too today"
@@ -109,9 +117,9 @@ function englishSame(text: string): string[] {
   at(/^(.*\b\w+) would like (.*)$/, (who, plural, [what]) => `${who} ${plural ? 'want' : 'wants'} ${what}`);
   at(/^(.*)\bwould (\w+) like (.*)$/, (before, _, [who, what]) => `${before} ${/^(he|she|it)$/.test(who) ? 'does' : 'do'} ${who} want ${what}`);
   at(/^(.*\b\w+) (has|have|needs|need) to (.*)$/, (who, plural, [verb, what]) => (plural === /^(have|need)$/.test(verb) ? `${who} must ${what}` : null));
-  at(/^(.*\b\w+) (?:do|does) not have (?:an? )?(.*)$/, (who, plural, [what]) => `${who} ${plural ? 'have' : 'has'} no ${what}`);
+  at(/^(.*\b\w+) (do|does) not have (?!an? (?:time|money|school|work|paper|milk|fever)\b)(?:an? )?(.*)$/, (who, plural, [helper, what]) => (plural === (helper === 'do') ? `${who} ${plural ? 'have' : 'has'} no ${what}` : null));
   at(/^(.*)\b(there is|there are) not (?:an? )?(.*)$/, (before, _, [there, what]) => `${before} ${there} no ${what}`);
-  at(/^(.*\b\w+) (?:do|does) not (\w+) anything(.*)$/, (who, plural, [verb, more]) => `${who} ${plural ? verb : thirdPerson(verb)} nothing${more}`);
+  at(/^(.*\b\w+) (do|does) not (\w+) anything(.*)$/, (who, plural, [helper, verb, more]) => (plural === (helper === 'do') ? `${who} ${plural ? verb : thirdPerson(verb)} nothing${more}` : null));
   at(/^(.*) not (\w+ing) anything(.*)$/, (who, _, [verb, more]) => `${who} ${verb} nothing${more}`);
   at(/^(.*)\breally (?!like|love|want)(.*)$/, (before, _, [what]) => `${before} very ${what}`);
   at(/^(.*)\breally ((?:like|love)s?) (.*)$/, (before, _, [verb, what]) => `${before} ${verb} ${what} a lot`);
@@ -137,11 +145,12 @@ function progressiveForms(base: string): Set<string> {
   const liking = /^(.*\b(?:like|likes|love|loves|hate|hates)) (\w{2,}ing)\b(.*)$/.exec(base);
   if (liking && !/^(?:thing|nothing|something|everything|morning|evening|building|king)$/.test(liking[2])) for (const v of ingBases(liking[2])) add(`${liking[1]} to ${v}${liking[3]}`);
   const ing = /^(.*?)\b(am|is|are) (.*?)\b(\w{2,}ing)\b(.*)$/.exec(base);
-  if (!ing) return forms;
+  if (!ing || /^(?:knowing|needing|liking|loving|wanting|hating|understanding|costing)$/.test(ing[4]) || (ing[4] === 'having' && !/^ (?:an? )?(?:breakfast|lunch|dinner|party|coffee|tea|beer|break|fish)/.test(ing[5]))) return forms;
   const [, before, be, middle, verb, after] = ing;
   const not = /^not\b/.test(middle.trim());
   const rest = middle.trim().replace(/^not\b\s*/, '');
-  const question = before.trim() === '' || /^(?:what|where|when|who|how|why|which|at what time|what time)\b[^,]*$/.test(before.trim());
+  const asked = before.trim().replace(/^(?:and|hello|alex|now)\b ?/, '');
+  const question = asked === '' || /^(?:what|where|when|who|how|why|which|at what time|what time)\b[^,]*$/.test(asked);
   const helper = be === 'is' ? 'does' : 'do';
   for (const v of ingBases(verb)) {
     if (question && rest !== '') add(`${before}${helper} ${rest} ${not ? 'not ' : ''}${v}${after}`);
@@ -340,6 +349,8 @@ function spanishForms(sentence: string, prompt: string): string[] {
   grow((words) => {
     for (const same of ES_SAME) {
       words.forEach((w, at) => {
+        // a bus is taken, not drunk
+        if (/^tom(o|a|ar)$/.test(w) && words.some((x) => /^(autobús|camión|tren|taxi|metro)$/.test(x))) return;
         if (same.includes(w)) for (const other of same) if (other !== w) add(words.map((x, i) => (i === at ? other : x)));
       });
     }
@@ -449,7 +460,7 @@ function spanishForms(sentence: string, prompt: string): string[] {
   return [...forms.keys()];
 }
 
-const GERUNDS: Record<string, string> = { duerm: 'durmiendo', hierv: 'hirviendo', vien: 'viniendo', llueve: 'lloviendo', dice: 'diciendo', ca: 'cayendo', caig: 'cayendo', le: 'leyendo' };
+const GERUNDS: Record<string, string> = { duerm: 'durmiendo', hierv: 'hirviendo', vien: 'viniendo', llueve: 'lloviendo', dice: 'diciendo', jueg: 'jugando', hag: 'haciendo', ca: 'cayendo', caig: 'cayendo', le: 'leyendo' };
 
 /** "Está llegando" where the data has "Llega": right when the English sentence says "is arriving". The typed gerund must belong to the verb of the answer. `english` null: not asked. */
 function progressiveRight(typed: string, forms: readonly string[], english: string | null, strictAccents: boolean): string | undefined {

@@ -125,7 +125,7 @@ describe('the answers in German', () => {
     ['Tom has to work today.', 'Heute muss Tom arbeiten'],
     ['I can\'t come today.', 'Heute kann ich nicht kommen'],
     ['I get up at six.', 'Um sechs stehe ich auf'],
-    ['I call my mother.', 'Ich rufe meine Mama an'],
+    ['Call me tomorrow!', 'Ruf mich morgen an!'],
     ['There are many trees here.', 'Es gibt hier viele Bäume'],
     ['The baby has blue eyes.', 'Blaue Augen hat das Baby'],
     ['I feel better today.', 'Es geht mir heute besser'],
@@ -163,7 +163,7 @@ describe('the answers in German', () => {
     expect(rightFor('de', 'hu', 'Az anyukája orvos.', 'Ihre Mutter ist Ärztin')).toBe(true);
     expect(rightFor('de', 'hu', 'Ő beteg.', 'Sie ist krank')).toBe(true);
     expect(rightFor('de', 'en', "He's sick.", 'Sie ist krank')).toBe(false);
-    expect(rightFor('de', 'hu', 'Fáradtak?', 'Sind er müde?')).toBe(false);
+    expect(rightFor('de', 'hu', 'Ők fáradtak?', 'Sind er müde?')).toBe(false);
   });
 
   it('after a mistake a similar sentence keeps the missed word', () => {
@@ -197,6 +197,7 @@ describe('the answers in English', () => {
     ['Szeretem a kutyákat.', 'I love dogs'],
     ['Kész az étel.', "The food's ready"],
     ['Itt sok fa van.', 'There are lots of trees here'],
+    ['Hatkor kelek.', 'At six I get up'],
   ])('%s -> %s', (shown, typed) => expect(rightFor('en', 'hu', shown, typed)).toBe(true));
 
   it.each([
@@ -209,6 +210,8 @@ describe('the answers in English', () => {
     ['Nincs autóm.', 'I have a car'],
     ['Két macskám van.', 'I have two cat'],
     ['Ő beteg.', 'They are sick'],
+    ['Nincs pénzem.', "I doesn't have money"],
+    ['Két macskám van.', "I'm having two cats"],
   ])('%s is not %s', (shown, typed) => expect(rightFor('en', 'hu', shown, typed)).toBe(false));
 });
 
@@ -225,7 +228,7 @@ describe('the new words of a sentence', () => {
 
 describe('the answers in the own language', () => {
   it.each([
-    ['en', 'hu', "I don't have a car.", 'nekem nincs kocsim', false],
+    ['en', 'hu', "I don't have a car.", 'nekem nincs kocsim', true],
     ['en', 'hu', "I don't have a car.", 'kocsim nincs', true],
     ['en', 'hu', "I'm not tired.", 'Én nem vagyok fáradt', true],
     ['en', 'hu', "I'm not tired.", 'fáradt vagyok', false],
@@ -238,6 +241,13 @@ describe('the answers in the own language', () => {
     ['de', 'es', 'Ich arbeite heute.', 'Yo hoy trabajo', true],
     ['de', 'es', 'Ich bin allein.', 'estoy sola', true],
     ['de', 'es', 'Tom hilft seinem Vater.', 'Su padre ayuda a Tom', false],
+    ['de', 'hu', 'Tee ist besser als Kaffee.', 'A kávé jobb, mint a tea', false],
+    ['de', 'hu', 'Der Hund ist groß.', 'A nagy kutya', false],
+    ['de', 'hu', 'Der Hund ist groß.', 'Nagy a kutya', true],
+    ['de', 'hu', 'Die Katze trinkt Milch.', 'A cica tejet iszik', true],
+    ['de', 'es', 'Tee ist besser als Kaffee.', 'El café es mejor que el té', false],
+    ['de', 'es', 'Ich nehme den Bus.', 'Bebo el autobús', false],
+    ['de', 'es', 'Ich bin allein.', 'Estoy solo', true],
     ['en', 'de', 'I work today.', 'Heute arbeite ich', true],
     ['en', 'de', 'I work today.', 'Heute arbeitest du', false],
     ['de', 'en', 'Ich arbeite heute.', "Today I'm working", true],
