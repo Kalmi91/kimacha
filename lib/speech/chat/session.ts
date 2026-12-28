@@ -1,3 +1,4 @@
+import { sayLines } from './level';
 import { planAhead } from './openers';
 import type { ChatAhead, ChatFix, ChatReply, ChatState, ChatTurn, OpenerGroup } from './types';
 
@@ -93,7 +94,8 @@ export function addFacts(facts: string[], more: string[]): string[] {
 /** Her last message the learner has not seen yet (a waiting one whose time has passed, or a later turn). */
 export function unreadLine(state: ChatState, now: number): string | null {
   const due = state.ahead.filter((a) => a.at <= now);
-  if (due.length) return due[due.length - 1].text;
+  const oneLine = (text: string) => sayLines(text).join(' ');
+  if (due.length) return oneLine(due[due.length - 1].text);
   const last = state.turns[state.turns.length - 1];
-  return last?.who === 'ai' && last.at > state.seenAt ? last.text : null;
+  return last?.who === 'ai' && last.at > state.seenAt ? oneLine(last.text) : null;
 }

@@ -36,6 +36,8 @@ export function useMariaChat(source: Lang) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TalkFail | null>(null);
   const [asking, setAsking] = useState(false);
+  // the time of the answer that arrived on this screen: it appears bubble by bubble
+  const [fresh, setFresh] = useState(0);
 
   const st = useRef<ChatState | null>(null);
   const alert = useRef<ChatAlert>({ on: true, asked: false });
@@ -129,7 +131,7 @@ export function useMariaChat(source: Lang) {
     // Too hard for the level: one more try; a failed one is silent and the first answer stays.
     const reasons = tooHard(reply.say, ctx.level);
     if (reasons.length) {
-      const again = `(Not from the learner.) Say the same, shorter, with easier words: ${reasons.join('; ')}. A serious safety message keeps its meaning.`;
+      const again = `(Not from the learner.) Say the same, shorter, with easier words, as 1 to 3 separate messages, one per line: ${reasons.join('; ')}. A serious safety message keeps its meaning.`;
       const second = await sendJson({ ...req, messages: [...req.messages, { role: 'assistant', content: reply.say }, { role: 'user', content: again }] }, { signal: c.signal });
       if (c.signal.aborted) return;
       if (second.ok && tooHard(second.reply.say, ctx.level).length <= reasons.length) reply = { ...reply, say: second.reply.say, words: second.reply.words };
@@ -138,7 +140,9 @@ export function useMariaChat(source: Lang) {
     facts.current = addFacts(facts.current, reply.facts);
     void saveFacts(getDb(), facts.current);
     setBusy(false);
-    plan(applyChatReply(st.current ?? s, reply, openerGroup(ctx.level), now));
+    const next = applyChatReply(st.current ?? s, reply, openerGroup(ctx.level), now);
+    setFresh(next.turns[next.turns.length - 1].at);
+    plan(next);
     void flush();
   }, [plan, flush]);
 
@@ -177,5 +181,5 @@ export function useMariaChat(source: Lang) {
     };
   }, []);
 
-  return { state, busy, error, asking, open, send, retry: ask, say };
+  return { state, busy, error, asking, fresh, open, send, retry: ask, say };
 }
