@@ -1,20 +1,22 @@
 // The sentences of the growing sentence and the conversation for a language pair: Spanish from English (data/sentences/grow.json,
-// talks.json, similar.json; at B1 grow-b1.json and talks-b1.json) and Hungarian from English or Spanish (grow-hu.json, talks-hu.json: the Hungarian text, its English and
-// its Spanish). Any other pair has none, and the Sentences tab shows the ladder there.
+// talks.json, similar.json; at B1 grow-b1.json and talks-b1.json) and Hungarian from English or Spanish (grow-hu.json, talks-hu.json, at B1 grow-hu-b1.json
+// and talks-hu-b1.json: the Hungarian text, its English and its Spanish). Any other pair has none, and the Sentences tab shows the ladder there.
 
 import type { Lang } from '@/lib/languagePair';
 import { PCIC_LEVELS, getPcicTarget, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
 import growB1 from '@/data/sentences/grow-b1.json';
 import growHu from '@/data/sentences/grow-hu.json';
+import growHuB1 from '@/data/sentences/grow-hu-b1.json';
 import talksB1 from '@/data/sentences/talks-b1.json';
 import talksHu from '@/data/sentences/talks-hu.json';
+import talksHuB1 from '@/data/sentences/talks-hu-b1.json';
 import { exampleIn } from '@/lib/pcicItemText';
 import { MAX_WORDS, MIN_WORDS } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
 import { GROW, wordCount, type ModeLang, type SentencePair } from '@/lib/sentenceGrow';
 import { ALL_PAIRS, TALKS, sameMeaning, type Talk } from '@/lib/sentenceTalk';
 
-/** The levels the two modes are written for (B1 only in Spanish: a level without sentences shows the ladder). */
+/** The levels the two modes are written for (a level without sentences shows the ladder). */
 export const MODE_LEVELS: readonly PcicLevel[] = PCIC_LEVELS.slice(0, 3);
 
 export interface SentenceSet {
@@ -69,8 +71,8 @@ function hungarianFrom(source: 'en' | 'es'): SentenceSet {
     orders.set(text, [...(orders.get(text) ?? []), ...others]);
     return [text, source === 'en' ? en : es, acceptedAnswers(en)[0]];
   };
-  const grow = Object.fromEntries(Object.entries(growHu as unknown as Record<string, HuRow[]>).map(([id, rows]) => [id, rows.map(pairOfRow)]));
-  const talks = (talksHu as unknown as HuTalk[]).map((talk) => ({
+  const grow = Object.fromEntries(Object.entries({ ...growHu, ...growHuB1 } as unknown as Record<string, HuRow[]>).map(([id, rows]) => [id, rows.map(pairOfRow)]));
+  const talks = ([...talksHu, ...talksHuB1] as unknown as HuTalk[]).map((talk) => ({
     ...talk,
     title: talk.title[source === 'en' ? 0 : 1],
     turns: talk.turns.map((turn) => ({ ...turn, lines: turn.lines.map(pairOfRow) })),

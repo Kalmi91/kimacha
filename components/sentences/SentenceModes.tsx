@@ -46,7 +46,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { awardXp, isHardSentence } from '@/lib/xpAward';
 
-// The Sentences tab at A1 and A2 (Spanish from English at B1 too) of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
+// The Sentences tab at A1, A2 and B1 of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
 // English or Spanish; Kálmán 2026-12-27): two modes, both typed, both in the two
 // directions. "Growing sentence" (lib/sentenceGrow.ts) builds up a sentence around a freshly learned word; "Conversation"
 // (lib/sentenceTalk.ts) is a short talk with Ana (Anna in Hungarian). The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
