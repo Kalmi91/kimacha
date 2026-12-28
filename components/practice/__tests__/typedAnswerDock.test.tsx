@@ -41,6 +41,11 @@ beforeEach(async () => {
   await saveResumeValue(getDb(), SMALLTALK_MODE, null);
 });
 
+afterEach(() => {
+  // the keyboard is shared by the tests of a file: none leaves it open for the next one
+  act(() => { DeviceEventEmitter.emit('keyboardDidHide', {}); });
+});
+
 describe('GameFrame keepFieldAboveDock', () => {
   const frame = (on: boolean) => (
     <GameFrame testID="frame" target="es" currentCard="test" dock={dock} scrollToEndOnDock={false} keepFieldAboveDock={on}>

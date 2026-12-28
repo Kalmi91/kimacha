@@ -178,6 +178,8 @@ beforeEach(async () => {
   for (const key of [SPEECH_MODE, SPEECH_LEVEL_KEY, SPEECH_ANSWER_KEY, ANSWER_KEY]) await saveResumeValue(getDb(), key, null);
 });
 afterEach(() => {
+  // the keyboard is shared by the tests of a file: none leaves it open for the next one
+  act(() => { DeviceEventEmitter.emit('keyboardDidHide', {}); });
   jest.useRealTimers();
   setLanguage('en');
   Dimensions.set({ window: WINDOW });

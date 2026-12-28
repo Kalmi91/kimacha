@@ -51,6 +51,10 @@ export function useDockLift() {
       vv.addEventListener('scroll', update);
       return () => { vv.removeEventListener('resize', update); vv.removeEventListener('scroll', update); };
     }
+    // Android sends no event to a screen that appears while the keyboard is already up (it stays up from one typed screen to
+    // the next), so the bar stayed behind the keys: the first height is read here.
+    const read = () => setKbHeight(Keyboard.metrics()?.height ?? 0);
+    read();
     const show = Keyboard.addListener('keyboardDidShow', (e) => setKbHeight(e.endCoordinates.height));
     const hide = Keyboard.addListener('keyboardDidHide', () => setKbHeight(0));
     return () => { show.remove(); hide.remove(); };
