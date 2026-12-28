@@ -413,6 +413,50 @@
     "en": "You already know the basics: one little word marks a goal and a recipient, the other a cause and a route. At a higher level, though, many patterns do not follow that logic. When you go to get someone or something, that is the second word. When you speak of frequency or a rate, such as twice a week, that is the second word too. When you say whom you work for, or what is unusual compared with an expectation, that is the first one. Many verbs and expressions carry one of them as a fixed part, so learn them as whole units instead of working them out.",
     "es": "Ya sabes lo básico: una palabrita marca una meta y un destinatario, la otra una causa y una ruta. En un nivel más alto, sin embargo, muchos modelos no siguen esa lógica. Si vas a buscar a alguien o algo, esa es la segunda palabra. Si hablas de una frecuencia o de una proporción, por ejemplo dos veces a la semana, también es la segunda. Si dices para quién trabajas, o respecto a qué algo es inesperado, esa es la primera. Muchos verbos y expresiones llevan una de las dos como parte fija, así que se aprenden en bloque, no se deducen."
   },
+  "glossary": [
+    {
+      "word": "novela",
+      "gloss": {
+        "en": "novel",
+        "es": "libro largo con una historia"
+      }
+    },
+    {
+      "word": "supuesto",
+      "gloss": {
+        "en": "in por supuesto: of course",
+        "es": "en por supuesto: claro que sí"
+      }
+    },
+    {
+      "word": "Barcelona",
+      "gloss": {
+        "en": "Barcelona (city in Spain)",
+        "es": "ciudad de España"
+      }
+    },
+    {
+      "word": "Hazlo",
+      "gloss": {
+        "en": "do it",
+        "es": "haz + lo: orden de hacer algo"
+      }
+    },
+    {
+      "word": "López",
+      "gloss": {
+        "en": "López (surname)",
+        "es": "apellido español"
+      }
+    },
+    {
+      "word": "multado",
+      "gloss": {
+        "en": "fined",
+        "es": "que tiene que pagar por una falta"
+      }
+    }
+  ],
   "items": [
     {
       "id": "ppa-01",
@@ -1172,6 +1216,905 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "ppa-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I got ill because I ate so much.",
+        "es": "Me enfermé porque comí tanto."
+      },
+      "answer": "Me enfermé por comer tanto.",
+      "accept": [
+        "Yo me enfermé por comer tanto."
+      ],
+      "wordIds": [
+        "1205",
+        "72",
+        "25",
+        "700"
+      ],
+      "why": {
+        "en": "Porque + conjugated verb can become por + infinitive; with the same person, purpose is para + infinitive: porque comí → por comer.",
+        "es": "Porque + verbo conjugado puede pasar a por + infinitivo, y para que… con la misma persona, a para + infinitivo: porque comí → por comer."
+      }
+    },
+    {
+      "id": "ppa-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "We missed the plane because we left late.",
+        "es": "Perdimos el avión porque salimos tarde."
+      },
+      "answer": "Perdimos el avión por salir tarde.",
+      "accept": [
+        "Nosotros perdimos el avión por salir tarde."
+      ],
+      "wordIds": [
+        "233",
+        "72",
+        "199",
+        "174"
+      ],
+      "why": {
+        "en": "Porque + conjugated verb can become por + infinitive; with the same person, purpose is para + infinitive: porque salimos → por salir.",
+        "es": "Porque + verbo conjugado puede pasar a por + infinitivo, y para que… con la misma persona, a para + infinitivo: porque salimos → por salir."
+      }
+    },
+    {
+      "id": "ppa-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "Ana is tired because she works a lot.",
+        "es": "Ana está cansada porque trabaja mucho."
+      },
+      "answer": "Ana está cansada por trabajar mucho.",
+      "wordIds": [
+        "2",
+        "69",
+        "72",
+        "49",
+        "66"
+      ],
+      "why": {
+        "en": "Porque + conjugated verb can become por + infinitive; with the same person, purpose is para + infinitive: porque trabaja → por trabajar.",
+        "es": "Porque + verbo conjugado puede pasar a por + infinitivo, y para que… con la misma persona, a para + infinitivo: porque trabaja → por trabajar."
+      }
+    },
+    {
+      "id": "ppa-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I study Spanish because I want to live in Mexico.",
+        "es": "Estudio español porque quiero vivir en México."
+      },
+      "answer": "Estudio español para vivir en México.",
+      "accept": [
+        "Yo estudio español para vivir en México."
+      ],
+      "wordIds": [
+        "212",
+        "72",
+        "23",
+        "48"
+      ],
+      "why": {
+        "en": "Porque + conjugated verb can become por + infinitive; with the same person, purpose is para + infinitive: porque quiero vivir → para vivir.",
+        "es": "Porque + verbo conjugado puede pasar a por + infinitivo, y para que… con la misma persona, a para + infinitivo: porque quiero vivir → para vivir."
+      }
+    },
+    {
+      "id": "ppa-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "We are saving because we want to buy a house.",
+        "es": "Ahorramos porque queremos comprar una casa."
+      },
+      "answer": "Ahorramos para comprar una casa.",
+      "accept": [
+        "Nosotros ahorramos para comprar una casa."
+      ],
+      "wordIds": [
+        "498",
+        "72",
+        "23",
+        "144",
+        "1194"
+      ],
+      "why": {
+        "en": "Porque + conjugated verb can become por + infinitive; with the same person, purpose is para + infinitive: porque queremos comprar → para comprar.",
+        "es": "Porque + verbo conjugado puede pasar a por + infinitivo, y para que… con la misma persona, a para + infinitivo: porque queremos comprar → para comprar."
+      }
+    },
+    {
+      "id": "ppa-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "This present is for my mother.",
+        "es": "Este regalo es para mi madre."
+      },
+      "answer": "Este regalo es para ella.",
+      "wordIds": [
+        "2",
+        "1022",
+        "13"
+      ],
+      "why": {
+        "en": "After por and para use mí, ti, él, ella, ellos: para ella.",
+        "es": "Después de por y para van mí, ti, él, ella, ellos: para ella."
+      }
+    },
+    {
+      "id": "ppa-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I do it for my children.",
+        "es": "Lo hago por mis hijos."
+      },
+      "answer": "Lo hago por ellos.",
+      "accept": [
+        "Yo lo hago por ellos."
+      ],
+      "wordIds": [
+        "76",
+        "110",
+        "36"
+      ],
+      "why": {
+        "en": "After por and para use mí, ti, él, ella, ellos: por ellos.",
+        "es": "Después de por y para van mí, ti, él, ella, ellos: por ellos."
+      }
+    },
+    {
+      "id": "ppa-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "My sister works for Mr López.",
+        "es": "Mi hermana trabaja para el señor López."
+      },
+      "answer": "Mi hermana trabaja para él.",
+      "wordIds": [
+        "49",
+        "12"
+      ],
+      "why": {
+        "en": "After por and para use mí, ti, él, ella, ellos: para él.",
+        "es": "Después de por y para van mí, ti, él, ella, ellos: para él."
+      }
+    },
+    {
+      "id": "ppa-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "Do it by tomorrow.",
+        "es": "Hazlo para mañana."
+      },
+      "answer": "No lo hagas para mañana.",
+      "wordIds": [
+        "173",
+        "76"
+      ],
+      "why": {
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: para mañana.",
+        "es": "Para marca el fin, el destino, el plazo o la persona que recibe: para mañana."
+      }
+    },
+    {
+      "id": "ppa-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "Go through the centre.",
+        "es": "Pasa por el centro."
+      },
+      "answer": "No pases por el centro.",
+      "wordIds": [
+        "220"
+      ],
+      "why": {
+        "en": "Por marks the cause, the means, an exchange or the way through: por el centro.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: por el centro."
+      }
+    },
+    {
+      "id": "ppa-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Gracias ___ venir; tengo algo ___ ti.",
+      "answers": [
+        "por",
+        "para"
+      ],
+      "tr": {
+        "en": "Thank you for coming; I have something for you.",
+        "es": "Gracias por venir; tengo algo para ti."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: gracias por, para ti.",
+        "es": "Por mira a la causa y para mira al fin: gracias por, para ti."
+      }
+    },
+    {
+      "id": "ppa-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mañana salgo ___ Madrid y paso ___ Barcelona.",
+      "answers": [
+        "para",
+        "por"
+      ],
+      "tr": {
+        "en": "Tomorrow I leave for Madrid and go via Barcelona.",
+        "es": "Mañana salgo para Madrid y paso por Barcelona."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: salir para, pasar por.",
+        "es": "Por mira a la causa y para mira al fin: salir para, pasar por."
+      }
+    },
+    {
+      "id": "ppa-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Pagué diez euros ___ este libro; es ___ mi clase.",
+      "answers": [
+        "por",
+        "para"
+      ],
+      "tr": {
+        "en": "I paid ten euros for this book; it is for my class.",
+        "es": "Pagué diez euros por este libro; es para mi clase."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: pagar por, para mi clase.",
+        "es": "Por mira a la causa y para mira al fin: pagar por, para mi clase."
+      }
+    },
+    {
+      "id": "ppa-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Lo necesito ___ el lunes, así que mándalo ___ correo hoy.",
+      "answers": [
+        "para",
+        "por"
+      ],
+      "tr": {
+        "en": "I need it by Monday, so send it by post today.",
+        "es": "Lo necesito para el lunes, así que mándalo por correo hoy."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: plazo → para, medio → por.",
+        "es": "Por mira a la causa y para mira al fin: plazo → para, medio → por."
+      }
+    },
+    {
+      "id": "ppa-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ ser extranjero, habla muy bien; lo felicitaron ___ eso.",
+      "answers": [
+        "Para",
+        "por"
+      ],
+      "tr": {
+        "en": "For a foreigner he speaks very well; they congratulated him on that.",
+        "es": "Para ser extranjero, habla muy bien; lo felicitaron por eso."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: comparación → para, motivo → por.",
+        "es": "Por mira a la causa y para mira al fin: comparación → para, motivo → por."
+      }
+    },
+    {
+      "id": "ppa-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ la lluvia no salimos; estudiamos ___ el examen.",
+      "answers": [
+        "Por",
+        "para"
+      ],
+      "tr": {
+        "en": "Because of the rain we didn't go out; we studied for the exam.",
+        "es": "Por la lluvia no salimos; estudiamos para el examen."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: causa → por, fin → para.",
+        "es": "Por mira a la causa y para mira al fin: causa → por, fin → para."
+      }
+    },
+    {
+      "id": "ppa-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ mí, el problema es otro, pero hablo solo ___ mí.",
+      "answers": [
+        "Para",
+        "por"
+      ],
+      "tr": {
+        "en": "In my opinion the problem is a different one, but I speak only for myself.",
+        "es": "Para mí, el problema es otro, pero hablo solo por mí."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: opinión → para mí, en lugar de → por mí.",
+        "es": "Por mira a la causa y para mira al fin: opinión → para mí, en lugar de → por mí."
+      }
+    },
+    {
+      "id": "ppa-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cambié mi moto ___ un coche ___ llevar a los niños.",
+      "answers": [
+        "por",
+        "para"
+      ],
+      "tr": {
+        "en": "I exchanged my motorbike for a car to take the children.",
+        "es": "Cambié mi moto por un coche para llevar a los niños."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: cambio → por, fin → para.",
+        "es": "Por mira a la causa y para mira al fin: cambio → por, fin → para."
+      }
+    },
+    {
+      "id": "ppa-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Corremos una hora ___ semana ___ estar en forma.",
+      "answers": [
+        "por",
+        "para"
+      ],
+      "tr": {
+        "en": "We run one hour a week to stay fit.",
+        "es": "Corremos una hora por semana para estar en forma."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: frecuencia → por, fin → para.",
+        "es": "Por mira a la causa y para mira al fin: frecuencia → por, fin → para."
+      }
+    },
+    {
+      "id": "ppa-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ suerte, hay un tren ___ Madrid a las seis.",
+      "answers": [
+        "Por",
+        "para"
+      ],
+      "tr": {
+        "en": "Luckily, there is a train to Madrid at six.",
+        "es": "Por suerte, hay un tren para Madrid a las seis."
+      },
+      "why": {
+        "en": "Por looks at the cause and para looks at the purpose: por suerte, tren para.",
+        "es": "Por mira a la causa y para mira al fin: por suerte, tren para."
+      }
+    },
+    {
+      "id": "ppa-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Muchas gracias para tu ayuda.",
+      "wrongIndex": 2,
+      "answer": "por",
+      "explain": {
+        "en": "Por marks the cause, the means, an exchange or the way through: gracias por.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: gracias por."
+      },
+      "tr": {
+        "en": "Thank you very much for your help.",
+        "es": "Muchas gracias por tu ayuda."
+      }
+    },
+    {
+      "id": "ppa-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este café es por mi abuela.",
+      "wrongIndex": 3,
+      "answer": "para",
+      "explain": {
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: la persona que recibe.",
+        "es": "Para marca el fin, el destino, el plazo o la persona que recibe: la persona que recibe."
+      },
+      "tr": {
+        "en": "This coffee is for my grandmother.",
+        "es": "Este café es para mi abuela."
+      }
+    },
+    {
+      "id": "ppa-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hablamos para teléfono todos los días.",
+      "wrongIndex": 1,
+      "answer": "por",
+      "explain": {
+        "en": "Por marks the cause, the means, an exchange or the way through: por teléfono.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: por teléfono."
+      },
+      "tr": {
+        "en": "We talk on the phone every day.",
+        "es": "Hablamos por teléfono todos los días."
+      }
+    },
+    {
+      "id": "ppa-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo que terminar esto por el viernes.",
+      "wrongIndex": 4,
+      "answer": "para",
+      "explain": {
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: el plazo, para el viernes.",
+        "es": "Para marca el fin, el destino, el plazo o la persona que recibe: el plazo, para el viernes."
+      },
+      "tr": {
+        "en": "I have to finish this by Friday.",
+        "es": "Tengo que terminar esto para el viernes."
+      }
+    },
+    {
+      "id": "ppa-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Vendió su casa para poco dinero.",
+      "wrongIndex": 3,
+      "answer": "por",
+      "explain": {
+        "en": "Por marks the cause, the means, an exchange or the way through: el precio, por poco dinero.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: el precio, por poco dinero."
+      },
+      "tr": {
+        "en": "He sold his house for little money.",
+        "es": "Vendió su casa por poco dinero."
+      }
+    },
+    {
+      "id": "ppa-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Para fin llegaron las vacaciones.",
+      "wrongIndex": 0,
+      "answer": "Por",
+      "explain": {
+        "en": "It is a fixed phrase, learn it as a whole: por fin.",
+        "es": "Es una expresión fija y se aprende entera: por fin."
+      },
+      "tr": {
+        "en": "The holidays have finally come.",
+        "es": "Por fin llegaron las vacaciones."
+      }
+    },
+    {
+      "id": "ppa-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Fuimos al mercado por comprar fruta.",
+      "wrongIndex": 3,
+      "answer": "para",
+      "explain": {
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: para comprar.",
+        "es": "Para marca el fin, el destino, el plazo o la persona que recibe: para comprar."
+      },
+      "tr": {
+        "en": "We went to the market to buy fruit.",
+        "es": "Fuimos al mercado para comprar fruta."
+      }
+    },
+    {
+      "id": "ppa-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Entraron para la ventana.",
+      "wrongIndex": 1,
+      "answer": "por",
+      "explain": {
+        "en": "Por marks the cause, the means, an exchange or the way through: el lugar por donde se pasa.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: el lugar por donde se pasa."
+      },
+      "tr": {
+        "en": "They came in through the window.",
+        "es": "Entraron por la ventana."
+      }
+    },
+    {
+      "id": "ppa-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "No te preocupes, no es por tanto.",
+      "wrongIndex": 5,
+      "answer": "para",
+      "explain": {
+        "en": "It is a fixed phrase, learn it as a whole: no es para tanto.",
+        "es": "Es una expresión fija y se aprende entera: no es para tanto."
+      },
+      "tr": {
+        "en": "Don't worry, it's not that bad.",
+        "es": "No te preocupes, no es para tanto."
+      }
+    },
+    {
+      "id": "ppa-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Lo castigaron para mentir.",
+      "wrongIndex": 2,
+      "answer": "por",
+      "explain": {
+        "en": "Por marks the cause, the means, an exchange or the way through: la causa, por mentir.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: la causa, por mentir."
+      },
+      "tr": {
+        "en": "They punished him for lying.",
+        "es": "Lo castigaron por mentir."
+      }
+    },
+    {
+      "id": "ppa-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "El ladrón escapó ___ la puerta de atrás.",
+      "word": "por",
+      "answer": "por",
+      "tr": {
+        "en": "The thief escaped through the back door.",
+        "es": "El ladrón escapó por la puerta de atrás."
+      },
+      "why": {
+        "en": "Por marks the cause, the means, an exchange or the way through: por la puerta.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: por la puerta."
+      }
+    },
+    {
+      "id": "ppa-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "Necesito unos lentes ___ leer.",
+      "word": "para",
+      "answer": "para",
+      "tr": {
+        "en": "I need glasses for reading.",
+        "es": "Necesito unos lentes para leer."
+      },
+      "why": {
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: para leer.",
+        "es": "Para marca el fin, el destino, el plazo o la persona que recibe: para leer."
+      }
+    },
+    {
+      "id": "ppa-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "La novela fue escrita ___ una mujer.",
+      "word": "por",
+      "answer": "por",
+      "tr": {
+        "en": "The novel was written by a woman.",
+        "es": "La novela fue escrita por una mujer."
+      },
+      "why": {
+        "en": "Por marks the cause, the means, an exchange or the way through: quien hace la acción.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: quien hace la acción."
+      }
+    },
+    {
+      "id": "ppa-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "Es muy alto ___ su edad.",
+      "word": "para",
+      "answer": "para",
+      "tr": {
+        "en": "He is very tall for his age.",
+        "es": "Es muy alto para su edad."
+      },
+      "why": {
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: la comparación, para su edad.",
+        "es": "Para marca el fin, el destino, el plazo o la persona que recibe: la comparación, para su edad."
+      }
+    },
+    {
+      "id": "ppa-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "Te cambio mi manzana ___ tu naranja.",
+      "word": "por",
+      "answer": "por",
+      "tr": {
+        "en": "I'll swap my apple for your orange.",
+        "es": "Te cambio mi manzana por tu naranja."
+      },
+      "why": {
+        "en": "Por marks the cause, the means, an exchange or the way through: el cambio.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: el cambio."
+      }
+    },
+    {
+      "id": "ppa-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "No estoy ___ bromas hoy.",
+      "word": "para",
+      "answer": "para",
+      "tr": {
+        "en": "I'm not in the mood for jokes today.",
+        "es": "No estoy para bromas hoy."
+      },
+      "why": {
+        "en": "It is a fixed phrase, learn it as a whole: no estar para bromas.",
+        "es": "Es una expresión fija y se aprende entera: no estar para bromas."
+      }
+    },
+    {
+      "id": "ppa-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por casualidad",
+        "por supuesto",
+        "por lo menos"
+      ],
+      "es": "Encontré la llave ___.",
+      "word": "por casualidad",
+      "answer": "por casualidad",
+      "tr": {
+        "en": "I found the key by chance.",
+        "es": "Encontré la llave por casualidad."
+      },
+      "why": {
+        "en": "It is a fixed phrase, learn it as a whole: por casualidad.",
+        "es": "Es una expresión fija y se aprende entera: por casualidad."
+      }
+    },
+    {
+      "id": "ppa-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por casualidad",
+        "por supuesto",
+        "por lo menos"
+      ],
+      "es": "¿Me ayudas? ___, ahora voy.",
+      "word": "por supuesto",
+      "answer": "Por supuesto",
+      "tr": {
+        "en": "Will you help me? Of course, I'm coming.",
+        "es": "¿Me ayudas? Por supuesto, ahora voy."
+      },
+      "why": {
+        "en": "It is a fixed phrase, learn it as a whole: por supuesto.",
+        "es": "Es una expresión fija y se aprende entera: por supuesto."
+      }
+    },
+    {
+      "id": "ppa-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por casualidad",
+        "por supuesto",
+        "por lo menos"
+      ],
+      "es": "Había ___ cien personas en la plaza.",
+      "word": "por lo menos",
+      "answer": "por lo menos",
+      "tr": {
+        "en": "There were at least a hundred people in the square.",
+        "es": "Había por lo menos cien personas en la plaza."
+      },
+      "why": {
+        "en": "It is a fixed phrase, learn it as a whole: por lo menos.",
+        "es": "Es una expresión fija y se aprende entera: por lo menos."
+      }
+    },
+    {
+      "id": "ppa-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para"
+      ],
+      "es": "Votaron ___ el mismo candidato.",
+      "word": "por",
+      "answer": "por",
+      "tr": {
+        "en": "They voted for the same candidate.",
+        "es": "Votaron por el mismo candidato."
+      },
+      "why": {
+        "en": "Por marks the cause, the means, an exchange or the way through: votar por.",
+        "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: votar por."
+      }
+    },
+    {
+      "id": "ppa-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He did it out of love for his family.",
+        "es": "Lo hizo por amor a su familia."
+      },
+      "es": "Lo hizo por amor a su familia."
+    },
+    {
+      "id": "ppa-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This train goes to the coast.",
+        "es": "Este tren va para la costa."
+      },
+      "es": "Este tren va para la costa."
+    },
+    {
+      "id": "ppa-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She works at night to pay for her studies.",
+        "es": "Trabaja de noche para pagar sus estudios."
+      },
+      "es": "Trabaja de noche para pagar sus estudios.",
+      "accept": [
+        "Para pagar sus estudios trabaja de noche"
+      ]
+    },
+    {
+      "id": "ppa-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "In the morning we walk along the beach.",
+        "es": "Por la mañana paseamos por la playa."
+      },
+      "es": "Por la mañana paseamos por la playa.",
+      "accept": [
+        "Paseamos por la playa por la mañana"
+      ]
+    },
+    {
+      "id": "ppa-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What is this machine for?",
+        "es": "¿Para qué sirve esta máquina?"
+      },
+      "es": "¿Para qué sirve esta máquina?",
+      "accept": [
+        "¿Esta máquina para qué sirve?"
+      ]
+    },
+    {
+      "id": "ppa-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I can't sleep because of the heat.",
+        "es": "No puedo dormir por el calor."
+      },
+      "es": "No puedo dormir por el calor.",
+      "accept": [
+        "Por el calor no puedo dormir"
+      ]
+    },
+    {
+      "id": "ppa-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Save some bread for tomorrow.",
+        "es": "Guarda un poco de pan para mañana."
+      },
+      "es": "Guarda un poco de pan para mañana.",
+      "accept": [
+        "Guarda para mañana un poco de pan"
+      ]
+    },
+    {
+      "id": "ppa-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I heard about the wedding from my cousin.",
+        "es": "Me enteré de la boda por mi prima."
+      },
+      "es": "Me enteré de la boda por mi prima.",
+      "accept": [
+        "Por mi prima me enteré de la boda"
+      ]
+    },
+    {
+      "id": "ppa-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The bridge is too narrow for lorries.",
+        "es": "El puente es demasiado estrecho para camiones."
+      },
+      "es": "El puente es demasiado estrecho para camiones."
+    },
+    {
+      "id": "ppa-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He was fined for driving without a seat belt.",
+        "es": "Fue multado por conducir sin cinturón."
+      },
+      "es": "Fue multado por conducir sin cinturón."
     }
   ]
 }

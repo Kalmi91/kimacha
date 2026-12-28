@@ -1332,6 +1332,929 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "per-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "We work at the hotel again.",
+        "es": "Trabajamos otra vez en el hotel."
+      },
+      "answer": "Volvemos a trabajar en el hotel.",
+      "accept": [
+        "Nosotros volvemos a trabajar en el hotel."
+      ],
+      "wordIds": [
+        "49",
+        "201"
+      ],
+      "why": {
+        "en": "Volver a + infinitive: to do something again (volvemos a trabajar).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (volvemos a trabajar)."
+      }
+    },
+    {
+      "id": "per-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I am reading the book again.",
+        "es": "Leo el libro otra vez."
+      },
+      "answer": "Vuelvo a leer el libro.",
+      "accept": [
+        "Yo vuelvo a leer el libro."
+      ],
+      "wordIds": [
+        "145",
+        "201"
+      ],
+      "why": {
+        "en": "Volver a + infinitive: to do something again (vuelvo a leer).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (vuelvo a leer)."
+      }
+    },
+    {
+      "id": "per-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "The train arrived a minute ago.",
+        "es": "El tren llegó hace un minuto."
+      },
+      "answer": "El tren acaba de llegar.",
+      "accept": [
+        "Acaba de llegar el tren."
+      ],
+      "wordIds": [
+        "149",
+        "76",
+        "346"
+      ],
+      "why": {
+        "en": "Acabar de + infinitive: something happened a moment ago (acaba de llegar).",
+        "es": "Acabar de + infinitivo: algo pasó hace muy poco (acaba de llegar)."
+      }
+    },
+    {
+      "id": "per-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I spoke to Ana a moment ago.",
+        "es": "Hablé con Ana hace un momento."
+      },
+      "answer": "Acabo de hablar con Ana.",
+      "accept": [
+        "Yo acabo de hablar con Ana."
+      ],
+      "wordIds": [
+        "47",
+        "76",
+        "346"
+      ],
+      "why": {
+        "en": "Acabar de + infinitive: something happened a moment ago (acabo de hablar).",
+        "es": "Acabar de + infinitivo: algo pasó hace muy poco (acabo de hablar)."
+      }
+    },
+    {
+      "id": "per-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "My father no longer eats meat.",
+        "es": "Mi padre ya no come carne."
+      },
+      "answer": "Mi padre dejó de comer carne.",
+      "accept": [
+        "Mi padre ha dejado de comer carne."
+      ],
+      "wordIds": [
+        "25",
+        "324"
+      ],
+      "why": {
+        "en": "Dejar de + infinitive: to stop doing something (dejó de comer).",
+        "es": "Dejar de + infinitivo: no hacer más algo (dejó de comer)."
+      }
+    },
+    {
+      "id": "per-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "My sisters no longer live together.",
+        "es": "Mis hermanas ya no viven juntas."
+      },
+      "answer": "Mis hermanas dejaron de vivir juntas.",
+      "accept": [
+        "Mis hermanas han dejado de vivir juntas."
+      ],
+      "wordIds": [
+        "4368",
+        "48",
+        "1644",
+        "324"
+      ],
+      "why": {
+        "en": "Dejar de + infinitive: to stop doing something (dejaron de vivir).",
+        "es": "Dejar de + infinitivo: no hacer más algo (dejaron de vivir)."
+      }
+    },
+    {
+      "id": "per-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "I am still looking for work.",
+        "es": "Todavía busco trabajo."
+      },
+      "answer": "Sigo buscando trabajo.",
+      "accept": [
+        "Yo sigo buscando trabajo.",
+        "Continúo buscando trabajo."
+      ],
+      "wordIds": [
+        "178",
+        "206",
+        "49",
+        "221"
+      ],
+      "why": {
+        "en": "Seguir + gerund: the action goes on (sigo buscando).",
+        "es": "Seguir + gerundio: la acción continúa (sigo buscando)."
+      }
+    },
+    {
+      "id": "per-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "We are still waiting for an answer.",
+        "es": "Todavía esperamos una respuesta."
+      },
+      "answer": "Seguimos esperando una respuesta.",
+      "accept": [
+        "Nosotros seguimos esperando una respuesta.",
+        "Continuamos esperando una respuesta."
+      ],
+      "wordIds": [
+        "178",
+        "150",
+        "221"
+      ],
+      "why": {
+        "en": "Seguir + gerund: the action goes on (seguimos esperando).",
+        "es": "Seguir + gerundio: la acción continúa (seguimos esperando)."
+      }
+    },
+    {
+      "id": "per-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "The children are still sleeping.",
+        "es": "Todavía duermen los niños."
+      },
+      "answer": "Los niños siguen durmiendo.",
+      "accept": [
+        "Siguen durmiendo los niños.",
+        "Los niños continúan durmiendo."
+      ],
+      "wordIds": [
+        "178",
+        "213",
+        "45",
+        "221"
+      ],
+      "why": {
+        "en": "Seguir + gerund: the action goes on (siguen durmiendo).",
+        "es": "Seguir + gerundio: la acción continúa (siguen durmiendo)."
+      }
+    },
+    {
+      "id": "per-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "I have been singing in this group for a year.",
+        "es": "Canto en este grupo desde hace un año."
+      },
+      "answer": "Llevo un año cantando en este grupo.",
+      "accept": [
+        "Yo llevo un año cantando en este grupo."
+      ],
+      "wordIds": [
+        "228",
+        "2",
+        "184",
+        "76",
+        "202"
+      ],
+      "why": {
+        "en": "Llevar + time + gerund says how long something has been going on (llevo un año cantando).",
+        "es": "Llevar + tiempo + gerundio dice cuánto dura algo hasta ahora (llevo un año cantando)."
+      }
+    },
+    {
+      "id": "per-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No tengo hambre: acabo ___ comer. Más tarde vuelvo ___ comer algo.",
+      "answers": [
+        "de",
+        "a"
+      ],
+      "tr": {
+        "en": "I'm not hungry: I have just eaten. Later I'll eat something again.",
+        "es": "No tengo hambre: acabo de comer. Más tarde vuelvo a comer algo."
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: acabar de, volver a.",
+        "es": "Cada perífrasis tiene su preposición y su forma: acabar de, volver a."
+      }
+    },
+    {
+      "id": "per-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuelo dejó ___ trabajar, pero sigue ___ en la tienda. (ayudar)",
+      "answers": [
+        "de",
+        "ayudando"
+      ],
+      "tr": {
+        "en": "My grandfather stopped working, but he still helps in the shop.",
+        "es": "Mi abuelo dejó de trabajar, pero sigue ayudando en la tienda. (ayudar)"
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: dejar de + infinitivo, seguir + gerundio.",
+        "es": "Cada perífrasis tiene su preposición y su forma: dejar de + infinitivo, seguir + gerundio."
+      }
+    },
+    {
+      "id": "per-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El bebé se puso ___ llorar y no dejó ___ llorar en toda la noche.",
+      "answers": [
+        "a",
+        "de"
+      ],
+      "tr": {
+        "en": "The baby started to cry and didn't stop crying all night.",
+        "es": "El bebé se puso a llorar y no dejó de llorar en toda la noche."
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: ponerse a, dejar de.",
+        "es": "Cada perífrasis tiene su preposición y su forma: ponerse a, dejar de."
+      }
+    },
+    {
+      "id": "per-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ de llegar y ya queremos ___ a bailar. (nosotros)",
+      "answers": [
+        "Acabamos",
+        "empezar"
+      ],
+      "accept": [
+        [],
+        [
+          "ponernos"
+        ]
+      ],
+      "tr": {
+        "en": "We have just arrived and we already want to start dancing.",
+        "es": "Acabamos de llegar y ya queremos empezar a bailar. (nosotros)"
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: acabar de, empezar a.",
+        "es": "Cada perífrasis tiene su preposición y su forma: acabar de, empezar a."
+      }
+    },
+    {
+      "id": "per-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Sigues ___ con tus padres o ya ___ solo? (vivir)",
+      "answers": [
+        "viviendo",
+        "vives"
+      ],
+      "tr": {
+        "en": "Are you still living with your parents or do you live alone now?",
+        "es": "¿Sigues viviendo con tus padres o ya vives solo? (vivir)"
+      },
+      "why": {
+        "en": "Seguir + gerund: the action goes on (sigues viviendo).",
+        "es": "Seguir + gerundio: la acción continúa (sigues viviendo)."
+      }
+    },
+    {
+      "id": "per-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Llevo un mes ___ dormir bien, pero sigo ___ a las cuatro. (intentar; despertarse)",
+      "answers": [
+        "intentando",
+        "despertándome"
+      ],
+      "tr": {
+        "en": "I have been trying to sleep well for a month, but I still wake up at four.",
+        "es": "Llevo un mes intentando dormir bien, pero sigo despertándome a las cuatro. (intentar; despertarse)"
+      },
+      "why": {
+        "en": "Llevar + time + gerund says how long something has been going on (llevo un mes intentando).",
+        "es": "Llevar + tiempo + gerundio dice cuánto dura algo hasta ahora (llevo un mes intentando)."
+      }
+    },
+    {
+      "id": "per-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana ___ a llamar porque nadie ___ un mensaje. (volver; dejar)",
+      "answers": [
+        "volvió",
+        "dejó"
+      ],
+      "tr": {
+        "en": "Ana called again because nobody left a message.",
+        "es": "Ana volvió a llamar porque nadie dejó un mensaje. (volver; dejar)"
+      },
+      "why": {
+        "en": "Volver a + infinitive: to do something again (volvió a llamar).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (volvió a llamar)."
+      }
+    },
+    {
+      "id": "per-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando salimos, se puso ___ nevar y tuvimos ___ volver.",
+      "answers": [
+        "a",
+        "que"
+      ],
+      "tr": {
+        "en": "When we went out it started to snow and we had to go back.",
+        "es": "Cuando salimos, se puso a nevar y tuvimos que volver."
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: ponerse a, tener que.",
+        "es": "Cada perífrasis tiene su preposición y su forma: ponerse a, tener que."
+      }
+    },
+    {
+      "id": "per-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hay ___ dejar ___ usar el coche para todo.",
+      "answers": [
+        "que",
+        "de"
+      ],
+      "tr": {
+        "en": "We must stop using the car for everything.",
+        "es": "Hay que dejar de usar el coche para todo."
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: hay que, dejar de.",
+        "es": "Cada perífrasis tiene su preposición y su forma: hay que, dejar de."
+      }
+    },
+    {
+      "id": "per-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Cuánto ___ esperando? Acabo de ___ tu mensaje. (llevar, tú; ver)",
+      "answers": [
+        "llevas",
+        "ver"
+      ],
+      "tr": {
+        "en": "How long have you been waiting? I have just seen your message.",
+        "es": "¿Cuánto llevas esperando? Acabo de ver tu mensaje. (llevar, tú; ver)"
+      },
+      "why": {
+        "en": "Each periphrasis has its own preposition and verb form: llevar + gerundio, acabar de + infinitivo.",
+        "es": "Cada perífrasis tiene su preposición y su forma: llevar + gerundio, acabar de + infinitivo."
+      }
+    },
+    {
+      "id": "per-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Acabo a ver a tu hermano.",
+      "wrongIndex": 1,
+      "answer": "de",
+      "explain": {
+        "en": "Acabar de + infinitive: something happened a moment ago (acabo de ver).",
+        "es": "Acabar de + infinitivo: algo pasó hace muy poco (acabo de ver)."
+      },
+      "tr": {
+        "en": "I have just seen your brother.",
+        "es": "Acabo de ver a tu hermano."
+      }
+    },
+    {
+      "id": "per-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi vecino vuelve de poner música.",
+      "wrongIndex": 3,
+      "answer": "a",
+      "explain": {
+        "en": "Volver a + infinitive: to do something again (vuelve a poner).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (vuelve a poner)."
+      },
+      "tr": {
+        "en": "My neighbour is playing music again.",
+        "es": "Mi vecino vuelve a poner música."
+      }
+    },
+    {
+      "id": "per-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tienes que dejar a comer tanto azúcar.",
+      "wrongIndex": 3,
+      "answer": "de",
+      "explain": {
+        "en": "Dejar de + infinitive: to stop doing something (dejar de comer).",
+        "es": "Dejar de + infinitivo: no hacer más algo (dejar de comer)."
+      },
+      "tr": {
+        "en": "You have to stop eating so much sugar.",
+        "es": "Tienes que dejar de comer tanto azúcar."
+      }
+    },
+    {
+      "id": "per-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Seguimos vivir en la misma calle.",
+      "wrongIndex": 1,
+      "answer": "viviendo",
+      "explain": {
+        "en": "Seguir + gerund: the action goes on (seguimos viviendo).",
+        "es": "Seguir + gerundio: la acción continúa (seguimos viviendo)."
+      },
+      "tr": {
+        "en": "We still live on the same street.",
+        "es": "Seguimos viviendo en la misma calle."
+      }
+    },
+    {
+      "id": "per-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los chicos se ponen de correr.",
+      "wrongIndex": 4,
+      "answer": "a",
+      "explain": {
+        "en": "Empezar a and ponerse a + infinitive mark the start (se ponen a correr).",
+        "es": "Empezar a y ponerse a + infinitivo marcan el comienzo (se ponen a correr)."
+      },
+      "tr": {
+        "en": "The kids start running.",
+        "es": "Los chicos se ponen a correr."
+      }
+    },
+    {
+      "id": "per-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llevo dos horas cocinar.",
+      "wrongIndex": 3,
+      "answer": "cocinando",
+      "explain": {
+        "en": "Llevar + time + gerund says how long something has been going on (llevo dos horas cocinando).",
+        "es": "Llevar + tiempo + gerundio dice cuánto dura algo hasta ahora (llevo dos horas cocinando)."
+      },
+      "tr": {
+        "en": "I have been cooking for two hours.",
+        "es": "Llevo dos horas cocinando."
+      }
+    },
+    {
+      "id": "per-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Empezó de hacer frío en octubre.",
+      "wrongIndex": 1,
+      "answer": "a",
+      "explain": {
+        "en": "Empezar a and ponerse a + infinitive mark the start (empezó a hacer frío).",
+        "es": "Empezar a y ponerse a + infinitivo marcan el comienzo (empezó a hacer frío)."
+      },
+      "tr": {
+        "en": "It started to get cold in October.",
+        "es": "Empezó a hacer frío en octubre."
+      }
+    },
+    {
+      "id": "per-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Carlos sigue estudia medicina.",
+      "wrongIndex": 2,
+      "answer": "estudiando",
+      "explain": {
+        "en": "Seguir + gerund: the action goes on (sigue estudiando).",
+        "es": "Seguir + gerundio: la acción continúa (sigue estudiando)."
+      },
+      "tr": {
+        "en": "Carlos is still studying medicine.",
+        "es": "Carlos sigue estudiando medicina."
+      }
+    },
+    {
+      "id": "per-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nunca volví a hablo con ella.",
+      "wrongIndex": 3,
+      "answer": "hablar",
+      "explain": {
+        "en": "Volver a + infinitive: to do something again (volví a hablar).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (volví a hablar)."
+      },
+      "tr": {
+        "en": "I never spoke to her again.",
+        "es": "Nunca volví a hablar con ella."
+      }
+    },
+    {
+      "id": "per-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Acaban de abierto un restaurante nuevo.",
+      "wrongIndex": 2,
+      "answer": "abrir",
+      "explain": {
+        "en": "Acabar de + infinitive: something happened a moment ago (acaban de abrir).",
+        "es": "Acabar de + infinitivo: algo pasó hace muy poco (acaban de abrir)."
+      },
+      "tr": {
+        "en": "They have just opened a new restaurant.",
+        "es": "Acaban de abrir un restaurante nuevo."
+      }
+    },
+    {
+      "id": "per-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acabar",
+        "volver",
+        "dejar"
+      ],
+      "es": "No limpies la cocina: ___ de limpiarla yo.",
+      "word": "acabar",
+      "answer": "acabo",
+      "tr": {
+        "en": "Don't clean the kitchen: I have just cleaned it.",
+        "es": "No limpies la cocina: acabo de limpiarla yo."
+      },
+      "why": {
+        "en": "Acabar de + infinitive: something happened a moment ago (acabo de limpiarla).",
+        "es": "Acabar de + infinitivo: algo pasó hace muy poco (acabo de limpiarla)."
+      }
+    },
+    {
+      "id": "per-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acabar",
+        "volver",
+        "dejar"
+      ],
+      "es": "Perdí el tren, pero mañana ___ a intentarlo.",
+      "word": "volver",
+      "answer": "vuelvo",
+      "tr": {
+        "en": "I missed the train, but tomorrow I'll try again.",
+        "es": "Perdí el tren, pero mañana vuelvo a intentarlo."
+      },
+      "why": {
+        "en": "Volver a + infinitive: to do something again (vuelvo a intentarlo).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (vuelvo a intentarlo)."
+      }
+    },
+    {
+      "id": "per-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acabar",
+        "volver",
+        "dejar"
+      ],
+      "es": "Mi tío ___ de fumar el año pasado.",
+      "word": "dejar",
+      "answer": "dejó",
+      "tr": {
+        "en": "My uncle stopped smoking last year.",
+        "es": "Mi tío dejó de fumar el año pasado."
+      },
+      "why": {
+        "en": "Dejar de + infinitive: to stop doing something (dejó de fumar).",
+        "es": "Dejar de + infinitivo: no hacer más algo (dejó de fumar)."
+      }
+    },
+    {
+      "id": "per-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "seguir",
+        "llevar",
+        "ponerse"
+      ],
+      "es": "Son las diez y mis hijos ___ jugando.",
+      "word": "seguir",
+      "answer": "siguen",
+      "tr": {
+        "en": "It is ten and my children are still playing.",
+        "es": "Son las diez y mis hijos siguen jugando."
+      },
+      "why": {
+        "en": "Seguir + gerund: the action goes on (siguen jugando).",
+        "es": "Seguir + gerundio: la acción continúa (siguen jugando)."
+      }
+    },
+    {
+      "id": "per-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "seguir",
+        "llevar",
+        "ponerse"
+      ],
+      "es": "Nosotros ___ una semana aprendiendo a nadar.",
+      "word": "llevar",
+      "answer": "llevamos",
+      "tr": {
+        "en": "We have been learning to swim for a week.",
+        "es": "Nosotros llevamos una semana aprendiendo a nadar."
+      },
+      "why": {
+        "en": "Llevar + time + gerund says how long something has been going on (llevamos una semana aprendiendo).",
+        "es": "Llevar + tiempo + gerundio dice cuánto dura algo hasta ahora (llevamos una semana aprendiendo)."
+      }
+    },
+    {
+      "id": "per-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "seguir",
+        "llevar",
+        "ponerse"
+      ],
+      "es": "Al ver la foto, Marta ___ a reír.",
+      "word": "ponerse",
+      "answer": "se puso",
+      "tr": {
+        "en": "When she saw the photo, Marta started to laugh.",
+        "es": "Al ver la foto, Marta se puso a reír."
+      },
+      "why": {
+        "en": "Empezar a and ponerse a + infinitive mark the start (se puso a reír).",
+        "es": "Empezar a y ponerse a + infinitivo marcan el comienzo (se puso a reír)."
+      }
+    },
+    {
+      "id": "per-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "escribir",
+        "subir",
+        "pensar"
+      ],
+      "es": "Llevas toda la tarde ___ mensajes.",
+      "word": "escribir",
+      "answer": "escribiendo",
+      "tr": {
+        "en": "You have been writing messages all afternoon.",
+        "es": "Llevas toda la tarde escribiendo mensajes."
+      },
+      "why": {
+        "en": "Llevar + time + gerund says how long something has been going on (llevas toda la tarde escribiendo).",
+        "es": "Llevar + tiempo + gerundio dice cuánto dura algo hasta ahora (llevas toda la tarde escribiendo)."
+      }
+    },
+    {
+      "id": "per-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "escribir",
+        "subir",
+        "pensar"
+      ],
+      "es": "Los precios vuelven a ___.",
+      "word": "subir",
+      "answer": "subir",
+      "tr": {
+        "en": "Prices are going up again.",
+        "es": "Los precios vuelven a subir."
+      },
+      "why": {
+        "en": "Volver a + infinitive: to do something again (vuelven a subir).",
+        "es": "Volver a + infinitivo: hacer algo otra vez (vuelven a subir)."
+      }
+    },
+    {
+      "id": "per-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "escribir",
+        "subir",
+        "pensar"
+      ],
+      "es": "Sigo ___ en tu idea.",
+      "word": "pensar",
+      "answer": "pensando",
+      "tr": {
+        "en": "I am still thinking about your idea.",
+        "es": "Sigo pensando en tu idea."
+      },
+      "why": {
+        "en": "Seguir + gerund: the action goes on (sigo pensando).",
+        "es": "Seguir + gerundio: la acción continúa (sigo pensando)."
+      }
+    },
+    {
+      "id": "per-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acabar",
+        "volver",
+        "dejar"
+      ],
+      "es": "Por favor, ___ de gritar, que estoy al teléfono.",
+      "word": "dejar",
+      "answer": "deja",
+      "tr": {
+        "en": "Please stop shouting, I'm on the phone.",
+        "es": "Por favor, deja de gritar, que estoy al teléfono."
+      },
+      "why": {
+        "en": "Dejar de + infinitive: to stop doing something (deja de gritar).",
+        "es": "Dejar de + infinitivo: no hacer más algo (deja de gritar)."
+      }
+    },
+    {
+      "id": "per-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My cousin has just bought a house.",
+        "es": "Mi primo acaba de comprar una casa."
+      },
+      "es": "Mi primo acaba de comprar una casa."
+    },
+    {
+      "id": "per-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Don't be late again.",
+        "es": "No vuelvas a llegar tarde."
+      },
+      "es": "No vuelvas a llegar tarde."
+    },
+    {
+      "id": "per-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The snow is starting to fall slowly.",
+        "es": "La nieve empieza a caer despacio."
+      },
+      "es": "La nieve empieza a caer despacio.",
+      "accept": [
+        "Empieza a caer despacio la nieve",
+        "Despacio empieza a caer la nieve"
+      ]
+    },
+    {
+      "id": "per-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We still have no news from Laura.",
+        "es": "Seguimos sin noticias de Laura."
+      },
+      "es": "Seguimos sin noticias de Laura."
+    },
+    {
+      "id": "per-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want to stop drinking so much coffee.",
+        "es": "Quiero dejar de tomar tanto café."
+      },
+      "es": "Quiero dejar de tomar tanto café."
+    },
+    {
+      "id": "per-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You have been looking at your phone for a long time.",
+        "es": "Llevas mucho tiempo mirando el teléfono."
+      },
+      "es": "Llevas mucho tiempo mirando el teléfono."
+    },
+    {
+      "id": "per-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Yesterday I dreamed about my grandmother again.",
+        "es": "Ayer volví a soñar con mi abuela."
+      },
+      "es": "Ayer volví a soñar con mi abuela.",
+      "accept": [
+        "Volví a soñar con mi abuela ayer",
+        "Volví a soñar ayer con mi abuela"
+      ]
+    },
+    {
+      "id": "per-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Suddenly everyone started to talk.",
+        "es": "De pronto todos se pusieron a hablar."
+      },
+      "es": "De pronto todos se pusieron a hablar.",
+      "accept": [
+        "Todos se pusieron a hablar de pronto",
+        "Todos de pronto se pusieron a hablar"
+      ]
+    },
+    {
+      "id": "per-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My daughter still believes in ghosts.",
+        "es": "Mi hija sigue creyendo en los fantasmas."
+      },
+      "es": "Mi hija sigue creyendo en los fantasmas."
+    },
+    {
+      "id": "per-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We have just finished the exam.",
+        "es": "Acabamos de terminar el examen."
+      },
+      "es": "Acabamos de terminar el examen."
     }
   ]
 }

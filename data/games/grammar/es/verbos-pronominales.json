@@ -449,6 +449,29 @@
     "en": "Some Spanish verbs always travel with a small pronoun, the little word for me, you, him, her, us or them. This pronoun does not say that you do something to yourself. It simply belongs to the verb, the way the word up belongs to the verb give up. That is why such a verb is listed in the dictionary with the pronoun at the end. The pronoun follows the subject: I use the form for me, you use the form for you, and he, she and they share one form. Most of these verbs also want a fixed little word right after them, usually the one that means of, and for a few the one that means to. When a whole sentence follows, the little word stays in front of the linking word, so you realize of that something happened, never just realize that. Finally, watch the pairs where the pronoun changes the meaning: to agree and to remember are two different verbs, and so are to seem and to look like.",
     "es": "Algunos verbos del español siempre viajan con un pequeño pronombre: me, te, se o nos. Ese pronombre no dice que hagas algo a ti mismo. Simplemente forma parte del verbo, por eso en el diccionario estos verbos terminan en se. El pronombre sigue al sujeto: yo uso me, tú usas te, y él, ella y ellos comparten se. La mayoría de estos verbos pide además una palabra pequeña y fija justo detrás, casi siempre de y en unos pocos casos a. Cuando sigue una frase entera, la preposición se queda delante de que, así que se dice darse cuenta de que, nunca solo darse cuenta que. Por último, cuidado con los pares en los que el pronombre cambia el significado: acordar y acordarse son dos verbos distintos, y también parecer y parecerse."
   },
+  "glossary": [
+    {
+      "word": "turistas",
+      "gloss": {
+        "en": "tourists",
+        "es": "personas que viajan por placer"
+      }
+    },
+    {
+      "word": "alumna",
+      "gloss": {
+        "en": "student (girl)",
+        "es": "chica que estudia en una clase"
+      }
+    },
+    {
+      "word": "alumnas",
+      "gloss": {
+        "en": "students (girls)",
+        "es": "chicas que estudian en una clase"
+      }
+    }
+  ],
   "items": [
     {
       "id": "pv-01",
@@ -1324,6 +1347,888 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "pv-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I complain about the price.",
+        "es": "Me quejo del precio."
+      },
+      "answer": "Nos quejamos del precio.",
+      "accept": [
+        "Nosotros nos quejamos del precio.",
+        "Nosotras nos quejamos del precio."
+      ],
+      "wordIds": [
+        "1060"
+      ],
+      "why": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (me quejo → nos quejamos).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (me quejo → nos quejamos)."
+      }
+    },
+    {
+      "id": "pv-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I realise the mistake.",
+        "es": "Me doy cuenta del error."
+      },
+      "answer": "Nos damos cuenta del error.",
+      "accept": [
+        "Nosotros nos damos cuenta del error.",
+        "Nosotras nos damos cuenta del error."
+      ],
+      "wordIds": [
+        "81",
+        "730"
+      ],
+      "why": {
+        "en": "Darse cuenta de: the pronoun changes with the person (me doy cuenta → nos damos cuenta).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (me doy cuenta → nos damos cuenta)."
+      }
+    },
+    {
+      "id": "pv-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The student remembers the date.",
+        "es": "La alumna se acuerda de la fecha."
+      },
+      "answer": "Las alumnas se acuerdan de la fecha.",
+      "wordIds": [
+        "818"
+      ],
+      "why": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (se acuerda → se acuerdan).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (se acuerda → se acuerdan)."
+      }
+    },
+    {
+      "id": "pv-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The cat looks like a tiger.",
+        "es": "El gato se parece a un tigre."
+      },
+      "answer": "Los gatos se parecen a un tigre.",
+      "accept": [
+        "Los gatos se parecen a tigres."
+      ],
+      "wordIds": [
+        "237",
+        "113"
+      ],
+      "why": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (se parece → se parecen).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (se parece → se parecen)."
+      }
+    },
+    {
+      "id": "pv-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "My mother notices everything.",
+        "es": "Mi madre se da cuenta de todo."
+      },
+      "answer": "Mi madre se dio cuenta de todo.",
+      "wordIds": [
+        "81",
+        "730",
+        "97"
+      ],
+      "why": {
+        "en": "Darse cuenta de: the pronoun changes with the person (se da → se dio).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (se da → se dio)."
+      }
+    },
+    {
+      "id": "pv-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "I forget their birthday.",
+        "es": "Me olvido de su cumpleaños."
+      },
+      "answer": "Me olvidé de su cumpleaños.",
+      "accept": [
+        "Yo me olvidé de su cumpleaños."
+      ],
+      "wordIds": [
+        "239"
+      ],
+      "why": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (me olvido → me olvidé).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (me olvido → me olvidé)."
+      }
+    },
+    {
+      "id": "pv-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "The customers complain about the service.",
+        "es": "Los clientes se quejan del servicio."
+      },
+      "answer": "Los clientes se quejaron del servicio.",
+      "wordIds": [
+        "807",
+        "1060"
+      ],
+      "why": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (se quejan → se quejaron).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (se quejan → se quejaron)."
+      }
+    },
+    {
+      "id": "pv-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "You remember my address.",
+        "es": "Te acuerdas de mi dirección."
+      },
+      "answer": "No te acuerdas de mi dirección.",
+      "accept": [
+        "Tú no te acuerdas de mi dirección."
+      ],
+      "wordIds": [
+        "818"
+      ],
+      "why": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (no te acuerdas).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (no te acuerdas)."
+      }
+    },
+    {
+      "id": "pv-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My brothers look very alike.",
+        "es": "Mis hermanos se parecen mucho."
+      },
+      "answer": "Mis hermanos no se parecen mucho.",
+      "wordIds": [
+        "42",
+        "237",
+        "66"
+      ],
+      "why": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (no se parecen).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (no se parecen)."
+      }
+    },
+    {
+      "id": "pv-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "We noticed the time.",
+        "es": "Nos dimos cuenta de la hora."
+      },
+      "answer": "No nos dimos cuenta de la hora.",
+      "accept": [
+        "Nosotros no nos dimos cuenta de la hora.",
+        "Nosotras no nos dimos cuenta de la hora."
+      ],
+      "wordIds": [
+        "81",
+        "730"
+      ],
+      "why": {
+        "en": "Darse cuenta de: the pronoun changes with the person (no nos dimos cuenta).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (no nos dimos cuenta)."
+      }
+    },
+    {
+      "id": "pv-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ acuerdas ___ nuestro primer viaje?",
+      "answers": [
+        "Te",
+        "de"
+      ],
+      "tr": {
+        "en": "Do you remember our first trip?",
+        "es": "¿Te acuerdas de nuestro primer viaje?"
+      },
+      "why": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (te acuerdas de).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (te acuerdas de)."
+      }
+    },
+    {
+      "id": "pv-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ parezco a mi padre, pero mis hermanas ___ parecen a mi madre.",
+      "answers": [
+        "me",
+        "se"
+      ],
+      "tr": {
+        "en": "I look like my father, but my sisters look like my mother.",
+        "es": "Yo me parezco a mi padre, pero mis hermanas se parecen a mi madre."
+      },
+      "why": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (me parezco, se parecen).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (me parezco, se parecen)."
+      }
+    },
+    {
+      "id": "pv-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer Ana se ___ ___ mi cumpleaños. (olvidar, ayer)",
+      "answers": [
+        "olvidó",
+        "de"
+      ],
+      "tr": {
+        "en": "Yesterday Ana forgot my birthday.",
+        "es": "Ayer Ana se olvidó de mi cumpleaños. (olvidar, ayer)"
+      },
+      "why": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (se olvidó de).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (se olvidó de)."
+      }
+    },
+    {
+      "id": "pv-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No ___ di ___ de que estabas aquí.",
+      "answers": [
+        "me",
+        "cuenta"
+      ],
+      "tr": {
+        "en": "I didn't realise that you were here.",
+        "es": "No me di cuenta de que estabas aquí."
+      },
+      "why": {
+        "en": "Darse cuenta de: the pronoun changes with the person (no me di cuenta).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (no me di cuenta)."
+      }
+    },
+    {
+      "id": "pv-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los turistas ___ quejan ___ calor.",
+      "answers": [
+        "se",
+        "del"
+      ],
+      "tr": {
+        "en": "The tourists complain about the heat.",
+        "es": "Los turistas se quejan del calor."
+      },
+      "why": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (se quejan del).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (se quejan del)."
+      }
+    },
+    {
+      "id": "pv-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Nosotros ___ parecemos ___ nuestros abuelos.",
+      "answers": [
+        "nos",
+        "a"
+      ],
+      "tr": {
+        "en": "We look like our grandparents.",
+        "es": "Nosotros nos parecemos a nuestros abuelos."
+      },
+      "why": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (nos parecemos a).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (nos parecemos a)."
+      }
+    },
+    {
+      "id": "pv-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Siempre ___ quejas, pero nunca te das ___ de lo bueno.",
+      "answers": [
+        "te",
+        "cuenta"
+      ],
+      "tr": {
+        "en": "You always complain, but you never notice the good things.",
+        "es": "Siempre te quejas, pero nunca te das cuenta de lo bueno."
+      },
+      "why": {
+        "en": "Each verb takes its own pronoun and preposition: te quejas, te das cuenta.",
+        "es": "Cada verbo lleva su pronombre y su preposición: te quejas, te das cuenta."
+      }
+    },
+    {
+      "id": "pv-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuelo ya no ___ acuerda ___ mi nombre.",
+      "answers": [
+        "se",
+        "de"
+      ],
+      "tr": {
+        "en": "My grandfather no longer remembers my name.",
+        "es": "Mi abuelo ya no se acuerda de mi nombre."
+      },
+      "why": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (se acuerda de).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (se acuerda de)."
+      }
+    },
+    {
+      "id": "pv-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No ___ olvides ___ tomar la medicina.",
+      "answers": [
+        "te",
+        "de"
+      ],
+      "tr": {
+        "en": "Don't forget to take the medicine.",
+        "es": "No te olvides de tomar la medicina."
+      },
+      "why": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (no te olvides de).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (no te olvides de)."
+      }
+    },
+    {
+      "id": "pv-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ustedes ___ dieron cuenta, pero nosotros no ___ dimos cuenta.",
+      "answers": [
+        "se",
+        "nos"
+      ],
+      "tr": {
+        "en": "You noticed, but we didn't notice.",
+        "es": "Ustedes se dieron cuenta, pero nosotros no nos dimos cuenta."
+      },
+      "why": {
+        "en": "Darse cuenta de: the pronoun changes with the person (se dieron, nos dimos).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (se dieron, nos dimos)."
+      }
+    },
+    {
+      "id": "pv-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hijo me parece mucho a su abuelo.",
+      "wrongIndex": 2,
+      "answer": "se",
+      "explain": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (se parece).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (se parece)."
+      },
+      "tr": {
+        "en": "My son looks a lot like his grandfather.",
+        "es": "Mi hijo se parece mucho a su abuelo."
+      }
+    },
+    {
+      "id": "pv-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "No me acordo de esa canción.",
+      "wrongIndex": 2,
+      "answer": "acuerdo",
+      "explain": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (me acuerdo).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (me acuerdo)."
+      },
+      "tr": {
+        "en": "I don't remember that song.",
+        "es": "No me acuerdo de esa canción."
+      }
+    },
+    {
+      "id": "pv-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los vecinos nos quejan de la música.",
+      "wrongIndex": 2,
+      "answer": "se",
+      "explain": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (se quejan).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (se quejan)."
+      },
+      "tr": {
+        "en": "The neighbours complain about the music.",
+        "es": "Los vecinos se quejan de la música."
+      }
+    },
+    {
+      "id": "pv-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me olvidé en comprar leche.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (me olvidé de).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (me olvidé de)."
+      },
+      "tr": {
+        "en": "I forgot to buy milk.",
+        "es": "Me olvidé de comprar leche."
+      }
+    },
+    {
+      "id": "pv-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Te haces cuenta de tu suerte?",
+      "wrongIndex": 1,
+      "answer": "das",
+      "explain": {
+        "en": "Darse cuenta de: the pronoun changes with the person (te das cuenta).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (te das cuenta)."
+      },
+      "tr": {
+        "en": "Do you realise how lucky you are?",
+        "es": "¿Te das cuenta de tu suerte?"
+      }
+    },
+    {
+      "id": "pv-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Marta se parece con su tía.",
+      "wrongIndex": 3,
+      "answer": "a",
+      "explain": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (se parece a).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (se parece a)."
+      },
+      "tr": {
+        "en": "Marta looks like her aunt.",
+        "es": "Marta se parece a su tía."
+      }
+    },
+    {
+      "id": "pv-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros no se acordamos de nada.",
+      "wrongIndex": 2,
+      "answer": "nos",
+      "explain": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (nos acordamos).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (nos acordamos)."
+      },
+      "tr": {
+        "en": "We don't remember anything.",
+        "es": "Nosotros no nos acordamos de nada."
+      }
+    },
+    {
+      "id": "pv-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi jefe se queja en todo.",
+      "wrongIndex": 4,
+      "answer": "de",
+      "explain": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (se queja de).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (se queja de)."
+      },
+      "tr": {
+        "en": "My boss complains about everything.",
+        "es": "Mi jefe se queja de todo."
+      }
+    },
+    {
+      "id": "pv-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tú siempre se olvidas de las llaves.",
+      "wrongIndex": 2,
+      "answer": "te",
+      "explain": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (te olvidas de).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (te olvidas de)."
+      },
+      "tr": {
+        "en": "You always forget the keys.",
+        "es": "Tú siempre te olvidas de las llaves."
+      }
+    },
+    {
+      "id": "pv-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ellos no nos dieron cuenta del peligro.",
+      "wrongIndex": 2,
+      "answer": "se",
+      "explain": {
+        "en": "Darse cuenta de: the pronoun changes with the person (se dieron cuenta).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (se dieron cuenta)."
+      },
+      "tr": {
+        "en": "They didn't notice the danger.",
+        "es": "Ellos no se dieron cuenta del peligro."
+      }
+    },
+    {
+      "id": "pv-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acordarse",
+        "quejarse",
+        "parecerse"
+      ],
+      "es": "Yo todavía ___ de mi primera casa.",
+      "word": "acordarse",
+      "answer": "me acuerdo",
+      "tr": {
+        "en": "I still remember my first house.",
+        "es": "Yo todavía me acuerdo de mi primera casa."
+      },
+      "why": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (me acuerdo de).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (me acuerdo de)."
+      }
+    },
+    {
+      "id": "pv-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acordarse",
+        "quejarse",
+        "parecerse"
+      ],
+      "es": "Tú nunca ___ de la comida.",
+      "word": "quejarse",
+      "answer": "te quejas",
+      "tr": {
+        "en": "You never complain about the food.",
+        "es": "Tú nunca te quejas de la comida."
+      },
+      "why": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (te quejas de).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (te quejas de)."
+      }
+    },
+    {
+      "id": "pv-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acordarse",
+        "quejarse",
+        "parecerse"
+      ],
+      "es": "Esta ciudad ___ a Madrid.",
+      "word": "parecerse",
+      "answer": "se parece",
+      "tr": {
+        "en": "This city looks like Madrid.",
+        "es": "Esta ciudad se parece a Madrid."
+      },
+      "why": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (se parece a).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (se parece a)."
+      }
+    },
+    {
+      "id": "pv-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "olvidarse",
+        "darse cuenta",
+        "levantarse"
+      ],
+      "es": "Ayer Carlos ___ de la reunión.",
+      "word": "olvidarse",
+      "answer": "se olvidó",
+      "tr": {
+        "en": "Yesterday Carlos forgot about the meeting.",
+        "es": "Ayer Carlos se olvidó de la reunión."
+      },
+      "why": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (se olvidó de).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (se olvidó de)."
+      }
+    },
+    {
+      "id": "pv-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "olvidarse",
+        "darse cuenta",
+        "levantarse"
+      ],
+      "es": "De repente yo ___ de la verdad.",
+      "word": "darse cuenta",
+      "answer": "me di cuenta",
+      "tr": {
+        "en": "Suddenly I realised the truth.",
+        "es": "De repente yo me di cuenta de la verdad."
+      },
+      "why": {
+        "en": "Darse cuenta de: the pronoun changes with the person (me di cuenta de).",
+        "es": "Darse cuenta de: el pronombre cambia con la persona (me di cuenta de)."
+      }
+    },
+    {
+      "id": "pv-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "olvidarse",
+        "darse cuenta",
+        "levantarse"
+      ],
+      "es": "Los domingos nosotros ___ tarde.",
+      "word": "levantarse",
+      "answer": "nos levantamos",
+      "tr": {
+        "en": "On Sundays we get up late.",
+        "es": "Los domingos nosotros nos levantamos tarde."
+      },
+      "why": {
+        "en": "Each verb takes its own pronoun and preposition: nos levantamos.",
+        "es": "Cada verbo lleva su pronombre y su preposición: nos levantamos."
+      }
+    },
+    {
+      "id": "pv-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acordarse",
+        "quejarse",
+        "parecerse"
+      ],
+      "es": "Tú y yo ___ un poco.",
+      "word": "parecerse",
+      "answer": "nos parecemos",
+      "tr": {
+        "en": "You and I look a little alike.",
+        "es": "Tú y yo nos parecemos un poco."
+      },
+      "why": {
+        "en": "Parecerse a means to look like; the pronoun agrees with the person (tú y yo nos parecemos).",
+        "es": "Parecerse a es ser similar; el pronombre concuerda con la persona (tú y yo nos parecemos)."
+      }
+    },
+    {
+      "id": "pv-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acordarse",
+        "quejarse",
+        "parecerse"
+      ],
+      "es": "Mis hijos ___ de la escuela.",
+      "word": "quejarse",
+      "answer": "se quejan",
+      "tr": {
+        "en": "My children complain about school.",
+        "es": "Mis hijos se quejan de la escuela."
+      },
+      "why": {
+        "en": "Quejarse always takes a pronoun, and the cause goes with de (se quejan de).",
+        "es": "Quejarse siempre lleva pronombre, y la causa va con de (se quejan de)."
+      }
+    },
+    {
+      "id": "pv-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "acordarse",
+        "quejarse",
+        "parecerse"
+      ],
+      "es": "¿Ustedes ___ de mi hermano?",
+      "word": "acordarse",
+      "answer": "se acuerdan",
+      "tr": {
+        "en": "Do you remember my brother?",
+        "es": "¿Ustedes se acuerdan de mi hermano?"
+      },
+      "why": {
+        "en": "Acordarse de means to remember; the verb changes o → ue (se acuerdan de).",
+        "es": "Acordarse de es recordar; el verbo cambia o → ue (se acuerdan de)."
+      }
+    },
+    {
+      "id": "pv-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "olvidarse",
+        "darse cuenta",
+        "levantarse"
+      ],
+      "es": "Perdón, ___ de contestarte.",
+      "word": "olvidarse",
+      "answer": "me olvidé",
+      "tr": {
+        "en": "Sorry, I forgot to answer you.",
+        "es": "Perdón, me olvidé de contestarte."
+      },
+      "why": {
+        "en": "Olvidarse takes a pronoun and de; olvidar takes neither (me olvidé de).",
+        "es": "Olvidarse lleva pronombre y de; olvidar va sin ninguno de los dos (me olvidé de)."
+      }
+    },
+    {
+      "id": "pv-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody noticed anything.",
+        "es": "Nadie se dio cuenta de nada."
+      },
+      "es": "Nadie se dio cuenta de nada."
+    },
+    {
+      "id": "pv-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Your sister looks a lot like you.",
+        "es": "Tu hermana se parece mucho a ti."
+      },
+      "es": "Tu hermana se parece mucho a ti."
+    },
+    {
+      "id": "pv-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The students complain about the exams.",
+        "es": "Los alumnos se quejan de los exámenes."
+      },
+      "es": "Los alumnos se quejan de los exámenes."
+    },
+    {
+      "id": "pv-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I forgot to bring the umbrella.",
+        "es": "Me olvidé de traer el paraguas."
+      },
+      "es": "Me olvidé de traer el paraguas."
+    },
+    {
+      "id": "pv-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother remembers everything.",
+        "es": "Mi abuela se acuerda de todo."
+      },
+      "es": "Mi abuela se acuerda de todo."
+    },
+    {
+      "id": "pv-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Why are you complaining so much today?",
+        "es": "¿Por qué te quejas tanto hoy?"
+      },
+      "es": "¿Por qué te quejas tanto hoy?",
+      "accept": [
+        "¿Por qué hoy te quejas tanto?"
+      ]
+    },
+    {
+      "id": "pv-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We didn't notice the problem.",
+        "es": "No nos dimos cuenta del problema."
+      },
+      "es": "No nos dimos cuenta del problema."
+    },
+    {
+      "id": "pv-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The two houses are nothing alike.",
+        "es": "Las dos casas no se parecen en nada."
+      },
+      "es": "Las dos casas no se parecen en nada."
+    },
+    {
+      "id": "pv-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I never remember names.",
+        "es": "Nunca me acuerdo de los nombres."
+      },
+      "es": "Nunca me acuerdo de los nombres."
+    },
+    {
+      "id": "pv-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They forgot to invite Laura.",
+        "es": "Se olvidaron de invitar a Laura."
+      },
+      "es": "Se olvidaron de invitar a Laura."
     }
   ]
 }

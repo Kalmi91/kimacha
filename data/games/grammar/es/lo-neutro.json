@@ -346,6 +346,29 @@
     "en": "Lo is a neuter article. It does not stand before a noun but in place of a quality, a matter or a whole clause, and it means the thing that is such. It has no plural and no feminine, so the adjective after it always stays masculine singular. The first use: lo and an adjective, the thing that is like that. The second: lo que, what or that which, when there is no noun to refer to. After a comma, lo cual refers to the whole previous clause. After lo de comes a noun or an infinitive, and it means a matter people already know. Finally, lo, an adjective or adverb and que together say how much something is so. Then the adjective agrees with whatever is described, while the adverb never changes.",
     "es": "Lo es un artículo neutro. No va delante de un sustantivo, sino en lugar de una cualidad, de un asunto o de una oración entera, y significa la cosa que es así. No tiene plural ni femenino, y por eso el adjetivo que lo sigue va siempre en masculino singular. El primer uso: lo y un adjetivo, la cosa que es así. El segundo: lo que, aquello que, cuando no hay un sustantivo al que referirse. Después de una coma, lo cual se refiere a toda la oración anterior. Tras lo de va un sustantivo o un infinitivo, y significa un asunto que ya se conoce. Por último, lo, un adjetivo o adverbio y que juntos dicen cuánto es algo así. Entonces el adjetivo concuerda con aquello de lo que se habla, y el adverbio no cambia nunca."
   },
+  "glossary": [
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "haz",
+      "gloss": {
+        "en": "do, make",
+        "es": "tú, orden del verbo hacer"
+      }
+    },
+    {
+      "word": "Dime",
+      "gloss": {
+        "en": "tell me",
+        "es": "di + me: orden de decirme algo"
+      }
+    }
+  ],
   "items": [
     {
       "id": "lon-ch-01",
@@ -1181,6 +1204,917 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "lon-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "My cousins are very tall. (Begin: No sabes lo…)",
+        "es": "Mis primos son muy altos."
+      },
+      "answer": "No sabes lo altos que son mis primos.",
+      "accept": [
+        "No te imaginas lo altos que son mis primos."
+      ],
+      "wordIds": [
+        "697",
+        "11",
+        "289",
+        "74"
+      ],
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo altos que son.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo altos que son."
+      }
+    },
+    {
+      "id": "lon-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "Life is very expensive. (Begin: No sabes lo…)",
+        "es": "La vida está muy cara."
+      },
+      "answer": "No sabes lo cara que está la vida.",
+      "wordIds": [
+        "2",
+        "135",
+        "74"
+      ],
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo cara que está.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo cara que está."
+      }
+    },
+    {
+      "id": "lon-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "Marta dances very well. (Begin: No sabes lo…)",
+        "es": "Marta baila muy bien."
+      },
+      "answer": "No sabes lo bien que baila Marta.",
+      "accept": [
+        "No sabes lo bien que Marta baila."
+      ],
+      "wordIds": [
+        "653",
+        "3",
+        "74"
+      ],
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo bien que baila.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo bien que baila."
+      }
+    },
+    {
+      "id": "lon-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "The exams were very difficult. (Begin: No sabes lo…)",
+        "es": "Los exámenes fueron muy difíciles."
+      },
+      "answer": "No sabes lo difíciles que fueron los exámenes.",
+      "wordIds": [
+        "610",
+        "11",
+        "140",
+        "74"
+      ],
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo difíciles que fueron.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo difíciles que fueron."
+      }
+    },
+    {
+      "id": "lon-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "We live very far away. (Begin: No sabes lo…)",
+        "es": "Vivimos muy lejos."
+      },
+      "answer": "No sabes lo lejos que vivimos.",
+      "wordIds": [
+        "48",
+        "181",
+        "74"
+      ],
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo lejos que vivimos.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo lejos que vivimos."
+      }
+    },
+    {
+      "id": "lon-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Ana didn't call. That worries me. (lo cual)",
+        "es": "Ana no llamó. Eso me preocupa."
+      },
+      "answer": "Ana no llamó, lo cual me preocupa.",
+      "accept": [
+        "Ana no llamó, lo que me preocupa.",
+        "Ana no llamó lo cual me preocupa."
+      ],
+      "wordIds": [
+        "89",
+        "158",
+        "774",
+        "448"
+      ],
+      "why": {
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: lo cual me preocupa.",
+        "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: lo cual me preocupa."
+      }
+    },
+    {
+      "id": "lon-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Everyone passed. That is very strange. (lo cual)",
+        "es": "Aprobaron todos. Eso es muy raro."
+      },
+      "answer": "Aprobaron todos, lo cual es muy raro.",
+      "accept": [
+        "Aprobaron todos, lo que es muy raro.",
+        "Aprobaron todos lo cual es muy raro."
+      ],
+      "wordIds": [
+        "781",
+        "158",
+        "879",
+        "448"
+      ],
+      "why": {
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: lo cual es muy raro.",
+        "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: lo cual es muy raro."
+      }
+    },
+    {
+      "id": "lon-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Prices went up. That angered people. (lo cual)",
+        "es": "Subieron los precios. Eso enojó a la gente."
+      },
+      "answer": "Subieron los precios, lo cual enojó a la gente.",
+      "accept": [
+        "Subieron los precios, lo que enojó a la gente.",
+        "Subieron los precios lo cual enojó a la gente."
+      ],
+      "wordIds": [
+        "326",
+        "278",
+        "158",
+        "1207",
+        "448"
+      ],
+      "why": {
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: lo cual enojó.",
+        "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: lo cual enojó."
+      }
+    },
+    {
+      "id": "lon-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "Tell me the things you need. (lo que)",
+        "es": "Dime las cosas que necesitas."
+      },
+      "answer": "Dime lo que necesitas.",
+      "wordIds": [
+        "126",
+        "143"
+      ],
+      "why": {
+        "en": "Lo que means \"the thing that\": las cosas que → lo que.",
+        "es": "Lo que quiere decir \"la cosa que\": las cosas que → lo que."
+      }
+    },
+    {
+      "id": "lon-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "The thing I like most is travelling. (lo que)",
+        "es": "La cosa que más me gusta es viajar."
+      },
+      "answer": "Lo que más me gusta es viajar.",
+      "wordIds": [
+        "2807",
+        "88",
+        "230"
+      ],
+      "why": {
+        "en": "Lo que means \"the thing that\": la cosa que → lo que.",
+        "es": "Lo que quiere decir \"la cosa que\": la cosa que → lo que."
+      }
+    },
+    {
+      "id": "lon-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ peor del viaje fue el hotel, y ___ mejor, la playa.",
+      "answers": [
+        "Lo",
+        "lo"
+      ],
+      "tr": {
+        "en": "The worst part of the trip was the hotel, and the best, the beach.",
+        "es": "Lo peor del viaje fue el hotel, y lo mejor, la playa."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo peor, lo mejor.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo peor, lo mejor."
+      }
+    },
+    {
+      "id": "lon-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No me contaste ___ ___ tu hermana. ¿Qué pasó?",
+      "answers": [
+        "lo",
+        "de"
+      ],
+      "tr": {
+        "en": "You didn't tell me about your sister. What happened?",
+        "es": "No me contaste lo de tu hermana. ¿Qué pasó?"
+      },
+      "why": {
+        "en": "Lo de + name or time means \"the matter of\": lo de tu hermana.",
+        "es": "Lo de + nombre o momento es \"el asunto de\": lo de tu hermana."
+      }
+    },
+    {
+      "id": "lon-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Haz ___ ___ quieras, pero no hagas ruido.",
+      "answers": [
+        "lo",
+        "que"
+      ],
+      "tr": {
+        "en": "Do what you like, but don't make any noise.",
+        "es": "Haz lo que quieras, pero no hagas ruido."
+      },
+      "why": {
+        "en": "Lo que means \"the thing that\": lo que quieras.",
+        "es": "Lo que quiere decir \"la cosa que\": lo que quieras."
+      }
+    },
+    {
+      "id": "lon-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Llegaron dos horas tarde, ___ ___ me pareció horrible.",
+      "answers": [
+        "lo",
+        "cual"
+      ],
+      "accept": [
+        [],
+        [
+          "que"
+        ]
+      ],
+      "tr": {
+        "en": "They arrived two hours late, which I found awful.",
+        "es": "Llegaron dos horas tarde, lo cual me pareció horrible."
+      },
+      "why": {
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: lo cual me pareció.",
+        "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: lo cual me pareció."
+      }
+    },
+    {
+      "id": "lon-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es increíble ___ rápido ___ crecen los niños.",
+      "answers": [
+        "lo",
+        "que"
+      ],
+      "tr": {
+        "en": "It is incredible how fast children grow.",
+        "es": "Es increíble lo rápido que crecen los niños."
+      },
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo rápido que crecen.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo rápido que crecen."
+      }
+    },
+    {
+      "id": "lon-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ difícil no es empezar, sino ___ que viene después.",
+      "answers": [
+        "Lo",
+        "lo"
+      ],
+      "tr": {
+        "en": "The hard part is not starting but what comes afterwards.",
+        "es": "Lo difícil no es empezar, sino lo que viene después."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo difícil.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo difícil."
+      }
+    },
+    {
+      "id": "lon-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Todo ___ que dijo es mentira, y eso es ___ triste.",
+      "answers": [
+        "lo",
+        "lo"
+      ],
+      "tr": {
+        "en": "Everything he said is a lie, and that is the sad part.",
+        "es": "Todo lo que dijo es mentira, y eso es lo triste."
+      },
+      "why": {
+        "en": "Lo que means \"the thing that\": todo lo que.",
+        "es": "Lo que quiere decir \"la cosa que\": todo lo que."
+      }
+    },
+    {
+      "id": "lon-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú sabes ___ cansados ___ estamos.",
+      "answers": [
+        "lo",
+        "que"
+      ],
+      "tr": {
+        "en": "You know how tired we are.",
+        "es": "Tú sabes lo cansados que estamos."
+      },
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo cansados que estamos.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo cansados que estamos."
+      }
+    },
+    {
+      "id": "lon-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ de siempre: el tren no llegó y ___ taxi era muy caro.",
+      "answers": [
+        "Lo",
+        "el"
+      ],
+      "tr": {
+        "en": "The usual: the train didn't come and the taxi was very expensive.",
+        "es": "Lo de siempre: el tren no llegó y el taxi era muy caro."
+      },
+      "why": {
+        "en": "Lo de + name or time means \"the matter of\": lo de siempre.",
+        "es": "Lo de + nombre o momento es \"el asunto de\": lo de siempre."
+      }
+    },
+    {
+      "id": "lon-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ bueno, si breve, dos veces bueno; por eso ___ corto me gusta.",
+      "answers": [
+        "Lo",
+        "lo"
+      ],
+      "tr": {
+        "en": "Good things, when short, are twice as good; that's why I like what is short.",
+        "es": "Lo bueno, si breve, dos veces bueno; por eso lo corto me gusta."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo bueno, lo corto.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo bueno, lo corto."
+      }
+    },
+    {
+      "id": "lon-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "El importante es participar.",
+      "wrongIndex": 0,
+      "answer": "Lo",
+      "explain": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo importante.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo importante."
+      },
+      "tr": {
+        "en": "The important thing is to take part.",
+        "es": "Lo importante es participar."
+      }
+    },
+    {
+      "id": "lon-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "No creo el que cuentan.",
+      "wrongIndex": 2,
+      "answer": "lo",
+      "explain": {
+        "en": "Lo que means \"the thing that\": lo que cuentan.",
+        "es": "Lo que quiere decir \"la cosa que\": lo que cuentan."
+      },
+      "tr": {
+        "en": "I don't believe what they say.",
+        "es": "No creo lo que cuentan."
+      }
+    },
+    {
+      "id": "lon-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mira lo bonito que son estas flores.",
+      "wrongIndex": 2,
+      "answer": "bonitas",
+      "explain": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo bonitas que son.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo bonitas que son."
+      },
+      "tr": {
+        "en": "Look how beautiful these flowers are.",
+        "es": "Mira lo bonitas que son estas flores."
+      }
+    },
+    {
+      "id": "lon-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Sabes el de la boda de Carlos?",
+      "wrongIndex": 1,
+      "answer": "lo",
+      "explain": {
+        "en": "Lo de + name or time means \"the matter of\": lo de la boda.",
+        "es": "Lo de + nombre o momento es \"el asunto de\": lo de la boda."
+      },
+      "tr": {
+        "en": "Do you know about Carlos's wedding?",
+        "es": "¿Sabes lo de la boda de Carlos?"
+      }
+    },
+    {
+      "id": "lon-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me mintió, el cual no le perdono.",
+      "wrongIndex": 2,
+      "answer": "lo",
+      "explain": {
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: lo cual no le perdono.",
+        "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: lo cual no le perdono."
+      },
+      "tr": {
+        "en": "He lied to me, which I don't forgive him.",
+        "es": "Me mintió, lo cual no le perdono."
+      }
+    },
+    {
+      "id": "lon-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me gusta lo dulces y no lo salado.",
+      "wrongIndex": 3,
+      "answer": "dulce",
+      "explain": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo dulce, lo salado.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo dulce, lo salado."
+      },
+      "tr": {
+        "en": "I like sweet things and not salty ones.",
+        "es": "Me gusta lo dulce y no lo salado."
+      }
+    },
+    {
+      "id": "lon-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Lo que más me molesta son su silencio.",
+      "wrongIndex": 5,
+      "answer": "es",
+      "explain": {
+        "en": "Lo que means \"the thing that\": lo que más me molesta es.",
+        "es": "Lo que quiere decir \"la cosa que\": lo que más me molesta es."
+      },
+      "tr": {
+        "en": "What bothers me most is his silence.",
+        "es": "Lo que más me molesta es su silencio."
+      }
+    },
+    {
+      "id": "lon-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "No te imaginas lo buen que cocina.",
+      "wrongIndex": 4,
+      "answer": "bien",
+      "explain": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo bien que cocina.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo bien que cocina."
+      },
+      "tr": {
+        "en": "You can't imagine how well she cooks.",
+        "es": "No te imaginas lo bien que cocina."
+      }
+    },
+    {
+      "id": "lon-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "La malo es que no hay solución.",
+      "wrongIndex": 0,
+      "answer": "Lo",
+      "explain": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo malo.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo malo."
+      },
+      "tr": {
+        "en": "The bad thing is that there is no solution.",
+        "es": "Lo malo es que no hay solución."
+      }
+    },
+    {
+      "id": "lon-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Haré todo el posible por ayudarte.",
+      "wrongIndex": 2,
+      "answer": "lo",
+      "explain": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: todo lo posible.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: todo lo posible."
+      },
+      "tr": {
+        "en": "I'll do everything possible to help you.",
+        "es": "Haré todo lo posible por ayudarte."
+      }
+    },
+    {
+      "id": "lon-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo que",
+        "lo cual",
+        "lo de"
+      ],
+      "es": "¿Me repites ___ has dicho?",
+      "word": "lo que",
+      "answer": "lo que",
+      "tr": {
+        "en": "Can you repeat what you said?",
+        "es": "¿Me repites lo que has dicho?"
+      },
+      "why": {
+        "en": "Lo que means \"the thing that\": lo que has dicho.",
+        "es": "Lo que quiere decir \"la cosa que\": lo que has dicho."
+      }
+    },
+    {
+      "id": "lon-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo que",
+        "lo cual",
+        "lo de"
+      ],
+      "es": "Ya está olvidado ___ ayer.",
+      "word": "lo de",
+      "answer": "lo de",
+      "tr": {
+        "en": "Yesterday's matter is already forgotten.",
+        "es": "Ya está olvidado lo de ayer."
+      },
+      "why": {
+        "en": "Lo de + name or time means \"the matter of\": lo de ayer.",
+        "es": "Lo de + nombre o momento es \"el asunto de\": lo de ayer."
+      }
+    },
+    {
+      "id": "lon-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo que",
+        "lo cual",
+        "lo de"
+      ],
+      "es": "Vendieron la fábrica, con ___ muchos perdieron su trabajo.",
+      "word": "lo cual",
+      "answer": "lo cual",
+      "tr": {
+        "en": "They sold the factory, as a result of which many lost their jobs.",
+        "es": "Vendieron la fábrica, con lo cual muchos perdieron su trabajo."
+      },
+      "why": {
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: después de una preposición, con lo cual.",
+        "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: después de una preposición, con lo cual."
+      }
+    },
+    {
+      "id": "lon-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "el",
+        "la"
+      ],
+      "es": "Lo mío es mío y ___ tuyo es tuyo.",
+      "word": "lo",
+      "answer": "lo",
+      "tr": {
+        "en": "What is mine is mine and what is yours is yours.",
+        "es": "Lo mío es mío y lo tuyo es tuyo."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo mío, lo tuyo.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo mío, lo tuyo."
+      }
+    },
+    {
+      "id": "lon-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "el",
+        "la"
+      ],
+      "es": "___ mejor de los tres hermanos es Luis.",
+      "word": "el",
+      "answer": "El",
+      "tr": {
+        "en": "The best of the three brothers is Luis.",
+        "es": "El mejor de los tres hermanos es Luis."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: una persona no lleva lo: el mejor.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: una persona no lleva lo: el mejor."
+      }
+    },
+    {
+      "id": "lon-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "el",
+        "la"
+      ],
+      "es": "De todas las fotos, ___ más bonita es esta.",
+      "word": "la",
+      "answer": "la",
+      "tr": {
+        "en": "Of all the photos, the prettiest is this one.",
+        "es": "De todas las fotos, la más bonita es esta."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: una foto no lleva lo: la más bonita.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: una foto no lleva lo: la más bonita."
+      }
+    },
+    {
+      "id": "lon-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "grande",
+        "tarde",
+        "raro"
+      ],
+      "es": "Me sorprendió lo ___ que eran las habitaciones.",
+      "word": "grande",
+      "answer": "grandes",
+      "tr": {
+        "en": "I was surprised how big the rooms were.",
+        "es": "Me sorprendió lo grandes que eran las habitaciones."
+      },
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo grandes que eran.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo grandes que eran."
+      }
+    },
+    {
+      "id": "lon-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "grande",
+        "tarde",
+        "raro"
+      ],
+      "es": "No me di cuenta de lo ___ que era.",
+      "word": "tarde",
+      "answer": "tarde",
+      "tr": {
+        "en": "I didn't realise how late it was.",
+        "es": "No me di cuenta de lo tarde que era."
+      },
+      "why": {
+        "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo tarde que era.",
+        "es": "Lo + adjetivo o adverbio + que da énfasis, como \"qué\" o \"cuánto\"; el adjetivo concuerda: lo tarde que era."
+      }
+    },
+    {
+      "id": "lon-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "grande",
+        "tarde",
+        "raro"
+      ],
+      "es": "Lo ___ es que nadie preguntó por ti.",
+      "word": "raro",
+      "answer": "raro",
+      "tr": {
+        "en": "The strange thing is that nobody asked about you.",
+        "es": "Lo raro es que nadie preguntó por ti."
+      },
+      "why": {
+        "en": "Lo + masculine singular adjective names an idea, not a thing: lo raro.",
+        "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: lo raro."
+      }
+    },
+    {
+      "id": "lon-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo que",
+        "lo cual",
+        "lo de"
+      ],
+      "es": "___ necesitas es dormir ocho horas.",
+      "word": "lo que",
+      "answer": "Lo que",
+      "tr": {
+        "en": "What you need is to sleep eight hours.",
+        "es": "Lo que necesitas es dormir ocho horas."
+      },
+      "why": {
+        "en": "Lo que means \"the thing that\": lo que necesitas.",
+        "es": "Lo que quiere decir \"la cosa que\": lo que necesitas."
+      }
+    },
+    {
+      "id": "lon-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The best thing is to say nothing.",
+        "es": "Lo mejor es no decir nada."
+      },
+      "es": "Lo mejor es no decir nada.",
+      "accept": [
+        "No decir nada es lo mejor"
+      ]
+    },
+    {
+      "id": "lon-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't understand what is written here.",
+        "es": "No entiendo lo que está escrito aquí."
+      },
+      "es": "No entiendo lo que está escrito aquí."
+    },
+    {
+      "id": "lon-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The first thing she did was cry.",
+        "es": "Lo primero que hizo fue llorar."
+      },
+      "es": "Lo primero que hizo fue llorar.",
+      "accept": [
+        "Llorar fue lo primero que hizo"
+      ]
+    },
+    {
+      "id": "lon-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "That is not what I ordered.",
+        "es": "Eso no es lo que pedí."
+      },
+      "es": "Eso no es lo que pedí."
+    },
+    {
+      "id": "lon-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What we had is over for ever.",
+        "es": "Lo nuestro ha terminado para siempre."
+      },
+      "es": "Lo nuestro ha terminado para siempre."
+    },
+    {
+      "id": "lon-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I love how quiet the neighbourhood is.",
+        "es": "Me encanta lo tranquilo que es el barrio."
+      },
+      "es": "Me encanta lo tranquilo que es el barrio."
+    },
+    {
+      "id": "lon-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The accident was in the newspaper.",
+        "es": "Lo del accidente salió en el periódico."
+      },
+      "es": "Lo del accidente salió en el periódico.",
+      "accept": [
+        "En el periódico salió lo del accidente"
+      ]
+    },
+    {
+      "id": "lon-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He paid for dinner, which surprised me.",
+        "es": "Pagó la cena, lo cual me sorprendió."
+      },
+      "es": "Pagó la cena, lo cual me sorprendió."
+    },
+    {
+      "id": "lon-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The only thing I want is to rest.",
+        "es": "Lo único que quiero es descansar."
+      },
+      "es": "Lo único que quiero es descansar.",
+      "accept": [
+        "Descansar es lo único que quiero"
+      ]
+    },
+    {
+      "id": "lon-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You don't know how much I miss you.",
+        "es": "No sabes lo mucho que te extraño."
+      },
+      "es": "No sabes lo mucho que te extraño."
     }
   ]
 }

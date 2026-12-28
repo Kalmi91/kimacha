@@ -279,7 +279,29 @@
     "en": "Spanish adds a helper verb to show how an action is going. Llevar with a time and a gerund says how long it has lasted, and with sin and the infinitive what has been missing. Andar is for something done here and there or lately. Ir moves little by little, venir comes from the past up to now. Estar por is about to happen, llegar a gets that far, and dar por counts something as settled.",
     "es": "El español usa un verbo auxiliar para decir cómo va una acción. Llevar con tiempo y gerundio dice cuánto dura, y con sin e infinitivo lo que falta. Andar es para lo que se hace por todos lados o últimamente. Ir avanza poco a poco, venir llega del pasado hasta hoy. Estar por es a punto de pasar, llegar a es alcanzar ese punto, y dar por es considerar algo resuelto."
   },
-  "glossary": [],
+  "glossary": [
+    {
+      "word": "Canadá",
+      "gloss": {
+        "en": "Canada",
+        "es": "país de América del Norte"
+      }
+    },
+    {
+      "word": "Date",
+      "gloss": {
+        "en": "in date prisa: hurry up",
+        "es": "en date prisa: ve más rápido"
+      }
+    },
+    {
+      "word": "tontería",
+      "gloss": {
+        "en": "silly thing",
+        "es": "cosa sin importancia"
+      }
+    }
+  ],
   "items": [
     {
       "id": "pa-ch-01",
@@ -1188,6 +1210,945 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "pa-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I haven't smoked for a year.",
+        "es": "No fumo desde hace un año."
+      },
+      "answer": "Llevo un año sin fumar.",
+      "accept": [
+        "Yo llevo un año sin fumar."
+      ],
+      "wordIds": [
+        "787",
+        "184",
+        "76",
+        "202",
+        "96"
+      ],
+      "why": {
+        "en": "Llevar + time + sin + infinitive: how long something has not happened (llevo un año sin fumar).",
+        "es": "Llevar + tiempo + sin + infinitivo: cuánto hace que algo no pasa (llevo un año sin fumar)."
+      }
+    },
+    {
+      "id": "pa-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "We haven't seen each other for six months.",
+        "es": "No nos vemos desde hace seis meses."
+      },
+      "answer": "Llevamos seis meses sin vernos.",
+      "accept": [
+        "Nosotros llevamos seis meses sin vernos.",
+        "Nosotras llevamos seis meses sin vernos."
+      ],
+      "wordIds": [
+        "78",
+        "184",
+        "76",
+        "191",
+        "282"
+      ],
+      "why": {
+        "en": "Llevar + time + sin + infinitive: how long something has not happened (llevamos seis meses sin vernos).",
+        "es": "Llevar + tiempo + sin + infinitivo: cuánto hace que algo no pasa (llevamos seis meses sin vernos)."
+      }
+    },
+    {
+      "id": "pa-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "The train is going to leave right now.",
+        "es": "El tren va a salir ahora mismo."
+      },
+      "answer": "El tren está por salir.",
+      "accept": [
+        "El tren está a punto de salir."
+      ],
+      "wordIds": [
+        "33",
+        "199",
+        "54",
+        "152",
+        "2"
+      ],
+      "why": {
+        "en": "Estar por + infinitive: something is about to happen (está por salir).",
+        "es": "Estar por + infinitivo: algo va a pasar muy pronto (está por salir)."
+      }
+    },
+    {
+      "id": "pa-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "My father hasn't drunk alcohol for ten years.",
+        "es": "Mi padre no bebe desde hace diez años."
+      },
+      "answer": "Mi padre lleva diez años sin beber.",
+      "wordIds": [
+        "29",
+        "184",
+        "76",
+        "109",
+        "111"
+      ],
+      "why": {
+        "en": "Llevar + time + sin + infinitive: how long something has not happened (lleva diez años sin beber).",
+        "es": "Llevar + tiempo + sin + infinitivo: cuánto hace que algo no pasa (lleva diez años sin beber)."
+      }
+    },
+    {
+      "id": "pa-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "I have been working here for three weeks.",
+        "es": "Trabajo aquí desde hace tres semanas."
+      },
+      "answer": "Llevo tres semanas trabajando aquí.",
+      "accept": [
+        "Yo llevo tres semanas trabajando aquí."
+      ],
+      "wordIds": [
+        "49",
+        "9",
+        "184",
+        "76",
+        "107"
+      ],
+      "why": {
+        "en": "Each helper verb adds a different shade: llevo tres semanas trabajando.",
+        "es": "Cada verbo auxiliar da un matiz distinto: llevo tres semanas trabajando."
+      }
+    },
+    {
+      "id": "pa-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "Little by little the child learns the letters.",
+        "es": "Poco a poco el niño aprende las letras."
+      },
+      "answer": "El niño va aprendiendo las letras.",
+      "accept": [
+        "El niño va aprendiendo las letras poco a poco.",
+        "Poco a poco el niño va aprendiendo las letras."
+      ],
+      "wordIds": [
+        "153",
+        "211",
+        "3125",
+        "33"
+      ],
+      "why": {
+        "en": "Ir + gerund: a gradual change, from now on (va aprendiendo).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (va aprendiendo)."
+      }
+    },
+    {
+      "id": "pa-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "Little by little we get better.",
+        "es": "Poco a poco mejoramos."
+      },
+      "answer": "Vamos mejorando.",
+      "accept": [
+        "Vamos mejorando poco a poco.",
+        "Poco a poco vamos mejorando.",
+        "Nosotros vamos mejorando."
+      ],
+      "wordIds": [
+        "153",
+        "469",
+        "33"
+      ],
+      "why": {
+        "en": "Ir + gerund: a gradual change, from now on (vamos mejorando).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (vamos mejorando)."
+      }
+    },
+    {
+      "id": "pa-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "Ana tells lies all over the place.",
+        "es": "Ana cuenta mentiras por todas partes."
+      },
+      "answer": "Ana anda contando mentiras.",
+      "accept": [
+        "Ana anda contando mentiras por todas partes."
+      ],
+      "wordIds": [
+        "730",
+        "3357",
+        "1146",
+        "2862"
+      ],
+      "why": {
+        "en": "Andar + gerund: something done here and there, again and again (anda contando).",
+        "es": "Andar + gerundio: algo que se hace aquí y allá, muchas veces (anda contando)."
+      }
+    },
+    {
+      "id": "pa-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "Doctors have been saying it for years.",
+        "es": "Los médicos lo dicen desde hace años."
+      },
+      "answer": "Los médicos vienen diciéndolo desde hace años.",
+      "accept": [
+        "Los médicos lo vienen diciendo desde hace años."
+      ],
+      "wordIds": [
+        "244",
+        "79",
+        "184",
+        "76",
+        "111"
+      ],
+      "why": {
+        "en": "Venir + gerund: something that started earlier and reaches up to now (vienen diciéndolo).",
+        "es": "Venir + gerundio: algo que empezó antes y llega hasta ahora (vienen diciéndolo)."
+      }
+    },
+    {
+      "id": "pa-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "I believe the work is finished. (dar por)",
+        "es": "Creo que el trabajo está terminado."
+      },
+      "answer": "Doy por terminado el trabajo.",
+      "accept": [
+        "Doy el trabajo por terminado.",
+        "Yo doy por terminado el trabajo."
+      ],
+      "wordIds": [
+        "215",
+        "49",
+        "2",
+        "219",
+        "81"
+      ],
+      "why": {
+        "en": "Dar por + participle: to consider something as such; the participle agrees (doy por terminado).",
+        "es": "Dar por + participio: decidir que algo es así; el participio concuerda (doy por terminado)."
+      }
+    },
+    {
+      "id": "pa-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ dos días ___ dormir y no puedo más. (llevar, yo)",
+      "answers": [
+        "Llevo",
+        "sin"
+      ],
+      "tr": {
+        "en": "I haven't slept for two days and I can't take any more.",
+        "es": "Llevo dos días sin dormir y no puedo más. (llevar, yo)"
+      },
+      "why": {
+        "en": "Llevar + time + sin + infinitive: how long something has not happened (llevo dos días sin dormir).",
+        "es": "Llevar + tiempo + sin + infinitivo: cuánto hace que algo no pasa (llevo dos días sin dormir)."
+      }
+    },
+    {
+      "id": "pa-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi primo ___ ___ que le debo dinero. (andar; decir)",
+      "answers": [
+        "anda",
+        "diciendo"
+      ],
+      "tr": {
+        "en": "My cousin is going around saying that I owe him money.",
+        "es": "Mi primo anda diciendo que le debo dinero. (andar; decir)"
+      },
+      "why": {
+        "en": "Andar + gerund: something done here and there, again and again (anda diciendo).",
+        "es": "Andar + gerundio: algo que se hace aquí y allá, muchas veces (anda diciendo)."
+      }
+    },
+    {
+      "id": "pa-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ustedes ___ ___, yo estaciono el coche. (ir; entrar)",
+      "answers": [
+        "vayan",
+        "entrando"
+      ],
+      "tr": {
+        "en": "You start going in, I'll park the car.",
+        "es": "Ustedes vayan entrando, yo estaciono el coche. (ir; entrar)"
+      },
+      "why": {
+        "en": "Ir + gerund: a gradual change, from now on (vayan entrando).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (vayan entrando)."
+      }
+    },
+    {
+      "id": "pa-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El problema ___ ___ desde el año pasado. (venir; crecer)",
+      "answers": [
+        "viene",
+        "creciendo"
+      ],
+      "tr": {
+        "en": "The problem has been growing since last year.",
+        "es": "El problema viene creciendo desde el año pasado. (venir; crecer)"
+      },
+      "why": {
+        "en": "Venir + gerund: something that started earlier and reaches up to now (viene creciendo).",
+        "es": "Venir + gerundio: algo que empezó antes y llega hasta ahora (viene creciendo)."
+      }
+    },
+    {
+      "id": "pa-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Date prisa, la tienda ___ ___ cerrar.",
+      "answers": [
+        "está",
+        "por"
+      ],
+      "tr": {
+        "en": "Hurry up, the shop is about to close.",
+        "es": "Date prisa, la tienda está por cerrar."
+      },
+      "why": {
+        "en": "Estar por + infinitive: something is about to happen (está por cerrar).",
+        "es": "Estar por + infinitivo: algo va a pasar muy pronto (está por cerrar)."
+      }
+    },
+    {
+      "id": "pa-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuelo ___ ___ tener cinco restaurantes. (llegar)",
+      "answers": [
+        "llegó",
+        "a"
+      ],
+      "tr": {
+        "en": "My grandfather got to the point of owning five restaurants.",
+        "es": "Mi abuelo llegó a tener cinco restaurantes. (llegar)"
+      },
+      "why": {
+        "en": "Llegar a + infinitive: an extreme point that is reached (llegó a tener).",
+        "es": "Llegar a + infinitivo: un punto extremo al que se llega (llegó a tener)."
+      }
+    },
+    {
+      "id": "pa-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La policía lo ___ ___ muerto, pero vivía en Chile. (dar)",
+      "answers": [
+        "dio",
+        "por"
+      ],
+      "tr": {
+        "en": "The police took him for dead, but he was living in Chile.",
+        "es": "La policía lo dio por muerto, pero vivía en Chile. (dar)"
+      },
+      "why": {
+        "en": "Dar por + participle: to consider something as such; the participle agrees (lo dio por muerto).",
+        "es": "Dar por + participio: decidir que algo es así; el participio concuerda (lo dio por muerto)."
+      }
+    },
+    {
+      "id": "pa-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ya ___ ___ la gramática. (ir; entender)",
+      "answers": [
+        "voy",
+        "entendiendo"
+      ],
+      "tr": {
+        "en": "I am gradually beginning to understand the grammar.",
+        "es": "Ya voy entendiendo la gramática. (ir; entender)"
+      },
+      "why": {
+        "en": "Ir + gerund: a gradual change, from now on (voy entendiendo).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (voy entendiendo)."
+      }
+    },
+    {
+      "id": "pa-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ una hora ___ por una tontería. (llevar; discutir)",
+      "answers": [
+        "Llevamos",
+        "discutiendo"
+      ],
+      "tr": {
+        "en": "We have been arguing for an hour over something silly.",
+        "es": "Llevamos una hora discutiendo por una tontería. (llevar; discutir)"
+      },
+      "why": {
+        "en": "Each helper verb adds a different shade: llevamos una hora discutiendo.",
+        "es": "Cada verbo auxiliar da un matiz distinto: llevamos una hora discutiendo."
+      }
+    },
+    {
+      "id": "pa-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si no contestan, ___ la reunión ___ cancelada. (dar, nosotros)",
+      "answers": [
+        "daremos",
+        "por"
+      ],
+      "tr": {
+        "en": "If they don't answer, we'll consider the meeting cancelled.",
+        "es": "Si no contestan, daremos la reunión por cancelada. (dar, nosotros)"
+      },
+      "why": {
+        "en": "Dar por + participle: to consider something as such; the participle agrees (daremos por cancelada).",
+        "es": "Dar por + participio: decidir que algo es así; el participio concuerda (daremos por cancelada)."
+      }
+    },
+    {
+      "id": "pa-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llevo un mes sin viendo a mi hermana.",
+      "wrongIndex": 4,
+      "answer": "ver",
+      "explain": {
+        "en": "Llevar + time + sin + infinitive: how long something has not happened (sin ver).",
+        "es": "Llevar + tiempo + sin + infinitivo: cuánto hace que algo no pasa (sin ver)."
+      },
+      "tr": {
+        "en": "I haven't seen my sister for a month.",
+        "es": "Llevo un mes sin ver a mi hermana."
+      }
+    },
+    {
+      "id": "pa-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los niños van aprender a leer.",
+      "wrongIndex": 3,
+      "answer": "aprendiendo",
+      "explain": {
+        "en": "Ir + gerund: a gradual change, from now on (van aprendiendo).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (van aprendiendo)."
+      },
+      "tr": {
+        "en": "The children are gradually learning to read.",
+        "es": "Los niños van aprendiendo a leer."
+      }
+    },
+    {
+      "id": "pa-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Estamos a comer, siéntate con nosotros.",
+      "wrongIndex": 1,
+      "answer": "por",
+      "explain": {
+        "en": "Estar por + infinitive: something is about to happen (estamos por comer).",
+        "es": "Estar por + infinitivo: algo va a pasar muy pronto (estamos por comer)."
+      },
+      "tr": {
+        "en": "We are about to eat, sit down with us.",
+        "es": "Estamos por comer, siéntate con nosotros."
+      }
+    },
+    {
+      "id": "pa-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Doy por perdida el dinero.",
+      "wrongIndex": 2,
+      "answer": "perdido",
+      "explain": {
+        "en": "Dar por + participle: to consider something as such; the participle agrees (el dinero → por perdido).",
+        "es": "Dar por + participio: decidir que algo es así; el participio concuerda (el dinero → por perdido)."
+      },
+      "tr": {
+        "en": "I consider the money lost.",
+        "es": "Doy por perdido el dinero."
+      }
+    },
+    {
+      "id": "pa-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Anda pregunta por ti en todas partes.",
+      "wrongIndex": 1,
+      "answer": "preguntando",
+      "explain": {
+        "en": "Andar + gerund: something done here and there, again and again (anda preguntando).",
+        "es": "Andar + gerundio: algo que se hace aquí y allá, muchas veces (anda preguntando)."
+      },
+      "tr": {
+        "en": "She is going around asking about you everywhere.",
+        "es": "Anda preguntando por ti en todas partes."
+      }
+    },
+    {
+      "id": "pa-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "El equipo viene ganar desde marzo.",
+      "wrongIndex": 3,
+      "answer": "ganando",
+      "explain": {
+        "en": "Venir + gerund: something that started earlier and reaches up to now (viene ganando).",
+        "es": "Venir + gerundio: algo que empezó antes y llega hasta ahora (viene ganando)."
+      },
+      "tr": {
+        "en": "The team has been winning since March.",
+        "es": "El equipo viene ganando desde marzo."
+      }
+    },
+    {
+      "id": "pa-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llegué en pensar que me odiabas.",
+      "wrongIndex": 1,
+      "answer": "a",
+      "explain": {
+        "en": "Llegar a + infinitive: an extreme point that is reached (llegué a pensar).",
+        "es": "Llegar a + infinitivo: un punto extremo al que se llega (llegué a pensar)."
+      },
+      "tr": {
+        "en": "I even came to think that you hated me.",
+        "es": "Llegué a pensar que me odiabas."
+      }
+    },
+    {
+      "id": "pa-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Doy por hecha las compras.",
+      "wrongIndex": 2,
+      "answer": "hechas",
+      "explain": {
+        "en": "Dar por + participle: to consider something as such; the participle agrees (las compras → por hechas).",
+        "es": "Dar por + participio: decidir que algo es así; el participio concuerda (las compras → por hechas)."
+      },
+      "tr": {
+        "en": "I consider the shopping done.",
+        "es": "Doy por hechas las compras."
+      }
+    },
+    {
+      "id": "pa-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis tíos llevas años viviendo en Canadá.",
+      "wrongIndex": 2,
+      "answer": "llevan",
+      "explain": {
+        "en": "Each helper verb adds a different shade: llevan años viviendo.",
+        "es": "Cada verbo auxiliar da un matiz distinto: llevan años viviendo."
+      },
+      "tr": {
+        "en": "My aunt and uncle have been living in Canada for years.",
+        "es": "Mis tíos llevan años viviendo en Canadá."
+      }
+    },
+    {
+      "id": "pa-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "El precio va subir cada semana.",
+      "wrongIndex": 3,
+      "answer": "subiendo",
+      "explain": {
+        "en": "Ir + gerund: a gradual change, from now on (va subiendo).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (va subiendo)."
+      },
+      "tr": {
+        "en": "The price goes up every week.",
+        "es": "El precio va subiendo cada semana."
+      }
+    },
+    {
+      "id": "pa-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llevar",
+        "andar",
+        "ir"
+      ],
+      "es": "Un perro ___ buscando comida por el barrio.",
+      "word": "andar",
+      "answer": "anda",
+      "tr": {
+        "en": "A dog is going around the neighbourhood looking for food.",
+        "es": "Un perro anda buscando comida por el barrio."
+      },
+      "why": {
+        "en": "Andar + gerund: something done here and there, again and again (anda buscando).",
+        "es": "Andar + gerundio: algo que se hace aquí y allá, muchas veces (anda buscando)."
+      }
+    },
+    {
+      "id": "pa-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llevar",
+        "andar",
+        "ir"
+      ],
+      "es": "Mi coche ___ una semana sin funcionar.",
+      "word": "llevar",
+      "answer": "lleva",
+      "tr": {
+        "en": "My car hasn't worked for a week.",
+        "es": "Mi coche lleva una semana sin funcionar."
+      },
+      "why": {
+        "en": "Llevar + time + sin + infinitive: how long something has not happened (lleva una semana sin funcionar).",
+        "es": "Llevar + tiempo + sin + infinitivo: cuánto hace que algo no pasa (lleva una semana sin funcionar)."
+      }
+    },
+    {
+      "id": "pa-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llevar",
+        "andar",
+        "ir"
+      ],
+      "es": "Con el tiempo el dolor ___ desapareciendo.",
+      "word": "ir",
+      "answer": "va",
+      "tr": {
+        "en": "With time the pain gradually disappears.",
+        "es": "Con el tiempo el dolor va desapareciendo."
+      },
+      "why": {
+        "en": "Ir + gerund: a gradual change, from now on (va desapareciendo).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (va desapareciendo)."
+      }
+    },
+    {
+      "id": "pa-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "venir",
+        "estar",
+        "dar"
+      ],
+      "es": "Lo ___ pensando desde ayer.",
+      "word": "venir",
+      "answer": "vengo",
+      "tr": {
+        "en": "I have been thinking about it since yesterday.",
+        "es": "Lo vengo pensando desde ayer."
+      },
+      "why": {
+        "en": "Venir + gerund: something that started earlier and reaches up to now (vengo pensando).",
+        "es": "Venir + gerundio: algo que empezó antes y llega hasta ahora (vengo pensando)."
+      }
+    },
+    {
+      "id": "pa-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "venir",
+        "estar",
+        "dar"
+      ],
+      "es": "Prepara la cámara, el bebé ___ por reír.",
+      "word": "estar",
+      "answer": "está",
+      "tr": {
+        "en": "Get the camera ready, the baby is about to laugh.",
+        "es": "Prepara la cámara, el bebé está por reír."
+      },
+      "why": {
+        "en": "Estar por + infinitive: something is about to happen (está por reír).",
+        "es": "Estar por + infinitivo: algo va a pasar muy pronto (está por reír)."
+      }
+    },
+    {
+      "id": "pa-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "venir",
+        "estar",
+        "dar"
+      ],
+      "es": "Yo ___ por buena tu respuesta.",
+      "word": "dar",
+      "answer": "doy",
+      "tr": {
+        "en": "I accept your answer as correct.",
+        "es": "Yo doy por buena tu respuesta."
+      },
+      "why": {
+        "en": "Dar por + participle: to consider something as such; the participle agrees (doy por buena).",
+        "es": "Dar por + participio: decidir que algo es así; el participio concuerda (doy por buena)."
+      }
+    },
+    {
+      "id": "pa-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "seguir",
+        "dejar"
+      ],
+      "es": "Hizo tanto frío que ___ a dormir con abrigo.",
+      "word": "llegar",
+      "answer": "llegamos",
+      "tr": {
+        "en": "It was so cold that we even slept in our coats.",
+        "es": "Hizo tanto frío que llegamos a dormir con abrigo."
+      },
+      "why": {
+        "en": "Llegar a + infinitive: an extreme point that is reached (llegamos a dormir).",
+        "es": "Llegar a + infinitivo: un punto extremo al que se llega (llegamos a dormir)."
+      }
+    },
+    {
+      "id": "pa-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "seguir",
+        "dejar"
+      ],
+      "es": "El médico me dijo que ___ de comer sal.",
+      "word": "dejar",
+      "answer": "dejara",
+      "tr": {
+        "en": "The doctor told me to stop eating salt.",
+        "es": "El médico me dijo que dejara de comer sal."
+      },
+      "why": {
+        "en": "Each helper verb adds a different shade: dejar de + infinitivo.",
+        "es": "Cada verbo auxiliar da un matiz distinto: dejar de + infinitivo."
+      }
+    },
+    {
+      "id": "pa-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "seguir",
+        "dejar"
+      ],
+      "es": "A pesar del ruido, ellos ___ cantando.",
+      "word": "seguir",
+      "answer": "siguieron",
+      "tr": {
+        "en": "In spite of the noise, they went on singing.",
+        "es": "A pesar del ruido, ellos siguieron cantando."
+      },
+      "why": {
+        "en": "Each helper verb adds a different shade: seguir + gerundio.",
+        "es": "Cada verbo auxiliar da un matiz distinto: seguir + gerundio."
+      }
+    },
+    {
+      "id": "pa-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llevar",
+        "andar",
+        "ir"
+      ],
+      "es": "Mientras cocino, ustedes ___ poniendo la mesa.",
+      "word": "ir",
+      "answer": "vayan",
+      "tr": {
+        "en": "While I cook, you can start setting the table.",
+        "es": "Mientras cocino, ustedes vayan poniendo la mesa."
+      },
+      "why": {
+        "en": "Ir + gerund: a gradual change, from now on (vayan poniendo).",
+        "es": "Ir + gerundio: un cambio poco a poco, desde ahora hacia delante (vayan poniendo)."
+      }
+    },
+    {
+      "id": "pa-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We haven't gone out together for three months.",
+        "es": "Llevamos tres meses sin salir juntos."
+      },
+      "es": "Llevamos tres meses sin salir juntos."
+    },
+    {
+      "id": "pa-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My aunt goes around selling second-hand clothes.",
+        "es": "Mi tía anda vendiendo ropa usada."
+      },
+      "es": "Mi tía anda vendiendo ropa usada."
+    },
+    {
+      "id": "pa-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The first guests are already arriving.",
+        "es": "Ya van llegando los primeros invitados."
+      },
+      "es": "Ya van llegando los primeros invitados.",
+      "accept": [
+        "Los primeros invitados ya van llegando",
+        "Ya los primeros invitados van llegando"
+      ]
+    },
+    {
+      "id": "pa-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Don't give the match up as lost.",
+        "es": "No des por perdido el partido."
+      },
+      "es": "No des por perdido el partido.",
+      "accept": [
+        "No des el partido por perdido"
+      ]
+    },
+    {
+      "id": "pa-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I was about to call you when you arrived.",
+        "es": "Estaba por llamarte cuando llegaste."
+      },
+      "es": "Estaba por llamarte cuando llegaste.",
+      "accept": [
+        "Cuando llegaste estaba por llamarte"
+      ]
+    },
+    {
+      "id": "pa-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I never got to know my grandfather.",
+        "es": "Nunca llegué a conocer a mi abuelo."
+      },
+      "es": "Nunca llegué a conocer a mi abuelo."
+    },
+    {
+      "id": "pa-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Prices have been falling since January.",
+        "es": "Los precios vienen bajando desde enero."
+      },
+      "es": "Los precios vienen bajando desde enero.",
+      "accept": [
+        "Desde enero vienen bajando los precios",
+        "Los precios desde enero vienen bajando"
+      ]
+    },
+    {
+      "id": "pa-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He has been working in the fields all his life.",
+        "es": "Lleva toda la vida trabajando en el campo."
+      },
+      "es": "Lleva toda la vida trabajando en el campo."
+    },
+    {
+      "id": "pa-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are saving a little every month.",
+        "es": "Vamos ahorrando un poco cada mes."
+      },
+      "es": "Vamos ahorrando un poco cada mes.",
+      "accept": [
+        "Cada mes vamos ahorrando un poco",
+        "Vamos ahorrando cada mes un poco"
+      ]
+    },
+    {
+      "id": "pa-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I consider this argument over.",
+        "es": "Doy por terminada esta discusión."
+      },
+      "es": "Doy por terminada esta discusión.",
+      "accept": [
+        "Doy esta discusión por terminada"
+      ]
     }
   ]
 }

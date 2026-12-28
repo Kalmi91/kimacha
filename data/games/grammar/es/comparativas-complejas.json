@@ -1201,6 +1201,903 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "cx-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I thought the hotel was cheap. It is more expensive. (de lo que)",
+        "es": "Pensaba que el hotel era barato. Es más caro."
+      },
+      "answer": "El hotel es más caro de lo que pensaba.",
+      "wordIds": [
+        "214",
+        "11",
+        "136",
+        "135"
+      ],
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que pensaba.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que pensaba."
+      }
+    },
+    {
+      "id": "cx-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I thought the exam was easy. It was harder. (de lo que)",
+        "es": "Creía que el examen era fácil. Fue más difícil."
+      },
+      "answer": "El examen fue más difícil de lo que creía.",
+      "wordIds": [
+        "215",
+        "11",
+        "139",
+        "140"
+      ],
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que creía.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que creía."
+      }
+    },
+    {
+      "id": "cx-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Ana looks young. She is older. (de lo que)",
+        "es": "Ana parece joven. Es mayor."
+      },
+      "answer": "Ana es mayor de lo que parece.",
+      "wordIds": [
+        "237",
+        "288",
+        "613"
+      ],
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que parece.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que parece."
+      }
+    },
+    {
+      "id": "cx-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I need two chairs. There are four. (de las que)",
+        "es": "Necesito dos sillas. Hay cuatro."
+      },
+      "answer": "Hay más sillas de las que necesito.",
+      "wordIds": [
+        "143",
+        "106",
+        "612",
+        "190"
+      ],
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: sillas → de las que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: sillas → de las que."
+      }
+    },
+    {
+      "id": "cx-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "We were expecting ten guests. Twenty came. (de los que)",
+        "es": "Esperábamos diez invitados. Vinieron veinte."
+      },
+      "answer": "Vinieron más invitados de los que esperábamos.",
+      "wordIds": [
+        "150",
+        "109",
+        "1153",
+        "80",
+        "195"
+      ],
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: invitados → de los que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: invitados → de los que."
+      }
+    },
+    {
+      "id": "cx-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I study more. I learn more. (cuanto más)",
+        "es": "Estudio más. Aprendo más."
+      },
+      "answer": "Cuanto más estudio, más aprendo.",
+      "accept": [
+        "Cuanto más estudio más aprendo.",
+        "Entre más estudio, más aprendo."
+      ],
+      "wordIds": [
+        "212",
+        "211",
+        "1328"
+      ],
+      "why": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto más estudio, más aprendo).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto más estudio, más aprendo)."
+      }
+    },
+    {
+      "id": "cx-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "You sleep less. You perform worse. (cuanto menos)",
+        "es": "Duermes menos. Rindes peor."
+      },
+      "answer": "Cuanto menos duermes, peor rindes.",
+      "accept": [
+        "Cuanto menos duermes peor rindes.",
+        "Entre menos duermes, peor rindes."
+      ],
+      "wordIds": [
+        "213",
+        "154",
+        "1841",
+        "188",
+        "1328"
+      ],
+      "why": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto menos duermes, peor rindes).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto menos duermes, peor rindes)."
+      }
+    },
+    {
+      "id": "cx-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I only have ten euros. (no… más que)",
+        "es": "Solo tengo diez euros."
+      },
+      "answer": "No tengo más que diez euros.",
+      "accept": [
+        "Yo no tengo más que diez euros."
+      ],
+      "wordIds": [
+        "141",
+        "16",
+        "109",
+        "4494"
+      ],
+      "why": {
+        "en": "No… más que means \"only\": no tengo más que.",
+        "es": "No… más que quiere decir \"solo\": no tengo más que."
+      }
+    },
+    {
+      "id": "cx-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I only want to sleep. (no… más que)",
+        "es": "Solo quiero dormir."
+      },
+      "answer": "No quiero más que dormir.",
+      "accept": [
+        "Yo no quiero más que dormir."
+      ],
+      "wordIds": [
+        "141",
+        "23",
+        "213"
+      ],
+      "why": {
+        "en": "No… más que means \"only\": no quiero más que.",
+        "es": "No… más que quiere decir \"solo\": no quiero más que."
+      }
+    },
+    {
+      "id": "cx-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My son only eats pasta. (no… más que)",
+        "es": "Mi hijo solo come pasta."
+      },
+      "answer": "Mi hijo no come más que pasta.",
+      "wordIds": [
+        "141",
+        "25"
+      ],
+      "why": {
+        "en": "No… más que means \"only\": no come más que.",
+        "es": "No… más que quiere decir \"solo\": no come más que."
+      }
+    },
+    {
+      "id": "cx-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Gana más ___ mil euros, más ___ su hermano.",
+      "answers": [
+        "de",
+        "que"
+      ],
+      "tr": {
+        "en": "He earns more than a thousand euros, more than his brother.",
+        "es": "Gana más de mil euros, más que su hermano."
+      },
+      "why": {
+        "en": "Before a number or an amount use de, not que: más de mil.",
+        "es": "Delante de un número o una cantidad va de, no que: más de mil."
+      }
+    },
+    {
+      "id": "cx-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La película es peor ___ ___ que me habían dicho.",
+      "answers": [
+        "de",
+        "lo"
+      ],
+      "tr": {
+        "en": "The film is worse than I had been told.",
+        "es": "La película es peor de lo que me habían dicho."
+      },
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que me habían dicho.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que me habían dicho."
+      }
+    },
+    {
+      "id": "cx-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Compró más manzanas de ___ que podía comer y menos pan ___ que necesitaba.",
+      "answers": [
+        "las",
+        "del"
+      ],
+      "tr": {
+        "en": "She bought more apples than she could eat and less bread than she needed.",
+        "es": "Compró más manzanas de las que podía comer y menos pan del que necesitaba."
+      },
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: manzanas → de las que, pan → del que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: manzanas → de las que, pan → del que."
+      }
+    },
+    {
+      "id": "cx-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ más viejo soy, ___ paciencia tengo.",
+      "answers": [
+        "Cuanto",
+        "menos"
+      ],
+      "accept": [
+        [
+          "Entre"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "The older I am, the less patience I have.",
+        "es": "Cuanto más viejo soy, menos paciencia tengo."
+      },
+      "why": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto más viejo, menos paciencia).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto más viejo, menos paciencia)."
+      }
+    },
+    {
+      "id": "cx-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No somos más ___ tres, menos ___ los que esperaba el jefe.",
+      "answers": [
+        "que",
+        "de"
+      ],
+      "tr": {
+        "en": "There are only three of us, fewer than the boss expected.",
+        "es": "No somos más que tres, menos de los que esperaba el jefe."
+      },
+      "why": {
+        "en": "No… más que means \"only\": no somos más que tres.",
+        "es": "No… más que quiere decir \"solo\": no somos más que tres."
+      }
+    },
+    {
+      "id": "cx-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hay menos ___ cien habitantes y más casas ___ las que se usan.",
+      "answers": [
+        "de",
+        "de"
+      ],
+      "tr": {
+        "en": "There are fewer than a hundred inhabitants and more houses than are used.",
+        "es": "Hay menos de cien habitantes y más casas de las que se usan."
+      },
+      "why": {
+        "en": "Before a number or an amount use de, not que: menos de cien.",
+        "es": "Delante de un número o una cantidad va de, no que: menos de cien."
+      }
+    },
+    {
+      "id": "cx-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tiene más paciencia de ___ que parece y más años de ___ que dice.",
+      "answers": [
+        "la",
+        "los"
+      ],
+      "tr": {
+        "en": "He has more patience than it seems and is older than he says.",
+        "es": "Tiene más paciencia de la que parece y más años de los que dice."
+      },
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: paciencia → de la que, años → de los que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: paciencia → de la que, años → de los que."
+      }
+    },
+    {
+      "id": "cx-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuanto ___ salgamos, ___ llegaremos.",
+      "answers": [
+        "antes",
+        "antes"
+      ],
+      "tr": {
+        "en": "The sooner we leave, the sooner we'll arrive.",
+        "es": "Cuanto antes salgamos, antes llegaremos."
+      },
+      "why": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto antes, antes).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto antes, antes)."
+      }
+    },
+    {
+      "id": "cx-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hermana es ___ alta que yo, pero más joven ___ lo que piensas.",
+      "answers": [
+        "más",
+        "de"
+      ],
+      "tr": {
+        "en": "My sister is taller than me, but younger than you think.",
+        "es": "Mi hermana es más alta que yo, pero más joven de lo que piensas."
+      },
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: más alta que yo.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: más alta que yo."
+      }
+    },
+    {
+      "id": "cx-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Gasto más dinero ___ que gano, y no compro más ___ comida.",
+      "answers": [
+        "del",
+        "que"
+      ],
+      "tr": {
+        "en": "I spend more money than I earn, and I only buy food.",
+        "es": "Gasto más dinero del que gano, y no compro más que comida."
+      },
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: dinero → del que gano.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: dinero → del que gano."
+      }
+    },
+    {
+      "id": "cx-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo más que treinta años.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "Before a number or an amount use de, not que: más de treinta.",
+        "es": "Delante de un número o una cantidad va de, no que: más de treinta."
+      },
+      "tr": {
+        "en": "I am over thirty.",
+        "es": "Tengo más de treinta años."
+      }
+    },
+    {
+      "id": "cx-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "El viaje duró más de el que pensábamos.",
+      "wrongIndex": 5,
+      "answer": "lo",
+      "explain": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que pensábamos.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que pensábamos."
+      },
+      "tr": {
+        "en": "The trip lasted longer than we thought.",
+        "es": "El viaje duró más de lo que pensábamos."
+      }
+    },
+    {
+      "id": "cx-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hay más problemas de las que imaginas.",
+      "wrongIndex": 4,
+      "answer": "los",
+      "explain": {
+        "en": "When a noun is compared, the article agrees with it: problemas → de los que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: problemas → de los que."
+      },
+      "tr": {
+        "en": "There are more problems than you imagine.",
+        "es": "Hay más problemas de los que imaginas."
+      }
+    },
+    {
+      "id": "cx-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando más corro, mejor me siento.",
+      "wrongIndex": 0,
+      "answer": "Cuanto",
+      "explain": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto más corro, mejor).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto más corro, mejor)."
+      },
+      "tr": {
+        "en": "The more I run, the better I feel.",
+        "es": "Cuanto más corro, mejor me siento."
+      }
+    },
+    {
+      "id": "cx-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "No bebe más de agua.",
+      "wrongIndex": 3,
+      "answer": "que",
+      "explain": {
+        "en": "No… más que means \"only\": no bebe más que agua.",
+        "es": "No… más que quiere decir \"solo\": no bebe más que agua."
+      },
+      "tr": {
+        "en": "He only drinks water.",
+        "es": "No bebe más que agua."
+      }
+    },
+    {
+      "id": "cx-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es más inteligente que lo que crees.",
+      "wrongIndex": 3,
+      "answer": "de",
+      "explain": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que crees.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que crees."
+      },
+      "tr": {
+        "en": "She is more intelligent than you think.",
+        "es": "Es más inteligente de lo que crees."
+      }
+    },
+    {
+      "id": "cx-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Trajeron menos comida de lo que pedimos.",
+      "wrongIndex": 4,
+      "answer": "la",
+      "explain": {
+        "en": "When a noun is compared, the article agrees with it: comida → de la que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: comida → de la que."
+      },
+      "tr": {
+        "en": "They brought less food than we ordered.",
+        "es": "Trajeron menos comida de la que pedimos."
+      }
+    },
+    {
+      "id": "cx-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Esperamos menos que una hora.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "Before a number or an amount use de, not que: menos de una hora.",
+        "es": "Delante de un número o una cantidad va de, no que: menos de una hora."
+      },
+      "tr": {
+        "en": "We waited less than an hour.",
+        "es": "Esperamos menos de una hora."
+      }
+    },
+    {
+      "id": "cx-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuanto menos comes, más pesas.",
+      "wrongIndex": 3,
+      "answer": "menos",
+      "explain": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto menos comes, menos pesas).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto menos comes, menos pesas)."
+      },
+      "tr": {
+        "en": "The less you eat, the less you weigh.",
+        "es": "Cuanto menos comes, menos pesas."
+      }
+    },
+    {
+      "id": "cx-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi casa es más pequeña de la tuya.",
+      "wrongIndex": 5,
+      "answer": "que",
+      "explain": {
+        "en": "To compare two people or things you use que: más pequeña que la tuya.",
+        "es": "Para comparar dos personas o cosas se usa que: más pequeña que la tuya."
+      },
+      "tr": {
+        "en": "My house is smaller than yours.",
+        "es": "Mi casa es más pequeña que la tuya."
+      }
+    },
+    {
+      "id": "cx-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "de",
+        "de lo que"
+      ],
+      "es": "La reunión duró más ___ tres horas.",
+      "word": "de",
+      "answer": "de",
+      "tr": {
+        "en": "The meeting lasted more than three hours.",
+        "es": "La reunión duró más de tres horas."
+      },
+      "why": {
+        "en": "Before a number or an amount use de, not que: más de tres horas.",
+        "es": "Delante de un número o una cantidad va de, no que: más de tres horas."
+      }
+    },
+    {
+      "id": "cx-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "de",
+        "de lo que"
+      ],
+      "es": "Cocinas mejor ___ dices.",
+      "word": "de lo que",
+      "answer": "de lo que",
+      "tr": {
+        "en": "You cook better than you say.",
+        "es": "Cocinas mejor de lo que dices."
+      },
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que dices.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que dices."
+      }
+    },
+    {
+      "id": "cx-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "de",
+        "de lo que"
+      ],
+      "es": "El tren es más cómodo ___ el autobús.",
+      "word": "que",
+      "answer": "que",
+      "tr": {
+        "en": "The train is more comfortable than the bus.",
+        "es": "El tren es más cómodo que el autobús."
+      },
+      "why": {
+        "en": "To compare two people or things you use que: más cómodo que el autobús.",
+        "es": "Para comparar dos personas o cosas se usa que: más cómodo que el autobús."
+      }
+    },
+    {
+      "id": "cx-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "del que",
+        "de la que",
+        "de los que"
+      ],
+      "es": "Tenía más enemigos ___ suponía.",
+      "word": "de los que",
+      "answer": "de los que",
+      "tr": {
+        "en": "He had more enemies than he supposed.",
+        "es": "Tenía más enemigos de los que suponía."
+      },
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: enemigos → de los que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: enemigos → de los que."
+      }
+    },
+    {
+      "id": "cx-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "del que",
+        "de la que",
+        "de los que"
+      ],
+      "es": "Tardé más tiempo ___ quería.",
+      "word": "del que",
+      "answer": "del que",
+      "tr": {
+        "en": "I took more time than I wanted.",
+        "es": "Tardé más tiempo del que quería."
+      },
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: tiempo → del que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: tiempo → del que."
+      }
+    },
+    {
+      "id": "cx-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "del que",
+        "de la que",
+        "de los que"
+      ],
+      "es": "Hay más basura ___ cabe aquí.",
+      "word": "de la que",
+      "answer": "de la que",
+      "tr": {
+        "en": "There is more rubbish than fits here.",
+        "es": "Hay más basura de la que cabe aquí."
+      },
+      "why": {
+        "en": "When a noun is compared, the article agrees with it: basura → de la que.",
+        "es": "Si se compara un sustantivo, el artículo concuerda con él: basura → de la que."
+      }
+    },
+    {
+      "id": "cx-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cuanto",
+        "más",
+        "menos"
+      ],
+      "es": "___ más lo pienso, menos me gusta.",
+      "word": "cuanto",
+      "answer": "Cuanto",
+      "tr": {
+        "en": "The more I think about it, the less I like it.",
+        "es": "Cuanto más lo pienso, menos me gusta."
+      },
+      "why": {
+        "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto más lo pienso, menos me gusta).",
+        "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto más lo pienso, menos me gusta)."
+      }
+    },
+    {
+      "id": "cx-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "de",
+        "de lo que"
+      ],
+      "es": "No hay más ___ una salida.",
+      "word": "que",
+      "answer": "que",
+      "tr": {
+        "en": "There is only one way out.",
+        "es": "No hay más que una salida."
+      },
+      "why": {
+        "en": "No… más que means \"only\": no hay más que una.",
+        "es": "No… más que quiere decir \"solo\": no hay más que una."
+      }
+    },
+    {
+      "id": "cx-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "de",
+        "de lo que"
+      ],
+      "es": "Llegaron antes ___ habían prometido.",
+      "word": "de lo que",
+      "answer": "de lo que",
+      "tr": {
+        "en": "They arrived earlier than they had promised.",
+        "es": "Llegaron antes de lo que habían prometido."
+      },
+      "why": {
+        "en": "When you compare with a whole idea, use de lo que + verb: de lo que habían prometido.",
+        "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que habían prometido."
+      }
+    },
+    {
+      "id": "cx-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "de",
+        "de lo que"
+      ],
+      "es": "Menos ___ la mitad votó ese día.",
+      "word": "de",
+      "answer": "de",
+      "tr": {
+        "en": "Less than half voted that day.",
+        "es": "Menos de la mitad votó ese día."
+      },
+      "why": {
+        "en": "Before a number or an amount use de, not que: menos de la mitad.",
+        "es": "Delante de un número o una cantidad va de, no que: menos de la mitad."
+      }
+    },
+    {
+      "id": "cx-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is later than I thought.",
+        "es": "Es más tarde de lo que creía."
+      },
+      "es": "Es más tarde de lo que creía."
+    },
+    {
+      "id": "cx-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The bigger, the better.",
+        "es": "Cuanto más grande, mejor."
+      },
+      "es": "Cuanto más grande, mejor."
+    },
+    {
+      "id": "cx-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I read more books than I buy.",
+        "es": "Leo más libros de los que compro."
+      },
+      "es": "Leo más libros de los que compro."
+    },
+    {
+      "id": "cx-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He has only one brother.",
+        "es": "No tiene más que un hermano."
+      },
+      "es": "No tiene más que un hermano."
+    },
+    {
+      "id": "cx-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She weighs less than fifty kilos.",
+        "es": "Pesa menos de cincuenta kilos."
+      },
+      "es": "Pesa menos de cincuenta kilos."
+    },
+    {
+      "id": "cx-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The water was colder than normal.",
+        "es": "El agua estaba más fría de lo normal."
+      },
+      "es": "El agua estaba más fría de lo normal."
+    },
+    {
+      "id": "cx-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The less you talk, the fewer mistakes you'll make.",
+        "es": "Cuanto menos hables, menos te equivocarás."
+      },
+      "es": "Cuanto menos hables, menos te equivocarás."
+    },
+    {
+      "id": "cx-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I drank more coffee than I should have.",
+        "es": "Bebí más café del que debía."
+      },
+      "es": "Bebí más café del que debía."
+    },
+    {
+      "id": "cx-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He lives better than he lets on.",
+        "es": "Vive mejor de lo que cuenta."
+      },
+      "es": "Vive mejor de lo que cuenta."
+    },
+    {
+      "id": "cx-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother is over ninety.",
+        "es": "Mi abuela tiene más de noventa años."
+      },
+      "es": "Mi abuela tiene más de noventa años."
     }
   ]
 }

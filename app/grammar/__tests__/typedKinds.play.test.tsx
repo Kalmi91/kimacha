@@ -29,7 +29,8 @@ jest.mock('@/components/FeedbackModal', () => {
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database.web';
-import { type GrammarItem } from '@/lib/games/content';
+import { type GrammarItem, type GrammarKind } from '@/lib/games/content';
+import { kindRoundSize } from '@/lib/grammar/kindRounds';
 import { GRAMMAR_PROGRESS_KEY, lessonFor } from '@/lib/grammar/syllabus';
 import { KIND_ORDER } from '@/lib/grammar/useGrammarTopic';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
@@ -62,6 +63,12 @@ async function open(topic: string, kind: string) {
   await flush(2);
 }
 
+// a pool over 7 is played in parts: "(6 / 11)", a smaller one whole: "(5)"
+const countLabel = (kind: GrammarKind, pool: number) => {
+  const size = kindRoundSize(kind, pool, 'es');
+  return new RegExp(size < pool ? `[(]${size} / ${pool}[)]$` : `[(]${pool}[)]$`);
+};
+
 describe.each(['sustantivo-numero', 'adjetivo-concordancia'])('typed kinds on %s', (topic) => {
   it('has a button per new kind with its count, in KIND_ORDER, and `write` stays last', async () => {
     await resetState(topic);
@@ -70,7 +77,7 @@ describe.each(['sustantivo-numero', 'adjetivo-concordancia'])('typed kinds on %s
     const ids = screen.getAllByTestId(/^grammar-start-/).map((n) => n.props.testID as string);
     for (const k of NEW_KINDS) {
       expect(ids).toContain(`grammar-start-${k}`);
-      expect(screen.getByTestId(`grammar-start-${k}`)).toHaveTextContent(new RegExp(`[(]${itemsOf(topic, k).length}[)]$`));
+      expect(screen.getByTestId(`grammar-start-${k}`)).toHaveTextContent(countLabel(k, itemsOf(topic, k).length));
     }
     const order = ids.map((id) => id.replace('grammar-start-', '')).filter((k) => KIND_ORDER.includes(k as never));
     expect(order).toEqual(KIND_ORDER.filter((k) => order.includes(k)));

@@ -310,6 +310,92 @@
     "en": "Many Spanish verbs come with a fixed little word, a preposition, and the verb decides it, not the noun. The pairs are not all alike: one verb wants one preposition, another wants a different one, and your own language does not help you guess which. After the preposition the verb behaves like a noun, so its basic form is used. It is best to learn the verb together with its preposition, as a single unit.",
     "es": "Muchos verbos llevan una palabra pequeña y fija, una preposición, y la decide el verbo, no el sustantivo. Los pares no son todos iguales: un verbo pide una preposición, otro pide otra, y tu propio idioma no ayuda a adivinar cuál. Después de la preposición el verbo se comporta como un sustantivo, por eso va en infinitivo. Lo mejor es aprender el verbo junto con su preposición, como una sola unidad."
   },
+  "glossary": [
+    {
+      "word": "consiste",
+      "gloss": {
+        "en": "consists",
+        "es": "está formado por algo"
+      }
+    },
+    {
+      "word": "cocinero",
+      "gloss": {
+        "en": "cook",
+        "es": "persona que cocina en un restaurante"
+      }
+    },
+    {
+      "word": "ríen",
+      "gloss": {
+        "en": "they laugh",
+        "es": "ellos, del verbo reír"
+      }
+    },
+    {
+      "word": "participar",
+      "gloss": {
+        "en": "to take part",
+        "es": "tomar parte en algo"
+      }
+    },
+    {
+      "word": "discute",
+      "gloss": {
+        "en": "argues",
+        "es": "habla enfadado con otra persona"
+      }
+    },
+    {
+      "word": "turistas",
+      "gloss": {
+        "en": "tourists",
+        "es": "personas que viajan por placer"
+      }
+    },
+    {
+      "word": "rieron",
+      "gloss": {
+        "en": "they laughed",
+        "es": "ellos, del verbo reír, en el pasado"
+      }
+    },
+    {
+      "word": "éxito",
+      "gloss": {
+        "en": "success",
+        "es": "buen resultado"
+      }
+    },
+    {
+      "word": "alumna",
+      "gloss": {
+        "en": "student (girl)",
+        "es": "chica que estudia en una clase"
+      }
+    },
+    {
+      "word": "alumnas",
+      "gloss": {
+        "en": "students (girls)",
+        "es": "chicas que estudian en una clase"
+      }
+    },
+    {
+      "word": "confían",
+      "gloss": {
+        "en": "they trust",
+        "es": "ellos, del verbo confiar"
+      }
+    },
+    {
+      "word": "dedicarme",
+      "gloss": {
+        "en": "to devote myself",
+        "es": "dedicar + me"
+      }
+    }
+  ],
   "items": [
     {
       "id": "vp-01",
@@ -1137,6 +1223,912 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "vp-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I always think about my sister.",
+        "es": "Siempre pienso en mi hermana."
+      },
+      "answer": "Siempre pienso en ella.",
+      "accept": [
+        "Pienso siempre en ella.",
+        "Yo siempre pienso en ella."
+      ],
+      "wordIds": [
+        "102",
+        "214",
+        "13"
+      ],
+      "why": {
+        "en": "After a preposition use mí, ti, él, ella…, and con + yo is conmigo: pensar en ella.",
+        "es": "Después de una preposición van mí, ti, él, ella…, y con + yo es conmigo: pensar en ella."
+      }
+    },
+    {
+      "id": "vp-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I trust my friends.",
+        "es": "Confío en mis amigos."
+      },
+      "answer": "Confío en ellos.",
+      "accept": [
+        "Yo confío en ellos."
+      ],
+      "wordIds": [
+        "40",
+        "36"
+      ],
+      "why": {
+        "en": "After a preposition use mí, ti, él, ella…, and con + yo is conmigo: confiar en ellos.",
+        "es": "Después de una preposición van mí, ti, él, ella…, y con + yo es conmigo: confiar en ellos."
+      }
+    },
+    {
+      "id": "vp-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "Luis fell in love with Marta.",
+        "es": "Luis se enamoró de Marta."
+      },
+      "answer": "Luis se enamoró de ella.",
+      "accept": [
+        "Él se enamoró de ella."
+      ],
+      "wordIds": [
+        "815",
+        "13"
+      ],
+      "why": {
+        "en": "After a preposition use mí, ti, él, ella…, and con + yo is conmigo: enamorarse de ella.",
+        "es": "Después de una preposición van mí, ti, él, ella…, y con + yo es conmigo: enamorarse de ella."
+      }
+    },
+    {
+      "id": "vp-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "My sister dreamed about her grandfather.",
+        "es": "Mi hermana soñó con su abuelo."
+      },
+      "answer": "Mi hermana soñó con él.",
+      "wordIds": [
+        "1241",
+        "12"
+      ],
+      "why": {
+        "en": "After a preposition use mí, ti, él, ella…, and con + yo is conmigo: soñar con él.",
+        "es": "Después de una preposición van mí, ti, él, ella…, y con + yo es conmigo: soñar con él."
+      }
+    },
+    {
+      "id": "vp-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "The result depends on the doctors.",
+        "es": "El resultado depende de los médicos."
+      },
+      "answer": "El resultado depende de ellos.",
+      "wordIds": [
+        "343",
+        "244",
+        "36"
+      ],
+      "why": {
+        "en": "After a preposition use mí, ti, él, ella…, and con + yo is conmigo: depender de ellos.",
+        "es": "Después de una preposición van mí, ti, él, ella…, y con + yo es conmigo: depender de ellos."
+      }
+    },
+    {
+      "id": "vp-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I remember their name.",
+        "es": "Me acuerdo de su nombre."
+      },
+      "answer": "No me acuerdo de su nombre.",
+      "accept": [
+        "Yo no me acuerdo de su nombre."
+      ],
+      "wordIds": [
+        "818",
+        "1831"
+      ],
+      "why": {
+        "en": "Acordarse always takes the preposition de: learn them together.",
+        "es": "Acordarse lleva siempre la preposición de: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My parents insist on paying.",
+        "es": "Mis padres insisten en pagar."
+      },
+      "answer": "Mis padres no insisten en pagar.",
+      "wordIds": [
+        "39",
+        "816",
+        "205"
+      ],
+      "why": {
+        "en": "Insistir always takes the preposition en: learn them together.",
+        "es": "Insistir lleva siempre la preposición en: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My cousin works in fashion.",
+        "es": "Mi prima se dedica a la moda."
+      },
+      "answer": "Mi prima no se dedica a la moda.",
+      "wordIds": [
+        "1200"
+      ],
+      "why": {
+        "en": "Dedicarse always takes the preposition a: learn them together.",
+        "es": "Dedicarse lleva siempre la preposición a: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The child looks like his father.",
+        "es": "El niño se parece a su padre."
+      },
+      "answer": "Los niños se parecen a su padre.",
+      "accept": [
+        "Los niños se parecen a sus padres."
+      ],
+      "wordIds": [
+        "237",
+        "45"
+      ],
+      "why": {
+        "en": "Parecerse always takes the preposition a: learn them together.",
+        "es": "Parecerse lleva siempre la preposición a: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The student starts to read.",
+        "es": "La alumna empieza a leer."
+      },
+      "answer": "Las alumnas empiezan a leer.",
+      "wordIds": [
+        "218",
+        "145"
+      ],
+      "why": {
+        "en": "Empezar always takes the preposition a: learn them together.",
+        "es": "Empezar lleva siempre la preposición a: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me casé ___ Ana porque me enamoré ___ ella en un viaje.",
+      "answers": [
+        "con",
+        "de"
+      ],
+      "tr": {
+        "en": "I married Ana because I fell in love with her on a trip.",
+        "es": "Me casé con Ana porque me enamoré de ella en un viaje."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: casarse con, enamorarse de.",
+        "es": "Cada verbo pide su preposición: casarse con, enamorarse de."
+      }
+    },
+    {
+      "id": "vp-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Soñé ___ mi abuela y pienso ___ ella todo el día.",
+      "answers": [
+        "con",
+        "en"
+      ],
+      "tr": {
+        "en": "I dreamed about my grandmother and I think about her all day.",
+        "es": "Soñé con mi abuela y pienso en ella todo el día."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: soñar con, pensar en.",
+        "es": "Cada verbo pide su preposición: soñar con, pensar en."
+      }
+    },
+    {
+      "id": "vp-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No te olvides ___ llamar y acuérdate ___ comprar pan.",
+      "answers": [
+        "de",
+        "de"
+      ],
+      "tr": {
+        "en": "Don't forget to call and remember to buy bread.",
+        "es": "No te olvides de llamar y acuérdate de comprar pan."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: olvidarse de, acordarse de.",
+        "es": "Cada verbo pide su preposición: olvidarse de, acordarse de."
+      }
+    },
+    {
+      "id": "vp-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El precio depende ___ la hora y consiste ___ dos partes.",
+      "answers": [
+        "de",
+        "en"
+      ],
+      "tr": {
+        "en": "The price depends on the time and consists of two parts.",
+        "es": "El precio depende de la hora y consiste en dos partes."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: depender de, consistir en.",
+        "es": "Cada verbo pide su preposición: depender de, consistir en."
+      }
+    },
+    {
+      "id": "vp-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Nos quejamos ___ la comida y hablamos ___ el cocinero.",
+      "answers": [
+        "de",
+        "con"
+      ],
+      "tr": {
+        "en": "We complained about the food and talked to the cook.",
+        "es": "Nos quejamos de la comida y hablamos con el cocinero."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: quejarse de, hablar con.",
+        "es": "Cada verbo pide su preposición: quejarse de, hablar con."
+      }
+    },
+    {
+      "id": "vp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hijo aprende ___ nadar, pero tiene miedo ___ caerse al agua.",
+      "answers": [
+        "a",
+        "de"
+      ],
+      "accept": [
+        [],
+        [
+          "a"
+        ]
+      ],
+      "tr": {
+        "en": "My son is learning to swim, but he is afraid of falling into the water.",
+        "es": "Mi hijo aprende a nadar, pero tiene miedo de caerse al agua."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: aprender a, tener miedo de.",
+        "es": "Cada verbo pide su preposición: aprender a, tener miedo de."
+      }
+    },
+    {
+      "id": "vp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ qué se ríen ustedes y ___ quién están pensando?",
+      "answers": [
+        "De",
+        "en"
+      ],
+      "tr": {
+        "en": "What are you laughing at and who are you thinking about?",
+        "es": "¿De qué se ríen ustedes y en quién están pensando?"
+      },
+      "why": {
+        "en": "In a question the preposition goes before the question word: ¿de qué?, ¿en quién?.",
+        "es": "En la pregunta, la preposición va delante de la palabra interrogativa: ¿de qué?, ¿en quién?."
+      }
+    },
+    {
+      "id": "vp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Se despidió ___ nosotros y se subió ___ un taxi.",
+      "answers": [
+        "de",
+        "a"
+      ],
+      "tr": {
+        "en": "She said goodbye to us and got into a taxi.",
+        "es": "Se despidió de nosotros y se subió a un taxi."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: despedirse de, subirse a.",
+        "es": "Cada verbo pide su preposición: despedirse de, subirse a."
+      }
+    },
+    {
+      "id": "vp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi jefa insiste ___ vernos hoy, así que cuento ___ tu ayuda.",
+      "answers": [
+        "en",
+        "con"
+      ],
+      "tr": {
+        "en": "My boss insists on seeing us today, so I am counting on your help.",
+        "es": "Mi jefa insiste en vernos hoy, así que cuento con tu ayuda."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: insistir en, contar con.",
+        "es": "Cada verbo pide su preposición: insistir en, contar con."
+      }
+    },
+    {
+      "id": "vp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero dedicarme ___ la música y participar ___ conciertos.",
+      "answers": [
+        "a",
+        "en"
+      ],
+      "tr": {
+        "en": "I want to devote myself to music and take part in concerts.",
+        "es": "Quiero dedicarme a la música y participar en conciertos."
+      },
+      "why": {
+        "en": "Each verb asks for its own preposition: dedicarse a, participar en.",
+        "es": "Cada verbo pide su preposición: dedicarse a, participar en."
+      }
+    },
+    {
+      "id": "vp-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Siempre pienso de mis hijos.",
+      "wrongIndex": 2,
+      "answer": "en",
+      "explain": {
+        "en": "Pensar always takes the preposition en: learn them together.",
+        "es": "Pensar lleva siempre la preposición en: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "I always think about my children.",
+        "es": "Siempre pienso en mis hijos."
+      }
+    },
+    {
+      "id": "vp-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Anoche soñé de un perro enorme.",
+      "wrongIndex": 2,
+      "answer": "con",
+      "explain": {
+        "en": "Soñar always takes the preposition con: learn them together.",
+        "es": "Soñar lleva siempre la preposición con: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "Last night I dreamed about a huge dog.",
+        "es": "Anoche soñé con un perro enorme."
+      }
+    },
+    {
+      "id": "vp-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Todo depende en tu respuesta.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "Depender always takes the preposition de: learn them together.",
+        "es": "Depender lleva siempre la preposición de: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "Everything depends on your answer.",
+        "es": "Todo depende de tu respuesta."
+      }
+    },
+    {
+      "id": "vp-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi prima se casó a un médico.",
+      "wrongIndex": 4,
+      "answer": "con",
+      "explain": {
+        "en": "Casarse always takes the preposition con: learn them together.",
+        "es": "Casarse lleva siempre la preposición con: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "My cousin married a doctor.",
+        "es": "Mi prima se casó con un médico."
+      }
+    },
+    {
+      "id": "vp-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "No confío de ese hombre.",
+      "wrongIndex": 2,
+      "answer": "en",
+      "explain": {
+        "en": "Confiar always takes the preposition en: learn them together.",
+        "es": "Confiar lleva siempre la preposición en: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "I don't trust that man.",
+        "es": "No confío en ese hombre."
+      }
+    },
+    {
+      "id": "vp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ella se parece de su madre.",
+      "wrongIndex": 3,
+      "answer": "a",
+      "explain": {
+        "en": "Parecerse always takes the preposition a: learn them together.",
+        "es": "Parecerse lleva siempre la preposición a: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "She looks like her mother.",
+        "es": "Ella se parece a su madre."
+      }
+    },
+    {
+      "id": "vp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me alegro con verte otra vez.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "Alegrarse always takes the preposition de: learn them together.",
+        "es": "Alegrarse lleva siempre la preposición de: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "I'm glad to see you again.",
+        "es": "Me alegro de verte otra vez."
+      }
+    },
+    {
+      "id": "vp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los vecinos se quejan a ruido.",
+      "wrongIndex": 4,
+      "answer": "del",
+      "explain": {
+        "en": "Quejarse always takes the preposition de: learn them together.",
+        "es": "Quejarse lleva siempre la preposición de: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "The neighbours complain about the noise.",
+        "es": "Los vecinos se quejan del ruido."
+      }
+    },
+    {
+      "id": "vp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Me ayudas de llevar las maletas?",
+      "wrongIndex": 2,
+      "answer": "a",
+      "explain": {
+        "en": "Ayudar always takes the preposition a: learn them together.",
+        "es": "Ayudar lleva siempre la preposición a: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "Will you help me carry the suitcases?",
+        "es": "¿Me ayudas a llevar las maletas?"
+      }
+    },
+    {
+      "id": "vp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Todavía no me acostumbro de este clima.",
+      "wrongIndex": 4,
+      "answer": "a",
+      "explain": {
+        "en": "Acostumbrarse always takes the preposition a: learn them together.",
+        "es": "Acostumbrarse lleva siempre la preposición a: hay que aprenderlos juntos."
+      },
+      "tr": {
+        "en": "I still can't get used to this climate.",
+        "es": "Todavía no me acostumbro a este clima."
+      }
+    },
+    {
+      "id": "vp-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Mis abuelos se acuerdan ___ la guerra.",
+      "word": "de",
+      "answer": "de",
+      "tr": {
+        "en": "My grandparents remember the war.",
+        "es": "Mis abuelos se acuerdan de la guerra."
+      },
+      "why": {
+        "en": "Acordarse always takes the preposition de: learn them together.",
+        "es": "Acordarse lleva siempre la preposición de: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Tardé una hora ___ llegar al centro.",
+      "word": "en",
+      "answer": "en",
+      "tr": {
+        "en": "It took me an hour to get to the centre.",
+        "es": "Tardé una hora en llegar al centro."
+      },
+      "why": {
+        "en": "Tardar always takes the preposition en: learn them together.",
+        "es": "Tardar lleva siempre la preposición en: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Quedé ___ mis amigas a las ocho.",
+      "word": "con",
+      "answer": "con",
+      "tr": {
+        "en": "I arranged to meet my friends at eight.",
+        "es": "Quedé con mis amigas a las ocho."
+      },
+      "why": {
+        "en": "Quedar always takes the preposition con: learn them together.",
+        "es": "Quedar lleva siempre la preposición con: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Mi tío me enseñó ___ conducir.",
+      "word": "a",
+      "answer": "a",
+      "tr": {
+        "en": "My uncle taught me to drive.",
+        "es": "Mi tío me enseñó a conducir."
+      },
+      "why": {
+        "en": "Enseñar always takes the preposition a: learn them together.",
+        "es": "Enseñar lleva siempre la preposición a: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Estoy cansado ___ esperar el autobús.",
+      "word": "de",
+      "answer": "de",
+      "tr": {
+        "en": "I am tired of waiting for the bus.",
+        "es": "Estoy cansado de esperar el autobús."
+      },
+      "why": {
+        "en": "Estar cansado always takes the preposition de: learn them together.",
+        "es": "Estar cansado lleva siempre la preposición de: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Mi hermano siempre discute ___ mi padre.",
+      "word": "con",
+      "answer": "con",
+      "tr": {
+        "en": "My brother always argues with my father.",
+        "es": "Mi hermano siempre discute con mi padre."
+      },
+      "why": {
+        "en": "Discutir always takes the preposition con: learn them together.",
+        "es": "Discutir lleva siempre la preposición con: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "soñar",
+        "confiar",
+        "tratar"
+      ],
+      "es": "De niño yo ___ con ser médico.",
+      "word": "soñar",
+      "answer": "soñaba",
+      "tr": {
+        "en": "As a child I dreamed of being a doctor.",
+        "es": "De niño yo soñaba con ser médico."
+      },
+      "why": {
+        "en": "Soñar always takes the preposition con: learn them together.",
+        "es": "Soñar lleva siempre la preposición con: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "soñar",
+        "confiar",
+        "tratar"
+      ],
+      "es": "La película ___ de una familia mexicana.",
+      "word": "tratar",
+      "answer": "trata",
+      "tr": {
+        "en": "The film is about a Mexican family.",
+        "es": "La película trata de una familia mexicana."
+      },
+      "why": {
+        "en": "Tratar always takes the preposition de: learn them together.",
+        "es": "Tratar lleva siempre la preposición de: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "soñar",
+        "confiar",
+        "tratar"
+      ],
+      "es": "Mis padres ___ en mí.",
+      "word": "confiar",
+      "answer": "confían",
+      "tr": {
+        "en": "My parents trust me.",
+        "es": "Mis padres confían en mí."
+      },
+      "why": {
+        "en": "Confiar always takes the preposition en: learn them together.",
+        "es": "Confiar lleva siempre la preposición en: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "Los turistas se acercaron ___ la torre.",
+      "word": "a",
+      "answer": "a",
+      "tr": {
+        "en": "The tourists walked up to the tower.",
+        "es": "Los turistas se acercaron a la torre."
+      },
+      "why": {
+        "en": "Acercarse always takes the preposition a: learn them together.",
+        "es": "Acercarse lleva siempre la preposición a: hay que aprenderlos juntos."
+      }
+    },
+    {
+      "id": "vp-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't remember the address.",
+        "es": "No me acuerdo de la dirección."
+      },
+      "es": "No me acuerdo de la dirección."
+    },
+    {
+      "id": "vp-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Who did your sister marry?",
+        "es": "¿Con quién se casó tu hermana?"
+      },
+      "es": "¿Con quién se casó tu hermana?",
+      "accept": [
+        "¿Tu hermana con quién se casó?"
+      ]
+    },
+    {
+      "id": "vp-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My neighbours always talk about money.",
+        "es": "Mis vecinos hablan siempre de dinero."
+      },
+      "es": "Mis vecinos hablan siempre de dinero.",
+      "accept": [
+        "Mis vecinos siempre hablan de dinero"
+      ]
+    },
+    {
+      "id": "vp-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother believes in luck.",
+        "es": "Mi abuela cree en la suerte."
+      },
+      "es": "Mi abuela cree en la suerte."
+    },
+    {
+      "id": "vp-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They laughed at my new hat.",
+        "es": "Se rieron de mi sombrero nuevo."
+      },
+      "es": "Se rieron de mi sombrero nuevo."
+    },
+    {
+      "id": "vp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Success depends on all of us.",
+        "es": "El éxito depende de todos nosotros."
+      },
+      "es": "El éxito depende de todos nosotros."
+    },
+    {
+      "id": "vp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What are you thinking about now?",
+        "es": "¿En qué estás pensando ahora?"
+      },
+      "es": "¿En qué estás pensando ahora?",
+      "accept": [
+        "¿Ahora en qué estás pensando?"
+      ]
+    },
+    {
+      "id": "vp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are going to invite your parents to dinner.",
+        "es": "Vamos a invitar a tus padres a cenar."
+      },
+      "es": "Vamos a invitar a tus padres a cenar."
+    },
+    {
+      "id": "vp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I try to learn ten words every day.",
+        "es": "Trato de aprender diez palabras cada día."
+      },
+      "es": "Trato de aprender diez palabras cada día.",
+      "accept": [
+        "Cada día trato de aprender diez palabras"
+      ]
+    },
+    {
+      "id": "vp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This dish consists of rice and fish.",
+        "es": "Este plato consiste en arroz y pescado."
+      },
+      "es": "Este plato consiste en arroz y pescado.",
+      "accept": [
+        "Este plato consiste en pescado y arroz"
+      ]
     }
   ]
 }

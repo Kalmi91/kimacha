@@ -1473,6 +1473,940 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "fcp-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "I will finish the report tomorrow. (Now: will have finished)",
+        "es": "Terminaré el informe mañana."
+      },
+      "answer": "Habré terminado el informe mañana.",
+      "accept": [
+        "Mañana habré terminado el informe.",
+        "Yo habré terminado el informe mañana."
+      ],
+      "wordIds": [
+        "219",
+        "1214",
+        "173",
+        "105"
+      ],
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: terminaré → habré terminado.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: terminaré → habré terminado."
+      }
+    },
+    {
+      "id": "fcp-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "The guests will leave before twelve. (Now: will have left)",
+        "es": "Los invitados se irán antes de las doce."
+      },
+      "answer": "Los invitados se habrán ido antes de las doce.",
+      "wordIds": [
+        "1153",
+        "33",
+        "171",
+        "862",
+        "105"
+      ],
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: se irán → se habrán ido.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: se irán → se habrán ido."
+      }
+    },
+    {
+      "id": "fcp-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "You will write three books in ten years. (Now: will have written)",
+        "es": "Escribirás tres libros en diez años."
+      },
+      "answer": "Habrás escrito tres libros en diez años.",
+      "accept": [
+        "Tú habrás escrito tres libros en diez años.",
+        "En diez años habrás escrito tres libros."
+      ],
+      "wordIds": [
+        "146",
+        "107",
+        "124",
+        "109",
+        "111"
+      ],
+      "why": {
+        "en": "The participle is irregular: escribir → escrito.",
+        "es": "El participio es irregular: escribir → escrito."
+      }
+    },
+    {
+      "id": "fcp-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "We will solve the problem by Monday. (Now: will have solved)",
+        "es": "Resolveremos el problema para el lunes."
+      },
+      "answer": "Habremos resuelto el problema para el lunes.",
+      "accept": [
+        "Nosotros habremos resuelto el problema para el lunes.",
+        "Para el lunes habremos resuelto el problema."
+      ],
+      "wordIds": [
+        "481",
+        "105"
+      ],
+      "why": {
+        "en": "The participle is irregular: resolver → resuelto.",
+        "es": "El participio es irregular: resolver → resuelto."
+      }
+    },
+    {
+      "id": "fcp-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "The snow will disappear in April. (Now: will have disappeared)",
+        "es": "La nieve desaparecerá en abril."
+      },
+      "answer": "La nieve habrá desaparecido en abril.",
+      "accept": [
+        "En abril habrá desaparecido la nieve.",
+        "En abril la nieve habrá desaparecido."
+      ],
+      "wordIds": [
+        "1028",
+        "1201",
+        "105"
+      ],
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: desaparecerá → habrá desaparecido.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: desaparecerá → habrá desaparecido."
+      }
+    },
+    {
+      "id": "fcp-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "I would buy that house. (Now: would have bought)",
+        "es": "Yo compraría esa casa."
+      },
+      "answer": "Yo habría comprado esa casa.",
+      "accept": [
+        "Habría comprado esa casa.",
+        "Yo hubiera comprado esa casa."
+      ],
+      "wordIds": [
+        "1",
+        "144",
+        "1194",
+        "105"
+      ],
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: compraría → habría comprado.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: compraría → habría comprado."
+      }
+    },
+    {
+      "id": "fcp-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "My parents would never say that. (Now: would have said)",
+        "es": "Mis padres nunca dirían eso."
+      },
+      "answer": "Mis padres nunca habrían dicho eso.",
+      "accept": [
+        "Mis padres nunca hubieran dicho eso."
+      ],
+      "wordIds": [
+        "39",
+        "103",
+        "79",
+        "158",
+        "105"
+      ],
+      "why": {
+        "en": "The participle is irregular: decir → dicho.",
+        "es": "El participio es irregular: decir → dicho."
+      }
+    },
+    {
+      "id": "fcp-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "What would you do in my place? (Now: would have done)",
+        "es": "¿Qué harías en mi lugar?"
+      },
+      "answer": "¿Qué habrías hecho en mi lugar?",
+      "accept": [
+        "¿Qué hubieras hecho en mi lugar?",
+        "¿Tú qué habrías hecho en mi lugar?"
+      ],
+      "wordIds": [
+        "92",
+        "76",
+        "105"
+      ],
+      "why": {
+        "en": "The participle is irregular: hacer → hecho.",
+        "es": "El participio es irregular: hacer → hecho."
+      }
+    },
+    {
+      "id": "fcp-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "We would like to see you. (Now: would have liked)",
+        "es": "Nos gustaría verte."
+      },
+      "answer": "Nos habría gustado verte.",
+      "accept": [
+        "Nos hubiera gustado verte."
+      ],
+      "wordIds": [
+        "88",
+        "105"
+      ],
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: gustaría → habría gustado.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: gustaría → habría gustado."
+      }
+    },
+    {
+      "id": "fcp-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "With more time, we would cook better. (Now: would have cooked)",
+        "es": "Con más tiempo, cocinaríamos mejor."
+      },
+      "answer": "Con más tiempo, habríamos cocinado mejor.",
+      "accept": [
+        "Con más tiempo, hubiéramos cocinado mejor."
+      ],
+      "wordIds": [
+        "226",
+        "187",
+        "105"
+      ],
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: cocinaríamos → habríamos cocinado.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: cocinaríamos → habríamos cocinado."
+      }
+    },
+    {
+      "id": "fcp-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando llegues, yo ya ___ hecho la cena y los niños se ___ dormido. (haber)",
+      "answers": [
+        "habré",
+        "habrán"
+      ],
+      "tr": {
+        "en": "When you arrive, I will already have made dinner and the children will have fallen asleep.",
+        "es": "Cuando llegues, yo ya habré hecho la cena y los niños se habrán dormido. (haber)"
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: habré hecho, se habrán dormido.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: habré hecho, se habrán dormido."
+      }
+    },
+    {
+      "id": "fcp-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana dijo que ___ vuelto antes de las ocho, pero no ___. (haber; volver)",
+      "answers": [
+        "habría",
+        "volvió"
+      ],
+      "tr": {
+        "en": "Ana said that she would have returned before eight, but she didn't.",
+        "es": "Ana dijo que habría vuelto antes de las ocho, pero no volvió. (haber; volver)"
+      },
+      "why": {
+        "en": "In reported speech in the past, habré becomes habría: dijo que habría vuelto.",
+        "es": "En estilo indirecto en pasado, habré pasa a habría: dijo que habría vuelto."
+      }
+    },
+    {
+      "id": "fcp-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Sin tu ayuda, nosotros nunca ___ ___ el camino. (haber; encontrar)",
+      "answers": [
+        "habríamos",
+        "encontrado"
+      ],
+      "tr": {
+        "en": "Without your help, we would never have found the way.",
+        "es": "Sin tu ayuda, nosotros nunca habríamos encontrado el camino. (haber; encontrar)"
+      },
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: habríamos encontrado.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: habríamos encontrado."
+      }
+    },
+    {
+      "id": "fcp-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En 2050 los científicos ___ ___ muchas cosas. (haber; descubrir)",
+      "answers": [
+        "habrán",
+        "descubierto"
+      ],
+      "tr": {
+        "en": "By 2050 scientists will have discovered many things.",
+        "es": "En 2050 los científicos habrán descubierto muchas cosas. (haber; descubrir)"
+      },
+      "why": {
+        "en": "The participle is irregular: descubrir → descubierto.",
+        "es": "El participio es irregular: descubrir → descubierto."
+      }
+    },
+    {
+      "id": "fcp-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Tú le ___ ___ la verdad en mi lugar? (haber; decir)",
+      "answers": [
+        "habrías",
+        "dicho"
+      ],
+      "tr": {
+        "en": "Would you have told him the truth in my place?",
+        "es": "¿Tú le habrías dicho la verdad en mi lugar? (haber; decir)"
+      },
+      "why": {
+        "en": "The participle is irregular: decir → dicho.",
+        "es": "El participio es irregular: decir → dicho."
+      }
+    },
+    {
+      "id": "fcp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Para diciembre ustedes ya ___ ___ toda la deuda. (haber; pagar)",
+      "answers": [
+        "habrán",
+        "pagado"
+      ],
+      "tr": {
+        "en": "By December you will already have paid the whole debt.",
+        "es": "Para diciembre ustedes ya habrán pagado toda la deuda. (haber; pagar)"
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: habrán pagado.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: habrán pagado."
+      }
+    },
+    {
+      "id": "fcp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ ido, pero nadie me ___. (haber; invitar)",
+      "answers": [
+        "habría",
+        "invitó"
+      ],
+      "tr": {
+        "en": "I would have gone, but nobody invited me.",
+        "es": "Yo habría ido, pero nadie me invitó. (haber; invitar)"
+      },
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: habría ido, pero nadie me invitó.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: habría ido, pero nadie me invitó."
+      }
+    },
+    {
+      "id": "fcp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mañana a las diez el barco ya ___ ___. (haber; salir)",
+      "answers": [
+        "habrá",
+        "salido"
+      ],
+      "tr": {
+        "en": "Tomorrow at ten the ship will already have left.",
+        "es": "Mañana a las diez el barco ya habrá salido. (haber; salir)"
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: habrá salido.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: habrá salido."
+      }
+    },
+    {
+      "id": "fcp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ellos nos ___ ayudado si lo ___ sabido. (haber)",
+      "answers": [
+        "habrían",
+        "hubieran"
+      ],
+      "accept": [
+        [],
+        [
+          "hubiesen"
+        ]
+      ],
+      "tr": {
+        "en": "They would have helped us if they had known.",
+        "es": "Ellos nos habrían ayudado si lo hubieran sabido. (haber)"
+      },
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: habrían ayudado si hubieran sabido.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: habrían ayudado si hubieran sabido."
+      }
+    },
+    {
+      "id": "fcp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Para entonces tú ya ___ ___ tu propio restaurante. (haber; abrir)",
+      "answers": [
+        "habrás",
+        "abierto"
+      ],
+      "tr": {
+        "en": "By then you will already have opened your own restaurant.",
+        "es": "Para entonces tú ya habrás abierto tu propio restaurante. (haber; abrir)"
+      },
+      "why": {
+        "en": "The participle is irregular: abrir → abierto.",
+        "es": "El participio es irregular: abrir → abierto."
+      }
+    },
+    {
+      "id": "fcp-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Para mañana yo habrá leído el libro.",
+      "wrongIndex": 3,
+      "answer": "habré",
+      "explain": {
+        "en": "The form of haber changes with the person, the participle does not: yo habré.",
+        "es": "La forma de haber cambia con la persona, el participio no: yo habré."
+      },
+      "tr": {
+        "en": "By tomorrow I will have read the book.",
+        "es": "Para mañana yo habré leído el libro."
+      }
+    },
+    {
+      "id": "fcp-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros habrían hecho lo mismo.",
+      "wrongIndex": 1,
+      "answer": "habríamos",
+      "explain": {
+        "en": "The form of haber changes with the person, the participle does not: nosotros habríamos.",
+        "es": "La forma de haber cambia con la persona, el participio no: nosotros habríamos."
+      },
+      "tr": {
+        "en": "We would have done the same.",
+        "es": "Nosotros habríamos hecho lo mismo."
+      }
+    },
+    {
+      "id": "fcp-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "En junio habrán terminados las obras.",
+      "wrongIndex": 3,
+      "answer": "terminado",
+      "explain": {
+        "en": "The form of haber changes with the person, the participle does not: habrán terminado, el participio no cambia.",
+        "es": "La forma de haber cambia con la persona, el participio no: habrán terminado, el participio no cambia."
+      },
+      "tr": {
+        "en": "By June they will have finished the works.",
+        "es": "En junio habrán terminado las obras."
+      }
+    },
+    {
+      "id": "fcp-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo en tu lugar no había dicho nada.",
+      "wrongIndex": 5,
+      "answer": "habría",
+      "explain": {
+        "en": "The conditional perfect tells what did not happen but was possible: yo en tu lugar no habría dicho.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: yo en tu lugar no habría dicho."
+      },
+      "tr": {
+        "en": "In your place I would have said nothing.",
+        "es": "Yo en tu lugar no habría dicho nada."
+      }
+    },
+    {
+      "id": "fcp-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando te despiertes, me habré ida.",
+      "wrongIndex": 5,
+      "answer": "ido",
+      "explain": {
+        "en": "The form of haber changes with the person, the participle does not: me habré ido, el participio no cambia.",
+        "es": "La forma de haber cambia con la persona, el participio no: me habré ido, el participio no cambia."
+      },
+      "tr": {
+        "en": "When you wake up, I will have left.",
+        "es": "Cuando te despiertes, me habré ido."
+      }
+    },
+    {
+      "id": "fcp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Antes del verano habrás ahorrada bastante dinero.",
+      "wrongIndex": 4,
+      "answer": "ahorrado",
+      "explain": {
+        "en": "The form of haber changes with the person, the participle does not: habrás ahorrado.",
+        "es": "La forma de haber cambia con la persona, el participio no: habrás ahorrado."
+      },
+      "tr": {
+        "en": "Before the summer you will have saved enough money.",
+        "es": "Antes del verano habrás ahorrado bastante dinero."
+      }
+    },
+    {
+      "id": "fcp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Luis prometió que habrá arreglado la moto para el sábado.",
+      "wrongIndex": 3,
+      "answer": "habría",
+      "explain": {
+        "en": "In reported speech in the past, habré becomes habría: prometió que habría arreglado.",
+        "es": "En estilo indirecto en pasado, habré pasa a habría: prometió que habría arreglado."
+      },
+      "tr": {
+        "en": "Luis promised that he would have repaired the motorbike by Saturday.",
+        "es": "Luis prometió que habría arreglado la moto para el sábado."
+      }
+    },
+    {
+      "id": "fcp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis abuelos habrían ponido otra música.",
+      "wrongIndex": 3,
+      "answer": "puesto",
+      "explain": {
+        "en": "The participle is irregular: poner → puesto.",
+        "es": "El participio es irregular: poner → puesto."
+      },
+      "tr": {
+        "en": "My grandparents would have put on different music.",
+        "es": "Mis abuelos habrían puesto otra música."
+      }
+    },
+    {
+      "id": "fcp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Dentro de un año habremos vuelto los turistas.",
+      "wrongIndex": 4,
+      "answer": "habrán",
+      "explain": {
+        "en": "The form of haber changes with the person, the participle does not: los turistas habrán vuelto.",
+        "es": "La forma de haber cambia con la persona, el participio no: los turistas habrán vuelto."
+      },
+      "tr": {
+        "en": "Within a year the tourists will have returned.",
+        "es": "Dentro de un año habrán vuelto los turistas."
+      }
+    },
+    {
+      "id": "fcp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Con más sal, la sopa habría está mejor.",
+      "wrongIndex": 6,
+      "answer": "estado",
+      "explain": {
+        "en": "The conditional perfect tells what did not happen but was possible: habría estado.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: habría estado."
+      },
+      "tr": {
+        "en": "With more salt, the soup would have been better.",
+        "es": "Con más sal, la sopa habría estado mejor."
+      }
+    },
+    {
+      "id": "fcp-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ver",
+        "crecer",
+        "gastar"
+      ],
+      "es": "En cinco años tus hijos ___ mucho.",
+      "word": "crecer",
+      "answer": "habrán crecido",
+      "tr": {
+        "en": "In five years your children will have grown a lot.",
+        "es": "En cinco años tus hijos habrán crecido mucho."
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: habrán crecido.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: habrán crecido."
+      }
+    },
+    {
+      "id": "fcp-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ver",
+        "crecer",
+        "gastar"
+      ],
+      "es": "Al final del viaje nosotros ___ todo el dinero.",
+      "word": "gastar",
+      "answer": "habremos gastado",
+      "tr": {
+        "en": "By the end of the trip we will have spent all the money.",
+        "es": "Al final del viaje nosotros habremos gastado todo el dinero."
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: habremos gastado.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: habremos gastado."
+      }
+    },
+    {
+      "id": "fcp-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ver",
+        "crecer",
+        "gastar"
+      ],
+      "es": "Con mejores lentes, tú ___ el cartel.",
+      "word": "ver",
+      "answer": "habrías visto",
+      "tr": {
+        "en": "With better glasses, you would have seen the sign.",
+        "es": "Con mejores lentes, tú habrías visto el cartel."
+      },
+      "why": {
+        "en": "The participle is irregular: ver → visto.",
+        "es": "El participio es irregular: ver → visto."
+      }
+    },
+    {
+      "id": "fcp-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "morir",
+        "casarse",
+        "elegir"
+      ],
+      "es": "Sin el médico, el perro ___.",
+      "word": "morir",
+      "answer": "habría muerto",
+      "tr": {
+        "en": "Without the doctor, the dog would have died.",
+        "es": "Sin el médico, el perro habría muerto."
+      },
+      "why": {
+        "en": "The participle is irregular: morir → muerto.",
+        "es": "El participio es irregular: morir → muerto."
+      }
+    },
+    {
+      "id": "fcp-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "morir",
+        "casarse",
+        "elegir"
+      ],
+      "es": "Para el año que viene, Marta ya ___.",
+      "word": "casarse",
+      "answer": "se habrá casado",
+      "tr": {
+        "en": "By next year, Marta will already have got married.",
+        "es": "Para el año que viene, Marta ya se habrá casado."
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: se habrá casado.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: se habrá casado."
+      }
+    },
+    {
+      "id": "fcp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "morir",
+        "casarse",
+        "elegir"
+      ],
+      "es": "Yo ___ el azul, no el verde.",
+      "word": "elegir",
+      "answer": "habría elegido",
+      "tr": {
+        "en": "I would have chosen the blue one, not the green one.",
+        "es": "Yo habría elegido el azul, no el verde."
+      },
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: habría elegido.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: habría elegido."
+      }
+    },
+    {
+      "id": "fcp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "habrá",
+        "habría",
+        "había"
+      ],
+      "es": "Mañana a mediodía el avión ya ___ llegado a Lima.",
+      "word": "habrá",
+      "answer": "habrá",
+      "tr": {
+        "en": "By noon tomorrow the plane will have arrived in Lima.",
+        "es": "Mañana a mediodía el avión ya habrá llegado a Lima."
+      },
+      "why": {
+        "en": "The future perfect tells what will already be finished before a future moment: mañana ya habrá llegado.",
+        "es": "El futuro compuesto cuenta lo que ya estará terminado antes de un momento futuro: mañana ya habrá llegado."
+      }
+    },
+    {
+      "id": "fcp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "habrá",
+        "habría",
+        "había"
+      ],
+      "es": "Con un mapa, ella no se ___ perdido.",
+      "word": "habría",
+      "answer": "habría",
+      "tr": {
+        "en": "With a map, she wouldn't have got lost.",
+        "es": "Con un mapa, ella no se habría perdido."
+      },
+      "why": {
+        "en": "The conditional perfect tells what did not happen but was possible: no se habría perdido.",
+        "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: no se habría perdido."
+      }
+    },
+    {
+      "id": "fcp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "habrá",
+        "habría",
+        "había"
+      ],
+      "es": "Cuando nos vimos, ella ya ___ comido.",
+      "word": "había",
+      "answer": "había",
+      "tr": {
+        "en": "When we met, she had already eaten.",
+        "es": "Cuando nos vimos, ella ya había comido."
+      },
+      "why": {
+        "en": "The form of haber changes with the person, the participle does not: un hecho real anterior va con había: había comido.",
+        "es": "La forma de haber cambia con la persona, el participio no: un hecho real anterior va con había: había comido."
+      }
+    },
+    {
+      "id": "fcp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "romper",
+        "volver",
+        "escribir"
+      ],
+      "es": "Esta noche a las diez mis padres ya ___.",
+      "word": "volver",
+      "answer": "habrán vuelto",
+      "tr": {
+        "en": "By ten tonight my parents will already have come back.",
+        "es": "Esta noche a las diez mis padres ya habrán vuelto."
+      },
+      "why": {
+        "en": "The participle is irregular: volver → vuelto.",
+        "es": "El participio es irregular: volver → vuelto."
+      }
+    },
+    {
+      "id": "fcp-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody would have done it better than you.",
+        "es": "Nadie lo habría hecho mejor que tú."
+      },
+      "es": "Nadie lo habría hecho mejor que tú."
+    },
+    {
+      "id": "fcp-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "By Sunday we will already have got home.",
+        "es": "El domingo ya habremos llegado a casa."
+      },
+      "es": "El domingo ya habremos llegado a casa.",
+      "accept": [
+        "Ya habremos llegado a casa el domingo",
+        "El domingo habremos llegado ya a casa"
+      ]
+    },
+    {
+      "id": "fcp-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You would have loved last night's party.",
+        "es": "Te habría encantado la fiesta de anoche."
+      },
+      "es": "Te habría encantado la fiesta de anoche.",
+      "accept": [
+        "La fiesta de anoche te habría encantado"
+      ]
+    },
+    {
+      "id": "fcp-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "By then you will have forgotten my name.",
+        "es": "Para entonces habrás olvidado mi nombre."
+      },
+      "es": "Para entonces habrás olvidado mi nombre.",
+      "accept": [
+        "Habrás olvidado mi nombre para entonces"
+      ]
+    },
+    {
+      "id": "fcp-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We would have got lost without the map.",
+        "es": "Nos habríamos perdido sin el mapa."
+      },
+      "es": "Nos habríamos perdido sin el mapa.",
+      "accept": [
+        "Sin el mapa nos habríamos perdido"
+      ]
+    },
+    {
+      "id": "fcp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "By August I will have saved a thousand euros.",
+        "es": "En agosto habré ahorrado mil euros."
+      },
+      "es": "En agosto habré ahorrado mil euros.",
+      "accept": [
+        "Habré ahorrado mil euros en agosto"
+      ]
+    },
+    {
+      "id": "fcp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What would have happened without the firefighters?",
+        "es": "¿Qué habría pasado sin los bomberos?"
+      },
+      "es": "¿Qué habría pasado sin los bomberos?",
+      "accept": [
+        "¿Sin los bomberos qué habría pasado?"
+      ]
+    },
+    {
+      "id": "fcp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The children will already have gone to bed.",
+        "es": "Los niños ya se habrán acostado."
+      },
+      "es": "Los niños ya se habrán acostado."
+    },
+    {
+      "id": "fcp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I would not have signed that contract.",
+        "es": "Yo no habría firmado ese contrato."
+      },
+      "es": "Yo no habría firmado ese contrato."
+    },
+    {
+      "id": "fcp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I thought you would have called earlier.",
+        "es": "Creí que habrías llamado antes."
+      },
+      "es": "Creí que habrías llamado antes."
     }
   ],
   "glossary": [
@@ -1509,6 +2443,20 @@
       "gloss": {
         "en": "had (haber, imperfect subjunctive, I/he)",
         "es": "hubiera (subjuntivo imperfecto de haber)"
+      }
+    },
+    {
+      "word": "ida",
+      "gloss": {
+        "en": "gone (feminine form)",
+        "es": "participio de ir, en femenino"
+      }
+    },
+    {
+      "word": "cartel",
+      "gloss": {
+        "en": "sign, poster",
+        "es": "papel o tabla con un mensaje"
       }
     }
   ]

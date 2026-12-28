@@ -301,7 +301,35 @@
     { "word": "y", "gloss": { "en": "and", "hu": "és" } },
     { "word": "pero", "gloss": { "en": "but", "hu": "de" } },
     { "word": "o", "gloss": { "en": "or", "hu": "vagy" } },
-    { "word": "porque", "gloss": { "en": "because", "hu": "mert" } }
+    { "word": "porque", "gloss": { "en": "because", "hu": "mert" } },
+    {
+      "word": "cerveza",
+      "gloss": {
+        "en": "beer",
+        "es": "bebida de cebada, con alcohol"
+      }
+    },
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "revistas",
+      "gloss": {
+        "en": "magazines",
+        "es": "publicaciones con fotos y artículos"
+      }
+    },
+    {
+      "word": "Barcelona",
+      "gloss": {
+        "en": "Barcelona (city in Spain)",
+        "es": "ciudad de España"
+      }
+    }
   ],
   "items": [
     {
@@ -1056,6 +1084,896 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "cp-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The house is very pretty.",
+        "es": "La casa es muy bonita."
+      },
+      "answer": "Las casas son muy bonitas.",
+      "wordIds": [
+        "134",
+        "19",
+        "11"
+      ],
+      "why": {
+        "en": "The article, the noun, the adjective and the verb change; muy does not, because it is an adverb.",
+        "es": "Cambian el artículo, el sustantivo, el adjetivo y el verbo; muy no cambia, porque es un adverbio."
+      }
+    },
+    {
+      "id": "cp-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The small child sings well.",
+        "es": "El niño pequeño canta bien."
+      },
+      "answer": "Los niños pequeños cantan bien.",
+      "wordIds": [
+        "61",
+        "228",
+        "3",
+        "45"
+      ],
+      "why": {
+        "en": "The article, the noun, the adjective and the verb change; bien does not, because it is an adverb.",
+        "es": "Cambian el artículo, el sustantivo, el adjetivo y el verbo; bien no cambia, porque es un adverbio."
+      }
+    },
+    {
+      "id": "cp-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The tall girl works a lot.",
+        "es": "La chica alta trabaja mucho."
+      },
+      "answer": "Las chicas altas trabajan mucho.",
+      "wordIds": [
+        "61",
+        "289",
+        "49",
+        "66"
+      ],
+      "why": {
+        "en": "The article, the noun, the adjective and the verb change; mucho does not, because it is an adverb.",
+        "es": "Cambian el artículo, el sustantivo, el adjetivo y el verbo; mucho no cambia, porque es un adverbio."
+      }
+    },
+    {
+      "id": "cp-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The black cat eats little.",
+        "es": "El gato negro come poco."
+      },
+      "answer": "Los gatos negros comen poco.",
+      "wordIds": [
+        "607",
+        "25",
+        "113"
+      ],
+      "why": {
+        "en": "The article, the noun, the adjective and the verb change; poco does not, because it is an adverb.",
+        "es": "Cambian el artículo, el sustantivo, el adjetivo y el verbo; poco no cambia, porque es un adverbio."
+      }
+    },
+    {
+      "id": "cp-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The big dogs run a lot.",
+        "es": "Los perros grandes corren mucho."
+      },
+      "answer": "El perro grande corre mucho.",
+      "wordIds": [
+        "112",
+        "60",
+        "681",
+        "66"
+      ],
+      "why": {
+        "en": "The article, the noun, the adjective and the verb change; mucho does not, because it is an adverb.",
+        "es": "Cambian el artículo, el sustantivo, el adjetivo y el verbo; mucho no cambia, porque es un adverbio."
+      }
+    },
+    {
+      "id": "cp-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The new tables are very expensive.",
+        "es": "Las mesas nuevas son muy caras."
+      },
+      "answer": "La mesa nueva es muy cara.",
+      "wordIds": [
+        "115",
+        "67",
+        "11",
+        "135"
+      ],
+      "why": {
+        "en": "The article, the noun, the adjective and the verb change; muy does not, because it is an adverb.",
+        "es": "Cambian el artículo, el sustantivo, el adjetivo y el verbo; muy no cambia, porque es un adverbio."
+      }
+    },
+    {
+      "id": "cp-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "My sister is going to read a new book.",
+        "es": "Mi hermana va a leer un libro nuevo."
+      },
+      "answer": "Mi hermana lee un libro nuevo.",
+      "wordIds": [
+        "33",
+        "145",
+        "67"
+      ],
+      "why": {
+        "en": "Only the verb changes: ir a + infinitive becomes lee. The other words stay the same.",
+        "es": "Solo cambia el verbo: ir a + infinitivo pasa a lee. Las demás palabras no cambian."
+      }
+    },
+    {
+      "id": "cp-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "We are going to live in a big house.",
+        "es": "Vamos a vivir en una casa grande."
+      },
+      "answer": "Vivimos en una casa grande.",
+      "accept": [
+        "Nosotros vivimos en una casa grande."
+      ],
+      "wordIds": [
+        "33",
+        "48",
+        "60"
+      ],
+      "why": {
+        "en": "Only the verb changes: ir a + infinitive becomes vivimos. The other words stay the same.",
+        "es": "Solo cambia el verbo: ir a + infinitivo pasa a vivimos. Las demás palabras no cambian."
+      }
+    },
+    {
+      "id": "cp-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "I am going to drink cold water.",
+        "es": "Voy a beber agua fría."
+      },
+      "answer": "Bebo agua fría.",
+      "accept": [
+        "Yo bebo agua fría."
+      ],
+      "wordIds": [
+        "33",
+        "29",
+        "138"
+      ],
+      "why": {
+        "en": "Only the verb changes: ir a + infinitive becomes bebo. The other words stay the same.",
+        "es": "Solo cambia el verbo: ir a + infinitivo pasa a bebo. Las demás palabras no cambian."
+      }
+    },
+    {
+      "id": "cp-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "My friends are going to sing well.",
+        "es": "Mis amigos van a cantar bien."
+      },
+      "answer": "Mis amigos cantan bien.",
+      "wordIds": [
+        "40",
+        "33",
+        "228",
+        "3"
+      ],
+      "why": {
+        "en": "Only the verb changes: ir a + infinitive becomes cantan. The other words stay the same.",
+        "es": "Solo cambia el verbo: ir a + infinitivo pasa a cantan. Las demás palabras no cambian."
+      }
+    },
+    {
+      "id": "cp-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi perro es ___ y come ___. (grande; mucho)",
+      "answers": [
+        "grande",
+        "mucho"
+      ],
+      "tr": {
+        "en": "My dog is big and eats a lot.",
+        "es": "Mi perro es grande y come mucho. (grande; mucho)"
+      },
+      "why": {
+        "en": "There are words of different classes here: grande describe al perro, mucho dice cuánto come.",
+        "es": "Aquí hay palabras de clases distintas: grande describe al perro, mucho dice cuánto come."
+      }
+    },
+    {
+      "id": "cp-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana es una chica ___ y canta muy ___. (alto; bien)",
+      "answers": [
+        "alta",
+        "bien"
+      ],
+      "tr": {
+        "en": "Ana is a tall girl and sings very well.",
+        "es": "Ana es una chica alta y canta muy bien. (alto; bien)"
+      },
+      "why": {
+        "en": "There are words of different classes here: alta es adjetivo, bien es adverbio.",
+        "es": "Aquí hay palabras de clases distintas: alta es adjetivo, bien es adverbio."
+      }
+    },
+    {
+      "id": "cp-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ un libro y mis hermanos ___ revistas. (leer)",
+      "answers": [
+        "leo",
+        "leen"
+      ],
+      "tr": {
+        "en": "I read a book and my brothers read magazines.",
+        "es": "Yo leo un libro y mis hermanos leen revistas. (leer)"
+      },
+      "why": {
+        "en": "Leer is a verb: its ending says who does the action.",
+        "es": "Leer es un verbo: su terminación dice quién hace la acción."
+      }
+    },
+    {
+      "id": "cp-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La ___ es vieja, pero las ___ son nuevas. (casa; mesa)",
+      "answers": [
+        "casa",
+        "mesas"
+      ],
+      "tr": {
+        "en": "The house is old, but the tables are new.",
+        "es": "La casa es vieja, pero las mesas son nuevas. (casa; mesa)"
+      },
+      "why": {
+        "en": "There are words of different classes here: casa y mesas son sustantivos, vieja y nuevas son adjetivos.",
+        "es": "Aquí hay palabras de clases distintas: casa y mesas son sustantivos, vieja y nuevas son adjetivos."
+      }
+    },
+    {
+      "id": "cp-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El agua está ___ y el café está ___. (frío; caliente)",
+      "answers": [
+        "fría",
+        "caliente"
+      ],
+      "tr": {
+        "en": "The water is cold and the coffee is hot.",
+        "es": "El agua está fría y el café está caliente. (frío; caliente)"
+      },
+      "why": {
+        "en": "There are words of different classes here: fría y caliente son adjetivos.",
+        "es": "Aquí hay palabras de clases distintas: fría y caliente son adjetivos."
+      }
+    },
+    {
+      "id": "cp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Vivo ___ una ciudad grande ___ mi hermana.",
+      "answers": [
+        "en",
+        "con"
+      ],
+      "tr": {
+        "en": "I live in a big city with my sister.",
+        "es": "Vivo en una ciudad grande con mi hermana."
+      },
+      "why": {
+        "en": "There are words of different classes here: en y con son preposiciones.",
+        "es": "Aquí hay palabras de clases distintas: en y con son preposiciones."
+      }
+    },
+    {
+      "id": "cp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi padre ___ en un hospital y nosotros ___. (trabajar; estudiar)",
+      "answers": [
+        "trabaja",
+        "estudiamos"
+      ],
+      "tr": {
+        "en": "My father works in a hospital and we study.",
+        "es": "Mi padre trabaja en un hospital y nosotros estudiamos. (trabajar; estudiar)"
+      },
+      "why": {
+        "en": "There are words of different classes here: trabaja y estudiamos son verbos.",
+        "es": "Aquí hay palabras de clases distintas: trabaja y estudiamos son verbos."
+      }
+    },
+    {
+      "id": "cp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero comer, ___ no tengo pan. Voy a la tienda ___ compro pan.",
+      "answers": [
+        "pero",
+        "y"
+      ],
+      "tr": {
+        "en": "I want to eat, but I have no bread. I go to the shop and buy bread.",
+        "es": "Quiero comer, pero no tengo pan. Voy a la tienda y compro pan."
+      },
+      "why": {
+        "en": "There are words of different classes here: pero y y son conjunciones.",
+        "es": "Aquí hay palabras de clases distintas: pero y y son conjunciones."
+      }
+    },
+    {
+      "id": "cp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis zapatos son ___ y mi camisa es ___. (nuevo; viejo)",
+      "answers": [
+        "nuevos",
+        "vieja"
+      ],
+      "tr": {
+        "en": "My shoes are new and my shirt is old.",
+        "es": "Mis zapatos son nuevos y mi camisa es vieja. (nuevo; viejo)"
+      },
+      "why": {
+        "en": "There are words of different classes here: nuevos va con zapatos, vieja va con camisa.",
+        "es": "Aquí hay palabras de clases distintas: nuevos va con zapatos, vieja va con camisa."
+      }
+    },
+    {
+      "id": "cp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ trabajo mucho y ___ no trabajo.",
+      "answers": [
+        "Hoy",
+        "mañana"
+      ],
+      "tr": {
+        "en": "Today I work a lot and tomorrow I don't work.",
+        "es": "Hoy trabajo mucho y mañana no trabajo."
+      },
+      "why": {
+        "en": "There are words of different classes here: hoy y mañana son adverbios de tiempo.",
+        "es": "Aquí hay palabras de clases distintas: hoy y mañana son adverbios de tiempo."
+      }
+    },
+    {
+      "id": "cp-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana canta muy buena.",
+      "wrongIndex": 4,
+      "answer": "bien",
+      "explain": {
+        "en": "Bien is an adverb: it never changes, not for feminine and not for plural.",
+        "es": "Bien es un adverbio: no cambia nunca, ni con femenino ni con plural."
+      },
+      "tr": {
+        "en": "My sister sings very well.",
+        "es": "Mi hermana canta muy bien."
+      }
+    },
+    {
+      "id": "cp-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las casas son bonita.",
+      "wrongIndex": 3,
+      "answer": "bonitas",
+      "explain": {
+        "en": "Bonitas is an adjective: it describes casas and agrees with that noun.",
+        "es": "Bonitas es un adjetivo: describe a casas y concuerda con ese sustantivo."
+      },
+      "tr": {
+        "en": "The houses are pretty.",
+        "es": "Las casas son bonitas."
+      }
+    },
+    {
+      "id": "cp-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres trabajan muchos.",
+      "wrongIndex": 3,
+      "answer": "mucho",
+      "explain": {
+        "en": "Mucho is an adverb: it never changes, not for feminine and not for plural.",
+        "es": "Mucho es un adverbio: no cambia nunca, ni con femenino ni con plural."
+      },
+      "tr": {
+        "en": "My parents work a lot.",
+        "es": "Mis padres trabajan mucho."
+      }
+    },
+    {
+      "id": "cp-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo estudiar español en casa.",
+      "wrongIndex": 1,
+      "answer": "estudio",
+      "explain": {
+        "en": "Estudio is a verb: its ending says who does the action.",
+        "es": "Estudio es un verbo: su terminación dice quién hace la acción."
+      },
+      "tr": {
+        "en": "I study Spanish at home.",
+        "es": "Yo estudio español en casa."
+      }
+    },
+    {
+      "id": "cp-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "El café es buena.",
+      "wrongIndex": 3,
+      "answer": "bueno",
+      "explain": {
+        "en": "Bueno is an adjective: it describes café and agrees with that noun.",
+        "es": "Bueno es un adjetivo: describe a café y concuerda con ese sustantivo."
+      },
+      "tr": {
+        "en": "The coffee is good.",
+        "es": "El café es bueno."
+      }
+    },
+    {
+      "id": "cp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo una mesa blanco.",
+      "wrongIndex": 3,
+      "answer": "blanca",
+      "explain": {
+        "en": "Blanca is an adjective: it describes mesa and agrees with that noun.",
+        "es": "Blanca es un adjetivo: describe a mesa y concuerda con ese sustantivo."
+      },
+      "tr": {
+        "en": "I have a white table.",
+        "es": "Tengo una mesa blanca."
+      }
+    },
+    {
+      "id": "cp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros vivir cerca del parque.",
+      "wrongIndex": 1,
+      "answer": "vivimos",
+      "explain": {
+        "en": "Vivimos is a verb: its ending says who does the action.",
+        "es": "Vivimos es un verbo: su terminación dice quién hace la acción."
+      },
+      "tr": {
+        "en": "We live near the park.",
+        "es": "Nosotros vivimos cerca del parque."
+      }
+    },
+    {
+      "id": "cp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "El niño lee buen en español.",
+      "wrongIndex": 3,
+      "answer": "bien",
+      "explain": {
+        "en": "Bien is an adverb: it never changes, not for feminine and not for plural.",
+        "es": "Bien es un adverbio: no cambia nunca, ni con femenino ni con plural."
+      },
+      "tr": {
+        "en": "The child reads well in Spanish.",
+        "es": "El niño lee bien en español."
+      }
+    },
+    {
+      "id": "cp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los libro están en la mesa.",
+      "wrongIndex": 1,
+      "answer": "libros",
+      "explain": {
+        "en": "Libros is a noun: it names a person, an animal, a place or a thing.",
+        "es": "Libros es un sustantivo: nombra a una persona, un animal, un lugar o una cosa."
+      },
+      "tr": {
+        "en": "The books are on the table.",
+        "es": "Los libros están en la mesa."
+      }
+    },
+    {
+      "id": "cp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis amigas son muy alto.",
+      "wrongIndex": 4,
+      "answer": "altas",
+      "explain": {
+        "en": "Altas is an adjective: it describes amigas and agrees with that noun.",
+        "es": "Altas es un adjetivo: describe a amigas y concuerda con ese sustantivo."
+      },
+      "tr": {
+        "en": "My friends are very tall.",
+        "es": "Mis amigas son muy altas."
+      }
+    },
+    {
+      "id": "cp-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bueno",
+        "bien",
+        "comer"
+      ],
+      "es": "Hablas español muy ___.",
+      "word": "bien",
+      "answer": "bien",
+      "tr": {
+        "en": "You speak Spanish very well.",
+        "es": "Hablas español muy bien."
+      },
+      "why": {
+        "en": "Bien is an adverb: it never changes, not for feminine and not for plural.",
+        "es": "Bien es un adverbio: no cambia nunca, ni con femenino ni con plural."
+      }
+    },
+    {
+      "id": "cp-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bueno",
+        "bien",
+        "comer"
+      ],
+      "es": "Estas manzanas son muy ___.",
+      "word": "bueno",
+      "answer": "buenas",
+      "tr": {
+        "en": "These apples are very good.",
+        "es": "Estas manzanas son muy buenas."
+      },
+      "why": {
+        "en": "Buenas is an adjective: it describes manzanas and agrees with that noun.",
+        "es": "Buenas es un adjetivo: describe a manzanas y concuerda con ese sustantivo."
+      }
+    },
+    {
+      "id": "cp-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bueno",
+        "bien",
+        "comer"
+      ],
+      "es": "Mis hijos ___ pan por la mañana.",
+      "word": "comer",
+      "answer": "comen",
+      "tr": {
+        "en": "My children eat bread in the morning.",
+        "es": "Mis hijos comen pan por la mañana."
+      },
+      "why": {
+        "en": "Comen is a verb: its ending says who does the action.",
+        "es": "Comen es un verbo: su terminación dice quién hace la acción."
+      }
+    },
+    {
+      "id": "cp-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ciudad",
+        "grande",
+        "vivir"
+      ],
+      "es": "Madrid y Barcelona son dos ___.",
+      "word": "ciudad",
+      "answer": "ciudades",
+      "tr": {
+        "en": "Madrid and Barcelona are two cities.",
+        "es": "Madrid y Barcelona son dos ciudades."
+      },
+      "why": {
+        "en": "Ciudades is a noun: it names a person, an animal, a place or a thing.",
+        "es": "Ciudades es un sustantivo: nombra a una persona, un animal, un lugar o una cosa."
+      }
+    },
+    {
+      "id": "cp-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ciudad",
+        "grande",
+        "vivir"
+      ],
+      "es": "Los hoteles del centro son ___.",
+      "word": "grande",
+      "answer": "grandes",
+      "tr": {
+        "en": "The hotels in the centre are big.",
+        "es": "Los hoteles del centro son grandes."
+      },
+      "why": {
+        "en": "Grandes is an adjective: it describes hoteles and agrees with that noun.",
+        "es": "Grandes es un adjetivo: describe a hoteles y concuerda con ese sustantivo."
+      }
+    },
+    {
+      "id": "cp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ciudad",
+        "grande",
+        "vivir"
+      ],
+      "es": "Mis abuelos ___ en México.",
+      "word": "vivir",
+      "answer": "viven",
+      "tr": {
+        "en": "My grandparents live in Mexico.",
+        "es": "Mis abuelos viven en México."
+      },
+      "why": {
+        "en": "Viven is a verb: its ending says who does the action.",
+        "es": "Viven es un verbo: su terminación dice quién hace la acción."
+      }
+    },
+    {
+      "id": "cp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "rojo",
+        "mucho",
+        "flor"
+      ],
+      "es": "Compro una camisa ___ para mi hermano.",
+      "word": "rojo",
+      "answer": "roja",
+      "tr": {
+        "en": "I buy a red shirt for my brother.",
+        "es": "Compro una camisa roja para mi hermano."
+      },
+      "why": {
+        "en": "Roja is an adjective: it describes camisa and agrees with that noun.",
+        "es": "Roja es un adjetivo: describe a camisa y concuerda con ese sustantivo."
+      }
+    },
+    {
+      "id": "cp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "rojo",
+        "mucho",
+        "flor"
+      ],
+      "es": "En mi jardín hay muchas ___.",
+      "word": "flor",
+      "answer": "flores",
+      "tr": {
+        "en": "There are many flowers in my garden.",
+        "es": "En mi jardín hay muchas flores."
+      },
+      "why": {
+        "en": "Flores is a noun: it names a person, an animal, a place or a thing.",
+        "es": "Flores es un sustantivo: nombra a una persona, un animal, un lugar o una cosa."
+      }
+    },
+    {
+      "id": "cp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "rojo",
+        "mucho",
+        "flor"
+      ],
+      "es": "Mi gato duerme ___ en casa.",
+      "word": "mucho",
+      "answer": "mucho",
+      "tr": {
+        "en": "My cat sleeps a lot at home.",
+        "es": "Mi gato duerme mucho en casa."
+      },
+      "why": {
+        "en": "Mucho is an adverb: it never changes, not for feminine and not for plural.",
+        "es": "Mucho es un adverbio: no cambia nunca, ni con femenino ni con plural."
+      }
+    },
+    {
+      "id": "cp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "beber",
+        "frío",
+        "hoy"
+      ],
+      "es": "Quiero una cerveza muy ___.",
+      "word": "frío",
+      "answer": "fría",
+      "tr": {
+        "en": "I want a very cold beer.",
+        "es": "Quiero una cerveza muy fría."
+      },
+      "why": {
+        "en": "Fría is an adjective: it describes cerveza and agrees with that noun.",
+        "es": "Fría es un adjetivo: describe a cerveza y concuerda con ese sustantivo."
+      }
+    },
+    {
+      "id": "cp-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My friend works in a big hospital.",
+        "es": "Mi amiga trabaja en un hospital grande."
+      },
+      "es": "Mi amiga trabaja en un hospital grande."
+    },
+    {
+      "id": "cp-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The coffee with milk is very hot.",
+        "es": "El café con leche está muy caliente."
+      },
+      "es": "El café con leche está muy caliente."
+    },
+    {
+      "id": "cp-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have two new books on the table.",
+        "es": "Tengo dos libros nuevos en la mesa."
+      },
+      "es": "Tengo dos libros nuevos en la mesa.",
+      "accept": [
+        "En la mesa tengo dos libros nuevos"
+      ]
+    },
+    {
+      "id": "cp-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brother eats little but sleeps a lot.",
+        "es": "Mi hermano come poco pero duerme mucho."
+      },
+      "es": "Mi hermano come poco pero duerme mucho."
+    },
+    {
+      "id": "cp-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The little girl reads very well.",
+        "es": "La niña pequeña lee muy bien."
+      },
+      "es": "La niña pequeña lee muy bien."
+    },
+    {
+      "id": "cp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't want to work today.",
+        "es": "Hoy no quiero trabajar."
+      },
+      "es": "Hoy no quiero trabajar.",
+      "accept": [
+        "No quiero trabajar hoy"
+      ]
+    },
+    {
+      "id": "cp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We live in an old house.",
+        "es": "Vivimos en una casa vieja."
+      },
+      "es": "Vivimos en una casa vieja."
+    },
+    {
+      "id": "cp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The black cats are very pretty.",
+        "es": "Los gatos negros son muy bonitos."
+      },
+      "es": "Los gatos negros son muy bonitos."
+    },
+    {
+      "id": "cp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother buys bread and milk.",
+        "es": "Mi madre compra pan y leche."
+      },
+      "es": "Mi madre compra pan y leche.",
+      "accept": [
+        "Mi madre compra leche y pan"
+      ]
+    },
+    {
+      "id": "cp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Where is the new school?",
+        "es": "¿Dónde está la escuela nueva?"
+      },
+      "es": "¿Dónde está la escuela nueva?"
     }
   ]
 }

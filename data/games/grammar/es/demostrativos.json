@@ -312,6 +312,76 @@
     {
       "word": "carro",
       "gloss": { "en": "car", "es": "el carro (el coche)" }
+    },
+    {
+      "word": "mira",
+      "gloss": {
+        "en": "look",
+        "es": "orden de mirar algo"
+      }
+    },
+    {
+      "word": "botella",
+      "gloss": {
+        "en": "bottle",
+        "es": "recipiente para líquidos"
+      }
+    },
+    {
+      "word": "comercial",
+      "gloss": {
+        "en": "shopping, commercial",
+        "es": "de tiendas y compras"
+      }
+    },
+    {
+      "word": "ruido",
+      "gloss": {
+        "en": "noise",
+        "es": "sonido fuerte que molesta"
+      }
+    },
+    {
+      "word": "regalo",
+      "gloss": {
+        "en": "present, gift",
+        "es": "cosa que das a alguien"
+      }
+    },
+    {
+      "word": "platos",
+      "gloss": {
+        "en": "plates",
+        "es": "objetos donde se pone la comida"
+      }
+    },
+    {
+      "word": "jefe",
+      "gloss": {
+        "en": "boss",
+        "es": "persona que manda en el trabajo"
+      }
+    },
+    {
+      "word": "señor",
+      "gloss": {
+        "en": "man, gentleman",
+        "es": "hombre adulto"
+      }
+    },
+    {
+      "word": "fotos",
+      "gloss": {
+        "en": "photos",
+        "es": "imágenes hechas con una cámara"
+      }
+    },
+    {
+      "word": "árboles",
+      "gloss": {
+        "en": "trees",
+        "es": "plantas grandes de madera"
+      }
     }
   ],
   "items": [
@@ -1111,6 +1181,891 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "dem-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "This book is interesting.",
+        "es": "Este libro es interesante."
+      },
+      "answer": "Estos libros son interesantes.",
+      "wordIds": [
+        "2",
+        "611",
+        "124",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the demonstrative, the noun and the verb all change: este → estos.",
+        "es": "En plural cambian el demostrativo, el sustantivo y el verbo: este → estos."
+      }
+    },
+    {
+      "id": "dem-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "That table is new.",
+        "es": "Esa mesa es nueva."
+      },
+      "answer": "Esas mesas son nuevas.",
+      "wordIds": [
+        "67",
+        "115",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the demonstrative, the noun and the verb all change: esa → esas.",
+        "es": "En plural cambian el demostrativo, el sustantivo y el verbo: esa → esas."
+      }
+    },
+    {
+      "id": "dem-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "That dog over there is big.",
+        "es": "Aquel perro es grande."
+      },
+      "answer": "Aquellos perros son grandes.",
+      "wordIds": [
+        "60",
+        "112",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural the demonstrative, the noun and the verb all change: aquel → aquellos.",
+        "es": "En plural cambian el demostrativo, el sustantivo y el verbo: aquel → aquellos."
+      }
+    },
+    {
+      "id": "dem-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "This chair is here.",
+        "es": "Esta silla está aquí."
+      },
+      "answer": "Estas sillas están aquí.",
+      "wordIds": [
+        "2",
+        "9",
+        "612"
+      ],
+      "why": {
+        "en": "In the plural the demonstrative, the noun and the verb all change: esta → estas.",
+        "es": "En plural cambian el demostrativo, el sustantivo y el verbo: esta → estas."
+      }
+    },
+    {
+      "id": "dem-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "That window over there is open.",
+        "es": "Aquella ventana está abierta."
+      },
+      "answer": "Aquellas ventanas están abiertas.",
+      "wordIds": [
+        "2",
+        "147",
+        "270"
+      ],
+      "why": {
+        "en": "In the plural the demonstrative, the noun and the verb all change: aquella → aquellas.",
+        "es": "En plural cambian el demostrativo, el sustantivo y el verbo: aquella → aquellas."
+      }
+    },
+    {
+      "id": "dem-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Those children eat a lot.",
+        "es": "Esos niños comen mucho."
+      },
+      "answer": "Ese niño come mucho.",
+      "wordIds": [
+        "45",
+        "25",
+        "66"
+      ],
+      "why": {
+        "en": "In the singular the demonstrative, the noun and the verb all change: esos → ese.",
+        "es": "En singular cambian el demostrativo, el sustantivo y el verbo: esos → ese."
+      }
+    },
+    {
+      "id": "dem-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "These shirts are expensive.",
+        "es": "Estas camisas son caras."
+      },
+      "answer": "Esta camisa es cara.",
+      "wordIds": [
+        "2",
+        "603",
+        "11",
+        "135"
+      ],
+      "why": {
+        "en": "In the singular the demonstrative, the noun and the verb all change: estas → esta.",
+        "es": "En singular cambian el demostrativo, el sustantivo y el verbo: estas → esta."
+      }
+    },
+    {
+      "id": "dem-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Those men over there work at the bank.",
+        "es": "Aquellos hombres trabajan en el banco."
+      },
+      "answer": "Aquel hombre trabaja en el banco.",
+      "wordIds": [
+        "43",
+        "49"
+      ],
+      "why": {
+        "en": "In the singular the demonstrative, the noun and the verb all change: aquellos → aquel.",
+        "es": "En singular cambian el demostrativo, el sustantivo y el verbo: aquellos → aquel."
+      }
+    },
+    {
+      "id": "dem-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Those houses have a garden.",
+        "es": "Esas casas tienen jardín."
+      },
+      "answer": "Esa casa tiene jardín.",
+      "wordIds": [
+        "19",
+        "16"
+      ],
+      "why": {
+        "en": "In the singular the demonstrative, the noun and the verb all change: esas → esa.",
+        "es": "En singular cambian el demostrativo, el sustantivo y el verbo: esas → esa."
+      }
+    },
+    {
+      "id": "dem-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "These phones are very good.",
+        "es": "Estos teléfonos son muy buenos."
+      },
+      "answer": "Este teléfono es muy bueno.",
+      "wordIds": [
+        "122",
+        "11",
+        "62",
+        "2"
+      ],
+      "why": {
+        "en": "In the singular the demonstrative, the noun and the verb all change: estos → este.",
+        "es": "En singular cambian el demostrativo, el sustantivo y el verbo: estos → este."
+      }
+    },
+    {
+      "id": "dem-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ café que tengo aquí es para mí y ___ que tienes ahí es para ti.",
+      "answers": [
+        "Este",
+        "ese"
+      ],
+      "tr": {
+        "en": "This coffee that I have here is for me and that one you have there is for you.",
+        "es": "Este café que tengo aquí es para mí y ese que tienes ahí es para ti."
+      },
+      "why": {
+        "en": "Aquí goes with este, ahí with ese and allí with aquel: este café, ese café.",
+        "es": "Aquí va con este, ahí con ese y allí con aquel: este café, ese café."
+      }
+    },
+    {
+      "id": "dem-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ calle de aquí es tranquila, pero ___ de allí tiene mucho ruido.",
+      "answers": [
+        "Esta",
+        "aquella"
+      ],
+      "tr": {
+        "en": "This street here is quiet, but that one over there is very noisy.",
+        "es": "Esta calle de aquí es tranquila, pero aquella de allí tiene mucho ruido."
+      },
+      "why": {
+        "en": "Aquí goes with este, ahí with ese and allí with aquel: esta calle, aquella calle.",
+        "es": "Aquí va con este, ahí con ese y allí con aquel: esta calle, aquella calle."
+      }
+    },
+    {
+      "id": "dem-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ zapatos de aquí son míos. ___ de allí son de mi padre.",
+      "answers": [
+        "Estos",
+        "Aquellos"
+      ],
+      "tr": {
+        "en": "These shoes here are mine. Those over there are my father's.",
+        "es": "Estos zapatos de aquí son míos. Aquellos de allí son de mi padre."
+      },
+      "why": {
+        "en": "Aquí goes with este, ahí with ese and allí with aquel: estos zapatos, aquellos zapatos.",
+        "es": "Aquí va con este, ahí con ese y allí con aquel: estos zapatos, aquellos zapatos."
+      }
+    },
+    {
+      "id": "dem-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Qué es ___ que tienes ahí? ¿___ que tengo aquí? Es un regalo.",
+      "answers": [
+        "eso",
+        "Esto"
+      ],
+      "tr": {
+        "en": "What is that you have there? This, here in my hand? It is a present.",
+        "es": "¿Qué es eso que tienes ahí? ¿Esto que tengo aquí? Es un regalo."
+      },
+      "why": {
+        "en": "Esto / eso does not go with a noun: it refers to an idea or to a thing without a name.",
+        "es": "Esto / eso no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
+      }
+    },
+    {
+      "id": "dem-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ flores de aquí son rojas y ___ que tienes ahí son blancas.",
+      "answers": [
+        "Estas",
+        "esas"
+      ],
+      "tr": {
+        "en": "These flowers here are red and the ones you have there are white.",
+        "es": "Estas flores de aquí son rojas y esas que tienes ahí son blancas."
+      },
+      "why": {
+        "en": "Aquí goes with este, ahí with ese and allí with aquel: estas flores, esas flores.",
+        "es": "Aquí va con este, ahí con ese y allí con aquel: estas flores, esas flores."
+      }
+    },
+    {
+      "id": "dem-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ casa de allí es de Ana y ___ carro de allí es de Luis.",
+      "answers": [
+        "Aquella",
+        "aquel"
+      ],
+      "tr": {
+        "en": "That house over there is Ana's and that car over there is Luis's.",
+        "es": "Aquella casa de allí es de Ana y aquel carro de allí es de Luis."
+      },
+      "why": {
+        "en": "The demonstrative has the gender and number of the noun: aquella casa, aquel carro.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: aquella casa, aquel carro."
+      }
+    },
+    {
+      "id": "dem-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ mes trabajo mucho, pero ___ tarde estoy libre.",
+      "answers": [
+        "Este",
+        "esta"
+      ],
+      "tr": {
+        "en": "This month I work a lot, but this afternoon I am free.",
+        "es": "Este mes trabajo mucho, pero esta tarde estoy libre."
+      },
+      "why": {
+        "en": "The demonstrative has the gender and number of the noun: este mes, esta tarde.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: este mes, esta tarde."
+      }
+    },
+    {
+      "id": "dem-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las llaves están ahí, en ___ mesa, y tus libros están allí, en ___ parque.",
+      "answers": [
+        "esa",
+        "aquel"
+      ],
+      "tr": {
+        "en": "The keys are there, on that table, and your books are over there, in that park.",
+        "es": "Las llaves están ahí, en esa mesa, y tus libros están allí, en aquel parque."
+      },
+      "why": {
+        "en": "Aquí goes with este, ahí with ese and allí with aquel: esa mesa, aquel cuarto.",
+        "es": "Aquí va con este, ahí con ese y allí con aquel: esa mesa, aquel cuarto."
+      }
+    },
+    {
+      "id": "dem-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ de aquí es agua y ___ de allí es leche.",
+      "answers": [
+        "Esto",
+        "aquello"
+      ],
+      "tr": {
+        "en": "This here is water and that over there is milk.",
+        "es": "Esto de aquí es agua y aquello de allí es leche."
+      },
+      "why": {
+        "en": "Esto / aquello does not go with a noun: it refers to an idea or to a thing without a name.",
+        "es": "Esto / aquello no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
+      }
+    },
+    {
+      "id": "dem-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ niños que están ahí son mis hijos y ___ niña que está aquí es tu prima.",
+      "answers": [
+        "Esos",
+        "esta"
+      ],
+      "tr": {
+        "en": "Those children there are my children and this girl here is your cousin.",
+        "es": "Esos niños que están ahí son mis hijos y esta niña que está aquí es tu prima."
+      },
+      "why": {
+        "en": "The demonstrative has the gender and number of the noun: esos niños, esta niña.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: esos niños, esta niña."
+      }
+    },
+    {
+      "id": "dem-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este ciudad es muy bonita.",
+      "wrongIndex": 0,
+      "answer": "Esta",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: la ciudad → esta ciudad.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: la ciudad → esta ciudad."
+      },
+      "tr": {
+        "en": "This city is very pretty.",
+        "es": "Esta ciudad es muy bonita."
+      }
+    },
+    {
+      "id": "dem-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Estes platos son de mi abuela.",
+      "wrongIndex": 0,
+      "answer": "Estos",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: los platos → estos platos.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: los platos → estos platos."
+      },
+      "tr": {
+        "en": "These plates are my grandmother's.",
+        "es": "Estos platos son de mi abuela."
+      }
+    },
+    {
+      "id": "dem-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Qué es este? No lo sé.",
+      "wrongIndex": 2,
+      "answer": "esto",
+      "explain": {
+        "en": "Esto does not go with a noun: it refers to an idea or to a thing without a name.",
+        "es": "Esto no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
+      },
+      "tr": {
+        "en": "What is this? I don't know.",
+        "es": "¿Qué es esto? No lo sé."
+      }
+    },
+    {
+      "id": "dem-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aquello señor de allí es mi jefe.",
+      "wrongIndex": 0,
+      "answer": "Aquel",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: el señor → aquel señor.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: el señor → aquel señor."
+      },
+      "tr": {
+        "en": "That man over there is my boss.",
+        "es": "Aquel señor de allí es mi jefe."
+      }
+    },
+    {
+      "id": "dem-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me gusta ese canción.",
+      "wrongIndex": 2,
+      "answer": "esa",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: la canción → esa canción.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: la canción → esa canción."
+      },
+      "tr": {
+        "en": "I like that song.",
+        "es": "Me gusta esa canción."
+      }
+    },
+    {
+      "id": "dem-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este exámenes son difíciles.",
+      "wrongIndex": 0,
+      "answer": "Esos",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: los exámenes → esos exámenes.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: los exámenes → esos exámenes."
+      },
+      "tr": {
+        "en": "Those exams are difficult.",
+        "es": "Esos exámenes son difíciles."
+      }
+    },
+    {
+      "id": "dem-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Esta problema es grande.",
+      "wrongIndex": 0,
+      "answer": "Este",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: el problema → este problema.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: el problema → este problema."
+      },
+      "tr": {
+        "en": "This problem is big.",
+        "es": "Este problema es grande."
+      }
+    },
+    {
+      "id": "dem-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aquellos fotos de allí son de mi familia.",
+      "wrongIndex": 0,
+      "answer": "Aquellas",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: las fotos → aquellas fotos.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: las fotos → aquellas fotos."
+      },
+      "tr": {
+        "en": "Those photos over there are of my family.",
+        "es": "Aquellas fotos de allí son de mi familia."
+      }
+    },
+    {
+      "id": "dem-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "No quiero hablar de ese.",
+      "wrongIndex": 4,
+      "answer": "eso",
+      "explain": {
+        "en": "Eso does not go with a noun: it refers to an idea or to a thing without a name.",
+        "es": "Eso no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
+      },
+      "tr": {
+        "en": "I don't want to talk about that.",
+        "es": "No quiero hablar de eso."
+      }
+    },
+    {
+      "id": "dem-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Trabajo en esto hospital.",
+      "wrongIndex": 2,
+      "answer": "este",
+      "explain": {
+        "en": "The demonstrative has the gender and number of the noun: el hospital → este hospital.",
+        "es": "El demostrativo tiene el género y el número del sustantivo: el hospital → este hospital."
+      },
+      "tr": {
+        "en": "I work in this hospital.",
+        "es": "Trabajo en este hospital."
+      }
+    },
+    {
+      "id": "dem-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "¿Ves ___ montaña de allí, muy lejos?",
+      "word": "aquel",
+      "answer": "aquella",
+      "tr": {
+        "en": "Do you see that mountain over there, very far away?",
+        "es": "¿Ves aquella montaña de allí, muy lejos?"
+      },
+      "why": {
+        "en": "Aquella points at something far from both people: over there. It agrees with montaña.",
+        "es": "Aquella señala algo lejos de los dos: allí. Concuerda con montaña."
+      }
+    },
+    {
+      "id": "dem-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "___ manzanas que tengo aquí son para ti.",
+      "word": "este",
+      "answer": "Estas",
+      "tr": {
+        "en": "These apples that I have here are for you.",
+        "es": "Estas manzanas que tengo aquí son para ti."
+      },
+      "why": {
+        "en": "Estas points at something near the speaker: here. It agrees with manzanas.",
+        "es": "Estas señala algo cerca de quien habla: aquí. Concuerda con manzanas."
+      }
+    },
+    {
+      "id": "dem-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "¿Son nuevos ___ zapatos que llevas ahí?",
+      "word": "ese",
+      "answer": "esos",
+      "tr": {
+        "en": "Are those shoes you have on new?",
+        "es": "¿Son nuevos esos zapatos que llevas ahí?"
+      },
+      "why": {
+        "en": "Esos points at something near the listener: there by you. It agrees with zapatos.",
+        "es": "Esos señala algo cerca de quien escucha: ahí. Concuerda con zapatos."
+      }
+    },
+    {
+      "id": "dem-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "esto",
+        "eso",
+        "aquello"
+      ],
+      "es": "Mira ___, aquí en mi mano: es una llave.",
+      "word": "esto",
+      "answer": "esto",
+      "tr": {
+        "en": "Look at this, here in my hand: it is a key.",
+        "es": "Mira esto, aquí en mi mano: es una llave."
+      },
+      "why": {
+        "en": "Esto does not go with a noun: it refers to an idea or to a thing without a name.",
+        "es": "Esto no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
+      }
+    },
+    {
+      "id": "dem-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "Ven aquí, a ___ silla, a mi lado.",
+      "word": "este",
+      "answer": "esta",
+      "tr": {
+        "en": "Come here, to this chair, next to me.",
+        "es": "Ven aquí, a esta silla, a mi lado."
+      },
+      "why": {
+        "en": "Esta points at something near the speaker: here. It agrees with silla.",
+        "es": "Esta señala algo cerca de quien habla: aquí. Concuerda con silla."
+      }
+    },
+    {
+      "id": "dem-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "Allí, en ___ edificios, viven mis abuelos.",
+      "word": "aquel",
+      "answer": "aquellos",
+      "tr": {
+        "en": "Over there, in those buildings, my grandparents live.",
+        "es": "Allí, en aquellos edificios, viven mis abuelos."
+      },
+      "why": {
+        "en": "Aquellos points at something far from both people: over there. It agrees with edificios.",
+        "es": "Aquellos señala algo lejos de los dos: allí. Concuerda con edificios."
+      }
+    },
+    {
+      "id": "dem-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "¿Me das ___ botella que está ahí, cerca de ti?",
+      "word": "ese",
+      "answer": "esa",
+      "tr": {
+        "en": "Can you give me that bottle there, near you?",
+        "es": "¿Me das esa botella que está ahí, cerca de ti?"
+      },
+      "why": {
+        "en": "Esa points at something near the listener: there by you. It agrees with botella.",
+        "es": "Esa señala algo cerca de quien escucha: ahí. Concuerda con botella."
+      }
+    },
+    {
+      "id": "dem-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "esto",
+        "eso",
+        "aquello"
+      ],
+      "es": "Dices que soy malo. ¡___ no es verdad!",
+      "word": "eso",
+      "answer": "Eso",
+      "tr": {
+        "en": "You say that I am bad. That is not true!",
+        "es": "Dices que soy malo. ¡Eso no es verdad!"
+      },
+      "why": {
+        "en": "Eso does not go with a noun: it refers to an idea or to a thing without a name.",
+        "es": "Eso no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
+      }
+    },
+    {
+      "id": "dem-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "Vivo aquí, en ___ edificio.",
+      "word": "este",
+      "answer": "este",
+      "tr": {
+        "en": "I live here, in this building.",
+        "es": "Vivo aquí, en este edificio."
+      },
+      "why": {
+        "en": "Este points at something near the speaker: here. It agrees with edificio.",
+        "es": "Este señala algo cerca de quien habla: aquí. Concuerda con edificio."
+      }
+    },
+    {
+      "id": "dem-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "este",
+        "ese",
+        "aquel"
+      ],
+      "es": "Las tiendas están lejos, allí, en ___ centro comercial.",
+      "word": "aquel",
+      "answer": "aquel",
+      "tr": {
+        "en": "The shops are far away, over there, in that shopping centre.",
+        "es": "Las tiendas están lejos, allí, en aquel centro comercial."
+      },
+      "why": {
+        "en": "Aquel points at something far from both people: over there. It agrees with centro.",
+        "es": "Aquel señala algo lejos de los dos: allí. Concuerda con centro."
+      }
+    },
+    {
+      "id": "dem-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This car is my brother's.",
+        "es": "Este carro es de mi hermano."
+      },
+      "es": "Este carro es de mi hermano."
+    },
+    {
+      "id": "dem-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "That girl works in my office.",
+        "es": "Esa chica trabaja en mi oficina."
+      },
+      "es": "Esa chica trabaja en mi oficina."
+    },
+    {
+      "id": "dem-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Who is that tall man over there?",
+        "es": "¿Quién es aquel hombre alto?"
+      },
+      "es": "¿Quién es aquel hombre alto?"
+    },
+    {
+      "id": "dem-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "These keys are not mine.",
+        "es": "Estas llaves no son mías."
+      },
+      "es": "Estas llaves no son mías."
+    },
+    {
+      "id": "dem-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I like this music a lot.",
+        "es": "Me gusta mucho esta música."
+      },
+      "es": "Me gusta mucho esta música.",
+      "accept": [
+        "Esta música me gusta mucho."
+      ]
+    },
+    {
+      "id": "dem-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How much is that blue shirt?",
+        "es": "¿Cuánto cuesta esa camisa azul?"
+      },
+      "es": "¿Cuánto cuesta esa camisa azul?"
+    },
+    {
+      "id": "dem-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Those trees over there are very old.",
+        "es": "Aquellos árboles son muy viejos."
+      },
+      "es": "Aquellos árboles son muy viejos."
+    },
+    {
+      "id": "dem-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't want to eat that today.",
+        "es": "Hoy no quiero comer eso."
+      },
+      "es": "Hoy no quiero comer eso.",
+      "accept": [
+        "No quiero comer eso hoy",
+        "Eso no quiero comer hoy"
+      ]
+    },
+    {
+      "id": "dem-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I am buying this dress and those shoes.",
+        "es": "Compro este vestido y esos zapatos."
+      },
+      "es": "Compro este vestido y esos zapatos.",
+      "accept": [
+        "Compro esos zapatos y este vestido"
+      ]
+    },
+    {
+      "id": "dem-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Tonight we are having dinner at home.",
+        "es": "Esta noche cenamos en casa."
+      },
+      "es": "Esta noche cenamos en casa.",
+      "accept": [
+        "Cenamos en casa esta noche",
+        "Cenamos esta noche en casa"
+      ]
     }
   ]
 }

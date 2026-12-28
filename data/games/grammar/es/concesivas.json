@@ -315,6 +315,50 @@
     "en": "A concessive sentence says that something is true or possible and still does not stop something else. Aunque means although or even if. After it, the indicative states a fact you are sure about. The subjunctive marks something that is not yet certain, or an argument you do not accept. After a pesar de comes a noun or an infinitive, and after a pesar de que comes a conjugated verb in the indicative. Two more structures, both starting with the word por, mean no matter how much, and they take the subjunctive.",
     "es": "La oración concesiva dice que algo es verdad o posible y, aun así, no impide otra cosa. Aunque significa a pesar de que o incluso si. Con indicativo damos un hecho seguro. Con subjuntivo hablamos de algo que todavía no es seguro, o de un argumento que no aceptamos. Tras a pesar de va un sustantivo o un infinitivo, y tras a pesar de que va un verbo conjugado en indicativo. Por más que y por mucho que significan sin importar cuánto, y piden subjuntivo."
   },
+  "glossary": [
+    {
+      "word": "oirá",
+      "gloss": {
+        "en": "will hear",
+        "es": "él o ella, futuro de oír"
+      }
+    },
+    {
+      "word": "millonario",
+      "gloss": {
+        "en": "millionaire",
+        "es": "persona con mucho dinero"
+      }
+    },
+    {
+      "word": "sonríe",
+      "gloss": {
+        "en": "smiles",
+        "es": "ríe sin ruido"
+      }
+    },
+    {
+      "word": "bici",
+      "gloss": {
+        "en": "bike",
+        "es": "bicicleta, en lenguaje familiar"
+      }
+    },
+    {
+      "word": "embargo",
+      "gloss": {
+        "en": "in sin embargo: however",
+        "es": "en sin embargo: pero, a pesar de eso"
+      }
+    },
+    {
+      "word": "Francia",
+      "gloss": {
+        "en": "France",
+        "es": "país de Europa, capital París"
+      }
+    }
+  ],
   "items": [
     {
       "id": "cnc-ch-01",
@@ -1146,6 +1190,947 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "cnc-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I am tired. I am going to the party. (aunque)",
+        "es": "Estoy cansado. Voy a la fiesta."
+      },
+      "answer": "Aunque estoy cansado, voy a la fiesta.",
+      "accept": [
+        "Voy a la fiesta aunque estoy cansado.",
+        "Voy a la fiesta, aunque estoy cansado."
+      ],
+      "wordIds": [
+        "2",
+        "69",
+        "33",
+        "438"
+      ],
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque estoy cansado).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque estoy cansado)."
+      }
+    },
+    {
+      "id": "cnc-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "He lives in France. He doesn't speak French. (aunque)",
+        "es": "Vive en Francia. No habla francés."
+      },
+      "answer": "Aunque vive en Francia, no habla francés.",
+      "accept": [
+        "No habla francés aunque vive en Francia.",
+        "No habla francés, aunque vive en Francia."
+      ],
+      "wordIds": [
+        "48",
+        "47",
+        "438"
+      ],
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque vive en Francia).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque vive en Francia)."
+      }
+    },
+    {
+      "id": "cnc-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "We have little money. We are happy. (aunque)",
+        "es": "Tenemos poco dinero. Somos felices."
+      },
+      "answer": "Aunque tenemos poco dinero, somos felices.",
+      "accept": [
+        "Somos felices aunque tenemos poco dinero.",
+        "Somos felices, aunque tenemos poco dinero."
+      ],
+      "wordIds": [
+        "16",
+        "153",
+        "11",
+        "10",
+        "438"
+      ],
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque tenemos poco dinero).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque tenemos poco dinero)."
+      }
+    },
+    {
+      "id": "cnc-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "Although he is rich, he lives in a small flat. (a pesar de)",
+        "es": "Aunque es rico, vive en un piso pequeño."
+      },
+      "answer": "A pesar de ser rico, vive en un piso pequeño.",
+      "accept": [
+        "Vive en un piso pequeño a pesar de ser rico."
+      ],
+      "wordIds": [
+        "438",
+        "418",
+        "48",
+        "1647",
+        "61"
+      ],
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de ser rico.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de ser rico."
+      }
+    },
+    {
+      "id": "cnc-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "Although she slept little, she worked well. (a pesar de)",
+        "es": "Aunque durmió poco, trabajó bien."
+      },
+      "answer": "A pesar de dormir poco, trabajó bien.",
+      "accept": [
+        "Trabajó bien a pesar de dormir poco.",
+        "A pesar de haber dormido poco, trabajó bien."
+      ],
+      "wordIds": [
+        "438",
+        "213",
+        "153",
+        "49",
+        "3"
+      ],
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de dormir poco.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de dormir poco."
+      }
+    },
+    {
+      "id": "cnc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "Although we have a car, we go by bike. (a pesar de)",
+        "es": "Aunque tenemos coche, vamos en bici."
+      },
+      "answer": "A pesar de tener coche, vamos en bici.",
+      "accept": [
+        "Vamos en bici a pesar de tener coche."
+      ],
+      "wordIds": [
+        "438",
+        "16",
+        "33"
+      ],
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de tener coche.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de tener coche."
+      }
+    },
+    {
+      "id": "cnc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Although it costs a lot, I'll buy it. (Now: even if it costs a lot.)",
+        "es": "Aunque cuesta mucho, lo compraré."
+      },
+      "answer": "Aunque cueste mucho, lo compraré.",
+      "accept": [
+        "Lo compraré aunque cueste mucho."
+      ],
+      "wordIds": [
+        "438",
+        "672",
+        "66",
+        "144"
+      ],
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque cueste mucho).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque cueste mucho)."
+      }
+    },
+    {
+      "id": "cnc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Although it is snowing, we'll go to the mountains. (Now: even if it snows.)",
+        "es": "Aunque nieva, iremos a la montaña."
+      },
+      "answer": "Aunque nieve, iremos a la montaña.",
+      "accept": [
+        "Iremos a la montaña aunque nieve."
+      ],
+      "wordIds": [
+        "438",
+        "1028",
+        "33"
+      ],
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque nieve).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque nieve)."
+      }
+    },
+    {
+      "id": "cnc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Although you don't want to, you have to eat. (Now: even if you don't want to.)",
+        "es": "Aunque no quieres, tienes que comer."
+      },
+      "answer": "Aunque no quieras, tienes que comer.",
+      "accept": [
+        "Tienes que comer aunque no quieras."
+      ],
+      "wordIds": [
+        "438",
+        "23",
+        "16",
+        "25"
+      ],
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque no quieras).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque no quieras)."
+      }
+    },
+    {
+      "id": "cnc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Although he apologises to me, I won't come back. (Now: even if he apologises.)",
+        "es": "Aunque me pide perdón, no volveré."
+      },
+      "answer": "Aunque me pida perdón, no volveré.",
+      "accept": [
+        "No volveré aunque me pida perdón."
+      ],
+      "wordIds": [
+        "438",
+        "223",
+        "802",
+        "201"
+      ],
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque me pida perdón).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque me pida perdón)."
+      }
+    },
+    {
+      "id": "cnc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ vivimos cerca, a ___ de todo nos vemos poco.",
+      "answers": [
+        "Aunque",
+        "pesar"
+      ],
+      "tr": {
+        "en": "Although we live close by, in spite of everything we see little of each other.",
+        "es": "Aunque vivimos cerca, a pesar de todo nos vemos poco."
+      },
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque vivimos cerca).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque vivimos cerca)."
+      }
+    },
+    {
+      "id": "cnc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A pesar ___ la lluvia y a pesar de ___ hacía frío, jugaron.",
+      "answers": [
+        "de",
+        "que"
+      ],
+      "tr": {
+        "en": "In spite of the rain and although it was cold, they played.",
+        "es": "A pesar de la lluvia y a pesar de que hacía frío, jugaron."
+      },
+      "why": {
+        "en": "Before a conjugated verb you need que: a pesar de que (a pesar de la lluvia, a pesar de que hacía).",
+        "es": "Delante de un verbo conjugado hace falta que: a pesar de que (a pesar de la lluvia, a pesar de que hacía)."
+      }
+    },
+    {
+      "id": "cnc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Por ___ que lo ___, no puedo olvidarla. (intentar, yo)",
+      "answers": [
+        "más",
+        "intente"
+      ],
+      "tr": {
+        "en": "However hard I try, I can't forget her.",
+        "es": "Por más que lo intente, no puedo olvidarla. (intentar, yo)"
+      },
+      "why": {
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: por más que lo intente.",
+        "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: por más que lo intente."
+      }
+    },
+    {
+      "id": "cnc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Aunque ayer ___, el campo está seco; aunque mañana ___, iremos. (llover)",
+      "answers": [
+        "llovió",
+        "llueva"
+      ],
+      "tr": {
+        "en": "Although it rained yesterday, the field is dry; even if it rains tomorrow, we'll go.",
+        "es": "Aunque ayer llovió, el campo está seco; aunque mañana llueva, iremos. (llover)"
+      },
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (un hecho: llovió).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (un hecho: llovió)."
+      }
+    },
+    {
+      "id": "cnc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A pesar de ___ herido, el jugador no ___ salir. (estar; querer)",
+      "answers": [
+        "estar",
+        "quiso"
+      ],
+      "tr": {
+        "en": "In spite of being injured, the player refused to go off.",
+        "es": "A pesar de estar herido, el jugador no quiso salir. (estar; querer)"
+      },
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de estar.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de estar."
+      }
+    },
+    {
+      "id": "cnc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Aunque no me ___, te ___ la verdad. (creer, tú; decir, yo)",
+      "answers": [
+        "creas",
+        "digo"
+      ],
+      "tr": {
+        "en": "Even if you don't believe me, I'm telling you the truth.",
+        "es": "Aunque no me creas, te digo la verdad. (creer, tú; decir, yo)"
+      },
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque no me creas).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque no me creas)."
+      }
+    },
+    {
+      "id": "cnc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Por mucho ___ ___, no llegarás a tiempo. (correr, tú)",
+      "answers": [
+        "que",
+        "corras"
+      ],
+      "tr": {
+        "en": "However much you run, you won't get there in time.",
+        "es": "Por mucho que corras, no llegarás a tiempo. (correr, tú)"
+      },
+      "why": {
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: por mucho que corras.",
+        "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: por mucho que corras."
+      }
+    },
+    {
+      "id": "cnc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A pesar ___ tráfico, llegamos ___ tiempo al aeropuerto.",
+      "answers": [
+        "del",
+        "a"
+      ],
+      "tr": {
+        "en": "In spite of the traffic, we got to the airport on time.",
+        "es": "A pesar del tráfico, llegamos a tiempo al aeropuerto."
+      },
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar del tráfico.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar del tráfico."
+      }
+    },
+    {
+      "id": "cnc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Aunque ___ que es difícil, voy a ___. (saber, yo; intentar)",
+      "answers": [
+        "sé",
+        "intentarlo"
+      ],
+      "tr": {
+        "en": "Although I know it's difficult, I'm going to try it.",
+        "es": "Aunque sé que es difícil, voy a intentarlo. (saber, yo; intentar)"
+      },
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque sé, es un hecho).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque sé, es un hecho)."
+      }
+    },
+    {
+      "id": "cnc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Come mucho y, sin ___, está ___ delgado.",
+      "answers": [
+        "embargo",
+        "muy"
+      ],
+      "tr": {
+        "en": "He eats a lot and, nevertheless, he is very thin.",
+        "es": "Come mucho y, sin embargo, está muy delgado."
+      },
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (sin embargo está).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (sin embargo está)."
+      }
+    },
+    {
+      "id": "cnc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "A pesar que su edad, corre cada día.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de su edad.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de su edad."
+      },
+      "tr": {
+        "en": "In spite of her age, she runs every day.",
+        "es": "A pesar de su edad, corre cada día."
+      }
+    },
+    {
+      "id": "cnc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aunque mañana hace mal tiempo, saldremos.",
+      "wrongIndex": 2,
+      "answer": "haga",
+      "explain": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque mañana haga).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque mañana haga)."
+      },
+      "tr": {
+        "en": "Even if the weather is bad tomorrow, we'll go out.",
+        "es": "Aunque mañana haga mal tiempo, saldremos."
+      }
+    },
+    {
+      "id": "cnc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aunque ayer estuviera enfermo, vino a trabajar.",
+      "wrongIndex": 2,
+      "answer": "estuvo",
+      "explain": {
+        "en": "Aunque + indicative: a real fact given as information (aunque estuvo enfermo).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque estuvo enfermo)."
+      },
+      "tr": {
+        "en": "Although he was ill yesterday, he came to work.",
+        "es": "Aunque ayer estuvo enfermo, vino a trabajar."
+      }
+    },
+    {
+      "id": "cnc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "A pesar de tiene miedo, saltó.",
+      "wrongIndex": 3,
+      "answer": "tener",
+      "explain": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de tener miedo.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de tener miedo."
+      },
+      "tr": {
+        "en": "In spite of being afraid, he jumped.",
+        "es": "A pesar de tener miedo, saltó."
+      }
+    },
+    {
+      "id": "cnc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Por más que gritas, nadie te oirá.",
+      "wrongIndex": 3,
+      "answer": "grites",
+      "explain": {
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: por más que grites.",
+        "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: por más que grites."
+      },
+      "tr": {
+        "en": "However much you shout, nobody will hear you.",
+        "es": "Por más que grites, nadie te oirá."
+      }
+    },
+    {
+      "id": "cnc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Pero es joven, sabe mucho.",
+      "wrongIndex": 0,
+      "answer": "Aunque",
+      "explain": {
+        "en": "Aunque + indicative: a real fact given as information (aunque es joven).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque es joven)."
+      },
+      "tr": {
+        "en": "Although he is young, he knows a lot.",
+        "es": "Aunque es joven, sabe mucho."
+      }
+    },
+    {
+      "id": "cnc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "A pesar de como perdimos, estoy contenta.",
+      "wrongIndex": 3,
+      "answer": "que",
+      "explain": {
+        "en": "Before a conjugated verb you need que: a pesar de que (a pesar de que perdimos).",
+        "es": "Delante de un verbo conjugado hace falta que: a pesar de que (a pesar de que perdimos)."
+      },
+      "tr": {
+        "en": "Although we lost, I'm happy.",
+        "es": "A pesar de que perdimos, estoy contenta."
+      }
+    },
+    {
+      "id": "cnc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aunque soy millonario, seguiría trabajando.",
+      "wrongIndex": 1,
+      "answer": "fuera",
+      "explain": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque fuera, no es real).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque fuera, no es real)."
+      },
+      "tr": {
+        "en": "Even if I were a millionaire, I would go on working.",
+        "es": "Aunque fuera millonario, seguiría trabajando."
+      }
+    },
+    {
+      "id": "cnc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Por muy caro que es, lo quiero.",
+      "wrongIndex": 4,
+      "answer": "sea",
+      "explain": {
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: por muy caro que sea.",
+        "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: por muy caro que sea."
+      },
+      "tr": {
+        "en": "However expensive it is, I want it.",
+        "es": "Por muy caro que sea, lo quiero."
+      }
+    },
+    {
+      "id": "cnc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "A pesar el ruido, el niño duerme.",
+      "wrongIndex": 2,
+      "answer": "del",
+      "explain": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar del ruido.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar del ruido."
+      },
+      "tr": {
+        "en": "In spite of the noise, the child is sleeping.",
+        "es": "A pesar del ruido, el niño duerme."
+      }
+    },
+    {
+      "id": "cnc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "aunque",
+        "a pesar de",
+        "sin embargo"
+      ],
+      "es": "___ me lo jures, no te creo.",
+      "word": "aunque",
+      "answer": "Aunque",
+      "tr": {
+        "en": "Even if you swear it to me, I don't believe you.",
+        "es": "Aunque me lo jures, no te creo."
+      },
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque me lo jures).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque me lo jures)."
+      }
+    },
+    {
+      "id": "cnc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "aunque",
+        "a pesar de",
+        "sin embargo"
+      ],
+      "es": "Ganaron ___ los errores del portero.",
+      "word": "a pesar de",
+      "answer": "a pesar de",
+      "tr": {
+        "en": "They won in spite of the goalkeeper's mistakes.",
+        "es": "Ganaron a pesar de los errores del portero."
+      },
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de los errores.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de los errores."
+      }
+    },
+    {
+      "id": "cnc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "aunque",
+        "a pesar de",
+        "sin embargo"
+      ],
+      "es": "Era tarde; ___, la tienda seguía abierta.",
+      "word": "sin embargo",
+      "answer": "sin embargo",
+      "tr": {
+        "en": "It was late; however, the shop was still open.",
+        "es": "Era tarde; sin embargo, la tienda seguía abierta."
+      },
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (sin embargo seguía).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (sin embargo seguía)."
+      }
+    },
+    {
+      "id": "cnc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "conocer",
+        "insistir",
+        "decir"
+      ],
+      "es": "Aunque lo ___ desde niño, no confío en él.",
+      "word": "conocer",
+      "answer": "conozco",
+      "tr": {
+        "en": "Although I have known him since childhood, I don't trust him.",
+        "es": "Aunque lo conozco desde niño, no confío en él."
+      },
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque lo conozco).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque lo conozco)."
+      }
+    },
+    {
+      "id": "cnc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "conocer",
+        "insistir",
+        "decir"
+      ],
+      "es": "Por mucho que ___, no cambiaré de idea.",
+      "word": "insistir",
+      "answer": "insistas",
+      "tr": {
+        "en": "However much you insist, I won't change my mind.",
+        "es": "Por mucho que insistas, no cambiaré de idea."
+      },
+      "why": {
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: por mucho que insistas.",
+        "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: por mucho que insistas."
+      }
+    },
+    {
+      "id": "cnc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "conocer",
+        "insistir",
+        "decir"
+      ],
+      "es": "Digan lo que ___, yo tengo razón.",
+      "word": "decir",
+      "answer": "digan",
+      "tr": {
+        "en": "Whatever they say, I'm right.",
+        "es": "Digan lo que digan, yo tengo razón."
+      },
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (digan lo que digan).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (digan lo que digan)."
+      }
+    },
+    {
+      "id": "cnc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "perder",
+        "haber",
+        "ganar"
+      ],
+      "es": "A pesar de ___ el partido, los hinchas cantaron.",
+      "word": "perder",
+      "answer": "perder",
+      "tr": {
+        "en": "In spite of losing the match, the fans sang.",
+        "es": "A pesar de perder el partido, los hinchas cantaron."
+      },
+      "why": {
+        "en": "A pesar de goes with a noun or an infinitive: a pesar de perder.",
+        "es": "A pesar de va con un sustantivo o un infinitivo: a pesar de perder."
+      }
+    },
+    {
+      "id": "cnc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "perder",
+        "haber",
+        "ganar"
+      ],
+      "es": "Aunque ya no ___ entradas, iremos a la puerta.",
+      "word": "haber",
+      "answer": "haya",
+      "tr": {
+        "en": "Even if there are no tickets left, we'll go to the entrance.",
+        "es": "Aunque ya no haya entradas, iremos a la puerta."
+      },
+      "why": {
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque no haya).",
+        "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque no haya)."
+      }
+    },
+    {
+      "id": "cnc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "perder",
+        "haber",
+        "ganar"
+      ],
+      "es": "Aunque ahora ___ mucho, tiene un coche viejo.",
+      "word": "ganar",
+      "answer": "gana",
+      "tr": {
+        "en": "Although he earns a lot now, he has an old car.",
+        "es": "Aunque ahora gana mucho, tiene un coche viejo."
+      },
+      "why": {
+        "en": "Aunque + indicative: a real fact given as information (aunque ahora gana mucho, es un hecho).",
+        "es": "Aunque + indicativo: es un hecho real que se da como información (aunque ahora gana mucho, es un hecho)."
+      }
+    },
+    {
+      "id": "cnc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "aunque",
+        "a pesar de",
+        "por más que"
+      ],
+      "es": "___ busco, no encuentro mis lentes.",
+      "word": "por más que",
+      "answer": "Por más que",
+      "tr": {
+        "en": "However much I look, I can't find my glasses.",
+        "es": "Por más que busco, no encuentro mis lentes."
+      },
+      "why": {
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: si es un hecho repetido, puede ir en indicativo: por más que busco.",
+        "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: si es un hecho repetido, puede ir en indicativo: por más que busco."
+      }
+    },
+    {
+      "id": "cnc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Although I'm not hungry, I'll try the dessert.",
+        "es": "Aunque no tengo hambre, probaré el postre."
+      },
+      "es": "Aunque no tengo hambre, probaré el postre.",
+      "accept": [
+        "Probaré el postre aunque no tengo hambre"
+      ]
+    },
+    {
+      "id": "cnc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'll wait for you even if you are late.",
+        "es": "Te esperaré aunque llegues tarde."
+      },
+      "es": "Te esperaré aunque llegues tarde.",
+      "accept": [
+        "Aunque llegues tarde te esperaré"
+      ]
+    },
+    {
+      "id": "cnc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "In spite of everything, we are friends.",
+        "es": "A pesar de todo, somos amigos."
+      },
+      "es": "A pesar de todo, somos amigos.",
+      "accept": [
+        "Somos amigos a pesar de todo"
+      ]
+    },
+    {
+      "id": "cnc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He went out without a coat in spite of the cold.",
+        "es": "Salió sin abrigo a pesar del frío."
+      },
+      "es": "Salió sin abrigo a pesar del frío.",
+      "accept": [
+        "A pesar del frío salió sin abrigo"
+      ]
+    },
+    {
+      "id": "cnc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Although it sounds like a lie, it is true.",
+        "es": "Aunque parezca mentira, es verdad."
+      },
+      "es": "Aunque parezca mentira, es verdad.",
+      "accept": [
+        "Es verdad aunque parezca mentira"
+      ]
+    },
+    {
+      "id": "cnc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "However much you cry, we won't go.",
+        "es": "Por más que llores, no iremos."
+      },
+      "es": "Por más que llores, no iremos.",
+      "accept": [
+        "No iremos por más que llores"
+      ]
+    },
+    {
+      "id": "cnc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She smiles in spite of being sad.",
+        "es": "Sonríe a pesar de estar triste."
+      },
+      "es": "Sonríe a pesar de estar triste.",
+      "accept": [
+        "A pesar de estar triste sonríe"
+      ]
+    },
+    {
+      "id": "cnc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Although we were poor, we never lacked food.",
+        "es": "Aunque éramos pobres, nunca nos faltó comida."
+      },
+      "es": "Aunque éramos pobres, nunca nos faltó comida.",
+      "accept": [
+        "Nunca nos faltó comida aunque éramos pobres"
+      ]
+    },
+    {
+      "id": "cnc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wouldn't do it even if they paid me.",
+        "es": "No lo haría aunque me pagaran."
+      },
+      "es": "No lo haría aunque me pagaran.",
+      "accept": [
+        "Aunque me pagaran no lo haría"
+      ]
+    },
+    {
+      "id": "cnc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He is eighty and yet he dances.",
+        "es": "Tiene ochenta años y sin embargo baila."
+      },
+      "es": "Tiene ochenta años y sin embargo baila."
     }
   ]
 }

@@ -426,6 +426,29 @@
     "en": "The past perfect is for something that had already happened before another moment in the past. You build it from the past form of the helping verb, followed by the participle. The participle never changes, and nothing can come between the two parts: a pronoun goes in front of both. It often appears with the words already, not yet and never. When two past events are in one sentence, the earlier one gets this tense, and the later one gets the simple past or the imperfect. Learn the irregular participles too.",
     "es": "El pluscuamperfecto expresa una acción que ya había ocurrido antes de otro momento del pasado. Se forma con el imperfecto del verbo auxiliar y el participio. El participio no cambia nunca, y entre las dos partes no puede ir nada: el pronombre va delante de todo. Suele aparecer con las palabras ya, todavía no y nunca. Cuando hay dos hechos pasados en la misma frase, el anterior lleva este tiempo y el posterior lleva el indefinido o el imperfecto. Aprende también los participios irregulares."
   },
+  "glossary": [
+    {
+      "word": "idas",
+      "gloss": {
+        "en": "gone (feminine plural)",
+        "es": "participio de ir, en femenino plural"
+      }
+    },
+    {
+      "word": "reconocí",
+      "gloss": {
+        "en": "I recognised",
+        "es": "supe quién o qué era"
+      }
+    },
+    {
+      "word": "construyó",
+      "gloss": {
+        "en": "built",
+        "es": "él o ella, pasado de construir"
+      }
+    }
+  ],
   "items": [
     {
       "id": "plu-ch-01",
@@ -1273,6 +1296,906 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "plu-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "Ana has arrived late.",
+        "es": "Ana ha llegado tarde."
+      },
+      "answer": "Ana había llegado tarde.",
+      "wordIds": [
+        "105",
+        "149",
+        "174"
+      ],
+      "why": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: ha llegado → había llegado.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: ha llegado → había llegado."
+      }
+    },
+    {
+      "id": "plu-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "We have eaten at home.",
+        "es": "Hemos comido en casa."
+      },
+      "answer": "Habíamos comido en casa.",
+      "accept": [
+        "Nosotros habíamos comido en casa."
+      ],
+      "wordIds": [
+        "105",
+        "25",
+        "1194"
+      ],
+      "why": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: hemos comido → habíamos comido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: hemos comido → habíamos comido."
+      }
+    },
+    {
+      "id": "plu-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I have lost my passport.",
+        "es": "He perdido el pasaporte."
+      },
+      "answer": "Había perdido el pasaporte.",
+      "accept": [
+        "Yo había perdido el pasaporte."
+      ],
+      "wordIds": [
+        "105",
+        "233"
+      ],
+      "why": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: he perdido → había perdido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: he perdido → había perdido."
+      }
+    },
+    {
+      "id": "plu-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "My friends have come back from Peru.",
+        "es": "Mis amigos han vuelto de Perú."
+      },
+      "answer": "Mis amigos habían vuelto de Perú.",
+      "wordIds": [
+        "40",
+        "105",
+        "201"
+      ],
+      "why": {
+        "en": "The participle is irregular: volver → vuelto.",
+        "es": "El participio es irregular: volver → vuelto."
+      }
+    },
+    {
+      "id": "plu-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "Have you seen this film?",
+        "es": "¿Has visto esta película?"
+      },
+      "answer": "¿Habías visto esta película?",
+      "accept": [
+        "¿Tú habías visto esta película?"
+      ],
+      "wordIds": [
+        "105",
+        "78",
+        "2"
+      ],
+      "why": {
+        "en": "The participle is irregular: ver → visto.",
+        "es": "El participio es irregular: ver → visto."
+      }
+    },
+    {
+      "id": "plu-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "The train left at eight.",
+        "es": "El tren salió a las ocho."
+      },
+      "answer": "El tren había salido a las ocho.",
+      "wordIds": [
+        "199",
+        "193",
+        "105"
+      ],
+      "why": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: salió → había salido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: salió → había salido."
+      }
+    },
+    {
+      "id": "plu-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "My grandfather built the house.",
+        "es": "Mi abuelo construyó la casa."
+      },
+      "answer": "Mi abuelo había construido la casa.",
+      "wordIds": [
+        "1194",
+        "105"
+      ],
+      "why": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: construyó → había construido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: construyó → había construido."
+      }
+    },
+    {
+      "id": "plu-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "They wrote the letter together.",
+        "es": "Escribieron la carta juntos."
+      },
+      "answer": "Habían escrito la carta juntos.",
+      "accept": [
+        "Ellos habían escrito la carta juntos.",
+        "Ustedes habían escrito la carta juntos."
+      ],
+      "wordIds": [
+        "146",
+        "624",
+        "105"
+      ],
+      "why": {
+        "en": "The participle is irregular: escribir → escrito.",
+        "es": "El participio es irregular: escribir → escrito."
+      }
+    },
+    {
+      "id": "plu-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "We opened all the windows.",
+        "es": "Abrimos todas las ventanas."
+      },
+      "answer": "Habíamos abierto todas las ventanas.",
+      "accept": [
+        "Nosotros habíamos abierto todas las ventanas."
+      ],
+      "wordIds": [
+        "147",
+        "270",
+        "105"
+      ],
+      "why": {
+        "en": "The participle is irregular: abrir → abierto.",
+        "es": "El participio es irregular: abrir → abierto."
+      }
+    },
+    {
+      "id": "plu-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I put the keys on the table.",
+        "es": "Puse las llaves en la mesa."
+      },
+      "answer": "Había puesto las llaves en la mesa.",
+      "accept": [
+        "Yo había puesto las llaves en la mesa."
+      ],
+      "wordIds": [
+        "198",
+        "271",
+        "105"
+      ],
+      "why": {
+        "en": "The participle is irregular: poner → puesto.",
+        "es": "El participio es irregular: poner → puesto."
+      }
+    },
+    {
+      "id": "plu-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando ___ al cine, la película ya ___. (llegar; empezar)",
+      "answers": [
+        "llegamos",
+        "había empezado"
+      ],
+      "tr": {
+        "en": "When we got to the cinema, the film had already started.",
+        "es": "Cuando llegamos al cine, la película ya había empezado. (llegar; empezar)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: había empezado, llegamos.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: había empezado, llegamos."
+      }
+    },
+    {
+      "id": "plu-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No ___ hambre porque ya ___. (tener; cenar, yo)",
+      "answers": [
+        "tenía",
+        "había cenado"
+      ],
+      "tr": {
+        "en": "I wasn't hungry because I had already had dinner.",
+        "es": "No tenía hambre porque ya había cenado. (tener; cenar, yo)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: había cenado.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: había cenado."
+      }
+    },
+    {
+      "id": "plu-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Marta ___ triste porque ___ su gato. (estar; perder)",
+      "answers": [
+        "estaba",
+        "había perdido"
+      ],
+      "tr": {
+        "en": "Marta was sad because she had lost her cat.",
+        "es": "Marta estaba triste porque había perdido su gato. (estar; perder)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: había perdido.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: había perdido."
+      }
+    },
+    {
+      "id": "plu-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ellos ya ___ las maletas cuando ___ el taxi. (hacer; llamar)",
+      "answers": [
+        "habían hecho",
+        "llamó"
+      ],
+      "tr": {
+        "en": "They had already packed when the taxi called.",
+        "es": "Ellos ya habían hecho las maletas cuando llamó el taxi. (hacer; llamar)"
+      },
+      "why": {
+        "en": "The participle is irregular: hacer → hecho.",
+        "es": "El participio es irregular: hacer → hecho."
+      }
+    },
+    {
+      "id": "plu-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Nunca ___ el mar hasta que ___ a esa playa. (ver; ir)",
+      "answers": [
+        "habíamos visto",
+        "fuimos"
+      ],
+      "tr": {
+        "en": "We had never seen the sea until we went to that beach.",
+        "es": "Nunca habíamos visto el mar hasta que fuimos a esa playa. (ver; ir)"
+      },
+      "why": {
+        "en": "The participle is irregular: ver → visto.",
+        "es": "El participio es irregular: ver → visto."
+      }
+    },
+    {
+      "id": "plu-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Luis me ___ que ___ una moto. (decir; comprar)",
+      "answers": [
+        "dijo",
+        "había comprado"
+      ],
+      "tr": {
+        "en": "Luis told me he had bought a motorbike.",
+        "es": "Luis me dijo que había comprado una moto. (decir; comprar)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: había comprado, dijo.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: había comprado, dijo."
+      }
+    },
+    {
+      "id": "plu-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Ya te ___ cuando te ___? (dormirse; llamar, yo)",
+      "answers": [
+        "habías dormido",
+        "llamé"
+      ],
+      "tr": {
+        "en": "Had you already fallen asleep when I called you?",
+        "es": "¿Ya te habías dormido cuando te llamé? (dormirse; llamar, yo)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: te habías dormido, llamé.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: te habías dormido, llamé."
+      }
+    },
+    {
+      "id": "plu-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La calle ___ mojada porque ___. (estar; llover)",
+      "answers": [
+        "estaba",
+        "había llovido"
+      ],
+      "tr": {
+        "en": "The street was wet because it had rained.",
+        "es": "La calle estaba mojada porque había llovido. (estar; llover)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: había llovido.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: había llovido."
+      }
+    },
+    {
+      "id": "plu-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando ___ a casa, alguien ___ la ventana. (volver, yo; romper)",
+      "answers": [
+        "volví",
+        "había roto"
+      ],
+      "tr": {
+        "en": "When I got back home, someone had broken the window.",
+        "es": "Cuando volví a casa, alguien había roto la ventana. (volver, yo; romper)"
+      },
+      "why": {
+        "en": "The participle is irregular: romper → roto.",
+        "es": "El participio es irregular: romper → roto."
+      }
+    },
+    {
+      "id": "plu-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los niños ___ tanto que no ___ postre. (comer; querer)",
+      "answers": [
+        "habían comido",
+        "quisieron"
+      ],
+      "tr": {
+        "en": "The children had eaten so much that they didn't want dessert.",
+        "es": "Los niños habían comido tanto que no quisieron postre. (comer; querer)"
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: habían comido, quisieron.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: habían comido, quisieron."
+      }
+    },
+    {
+      "id": "plu-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando llegué, ellos ya habían cenados.",
+      "wrongIndex": 5,
+      "answer": "cenado",
+      "explain": {
+        "en": "With haber the participle never changes: habían cenado.",
+        "es": "Con haber el participio no cambia nunca: habían cenado."
+      },
+      "tr": {
+        "en": "When I arrived, they had already had dinner.",
+        "es": "Cuando llegué, ellos ya habían cenado."
+      }
+    },
+    {
+      "id": "plu-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ana me dijo que había escribido un correo.",
+      "wrongIndex": 5,
+      "answer": "escrito",
+      "explain": {
+        "en": "The participle is irregular: escribir → escrito.",
+        "es": "El participio es irregular: escribir → escrito."
+      },
+      "tr": {
+        "en": "Ana told me she had written an email.",
+        "es": "Ana me dijo que había escrito un correo."
+      }
+    },
+    {
+      "id": "plu-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros había salido antes de la lluvia.",
+      "wrongIndex": 1,
+      "answer": "habíamos",
+      "explain": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: nosotros habíamos salido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: nosotros habíamos salido."
+      },
+      "tr": {
+        "en": "We had left before the rain.",
+        "es": "Nosotros habíamos salido antes de la lluvia."
+      }
+    },
+    {
+      "id": "plu-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "No sabía que tú había vivido en Chile.",
+      "wrongIndex": 4,
+      "answer": "habías",
+      "explain": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: tú habías vivido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: tú habías vivido."
+      },
+      "tr": {
+        "en": "I didn't know that you had lived in Chile.",
+        "es": "No sabía que tú habías vivido en Chile."
+      }
+    },
+    {
+      "id": "plu-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "La tienda ya había cerrada.",
+      "wrongIndex": 4,
+      "answer": "cerrado",
+      "explain": {
+        "en": "With haber the participle never changes: había cerrado.",
+        "es": "Con haber el participio no cambia nunca: había cerrado."
+      },
+      "tr": {
+        "en": "The shop had already closed.",
+        "es": "La tienda ya había cerrado."
+      }
+    },
+    {
+      "id": "plu-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi madre había ponido la mesa.",
+      "wrongIndex": 3,
+      "answer": "puesto",
+      "explain": {
+        "en": "The participle is irregular: poner → puesto.",
+        "es": "El participio es irregular: poner → puesto."
+      },
+      "tr": {
+        "en": "My mother had set the table.",
+        "es": "Mi madre había puesto la mesa."
+      }
+    },
+    {
+      "id": "plu-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nunca han viajado en barco hasta ese verano.",
+      "wrongIndex": 1,
+      "answer": "habían",
+      "explain": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: habían viajado.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: habían viajado."
+      },
+      "tr": {
+        "en": "They had never travelled by boat until that summer.",
+        "es": "Nunca habían viajado en barco hasta ese verano."
+      }
+    },
+    {
+      "id": "plu-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "El ladrón había abrido la puerta con una llave.",
+      "wrongIndex": 3,
+      "answer": "abierto",
+      "explain": {
+        "en": "The participle is irregular: abrir → abierto.",
+        "es": "El participio es irregular: abrir → abierto."
+      },
+      "tr": {
+        "en": "The thief had opened the door with a key.",
+        "es": "El ladrón había abierto la puerta con una llave."
+      }
+    },
+    {
+      "id": "plu-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis hermanas ya se habían idas.",
+      "wrongIndex": 5,
+      "answer": "ido",
+      "explain": {
+        "en": "With haber the participle never changes: se habían ido.",
+        "es": "Con haber el participio no cambia nunca: se habían ido."
+      },
+      "tr": {
+        "en": "My sisters had already left.",
+        "es": "Mis hermanas ya se habían ido."
+      }
+    },
+    {
+      "id": "plu-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando murió mi abuela, yo todavía no he nacido.",
+      "wrongIndex": 7,
+      "answer": "había",
+      "explain": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: murió, no había nacido.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: murió, no había nacido."
+      },
+      "tr": {
+        "en": "When my grandmother died, I had not yet been born.",
+        "es": "Cuando murió mi abuela, yo todavía no había nacido."
+      }
+    },
+    {
+      "id": "plu-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "morir",
+        "romper"
+      ],
+      "es": "Carlos nunca me ___ la verdad.",
+      "word": "decir",
+      "answer": "había dicho",
+      "tr": {
+        "en": "Carlos had never told me the truth.",
+        "es": "Carlos nunca me había dicho la verdad."
+      },
+      "why": {
+        "en": "The participle is irregular: decir → dicho.",
+        "es": "El participio es irregular: decir → dicho."
+      }
+    },
+    {
+      "id": "plu-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "morir",
+        "romper"
+      ],
+      "es": "Cuando nací, mis abuelos ya ___.",
+      "word": "morir",
+      "answer": "habían muerto",
+      "tr": {
+        "en": "When I was born, my grandparents had already died.",
+        "es": "Cuando nací, mis abuelos ya habían muerto."
+      },
+      "why": {
+        "en": "The participle is irregular: morir → muerto.",
+        "es": "El participio es irregular: morir → muerto."
+      }
+    },
+    {
+      "id": "plu-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "morir",
+        "romper"
+      ],
+      "es": "Tuve que comprar otro vaso porque ___ el mío.",
+      "word": "romper",
+      "answer": "había roto",
+      "tr": {
+        "en": "I had to buy another glass because I had broken mine.",
+        "es": "Tuve que comprar otro vaso porque había roto el mío."
+      },
+      "why": {
+        "en": "The participle is irregular: romper → roto.",
+        "es": "El participio es irregular: romper → roto."
+      }
+    },
+    {
+      "id": "plu-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "estudiar",
+        "olvidar",
+        "vender"
+      ],
+      "es": "Aprobé porque ___ mucho.",
+      "word": "estudiar",
+      "answer": "había estudiado",
+      "tr": {
+        "en": "I passed because I had studied a lot.",
+        "es": "Aprobé porque había estudiado mucho."
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: había estudiado, aprobé.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: había estudiado, aprobé."
+      }
+    },
+    {
+      "id": "plu-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "estudiar",
+        "olvidar",
+        "vender"
+      ],
+      "es": "Volvimos a casa porque ___ las entradas.",
+      "word": "olvidar",
+      "answer": "habíamos olvidado",
+      "tr": {
+        "en": "We went back home because we had forgotten the tickets.",
+        "es": "Volvimos a casa porque habíamos olvidado las entradas."
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: habíamos olvidado, volvimos.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: habíamos olvidado, volvimos."
+      }
+    },
+    {
+      "id": "plu-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "estudiar",
+        "olvidar",
+        "vender"
+      ],
+      "es": "Quise comprar el piso, pero los dueños ya lo ___.",
+      "word": "vender",
+      "answer": "habían vendido",
+      "tr": {
+        "en": "I wanted to buy the flat, but the owners had already sold it.",
+        "es": "Quise comprar el piso, pero los dueños ya lo habían vendido."
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: habían vendido.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: habían vendido."
+      }
+    },
+    {
+      "id": "plu-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "terminar",
+        "ver",
+        "conocer"
+      ],
+      "es": "Cuando empezó la fiesta, tú ya ___ el trabajo.",
+      "word": "terminar",
+      "answer": "habías terminado",
+      "tr": {
+        "en": "When the party started, you had already finished the work.",
+        "es": "Cuando empezó la fiesta, tú ya habías terminado el trabajo."
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: habías terminado, empezó.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: habías terminado, empezó."
+      }
+    },
+    {
+      "id": "plu-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "terminar",
+        "ver",
+        "conocer"
+      ],
+      "es": "Era la mejor playa que yo ___.",
+      "word": "ver",
+      "answer": "había visto",
+      "tr": {
+        "en": "It was the best beach I had ever seen.",
+        "es": "Era la mejor playa que yo había visto."
+      },
+      "why": {
+        "en": "The participle is irregular: ver → visto.",
+        "es": "El participio es irregular: ver → visto."
+      }
+    },
+    {
+      "id": "plu-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "terminar",
+        "ver",
+        "conocer"
+      ],
+      "es": "Antes de casarse, mis padres se ___ en el trabajo.",
+      "word": "conocer",
+      "answer": "habían conocido",
+      "tr": {
+        "en": "Before getting married, my parents had met at work.",
+        "es": "Antes de casarse, mis padres se habían conocido en el trabajo."
+      },
+      "why": {
+        "en": "The past perfect is había, habías, había… + participle and tells what came before another past event: se habían conocido.",
+        "es": "El pluscuamperfecto es había, habías, había… + participio, y cuenta algo anterior a otro pasado: se habían conocido."
+      }
+    },
+    {
+      "id": "plu-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "invitar",
+        "pagar",
+        "limpiar"
+      ],
+      "es": "No nos dejaron salir porque no ___ la cuenta.",
+      "word": "pagar",
+      "answer": "habíamos pagado",
+      "tr": {
+        "en": "They didn't let us leave because we hadn't paid the bill.",
+        "es": "No nos dejaron salir porque no habíamos pagado la cuenta."
+      },
+      "why": {
+        "en": "What happened first goes in the past perfect, what came later in the preterite: no habíamos pagado.",
+        "es": "Lo que pasó antes va en pluscuamperfecto; lo que pasó después, en indefinido: no habíamos pagado."
+      }
+    },
+    {
+      "id": "plu-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We had already bought the plane tickets.",
+        "es": "Ya habíamos comprado los billetes del avión."
+      },
+      "es": "Ya habíamos comprado los billetes del avión.",
+      "accept": [
+        "Habíamos comprado ya los billetes del avión"
+      ]
+    },
+    {
+      "id": "plu-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I had never tried Mexican food.",
+        "es": "Nunca había probado la comida mexicana."
+      },
+      "es": "Nunca había probado la comida mexicana."
+    },
+    {
+      "id": "plu-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Luis didn't come because he had had an accident.",
+        "es": "Luis no vino porque había tenido un accidente."
+      },
+      "es": "Luis no vino porque había tenido un accidente."
+    },
+    {
+      "id": "plu-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When I woke up, my boyfriend had left.",
+        "es": "Cuando me desperté, mi novio se había ido."
+      },
+      "es": "Cuando me desperté, mi novio se había ido.",
+      "accept": [
+        "Mi novio se había ido cuando me desperté"
+      ]
+    },
+    {
+      "id": "plu-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The teacher asked us if we had studied.",
+        "es": "El profesor nos preguntó si habíamos estudiado."
+      },
+      "es": "El profesor nos preguntó si habíamos estudiado."
+    },
+    {
+      "id": "plu-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I didn't recognise the house because they had painted it.",
+        "es": "No reconocí la casa porque la habían pintado."
+      },
+      "es": "No reconocí la casa porque la habían pintado."
+    },
+    {
+      "id": "plu-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They had not opened the museum yet.",
+        "es": "Todavía no habían abierto el museo."
+      },
+      "es": "Todavía no habían abierto el museo.",
+      "accept": [
+        "No habían abierto el museo todavía"
+      ]
+    },
+    {
+      "id": "plu-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My sister had left the keys inside.",
+        "es": "Mi hermana había dejado las llaves dentro."
+      },
+      "es": "Mi hermana había dejado las llaves dentro."
+    },
+    {
+      "id": "plu-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Had you been in this city before?",
+        "es": "¿Habías estado antes en esta ciudad?"
+      },
+      "es": "¿Habías estado antes en esta ciudad?",
+      "accept": [
+        "¿Antes habías estado en esta ciudad?",
+        "¿Habías estado en esta ciudad antes?"
+      ]
+    },
+    {
+      "id": "plu-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We got lost because we hadn't looked at the map.",
+        "es": "Nos perdimos porque no habíamos mirado el mapa."
+      },
+      "es": "Nos perdimos porque no habíamos mirado el mapa."
     }
   ]
 }

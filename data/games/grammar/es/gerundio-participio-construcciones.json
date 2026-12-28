@@ -396,6 +396,27 @@
         "en": "read (masculine plural participle)",
         "es": "participio de leer, masculino plural"
       }
+    },
+    {
+      "word": "oyendo",
+      "gloss": {
+        "en": "hearing, listening to",
+        "es": "gerundio de oír"
+      }
+    },
+    {
+      "word": "dimitió",
+      "gloss": {
+        "en": "resigned",
+        "es": "dejó su cargo"
+      }
+    },
+    {
+      "word": "trono",
+      "gloss": {
+        "en": "throne",
+        "es": "silla del rey"
+      }
     }
   ],
   "items": [
@@ -1261,6 +1282,944 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "gpc-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "If you eat less, you will feel better.",
+        "es": "Si comes menos, te sentirás mejor."
+      },
+      "answer": "Comiendo menos, te sentirás mejor.",
+      "accept": [
+        "Te sentirás mejor comiendo menos."
+      ],
+      "wordIds": [
+        "451",
+        "25",
+        "154",
+        "222",
+        "187"
+      ],
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: si comes → comiendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: si comes → comiendo."
+      }
+    },
+    {
+      "id": "gpc-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "As I had no money, I went back home.",
+        "es": "Como no tenía dinero, volví a casa."
+      },
+      "answer": "No teniendo dinero, volví a casa.",
+      "wordIds": [
+        "25",
+        "16",
+        "201",
+        "1194"
+      ],
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: como no tenía → no teniendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: como no tenía → no teniendo."
+      }
+    },
+    {
+      "id": "gpc-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "When I was walking in the park, I saw your aunt.",
+        "es": "Cuando paseaba por el parque, vi a tu tía."
+      },
+      "answer": "Paseando por el parque, vi a tu tía.",
+      "accept": [
+        "Vi a tu tía paseando por el parque."
+      ],
+      "wordIds": [
+        "166",
+        "760",
+        "78"
+      ],
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: cuando paseaba → paseando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: cuando paseaba → paseando."
+      }
+    },
+    {
+      "id": "gpc-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "As I am the oldest, I look after my brothers.",
+        "es": "Como soy el mayor, cuido a mis hermanos."
+      },
+      "answer": "Siendo el mayor, cuido a mis hermanos.",
+      "wordIds": [
+        "25",
+        "11",
+        "613",
+        "340",
+        "42"
+      ],
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: como soy → siendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: como soy → siendo."
+      }
+    },
+    {
+      "id": "gpc-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "If you take this road, you'll get there sooner.",
+        "es": "Si tomas este camino, llegarás antes."
+      },
+      "answer": "Tomando este camino, llegarás antes.",
+      "accept": [
+        "Llegarás antes tomando este camino."
+      ],
+      "wordIds": [
+        "451",
+        "204",
+        "2",
+        "229",
+        "149"
+      ],
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: si tomas → tomando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: si tomas → tomando."
+      }
+    },
+    {
+      "id": "gpc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "When the party ended, we cleaned everything.",
+        "es": "Cuando terminó la fiesta, limpiamos todo."
+      },
+      "answer": "Terminada la fiesta, limpiamos todo.",
+      "accept": [
+        "Una vez terminada la fiesta, limpiamos todo."
+      ],
+      "wordIds": [
+        "166",
+        "219",
+        "332",
+        "97"
+      ],
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: la fiesta → terminada.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: la fiesta → terminada."
+      }
+    },
+    {
+      "id": "gpc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "When they closed the doors, the concert began.",
+        "es": "Cuando cerraron las puertas, empezó el concierto."
+      },
+      "answer": "Cerradas las puertas, empezó el concierto.",
+      "accept": [
+        "Una vez cerradas las puertas, empezó el concierto."
+      ],
+      "wordIds": [
+        "166",
+        "235",
+        "117",
+        "218"
+      ],
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: las puertas → cerradas.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: las puertas → cerradas."
+      }
+    },
+    {
+      "id": "gpc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "When they signed the contract, they made a toast.",
+        "es": "Cuando firmaron el contrato, brindaron."
+      },
+      "answer": "Firmado el contrato, brindaron.",
+      "accept": [
+        "Una vez firmado el contrato, brindaron."
+      ],
+      "wordIds": [
+        "166",
+        "837",
+        "1347",
+        "4407"
+      ],
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: el contrato → firmado.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: el contrato → firmado."
+      }
+    },
+    {
+      "id": "gpc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "I have already packed. (tener + participle)",
+        "es": "Ya he hecho las maletas."
+      },
+      "answer": "Ya tengo hechas las maletas.",
+      "accept": [
+        "Tengo hechas las maletas.",
+        "Ya tengo las maletas hechas.",
+        "Tengo ya hechas las maletas."
+      ],
+      "wordIds": [
+        "105",
+        "76",
+        "699",
+        "16"
+      ],
+      "why": {
+        "en": "Tener + participle: the result, and the participle agrees with the object (las maletas → hechas).",
+        "es": "Tener + participio: el resultado, y el participio concuerda con el objeto (las maletas → hechas)."
+      }
+    },
+    {
+      "id": "gpc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "Ana has already reserved the seats. (tener + participle)",
+        "es": "Ana ya ha reservado los asientos."
+      },
+      "answer": "Ana ya tiene reservados los asientos.",
+      "accept": [
+        "Ana ya tiene los asientos reservados.",
+        "Ana tiene reservados los asientos."
+      ],
+      "wordIds": [
+        "105",
+        "1039",
+        "1135",
+        "16"
+      ],
+      "why": {
+        "en": "Tener + participle: the result, and the participle agrees with the object (los asientos → reservados).",
+        "es": "Tener + participio: el resultado, y el participio concuerda con el objeto (los asientos → reservados)."
+      }
+    },
+    {
+      "id": "gpc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ el periódico, me enteré ___ la noticia. (leer)",
+      "answers": [
+        "Leyendo",
+        "de"
+      ],
+      "tr": {
+        "en": "Reading the newspaper, I found out the news.",
+        "es": "Leyendo el periódico, me enteré de la noticia. (leer)"
+      },
+      "why": {
+        "en": "The form is irregular: leer → leyendo.",
+        "es": "La forma es irregular: leer → leyendo."
+      }
+    },
+    {
+      "id": "gpc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ las cartas, Marta salió ___ a correos. (escribir; correr)",
+      "answers": [
+        "Escritas",
+        "corriendo"
+      ],
+      "tr": {
+        "en": "Once the letters were written, Marta ran off to the post office.",
+        "es": "Escritas las cartas, Marta salió corriendo a correos. (escribir; correr)"
+      },
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: las cartas → escritas.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: las cartas → escritas."
+      }
+    },
+    {
+      "id": "gpc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ en el campo, se duerme mejor que ___ en la ciudad. (vivir)",
+      "answers": [
+        "Viviendo",
+        "viviendo"
+      ],
+      "tr": {
+        "en": "Living in the country you sleep better than living in the city.",
+        "es": "Viviendo en el campo, se duerme mejor que viviendo en la ciudad. (vivir)"
+      },
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: viviendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: viviendo."
+      }
+    },
+    {
+      "id": "gpc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tengo ___ diez páginas y ___ tres ejercicios. (leer; preparar)",
+      "answers": [
+        "leídas",
+        "preparados"
+      ],
+      "tr": {
+        "en": "I have ten pages read and three exercises prepared.",
+        "es": "Tengo leídas diez páginas y preparados tres ejercicios. (leer; preparar)"
+      },
+      "why": {
+        "en": "Tener + participle: the result, and the participle agrees with the object (páginas leídas, ejercicios preparados).",
+        "es": "Tener + participio: el resultado, y el participio concuerda con el objeto (páginas leídas, ejercicios preparados)."
+      }
+    },
+    {
+      "id": "gpc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Una vez ___ el problema, siguieron ___. (resolver; trabajar)",
+      "answers": [
+        "resuelto",
+        "trabajando"
+      ],
+      "tr": {
+        "en": "Once the problem was solved, they went on working.",
+        "es": "Una vez resuelto el problema, siguieron trabajando. (resolver; trabajar)"
+      },
+      "why": {
+        "en": "The form is irregular: resolver → resuelto.",
+        "es": "La forma es irregular: resolver → resuelto."
+      }
+    },
+    {
+      "id": "gpc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El niño entró ___ con la rodilla ___. (llorar; romper)",
+      "answers": [
+        "llorando",
+        "rota"
+      ],
+      "tr": {
+        "en": "The boy came in crying with his knee cut open.",
+        "es": "El niño entró llorando con la rodilla rota. (llorar; romper)"
+      },
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: entró llorando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: entró llorando."
+      }
+    },
+    {
+      "id": "gpc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ la verdad, no ___ problemas. (decir; tener, tú)",
+      "answers": [
+        "Diciendo",
+        "tendrás"
+      ],
+      "tr": {
+        "en": "If you tell the truth, you won't have problems.",
+        "es": "Diciendo la verdad, no tendrás problemas. (decir; tener, tú)"
+      },
+      "why": {
+        "en": "The form is irregular: decir → diciendo.",
+        "es": "La forma es irregular: decir → diciendo."
+      }
+    },
+    {
+      "id": "gpc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ la mesa, los invitados fueron ___. (poner; sentarse)",
+      "answers": [
+        "Puesta",
+        "sentándose"
+      ],
+      "tr": {
+        "en": "Once the table was set, the guests gradually sat down.",
+        "es": "Puesta la mesa, los invitados fueron sentándose. (poner; sentarse)"
+      },
+      "why": {
+        "en": "The form is irregular: poner → puesta.",
+        "es": "La forma es irregular: poner → puesta."
+      }
+    },
+    {
+      "id": "gpc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Pasa el día ___ o ___ música. (dormir; oír)",
+      "answers": [
+        "durmiendo",
+        "oyendo"
+      ],
+      "tr": {
+        "en": "He spends the day sleeping or listening to music.",
+        "es": "Pasa el día durmiendo o oyendo música. (dormir; oír)"
+      },
+      "why": {
+        "en": "The form is irregular: dormir → durmiendo, oír → oyendo.",
+        "es": "La forma es irregular: dormir → durmiendo, oír → oyendo."
+      }
+    },
+    {
+      "id": "gpc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ la guerra, las familias fueron ___ a sus casas. (acabar; volver)",
+      "answers": [
+        "Acabada",
+        "volviendo"
+      ],
+      "tr": {
+        "en": "Once the war was over, the families gradually returned to their homes.",
+        "es": "Acabada la guerra, las familias fueron volviendo a sus casas. (acabar; volver)"
+      },
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: la guerra → acabada.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: la guerra → acabada."
+      }
+    },
+    {
+      "id": "gpc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Terminado la cena, salimos a pasear.",
+      "wrongIndex": 0,
+      "answer": "Terminada",
+      "explain": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: la cena → terminada.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: la cena → terminada."
+      },
+      "tr": {
+        "en": "Once dinner was over, we went out for a walk.",
+        "es": "Terminada la cena, salimos a pasear."
+      }
+    },
+    {
+      "id": "gpc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aprendió español ver series.",
+      "wrongIndex": 2,
+      "answer": "viendo",
+      "explain": {
+        "en": "The gerund says how, when or why, with the same subject: aprendió viendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: aprendió viendo."
+      },
+      "tr": {
+        "en": "She learned Spanish by watching series.",
+        "es": "Aprendió español viendo series."
+      }
+    },
+    {
+      "id": "gpc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los niños volvieron cantar del colegio.",
+      "wrongIndex": 3,
+      "answer": "cantando",
+      "explain": {
+        "en": "The gerund says how, when or why, with the same subject: volvieron cantando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: volvieron cantando."
+      },
+      "tr": {
+        "en": "The children came back from school singing.",
+        "es": "Los niños volvieron cantando del colegio."
+      }
+    },
+    {
+      "id": "gpc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ya tengo comprado las entradas.",
+      "wrongIndex": 2,
+      "answer": "compradas",
+      "explain": {
+        "en": "Tener + participle: the result, and the participle agrees with the object (las entradas → compradas).",
+        "es": "Tener + participio: el resultado, y el participio concuerda con el objeto (las entradas → compradas)."
+      },
+      "tr": {
+        "en": "I already have the tickets bought.",
+        "es": "Ya tengo compradas las entradas."
+      }
+    },
+    {
+      "id": "gpc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Abiertas el regalo, empezó a reír.",
+      "wrongIndex": 0,
+      "answer": "Abierto",
+      "explain": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: el regalo → abierto.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: el regalo → abierto."
+      },
+      "tr": {
+        "en": "Once the present was open, she started to laugh.",
+        "es": "Abierto el regalo, empezó a reír."
+      }
+    },
+    {
+      "id": "gpc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se hizo rico vender zapatos.",
+      "wrongIndex": 3,
+      "answer": "vendiendo",
+      "explain": {
+        "en": "The gerund says how, when or why, with the same subject: vendiendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: vendiendo."
+      },
+      "tr": {
+        "en": "He got rich selling shoes.",
+        "es": "Se hizo rico vendiendo zapatos."
+      }
+    },
+    {
+      "id": "gpc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se fue sin decir nada, cierra la puerta.",
+      "wrongIndex": 5,
+      "answer": "cerrando",
+      "explain": {
+        "en": "The gerund says how, when or why, with the same subject: cerrando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: cerrando."
+      },
+      "tr": {
+        "en": "He left without a word, closing the door.",
+        "es": "Se fue sin decir nada, cerrando la puerta."
+      }
+    },
+    {
+      "id": "gpc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me caí bajar la escalera.",
+      "wrongIndex": 2,
+      "answer": "bajando",
+      "explain": {
+        "en": "The gerund says how, when or why, with the same subject: me caí bajando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: me caí bajando."
+      },
+      "tr": {
+        "en": "I fell going down the stairs.",
+        "es": "Me caí bajando la escalera."
+      }
+    },
+    {
+      "id": "gpc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Vista el resultado, el entrenador dimitió.",
+      "wrongIndex": 0,
+      "answer": "Visto",
+      "explain": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: el resultado → visto.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: el resultado → visto."
+      },
+      "tr": {
+        "en": "Given the result, the coach resigned.",
+        "es": "Visto el resultado, el entrenador dimitió."
+      }
+    },
+    {
+      "id": "gpc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "El mesero vino traído dos cafés.",
+      "wrongIndex": 3,
+      "answer": "trayendo",
+      "explain": {
+        "en": "The form is irregular: traer → trayendo.",
+        "es": "La forma es irregular: traer → trayendo."
+      },
+      "tr": {
+        "en": "The waiter came bringing two coffees.",
+        "es": "El mesero vino trayendo dos cafés."
+      }
+    },
+    {
+      "id": "gpc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pedir",
+        "morir",
+        "construir"
+      ],
+      "es": "Un hombre va por la calle ___ dinero.",
+      "word": "pedir",
+      "answer": "pidiendo",
+      "tr": {
+        "en": "A man goes along the street asking for money.",
+        "es": "Un hombre va por la calle pidiendo dinero."
+      },
+      "why": {
+        "en": "The form is irregular: pedir → pidiendo.",
+        "es": "La forma es irregular: pedir → pidiendo."
+      }
+    },
+    {
+      "id": "gpc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pedir",
+        "morir",
+        "construir"
+      ],
+      "es": "___ el rey, su hijo subió al trono.",
+      "word": "morir",
+      "answer": "Muerto",
+      "tr": {
+        "en": "Once the king was dead, his son took the throne.",
+        "es": "Muerto el rey, su hijo subió al trono."
+      },
+      "why": {
+        "en": "The form is irregular: morir → muerto.",
+        "es": "La forma es irregular: morir → muerto."
+      }
+    },
+    {
+      "id": "gpc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pedir",
+        "morir",
+        "construir"
+      ],
+      "es": "___ el puente, el pueblo creció mucho.",
+      "word": "construir",
+      "answer": "Construido",
+      "tr": {
+        "en": "Once the bridge was built, the village grew a lot.",
+        "es": "Construido el puente, el pueblo creció mucho."
+      },
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: el puente → construido.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: el puente → construido."
+      }
+    },
+    {
+      "id": "gpc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pagar",
+        "gastar",
+        "ahorrar"
+      ],
+      "es": "___ las facturas, no nos queda nada.",
+      "word": "pagar",
+      "answer": "Pagadas",
+      "tr": {
+        "en": "Once the bills are paid, we have nothing left.",
+        "es": "Pagadas las facturas, no nos queda nada."
+      },
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: las facturas → pagadas.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: las facturas → pagadas."
+      }
+    },
+    {
+      "id": "gpc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pagar",
+        "gastar",
+        "ahorrar"
+      ],
+      "es": "Pudimos viajar ___ un poco cada mes.",
+      "word": "ahorrar",
+      "answer": "ahorrando",
+      "tr": {
+        "en": "We were able to travel by saving a little every month.",
+        "es": "Pudimos viajar ahorrando un poco cada mes."
+      },
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: ahorrando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: ahorrando."
+      }
+    },
+    {
+      "id": "gpc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pagar",
+        "gastar",
+        "ahorrar"
+      ],
+      "es": "No serás feliz ___ todo tu dinero.",
+      "word": "gastar",
+      "answer": "gastando",
+      "tr": {
+        "en": "You won't be happy spending all your money.",
+        "es": "No serás feliz gastando todo tu dinero."
+      },
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: gastando.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: gastando."
+      }
+    },
+    {
+      "id": "gpc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decidir",
+        "subir",
+        "guardar"
+      ],
+      "es": "___ la fecha, mandaron las invitaciones.",
+      "word": "decidir",
+      "answer": "Decidida",
+      "tr": {
+        "en": "Once the date was decided, they sent the invitations.",
+        "es": "Decidida la fecha, mandaron las invitaciones."
+      },
+      "why": {
+        "en": "A participle at the start tells something already finished and agrees with its noun: la fecha → decidida.",
+        "es": "El participio al principio cuenta algo ya terminado y concuerda con su sustantivo: la fecha → decidida."
+      }
+    },
+    {
+      "id": "gpc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decidir",
+        "subir",
+        "guardar"
+      ],
+      "es": "Hago ejercicio ___ las escaleras a pie.",
+      "word": "subir",
+      "answer": "subiendo",
+      "tr": {
+        "en": "I exercise by taking the stairs.",
+        "es": "Hago ejercicio subiendo las escaleras a pie."
+      },
+      "why": {
+        "en": "The gerund says how, when or why, with the same subject: subiendo.",
+        "es": "El gerundio dice cómo, cuándo o por qué, con el mismo sujeto: subiendo."
+      }
+    },
+    {
+      "id": "gpc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decidir",
+        "subir",
+        "guardar"
+      ],
+      "es": "Tenemos ___ todos los recibos.",
+      "word": "guardar",
+      "answer": "guardados",
+      "tr": {
+        "en": "We have all the receipts put away.",
+        "es": "Tenemos guardados todos los recibos."
+      },
+      "why": {
+        "en": "Tener + participle: the result, and the participle agrees with the object (los recibos → guardados).",
+        "es": "Tener + participio: el resultado, y el participio concuerda con el objeto (los recibos → guardados)."
+      }
+    },
+    {
+      "id": "gpc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mirar",
+        "esperar",
+        "escuchar"
+      ],
+      "es": "Me quedé dormido ___.",
+      "word": "esperar",
+      "answer": "esperándote",
+      "tr": {
+        "en": "I fell asleep waiting for you.",
+        "es": "Me quedé dormido esperándote."
+      },
+      "why": {
+        "en": "The pronoun is attached after the gerund, and you write the accent: esperando + te → esperándote.",
+        "es": "El pronombre va unido detrás del gerundio, y se escribe la tilde: esperando + te → esperándote."
+      }
+    },
+    {
+      "id": "gpc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She came home singing and dancing.",
+        "es": "Llegó a casa cantando y bailando."
+      },
+      "es": "Llegó a casa cantando y bailando.",
+      "accept": [
+        "Cantando y bailando llegó a casa",
+        "Llegó a casa bailando y cantando",
+        "Llegó cantando y bailando a casa"
+      ]
+    },
+    {
+      "id": "gpc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Having read the letter, she threw it into the fire.",
+        "es": "Leída la carta, la tiró al fuego."
+      },
+      "es": "Leída la carta, la tiró al fuego."
+    },
+    {
+      "id": "gpc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You learn a lot travelling alone.",
+        "es": "Se aprende mucho viajando solo."
+      },
+      "es": "Se aprende mucho viajando solo.",
+      "accept": [
+        "Viajando solo se aprende mucho"
+      ]
+    },
+    {
+      "id": "gpc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have half of the book written.",
+        "es": "Tengo escrita la mitad del libro."
+      },
+      "es": "Tengo escrita la mitad del libro.",
+      "accept": [
+        "Tengo la mitad del libro escrita"
+      ]
+    },
+    {
+      "id": "gpc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Coming out of the cinema, we met Luis.",
+        "es": "Saliendo del cine, encontramos a Luis."
+      },
+      "es": "Saliendo del cine, encontramos a Luis.",
+      "accept": [
+        "Encontramos a Luis saliendo del cine"
+      ]
+    },
+    {
+      "id": "gpc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Once the work is done, we'll rest.",
+        "es": "Una vez hecho el trabajo, descansaremos."
+      },
+      "es": "Una vez hecho el trabajo, descansaremos.",
+      "accept": [
+        "Descansaremos una vez hecho el trabajo"
+      ]
+    },
+    {
+      "id": "gpc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We spent the afternoon playing cards.",
+        "es": "Pasamos la tarde jugando a las cartas."
+      },
+      "es": "Pasamos la tarde jugando a las cartas.",
+      "accept": [
+        "Jugando a las cartas pasamos la tarde"
+      ]
+    },
+    {
+      "id": "gpc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Having lost hope, they stopped looking.",
+        "es": "Perdida la esperanza, dejaron de buscar."
+      },
+      "es": "Perdida la esperanza, dejaron de buscar.",
+      "accept": [
+        "Dejaron de buscar perdida la esperanza"
+      ]
+    },
+    {
+      "id": "gpc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When I'm on holiday, I don't check my email.",
+        "es": "Estando de vacaciones, no miro el correo."
+      },
+      "es": "Estando de vacaciones, no miro el correo.",
+      "accept": [
+        "No miro el correo estando de vacaciones"
+      ]
+    },
+    {
+      "id": "gpc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He answered laughing at me.",
+        "es": "Me contestó riéndose de mí."
+      },
+      "es": "Me contestó riéndose de mí.",
+      "accept": [
+        "Riéndose de mí me contestó"
+      ]
     }
   ]
 }

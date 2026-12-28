@@ -70,11 +70,11 @@ export default {
     footNote: 'The whole grammar of the language, A1 to C1, in teaching order. Lessons marked "coming" are planned, not written yet.',
     ruleLabel: 'The rule',
     // one button per kind instead of `startDrill` (all at once).
-    startChoice: (n: number) => `Sentences (${n})`,
+    startChoice: (n: number | string) => `Sentences (${n})`,
     startMatch: (n: number) => `Matching (${n})`,
-    startForm: (n: number) => `Forms (${n})`,
+    startForm: (n: number | string) => `Forms (${n})`,
     // "why this sentence" drill kind start button.
-    startWhy: (n: number) => `Why? (${n})`,
+    startWhy: (n: number | string) => `Why? (${n})`,
     backToRule: 'Read the rule again',
     practiceAgain: 'Practice again',
     nextTopic: 'Next topic',
@@ -98,7 +98,7 @@ export default {
     showTable: 'Table',
     check: 'Check',
     // tense rewrite drill.
-    startTransform: (n: number) => `Rewrite (${n})`,
+    startTransform: (n: number | string) => `Rewrite (${n})`,
     // sentence-rewrite drill in rounds of 10 on big lessons.
     startTransformRound: (n: number, total: number) => `Sentence rewrite (${n} of ${total})`,
     moreRound: (n: number) => `${n} more`,
@@ -128,14 +128,14 @@ export default {
     startArticleDe: (n: number) => `Der, die or das? (${n})`,
     // temporary, new task kinds (error finder, word order, dictation).
     startSpot: (n: number) => `Spot the mistake (${n})`,
-    startOrder: (n: number) => `Word order (${n})`,
+    startOrder: (n: number | string) => `Word order (${n})`,
     startDictation: (n: number) => `Dictation (${n})`,
     startWrite: (n: number) => `Write the sentence (${n})`,
     // typed task kinds of the grammar tests (article + plural, open cloze, find and fix, word bank).
     startNoun: (n: number) => `Article and plural (${n})`,
-    startCloze: (n: number) => `Fill the text (${n})`,
-    startFix: (n: number) => `Find and fix (${n})`,
-    startBank: (n: number) => `Word bank (${n})`,
+    startCloze: (n: number | string) => `Fill the text (${n})`,
+    startFix: (n: number | string) => `Find and fix (${n})`,
+    startBank: (n: number | string) => `Word bank (${n})`,
     clozeHint: 'Fill every gap, no options',
     fixTypeHint: 'Type the right word',
     bankHint: 'Put one of the words in, in the right form',

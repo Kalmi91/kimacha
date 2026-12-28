@@ -12,6 +12,7 @@ import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { syllabusTopic } from '@/lib/grammar/syllabus';
 import { kindPercent, kindProgressFromRows, kindRunKey, runSummary, type KindRun } from '@/lib/grammar/lessonScore';
 import { askedTableCellsForLesson, tableDrillCells, wordCellsForLesson, WORD_DECK_MIN_CARDS } from '@/lib/grammar/tableDeck';
+import { kindRoundSize } from '@/lib/grammar/kindRounds';
 import { TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
 import { ARTICLE_ROUND_SIZE, isArticleLesson } from '@/lib/grammar/nounArticles';
 import { LESSON_TEST_PASS_PCT, lessonTestFromRows, lessonTestKey, lessonTestSize, lessonTestUnlocked } from '@/lib/grammar/lessonTest';
@@ -104,7 +105,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     dock,
     scrollRef,
     speaking,
-    transformSeen,
+    kindSeen,
     progressRows,
     roundStats,
     setRoundStats,
@@ -317,7 +318,8 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             contentLang={contentLang}
             onFinish={finish}
             kinds={drillKinds}
-            transformSeen={transformSeen}
+            transformSeen={kindSeen}
+            kindSeen={kindSeen}
             onItemChange={setDrillItemId}
             onAnswer={(id, ok) => ok && awardXpThen('grammar', id, (points) => setEarned({ id, points }))}
             onRoundStats={setRoundStats}
@@ -476,24 +478,27 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             const kindProg = kindProgressFromRows(progressRows, String(topicId), kind);
             const runInfo = kindProg.run ? runSummary(kindProg.run) : null;
             const kindPct = kindPercent(kindProg);
+            // a big pool is played in parts: "6 / 12"
+            const roundSize = kindRoundSize(kind, kindCounts[kind], learnedLang);
+            const count = roundSize < kindCounts[kind] ? `${roundSize} / ${kindCounts[kind]}` : kindCounts[kind];
             return (
               <View key={kind}>
                 {lessonButton(
                   `grammar-start-${kind}`,
                   kind === 'choice'
-                      ? s.grammar.startChoice(kindCounts.choice)
+                      ? s.grammar.startChoice(count)
                       : kind === 'article'
                         ? (learnedLang === 'de' ? s.grammar.startArticleDe : s.grammar.startArticle)(isArticleLesson(String(topicId)) ? Math.min(kindCounts.article, ARTICLE_ROUND_SIZE) : kindCounts.article)
                       : kind === 'match'
                         ? s.grammar.startMatch(kindCounts.match)
                         : kind === 'form'
-                          ? s.grammar.startForm(kindCounts.form)
+                          ? s.grammar.startForm(count)
                           : kind === 'why'
-                            ? s.grammar.startWhy(kindCounts.why)
+                            ? s.grammar.startWhy(count)
                             : kind === 'spot'
                               ? s.grammar.startSpot(kindCounts.spot)
                               : kind === 'order'
-                                ? s.grammar.startOrder(kindCounts.order)
+                                ? s.grammar.startOrder(count)
                                 : kind === 'dictation'
                                   ? s.grammar.startDictation(kindCounts.dictation)
                                   : kind === 'write'
@@ -501,14 +506,14 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
                                     : kind === 'noun'
                                       ? s.grammar.startNoun(kindCounts.noun)
                                       : kind === 'opencloze'
-                                        ? s.grammar.startCloze(kindCounts.opencloze)
+                                        ? s.grammar.startCloze(count)
                                         : kind === 'fix'
-                                          ? s.grammar.startFix(kindCounts.fix)
+                                          ? s.grammar.startFix(count)
                                           : kind === 'bank'
-                                            ? s.grammar.startBank(kindCounts.bank)
+                                            ? s.grammar.startBank(count)
                                             : kindCounts.transform > TRANSFORM_ROUND_SIZE
                                       ? s.grammar.startTransformRound(TRANSFORM_ROUND_SIZE, kindCounts.transform)
-                                      : s.grammar.startTransform(kindCounts.transform),
+                                      : s.grammar.startTransform(count),
                   () => {
                     setDrillKind(kind);
                     setPhase('drill');
