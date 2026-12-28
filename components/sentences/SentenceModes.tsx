@@ -31,6 +31,7 @@ import { START, adapt, loadAdapt, saveAdapt, type Adapt } from '@/lib/sentenceAd
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
 import { answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type Direction, type GrowRound, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import type { SentenceLevel } from '@/lib/sentenceLevel';
+import { similarTo } from '@/lib/sentenceSimilar';
 import { buildSentenceQueue, recordTypedWords } from '@/lib/sentenceTab';
 import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spanishFor, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { gradeTypedWords } from '@/lib/sentenceTyping';
@@ -163,6 +164,13 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
   const dir: Direction = mode === 'grow' ? grow?.dir ?? 'en-es' : line?.dir ?? 'en-es';
   const tries = (mode === 'grow' ? grow?.tries : talk?.tries) ?? 0;
 
+  const check = (typed: string) => {
+    const [es, en] = pair ?? ['', ''];
+    const english = acceptedAnswers(en)[0];
+    return dir === 'en-es' ? checkTranslation(typed, spanishFor(es, english), 'es', english, strictAccents) : checkTranslation(typed, en, 'en', es);
+  };
+  const alt = (mode === 'grow' ? grow?.alt : talk?.alt) ?? null;
+
   const onResult = (correct: boolean, typed: string) =>
     void runOnce(async () => {
       if (!pair || !learner) return;
@@ -170,20 +178,21 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
       const state = adapt(length, correct);
       await saveAdapt(db, level, state);
       setLength(state);
+      const similar = correct || tries > 0 ? null : similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: grow?.built });
       // The next step is saved before anything is credited: a kill in between loses a credit, it never pays one twice.
       if (mode === 'grow' && grow) {
-        const next = answerGrow(grow, correct, state);
+        const next = answerGrow(grow, correct, state, similar);
         await saveResumeValue(db, `sentences-grow:${level}`, next.done ? null : next);
         if (next.done) await saveResumeValue(db, `sentences-grow-missed:${level}`, next.missed);
         setGrow(next);
       } else if (talk && talkData) {
-        const next = answerTalk(talk, talkData, correct, state);
+        const next = answerTalk(talk, talkData, correct, state, similar);
         await saveResumeValue(db, `sentences-talk:${level}`, next.done ? null : next);
         setTalk(next);
       }
       setSeq((n) => n + 1);
-      // The second try copies the sentence that was just shown: it earns nothing.
-      if (tries === 0) {
+      // The same sentence once more copies what was just shown: it earns nothing. A similar one is a new sentence.
+      if (tries === 0 || alt) {
         if (dir === 'en-es') await creditWords(learner, pair, typed, correct, strictAccents);
         if (correct) {
           const { level: own } = await refresh(['level']);
@@ -280,7 +289,8 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
   const english = acceptedAnswers(en)[0];
   const item = word ? findPcicItem(word.id) : undefined;
   const focal = word ? meaning(word.id) : null;
-  const task = dir === 'en-es' ? (mode === 'talk' ? s.answerEs : s.writeEs) : mode === 'talk' ? s.anaSays : s.writeEn;
+  const answering = mode === 'talk' && !alt;
+  const task = dir === 'en-es' ? (answering ? s.answerEs : s.writeEs) : answering ? s.anaSays : s.writeEn;
 
   const top = (
     <View style={styles.top}>
@@ -310,7 +320,7 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
           <Text style={[styles.small, muted]}>{`${talkData.title} · ${talk.lines.length} / ${talkData.turns.length}`}</Text>
           <View style={styles.lines}>
             {spokenLines(talk, talkData).slice(-2).map((l, i) => bubble(l.who, l.es, `${talk.lines.length}-${i}`))}
-            {line.turn.who === 'ana' && bubble('ana', es, 'now', true)}
+            {line.turn.who === 'ana' && !alt && bubble('ana', es, 'now', true)}
           </View>
         </>
       )}
@@ -339,8 +349,8 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
         top={top}
         sourceSentence={dir === 'en-es' ? english : es}
         targetSentence={dir === 'en-es' ? es : english}
-        check={(typed) => (dir === 'en-es' ? checkTranslation(typed, spanishFor(es, english), 'es', english, strictAccents) : checkTranslation(typed, en, 'en', es))}
-        hideSource={mode === 'talk' && dir === 'es-en'}
+        check={check}
+        hideSource={mode === 'talk' && dir === 'es-en' && !alt}
         lang={dir === 'en-es' ? 'es' : 'en'}
         strictAccents={strictAccents}
         speechLocale={speechLang(dir === 'en-es' ? 'es' : 'en')}
@@ -355,7 +365,7 @@ export default function SentenceModes({ level, levels, onPickLevel }: { level: P
         gradeButtons
         wrongNote={tries === 0 ? s.again : undefined}
         speakOnPress
-        hideSpeak={mode === 'talk' && dir === 'es-en'}
+        hideSpeak={mode === 'talk' && dir === 'es-en' && !alt}
       />
       {feedback}
     </KeyboardAvoidingView>

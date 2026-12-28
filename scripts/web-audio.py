@@ -176,6 +176,11 @@ def collect():
             for es, en in turn["lines"]:
                 put(u, "es", es, "sentence")
                 put(u, "en", en.split(" / ")[0], "sentence")
+    # asked after a mistake in either mode (lib/sentenceSimilar.ts)
+    u = unit("similar/es", "sentence-similar")
+    for es, en in rj(DATA / "sentences" / "similar.json") or []:
+        put(u, "es", es, "sentence")
+        put(u, "en", en.split(" / ")[0], "sentence")
     # ---- reading stories ----
     for fname, lang in (("stories.json", "es"), ("stories-en.json", "en"), ("stories-hu.json", "hu"), ("stories-de.json", "de")):
         for story in rj(DATA / "practice" / fname) or []:

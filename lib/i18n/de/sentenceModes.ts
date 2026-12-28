@@ -14,7 +14,7 @@ const de: typeof en = {
     words: (n: number) => (n === 1 ? '1 Wort' : `${n} Wörter`),
     soon: 'Kommt als Nächstes',
     newWord: 'Neues Wort',
-    again: 'Noch einmal gleich lang, dann geht es weiter',
+    again: 'Jetzt kommt ein ähnlicher Satz mit demselben Wort',
     score: (right: number, all: number) => `${right} von ${all} Antworten richtig`,
     length: (n: number) => `Du bist jetzt bei Sätzen mit ${n} Wörtern`,
     growDone: 'Runde fertig',

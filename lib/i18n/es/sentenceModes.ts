@@ -14,7 +14,7 @@ const es: typeof en = {
     words: (n: number) => (n === 1 ? '1 palabra' : `${n} palabras`),
     soon: 'Viene pronto',
     newWord: 'Palabra nueva',
-    again: 'Otra vez con la misma longitud y luego seguimos',
+    again: 'Ahora viene una frase parecida con la misma palabra',
     score: (right: number, all: number) => `${right} de ${all} respuestas correctas`,
     length: (n: number) => `Ahora vas con frases de ${n} palabras`,
     growDone: 'Ronda terminada',

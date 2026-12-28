@@ -45,6 +45,8 @@ export interface GrowRound {
   dir: Direction;
   /** Wrong answers on the sentence on screen. */
   tries: number;
+  /** After a mistake: the similar sentence asked in its place (lib/sentenceSimilar.ts). */
+  alt?: SentencePair | null;
   /** The word already stepped back once: it does not grow any more in this round. */
   eased: boolean;
   /** The sentences of the word on screen that were answered right (shown above the next one). */
@@ -155,31 +157,34 @@ export function buildGrowRound({ cards, items, vocab, day, level, adapt: state, 
 }
 
 export const currentGrowWord = (round: GrowRound): GrowWord | undefined => (round.done ? undefined : round.words[round.word]);
-export const currentGrowPair = (round: GrowRound): SentencePair | undefined => currentGrowWord(round)?.steps[round.step];
+export const currentGrowPair = (round: GrowRound): SentencePair | undefined => {
+  const step = currentGrowWord(round)?.steps[round.step];
+  return step && (round.alt ?? step);
+};
 
 const flip = (dir: Direction): Direction => (dir === 'en-es' ? 'es-en' : 'en-es');
 
 /**
  * The sentence on screen was answered. `state` = the length AFTER this answer (lib/sentenceAdapt.ts).
  *   right          the sentence grows: the next longer one; after a mistake only one of the same length, never a harder one
- *   wrong, first   the same sentence again
+ *   wrong, first   `similar`: another sentence with the missed word in it (the same one again when there is none)
  *   wrong, again   a shorter sentence of the word once, then the next word
  */
-export function answerGrow(round: GrowRound, right: boolean, state: Adapt): GrowRound {
+export function answerGrow(round: GrowRound, right: boolean, state: Adapt, similar: SentencePair | null = null): GrowRound {
   const word = currentGrowWord(round);
   const pair = currentGrowPair(round);
   if (!word || !pair) return round;
-  const size = wordCount(pair[0]);
+  const size = wordCount(word.steps[round.step][0]);
   const counted = { ...round, answered: round.answered + 1, right: round.right + (right ? 1 : 0), missed: right || round.missed.includes(word.id) ? round.missed : [...round.missed, word.id] };
-  const goTo = (step: number, extra: Partial<GrowRound> = {}): GrowRound => ({ ...counted, step, tries: 0, dir: flip(round.dir), ...extra });
+  const goTo = (step: number, extra: Partial<GrowRound> = {}): GrowRound => ({ ...counted, step, tries: 0, alt: null, dir: flip(round.dir), ...extra });
   const nextWord = (): GrowRound => {
     const at = round.word + 1;
     const next = round.words[at];
-    if (!next) return { ...counted, tries: 0, done: true };
-    return { ...counted, word: at, step: firstStep(next.steps, state.len), dir: next.soon ? 'es-en' : flip(round.dir), tries: 0, eased: false, built: [] };
+    if (!next) return { ...counted, tries: 0, alt: null, done: true };
+    return { ...counted, alt: null, word: at, step: firstStep(next.steps, state.len), dir: next.soon ? 'es-en' : flip(round.dir), tries: 0, eased: false, built: [] };
   };
   if (!right) {
-    if (round.tries === 0) return { ...counted, tries: 1 };
+    if (round.tries === 0) return { ...counted, tries: 1, alt: similar };
     const shorter = word.steps.findLastIndex(([es]) => wordCount(es) < size);
     return !round.eased && shorter >= 0 ? goTo(shorter, { eased: true }) : nextWord();
   }
@@ -198,6 +203,7 @@ export function parseGrowRound(raw: unknown, day: string, level: string): GrowRo
   if (typeof r !== 'object' || r === null || r.v !== 1 || r.day !== day || r.level !== level || r.done !== false) return null;
   if (!Array.isArray(r.words) || !Array.isArray(r.built) || !Array.isArray(r.missed)) return null;
   if (!r.words.every((w) => typeof w?.id === 'string' && Array.isArray(w.steps) && w.steps.every((s) => Array.isArray(s) && s.length === 2))) return null;
+  if (r.alt && !(Array.isArray(r.alt) && r.alt.length === 2)) return null;
   const word = r.words[r.word ?? -1];
   if (!word?.steps[r.step ?? -1] || (r.dir !== 'en-es' && r.dir !== 'es-en')) return null;
   return r as GrowRound;

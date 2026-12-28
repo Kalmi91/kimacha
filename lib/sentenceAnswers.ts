@@ -36,7 +36,7 @@ const EN_SAME: Record<string, string> = {
 // Dropped on both sides: they do not change what the sentence says at this level.
 const EN_FILLER = new Set(['any', 'some']);
 
-function canonicalEnglish(sentence: string): string {
+export function canonicalEnglish(sentence: string): string {
   const flat = stripSentencePunct(sentence.normalize('NFC').replace(/[’‘ʼ´`′]/g, "'").replace(/-/g, ' ')).toLowerCase();
   return flat
     .replace(/\bcannot\b|\bcan't\b/g, 'can not')

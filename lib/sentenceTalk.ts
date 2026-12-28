@@ -3,6 +3,7 @@
 // (data/sentences/talks.json) and lib/sentenceAdapt.ts decides which one comes. Pure; the screen is
 // components/sentences/SentenceModes.tsx.
 
+import similarData from '@/data/sentences/similar.json';
 import talkData from '@/data/sentences/talks.json';
 import { sentenceTokens } from '@/lib/knownSentence';
 import type { Adapt } from '@/lib/sentenceAdapt';
@@ -32,6 +33,8 @@ export interface TalkRound {
   /** The line chosen for every turn so far, the last one is on screen. */
   lines: number[];
   tries: number;
+  /** After a mistake: the similar sentence asked before the talk goes on (lib/sentenceSimilar.ts). */
+  alt?: SentencePair | null;
   right: number;
   answered: number;
   done: boolean;
@@ -68,22 +71,22 @@ export function currentLine(round: TalkRound, talk: Talk): { turn: TalkTurn; pai
   if (round.done) return undefined;
   const at = round.lines.length - 1;
   const turn = talk.turns[at];
-  return turn ? { turn, pair: turn.lines[round.lines[at]], dir: turn.who === 'ana' ? 'es-en' : 'en-es' } : undefined;
+  return turn ? { turn, pair: round.alt ?? turn.lines[round.lines[at]], dir: turn.who === 'ana' ? 'es-en' : 'en-es' } : undefined;
 }
 
-/** The lines before the one on screen (all of them once the talk is over). */
+/** The lines before the one on screen (all of them once the talk is over; with a similar sentence on screen the missed line too). */
 export function spokenLines(round: TalkRound, talk: Talk): { who: TalkTurn['who']; es: string }[] {
-  return (round.done ? round.lines : round.lines.slice(0, -1)).map((line, i) => ({ who: talk.turns[i].who, es: talk.turns[i].lines[line][0] }));
+  return (round.done || round.alt ? round.lines : round.lines.slice(0, -1)).map((line, i) => ({ who: talk.turns[i].who, es: talk.turns[i].lines[line][0] }));
 }
 
-/** The line on screen was answered: a first mistake asks it again, then the talk goes on either way. `state` = the length after this answer. */
-export function answerTalk(round: TalkRound, talk: Talk, right: boolean, state: Adapt): TalkRound {
+/** The line on screen was answered: a first mistake asks `similar` (the same line again when there is none), then the talk goes on either way. `state` = the length after this answer. */
+export function answerTalk(round: TalkRound, talk: Talk, right: boolean, state: Adapt, similar: SentencePair | null = null): TalkRound {
   if (round.done) return round;
   const counted = { ...round, answered: round.answered + 1, right: round.right + (right ? 1 : 0) };
-  if (!right && round.tries === 0) return { ...counted, tries: 1 };
+  if (!right && round.tries === 0) return { ...counted, tries: 1, alt: similar };
   const next = talk.turns[round.lines.length];
-  if (!next) return { ...counted, tries: 0, done: true };
-  return { ...counted, tries: 0, lines: [...round.lines, lineFor(next, state.len)] };
+  if (!next) return { ...counted, tries: 0, alt: null, done: true };
+  return { ...counted, tries: 0, alt: null, lines: [...round.lines, lineFor(next, state.len)] };
 }
 
 /** A saved talk that can go on today, or null. */
@@ -93,18 +96,22 @@ export function parseTalkRound(raw: unknown, day: string, level: string, talks: 
   const talk = typeof r.talkId === 'string' ? findTalk(r.talkId, talks) : undefined;
   if (!talk || !Array.isArray(r.lines) || r.lines.length === 0 || r.lines.length > talk.turns.length) return null;
   if (!r.lines.every((line, i) => talk.turns[i].lines[line])) return null;
+  if (r.alt && !(Array.isArray(r.alt) && r.alt.length === 2)) return null;
   return r as TalkRound;
 }
 
 const plain = (english: string): string => english.toLowerCase().replace(/[^a-z' ]/g, '').trim();
 let byEnglish: Map<string, string[]> | null = null;
 
+/** Every sentence of the two modes: the growing ones, the talks and the similar ones asked after a mistake. */
+export const ALL_PAIRS: readonly SentencePair[] = [...Object.values(GROW).flat(), ...TALKS.flatMap((t) => t.turns.flatMap((turn) => turn.lines)), ...(similarData as unknown as SentencePair[])];
+
 /** Every Spanish sentence of the two modes with this English one among its translations, `es` first (' / ' between them):
  *  "I'm not well." asks for "Estoy mal.", and "No estoy bien." says the same. */
 export function spanishFor(es: string, english: string): string {
   if (!byEnglish) {
     byEnglish = new Map();
-    for (const [spanish, translations] of [...Object.values(GROW).flat(), ...TALKS.flatMap((t) => t.turns.flatMap((turn) => turn.lines))]) {
+    for (const [spanish, translations] of ALL_PAIRS) {
       for (const one of acceptedAnswers(translations)) byEnglish.set(plain(one), [...(byEnglish.get(plain(one)) ?? []), spanish]);
     }
   }

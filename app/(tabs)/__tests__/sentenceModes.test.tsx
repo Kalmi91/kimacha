@@ -20,7 +20,7 @@ import { pcicItemsForLevel } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { loadAdapt } from '@/lib/sentenceAdapt';
-import { currentGrowPair, type GrowRound } from '@/lib/sentenceGrow';
+import { currentGrowPair, wordCount, type GrowRound } from '@/lib/sentenceGrow';
 import { loadSentenceLevel, saveSentenceLevel } from '@/lib/sentenceLevel';
 import { currentLine, findTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { sm2NewCard } from '@/lib/sm2';
@@ -56,7 +56,7 @@ const answer = async (r: Screen, text: string) => {
   await flush();
 };
 const goOn = async (r: Screen) => {
-  fireEvent.press(r.getByText(/^Next/));
+  fireEvent.press(r.getByText(/^Next(?! comes)/));
   await flush();
 };
 const rightText = (pair: readonly [string, string], dir: string) => (dir === 'en-es' ? pair[0] : pair[1].split(' / ')[0]);
@@ -76,7 +76,7 @@ describe('the growing sentence', () => {
     expect(r.getAllByTestId('grow-built')).toHaveLength(1);
   });
 
-  it('a mistake asks the same sentence again and does not make it longer', async () => {
+  it('a mistake asks a similar sentence, not a longer one', async () => {
     const r = render(<SentencesScreen />);
     await flush();
     const before = currentGrowPair(await grow());
@@ -84,7 +84,8 @@ describe('the growing sentence', () => {
     expect(r.getByTestId('sentence-wrong-note')).toBeTruthy();
     await goOn(r);
     const after = await grow();
-    expect(currentGrowPair(after)).toEqual(before);
+    expect(currentGrowPair(after)).not.toEqual(before);
+    expect(wordCount(currentGrowPair(after)![0])).toBeLessThanOrEqual(3);
     expect(after).toMatchObject({ tries: 1, right: 0 });
     expect(await loadAdapt(getDb(), 'A1')).toEqual({ len: 2, streak: -1 });
   });
