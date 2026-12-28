@@ -20,8 +20,8 @@ import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 
-// The written chat with María (Speak tab): its own one-time notice, then one endless thread with one typed field. The bell's
-// sheet switches her daily notification and clears what she remembers. The logic is lib/speech/chat.
+// The written chat with María (Speak tab): its own one-time notice, then one endless thread with one typed field.
+// Her daily notification and what she remembers are in the app's Settings (components/settings/MariaRows.tsx). The logic is lib/speech/chat.
 
 interface Props {
   source: Lang;
@@ -66,7 +66,6 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
   const [consent, setConsent] = useState<boolean | null>(null);
   const [typed, setTyped] = useState('');
   const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
-  const [sheet, setSheet] = useState<'closed' | 'open' | 'confirm'>('closed');
 
   const load = useCallback(async () => {
     const ok = await loadChatConsent(getDb());
@@ -107,40 +106,12 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
   );
 
   const top = (
-    <View>
-      <View style={styles.top}>
-        <BackButton testID="maria-back" onPress={onBack} pressStyle={styles.press} arrowStyle={[styles.backArrow, { color: colors.text }]} />
-        <Text style={[styles.title, { color: colors.text }]}>María</Text>
-        <Pressable testID="maria-talk" accessibilityRole="button" accessibilityLabel={mx.talk} onPress={onTalk} style={styles.press}>
-          <Text style={[styles.icon, { color: colors.text }]}>🎤</Text>
-        </Pressable>
-        <Pressable
-          testID="maria-bell"
-          accessibilityRole="button"
-          accessibilityLabel={mx.bell}
-          accessibilityState={{ selected: chat.bell }}
-          onPress={() => setSheet((s) => (s === 'closed' ? 'open' : 'closed'))}
-          style={styles.press}
-        >
-          <Text testID="maria-bell-icon" style={[styles.icon, { color: colors.text }]}>{chat.bell ? '🔔' : '🔕'}</Text>
-        </Pressable>
-      </View>
-      {sheet === 'open' && (
-        <View style={styles.sheet}>
-          {button('maria-notify', `${mx.notify}: ${chat.bell ? sx.switchOn : sx.switchOff}`, () => void chat.toggleBell())}
-          {button('maria-forget', mx.forget, () => setSheet('confirm'))}
-        </View>
-      )}
-      {sheet === 'confirm' && (
-        <View style={styles.sheet}>
-          <Text style={[styles.note, { color: colors.text }]}>{mx.forgetAsk}</Text>
-          {button('maria-forget-yes', mx.forgetYes, () => {
-            chat.forget();
-            setSheet('closed');
-          })}
-          {button('maria-forget-no', mx.cancel, () => setSheet('open'))}
-        </View>
-      )}
+    <View style={styles.top}>
+      <BackButton testID="maria-back" onPress={onBack} pressStyle={styles.press} arrowStyle={[styles.backArrow, { color: colors.text }]} />
+      <Text style={[styles.title, { color: colors.text }]}>María</Text>
+      <Pressable testID="maria-talk" accessibilityRole="button" accessibilityLabel={mx.talk} onPress={onTalk} style={styles.press}>
+        <Text style={[styles.icon, { color: colors.text }]}>🎤</Text>
+      </Pressable>
     </View>
   );
 
@@ -154,8 +125,9 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
         </View>
       )}
       <View style={styles.row}>
+        {/* one field for the whole chat: a new one for every message closed the keyboard and opened it again, twice per message */}
         <View style={styles.field}>
-          <AnswerInput testID="maria-input" target="es" cardKey={`maria-${turns.length}`} value={typed} onChangeText={setTyped} onSubmitEditing={send} placeholder={mx.placeholder} />
+          <AnswerInput testID="maria-input" target="es" cardKey="maria" style={styles.input} value={typed} onChangeText={setTyped} onSubmitEditing={send} submitBehavior="submit" placeholder={mx.placeholder} />
         </View>
         <Pressable testID="maria-send" accessibilityRole="button" disabled={!typed.trim() || busy} onPress={send} style={[styles.small, { backgroundColor: colors.tint, opacity: typed.trim() && !busy ? 1 : 0.5 }]}>
           <Text style={[styles.smallText, { color: colors.onTint }]}>{sx.send}</Text>
@@ -193,12 +165,11 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
+  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingBottom: spacing.xs },
   press: { minHeight: tapTarget, minWidth: tapTarget, alignItems: 'center', justifyContent: 'center' },
   backArrow: { fontSize: fontSize.xxl },
   title: { flex: 1, fontSize: fontSize.lg, fontWeight: fontWeight.bold },
   icon: { fontSize: fontSize.xl },
-  sheet: { paddingHorizontal: spacing.xl, paddingBottom: spacing.md, gap: spacing.sm },
   box: { marginHorizontal: spacing.xl, paddingTop: spacing.md, gap: spacing.md },
   rowAi: { alignItems: 'flex-start', gap: spacing.xs },
   rowMe: { alignItems: 'flex-end' },
@@ -210,6 +181,8 @@ const styles = StyleSheet.create({
   footer: { gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   field: { flex: 1 },
+  // from the left: in a centred field every new letter moves the whole line
+  input: { textAlign: 'left' },
   errText: { flex: 1, fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
   small: { minHeight: tapTarget, borderRadius: radius.md, borderWidth: 2, paddingHorizontal: spacing.md, alignItems: 'center', justifyContent: 'center' },
   smallText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },

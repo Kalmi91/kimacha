@@ -12,7 +12,9 @@ jest.mock('@/lib/speech/talk/config', () => ({
 jest.mock('expo-notifications', () => require('@/test-utils/notifications').notificationsMock());
 
 import { act, fireEvent, render } from '@testing-library/react-native';
+import { Alert, Pressable, StyleSheet, TextInput } from 'react-native';
 
+import MariaRows from '@/components/settings/MariaRows';
 import SpeechTab from '@/components/speech/SpeechTab';
 import { getDb } from '@/lib/database';
 import { setLanguage, t } from '@/lib/i18n';
@@ -41,6 +43,11 @@ let fetchMock: jest.Mock;
 
 const mount = async () => {
   const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
+  await flush();
+  return view;
+};
+const mountRows = async () => {
+  const view = render(<ThemeProvider><MariaRows Row={Pressable} /></ThemeProvider>);
   await flush();
   return view;
 };
@@ -134,28 +141,65 @@ it('asks once more when the answer is too hard, and keeps the easier one', async
   expect(view.getByText('¿Sí?')).toBeTruthy();
 });
 
-it('refused permission: the chat works, the bell is off, nothing is scheduled', async () => {
+it('refused permission: the chat works, her message is off in Settings, nothing is scheduled', async () => {
   n.__grant(false);
   const view = await mount();
   await accept(view);
   await typeAndSend(view, 'hola');
-  expect(view.getByTestId('maria-bell-icon').props.children).toBe('🔕');
   expect(view.getAllByTestId('maria-bubble-ai')).toHaveLength(2);
   expect((await loadChat(getDb())).ahead).toEqual([]);
   expect(n.__scheduled.size).toBe(0);
+  view.unmount();
+  const settings = await mountRows();
+  expect(settings.getByTestId('settings-maria-daily').props.accessibilityState.checked).toBe(false);
 });
 
-it('the bell switches off, and her notes can be forgotten after a confirm', async () => {
+it('one field for the whole chat: sending keeps it, so the keyboard stays open and nothing jumps', async () => {
+  const view = await mount();
+  await accept(view);
+  const field = () => view.UNSAFE_getByProps({ testID: 'maria-input', cardKey: 'maria' });
+  const before = field().findByType(TextInput).instance;
+  await typeAndSend(view, 'hola');
+  expect(view.getAllByTestId('maria-bubble-ai')).toHaveLength(2);
+  const input = field().findByType(TextInput);
+  expect(input.instance).toBe(before);
+  expect(input.props.submitBehavior).toBe('submit');
+  expect(StyleSheet.flatten(input.props.style).textAlign).toBe('left');
+});
+
+it('no setting stands on the chat; Settings has nothing before the notice, then switches her message and forgets her notes', async () => {
+  const none = await mountRows();
+  expect(none.queryByTestId('settings-maria-daily')).toBeNull();
+  none.unmount();
+
   const view = await mount();
   await accept(view);
   await typeAndSend(view, 'hola');
-  await press(view, 'maria-bell');
-  await press(view, 'maria-forget');
-  await press(view, 'maria-forget-yes');
+  for (const id of ['maria-bell', 'maria-notify', 'maria-forget']) expect(view.queryByTestId(id)).toBeNull();
+  view.unmount();
+  expect(await loadFacts(getDb())).toEqual(['Tiene un gato']);
+
+  const ask = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const rows = await mountRows();
+  fireEvent.press(rows.getByTestId('settings-maria-forget'));
+  await flush();
+  expect(await loadFacts(getDb())).toEqual(['Tiene un gato']);
+  ask.mock.calls[0][2]!.find((b) => b.style === 'destructive')!.onPress!();
+  await flush();
+  expect(rows.getByTestId('settings-maria-forgotten')).toBeTruthy();
   expect(await loadFacts(getDb())).toEqual([]);
   expect((await loadChat(getDb())).memo).toBe('');
-  await press(view, 'maria-bell');
-  await press(view, 'maria-notify');
+  expect(n.__scheduled.size).toBe(14);
+  expect([...n.__scheduled.values()].some((x) => (x as { content: { body: string } }).content.body === '¿Comiste queso?')).toBe(false);
+
+  const toggle = async (on: boolean) => {
+    await act(async () => rows.UNSAFE_getByProps({ testID: 'settings-maria-daily', accessibilityLabel: t().mariaChat.daily }).props.onValueChange(on));
+    await flush();
+  };
+  await toggle(false);
   expect(n.__scheduled.size).toBe(0);
-  expect(view.getByTestId('maria-bell-icon').props.children).toBe('🔕');
+  expect((await loadChat(getDb())).ahead).toEqual([]);
+  await toggle(true);
+  expect(n.__scheduled.size).toBe(14);
+  ask.mockRestore();
 });

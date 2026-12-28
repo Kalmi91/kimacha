@@ -28,6 +28,7 @@ import { BIOLOGY_WORD_COUNT } from '@/lib/biology/count';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
+import MariaRows from '@/components/settings/MariaRows';
 import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
@@ -40,7 +41,6 @@ import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideGrid 
 import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = versionLabel();
-
 // The settings row: BrutalBox on the brutalist palette, today's card row on the classic palette.
 function Row({ onPress, children }: { onPress?: () => void; children: ReactNode }) {
   const g = useGrammarColors();
@@ -308,7 +308,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       )}
 
       {reminderAvailable() && <Row><DailyReminderToggle /></Row>}
-
+      {direction[1] === 'es' && <MariaRows Row={Row} />}
       <Row>
         <View style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.tiredButton}</Text>

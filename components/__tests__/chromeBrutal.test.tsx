@@ -3,18 +3,19 @@
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+jest.mock('@/lib/headerGap', () => ({ addHeaderGap: () => () => {}, measureHeaderRow: (_origin: unknown, done: (row: object) => void) => done({ end: 344, y: 8, height: 48 }) }));
 jest.mock('@/lib/usageTimer', () => {
-  const listeners: (() => void)[] = [];
+  const listeners: ((m: unknown) => void)[] = [];
   return {
-    onActiveMinute: (cb: () => void) => {
+    onActiveMinute: () => () => {},
+    onUsageMilestone: (cb: (m: unknown) => void) => {
       listeners.push(cb);
       return () => {
         listeners.splice(listeners.indexOf(cb), 1);
       };
     },
-    onUsageMilestone: () => () => {},
     onDayRollover: () => () => {},
-    __fireMinute: () => listeners.forEach((cb) => cb()),
+    __fireMilestone: () => listeners.forEach((cb) => cb({ scope: 'session', minutes: 30 })),
   };
 });
 
@@ -73,18 +74,24 @@ describe('Header elements, neo-brutalist', () => {
 
   it('UsageToast: with the brand palette a BrutalBox (corner 0), with the classic palette a pill', async () => {
     freezeClock();
-    const { __fireMinute } = jest.requireMock('@/lib/usageTimer');
+    const { __fireMilestone } = jest.requireMock('@/lib/usageTimer');
     await getDb().setGrammarPalette('brand');
     const brand = render(wrap(<UsageToast />));
     await flush();
-    act(() => __fireMinute());
+    act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     expect(await brand.findByTestId('usage-toast', {}, SETTLE)).toBeTruthy();
     brand.unmount();
 
     await getDb().setGrammarPalette('classic');
     const classic = render(wrap(<UsageToast />));
     await flush();
-    act(() => __fireMinute());
+    act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     // The toast first draws in the default (brand) look, then turns into the pill once the palette is read.
     expect(await classic.findByTestId('usage-toast-pill', {}, SETTLE)).toBeTruthy();
     expect(classic.queryByTestId('usage-toast')).toBeNull();
@@ -93,11 +100,14 @@ describe('Header elements, neo-brutalist', () => {
 
   it('UsageToast: does not draw while hidden (onboarding), the classic pill has its own identifier', async () => {
     freezeClock();
-    const { __fireMinute } = jest.requireMock('@/lib/usageTimer');
+    const { __fireMilestone } = jest.requireMock('@/lib/usageTimer');
     await getDb().setGrammarPalette('brand');
     const hiddenBrand = render(wrap(<UsageToast hidden />));
     await flush();
-    act(() => __fireMinute());
+    act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     expect(hiddenBrand.queryByTestId('usage-toast')).toBeNull();
     hiddenBrand.unmount();
 
@@ -106,7 +116,10 @@ describe('Header elements, neo-brutalist', () => {
     await getDb().setGrammarPalette('classic');
     const classic = render(wrap(<><UsageToast hidden /><UsageToast /></>));
     await flush();
-    act(() => __fireMinute());
+    act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     expect(await classic.findByTestId('usage-toast-pill', {}, SETTLE)).toBeTruthy();
     classic.unmount();
   });

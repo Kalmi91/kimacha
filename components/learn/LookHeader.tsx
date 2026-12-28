@@ -8,7 +8,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { DAILY_XP_GOAL } from '@/lib/dailyXp';
 import { t } from '@/lib/i18n';
-import { HeaderRowContext, HeaderTitleGap } from '@/lib/feedbackHeader';
+import { HeaderRowContext } from '@/lib/feedbackHeader';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -140,7 +140,7 @@ function TitleRow({ title, level, onLevel, onUndo, counts, showCounts }: RowProp
     <View testID="learn-look-row" style={{ width: room }}>
       <View style={styles.titleLine}>
         {title}
-        {title ? <HeaderTitleGap /> : <View style={styles.fill} />}
+        <View style={styles.fill} />
         {onUndo && <Undo onUndo={onUndo} small />}
         <LevelButton level={level} onLevel={onLevel} size={SMALL.level * big} lineHeight={24 * big} small />
       </View>
