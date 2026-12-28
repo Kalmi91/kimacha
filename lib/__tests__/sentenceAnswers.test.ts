@@ -75,6 +75,29 @@ describe('Spanish answers', () => {
     ['', 'Bebo leche.', 'I drink milk.'],
   ])('%s is wrong for %s', (typed, accepted, prompt) => expect(es(typed, accepted, prompt)).toBe(false));
 
+  it.each([
+    ['El precio sube todos los años', 'El precio sube cada año.', 'The price goes up every year.'],
+    ['Practico cada día', 'Practico todos los días.', 'I practice every day.'],
+    ['Tengo miedo de las alturas', 'Tengo miedo a las alturas.', "I'm afraid of heights."],
+    ['El banco está al lado del hotel', 'El banco está junto al hotel.', 'The bank is next to the hotel.'],
+    ['La bahía es muy hermosa', 'La bahía es muy bonita.', 'The bay is very beautiful.'],
+    ['El faro es muy antiguo', 'El faro es muy viejo.', 'The lighthouse is very old.'],
+    ['Mi abuela lleva un rebozo', 'Mi abuela usa un rebozo.', 'My grandmother wears a rebozo.'],
+    ['Hay ceniza sobre la mesa', 'Hay ceniza en la mesa.', 'There is ash on the table.'],
+    ['Me dan miedo los rayos', 'Los rayos me dan miedo.', 'Lightning scares me.'],
+    ['No me interesa la fama', 'La fama no me interesa.', "Fame doesn't interest me."],
+    ['En el jardín hay un mapache', 'Hay un mapache en el jardín.', 'There is a raccoon in the garden.'],
+    ['A las ocho empieza el programa', 'El programa empieza a las ocho.', 'The show starts at eight.'],
+    ['Llora el bebé', 'El bebé llora.', 'The baby cries.'],
+  ])('another way to say it: %s for %s', (typed, accepted, prompt) => expect(es(typed, accepted, prompt)).toBe(true));
+
+  it.each([
+    ['Mi abuelo es antiguo', 'Mi abuelo es viejo.', 'My grandfather is old.'],
+    ['La bahía es muy hermosa', 'La bahía es muy bonita.', 'The bay is very nice.'],
+    ['Hay un mapache sobre el jardín', 'Hay un mapache en el jardín.', 'There is a raccoon in the garden.'],
+    ['Humano el cuerpo', 'El cuerpo humano.', 'The human body.'],
+  ])('not the same: %s for %s', (typed, accepted, prompt) => expect(es(typed, accepted, prompt)).toBe(false));
+
   it('follows the strict accent setting', () => {
     expect(es('telefono nuevo', 'Teléfono nuevo.', 'New phone.', true)).toBe(false);
   });

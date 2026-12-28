@@ -109,6 +109,21 @@ const ES_SAME: readonly (readonly string[])[] = [
   ['televisión', 'tele'], ['supermercado', 'súper'], ['manejar', 'conducir'], ['mamá', 'madre'], ['papá', 'padre'], ['nunca', 'jamás'], ['habitación', 'recámara'], ['rápido', 'rápidamente'],
   ['estudio', 'aprendo'], ['quiero', 'deseo'], ['allí', 'allá', 'ahí'], ['aquí', 'acá'], ['responde', 'contesta'], ['esposa', 'mujer'], ['esposo', 'marido'], ['ducho', 'baño'],
 ];
+const EVERY: Record<string, string> = {
+  día: 'todos los días', año: 'todos los años', mes: 'todos los meses', semana: 'todas las semanas', mañana: 'todas las mañanas', tarde: 'todas las tardes', noche: 'todas las noches',
+  verano: 'todos los veranos', invierno: 'todos los inviernos', lunes: 'todos los lunes', viernes: 'todos los viernes', sábado: 'todos los sábados', domingo: 'todos los domingos',
+};
+const HOUR = /^(una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)$/;
+const WEEKDAYS = /^(lunes|martes|miércoles|jueves|viernes|sábado|domingo)$/;
+// Said with another word too, but only when the English sentence has this word ("hermoso" for "beautiful", never for "nice").
+const ES_SAME_WHEN: readonly (readonly [RegExp, readonly (readonly [string, string])[]])[] = [
+  [/\bbeautiful\b/, [['bonito', 'hermoso'], ['bonita', 'hermosa'], ['bonitos', 'hermosos'], ['bonitas', 'hermosas'], ['hermoso', 'bonito'], ['hermosa', 'bonita']]],
+  [/\bold\b/, [['antiguo', 'viejo'], ['antigua', 'vieja']]],
+  [/^the (?!.*\b(man|woman|men|women|dog|cat|people)\b).*\bold\b/, [['viejo', 'antiguo'], ['vieja', 'antigua']]],
+  [/\b(tasty|delicious)\b/, [['rico', 'sabroso'], ['rica', 'sabrosa'], ['ricos', 'sabrosos'], ['ricas', 'sabrosas']]],
+  [/\b(wear|wears|wearing)\b/, [['llevo', 'uso'], ['lleva', 'usa'], ['llevo', 'traigo'], ['lleva', 'trae'], ['uso', 'llevo'], ['usa', 'lleva']]],
+  [/\b(refrigerator|fridge)\b/, [['refrigerador', 'refri'], ['refrigerador', 'frigorífico']]],
+];
 const ES_GENDER: readonly (readonly [string, string])[] = [
   ['amigo', 'amiga'], ['primo', 'prima'], ['vecino', 'vecina'], ['maestro', 'maestra'], ['profesor', 'profesora'], ['gato', 'gata'], ['perro', 'perra'], ['un', 'una'], ['novio', 'novia'], ['jefe', 'jefa'],
 ];
@@ -169,6 +184,63 @@ function spanishForms(sentence: string, prompt: string): string[] {
           }),
         );
       }
+    });
+  }
+  // "cada año" = "todos los años"
+  grow((words) => {
+    const at = words.findIndex((w, i) => w === 'cada' && EVERY[words[i + 1]] !== undefined);
+    if (at >= 0) add([...words.slice(0, at), ...EVERY[words[at + 1]].split(' '), ...words.slice(at + 2)]);
+    const all = words.findIndex((w, i) => /^tod[oa]s$/.test(w) && /^l[oa]s$/.test(words[i + 1] ?? ''));
+    const one = all < 0 ? undefined : Object.keys(EVERY).find((k) => EVERY[k] === words.slice(all, all + 3).join(' '));
+    if (one) add([...words.slice(0, all), 'cada', one, ...words.slice(all + 3)]);
+  });
+  // "miedo a los perros" = "miedo de los perros", "junto al hotel" = "al lado del hotel"
+  grow((words) => {
+    const at = words.findIndex((w, i) => /^(a|al|de|del)$/.test(w) && words[i - 1] === 'miedo');
+    if (at > 0) add(words.map((w, i) => (i === at ? { a: 'de', al: 'del', de: 'a', del: 'al' }[w] ?? w : w)));
+    const by = words.findIndex((w, i) => w === 'junto' && /^al?$/.test(words[i + 1] ?? ''));
+    if (by >= 0) add([...words.slice(0, by), 'al', 'lado', words[by + 1] === 'al' ? 'del' : 'de', ...words.slice(by + 2)]);
+  });
+  if (!sentence.includes('?')) {
+    // "Los rayos me dan miedo" = "Me dan miedo los rayos"
+    grow((words) => {
+      const me = words.findIndex((w) => /^(me|te|le|nos)$/.test(w));
+      const no = words[me - 1] === 'no' ? me - 1 : me;
+      if (no >= 2 && ARTICLE.test(words[0]) && /^(dan?|duelen?|gustan?|encantan?|interesan?|importan?)$/.test(words[me + 1] ?? '')) add([...words.slice(no), ...words.slice(0, no)]);
+    });
+    // "Hay un lago en el parque" = "En el parque hay un lago"
+    grow((words) => {
+      const hay = words.indexOf('hay');
+      const place = words.lastIndexOf('en');
+      if (hay === 0 && place >= 2 && place < words.length - 1) add([...words.slice(place), ...words.slice(0, place)]);
+      if (words[0] === 'en' && hay >= 2 && hay < words.length - 1) add([...words.slice(hay), ...words.slice(0, hay)]);
+    });
+    // "El tren sale a las seis" = "A las seis sale el tren", "El bebé llora" = "Llora el bebé"
+    grow((words) => {
+      const at = words.findIndex((w, i) => w === 'a' && /^las?$/.test(words[i + 1] ?? '') && HOUR.test(words[i + 2] ?? ''));
+      if (at >= 2 && words.slice(at + 3).every((w) => /^(en|punto)$/.test(w))) add([...words.slice(at), ...words.slice(0, at)]);
+    });
+    grow((words) => {
+      const from = words[0] === 'a' && HOUR.test(words[2] ?? '') ? 3 : words[0] === 'cada' || (words[0] === 'el' && WEEKDAYS.test(words[1])) ? 2 : /^(hoy|ayer|anoche|mañana)$/.test(words[0]) ? 1 : 0;
+      const [article, noun, verb, ...more] = words.slice(from);
+      if (/([ae]n?|ó|ron)$/.test(verb ?? '') && more.length === 0 && ARTICLE.test(article)) add([...words.slice(0, from), verb, article, noun]);
+    });
+  }
+  // Words that are the same only for what the English says
+  for (const [said, pairs] of ES_SAME_WHEN) {
+    if (!said.test(english)) continue;
+    grow((words) => {
+      for (const [word, other] of pairs) {
+        const at = words.indexOf(word);
+        if (at >= 0) add(words.map((w, i) => (i === at ? other : w)));
+      }
+    });
+  }
+  // "en la mesa" = "sobre la mesa" when the English says "on the table"
+  if (/\bon (the|a|my) (table|floor|roof|bed|couch|rug|tray|bread|rock)\b/.test(english)) {
+    grow((words) => {
+      const at = words.findIndex((w, i) => w === 'en' && /^(el|la|una?|mi)$/.test(words[i + 1] ?? '') && /^(mesa|piso|techo|cama|sofá|tapete|bandeja|pan|roca)$/.test(words[i + 2] ?? ''));
+      if (at > 0) add(words.map((w, i) => (i === at ? 'sobre' : w)));
     });
   }
   // "Hoy no trabajo" = "No trabajo hoy"
