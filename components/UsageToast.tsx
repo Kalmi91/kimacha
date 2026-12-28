@@ -48,7 +48,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  const { refresh } = useLearner();
+  const { refresh, onboarded, target } = useLearner();
   const [asked, setAsked] = useState<{ text: string; visibleMs: number; bar?: UsageNote } | null>(null); // the newest message, until it has been shown
   const inLesson = route !== '' && !route.startsWith('(tabs)');
   const [place, setPlace] = useState<Place | null>(null);
@@ -57,9 +57,11 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   // survive re-renders, but reading a ref during render is not allowed.
   const [open] = useState(() => new Animated.Value(0)); // 0 = the box is not seen, 1 = in its place
   const [slide] = useState(() => open.interpolate({ inputRange: [0, 1], outputRange: [-SLIDE, 0] }));
-  // language being learned, for the milestone text. Read once on mount,
-  // it only changes on the onboarding screen (before this toast can fire).
+  // The language being learned, for the milestone text. This mounts before a new learner has picked one, and Settings can change it.
   const learnedLang = useRef<string>('es');
+  useEffect(() => {
+    if (onboarded) learnedLang.current = target;
+  }, [onboarded, target]);
 
   // greet on the first app open of each calendar day, in the language
   // being learned (same pattern). claimDailyGreeting() is the day marker, so
@@ -68,18 +70,23 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   const greetedRef = useRef(false);
 
   useEffect(() => {
-    const db = getDb();
-    refresh(['direction'])
-      .then(async learner => {
-        if (learner.onboarded) learnedLang.current = learner.target;
-        if (await db.claimDailyGreeting()) {
-          setGreeting(stringsFor(learnedLang.current).usage.dailyGreeting);
-        }
+    refresh(['direction']).catch(() => {
+      // a failed read means no greeting this time
+    });
+  }, [refresh]);
+
+  // Only once a language is picked: a new learner of Hungarian was greeted in Spanish (4.3.7).
+  useEffect(() => {
+    if (!onboarded) return;
+    getDb()
+      .claimDailyGreeting()
+      .then((first) => {
+        if (first) setGreeting(stringsFor(learnedLang.current).usage.dailyGreeting);
       })
       .catch(() => {
-        // a failed read or claim means no greeting this time
+        // a failed claim means no greeting this time
       });
-  }, [refresh]);
+  }, [onboarded]);
 
   useEffect(() => {
     // The strings are read when a message fires: this lives in the root layout and mounts before onboarding picks the language.
@@ -110,7 +117,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
     });
     // the daily XP goal, reached once a day (lib/dailyXp.ts), in the UI language
     // like the "+1 minute" pill, read when it fires.
-    const unsubscribeGoal = onDailyGoalReached(() => 
+    const unsubscribeGoal = onDailyGoalReached(() =>
       show(t().usage.dailyGoalReached(DAILY_XP_GOAL), { text: t().usage.barGoal(DAILY_XP_GOAL), short: t().usage.barGoalShort(DAILY_XP_GOAL), milestone: true }),
     );
     // the day's greeting, shown once per app start (greetedRef keeps a
