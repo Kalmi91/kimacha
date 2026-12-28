@@ -2,6 +2,7 @@
 // language when the day's XP first reaches the goal, nothing before it. Mock pattern: chromeBrutal.test.tsx.
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+jest.mock('@/lib/headerGap', () => ({ addHeaderGap: () => () => {}, measureHeaderRow: (_origin: unknown, done: (row: object) => void) => done({ end: 344, y: 8, height: 48 }) }));
 jest.mock('@/lib/usageTimer', () => ({
   onActiveMinute: () => () => {},
   onUsageMilestone: () => () => {},
@@ -37,7 +38,7 @@ describe('UsageToast: daily XP goal pill', () => {
     await act(async () => {
       await addXp(3, '2027-01-10');
     });
-    expect(screen.getByText('Daily goal reached! 50 XP')).toBeTruthy();
+    expect(await screen.findByText('Daily goal reached! 50 XP', { includeHiddenElements: true })).toBeTruthy();
     screen.unmount();
   });
 
@@ -48,7 +49,7 @@ describe('UsageToast: daily XP goal pill', () => {
     await act(async () => {
       await addXp(DAILY_XP_GOAL, '2027-01-11');
     });
-    expect(screen.getByText('¡Objetivo diario cumplido! 50 XP')).toBeTruthy();
+    expect(await screen.findByText('¡Objetivo diario cumplido! 50 XP', { includeHiddenElements: true })).toBeTruthy();
     screen.unmount();
   });
 });

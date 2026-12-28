@@ -3,6 +3,7 @@
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+jest.mock('@/lib/headerGap', () => ({ addHeaderGap: () => () => {}, measureHeaderRow: (_origin: unknown, done: (row: object) => void) => done({ end: 344, y: 8, height: 48 }) }));
 jest.mock('@/lib/usageTimer', () => {
   const listeners: ((m: unknown) => void)[] = [];
   return {
@@ -78,6 +79,9 @@ describe('Header elements, neo-brutalist', () => {
     const brand = render(wrap(<UsageToast />));
     await flush();
     act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     expect(await brand.findByTestId('usage-toast', {}, SETTLE)).toBeTruthy();
     brand.unmount();
 
@@ -85,6 +89,9 @@ describe('Header elements, neo-brutalist', () => {
     const classic = render(wrap(<UsageToast />));
     await flush();
     act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     // The toast first draws in the default (brand) look, then turns into the pill once the palette is read.
     expect(await classic.findByTestId('usage-toast-pill', {}, SETTLE)).toBeTruthy();
     expect(classic.queryByTestId('usage-toast')).toBeNull();
@@ -98,6 +105,9 @@ describe('Header elements, neo-brutalist', () => {
     const hiddenBrand = render(wrap(<UsageToast hidden />));
     await flush();
     act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     expect(hiddenBrand.queryByTestId('usage-toast')).toBeNull();
     hiddenBrand.unmount();
 
@@ -107,6 +117,9 @@ describe('Header elements, neo-brutalist', () => {
     const classic = render(wrap(<><UsageToast hidden /><UsageToast /></>));
     await flush();
     act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(300); // it finds the header and slides in
+    });
     expect(await classic.findByTestId('usage-toast-pill', {}, SETTLE)).toBeTruthy();
     classic.unmount();
   });

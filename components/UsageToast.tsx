@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Platform, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { BrutalBox, textOnFill } from '@/components/grammar/Brutal';
-import { measureHeaderGap } from '@/lib/headerGap';
+import { measureHeaderRow } from '@/lib/headerGap';
 import { t, stringsFor } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
@@ -17,15 +17,11 @@ import { pickDayRolloverMessage } from '@/lib/dayRollover';
 import { isLongHaulMilestone, pickMilestoneLine } from '@/lib/usageMilestones';
 
 // The usage messages: the milestones (30 min in one go, 30/60 min today), the day's greeting, the midnight line and the daily XP
-// goal, written in the language being LEARNED (the goal in the UI language). It slides in, sits for some seconds, slides out.
-// Mounted once in the root layout, in the flow between the status bar strip and
-// the navigator: it opens a slot of its own height and the screen below gets
-// that much shorter, so it never covers a title or a button.
-// The slot opens and closes in one step and only the box in it moves, on the native side. A slot whose height was animated
-// laid out the whole screen again in every frame.
-// On a phone, on a tab, a message that fits between the header's title and its
-// feedback button goes there instead, and the screen does not move at all.
-// A lesson or an exercise (every screen outside the tabs) never moves: a message that comes there waits for the next tab.
+// goal, written in the language being LEARNED (the goal in the UI language).
+// No message ever moves the screen or covers its content. It stands in the tab's header for some seconds, in the place of the
+// title, up to the feedback button. A screen without that header (a lesson, an exercise) shows none: the message waits.
+// Its size comes from the header, never from its text: a box measured in a closed slot had no text on Android (4.3.6).
+// Mounted once in the root layout.
 //
 // The "+1 minute" of every full active minute is not one of these: the 💬 button shows it (lib/minuteNote.ts).
 
@@ -33,27 +29,28 @@ const MILESTONE_VISIBLE_MS = 4000;
 // the midnight line carries the day's numbers, so it needs reading time.
 const ROLLOVER_VISIBLE_MS = 8000;
 const ANIM_MS = 250;
-const PHONE_MAX = 600; // a window narrower than this is a phone
-const SLOT_PADDING = 4; // above and below the box
-const GAP_MARGIN = 6; // left and right of the box in the header
+const MARGIN = 8; // between the box and the window's edge, and the button
+const MAX_WIDTH = 460; // on a wide window
+const HEIGHT = 48;
+const LONG_HEIGHT = 56; // both less than the header, in the middle of the button's height
 const SLIDE = 12; // how far above its place the box starts
+const RETRY_MS = 1000; // while the screen has no header to stand in
+const LONG_TEXT = 70; // letters; more than this is written smaller
+const isLong = (text: string) => text.length > LONG_TEXT;
 const NATIVE = Platform.OS !== 'web';
 
-// Where the toast stands: null until its box is measured, then the height of the slot, or the box's place in the header of `route`.
-type Place = null | number | { route: string; shiftX: number; top: number; height: number };
+type Place = { route: string; left: number; top: number; width: number; height: number };
 
 // `hidden` (during onboarding) draws nothing, so it does not cover the title.
-// `route`: the current route's segments; only the tabs have a header with a gap in it.
+// `route`: the current route's segments; only the tabs have the header it stands in.
 export default function UsageToast({ hidden = false, route = '' }: { hidden?: boolean; route?: string }) {
-  const { width: windowWidth } = useWindowDimensions();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const { refresh } = useLearner();
   const [asked, setAsked] = useState<{ text: string; visibleMs: number } | null>(null); // the newest message, until it has been shown
   const inLesson = route !== '' && !route.startsWith('(tabs)');
-  const visible = asked !== null && !inLesson;
-  const [place, setPlace] = useState<Place>(null);
+  const [place, setPlace] = useState<Place | null>(null);
   const origin = useRef<View>(null);
   // Lazy useState rather than useRef().current: the animated values must
   // survive re-renders, but reading a ref during render is not allowed.
@@ -123,107 +120,71 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
     };
   }, [greeting]);
 
-  // A new message, or a lesson opened, ends the one on screen: `over` keeps its slide-out from closing what came after it.
+  // One turn of the newest message on this screen: find the header, slide in, stay, slide out. A newer message or another
+  // screen ends the turn (`over`); a message that was not read to its end comes again there.
   useEffect(() => {
-    if (!asked || inLesson) return;
+    if (!asked || inLesson || hidden) return;
     let over = false;
-    const timer = setTimeout(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const leave = () => {
       Animated.timing(open, { toValue: 0, duration: ANIM_MS, useNativeDriver: NATIVE }).start(() => {
         if (over) return;
         setAsked(null);
         setPlace(null);
       });
-    }, asked.visibleMs);
+    };
+    const enter = () =>
+      measureHeaderRow(origin.current, (row) => {
+        if (over) return;
+        if (!row) {
+          timer = setTimeout(enter, RETRY_MS);
+          return;
+        }
+        const width = Math.min(row.end - 2 * MARGIN, MAX_WIDTH);
+        const height = isLong(asked.text) ? LONG_HEIGHT : HEIGHT;
+        setPlace({ route, left: row.end - MARGIN - width, top: row.y + (row.height - height) / 2, width, height });
+        Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: NATIVE }).start();
+        timer = setTimeout(leave, asked.visibleMs);
+      });
+    timer = setTimeout(enter, 0);
     return () => {
       over = true;
       clearTimeout(timer);
     };
-  }, [asked, inLesson, open]);
+  }, [asked, inLesson, hidden, route, open]);
 
-  // In only when the box has its place. A toast that replaces another one starts from where that one stands.
-  const placed = place !== null;
-  useEffect(() => {
-    if (visible && placed) Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: NATIVE }).start();
-  }, [visible, placed, asked, open]);
-
-  const onBoxLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout;
-    const openSlot = () => setPlace(height + 2 * SLOT_PADDING);
-    // an open slot stays the place of the message that replaces the one in it
-    if (typeof place === 'number' || windowWidth >= PHONE_MAX || route === '') {
-      openSlot();
-      return;
-    }
-    measureHeaderGap(origin.current, (gap) => {
-      if (gap && width + 2 * GAP_MARGIN <= gap.width) {
-        // the box is centred in the window, so it is shifted from there to the middle of the gap
-        setPlace({ route, shiftX: gap.x + gap.width / 2 - windowWidth / 2, top: gap.y + (gap.height - height) / 2 - SLOT_PADDING, height: height + 2 * SLOT_PADDING });
-      } else {
-        openSlot();
-      }
-    });
-  };
-
-  const inHeader = place !== null && typeof place !== 'number';
-  // the learner has left the header it was placed in: the next one's title may be longer
-  if (!asked || !visible || hidden || (inHeader && place.route !== route)) return null;
-
+  const small = !!asked && isLong(asked.text);
+  const text = asked && <Text allowFontScaling={false} style={[styles.text, small && styles.smallText, { color: g.brutal ? textOnFill(g, 'b') : '#FFFFFF' }]}>{asked.text}</Text>;
   return (
     <>
-    <View ref={origin} collapsable={false} style={styles.origin} />
-    <View
-      pointerEvents="none"
-      testID={inHeader ? 'usage-toast-header' : 'usage-toast-slot'}
-      style={inHeader ? [styles.inHeader, { top: place.top, height: place.height, transform: [{ translateX: place.shiftX }] }] : [styles.slot, windowWidth >= PHONE_MAX && styles.wideSlot, { height: place ?? 0, backgroundColor: g.bg }]}
-    >
-      <Animated.View testID="usage-toast-content" style={[styles.content, { opacity: open, transform: [{ translateY: slide }] }]}>
-        {g.brutal ? (
-          // brutalist palette: BrutalBox (corner 0, solid shadow), not a pill.
-          <View testID="usage-toast" style={styles.toast} onLayout={onBoxLayout}>
-            <BrutalBox fill="b" boxStyle={styles.box}>
-              <Text style={[styles.brutalText, { color: textOnFill(g, 'b') }]}>{asked.text}</Text>
-            </BrutalBox>
-          </View>
-        ) : (
-          <View
-            testID="usage-toast-pill"
-            onLayout={onBoxLayout}
-            style={[
-              styles.toast,
-              styles.pill,
-              styles.box,
-              { backgroundColor: legibleOn(colors.successFill, '#FFFFFF') },
-            ]}
-          >
-            <Text style={styles.text}>{asked.text}</Text>
-          </View>
-        )}
-      </Animated.View>
-    </View>
+      <View ref={origin} collapsable={false} style={styles.origin} />
+      {text && place?.route === route && !inLesson && !hidden ? (
+        <Animated.View
+          testID="usage-toast-header"
+          pointerEvents="none"
+          style={[styles.inHeader, { left: place.left, top: place.top, width: place.width, height: place.height, opacity: open, transform: [{ translateY: slide }] }]}
+        >
+          {g.brutal ? (
+            // brutalist palette: BrutalBox (corner 0, solid shadow), not a rounded box.
+            <BrutalBox testID="usage-toast" fill="b" offset={2} style={styles.fill} boxStyle={[styles.box, styles.fill]}>{text}</BrutalBox>
+          ) : (
+            <View testID="usage-toast-pill" style={[styles.box, styles.fill, styles.rounded, { backgroundColor: legibleOn(colors.successFill, '#FFFFFF') }]}>{text}</View>
+          )}
+        </Animated.View>
+      ) : null}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  slot: { overflow: 'hidden', zIndex: 1 },
-  // On a laptop the feedback button stands in the window's corner, beside the message, not under it.
-  wideSlot: { zIndex: 0 },
-  // Out of the flow and held by its top alone. In the flow the closed slot (height 0) is the most its text may take, Android then measures
-  // the text 0 high, and the message was a thin empty strip on the phone (4.3.6). Browsers do not limit it.
-  content: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
   origin: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
   // over the navigator, which is drawn after it. No elevation: Android draws its shadow as a grey bar across the header while the view fades.
-  // Same zIndex as the slot it is measured in: a zIndex that changes while the toast is up re-sorts the native siblings, Android
-  // takes the navigator out and puts it back, and the field being typed in loses its focus and the keyboard (every minute, 4.3.5).
-  inHeader: { position: 'absolute', left: 0, right: 0, zIndex: 1 },
-  toast: { maxWidth: '90%' },
-  pill: { borderRadius: 999 },
-  box: { paddingHorizontal: 22, paddingVertical: 8 },
-  brutalText: { fontSize: 17, fontWeight: '500', textTransform: 'uppercase', textAlign: 'center' },
-  text: {
-    color: '#FFFFFF',
-    fontSize: 17,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
+  // The zIndex never changes while it is up: that re-sorts the native siblings, Android takes the navigator out and puts it
+  // back, and the field being typed in loses its focus and the keyboard (every minute, 4.3.5).
+  inHeader: { position: 'absolute', zIndex: 1 },
+  fill: { flex: 1 },
+  rounded: { borderRadius: 14 },
+  box: { paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center' },
+  text: { fontSize: 15, lineHeight: 18, fontWeight: '600', textAlign: 'center' },
+  smallText: { fontSize: 12, lineHeight: 14 },
 });

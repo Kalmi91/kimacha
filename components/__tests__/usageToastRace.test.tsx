@@ -3,6 +3,7 @@
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+jest.mock('@/lib/headerGap', () => ({ addHeaderGap: () => () => {}, measureHeaderRow: (_origin: unknown, done: (row: object) => void) => done({ end: 344, y: 8, height: 48 }) }));
 jest.mock('@/lib/usageTimer', () => {
   const listeners: ((m: unknown) => void)[] = [];
   return {
@@ -48,12 +49,15 @@ describe('UsageToast: a new toast during the previous fade-out', () => {
     await flush();
 
     act(() => __fireMilestone());
+    act(() => {
+      jest.advanceTimersByTime(100); // it finds the header and slides in
+    });
     expect(screen.queryByTestId('usage-toast')).toBeTruthy();
 
     // first toast sits for 4 s, then fades out: stop just inside the fade (under the test renderer it ends
     // about one frame, 16 ms, after it starts)
     act(() => {
-      jest.advanceTimersByTime(4005);
+      jest.advanceTimersByTime(3905);
     });
     expect(screen.queryByTestId('usage-toast')).toBeTruthy();
 
