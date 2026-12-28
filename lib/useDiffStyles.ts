@@ -10,10 +10,11 @@ import { useSkin } from '@/lib/useSkin';
 // The wrong letter's text stays white if that passes (on Neo-brutalist / Classic with the system font the 20 px
 // bold large text, 3.76:1); for a custom font, where KText drops the bold, 4.5 is needed, and there
 // the text darkens (legibleOn).
-export function useDiffStyles(): { wrong: TextStyle; missing: TextStyle } {
+// `size` = the font size of the marked text.
+export function useDiffStyles(size = 20): { wrong: TextStyle; missing: TextStyle } {
   const { skin } = useSkin();
   return {
-    wrong: { backgroundColor: '#EF4444', color: legibleOn('#FFFFFF', '#EF4444', textContrastMin(skin, 'body', 20, true)) },
+    wrong: { backgroundColor: '#EF4444', color: legibleOn('#FFFFFF', '#EF4444', textContrastMin(skin, 'body', size, true)) },
     missing: { backgroundColor: '#EAB308', color: ON_FILL, textDecorationLine: 'underline' },
   };
 }

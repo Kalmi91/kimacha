@@ -87,3 +87,59 @@ export function charDiff(typed: string, correct: string, fold: boolean | FoldOpt
   for (const ch of typedTail) out.push({ ch, wrong: false });
   return out;
 }
+
+/** How alike two words must be (0 to 1) to have their letters compared; below it they are two different words. */
+const SAME_WORD = 0.6;
+/** So few differing letters are a slip, whatever the words are ("porfavor"). */
+const SLIP = 2;
+
+/**
+ * charDiff for a whole sentence. Letters are compared only inside words that are alike ("libru" / "libro"). A wrong word is one
+ * mark, not mixed with the letters of the right one: "Quiero gato" for "Quiero agua" used to read "Quiero aguato". The right word
+ * in its place is not emitted as `missing` (the correct row shows it); a word that was left out is.
+ */
+export function wordDiff(typed: string, correct: string, fold: boolean | FoldOptions = true): DiffChar[] {
+  const letters = charDiff(typed, correct, fold);
+  if (letters.filter((d) => d.wrong).length <= SLIP) return letters;
+  const [lead, typedCore, tail] = splitEdges(typed);
+  const a = typedCore.split(/\s+/).filter(Boolean);
+  const b = splitEdges(correct)[1].split(/\s+/).filter(Boolean);
+  if (a.length < 2 && b.length < 2) return letters; // one word (a verb form): its letters are the point
+  const pairs = a.map((x) => b.map((y) => {
+    const chars = charDiff(x, y, fold);
+    const same = chars.filter((d) => !d.wrong).length;
+    return { chars, alike: (2 * same) / (chars.length + same) };
+  }));
+  const swap = (i: number, j: number): number => (pairs[i][j].alike >= SAME_WORD ? 1 - pairs[i][j].alike : 1.5);
+  // cost[i][j] = the cheapest way to turn a[i:] into b[j:]
+  const cost: number[][] = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length; i >= 0; i--) {
+    for (let j = b.length; j >= 0; j--) {
+      if (i === a.length || j === b.length) cost[i][j] = a.length - i + b.length - j;
+      else cost[i][j] = Math.min(cost[i + 1][j + 1] + swap(i, j), cost[i + 1][j] + 1, cost[i][j + 1] + 1);
+    }
+  }
+  const out: DiffChar[] = [...lead].map((ch) => ({ ch, wrong: false }));
+  let started = false; // a word of the typed answer is out already
+  const word = (chars: DiffChar[]) => {
+    if (started) out.push({ ch: ' ', wrong: false });
+    out.push(...chars);
+    started = true;
+  };
+  const mark = (text: string, missing?: true): DiffChar[] => [...text].map((ch) => ({ ch, wrong: true, ...(missing && { missing }) }));
+  let i = 0, j = 0;
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && cost[i][j] === cost[i + 1][j + 1] + swap(i, j)) {
+      word(pairs[i][j].alike >= SAME_WORD ? pairs[i][j].chars : mark(a[i]));
+      i++; j++;
+    } else if (i < a.length && (j === b.length || cost[i][j] === cost[i + 1][j] + 1)) {
+      word(mark(a[i]));
+      i++;
+    } else {
+      out.push(...mark(started ? ` ${b[j]}` : `${b[j]} `, true));
+      j++;
+    }
+  }
+  out.push(...[...tail].map((ch) => ({ ch, wrong: false })));
+  return out;
+}

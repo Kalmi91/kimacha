@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
-import { charDiff } from '@/lib/charDiff';
+import { wordDiff } from '@/lib/charDiff';
 import { t } from '@/lib/i18n';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { softCaseStyle } from '@/components/grammar/Brutal';
@@ -14,7 +14,7 @@ import { GlossWord, useLessonGloss } from '@/components/grammar/LessonGloss';
 // and underlined. The shape (inverted field, strikethrough, underline) signals too, not only the
 // colour. A difference in case is not a mistake, one in accents is (the same as the grading of the
 // conjugation drill and the diff of the table deck).
-// Character-level comparison: lib/charDiff.ts.
+// Comparison: lib/charDiff.ts wordDiff (the letters inside a mistyped word, a wrong word as a whole).
 export default function AnswerCompare({
   typed,
   correct,
@@ -30,9 +30,9 @@ export default function AnswerCompare({
   const fold = { case: true, accents: false };
   // The own row: the non-matching letters are marked; the omitted letters (missing) are not the
   // learner's writing, so they do not appear here, only in the correct row.
-  const typedChars = typed.trim().length > 0 ? charDiff(typed, correct, fold).filter((d) => !d.missing) : [];
+  const typedChars = typed.trim().length > 0 ? wordDiff(typed, correct, fold).filter((d) => !d.missing) : [];
   // The correct row: a letter that is not in the learner's answer is highlighted.
-  const correctChars = charDiff(correct, typed, fold).filter((d) => !d.missing);
+  const correctChars = wordDiff(correct, typed, fold).filter((d) => !d.missing);
   const charNode = (d: (typeof correctChars)[number], i: number) => (
     <Text
       key={i}
@@ -73,7 +73,7 @@ export default function AnswerCompare({
     <View style={styles.wrap}>
       <Text style={[styles.label, { color: muted }, softCaseStyle(g)]}>{s.grammar.yourAnswer}</Text>
       <Text testID="answer-compare-typed" style={[styles.line, { color: base }]}>
-        {typedChars.length === 0 ? ', ' : null}
+        {typedChars.length === 0 ? '–' : null}
         {typedChars.map((d, i) => (
           <Text
             key={i}

@@ -17,6 +17,7 @@ const de: typeof en = {
     soon: 'Kommt als Nächstes',
     newWord: 'Neues Wort',
     again: 'Jetzt kommt ein ähnlicher Satz mit dem Wort, das falsch war',
+    sameAgain: 'Jetzt kommt derselbe Satz noch einmal',
     score: (right: number, all: number) => `${right} von ${all} Antworten richtig`,
     length: (n: number) => `Du bist jetzt bei Sätzen mit ${n} Wörtern`,
     growDone: 'Runde fertig',

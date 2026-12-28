@@ -185,6 +185,10 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
   };
   const alt = (mode === 'grow' ? grow?.alt : talk?.alt) ?? null;
 
+  // What comes after a mistake: the note under the answer says it, and Next asks it.
+  const similarFor = (typed: string): SentencePair | null =>
+    pair && learner ? similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: mode === 'grow' ? grow?.built : undefined, pairs: set.pairs, source }) : null;
+
   const onResult = (correct: boolean, typed: string) =>
     void runOnce(async () => {
       if (!pair || !learner) return;
@@ -192,7 +196,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
       const state = adapt(length, correct, maxWordsAt(level));
       await saveAdapt(db, scope, state);
       setLength(state);
-      const similar = correct || tries > 0 ? null : similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: grow?.built, pairs: set.pairs, source });
+      const similar = correct || tries > 0 ? null : similarFor(typed);
       // The next step is saved before anything is credited: a kill in between loses a credit, it never pays one twice.
       if (mode === 'grow' && grow) {
         const next = answerGrow(grow, correct, state, similar);
@@ -379,7 +383,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
         dockH={dockH}
         onDockHeight={setDockH}
         gradeButtons
-        wrongNote={tries === 0 ? s.again : undefined}
+        wrongNote={tries === 0 ? (typed) => (similarFor(typed) ? s.again : s.sameAgain) : undefined}
         speakOnPress
         hideSpeak={mode === 'talk' && dir === 'es-en' && !alt}
       />
