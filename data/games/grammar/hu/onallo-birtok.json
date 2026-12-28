@@ -555,7 +555,7 @@
   "items": [
     {
       "id": "onallo-birtok-c01",
-      "sentence": "Gábor, ez a kulcs ___? Az asztal alatt találtam.",
+      "sentence": "Gábor, elvesztetted a kulcsodat? Ez a kulcs ___? Az asztal alatt találtam.",
       "options": [
         "a tiéd",
         "az enyém",
@@ -581,8 +581,8 @@
         "Az a kabát a tiéd."
       ],
       "tr": {
-        "en": "Gábor, is this key yours? I found it under the table.",
-        "es": "Gábor, ¿es tuya esta llave? La encontré debajo de la mesa."
+        "en": "Gábor, did you lose your key? Is this key yours? I found it under the table.",
+        "es": "Gábor, ¿perdiste tu llave? ¿Es tuya esta llave? La encontré debajo de la mesa."
       }
     },
     {
@@ -754,7 +754,7 @@
     },
     {
       "id": "onallo-birtok-c05",
-      "sentence": "Anna és Péter, ez a kutya ___?",
+      "sentence": "Anna és Péter, van kutyátok? Ez a kutya ___?",
       "options": [
         "a tiétek",
         "a tiéd",
@@ -780,8 +780,8 @@
         "Ez a ház a tiétek."
       ],
       "tr": {
-        "en": "Anna and Péter, is this dog yours?",
-        "es": "Anna y Péter, ¿es suyo este perro?"
+        "en": "Anna and Péter, do you have a dog? Is this dog yours?",
+        "es": "Anna y Péter, ¿tienen perro? ¿Es suyo este perro?"
       }
     },
     {

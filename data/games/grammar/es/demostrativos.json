@@ -1412,6 +1412,14 @@
         "Este",
         "ese"
       ],
+      "accept": [
+        [
+          "El"
+        ],
+        [
+          "el"
+        ]
+      ],
       "tr": {
         "en": "This coffee that I have here is for me and that one you have there is for you.",
         "es": "Este café que tengo aquí es para mí y ese que tienes ahí es para ti."
@@ -1429,6 +1437,14 @@
       "answers": [
         "Esta",
         "aquella"
+      ],
+      "accept": [
+        [
+          "La"
+        ],
+        [
+          "la"
+        ]
       ],
       "tr": {
         "en": "This street here is quiet, but that one over there is very noisy.",
@@ -1448,6 +1464,12 @@
         "Estos",
         "Aquellos"
       ],
+      "accept": [
+        [],
+        [
+          "Los"
+        ]
+      ],
       "tr": {
         "en": "These shoes here are mine. Those over there are my father's.",
         "es": "Estos zapatos de aquí son míos. Aquellos de allí son de mi padre."
@@ -1465,6 +1487,14 @@
       "answers": [
         "eso",
         "Esto"
+      ],
+      "accept": [
+        [
+          "lo"
+        ],
+        [
+          "Lo"
+        ]
       ],
       "tr": {
         "en": "What is that you have there? This, here in my hand? It is a present.",
@@ -1484,6 +1514,12 @@
         "Estas",
         "esas"
       ],
+      "accept": [
+        [],
+        [
+          "las"
+        ]
+      ],
       "tr": {
         "en": "These flowers here are red and the ones you have there are white.",
         "es": "Estas flores de aquí son rojas y esas que tienes ahí son blancas."
@@ -1501,6 +1537,14 @@
       "answers": [
         "Aquella",
         "aquel"
+      ],
+      "accept": [
+        [
+          "La"
+        ],
+        [
+          "el"
+        ]
       ],
       "tr": {
         "en": "That house over there is Ana's and that car over there is Luis's.",
@@ -1543,8 +1587,8 @@
         "es": "Las llaves están ahí, en esa mesa, y tus libros están allí, en aquel parque."
       },
       "why": {
-        "en": "Aquí goes with este, ahí with ese and allí with aquel: esa mesa, aquel cuarto.",
-        "es": "Aquí va con este, ahí con ese y allí con aquel: esa mesa, aquel cuarto."
+        "en": "Aquí goes with este, ahí with ese and allí with aquel: esa mesa, aquel parque.",
+        "es": "Aquí va con este, ahí con ese y allí con aquel: esa mesa, aquel parque."
       }
     },
     {
@@ -1555,6 +1599,14 @@
       "answers": [
         "Esto",
         "aquello"
+      ],
+      "accept": [
+        [
+          "Lo"
+        ],
+        [
+          "lo"
+        ]
       ],
       "tr": {
         "en": "This here is water and that over there is milk.",
@@ -1573,6 +1625,14 @@
       "answers": [
         "Esos",
         "esta"
+      ],
+      "accept": [
+        [
+          "Los"
+        ],
+        [
+          "la"
+        ]
       ],
       "tr": {
         "en": "Those children there are my children and this girl here is your cousin.",
@@ -1622,6 +1682,9 @@
       "es": "¿Qué es este? No lo sé.",
       "wrongIndex": 2,
       "answer": "esto",
+      "accept": [
+        "eso"
+      ],
       "explain": {
         "en": "Esto does not go with a noun: it refers to an idea or to a thing without a name.",
         "es": "Esto no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
@@ -1667,7 +1730,7 @@
       "id": "dem-fix-06",
       "kind": "fix",
       "trial": true,
-      "es": "Este exámenes son difíciles.",
+      "es": "Ese exámenes son difíciles.",
       "wrongIndex": 0,
       "answer": "Esos",
       "explain": {
@@ -1718,6 +1781,9 @@
       "es": "No quiero hablar de ese.",
       "wrongIndex": 4,
       "answer": "eso",
+      "accept": [
+        "esto"
+      ],
       "explain": {
         "en": "Eso does not go with a noun: it refers to an idea or to a thing without a name.",
         "es": "Eso no acompaña a un sustantivo: habla de una idea o de una cosa sin nombre."
@@ -1991,7 +2057,10 @@
         "en": "These keys are not mine.",
         "es": "Estas llaves no son mías."
       },
-      "es": "Estas llaves no son mías."
+      "es": "Estas llaves no son mías.",
+      "accept": [
+        "No son mías estas llaves"
+      ]
     },
     {
       "id": "dem-order-05",
@@ -2003,7 +2072,8 @@
       },
       "es": "Me gusta mucho esta música.",
       "accept": [
-        "Esta música me gusta mucho."
+        "Esta música me gusta mucho.",
+        "Me gusta esta música mucho"
       ]
     },
     {

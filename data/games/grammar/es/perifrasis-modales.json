@@ -623,6 +623,13 @@
         "en": "non-existent form: querer does not take que",
         "es": "forma inexistente: querer no lleva que"
       }
+    },
+    {
+      "word": "señora",
+      "gloss": {
+        "en": "madam, lady",
+        "es": "palabra amable para una mujer"
+      }
     }
   ],
   "items": [
@@ -1702,6 +1709,458 @@
       "trial": true,
       "prompt": { "en": "You have to drink a lot of water.", "es": "Hay que beber mucha agua." },
       "es": "Hay que beber mucha agua."
+    },
+    {
+      "id": "pm-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I can go to the cinema.",
+        "es": "Puedo ir al cine."
+      },
+      "answer": "Podemos ir al cine.",
+      "accept": [
+        "Nosotros podemos ir al cine."
+      ],
+      "wordIds": [
+        "77",
+        "33"
+      ],
+      "why": {
+        "en": "The first verb changes with the person: puedo, podemos.",
+        "es": "El primer verbo cambia con la persona: puedo, podemos."
+      }
+    },
+    {
+      "id": "pm-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The child wants to play.",
+        "es": "El niño quiere jugar."
+      },
+      "answer": "Los niños quieren jugar.",
+      "wordIds": [
+        "23",
+        "227",
+        "45"
+      ],
+      "why": {
+        "en": "The first verb changes with the person: el niño quiere, los niños quieren.",
+        "es": "El primer verbo cambia con la persona: el niño quiere, los niños quieren."
+      }
+    },
+    {
+      "id": "pm-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We have to buy bread.",
+        "es": "Tenemos que comprar pan."
+      },
+      "answer": "Tengo que comprar pan.",
+      "accept": [
+        "Yo tengo que comprar pan."
+      ],
+      "wordIds": [
+        "16",
+        "144"
+      ],
+      "why": {
+        "en": "The first verb changes with the person: tenemos que, tengo que.",
+        "es": "El primer verbo cambia con la persona: tenemos que, tengo que."
+      }
+    },
+    {
+      "id": "pm-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "You can open the door.",
+        "es": "Puedes abrir la puerta."
+      },
+      "answer": "No puedes abrir la puerta.",
+      "accept": [
+        "Tú no puedes abrir la puerta."
+      ],
+      "wordIds": [
+        "77",
+        "147"
+      ],
+      "why": {
+        "en": "Poder, querer and deber go without que and without de: no puedes abrir.",
+        "es": "Poder, querer y deber van sin que y sin de: no puedes abrir."
+      }
+    },
+    {
+      "id": "pm-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My daughter wants to sleep.",
+        "es": "Mi hija quiere dormir."
+      },
+      "answer": "Mi hija no quiere dormir.",
+      "accept": [
+        "No quiere dormir mi hija."
+      ],
+      "wordIds": [
+        "23",
+        "213"
+      ],
+      "why": {
+        "en": "Poder, querer and deber go without que and without de: no quiere dormir.",
+        "es": "Poder, querer y deber van sin que y sin de: no quiere dormir."
+      }
+    },
+    {
+      "id": "pm-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana ___ (querer) comer, pero no ___ (poder) cocinar hoy.",
+      "answers": [
+        "quiere",
+        "puede"
+      ],
+      "tr": {
+        "en": "Ana wants to eat, but she can't cook today.",
+        "es": "Ana quiere (querer) comer, pero no puede (poder) cocinar hoy."
+      },
+      "why": {
+        "en": "The first verb changes with the person: Ana quiere, Ana puede.",
+        "es": "El primer verbo cambia con la persona: Ana quiere, Ana puede."
+      }
+    },
+    {
+      "id": "pm-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy tengo ___ trabajar. No ___ (poder) ir a la playa.",
+      "answers": [
+        "que",
+        "puedo"
+      ],
+      "tr": {
+        "en": "I have to work today. I can't go to the beach.",
+        "es": "Hoy tengo que trabajar. No puedo (poder) ir a la playa."
+      },
+      "why": {
+        "en": "Tener and haber take que before the infinitive: tengo que trabajar.",
+        "es": "Tener y haber llevan que delante del infinitivo: tengo que trabajar."
+      }
+    },
+    {
+      "id": "pm-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis hijos ___ (querer) ver la televisión, pero ___ (tener) que estudiar.",
+      "answers": [
+        "quieren",
+        "tienen"
+      ],
+      "tr": {
+        "en": "My children want to watch television, but they have to study.",
+        "es": "Mis hijos quieren (querer) ver la televisión, pero tienen (tener) que estudiar."
+      },
+      "why": {
+        "en": "The first verb changes with the person: mis hijos quieren, tienen que.",
+        "es": "El primer verbo cambia con la persona: mis hijos quieren, tienen que."
+      }
+    },
+    {
+      "id": "pm-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Para vivir bien hay ___ dormir mucho y tú ___ (deber) comer fruta.",
+      "answers": [
+        "que",
+        "debes"
+      ],
+      "tr": {
+        "en": "To live well one has to sleep a lot, and you should eat fruit.",
+        "es": "Para vivir bien hay que dormir mucho y tú debes (deber) comer fruta."
+      },
+      "why": {
+        "en": "Tener and haber take que before the infinitive: hay que dormir.",
+        "es": "Tener y haber llevan que delante del infinitivo: hay que dormir."
+      }
+    },
+    {
+      "id": "pm-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ (poder, tú) ayudar a tu mamá? Ella ___ (tener) que hacer la cena.",
+      "answers": [
+        "Puedes",
+        "tiene"
+      ],
+      "tr": {
+        "en": "Can you help your mom? She has to make dinner.",
+        "es": "¿Puedes (poder, tú) ayudar a tu mamá? Ella tiene (tener) que hacer la cena."
+      },
+      "why": {
+        "en": "The first verb changes with the person: tú puedes, ella tiene que.",
+        "es": "El primer verbo cambia con la persona: tú puedes, ella tiene que."
+      }
+    },
+    {
+      "id": "pm-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi papá tiene que trabaja mañana.",
+      "wrongIndex": 4,
+      "answer": "trabajar",
+      "explain": {
+        "en": "The second verb is in the infinitive: tiene que trabajar.",
+        "es": "El segundo verbo va en infinitivo: tiene que trabajar."
+      },
+      "tr": {
+        "en": "My dad has to work tomorrow.",
+        "es": "Mi papá tiene que trabajar mañana."
+      }
+    },
+    {
+      "id": "pm-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Queremos compramos una casa.",
+      "wrongIndex": 1,
+      "answer": "comprar",
+      "explain": {
+        "en": "The second verb is in the infinitive: queremos comprar.",
+        "es": "El segundo verbo va en infinitivo: queremos comprar."
+      },
+      "tr": {
+        "en": "We want to buy a house.",
+        "es": "Queremos comprar una casa."
+      }
+    },
+    {
+      "id": "pm-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo no puede dormir.",
+      "wrongIndex": 2,
+      "answer": "puedo",
+      "explain": {
+        "en": "The first verb changes with the person: yo puedo.",
+        "es": "El primer verbo cambia con la persona: yo puedo."
+      },
+      "tr": {
+        "en": "I can't sleep.",
+        "es": "Yo no puedo dormir."
+      }
+    },
+    {
+      "id": "pm-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tú tiene que comer algo.",
+      "wrongIndex": 1,
+      "answer": "tienes",
+      "explain": {
+        "en": "The first verb changes with the person: tú tienes que.",
+        "es": "El primer verbo cambia con la persona: tú tienes que."
+      },
+      "tr": {
+        "en": "You have to eat something.",
+        "es": "Tú tienes que comer algo."
+      }
+    },
+    {
+      "id": "pm-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ellos debes hablar con su mamá.",
+      "wrongIndex": 1,
+      "answer": "deben",
+      "explain": {
+        "en": "The first verb changes with the person: ellos deben.",
+        "es": "El primer verbo cambia con la persona: ellos deben."
+      },
+      "tr": {
+        "en": "They should talk to their mom.",
+        "es": "Ellos deben hablar con su mamá."
+      }
+    },
+    {
+      "id": "pm-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "querer",
+        "tener"
+      ],
+      "es": "Yo ___ que ir al médico.",
+      "word": "tener",
+      "answer": "tengo",
+      "tr": {
+        "en": "I have to go to the doctor.",
+        "es": "Yo tengo que ir al médico."
+      },
+      "why": {
+        "en": "Tener and haber take que before the infinitive: tengo que ir.",
+        "es": "Tener y haber llevan que delante del infinitivo: tengo que ir."
+      }
+    },
+    {
+      "id": "pm-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "tener",
+        "haber"
+      ],
+      "es": "Señora, ¿___ abrir la ventana?",
+      "word": "poder",
+      "answer": "puede",
+      "tr": {
+        "en": "Madam, can you open the window?",
+        "es": "Señora, ¿puede abrir la ventana?"
+      },
+      "why": {
+        "en": "The first verb changes with the person: usted puede.",
+        "es": "El primer verbo cambia con la persona: usted puede."
+      }
+    },
+    {
+      "id": "pm-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "querer",
+        "tener",
+        "haber"
+      ],
+      "es": "Mis amigos ___ viajar a México.",
+      "word": "querer",
+      "answer": "quieren",
+      "tr": {
+        "en": "My friends want to travel to Mexico.",
+        "es": "Mis amigos quieren viajar a México."
+      },
+      "why": {
+        "en": "The first verb changes with the person: mis amigos quieren.",
+        "es": "El primer verbo cambia con la persona: mis amigos quieren."
+      }
+    },
+    {
+      "id": "pm-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "deber",
+        "tener",
+        "haber"
+      ],
+      "es": "Ustedes ___ llegar a las ocho.",
+      "word": "deber",
+      "answer": "deben",
+      "tr": {
+        "en": "You should arrive at eight.",
+        "es": "Ustedes deben llegar a las ocho."
+      },
+      "why": {
+        "en": "Poder, querer and deber go without que and without de: deben llegar.",
+        "es": "Poder, querer y deber van sin que y sin de: deben llegar."
+      }
+    },
+    {
+      "id": "pm-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hay",
+        "tiene",
+        "puede"
+      ],
+      "es": "Para viajar ___ que tener dinero.",
+      "word": "hay",
+      "answer": "hay",
+      "tr": {
+        "en": "To travel you have to have money.",
+        "es": "Para viajar hay que tener dinero."
+      },
+      "why": {
+        "en": "Tener and haber take que before the infinitive: hay que tener.",
+        "es": "Tener y haber llevan que delante del infinitivo: hay que tener."
+      }
+    },
+    {
+      "id": "pm-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I can't eat bread.",
+        "es": "No puedo comer pan."
+      },
+      "es": "No puedo comer pan."
+    },
+    {
+      "id": "pm-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you want to drink something?",
+        "es": "¿Quieres beber algo?"
+      },
+      "es": "¿Quieres beber algo?"
+    },
+    {
+      "id": "pm-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We have to talk to Ana.",
+        "es": "Tenemos que hablar con Ana."
+      },
+      "es": "Tenemos que hablar con Ana.",
+      "accept": [
+        "Con Ana tenemos que hablar"
+      ]
+    },
+    {
+      "id": "pm-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My sister wants to be a doctor.",
+        "es": "Mi hermana quiere ser médica."
+      },
+      "es": "Mi hermana quiere ser médica.",
+      "accept": [
+        "Quiere ser médica mi hermana"
+      ]
+    },
+    {
+      "id": "pm-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What time do you have to leave?",
+        "es": "¿A qué hora tienes que salir?"
+      },
+      "es": "¿A qué hora tienes que salir?",
+      "accept": [
+        "¿Tienes que salir a qué hora?"
+      ]
     }
   ]
 }

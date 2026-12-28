@@ -1429,7 +1429,7 @@
         "es": "Era una noche fría cuando alguien llamó a la puerta. (ser; llamar)"
       },
       "why": {
-        "en": "The background is imperfect and the new event is preterite: era de fondo, llamó de repente.",
+        "en": "The background is imperfect and the new event is preterite: era is the background, llamó the sudden event.",
         "es": "El fondo va en imperfecto y el hecho nuevo, en indefinido: era de fondo, llamó de repente."
       }
     },
@@ -1455,14 +1455,14 @@
       "id": "tn-cloze-03",
       "kind": "opencloze",
       "trial": true,
-      "text": "Cuando ___ a la estación, el tren ya ___. (llegar; salir)",
+      "text": "Cuando ___ a la estación, el tren ya ___. (llegar, nosotros; salir)",
       "answers": [
         "llegamos",
         "había salido"
       ],
       "tr": {
         "en": "When we got to the station, the train had already left.",
-        "es": "Cuando llegamos a la estación, el tren ya había salido. (llegar; salir)"
+        "es": "Cuando llegamos a la estación, el tren ya había salido. (llegar, nosotros; salir)"
       },
       "why": {
         "en": "The past perfect tells what had already happened before: llegamos, había salido.",
@@ -1545,14 +1545,14 @@
       "id": "tn-cloze-08",
       "kind": "opencloze",
       "trial": true,
-      "text": "No ___ a Luis porque se ___ el pelo. (reconocer; cortarse)",
+      "text": "No ___ a Luis porque se ___ el pelo. (reconocer, yo; cortarse)",
       "answers": [
         "reconocí",
         "había cortado"
       ],
       "tr": {
         "en": "I didn't recognise Luis because he had had his hair cut.",
-        "es": "No reconocí a Luis porque se había cortado el pelo. (reconocer; cortarse)"
+        "es": "No reconocí a Luis porque se había cortado el pelo. (reconocer, yo; cortarse)"
       },
       "why": {
         "en": "The past perfect tells what had already happened before: reconocí, se había cortado.",
@@ -1715,7 +1715,7 @@
       "wrongIndex": 3,
       "answer": "viajé",
       "explain": {
-        "en": "The preterite moves the story forward, event by event: tres veces, ya terminado.",
+        "en": "The preterite moves the story forward, event by event: three times, already finished.",
         "es": "El indefinido hace avanzar la historia, hecho tras hecho: tres veces, ya terminado."
       },
       "tr": {
@@ -1809,6 +1809,9 @@
       "es": "Nadie encontró el dinero que el ladrón ___.",
       "word": "esconder",
       "answer": "había escondido",
+      "accept": [
+        "escondió"
+      ],
       "tr": {
         "en": "Nobody found the money the thief had hidden.",
         "es": "Nadie encontró el dinero que el ladrón había escondido."
@@ -1830,6 +1833,9 @@
       "es": "Nosotros no ___ nada del plan.",
       "word": "saber",
       "answer": "sabíamos",
+      "accept": [
+        "supimos"
+      ],
       "tr": {
         "en": "We knew nothing about the plan.",
         "es": "Nosotros no sabíamos nada del plan."
@@ -1851,6 +1857,9 @@
       "es": "El rey ___ la caja y gritó.",
       "word": "abrir",
       "answer": "abrió",
+      "accept": [
+        "perdió"
+      ],
       "tr": {
         "en": "The king opened the box and shouted.",
         "es": "El rey abrió la caja y gritó."
@@ -1872,6 +1881,9 @@
       "es": "Estaba triste porque ___ su anillo.",
       "word": "perder",
       "answer": "había perdido",
+      "accept": [
+        "perdió"
+      ],
       "tr": {
         "en": "She was sad because she had lost her ring.",
         "es": "Estaba triste porque había perdido su anillo."
@@ -1956,6 +1968,11 @@
       "es": "En ese castillo ___ una reina muy triste.",
       "word": "vivir",
       "answer": "vivía",
+      "accept": [
+        "vivió",
+        "murió",
+        "vive"
+      ],
       "tr": {
         "en": "A very sad queen lived in that castle.",
         "es": "En ese castillo vivía una reina muy triste."
@@ -2014,7 +2031,8 @@
       },
       "es": "Al final encontraron al niño perdido.",
       "accept": [
-        "Encontraron al niño perdido al final"
+        "Encontraron al niño perdido al final",
+        "Encontraron al final al niño perdido"
       ]
     },
     {

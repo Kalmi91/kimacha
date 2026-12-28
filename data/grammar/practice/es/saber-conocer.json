@@ -1002,9 +1002,9 @@
      "sentence": "Ana ___ cocinar muy bien.",
      "options": [
       "sabe",
-      "Conoce",
-      "Saben",
-      "Sabes"
+      "conoce",
+      "saben",
+      "sabes"
      ],
      "cat": 0,
      "why": {
@@ -1116,9 +1116,9 @@
      "sentence": "Mis amigos ___ este restaurante.",
      "options": [
       "conocen",
-      "Saben",
-      "Conoce",
-      "Conocemos"
+      "saben",
+      "conoce",
+      "conocemos"
      ],
      "cat": 1,
      "why": {
@@ -1154,9 +1154,9 @@
      "sentence": "No ___ cuándo llega el tren.",
      "options": [
       "sé",
-      "No conozco",
-      "No sabo",
-      "No sabe"
+      "conozco",
+      "sabo",
+      "sabe"
      ],
      "cat": 0,
      "why": {
@@ -1192,9 +1192,9 @@
      "sentence": "No ___ si viene Ana.",
      "options": [
       "sabe",
-      "No conoce",
-      "No sé",
-      "No saben"
+      "conoce",
+      "sé",
+      "saben"
      ],
      "cat": 0,
      "why": {
@@ -1230,9 +1230,9 @@
      "sentence": "Quiero ___ a tu familia.",
      "options": [
       "conocer",
-      "Saber",
-      "Conozco",
-      "Conoce"
+      "saber",
+      "conozco",
+      "conoce"
      ],
      "cat": 1,
      "why": {
@@ -2144,43 +2144,43 @@
       "sabes dónde está el baño",
       "sabes dónde está el aseo",
       "sabes dónde está el servicio",
-      "sabes dónde está el servicios",
+      "sabes dónde están los servicios",
       "sabe dónde está el baño",
       "sabe dónde está el aseo",
       "sabe dónde está el servicio",
-      "sabe dónde está el servicios",
+      "sabe dónde están los servicios",
       "saben dónde está el baño",
       "saben dónde está el aseo",
       "saben dónde está el servicio",
-      "saben dónde está el servicios",
+      "saben dónde están los servicios",
       "sabéis dónde está el baño",
       "sabéis dónde está el aseo",
       "sabéis dónde está el servicio",
-      "sabéis dónde está el servicios",
+      "sabéis dónde están los servicios",
       "sabés dónde está el baño",
       "sabés dónde está el aseo",
       "sabés dónde está el servicio",
-      "sabés dónde está el servicios",
+      "sabés dónde están los servicios",
       "tú/usted/ustedes/vosotros/vos sabes dónde está el baño",
       "tú/usted/ustedes/vosotros/vos sabes dónde está el aseo",
       "tú/usted/ustedes/vosotros/vos sabes dónde está el servicio",
-      "tú/usted/ustedes/vosotros/vos sabes dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabes dónde están los servicios",
       "tú/usted/ustedes/vosotros/vos sabe dónde está el baño",
       "tú/usted/ustedes/vosotros/vos sabe dónde está el aseo",
       "tú/usted/ustedes/vosotros/vos sabe dónde está el servicio",
-      "tú/usted/ustedes/vosotros/vos sabe dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabe dónde están los servicios",
       "tú/usted/ustedes/vosotros/vos saben dónde está el baño",
       "tú/usted/ustedes/vosotros/vos saben dónde está el aseo",
       "tú/usted/ustedes/vosotros/vos saben dónde está el servicio",
-      "tú/usted/ustedes/vosotros/vos saben dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos saben dónde están los servicios",
       "tú/usted/ustedes/vosotros/vos sabéis dónde está el baño",
       "tú/usted/ustedes/vosotros/vos sabéis dónde está el aseo",
       "tú/usted/ustedes/vosotros/vos sabéis dónde está el servicio",
-      "tú/usted/ustedes/vosotros/vos sabéis dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabéis dónde están los servicios",
       "tú/usted/ustedes/vosotros/vos sabés dónde está el baño",
       "tú/usted/ustedes/vosotros/vos sabés dónde está el aseo",
       "tú/usted/ustedes/vosotros/vos sabés dónde está el servicio",
-      "tú/usted/ustedes/vosotros/vos sabés dónde está el servicios",
+      "tú/usted/ustedes/vosotros/vos sabés dónde están los servicios",
       "dónde está el baño sabes",
       "dónde está el baño sabe",
       "dónde está el baño saben",
@@ -2211,16 +2211,16 @@
       "dónde está el servicio tú/usted/ustedes/vosotros/vos saben",
       "dónde está el servicio tú/usted/ustedes/vosotros/vos sabéis",
       "dónde está el servicio tú/usted/ustedes/vosotros/vos sabés",
-      "dónde está el servicios sabes",
-      "dónde está el servicios sabe",
-      "dónde está el servicios saben",
-      "dónde está el servicios sabéis",
-      "dónde está el servicios sabés",
-      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabes",
-      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabe",
-      "dónde está el servicios tú/usted/ustedes/vosotros/vos saben",
-      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabéis",
-      "dónde está el servicios tú/usted/ustedes/vosotros/vos sabés"
+      "dónde están los servicios sabes",
+      "dónde están los servicios sabe",
+      "dónde están los servicios saben",
+      "dónde están los servicios sabéis",
+      "dónde están los servicios sabés",
+      "dónde están los servicios tú/usted/ustedes/vosotros/vos sabes",
+      "dónde están los servicios tú/usted/ustedes/vosotros/vos sabe",
+      "dónde están los servicios tú/usted/ustedes/vosotros/vos saben",
+      "dónde están los servicios tú/usted/ustedes/vosotros/vos sabéis",
+      "dónde están los servicios tú/usted/ustedes/vosotros/vos sabés"
      ],
      "cat": 0,
      "why": {

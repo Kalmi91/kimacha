@@ -1,11 +1,13 @@
 import { PCIC_LEVELS, findPcicItem, levelOfItem, pcicItemsForLevel } from '@/data/pcic';
-import { MAX_WORDS, START, adapt, parseAdapt, type Adapt } from '@/lib/sentenceAdapt';
+import { MAX_WORDS, START, adapt, maxWordsAt, parseAdapt, type Adapt } from '@/lib/sentenceAdapt';
 import { GROW, answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, firstStep, growProgress, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type GrowRound, type SentencePair } from '@/lib/sentenceGrow';
 import { TALKS, answerTalk, currentLine, findTalk, lineFor, parseTalkRound, pickTalk, sameMeaning, spokenLines, startTalk } from '@/lib/sentenceTalk';
 import similarData from '@/data/sentences/similar.json';
 import { missedWords, similarTo } from '@/lib/sentenceSimilar';
 import { isSentenceKnownIn, sentenceTokens } from '@/lib/knownSentence';
-import { checkTranslation } from '@/lib/sentenceAnswers';
+import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
+import { tensesAt } from '@/lib/sentenceBelow';
+import { sentenceSetFor } from '@/lib/sentenceSet';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 
 const DAY = '2026-12-28';
@@ -38,6 +40,13 @@ describe('the length', () => {
     expect(parseAdapt({ len: 9, streak: 5 })).toEqual({ len: 5, streak: 1 });
     expect(parseAdapt('x')).toEqual(START);
   });
+  it('goes up to 6 at B1', () => {
+    const max = maxWordsAt('B1');
+    expect(maxWordsAt('A2')).toBe(MAX_WORDS);
+    expect(adapt({ len: 5, streak: 1 }, true, max).len).toBe(6);
+    expect(adapt({ len: 6, streak: 1 }, true, max).len).toBe(6);
+    expect(parseAdapt({ len: 9, streak: 0 }, max).len).toBe(6);
+  });
 });
 
 describe('the data', () => {
@@ -66,6 +75,45 @@ describe('the data', () => {
       });
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe('the B1 data', () => {
+  const set = sentenceSetFor('es', 'en')!;
+  const b1 = pcicItemsForLevel('B1');
+  const tenses = tensesAt('B1', new Set());
+  const knownFrom = (cards: Sm2Card[]) => vocabularyOf(cards, [], findPcicItem, tenses).known;
+  const below = knownFrom(all('A2'));
+
+  it('has 2 to 6 words, gets no shorter and uses only the word itself and the words of A1 and A2', () => {
+    const bad: string[] = [];
+    for (const { id, es } of b1) {
+      const steps = set.grow[id] ?? [];
+      if (steps.length < 2) bad.push(`${id} (${es}): too few`);
+      if (new Set(steps.map(([, en]) => acceptedAnswers(en)[0])).size !== steps.length) bad.push(`${id}: same English twice`);
+      const own = new Set([...below, ...knownFrom([learned(id)])]);
+      let last = 2;
+      for (const [text, en] of steps) {
+        const n = wordCount(text);
+        if (n < last || n > maxWordsAt('B1') || !en || text.includes(' / ') || !isSentenceKnownIn(text, 'es', own)) bad.push(`${id}: ${text}`);
+        last = n;
+      }
+    }
+    const words = knownFrom([...all('A2'), ...b1.map((i) => learned(i.id))]);
+    const talks = set.talks.filter((t) => t.level === 'B1');
+    expect(talks).toHaveLength(12);
+    for (const talk of talks) {
+      expect(talk.turns.map((t) => t.who)).toEqual(['ana', 'me', 'ana', 'me', 'ana', 'me', 'ana', 'me']);
+      for (const [text] of talk.turns.flatMap((t) => t.lines)) if (wordCount(text) > maxWordsAt('B1') || !isSentenceKnownIn(text, 'es', words)) bad.push(`${talk.id}: ${text}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('takes the other correct orders and words', () => {
+    const right = (typed: string, text: string, shown: string) => checkTranslation(typed, set.accepted(text, shown), 'es', shown).ok;
+    expect(right('este mes tengo tres retardos', 'Tengo tres retardos este mes.', 'I have three late arrivals this month.')).toBe(true);
+    expect(right('anoche vimos el debate', 'Vimos el debate anoche.', 'We watched the debate last night.')).toBe(true);
+    expect(right('vemos el debate anoche', 'Vimos el debate anoche.', 'We watched the debate last night.')).toBe(false);
   });
 });
 

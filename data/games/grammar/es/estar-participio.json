@@ -1884,6 +1884,9 @@
       "es": "Creo que estamos ___ en el bosque.",
       "word": "perder",
       "answer": "perdidos",
+      "accept": [
+        "perdidas"
+      ],
       "tr": {
         "en": "I think we are lost in the forest.",
         "es": "Creo que estamos perdidos en el bosque."
@@ -2009,7 +2012,10 @@
       "es": "Todas las tiendas están cerradas hoy.",
       "accept": [
         "Hoy todas las tiendas están cerradas",
-        "Hoy están cerradas todas las tiendas"
+        "Hoy están cerradas todas las tiendas",
+        "Todas las tiendas hoy están cerradas",
+        "Hoy están todas las tiendas cerradas",
+        "Están cerradas todas las tiendas hoy"
       ]
     },
     {
@@ -2033,7 +2039,9 @@
       "es": "Mi teléfono está roto otra vez.",
       "accept": [
         "Otra vez está roto mi teléfono",
-        "Mi teléfono otra vez está roto"
+        "Mi teléfono otra vez está roto",
+        "Otra vez mi teléfono está roto",
+        "Mi teléfono está otra vez roto"
       ]
     },
     {
@@ -2044,7 +2052,10 @@
         "en": "The baby is asleep in its bed.",
         "es": "El bebé está dormido en su cama."
       },
-      "es": "El bebé está dormido en su cama."
+      "es": "El bebé está dormido en su cama.",
+      "accept": [
+        "El bebé está en su cama dormido"
+      ]
     },
     {
       "id": "ep-order-05",
@@ -2056,7 +2067,8 @@
       },
       "es": "Los billetes ya están pagados.",
       "accept": [
-        "Ya están pagados los billetes"
+        "Ya están pagados los billetes",
+        "Los billetes están ya pagados"
       ]
     },
     {
@@ -2099,7 +2111,8 @@
       },
       "es": "¿Por qué está apagado el televisor?",
       "accept": [
-        "¿Por qué el televisor está apagado?"
+        "¿Por qué el televisor está apagado?",
+        "¿El televisor por qué está apagado?"
       ]
     },
     {

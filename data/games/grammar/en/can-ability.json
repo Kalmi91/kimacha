@@ -513,7 +513,7 @@
       "options": [
         "can't",
         "can",
-        "don't"
+        "no can"
       ],
       "correct": 0,
       "why": {
@@ -525,9 +525,9 @@
           "en": "“Can” would mean you can swim; the rest of the sentence shows the opposite: can’t.",
           "es": "«Can» significaría que sabes nadar; el resto de la oración muestra lo contrario: can’t."
         },
-        "don't": {
-          "en": "The negative of “can” is “can’t”, not “don’t”.",
-          "es": "La negación de «can» es «can’t», no «don’t»."
+        "no can": {
+          "en": "The negative of “can” is one word, “can’t”, not “no can”.",
+          "es": "La negación de «can» es una sola palabra, «can’t», no «no can»."
         }
       },
       "examples": [
@@ -912,6 +912,7 @@
         "Can",
         "can"
       ],
+      "accept": [["Do"], ["do"]],
       "tr": {
         "en": "Can you swim? No, I can not.",
         "es": "¿Sabes nadar? No, no sé."
@@ -930,6 +931,7 @@
         "can",
         "can"
       ],
+      "accept": [["does"], []],
       "tr": {
         "en": "She can not cook, but she can sing.",
         "es": "Ella no sabe cocinar, pero sabe cantar."
@@ -948,6 +950,7 @@
         "can",
         "can"
       ],
+      "accept": [[], ["does"]],
       "tr": {
         "en": "My dog can swim, but it can not talk.",
         "es": "Mi perro sabe nadar, pero no sabe hablar."
@@ -966,6 +969,7 @@
         "Can",
         "can"
       ],
+      "accept": [["Does"], ["does"]],
       "tr": {
         "en": "Can your mother cook? Yes, she can.",
         "es": "¿Sabe cocinar tu madre? Sí, sabe."
@@ -1130,6 +1134,7 @@
       "es": "My dog ___ talk.",
       "word": "can’t",
       "answer": "can’t",
+      "accept": ["doesn’t"],
       "tr": {
         "en": "My dog can’t talk.",
         "es": "Mi perro no sabe hablar."

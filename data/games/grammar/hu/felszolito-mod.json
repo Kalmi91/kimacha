@@ -283,7 +283,7 @@
   "items": [
     {
       "id": "felszolito-mod-c01",
-      "sentence": "Péter, ___ ide!",
+      "sentence": "Péter, kérlek, ___ ide!",
       "options": ["jössz", "gyere", "jöjjön"],
       "correct": 1,
       "why": {
@@ -301,9 +301,9 @@
         }
       },
       "examples": ["Gyere haza!", "Gyere vissza!"],
-      "tr": { "en": "Péter, come here!", "es": "¡Péter, ven aquí!" }
+      "tr": { "en": "Péter, please come here!", "es": "¡Péter, ven aquí, por favor!" }
     },
-    { "id": "felszolito-mod-f01", "kind": "form", "verb": "várni", "person": "te", "answer": "várj", "table": "imp-forms" },
+    { "id": "felszolito-mod-f01", "kind": "form", "verb": "várni", "person": "te", "answer": "várj", "accept": ["várjál"], "table": "imp-forms" },
     {
       "id": "felszolito-mod-c02",
       "sentence": "Kérem, ___ be!",
@@ -329,7 +329,7 @@
     { "id": "felszolito-mod-f02", "kind": "form", "verb": "kérni", "person": "ti", "answer": "kérjetek", "table": "imp-forms" },
     {
       "id": "felszolito-mod-c03",
-      "sentence": "Anna, ne ___ el!",
+      "sentence": "Anna, kérlek, ne ___ el!",
       "options": ["mész", "menjen", "menj"],
       "correct": 2,
       "why": {
@@ -347,12 +347,12 @@
         }
       },
       "examples": ["Ne menj haza!", "Ne várj!"],
-      "tr": { "en": "Anna, don't leave!", "es": "¡Anna, no te vayas!" }
+      "tr": { "en": "Anna, please don't leave!", "es": "¡Anna, por favor, no te vayas!" }
     },
     { "id": "felszolito-mod-f03", "kind": "form", "verb": "várni", "person": "ő / Ön", "answer": "várjon", "table": "imp-forms" },
     {
       "id": "felszolito-mod-c04",
-      "sentence": "Gábor, ___ még egy kis levest!",
+      "sentence": "Gábor, kérlek, ___ még egy kis levest!",
       "options": ["eszel", "egyél", "egyen"],
       "correct": 1,
       "why": {
@@ -370,9 +370,9 @@
         }
       },
       "examples": ["Egyél egy almát!", "Igyál egy teát!"],
-      "tr": { "en": "Gábor, have some more soup!", "es": "¡Gábor, come un poco más de sopa!" }
+      "tr": { "en": "Gábor, please have some more soup!", "es": "¡Gábor, por favor, come un poco más de sopa!" }
     },
-    { "id": "felszolito-mod-f04", "kind": "form", "verb": "menni", "person": "te", "answer": "menj", "table": "imp-irregular" },
+    { "id": "felszolito-mod-f04", "kind": "form", "verb": "menni", "person": "te", "answer": "menj", "accept": ["menjél"], "table": "imp-irregular" },
     {
       "id": "felszolito-mod-w01",
       "kind": "why",
@@ -536,7 +536,7 @@
       "examples": ["Olvass egy levelet!", "Nézz ide!"],
       "tr": { "en": "Péter, read a book!", "es": "¡Péter, lee un libro!" }
     },
-    { "id": "felszolito-mod-f09", "kind": "form", "verb": "olvasni", "person": "te", "answer": "olvass", "table": "imp-assimilation" },
+    { "id": "felszolito-mod-f09", "kind": "form", "verb": "olvasni", "person": "te", "answer": "olvass", "accept": ["olvassál"], "table": "imp-assimilation" },
     {
       "id": "felszolito-mod-c10",
       "sentence": "___ egy kávét, kérlek!",
@@ -553,7 +553,7 @@
       "examples": ["Hozz egy teát!", "Hozz vizet!"],
       "tr": { "en": "Bring a coffee, please!", "es": "¡Trae un café, por favor!" }
     },
-    { "id": "felszolito-mod-f10", "kind": "form", "verb": "hozni", "person": "te", "answer": "hozz", "table": "imp-assimilation" },
+    { "id": "felszolito-mod-f10", "kind": "form", "verb": "hozni", "person": "te", "answer": "hozz", "accept": ["hozzál"], "table": "imp-assimilation" },
     {
       "id": "felszolito-mod-c11",
       "sentence": "Kérem, ___ le!",
@@ -576,7 +576,7 @@
       "examples": ["Üljön ide!", "Kérem, üljenek le!"],
       "tr": { "en": "Please sit down!", "es": "¡Siéntese, por favor!" }
     },
-    { "id": "felszolito-mod-f11", "kind": "form", "verb": "nézni", "person": "te + a/az", "answer": "nézd", "table": "imp-definite" },
+    { "id": "felszolito-mod-f11", "kind": "form", "verb": "nézni", "person": "te + a/az", "answer": "nézd", "accept": ["nézzed"], "table": "imp-definite" },
     {
       "id": "felszolito-mod-w03",
       "kind": "why",

@@ -808,7 +808,7 @@
     },
     {
       "id": "konjunktiv-irreale-vergleiche-c11",
-      "sentence": "Er hat nicht gearbeitet. Er tat, als ob er viel ___.",
+      "sentence": "Er hat gestern nicht gearbeitet. Heute tut er, als ob er gestern viel ___.",
       "options": [
         "arbeitete",
         "arbeiten würde",
@@ -816,8 +816,8 @@
       ],
       "correct": 2,
       "why": {
-        "en": "The working would lie before the acting: he pretended to have worked a lot. So the past form is needed: gearbeitet hätte.",
-        "es": "El trabajar quedaría antes del actuar: fingió haber trabajado mucho. Así que se necesita la forma del pasado: gearbeitet hätte."
+        "en": "The working (yesterday) would lie before the acting (today): he pretends to have worked a lot. So the past form is needed: gearbeitet hätte.",
+        "es": "El trabajar (ayer) quedaría antes del actuar (hoy): finge haber trabajado mucho. Así que se necesita la forma del pasado: gearbeitet hätte."
       },
       "wrong": {
         "arbeitete": {
@@ -834,8 +834,8 @@
         "Sie tat, als ob sie alles gesehen hätte."
       ],
       "tr": {
-        "en": "He did not work. He acted as if he had worked a lot.",
-        "es": "Él no trabajó. Actuó como si hubiera trabajado mucho."
+        "en": "He did not work yesterday. Today he acts as if he had worked a lot yesterday.",
+        "es": "Ayer no trabajó. Hoy actúa como si ayer hubiera trabajado mucho."
       }
     },
     {

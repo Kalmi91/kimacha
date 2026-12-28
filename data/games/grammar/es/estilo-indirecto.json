@@ -1682,6 +1682,485 @@
         "es": "Nos preguntaron cuántos años teníamos."
       },
       "es": "Nos preguntaron cuántos años teníamos."
+    },
+    {
+      "id": "ei-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "Luis said: \"I'm ill.\"",
+        "es": "Luis dijo: «Estoy enfermo»."
+      },
+      "answer": "Luis dijo que estaba enfermo.",
+      "accept": [
+        "Luis dijo que él estaba enfermo."
+      ],
+      "wordIds": [
+        "79",
+        "2",
+        "142"
+      ],
+      "why": {
+        "en": "After dijo the tense moves one step back: estoy → estaba.",
+        "es": "Después de dijo el tiempo da un paso atrás: estoy → estaba."
+      }
+    },
+    {
+      "id": "ei-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "My cousins said: \"We're not hungry.\"",
+        "es": "Mis primos dijeron: «No tenemos hambre»."
+      },
+      "answer": "Mis primos dijeron que no tenían hambre.",
+      "accept": [
+        "Mis primos dijeron que ellos no tenían hambre."
+      ],
+      "wordIds": [
+        "697",
+        "79",
+        "16"
+      ],
+      "why": {
+        "en": "After dijo the tense moves one step back: tenemos → tenían.",
+        "es": "Después de dijo el tiempo da un paso atrás: tenemos → tenían."
+      }
+    },
+    {
+      "id": "ei-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "Ana said: \"I bought a dress.\"",
+        "es": "Ana dijo: «Compré un vestido»."
+      },
+      "answer": "Ana dijo que había comprado un vestido.",
+      "accept": [
+        "Ana dijo que ella había comprado un vestido.",
+        "Ana dijo que compró un vestido."
+      ],
+      "wordIds": [
+        "79",
+        "144",
+        "1019",
+        "105"
+      ],
+      "why": {
+        "en": "After dijo the tense moves one step back: compré → había comprado.",
+        "es": "Después de dijo el tiempo da un paso atrás: compré → había comprado."
+      }
+    },
+    {
+      "id": "ei-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "The doctor said: \"The boy will sleep well.\"",
+        "es": "El médico dijo: «El niño dormirá bien»."
+      },
+      "answer": "El médico dijo que el niño dormiría bien.",
+      "wordIds": [
+        "79",
+        "213",
+        "3"
+      ],
+      "why": {
+        "en": "After dijo the tense moves one step back: dormirá → dormiría.",
+        "es": "Después de dijo el tiempo da un paso atrás: dormirá → dormiría."
+      }
+    },
+    {
+      "id": "ei-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "My grandparents said: \"We will go by train.\"",
+        "es": "Mis abuelos dijeron: «Iremos en tren»."
+      },
+      "answer": "Mis abuelos dijeron que irían en tren.",
+      "accept": [
+        "Mis abuelos dijeron que ellos irían en tren."
+      ],
+      "wordIds": [
+        "619",
+        "79",
+        "33"
+      ],
+      "why": {
+        "en": "After dijo the tense moves one step back: iremos → irían.",
+        "es": "Después de dijo el tiempo da un paso atrás: iremos → irían."
+      }
+    },
+    {
+      "id": "ei-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi vecina me dijo: \"Estoy cansada y quiero dormir\". Me dijo que ___ (estar) cansada y que ___ (querer) dormir.",
+      "answers": [
+        "estaba",
+        "quería"
+      ],
+      "accept": [
+        [
+          "está"
+        ],
+        [
+          "quiere"
+        ]
+      ],
+      "tr": {
+        "en": "My neighbour told me: \"I'm tired and I want to sleep.\" She told me that she was tired and wanted to sleep.",
+        "es": "Mi vecina me dijo: \"Estoy cansada y quiero dormir\". Me dijo que estaba (estar) cansada y que quería (querer) dormir."
+      },
+      "why": {
+        "en": "After dijo the tense moves one step back: estoy → estaba, quiero → quería.",
+        "es": "Después de dijo el tiempo da un paso atrás: estoy → estaba, quiero → quería."
+      }
+    },
+    {
+      "id": "ei-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El profesor nos dijo: \"Lean el libro y escriban un texto\". Nos pidió que ___ (leer) el libro y que ___ (escribir) un texto.",
+      "answers": [
+        "leyéramos",
+        "escribiéramos"
+      ],
+      "accept": [
+        [
+          "leyésemos"
+        ],
+        [
+          "escribiésemos"
+        ]
+      ],
+      "tr": {
+        "en": "The teacher told us: \"Read the book and write a text.\" He asked us to read the book and write a text.",
+        "es": "El profesor nos dijo: \"Lean el libro y escriban un texto\". Nos pidió que leyéramos (leer) el libro y que escribiéramos (escribir) un texto."
+      },
+      "why": {
+        "en": "An order told in the past takes que + imperfect subjunctive: nos pidió que leyéramos.",
+        "es": "Una orden contada en pasado lleva que + imperfecto de subjuntivo: nos pidió que leyéramos."
+      }
+    },
+    {
+      "id": "ei-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Luis me preguntó: \"¿Vives aquí? ¿Dónde trabajas?\" Me preguntó ___ vivía allí y ___ trabajaba.",
+      "answers": [
+        "si",
+        "dónde"
+      ],
+      "tr": {
+        "en": "Luis asked me: \"Do you live here? Where do you work?\" He asked me whether I lived there and where I worked.",
+        "es": "Luis me preguntó: \"¿Vives aquí? ¿Dónde trabajas?\" Me preguntó si vivía allí y dónde trabajaba."
+      },
+      "why": {
+        "en": "A question without a question word takes si: si vivía, dónde trabajaba.",
+        "es": "Una pregunta sin palabra interrogativa lleva si: si vivía, dónde trabajaba."
+      }
+    },
+    {
+      "id": "ei-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hermana dijo: \"Mañana venderé mi carro\". Dijo que al día siguiente ___ (vender) ___ carro.",
+      "answers": [
+        "vendería",
+        "su"
+      ],
+      "tr": {
+        "en": "My sister said: \"Tomorrow I will sell my car.\" She said that she would sell her car the next day.",
+        "es": "Mi hermana dijo: \"Mañana venderé mi carro\". Dijo que al día siguiente vendería (vender) su carro."
+      },
+      "why": {
+        "en": "The persons and the words for time and place change too: mañana → al día siguiente, mi → su.",
+        "es": "También cambian las personas y las palabras de tiempo y lugar: mañana → al día siguiente, mi → su."
+      }
+    },
+    {
+      "id": "ei-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis amigos me dijeron: \"Llegamos ayer y dormimos en un hotel\". Me dijeron que ___ (llegar) el día anterior y que ___ (dormir) en un hotel.",
+      "answers": [
+        "habían llegado",
+        "habían dormido"
+      ],
+      "accept": [
+        [
+          "llegaron"
+        ],
+        [
+          "durmieron"
+        ]
+      ],
+      "tr": {
+        "en": "My friends told me: \"We arrived yesterday and slept in a hotel.\" They told me that they had arrived the day before and had slept in a hotel.",
+        "es": "Mis amigos me dijeron: \"Llegamos ayer y dormimos en un hotel\". Me dijeron que habían llegado (llegar) el día anterior y que habían dormido (dormir) en un hotel."
+      },
+      "why": {
+        "en": "After dijo the tense moves one step back: llegamos → habían llegado.",
+        "es": "Después de dijo el tiempo da un paso atrás: llegamos → habían llegado."
+      }
+    },
+    {
+      "id": "ei-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me preguntaron que hablaba español.",
+      "wrongIndex": 2,
+      "answer": "si",
+      "explain": {
+        "en": "A question without a question word takes si: me preguntaron si hablaba.",
+        "es": "Una pregunta sin palabra interrogativa lleva si: me preguntaron si hablaba."
+      },
+      "tr": {
+        "en": "They asked me whether I spoke Spanish.",
+        "es": "Me preguntaron si hablaba español."
+      }
+    },
+    {
+      "id": "ei-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi jefe dijo que me llamará al día siguiente.",
+      "wrongIndex": 5,
+      "answer": "llamaría",
+      "explain": {
+        "en": "After dijo the tense moves one step back: llamaré → llamaría.",
+        "es": "Después de dijo el tiempo da un paso atrás: llamaré → llamaría."
+      },
+      "tr": {
+        "en": "My boss said he would call me the next day.",
+        "es": "Mi jefe dijo que me llamaría al día siguiente."
+      }
+    },
+    {
+      "id": "ei-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ana me preguntó cuando salía el tren.",
+      "wrongIndex": 3,
+      "answer": "cuándo",
+      "explain": {
+        "en": "The question word stays and keeps its accent: cuándo salía.",
+        "es": "La palabra interrogativa se queda y guarda su tilde: cuándo salía."
+      },
+      "tr": {
+        "en": "Ana asked me when the train was leaving.",
+        "es": "Ana me preguntó cuándo salía el tren."
+      }
+    },
+    {
+      "id": "ei-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Les dije que me esperan en la puerta.",
+      "wrongIndex": 4,
+      "answer": "esperaran",
+      "accept": [
+        "esperasen"
+      ],
+      "explain": {
+        "en": "An order told in the past takes que + imperfect subjunctive: les dije que me esperaran.",
+        "es": "Una orden contada en pasado lleva que + imperfecto de subjuntivo: les dije que me esperaran."
+      },
+      "tr": {
+        "en": "I told them to wait for me at the door.",
+        "es": "Les dije que me esperaran en la puerta."
+      }
+    },
+    {
+      "id": "ei-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Luis dice que estaría enfermo hoy y que no viene.",
+      "wrongIndex": 3,
+      "answer": "está",
+      "explain": {
+        "en": "If the main verb is in the present, the tense does not change: dice que está.",
+        "es": "Si el verbo principal está en presente, el tiempo no cambia: dice que está."
+      },
+      "tr": {
+        "en": "Luis says that he is ill today and isn't coming.",
+        "es": "Luis dice que está enfermo hoy y que no viene."
+      }
+    },
+    {
+      "id": "ei-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dijo",
+        "preguntó",
+        "pidió"
+      ],
+      "es": "El médico me ___ que mi hijo estaba bien.",
+      "word": "dijo",
+      "answer": "dijo",
+      "tr": {
+        "en": "The doctor told me that my son was fine.",
+        "es": "El médico me dijo que mi hijo estaba bien."
+      },
+      "why": {
+        "en": "After dijo the tense moves one step back: está → estaba.",
+        "es": "Después de dijo el tiempo da un paso atrás: está → estaba."
+      }
+    },
+    {
+      "id": "ei-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dónde",
+        "qué",
+        "si"
+      ],
+      "es": "Un hombre me preguntó ___ estaba el banco.",
+      "word": "dónde",
+      "answer": "dónde",
+      "tr": {
+        "en": "A man asked me where the bank was.",
+        "es": "Un hombre me preguntó dónde estaba el banco."
+      },
+      "why": {
+        "en": "The question word stays and keeps its accent: dónde estaba.",
+        "es": "La palabra interrogativa se queda y guarda su tilde: dónde estaba."
+      }
+    },
+    {
+      "id": "ei-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "trajera",
+        "trae",
+        "traerá"
+      ],
+      "es": "Mi abuela me pidió que le ___ un vaso de agua.",
+      "word": "trajera",
+      "answer": "trajera",
+      "accept": [
+        "trajese"
+      ],
+      "tr": {
+        "en": "My grandmother asked me to bring her a glass of water.",
+        "es": "Mi abuela me pidió que le trajera un vaso de agua."
+      },
+      "why": {
+        "en": "An order told in the past takes que + imperfect subjunctive: me pidió que le trajera.",
+        "es": "Una orden contada en pasado lleva que + imperfecto de subjuntivo: me pidió que le trajera."
+      }
+    },
+    {
+      "id": "ei-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "su",
+        "mi",
+        "tu"
+      ],
+      "es": "Luis dijo: \"Mi hermana canta bien\". Dijo que ___ hermana cantaba bien.",
+      "word": "su",
+      "answer": "su",
+      "tr": {
+        "en": "Luis said: \"My sister sings well.\" He said that his sister sang well.",
+        "es": "Luis dijo: \"Mi hermana canta bien\". Dijo que su hermana cantaba bien."
+      },
+      "why": {
+        "en": "The persons and the words for time and place change too: mi → su.",
+        "es": "También cambian las personas y las palabras de tiempo y lugar: mi → su."
+      }
+    },
+    {
+      "id": "ei-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "podía",
+        "pudiera",
+        "poder"
+      ],
+      "es": "Ana me contó que no ___ dormir.",
+      "word": "podía",
+      "answer": "podía",
+      "tr": {
+        "en": "Ana told me that she couldn't sleep.",
+        "es": "Ana me contó que no podía dormir."
+      },
+      "why": {
+        "en": "After dijo the tense moves one step back: no puedo → no podía.",
+        "es": "Después de dijo el tiempo da un paso atrás: no puedo → no podía."
+      }
+    },
+    {
+      "id": "ei-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He said he didn't want to eat anything.",
+        "es": "Dijo que no quería comer nada."
+      },
+      "es": "Dijo que no quería comer nada."
+    },
+    {
+      "id": "ei-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I asked him whether he was married.",
+        "es": "Le pregunté si estaba casado."
+      },
+      "es": "Le pregunté si estaba casado."
+    },
+    {
+      "id": "ei-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They told me to close the window.",
+        "es": "Me dijeron que cerrara la ventana."
+      },
+      "es": "Me dijeron que cerrara la ventana."
+    },
+    {
+      "id": "ei-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody told me it was your birthday.",
+        "es": "Nadie me dijo que era tu cumpleaños."
+      },
+      "es": "Nadie me dijo que era tu cumpleaños."
+    },
+    {
+      "id": "ei-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wanted to know how much the dress cost.",
+        "es": "Quería saber cuánto costaba el vestido."
+      },
+      "es": "Quería saber cuánto costaba el vestido."
     }
   ]
 }

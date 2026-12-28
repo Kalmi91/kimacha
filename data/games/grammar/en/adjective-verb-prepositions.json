@@ -1227,6 +1227,7 @@
       "es": "I’m waiting to my friend outside.",
       "wrongIndex": 2,
       "answer": "for",
+      "accept": ["on"],
       "explain": {
         "en": "We say “wait for” and “look for”.",
         "es": "Se dice «wait for» y «look for»."

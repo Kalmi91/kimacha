@@ -1720,6 +1720,458 @@
       "trial": true,
       "prompt": { "en": "I start the Spanish class.", "es": "Yo empiezo la clase de español." },
       "es": "Yo empiezo la clase de español."
+    },
+    {
+      "id": "vd-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I want a glass of water.",
+        "es": "Quiero un vaso de agua."
+      },
+      "answer": "Queremos un vaso de agua.",
+      "accept": [
+        "Nosotros queremos un vaso de agua."
+      ],
+      "wordIds": [
+        "23"
+      ],
+      "why": {
+        "en": "With nosotros the stem does not change: quiero, queremos.",
+        "es": "Con nosotros la raíz no cambia: quiero, queremos."
+      }
+    },
+    {
+      "id": "vd-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The child sleeps at home.",
+        "es": "El niño duerme en casa."
+      },
+      "answer": "Los niños duermen en casa.",
+      "wordIds": [
+        "213",
+        "45"
+      ],
+      "why": {
+        "en": "The o (or the u of jugar) becomes ue: duerme, duermen.",
+        "es": "La o (o la u de jugar) pasa a ue: duerme, duermen."
+      }
+    },
+    {
+      "id": "vd-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We can go to the party.",
+        "es": "Podemos ir a la fiesta."
+      },
+      "answer": "Puedo ir a la fiesta.",
+      "accept": [
+        "Yo puedo ir a la fiesta."
+      ],
+      "wordIds": [
+        "77",
+        "33"
+      ],
+      "why": {
+        "en": "The o (or the u of jugar) becomes ue: podemos, puedo.",
+        "es": "La o (o la u de jugar) pasa a ue: podemos, puedo."
+      }
+    },
+    {
+      "id": "vd-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We order a pizza.",
+        "es": "Pedimos una pizza."
+      },
+      "answer": "Pido una pizza.",
+      "accept": [
+        "Yo pido una pizza."
+      ],
+      "wordIds": [
+        "223"
+      ],
+      "why": {
+        "en": "The e of the stem becomes i: pedimos, pido.",
+        "es": "La e de la raíz pasa a i: pedimos, pido."
+      }
+    },
+    {
+      "id": "vd-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I return home at eight.",
+        "es": "Vuelvo a casa a las ocho."
+      },
+      "answer": "Volvemos a casa a las ocho.",
+      "accept": [
+        "Nosotros volvemos a casa a las ocho.",
+        "A las ocho volvemos a casa."
+      ],
+      "wordIds": [
+        "193"
+      ],
+      "why": {
+        "en": "With nosotros the stem does not change: vuelvo, volvemos.",
+        "es": "Con nosotros la raíz no cambia: vuelvo, volvemos."
+      }
+    },
+    {
+      "id": "vd-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La película ___ (empezar) a las ocho y nosotros ___ (volver) a casa a las diez.",
+      "answers": [
+        "empieza",
+        "volvemos"
+      ],
+      "tr": {
+        "en": "The film starts at eight and we return home at ten.",
+        "es": "La película empieza (empezar) a las ocho y nosotros volvemos (volver) a casa a las diez."
+      },
+      "why": {
+        "en": "With nosotros the stem does not change: empieza, volvemos.",
+        "es": "Con nosotros la raíz no cambia: empieza, volvemos."
+      }
+    },
+    {
+      "id": "vd-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ (preferir) el café, pero mis padres ___ (preferir) el té.",
+      "answers": [
+        "prefiero",
+        "prefieren"
+      ],
+      "tr": {
+        "en": "I prefer coffee, but my parents prefer tea.",
+        "es": "Yo prefiero (preferir) el café, pero mis padres prefieren (preferir) el té."
+      },
+      "why": {
+        "en": "The e of the stem becomes ie: prefiero, prefieren.",
+        "es": "La e de la raíz pasa a ie: prefiero, prefieren."
+      }
+    },
+    {
+      "id": "vd-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Cuánto ___ (costar) los zapatos? El sombrero ___ (costar) diez pesos.",
+      "answers": [
+        "cuestan",
+        "cuesta"
+      ],
+      "tr": {
+        "en": "How much do the shoes cost? The hat costs ten pesos.",
+        "es": "¿Cuánto cuestan (costar) los zapatos? El sombrero cuesta (costar) diez pesos."
+      },
+      "why": {
+        "en": "The o (or the u of jugar) becomes ue: cuesta, cuestan.",
+        "es": "La o (o la u de jugar) pasa a ue: cuesta, cuestan."
+      }
+    },
+    {
+      "id": "vd-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú ___ (entender) español, pero nosotros no ___ (entender) nada.",
+      "answers": [
+        "entiendes",
+        "entendemos"
+      ],
+      "tr": {
+        "en": "You understand Spanish, but we don't understand anything.",
+        "es": "Tú entiendes (entender) español, pero nosotros no entendemos (entender) nada."
+      },
+      "why": {
+        "en": "With nosotros the stem does not change: entiendes, entendemos.",
+        "es": "Con nosotros la raíz no cambia: entiendes, entendemos."
+      }
+    },
+    {
+      "id": "vd-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi mamá ___ (cerrar) la ventana y el bebé ___ (dormir).",
+      "answers": [
+        "cierra",
+        "duerme"
+      ],
+      "tr": {
+        "en": "My mom closes the window and the baby sleeps.",
+        "es": "Mi mamá cierra (cerrar) la ventana y el bebé duerme (dormir)."
+      },
+      "why": {
+        "en": "The e of the stem becomes ie: cerrar → cierra, dormir → duerme.",
+        "es": "La e de la raíz pasa a ie: cerrar → cierra, dormir → duerme."
+      }
+    },
+    {
+      "id": "vd-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros quieremos un perro.",
+      "wrongIndex": 1,
+      "answer": "queremos",
+      "explain": {
+        "en": "With nosotros the stem does not change: queremos.",
+        "es": "Con nosotros la raíz no cambia: queremos."
+      },
+      "tr": {
+        "en": "We want a dog.",
+        "es": "Nosotros queremos un perro."
+      }
+    },
+    {
+      "id": "vd-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo no podo ir contigo.",
+      "wrongIndex": 2,
+      "answer": "puedo",
+      "explain": {
+        "en": "The o (or the u of jugar) becomes ue: puedo.",
+        "es": "La o (o la u de jugar) pasa a ue: puedo."
+      },
+      "tr": {
+        "en": "I can't go with you.",
+        "es": "Yo no puedo ir contigo."
+      }
+    },
+    {
+      "id": "vd-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Tú pedes un café?",
+      "wrongIndex": 1,
+      "answer": "pides",
+      "explain": {
+        "en": "The e of the stem becomes i: pides.",
+        "es": "La e de la raíz pasa a i: pides."
+      },
+      "tr": {
+        "en": "Are you ordering a coffee?",
+        "es": "¿Tú pides un café?"
+      }
+    },
+    {
+      "id": "vd-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "La clase empeza a las diez.",
+      "wrongIndex": 2,
+      "answer": "empieza",
+      "explain": {
+        "en": "The e of the stem becomes ie: empieza.",
+        "es": "La e de la raíz pasa a ie: empieza."
+      },
+      "tr": {
+        "en": "The class starts at ten.",
+        "es": "La clase empieza a las diez."
+      }
+    },
+    {
+      "id": "vd-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana y yo duermen aquí.",
+      "wrongIndex": 4,
+      "answer": "dormimos",
+      "explain": {
+        "en": "With nosotros the stem does not change: dormimos.",
+        "es": "Con nosotros la raíz no cambia: dormimos."
+      },
+      "tr": {
+        "en": "My sister and I sleep here.",
+        "es": "Mi hermana y yo dormimos aquí."
+      }
+    },
+    {
+      "id": "vd-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "jugar",
+        "cerrar",
+        "pedir"
+      ],
+      "es": "Nosotros ___ en la playa.",
+      "word": "jugar",
+      "answer": "jugamos",
+      "tr": {
+        "en": "We play on the beach.",
+        "es": "Nosotros jugamos en la playa."
+      },
+      "why": {
+        "en": "With nosotros the stem does not change: jugamos.",
+        "es": "Con nosotros la raíz no cambia: jugamos."
+      }
+    },
+    {
+      "id": "vd-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cerrar",
+        "dormir",
+        "costar"
+      ],
+      "es": "La tienda ___ a las nueve.",
+      "word": "cerrar",
+      "answer": "cierra",
+      "tr": {
+        "en": "The shop closes at nine.",
+        "es": "La tienda cierra a las nueve."
+      },
+      "why": {
+        "en": "The e of the stem becomes ie: cierra.",
+        "es": "La e de la raíz pasa a ie: cierra."
+      }
+    },
+    {
+      "id": "vd-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "costar",
+        "querer",
+        "jugar"
+      ],
+      "es": "Estos libros ___ mucho.",
+      "word": "costar",
+      "answer": "cuestan",
+      "tr": {
+        "en": "These books cost a lot.",
+        "es": "Estos libros cuestan mucho."
+      },
+      "why": {
+        "en": "The o (or the u of jugar) becomes ue: cuestan.",
+        "es": "La o (o la u de jugar) pasa a ue: cuestan."
+      }
+    },
+    {
+      "id": "vd-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "entender",
+        "volver",
+        "pedir"
+      ],
+      "es": "Yo no ___ a mi hermano.",
+      "word": "entender",
+      "answer": "entiendo",
+      "tr": {
+        "en": "I don't understand my brother.",
+        "es": "Yo no entiendo a mi hermano."
+      },
+      "why": {
+        "en": "The e of the stem becomes ie: entiendo.",
+        "es": "La e de la raíz pasa a ie: entiendo."
+      }
+    },
+    {
+      "id": "vd-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volver",
+        "pensar",
+        "pedir"
+      ],
+      "es": "¿A qué hora ___ tú a casa?",
+      "word": "volver",
+      "answer": "vuelves",
+      "tr": {
+        "en": "What time do you return home?",
+        "es": "¿A qué hora vuelves tú a casa?"
+      },
+      "why": {
+        "en": "The o (or the u of jugar) becomes ue: vuelves.",
+        "es": "La o (o la u de jugar) pasa a ue: vuelves."
+      }
+    },
+    {
+      "id": "vd-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Can you close the window?",
+        "es": "¿Puedes cerrar la ventana?"
+      },
+      "es": "¿Puedes cerrar la ventana?"
+    },
+    {
+      "id": "vd-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My dad comes back at seven.",
+        "es": "Mi papá vuelve a las siete."
+      },
+      "es": "Mi papá vuelve a las siete.",
+      "accept": [
+        "A las siete vuelve mi papá",
+        "Vuelve a las siete mi papá",
+        "Mi papá a las siete vuelve"
+      ]
+    },
+    {
+      "id": "vd-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We don't understand the question.",
+        "es": "No entendemos la pregunta."
+      },
+      "es": "No entendemos la pregunta.",
+      "accept": [
+        "La pregunta no entendemos"
+      ]
+    },
+    {
+      "id": "vd-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How much do the flowers cost?",
+        "es": "¿Cuánto cuestan las flores?"
+      },
+      "es": "¿Cuánto cuestan las flores?"
+    },
+    {
+      "id": "vd-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The children want to play in the park.",
+        "es": "Los niños quieren jugar en el parque."
+      },
+      "es": "Los niños quieren jugar en el parque.",
+      "accept": [
+        "Quieren jugar en el parque los niños",
+        "En el parque quieren jugar los niños"
+      ]
     }
   ]
 }

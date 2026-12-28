@@ -397,6 +397,27 @@
         "en": "car",
         "es": "el carro"
       }
+    },
+    {
+      "word": "señor",
+      "gloss": {
+        "en": "man, gentleman",
+        "es": "hombre adulto"
+      }
+    },
+    {
+      "word": "señora",
+      "gloss": {
+        "en": "madam, lady",
+        "es": "palabra amable para una mujer"
+      }
+    },
+    {
+      "word": "cuarto",
+      "gloss": {
+        "en": "room",
+        "es": "habitación de una casa"
+      }
     }
   ],
   "items": [
@@ -1404,6 +1425,475 @@
       "trial": true,
       "prompt": { "en": "My dog is called Max.", "es": "Mi perro se llama Max." },
       "es": "Mi perro se llama Max."
+    },
+    {
+      "id": "po-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "My friend is very kind.",
+        "es": "Mi amiga es muy amable."
+      },
+      "answer": "Mis amigas son muy amables.",
+      "wordIds": [
+        "626",
+        "4382",
+        "11"
+      ],
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: mi amiga, mis amigas.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: mi amiga, mis amigas."
+      }
+    },
+    {
+      "id": "po-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "Our son studies here.",
+        "es": "Nuestro hijo estudia aquí."
+      },
+      "answer": "Nuestros hijos estudian aquí.",
+      "accept": [
+        "Aquí estudian nuestros hijos."
+      ],
+      "wordIds": [
+        "212",
+        "9",
+        "110"
+      ],
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: nuestro hijo, nuestros hijos.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: nuestro hijo, nuestros hijos."
+      }
+    },
+    {
+      "id": "po-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Your shoes are new.",
+        "es": "Tus zapatos son nuevos."
+      },
+      "answer": "Tu zapato es nuevo.",
+      "wordIds": [
+        "604",
+        "11",
+        "67"
+      ],
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: tus zapatos, tu zapato.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: tus zapatos, tu zapato."
+      }
+    },
+    {
+      "id": "po-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Her sisters work a lot.",
+        "es": "Sus hermanas trabajan mucho."
+      },
+      "answer": "Su hermana trabaja mucho.",
+      "wordIds": [
+        "4368",
+        "49",
+        "66"
+      ],
+      "why": {
+        "en": "Su can be his, her, your (formal) or their: sus hermanas, su hermana.",
+        "es": "Su puede ser de él, de ella, de usted o de ellos: sus hermanas, su hermana."
+      }
+    },
+    {
+      "id": "po-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The book is mine.",
+        "es": "El libro es mío."
+      },
+      "answer": "Los libros son míos.",
+      "wordIds": [
+        "629",
+        "124",
+        "11"
+      ],
+      "why": {
+        "en": "The long form goes after ser and agrees with the thing: el libro es mío, los libros son míos.",
+        "es": "La forma larga va después de ser y concuerda con la cosa: el libro es mío, los libros son míos."
+      }
+    },
+    {
+      "id": "po-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo busco ___ llaves y Luis busca ___ teléfono.",
+      "answers": [
+        "mis",
+        "su"
+      ],
+      "accept": [
+        [
+          "las"
+        ],
+        [
+          "el"
+        ]
+      ],
+      "tr": {
+        "en": "I'm looking for my keys and Luis is looking for his phone.",
+        "es": "Yo busco mis llaves y Luis busca su teléfono."
+      },
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: mis llaves, su teléfono.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: mis llaves, su teléfono."
+      }
+    },
+    {
+      "id": "po-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú vives con ___ padres y nosotros vivimos con ___ hijos.",
+      "answers": [
+        "tus",
+        "nuestros"
+      ],
+      "tr": {
+        "en": "You live with your parents and we live with our children.",
+        "es": "Tú vives con tus padres y nosotros vivimos con nuestros hijos."
+      },
+      "why": {
+        "en": "Each person has its own possessive: tú → tus, nosotros → nuestros.",
+        "es": "Cada persona tiene su posesivo: tú → tus, nosotros → nuestros."
+      }
+    },
+    {
+      "id": "po-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Señor, ¿esta es ___ mochila? Sí, es ___.",
+      "answers": [
+        "su",
+        "mía"
+      ],
+      "tr": {
+        "en": "Sir, is this your backpack? Yes, it's mine.",
+        "es": "Señor, ¿esta es su mochila? Sí, es mía."
+      },
+      "why": {
+        "en": "The long form goes after ser and agrees with the thing: su mochila, la mochila es mía.",
+        "es": "La forma larga va después de ser y concuerda con la cosa: su mochila, la mochila es mía."
+      }
+    },
+    {
+      "id": "po-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ana y yo tenemos un perro. ___ perro es viejo. Ana tiene dos gatos. ___ gatos son jóvenes.",
+      "answers": [
+        "Nuestro",
+        "Sus"
+      ],
+      "accept": [
+        [
+          "El"
+        ],
+        [
+          "Los"
+        ]
+      ],
+      "tr": {
+        "en": "Ana and I have a dog. Our dog is old. Ana has two cats. Her cats are young.",
+        "es": "Ana y yo tenemos un perro. Nuestro perro es viejo. Ana tiene dos gatos. Sus gatos son jóvenes."
+      },
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: nuestro perro, sus gatos.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: nuestro perro, sus gatos."
+      }
+    },
+    {
+      "id": "po-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo como con ___ familia. ¿Tú comes con ___ familia?",
+      "answers": [
+        "mi",
+        "tu"
+      ],
+      "tr": {
+        "en": "I eat with my family. Do you eat with your family?",
+        "es": "Yo como con mi familia. ¿Tú comes con tu familia?"
+      },
+      "why": {
+        "en": "Each person has its own possessive: yo → mi, tú → tu.",
+        "es": "Cada persona tiene su posesivo: yo → mi, tú → tu."
+      }
+    },
+    {
+      "id": "po-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nuestro hija tiene dos años.",
+      "wrongIndex": 0,
+      "answer": "Nuestra",
+      "explain": {
+        "en": "The possessive agrees with the thing, not with the owner: nuestra hija.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: nuestra hija."
+      },
+      "tr": {
+        "en": "Our daughter is two years old.",
+        "es": "Nuestra hija tiene dos años."
+      }
+    },
+    {
+      "id": "po-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Luis vive con sus madre.",
+      "wrongIndex": 3,
+      "answer": "su",
+      "explain": {
+        "en": "The possessive agrees with the thing, not with the owner: su madre.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: su madre."
+      },
+      "tr": {
+        "en": "Luis lives with his mother.",
+        "es": "Luis vive con su madre."
+      }
+    },
+    {
+      "id": "po-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ana y yo vendemos nuestro casa.",
+      "wrongIndex": 4,
+      "answer": "nuestra",
+      "explain": {
+        "en": "The possessive agrees with the thing, not with the owner: nuestra casa.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: nuestra casa."
+      },
+      "tr": {
+        "en": "Ana and I are selling our house.",
+        "es": "Ana y yo vendemos nuestra casa."
+      }
+    },
+    {
+      "id": "po-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "No veo a tú hermano.",
+      "wrongIndex": 3,
+      "answer": "tu",
+      "explain": {
+        "en": "Each person has its own possessive: tu hermano, no accent.",
+        "es": "Cada persona tiene su posesivo: tu hermano, sin tilde."
+      },
+      "tr": {
+        "en": "I don't see your brother.",
+        "es": "No veo a tu hermano."
+      }
+    },
+    {
+      "id": "po-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los zapatos son mío.",
+      "wrongIndex": 3,
+      "answer": "míos",
+      "explain": {
+        "en": "The long form goes after ser and agrees with the thing: los zapatos son míos.",
+        "es": "La forma larga va después de ser y concuerda con la cosa: los zapatos son míos."
+      },
+      "tr": {
+        "en": "The shoes are mine.",
+        "es": "Los zapatos son míos."
+      }
+    },
+    {
+      "id": "po-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mi",
+        "tu",
+        "nuestro"
+      ],
+      "es": "Mi esposo y yo queremos mucho a ___ hijos.",
+      "word": "nuestro",
+      "answer": "nuestros",
+      "tr": {
+        "en": "My husband and I love our children very much.",
+        "es": "Mi esposo y yo queremos mucho a nuestros hijos."
+      },
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: nuestros hijos.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: nuestros hijos."
+      }
+    },
+    {
+      "id": "po-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mi",
+        "tu",
+        "su"
+      ],
+      "es": "Señora, ¿dónde están ___ llaves?",
+      "word": "su",
+      "answer": "sus",
+      "tr": {
+        "en": "Madam, where are your keys?",
+        "es": "Señora, ¿dónde están sus llaves?"
+      },
+      "why": {
+        "en": "Su can be his, her, your (formal) or their: las llaves de usted → sus llaves.",
+        "es": "Su puede ser de él, de ella, de usted o de ellos: las llaves de usted → sus llaves."
+      }
+    },
+    {
+      "id": "po-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mi",
+        "tu",
+        "su"
+      ],
+      "es": "Tú comes en ___ cuarto.",
+      "word": "tu",
+      "answer": "tu",
+      "tr": {
+        "en": "You eat in your room.",
+        "es": "Tú comes en tu cuarto."
+      },
+      "why": {
+        "en": "Each person has its own possessive: tú → tu.",
+        "es": "Cada persona tiene su posesivo: tú → tu."
+      }
+    },
+    {
+      "id": "po-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mi",
+        "su",
+        "nuestro"
+      ],
+      "es": "Yo leo con ___ hijos.",
+      "word": "mi",
+      "answer": "mis",
+      "tr": {
+        "en": "I read with my children.",
+        "es": "Yo leo con mis hijos."
+      },
+      "why": {
+        "en": "The possessive agrees with the thing, not with the owner: mis hijos.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: mis hijos."
+      }
+    },
+    {
+      "id": "po-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mío",
+        "tuyo",
+        "suyo"
+      ],
+      "es": "El gato no es de Ana: no es ___.",
+      "word": "suyo",
+      "answer": "suyo",
+      "tr": {
+        "en": "The cat isn't Ana's: it isn't hers.",
+        "es": "El gato no es de Ana: no es suyo."
+      },
+      "why": {
+        "en": "The long form goes after ser and agrees with the thing: el gato es suyo.",
+        "es": "La forma larga va después de ser y concuerda con la cosa: el gato es suyo."
+      }
+    },
+    {
+      "id": "po-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Our house is near the sea.",
+        "es": "Nuestra casa está cerca del mar."
+      },
+      "es": "Nuestra casa está cerca del mar.",
+      "accept": [
+        "Está cerca del mar nuestra casa"
+      ]
+    },
+    {
+      "id": "po-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My sisters study in Puebla.",
+        "es": "Mis hermanas estudian en Puebla."
+      },
+      "es": "Mis hermanas estudian en Puebla.",
+      "accept": [
+        "En Puebla estudian mis hermanas"
+      ]
+    },
+    {
+      "id": "po-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What is your mother's name?",
+        "es": "¿Cómo se llama tu madre?"
+      },
+      "es": "¿Cómo se llama tu madre?",
+      "accept": [
+        "¿Tu madre cómo se llama?"
+      ]
+    },
+    {
+      "id": "po-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "These books aren't mine.",
+        "es": "Estos libros no son míos."
+      },
+      "es": "Estos libros no son míos.",
+      "accept": [
+        "No son míos estos libros"
+      ]
+    },
+    {
+      "id": "po-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My father is selling his old car.",
+        "es": "Mi padre vende su carro viejo."
+      },
+      "es": "Mi padre vende su carro viejo.",
+      "accept": [
+        "Vende su carro viejo mi padre"
+      ]
     }
   ]
 }

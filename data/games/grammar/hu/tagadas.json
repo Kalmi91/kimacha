@@ -321,7 +321,7 @@
     {
       "id": "tagadas-c03",
       "sentence": "Anna ___ tanár.",
-      "options": ["nem", "nincs", "sem"],
+      "options": ["nem", "nincs", "nincsenek"],
       "correct": 0,
       "why": {
         "en": "tanár says what Anna is (a noun), and van is dropped, so you only need nem.",
@@ -332,9 +332,9 @@
           "en": "nincs means 'is not (somewhere)' or 'there is no'; it is not used with a noun like tanár to say what someone is.",
           "es": "nincs significa «no está (en un lugar)» o «no hay»; no se usa con un sustantivo como tanár para decir qué es alguien."
         },
-        "sem": {
-          "en": "With sem the sentence would mean 'Anna is not a teacher either'.",
-          "es": "Con sem la frase significaría «Anna tampoco es profesora»."
+        "nincsenek": {
+          "en": "nincsenek (= nem vannak) is for several people or things in a place; Anna is one person and tanár says what she is.",
+          "es": "nincsenek (= nem vannak) es para varias personas o cosas en un lugar; Anna es una sola persona y tanár dice qué es."
         }
       },
       "examples": ["A ház nem nagy.", "Péter nem diák."],
@@ -544,7 +544,7 @@
     },
     {
       "id": "tagadas-c08",
-      "sentence": "Nincs ___ otthon.",
+      "sentence": "Nincs ___ otthon: Anna és Péter is dolgozik.",
       "options": ["senki", "semmi", "sehol"],
       "correct": 0,
       "why": {
@@ -562,7 +562,7 @@
         }
       },
       "examples": ["Nincs senki a szobában.", "Nincs senki itt."],
-      "tr": { "en": "There is nobody at home.", "es": "No hay nadie en casa." }
+      "tr": { "en": "There is nobody at home: Anna and Péter are both working.", "es": "No hay nadie en casa: Anna y Péter están trabajando." }
     },
     {
       "id": "tagadas-f08",
@@ -705,7 +705,7 @@
     {
       "id": "tagadas-c12",
       "sentence": "Péter nem jön. Gábor ___ jön.",
-      "options": ["is", "nem", "sem"],
+      "options": ["is", "nincs", "sem"],
       "correct": 2,
       "why": {
         "en": "'Not ... either' is sem, and then the verb is not negated again.",
@@ -716,9 +716,9 @@
           "en": "is means 'also': Gábor is jön says that Gábor is coming too.",
           "es": "is significa «también»: Gábor is jön dice que Gábor también viene."
         },
-        "nem": {
-          "en": "With nem the sentence would only say that Gábor is not coming, without the 'either' that links him to Péter.",
-          "es": "Con nem la frase solo diría que Gábor no viene, sin el «tampoco» que lo une a Péter."
+        "nincs": {
+          "en": "nincs (= nem van) already contains the verb van; it cannot stand before another verb such as jön.",
+          "es": "nincs (= nem van) ya contiene el verbo van; no puede ir delante de otro verbo como jön."
         }
       },
       "examples": ["Én sem tudom.", "Anna sem dolgozik."],
@@ -731,6 +731,7 @@
       "person": "mikor",
       "q": { "en": "Which negative word is built from the question word \"mikor\"?", "es": "¿Qué palabra negativa se forma a partir de la palabra interrogativa «mikor»?" },
       "answer": "soha",
+      "accept": ["semmikor", "sohasem", "sose", "sosem"],
       "table": "neg-words"
     },
     {
@@ -758,7 +759,7 @@
     {
       "id": "tagadas-c14",
       "sentence": "Péter nincs otthon. Anna ___ otthon.",
-      "options": ["is van", "sincs", "nincs"],
+      "options": ["is van", "sincs", "sem van"],
       "correct": 1,
       "why": {
         "en": "'Not ... either' with van is one word: sem + van = sincs (like nem van = nincs).",
@@ -769,9 +770,9 @@
           "en": "Anna is van otthon says that Anna is at home too (positive).",
           "es": "Anna is van otthon dice que Anna también está en casa (afirmativo)."
         },
-        "nincs": {
-          "en": "With nincs the sentence would only say that Anna is not at home, without the 'either' that links her to Péter.",
-          "es": "Con nincs la frase solo diría que Anna no está en casa, sin el «tampoco» que la une a Péter."
+        "sem van": {
+          "en": "sem van is never written as two words: it fuses into sincs.",
+          "es": "sem van nunca se escribe en dos palabras: se une en sincs."
         }
       },
       "examples": ["Ők sincsenek itt.", "Gábor sincs itt."],

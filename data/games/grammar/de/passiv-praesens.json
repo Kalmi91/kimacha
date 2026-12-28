@@ -956,6 +956,7 @@
       "verb": "Passiv",
       "person": "Man spricht hier Deutsch.",
       "answer": "Hier wird Deutsch gesprochen.",
+      "accept": ["Deutsch wird hier gesprochen.", "Es wird hier Deutsch gesprochen."],
       "table": "aktiv-passiv"
     },
     {

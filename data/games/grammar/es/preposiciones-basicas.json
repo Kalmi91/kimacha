@@ -1314,6 +1314,478 @@
         "es": "Hablamos con mi amigo."
       },
       "es": "Hablamos con mi amigo."
+    },
+    {
+      "id": "pb-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I go to the park with my son. (now: we, our sons)",
+        "es": "Voy al parque con mi hijo."
+      },
+      "answer": "Vamos al parque con nuestros hijos.",
+      "accept": [
+        "Nosotros vamos al parque con nuestros hijos.",
+        "Vamos al parque con mis hijos.",
+        "Vamos a los parques con nuestros hijos."
+      ],
+      "wordIds": [
+        "33",
+        "110"
+      ],
+      "why": {
+        "en": "A + el = al and de + el = del: al parque.",
+        "es": "A + el = al y de + el = del: al parque."
+      }
+    },
+    {
+      "id": "pb-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The child plays in the street.",
+        "es": "El niño juega en la calle."
+      },
+      "answer": "Los niños juegan en la calle.",
+      "accept": [
+        "Los niños juegan en las calles."
+      ],
+      "wordIds": [
+        "227",
+        "45"
+      ],
+      "why": {
+        "en": "En says the place or the transport: en la calle.",
+        "es": "En dice el lugar o el transporte: en la calle."
+      }
+    },
+    {
+      "id": "pb-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The girls study at school.",
+        "es": "Las niñas estudian en la escuela."
+      },
+      "answer": "La niña estudia en la escuela.",
+      "wordIds": [
+        "4369",
+        "212"
+      ],
+      "why": {
+        "en": "En says the place or the transport: en la escuela.",
+        "es": "En dice el lugar o el transporte: en la escuela."
+      }
+    },
+    {
+      "id": "pb-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I travel by plane.",
+        "es": "Viajo en avión."
+      },
+      "answer": "No viajo en avión.",
+      "accept": [
+        "Yo no viajo en avión."
+      ],
+      "wordIds": [
+        "230"
+      ],
+      "why": {
+        "en": "En says the place or the transport: en avión.",
+        "es": "En dice el lugar o el transporte: en avión."
+      }
+    },
+    {
+      "id": "pb-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I call your sister.",
+        "es": "Llamo a tu hermana."
+      },
+      "answer": "No llamo a tu hermana.",
+      "accept": [
+        "Yo no llamo a tu hermana."
+      ],
+      "wordIds": [
+        "89"
+      ],
+      "why": {
+        "en": "A marks direction, time and the person who receives the action: a tu hermana.",
+        "es": "A marca la dirección, la hora y la persona de la acción: a tu hermana."
+      }
+    },
+    {
+      "id": "pb-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La clase es ___ la escuela y empieza ___ las diez.",
+      "answers": [
+        "en",
+        "a"
+      ],
+      "tr": {
+        "en": "The class is at the school and starts at ten.",
+        "es": "La clase es en la escuela y empieza a las diez."
+      },
+      "why": {
+        "en": "A marks direction, time and the person who receives the action: empieza a las diez.",
+        "es": "A marca la dirección, la hora y la persona de la acción: empieza a las diez."
+      }
+    },
+    {
+      "id": "pb-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi amiga es ___ España y vive ___ México.",
+      "answers": [
+        "de",
+        "en"
+      ],
+      "tr": {
+        "en": "My friend is from Spain and lives in Mexico.",
+        "es": "Mi amiga es de España y vive en México."
+      },
+      "why": {
+        "en": "De says from where, whose or what about: es de España, vive en México.",
+        "es": "De dice de dónde, de quién o de qué: es de España, vive en México."
+      }
+    },
+    {
+      "id": "pb-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Bebo té ___ azúcar en la casa ___ mi abuela.",
+      "answers": [
+        "con",
+        "de"
+      ],
+      "accept": [
+        [
+          "sin"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "I drink tea with sugar at my grandmother's house.",
+        "es": "Bebo té con azúcar en la casa de mi abuela."
+      },
+      "why": {
+        "en": "Con means together with: té con azúcar.",
+        "es": "Con significa en compañía de: té con azúcar."
+      }
+    },
+    {
+      "id": "pb-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Esta noche vamos ___ restaurante. El restaurante está cerca ___ cine.",
+      "answers": [
+        "al",
+        "del"
+      ],
+      "tr": {
+        "en": "Tonight we're going to the restaurant. The restaurant is near the cinema.",
+        "es": "Esta noche vamos al restaurante. El restaurante está cerca del cine."
+      },
+      "why": {
+        "en": "A + el = al and de + el = del: al restaurante, del cine.",
+        "es": "A + el = al y de + el = del: al restaurante, del cine."
+      }
+    },
+    {
+      "id": "pb-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Llamo ___ mi mamá y hablamos ___ mi trabajo.",
+      "answers": [
+        "a",
+        "de"
+      ],
+      "accept": [
+        [],
+        [
+          "sobre"
+        ]
+      ],
+      "tr": {
+        "en": "I call my mom and we talk about my work.",
+        "es": "Llamo a mi mamá y hablamos de mi trabajo."
+      },
+      "why": {
+        "en": "A marks direction, time and the person who receives the action: llamo a mi mamá.",
+        "es": "A marca la dirección, la hora y la persona de la acción: llamo a mi mamá."
+      }
+    },
+    {
+      "id": "pb-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana vive a Puebla.",
+      "wrongIndex": 3,
+      "answer": "en",
+      "explain": {
+        "en": "En says the place or the transport: vive en Puebla.",
+        "es": "En dice el lugar o el transporte: vive en Puebla."
+      },
+      "tr": {
+        "en": "My sister lives in Puebla.",
+        "es": "Mi hermana vive en Puebla."
+      }
+    },
+    {
+      "id": "pb-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los estudiantes salen en la escuela a las dos.",
+      "wrongIndex": 3,
+      "answer": "de",
+      "explain": {
+        "en": "De says from where, whose or what about: salen de la escuela.",
+        "es": "De dice de dónde, de quién o de qué: salen de la escuela."
+      },
+      "tr": {
+        "en": "The students leave school at two.",
+        "es": "Los estudiantes salen de la escuela a las dos."
+      }
+    },
+    {
+      "id": "pb-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis hijos van por la escuela en metro.",
+      "wrongIndex": 3,
+      "answer": "a",
+      "explain": {
+        "en": "A marks direction, time and the person who receives the action: van a la escuela.",
+        "es": "A marca la dirección, la hora y la persona de la acción: van a la escuela."
+      },
+      "tr": {
+        "en": "My children go to school by metro.",
+        "es": "Mis hijos van a la escuela en metro."
+      }
+    },
+    {
+      "id": "pb-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Gracias para el libro.",
+      "wrongIndex": 1,
+      "answer": "por",
+      "explain": {
+        "en": "You say gracias por: gracias por el libro.",
+        "es": "Se dice gracias por: gracias por el libro."
+      },
+      "tr": {
+        "en": "Thank you for the book.",
+        "es": "Gracias por el libro."
+      }
+    },
+    {
+      "id": "pb-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quiero un café en leche.",
+      "wrongIndex": 3,
+      "answer": "con",
+      "explain": {
+        "en": "Con means together with: café con leche.",
+        "es": "Con significa en compañía de: café con leche."
+      },
+      "tr": {
+        "en": "I want a coffee with milk.",
+        "es": "Quiero un café con leche."
+      }
+    },
+    {
+      "id": "pb-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "de",
+        "con"
+      ],
+      "es": "El carro es ___ mi papá.",
+      "word": "de",
+      "answer": "de",
+      "accept": [
+        "para"
+      ],
+      "tr": {
+        "en": "The car is my dad's.",
+        "es": "El carro es de mi papá."
+      },
+      "why": {
+        "en": "De says from where, whose or what about: de mi papá.",
+        "es": "De dice de dónde, de quién o de qué: de mi papá."
+      }
+    },
+    {
+      "id": "pb-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "de",
+        "en"
+      ],
+      "es": "El autobús llega ___ las nueve.",
+      "word": "a",
+      "answer": "a",
+      "tr": {
+        "en": "The bus arrives at nine.",
+        "es": "El autobús llega a las nueve."
+      },
+      "why": {
+        "en": "A marks direction, time and the person who receives the action: a las nueve.",
+        "es": "A marca la dirección, la hora y la persona de la acción: a las nueve."
+      }
+    },
+    {
+      "id": "pb-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "del",
+        "de la",
+        "al"
+      ],
+      "es": "Salimos ___ cine a las once.",
+      "word": "del",
+      "answer": "del",
+      "tr": {
+        "en": "We leave the cinema at eleven.",
+        "es": "Salimos del cine a las once."
+      },
+      "why": {
+        "en": "A + el = al and de + el = del: del cine.",
+        "es": "A + el = al y de + el = del: del cine."
+      }
+    },
+    {
+      "id": "pb-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "con",
+        "en",
+        "por"
+      ],
+      "es": "Mi mamá trabaja ___ un hospital.",
+      "word": "en",
+      "answer": "en",
+      "tr": {
+        "en": "My mom works in a hospital.",
+        "es": "Mi mamá trabaja en un hospital."
+      },
+      "why": {
+        "en": "En says the place or the transport: en un hospital.",
+        "es": "En dice el lugar o el transporte: en un hospital."
+      }
+    },
+    {
+      "id": "pb-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "con",
+        "de",
+        "a"
+      ],
+      "es": "¿Quieres venir ___ nosotros?",
+      "word": "con",
+      "answer": "con",
+      "tr": {
+        "en": "Do you want to come with us?",
+        "es": "¿Quieres venir con nosotros?"
+      },
+      "why": {
+        "en": "Con means together with: con nosotros.",
+        "es": "Con significa en compañía de: con nosotros."
+      }
+    },
+    {
+      "id": "pb-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mom is from Oaxaca.",
+        "es": "Mi mamá es de Oaxaca."
+      },
+      "es": "Mi mamá es de Oaxaca.",
+      "accept": [
+        "Es de Oaxaca mi mamá"
+      ]
+    },
+    {
+      "id": "pb-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Thank you for the flowers.",
+        "es": "Gracias por las flores."
+      },
+      "es": "Gracias por las flores.",
+      "accept": [
+        "Por las flores gracias"
+      ]
+    },
+    {
+      "id": "pb-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I see your brother in the street.",
+        "es": "Veo a tu hermano en la calle."
+      },
+      "es": "Veo a tu hermano en la calle.",
+      "accept": [
+        "En la calle veo a tu hermano"
+      ]
+    },
+    {
+      "id": "pb-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Ana travels by train with her dad.",
+        "es": "Ana viaja en tren con su papá."
+      },
+      "es": "Ana viaja en tren con su papá.",
+      "accept": [
+        "Ana viaja con su papá en tren"
+      ]
+    },
+    {
+      "id": "pb-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The kitchen table is new.",
+        "es": "La mesa de la cocina es nueva."
+      },
+      "es": "La mesa de la cocina es nueva.",
+      "accept": [
+        "Es nueva la mesa de la cocina"
+      ]
     }
   ]
 }

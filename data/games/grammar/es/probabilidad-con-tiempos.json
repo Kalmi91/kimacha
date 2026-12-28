@@ -1494,14 +1494,14 @@
       "id": "pt-cloze-01",
       "kind": "opencloze",
       "trial": true,
-      "text": "No contesta. ___ ocupada o se ___ dejado el teléfono en casa. (estar; haber)",
+      "text": "No contesta. ___ ocupada o se ___ dejado el teléfono en casa. (estar; haber: lo supones)",
       "answers": [
         "Estará",
         "habrá"
       ],
       "tr": {
         "en": "She isn't answering. She must be busy or have left her phone at home.",
-        "es": "No contesta. Estará ocupada o se habrá dejado el teléfono en casa. (estar; haber)"
+        "es": "No contesta. Estará ocupada o se habrá dejado el teléfono en casa. (estar; haber: lo supones)"
       },
       "why": {
         "en": "A guess about now goes in the simple future: estará.",
@@ -1512,14 +1512,14 @@
       "id": "pt-cloze-02",
       "kind": "opencloze",
       "trial": true,
-      "text": "Cuando la conocí, ella ___ unos veinte años y ___ sola. (tener; vivir)",
+      "text": "Cuando la conocí, ella ___ unos veinte años y ___ sola. (tener; vivir: lo supones)",
       "answers": [
         "tendría",
         "viviría"
       ],
       "tr": {
         "en": "When I met her, she must have been about twenty and probably lived alone.",
-        "es": "Cuando la conocí, ella tendría unos veinte años y viviría sola. (tener; vivir)"
+        "es": "Cuando la conocí, ella tendría unos veinte años y viviría sola. (tener; vivir: lo supones)"
       },
       "why": {
         "en": "A guess about a moment in the past goes in the conditional: tendría, viviría.",
@@ -1530,14 +1530,14 @@
       "id": "pt-cloze-03",
       "kind": "opencloze",
       "trial": true,
-      "text": "¿Qué hora ___? ___ las siete, ya es de noche. (ser)",
+      "text": "¿Qué hora ___? ___ las siete, ya es de noche. (ser: lo supones)",
       "answers": [
         "será",
         "Serán"
       ],
       "tr": {
         "en": "What time can it be? It must be seven, it's already dark.",
-        "es": "¿Qué hora será? Serán las siete, ya es de noche. (ser)"
+        "es": "¿Qué hora será? Serán las siete, ya es de noche. (ser: lo supones)"
       },
       "why": {
         "en": "A guess about now goes in the simple future: será, serán.",
@@ -1548,14 +1548,14 @@
       "id": "pt-cloze-04",
       "kind": "opencloze",
       "trial": true,
-      "text": "Está mojado: ___ ___ esta noche. (haber; llover)",
+      "text": "Está mojado: ___ ___ esta noche. (haber; llover: lo supones)",
       "answers": [
         "habrá",
         "llovido"
       ],
       "tr": {
         "en": "It's wet: it must have rained last night.",
-        "es": "Está mojado: habrá llovido esta noche. (haber; llover)"
+        "es": "Está mojado: habrá llovido esta noche. (haber; llover: lo supones)"
       },
       "why": {
         "en": "A guess about the recent past goes in the future perfect: habrá llovido.",
@@ -1566,14 +1566,14 @@
       "id": "pt-cloze-05",
       "kind": "opencloze",
       "trial": true,
-      "text": "Anoche no vinieron; ___ cansados o ___ trabajo. (estar; tener)",
+      "text": "Anoche no vinieron; ___ cansados o ___ trabajo. (estar; tener: lo supones)",
       "answers": [
         "estarían",
         "tendrían"
       ],
       "tr": {
         "en": "They didn't come last night; they were probably tired or had work.",
-        "es": "Anoche no vinieron; estarían cansados o tendrían trabajo. (estar; tener)"
+        "es": "Anoche no vinieron; estarían cansados o tendrían trabajo. (estar; tener: lo supones)"
       },
       "why": {
         "en": "A guess about a moment in the past goes in the conditional: estarían, tendrían.",
@@ -1584,14 +1584,14 @@
       "id": "pt-cloze-06",
       "kind": "opencloze",
       "trial": true,
-      "text": "Cuando llegamos, la fiesta ya se ___ ___, porque no había nadie. (haber; acabar)",
+      "text": "Cuando llegamos, la fiesta ya se ___ ___, porque no había nadie. (haber; acabar: lo supones)",
       "answers": [
         "habría",
         "acabado"
       ],
       "tr": {
         "en": "When we arrived, the party must have already ended, because there was nobody there.",
-        "es": "Cuando llegamos, la fiesta ya se habría acabado, porque no había nadie. (haber; acabar)"
+        "es": "Cuando llegamos, la fiesta ya se habría acabado, porque no había nadie. (haber; acabar: lo supones)"
       },
       "why": {
         "en": "A guess about something before another past goes in the conditional perfect: se habría acabado.",
@@ -1612,7 +1612,7 @@
         "es": "Sé que es médico, pero no sé dónde trabaja; trabajará en el centro. (ser; trabajar)"
       },
       "why": {
-        "en": "A certain fact needs no guessing tense: es médico, lo sé.",
+        "en": "A certain fact needs no guessing tense: es médico, I know it.",
         "es": "Con un hecho seguro no hace falta suponer: es médico, lo sé."
       }
     },
@@ -1620,14 +1620,14 @@
       "id": "pt-cloze-08",
       "kind": "opencloze",
       "trial": true,
-      "text": "¿Quién ___ a estas horas? ___ tu madre. (llamar; ser)",
+      "text": "¿Quién ___ a estas horas? ___ tu madre. (llamar; ser: lo supones)",
       "answers": [
         "llamará",
         "Será"
       ],
       "tr": {
         "en": "Who can be calling at this hour? It must be your mother.",
-        "es": "¿Quién llamará a estas horas? Será tu madre. (llamar; ser)"
+        "es": "¿Quién llamará a estas horas? Será tu madre. (llamar; ser: lo supones)"
       },
       "why": {
         "en": "A guess about now goes in the simple future: llamará, será.",
@@ -1638,14 +1638,14 @@
       "id": "pt-cloze-09",
       "kind": "opencloze",
       "trial": true,
-      "text": "El coche no está; mis padres ___ ___ al mercado. (haber; ir)",
+      "text": "El coche no está; mis padres ___ ___ al mercado. (haber; ir: lo supones)",
       "answers": [
         "habrán",
         "ido"
       ],
       "tr": {
         "en": "The car isn't here; my parents must have gone to the market.",
-        "es": "El coche no está; mis padres habrán ido al mercado. (haber; ir)"
+        "es": "El coche no está; mis padres habrán ido al mercado. (haber; ir: lo supones)"
       },
       "why": {
         "en": "A guess about the recent past goes in the future perfect: habrán ido.",
@@ -1656,14 +1656,14 @@
       "id": "pt-cloze-10",
       "kind": "opencloze",
       "trial": true,
-      "text": "Ayer Ana me miró mal; ___ que yo ___ culpable. (pensar; ser)",
+      "text": "Ayer Ana me miró mal; ___ que yo ___ culpable. (pensar: lo supones; ser)",
       "answers": [
         "pensaría",
         "era"
       ],
       "tr": {
         "en": "Yesterday Ana gave me a dirty look; she probably thought I was guilty.",
-        "es": "Ayer Ana me miró mal; pensaría que yo era culpable. (pensar; ser)"
+        "es": "Ayer Ana me miró mal; pensaría que yo era culpable. (pensar: lo supones; ser)"
       },
       "why": {
         "en": "A guess about a moment in the past goes in the conditional: pensaría.",
@@ -1674,9 +1674,12 @@
       "id": "pt-fix-01",
       "kind": "fix",
       "trial": true,
-      "es": "No veo a Marta; está en la cocina, supongo.",
+      "es": "No veo a Marta; estaría en la cocina, supongo.",
       "wrongIndex": 4,
       "answer": "estará",
+      "accept": [
+        "está"
+      ],
       "explain": {
         "en": "A guess about now goes in the simple future: estará, supongo.",
         "es": "Una suposición sobre ahora va en futuro simple: estará, supongo."
@@ -1693,6 +1696,9 @@
       "es": "Ayer a esa hora serán las tres.",
       "wrongIndex": 4,
       "answer": "serían",
+      "accept": [
+        "eran"
+      ],
       "explain": {
         "en": "A guess about a moment in the past goes in the conditional: serían las tres.",
         "es": "Una suposición sobre un momento del pasado va en condicional: serían las tres."
@@ -1725,6 +1731,9 @@
       "es": "Los vecinos no abren; habrá salido.",
       "wrongIndex": 4,
       "answer": "habrán",
+      "accept": [
+        "han"
+      ],
       "explain": {
         "en": "A guess about the recent past goes in the future perfect: habrán salido.",
         "es": "Una suposición sobre algo recién pasado va en futuro compuesto: habrán salido."
@@ -1741,6 +1750,9 @@
       "es": "Mi abuelo tendrá diez años cuando empezó la guerra.",
       "wrongIndex": 2,
       "answer": "tendría",
+      "accept": [
+        "tenía"
+      ],
       "explain": {
         "en": "A guess about a moment in the past goes in the conditional: tendría diez años.",
         "es": "Una suposición sobre un momento del pasado va en condicional: tendría diez años."
@@ -1757,6 +1769,9 @@
       "es": "¿Dónde habré puesto ellos las llaves?",
       "wrongIndex": 1,
       "answer": "habrán",
+      "accept": [
+        "han"
+      ],
       "explain": {
         "en": "A guess about the recent past goes in the future perfect: ellos habrán puesto.",
         "es": "Una suposición sobre algo recién pasado va en futuro compuesto: ellos habrán puesto."
@@ -1789,6 +1804,9 @@
       "es": "Esta casa valerá un millón.",
       "wrongIndex": 2,
       "answer": "valdrá",
+      "accept": [
+        "vale"
+      ],
       "explain": {
         "en": "A guess about now goes in the simple future: valer → valdrá.",
         "es": "Una suposición sobre ahora va en futuro simple: valer → valdrá."
@@ -1805,6 +1823,9 @@
       "es": "Los ladrones entrarán anoche por la ventana.",
       "wrongIndex": 2,
       "answer": "entrarían",
+      "accept": [
+        "entraron"
+      ],
       "explain": {
         "en": "A guess about a moment in the past goes in the conditional: anoche → entrarían.",
         "es": "Una suposición sobre un momento del pasado va en condicional: anoche → entrarían."
@@ -1821,6 +1842,9 @@
       "es": "Cuando volví, ella ya se habrá acostado.",
       "wrongIndex": 5,
       "answer": "habría",
+      "accept": [
+        "había"
+      ],
       "explain": {
         "en": "A guess about something before another past goes in the conditional perfect: ya se habría acostado.",
         "es": "Una suposición sobre algo anterior a otro pasado va en condicional compuesto: ya se habría acostado."
@@ -1842,6 +1866,9 @@
       "es": "Tu perro ladra mucho; ___ salir.",
       "word": "querer",
       "answer": "querrá",
+      "accept": [
+        "quiere"
+      ],
       "tr": {
         "en": "Your dog is barking a lot; it probably wants to go out.",
         "es": "Tu perro ladra mucho; querrá salir."
@@ -1863,6 +1890,9 @@
       "es": "No oigo nada; no ___ nadie en casa.",
       "word": "haber",
       "answer": "habrá",
+      "accept": [
+        "hay"
+      ],
       "tr": {
         "en": "I can't hear anything; there is probably nobody at home.",
         "es": "No oigo nada; no habrá nadie en casa."
@@ -1884,6 +1914,10 @@
       "es": "El hombre que llamó ayer ___ tu profesor.",
       "word": "ser",
       "answer": "sería",
+      "accept": [
+        "era",
+        "fue"
+      ],
       "tr": {
         "en": "The man who called yesterday was probably your teacher.",
         "es": "El hombre que llamó ayer sería tu profesor."
@@ -1905,6 +1939,10 @@
       "es": "Carlos no vino a clase hoy; se le ___.",
       "word": "olvidar",
       "answer": "habrá olvidado",
+      "accept": [
+        "olvidó",
+        "ha olvidado"
+      ],
       "tr": {
         "en": "Carlos didn't come to class today; he must have forgotten.",
         "es": "Carlos no vino a clase hoy; se le habrá olvidado."
@@ -1926,6 +1964,10 @@
       "es": "El plato está vacío; el gato se lo ___.",
       "word": "comer",
       "answer": "habrá comido",
+      "accept": [
+        "comió",
+        "ha comido"
+      ],
       "tr": {
         "en": "The plate is empty; the cat must have eaten it.",
         "es": "El plato está vacío; el gato se lo habrá comido."
@@ -1947,6 +1989,10 @@
       "es": "La ventana ya está rota; la ___ los niños.",
       "word": "romper",
       "answer": "habrán roto",
+      "accept": [
+        "rompieron",
+        "han roto"
+      ],
       "tr": {
         "en": "The window is already broken; the children must have broken it.",
         "es": "La ventana ya está rota; la habrán roto los niños."
@@ -1968,6 +2014,9 @@
       "es": "Fuera ___ mucho frío, todos llevan abrigo.",
       "word": "hacer",
       "answer": "hará",
+      "accept": [
+        "hace"
+      ],
       "tr": {
         "en": "It must be very cold outside, everyone is wearing a coat.",
         "es": "Fuera hará mucho frío, todos llevan abrigo."
@@ -1989,6 +2038,9 @@
       "es": "Pregúntale a Ana, ella ___ la respuesta.",
       "word": "saber",
       "answer": "sabrá",
+      "accept": [
+        "sabe"
+      ],
       "tr": {
         "en": "Ask Ana, she probably knows the answer.",
         "es": "Pregúntale a Ana, ella sabrá la respuesta."
@@ -2007,12 +2059,16 @@
         "poder",
         "hacer"
       ],
-      "es": "Me dijeron que Luis no ___ venir ayer, y no vino.",
+      "es": "Luis no vino ayer; no ___ salir del trabajo.",
       "word": "poder",
       "answer": "podría",
+      "accept": [
+        "podía",
+        "pudo"
+      ],
       "tr": {
-        "en": "They told me that Luis probably couldn't come yesterday, and he didn't.",
-        "es": "Me dijeron que Luis no podría venir ayer, y no vino."
+        "en": "Luis didn't come yesterday; he probably couldn't get away from work.",
+        "es": "Luis no vino ayer; no podría salir del trabajo."
       },
       "why": {
         "en": "A guess about a moment in the past goes in the conditional: podría.",
@@ -2031,6 +2087,9 @@
       "es": "Esa maleta ___ treinta kilos.",
       "word": "pesar",
       "answer": "pesará",
+      "accept": [
+        "pesa"
+      ],
       "tr": {
         "en": "That suitcase must weigh thirty kilos.",
         "es": "Esa maleta pesará treinta kilos."
@@ -2075,7 +2134,10 @@
         "en": "Someone must have locked the door.",
         "es": "Alguien habrá cerrado la puerta con llave."
       },
-      "es": "Alguien habrá cerrado la puerta con llave."
+      "es": "Alguien habrá cerrado la puerta con llave.",
+      "accept": [
+        "Alguien habrá cerrado con llave la puerta"
+      ]
     },
     {
       "id": "pt-order-04",
@@ -2133,7 +2195,8 @@
       },
       "es": "¿Por qué se reiría tanto ayer?",
       "accept": [
-        "¿Por qué ayer se reiría tanto?"
+        "¿Por qué ayer se reiría tanto?",
+        "¿Por qué se reiría ayer tanto?"
       ]
     },
     {

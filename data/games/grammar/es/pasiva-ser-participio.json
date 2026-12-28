@@ -1537,12 +1537,18 @@
         "eran",
         "aceptadas"
       ],
+      "accept": [
+        [
+          "fueron"
+        ],
+        []
+      ],
       "tr": {
         "en": "At that time women were not accepted at university.",
         "es": "En esa época las mujeres no eran aceptadas en la universidad. (ser; aceptar)"
       },
       "why": {
-        "en": "Ser takes the tense of the active verb: costumbre en el pasado → eran aceptadas.",
+        "en": "Ser takes the tense of the active verb: a habit in the past → eran aceptadas.",
         "es": "Ser lleva el tiempo del verbo activo: costumbre en el pasado → eran aceptadas."
       }
     },
@@ -1674,7 +1680,7 @@
       "wrongIndex": 2,
       "answer": "fue",
       "explain": {
-        "en": "Ser + participle is the action; estar + participle is the result: fue encontrado, es la acción.",
+        "en": "Ser + participle is the action; estar + participle is the result: fue encontrado, it is the action.",
         "es": "Ser + participio es la acción; estar + participio es el resultado: fue encontrado, es la acción."
       },
       "tr": {
@@ -1722,7 +1728,7 @@
       "wrongIndex": 3,
       "answer": "sido",
       "explain": {
-        "en": "Ser + participle is the action; estar + participle is the result: ha sido vendida, es la acción.",
+        "en": "Ser + participle is the action; estar + participle is the result: ha sido vendida, it is the action.",
         "es": "Ser + participio es la acción; estar + participio es el resultado: ha sido vendida, es la acción."
       },
       "tr": {
@@ -1858,7 +1864,7 @@
         "es": "Mi abuela fue operada ayer por la mañana."
       },
       "why": {
-        "en": "Ser + participle is the action; estar + participle is the result: fue operada, es la acción.",
+        "en": "Ser + participle is the action; estar + participle is the result: fue operada, it is the action.",
         "es": "Ser + participio es la acción; estar + participio es el resultado: fue operada, es la acción."
       }
     },
@@ -1879,7 +1885,7 @@
         "es": "Ayer la calle ya estaba cortada cuando llegamos."
       },
       "why": {
-        "en": "Ser + participle is the action; estar + participle is the result: estaba cortada, es el resultado.",
+        "en": "Ser + participle is the action; estar + participle is the result: estaba cortada, it is the result.",
         "es": "Ser + participio es la acción; estar + participio es el resultado: estaba cortada, es el resultado."
       }
     },
@@ -1895,6 +1901,9 @@
       "es": "Los premios ya ___ sido entregados.",
       "word": "haber",
       "answer": "han",
+      "accept": [
+        "habían"
+      ],
       "tr": {
         "en": "The prizes have already been awarded.",
         "es": "Los premios ya han sido entregados."

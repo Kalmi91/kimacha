@@ -1,0 +1,122 @@
+[
+  {"id": "b1-lost-phone", "level": "B1", "title": "The lost phone", "turns": [
+    {"who": "ana", "lines": [["¿Dónde está tu teléfono?", "Where is your phone?"], ["¿Por qué no contestas el teléfono?", "Why don't you answer the phone? / Why aren't you answering the phone?"]]},
+    {"who": "me", "lines": [["Lo perdí.", "I lost it."], ["Lo perdí ayer en el autobús. / Ayer lo perdí en el autobús. / Lo perdí en el autobús ayer.", "I lost it on the bus yesterday. / I lost it yesterday on the bus. / Yesterday I lost it on the bus."]]},
+    {"who": "ana", "lines": [["¡Qué mala suerte!", "What bad luck!"], ["¡Qué mala suerte! ¿Era nuevo?", "What bad luck! Was it new?"]]},
+    {"who": "me", "lines": [["Sí, era nuevo.", "Yes, it was new."], ["Sí, y era muy caro.", "Yes, and it was very expensive."]]},
+    {"who": "ana", "lines": [["¿Llamaste a la policía?", "Did you call the police?"], ["¿Hablaste con el chofer del autobús?", "Did you talk to the bus driver? / Did you speak with the bus driver? / Did you talk to the driver of the bus?"]]},
+    {"who": "me", "lines": [["No, pero voy mañana. / No, pero mañana voy.", "No, but I'm going tomorrow. / No, but I'll go tomorrow."], ["Todavía no, voy a llamar mañana.", "Not yet, I'm going to call tomorrow. / Not yet, I'll call tomorrow."]]},
+    {"who": "ana", "lines": [["Te presto el mío.", "I'll lend you mine. / I can lend you mine."], ["Si quieres, te presto el mío. / Te presto el mío si quieres.", "If you want, I'll lend you mine. / I'll lend you mine if you want. / If you like, I'll lend you mine."]]},
+    {"who": "me", "lines": [["Gracias, eres muy amable.", "Thank you, you're very kind. / Thanks, you're very nice."], ["Gracias, solo necesito hacer una llamada.", "Thank you, I only need to make a call. / Thanks, I just need to make a call. / Thank you, I just need to make one call."]]}
+  ]},
+  {"id": "b1-interview", "level": "B1", "title": "The job interview", "turns": [
+    {"who": "ana", "lines": [["¿Cómo te fue?", "How did it go? / How did it go for you?"], ["¿Cómo te fue en la entrevista?", "How did the interview go? / How did it go in the interview? / How was the interview?"]]},
+    {"who": "me", "lines": [["Me fue bien.", "It went well. / It went well for me."], ["Creo que me fue bien.", "I think it went well. / I think that it went well."]]},
+    {"who": "ana", "lines": [["¿Qué te preguntaron?", "What did they ask you?"], ["¿Qué te preguntó el jefe?", "What did the boss ask you?"]]},
+    {"who": "me", "lines": [["Preguntó por mi experiencia.", "He asked about my experience. / She asked about my experience."], ["Me preguntó por mi último trabajo.", "He asked me about my last job. / She asked me about my last job. / He asked about my last job. / She asked about my last job."]]},
+    {"who": "ana", "lines": [["¿Estabas nervioso?", "Were you nervous?"], ["¿Estabas nervioso antes de entrar?", "Were you nervous before going in? / Were you nervous before you went in? / Were you nervous before entering?"]]},
+    {"who": "me", "lines": [["Un poco.", "A little. / A bit."], ["Al principio sí, después no.", "At first yes, afterwards no. / At first yes, then no. / At first yes, later no."]]},
+    {"who": "ana", "lines": [["¿Y el dinero?", "And the money? / What about the money?"], ["¿Y cuánto pagan al mes?", "And how much do they pay a month? / And how much do they pay per month?"]]},
+    {"who": "me", "lines": [["Pagan bien.", "They pay well. / The pay is good."], ["Pagan mejor que en mi trabajo.", "They pay better than at my job. / They pay better than in my job. / They pay better than my job."]]}
+  ]},
+  {"id": "b1-flat", "level": "B1", "title": "The apartment", "turns": [
+    {"who": "ana", "lines": [["¿Ya encontraste departamento?", "Did you find an apartment yet? / Have you found an apartment yet?"], ["¿Todavía buscas un departamento barato?", "Are you still looking for a cheap apartment? / Are you still looking for a cheap flat?"]]},
+    {"who": "me", "lines": [["Sí, encontré uno.", "Yes, I found one."], ["Encontré uno cerca del centro.", "I found one near downtown. / I found one near the center. / I found one close to downtown."]]},
+    {"who": "ana", "lines": [["¿Cómo es?", "What is it like? / What's it like?"], ["¿Es grande y tiene muchas ventanas?", "Is it big and does it have many windows? / Is it big and does it have a lot of windows? / Is it big and does it have lots of windows?"]]},
+    {"who": "me", "lines": [["Es pequeño pero bonito.", "It's small but pretty. / It's small but nice."], ["Es pequeño, pero tiene un balcón.", "It's small, but it has a balcony."]]},
+    {"who": "ana", "lines": [["¿Cuánto cuesta?", "How much does it cost? / How much is it?"], ["¿Cuánto cuesta la renta?", "How much is the rent? / How much does the rent cost?"]]},
+    {"who": "me", "lines": [["No es caro.", "It isn't expensive. / It's not expensive."], ["La renta cuesta seis mil pesos.", "The rent is six thousand pesos. / The rent costs six thousand pesos. / The rent is 6 thousand pesos. / The rent costs 6 thousand pesos."]]},
+    {"who": "ana", "lines": [["¿Cuándo te mudas?", "When are you moving? / When do you move?"], ["¿Necesitas ayuda con la mudanza?", "Do you need help with the move? / Do you need help with moving?"]]},
+    {"who": "me", "lines": [["Me mudo el sábado. / El sábado me mudo.", "I'm moving on Saturday. / I move on Saturday. / On Saturday I'm moving. / On Saturday I move."], ["Sí, me mudo el próximo sábado.", "Yes, I'm moving next Saturday. / Yes, I move next Saturday."]]}
+  ]},
+  {"id": "b1-wedding", "level": "B1", "title": "My cousin's wedding", "turns": [
+    {"who": "ana", "lines": [["¿Fuiste a la boda?", "Did you go to the wedding?"], ["¿Fuiste a la boda de Pablo?", "Did you go to Pablo's wedding?"]]},
+    {"who": "me", "lines": [["Sí, estuvo muy bonita.", "Yes, it was very nice. / Yes, it was very beautiful. / Yes, it was very pretty."], ["Sí, bailamos toda la noche.", "Yes, we danced all night. / Yes, we danced the whole night."]]},
+    {"who": "ana", "lines": [["¿Había mucha gente?", "Were there many people? / Were there a lot of people? / Were there lots of people?"], ["¿Cuántos invitados había en la fiesta?", "How many guests were there at the party? / How many guests were at the party?"]]},
+    {"who": "me", "lines": [["Había cien personas.", "There were a hundred people. / There were one hundred people. / There were 100 people."], ["Había más de cien invitados.", "There were more than a hundred guests. / There were over a hundred guests. / There were more than one hundred guests. / There were more than 100 guests. / There were over 100 guests."]]},
+    {"who": "ana", "lines": [["¿Y la novia?", "And the bride? / What about the bride?"], ["¿Cómo era el vestido?", "What was the dress like?"]]},
+    {"who": "me", "lines": [["Estaba muy feliz.", "She was very happy."], ["El vestido era largo y blanco.", "The dress was long and white."]]},
+    {"who": "ana", "lines": [["¿Lloró su madre?", "Did her mother cry? / Did his mother cry?"], ["¿Lloró la madre de la novia?", "Did the bride's mother cry? / Did the mother of the bride cry?"]]},
+    {"who": "me", "lines": [["Sí, todos lloramos.", "Yes, we all cried. / Yes, all of us cried."], ["Sí, y yo también lloré.", "Yes, and I cried too. / Yes, and I cried as well. / Yes, and I also cried."]]}
+  ]},
+  {"id": "b1-airport", "level": "B1", "title": "At the airport", "turns": [
+    {"who": "ana", "lines": [["¿Dónde estás?", "Where are you?"], ["¿Ya estás en el aeropuerto?", "Are you at the airport already? / Are you already at the airport?"]]},
+    {"who": "me", "lines": [["Sigo en el aeropuerto.", "I'm still at the airport."], ["Sí, pero el vuelo tiene retraso.", "Yes, but the flight is delayed. / Yes, but the flight has a delay."]]},
+    {"who": "ana", "lines": [["¿Cuánto tiempo?", "How long? / How much time?"], ["¿Cuánto tiempo tienes que esperar?", "How long do you have to wait? / How much time do you have to wait? / How long do you need to wait? / How much time do you need to wait?"]]},
+    {"who": "me", "lines": [["Dos horas más.", "Two more hours. / Two hours more. / 2 more hours. / 2 hours more."], ["Tengo que esperar dos horas más.", "I have to wait two more hours. / I have to wait two hours more. / I have to wait 2 more hours. / I have to wait 2 hours more. / I need to wait two more hours. / I need to wait two hours more. / I need to wait 2 more hours. / I need to wait 2 hours more."]]},
+    {"who": "ana", "lines": [["¡Qué aburrido!", "How boring!"], ["¿Hay una cafetería cerca de ti?", "Is there a café near you? / Is there a coffee shop near you?"]]},
+    {"who": "me", "lines": [["Sí, pero estoy leyendo.", "Yes, but I'm reading."], ["Sí, estoy tomando un café.", "Yes, I'm having a coffee. / Yes, I'm drinking a coffee. / Yes, I'm drinking coffee."]]},
+    {"who": "ana", "lines": [["¿Tienes tu pasaporte?", "Do you have your passport?"], ["¿Tienes tu pasaporte y tus llaves?", "Do you have your passport and your keys? / Do you have your passport and keys?"]]},
+    {"who": "me", "lines": [["Claro, están aquí.", "Of course, they're here. / Sure, they're here."], ["Claro, los tengo en la mano.", "Of course, I have them in my hand. / Sure, I have them in my hand."]]}
+  ]},
+  {"id": "b1-noise", "level": "B1", "title": "The noisy neighbor", "turns": [
+    {"who": "ana", "lines": [["¿No dormiste bien?", "Didn't you sleep well? / Did you not sleep well?"], ["¿No dormiste bien anoche?", "Didn't you sleep well last night? / Did you not sleep well last night?"]]},
+    {"who": "me", "lines": [["No, casi nada.", "No, hardly at all. / No, almost nothing."], ["No, mi vecino hizo mucho ruido.", "No, my neighbor made a lot of noise. / No, my neighbor made lots of noise."]]},
+    {"who": "ana", "lines": [["¿Qué hacía?", "What was he doing? / What was she doing?"], ["¿Qué hacía a esa hora?", "What was he doing at that time? / What was he doing at that hour?"]]},
+    {"who": "me", "lines": [["Tocaba la guitarra.", "He was playing the guitar. / He played the guitar. / He was playing guitar. / She was playing the guitar. / She played the guitar. / She was playing guitar."], ["Cantaba y tocaba la guitarra.", "He was singing and playing the guitar. / He sang and played the guitar. / He was singing and playing guitar. / She was singing and playing the guitar. / She sang and played the guitar. / She was singing and playing guitar."]]},
+    {"who": "ana", "lines": [["¿Hablaste con él?", "Did you talk to him? / Did you speak to him? / Did you talk with him?"], ["¿Por qué no hablas con él?", "Why don't you talk to him? / Why don't you speak to him? / Why don't you talk with him?"]]},
+    {"who": "me", "lines": [["Sí, pero no escucha.", "Yes, but he doesn't listen. / Yes, but he isn't listening."], ["Hablé con él, pero no escucha.", "I talked to him, but he doesn't listen. / I spoke to him, but he doesn't listen. / I talked with him, but he doesn't listen."]]},
+    {"who": "ana", "lines": [["¡Qué maleducado!", "How rude!"], ["Tienes que llamar a la policía.", "You have to call the police. / You need to call the police."]]},
+    {"who": "me", "lines": [["Sí, buena idea.", "Yes, good idea."], ["Buena idea, voy a llamar hoy.", "Good idea, I'm going to call today. / Good idea, I'll call today."]]}
+  ]},
+  {"id": "b1-childhood", "level": "B1", "title": "When we were children", "turns": [
+    {"who": "ana", "lines": [["¿Dónde vivías de niño?", "Where did you live as a child? / Where did you live as a kid?"], ["¿Dónde vivías cuando eras niño?", "Where did you live when you were a child? / Where did you live when you were a kid? / Where did you live when you were a boy?"]]},
+    {"who": "me", "lines": [["Vivía en el campo.", "I lived in the country. / I lived in the countryside. / I used to live in the country."], ["Vivía con mis abuelos.", "I lived with my grandparents. / I used to live with my grandparents."]]},
+    {"who": "ana", "lines": [["¿Tenían animales?", "Did you have animals? / Did you have any animals?"], ["¿Tenían animales en la casa?", "Did you have animals in the house? / Did you have animals at home?"]]},
+    {"who": "me", "lines": [["Sí, muchos.", "Yes, many. / Yes, a lot. / Yes, lots."], ["Teníamos dos vacas y un burro.", "We had two cows and a donkey. / We had 2 cows and a donkey."]]},
+    {"who": "ana", "lines": [["¿A qué jugabas?", "What did you play? / What did you use to play?"], ["¿A qué jugabas con tus amigos?", "What did you play with your friends? / What did you use to play with your friends?"]]},
+    {"who": "me", "lines": [["Jugaba al fútbol. / Jugaba fútbol.", "I played soccer. / I played football. / I used to play soccer."], ["Jugábamos en la calle hasta tarde.", "We played in the street until late. / We used to play in the street until late. / We played on the street until late."]]},
+    {"who": "ana", "lines": [["¿Te gustaba la escuela?", "Did you like school? / Did you like the school?"], ["¿Te gustaba ir a la escuela?", "Did you like going to school? / Did you like to go to school?"]]},
+    {"who": "me", "lines": [["No mucho.", "Not much. / Not very much. / Not a lot."], ["No, prefería jugar en casa.", "No, I preferred to play at home. / No, I preferred playing at home."]]}
+  ]},
+  {"id": "b1-burnt-dinner", "level": "B1", "title": "The burnt dinner", "turns": [
+    {"who": "ana", "lines": [["¿Qué huele así?", "What smells like that?"], ["¿Qué pasa en la cocina?", "What's going on in the kitchen? / What's happening in the kitchen?"]]},
+    {"who": "me", "lines": [["Quemé la cena.", "I burned the dinner. / I burnt the dinner. / I burned dinner."], ["Quemé el pollo en el horno.", "I burned the chicken in the oven. / I burnt the chicken in the oven."]]},
+    {"who": "ana", "lines": [["¡Otra vez!", "Again!"], ["¿Otra vez? ¿Qué pasó?", "Again? What happened?"]]},
+    {"who": "me", "lines": [["Estaba hablando por teléfono. / Estaba al teléfono. / Estaba en el teléfono. / Hablaba por teléfono.", "I was talking on the phone. / I was on the phone. / I was speaking on the phone."], ["Hablaba por teléfono con mi hermana. / Hablaba con mi hermana por teléfono.", "I was talking on the phone with my sister. / I was talking to my sister on the phone. / I was talking with my sister on the phone."]]},
+    {"who": "ana", "lines": [["Tengo mucha hambre.", "I'm very hungry. / I'm really hungry."], ["Tengo hambre, ¿qué comemos ahora?", "I'm hungry, what do we eat now? / I'm hungry, what are we eating now? / I'm hungry, what will we eat now?"]]},
+    {"who": "me", "lines": [["Podemos pedir una pizza.", "We can order a pizza. / We can order pizza."], ["Podemos pedir una pizza por teléfono.", "We can order a pizza by phone. / We can order a pizza over the phone."]]},
+    {"who": "ana", "lines": [["Con mucho queso.", "With a lot of cheese. / With lots of cheese."], ["Bueno, pero con mucho queso.", "OK, but with a lot of cheese. / Well, but with a lot of cheese. / All right, but with lots of cheese. / OK, but with lots of cheese. / Well, but with lots of cheese."]]},
+    {"who": "me", "lines": [["Yo pago.", "I'll pay. / I pay. / I'm paying."], ["Claro, y esta vez pago yo.", "Of course, and this time I'll pay. / Sure, and this time I'll pay. / Of course, and this time I'm paying."]]}
+  ]},
+  {"id": "b1-car", "level": "B1", "title": "The car broke down", "turns": [
+    {"who": "ana", "lines": [["¿Por qué llegas tarde?", "Why are you late? / Why are you arriving late?"], ["¿Por qué llegaste tan tarde hoy?", "Why did you arrive so late today? / Why were you so late today? / Why did you get here so late today?"]]},
+    {"who": "me", "lines": [["Mi carro no funciona.", "My car doesn't work. / My car isn't working. / My car is not working."], ["Mi carro se descompuso esta mañana. / Esta mañana se descompuso mi carro. / Esta mañana mi carro se descompuso. / Se descompuso mi carro esta mañana.", "My car broke down this morning. / This morning my car broke down."]]},
+    {"who": "ana", "lines": [["¿Es el motor?", "Is it the engine? / Is it the motor?"], ["¿Sabes cuál es el problema?", "Do you know what the problem is? / Do you know what's the problem?"]]},
+    {"who": "me", "lines": [["No, es una llanta.", "No, it's a tire."], ["Creo que es la batería.", "I think it's the battery. / I think it is the battery."]]},
+    {"who": "ana", "lines": [["¿Dónde está ahora?", "Where is it now?"], ["¿Ya lo llevaste al taller?", "Did you take it to the garage already? / Did you already take it to the shop? / Did you take it to the repair shop yet? / Did you already take it to the garage?"]]},
+    {"who": "me", "lines": [["Está en la calle.", "It's in the street. / It's on the street."], ["No, todavía está en la calle.", "No, it's still in the street. / No, it's still on the street."]]},
+    {"who": "ana", "lines": [["Conozco un buen taller.", "I know a good garage. / I know a good repair shop. / I know a good workshop."], ["Conozco un taller bueno y barato.", "I know a good, cheap garage. / I know a good and cheap garage. / I know a good and cheap repair shop."]]},
+    {"who": "me", "lines": [["Muchas gracias.", "Thank you very much. / Many thanks. / Thanks a lot."], ["Muchas gracias, ¿me das la dirección?", "Thank you very much, can you give me the address? / Thank you very much, will you give me the address? / Thanks a lot, can you give me the address?"]]}
+  ]},
+  {"id": "b1-return", "level": "B1", "title": "Taking it back", "turns": [
+    {"who": "ana", "lines": [["¿Qué llevas en la bolsa?", "What do you have in the bag? / What are you carrying in the bag?"], ["¿A dónde vas con esa bolsa?", "Where are you going with that bag?"]]},
+    {"who": "me", "lines": [["Unos zapatos.", "Some shoes. / A pair of shoes."], ["Voy a cambiar estos zapatos.", "I'm going to exchange these shoes. / I'm going to change these shoes."]]},
+    {"who": "ana", "lines": [["¿No te gustan?", "Don't you like them? / You don't like them?"], ["¿No te gusta el color?", "Don't you like the color? / You don't like the color?"]]},
+    {"who": "me", "lines": [["Me quedan chicos.", "They're too small for me. / They're small on me. / They're small for me."], ["Sí, pero me quedan muy chicos.", "Yes, but they're very small on me. / Yes, but they're too small for me. / Yes, but they're very small for me."]]},
+    {"who": "ana", "lines": [["¿Tienes el recibo?", "Do you have the receipt?"], ["¿Tienes el recibo de la tienda?", "Do you have the store receipt? / Do you have the receipt from the store?"]]},
+    {"who": "me", "lines": [["No lo encuentro.", "I can't find it. / I don't find it."], ["Creo que lo tiré ayer.", "I think I threw it away yesterday. / I think that I threw it away yesterday."]]},
+    {"who": "ana", "lines": [["Sin recibo es difícil.", "Without a receipt it's difficult. / It's difficult without a receipt. / Without a receipt it's hard."], ["Entonces no te devuelven el dinero.", "Then they won't give you the money back. / Then they won't return your money. / Then they don't give you your money back."]]},
+    {"who": "me", "lines": [["Voy a preguntar.", "I'm going to ask. / I'll ask."], ["No importa, voy a preguntar.", "It doesn't matter, I'm going to ask. / It doesn't matter, I'll ask. / Never mind, I'm going to ask."]]}
+  ]},
+  {"id": "b1-trip-story", "level": "B1", "title": "The trip to the mountains", "turns": [
+    {"who": "ana", "lines": [["¿Qué hiciste el domingo?", "What did you do on Sunday?"], ["¿Qué hiciste el fin de semana?", "What did you do on the weekend? / What did you do over the weekend? / What did you do at the weekend?"]]},
+    {"who": "me", "lines": [["Subí una montaña.", "I climbed a mountain. / I went up a mountain."], ["Subí una montaña con mi hermano.", "I climbed a mountain with my brother. / I went up a mountain with my brother."]]},
+    {"who": "ana", "lines": [["¿Hacía frío?", "Was it cold?"], ["¿Hacía mucho frío en la montaña?", "Was it very cold on the mountain? / Was it very cold in the mountains?"]]},
+    {"who": "me", "lines": [["Sí, y nevaba.", "Yes, and it was snowing. / Yes, and it snowed."], ["Sí, pero el cielo estaba azul.", "Yes, but the sky was blue."]]},
+    {"who": "ana", "lines": [["¿Durmieron ahí?", "Did you sleep there?"], ["¿Durmieron en un hotel?", "Did you sleep in a hotel? / Did you sleep at a hotel?"]]},
+    {"who": "me", "lines": [["Dormimos en una cabaña.", "We slept in a cabin."], ["No, dormimos en una tienda.", "No, we slept in a tent."]]},
+    {"who": "ana", "lines": [["¿Vieron animales?", "Did you see animals? / Did you see any animals?"], ["¿Vieron animales en el bosque?", "Did you see animals in the forest? / Did you see any animals in the forest?"]]},
+    {"who": "me", "lines": [["Sí, un oso.", "Yes, a bear."], ["Vimos un oso, ¡qué miedo!", "We saw a bear, how scary! / We saw a bear, so scary!"]]}
+  ]},
+  {"id": "b1-doctor-advice", "level": "B1", "title": "Back pain", "turns": [
+    {"who": "ana", "lines": [["¿Qué te pasa?", "What's wrong? / What's wrong with you? / What's the matter?"], ["¿Por qué caminas tan despacio?", "Why do you walk so slowly? / Why are you walking so slowly? / Why are you walking so slow?"]]},
+    {"who": "me", "lines": [["Me duele la espalda.", "My back hurts."], ["Me duele la espalda desde ayer. / Desde ayer me duele la espalda.", "My back has hurt since yesterday. / My back hurts since yesterday. / My back has been hurting since yesterday."]]},
+    {"who": "ana", "lines": [["¿Fuiste al médico?", "Did you go to the doctor?"], ["¿Ya fuiste al médico?", "Did you go to the doctor yet? / Did you already go to the doctor? / Have you been to the doctor yet?"]]},
+    {"who": "me", "lines": [["No, no tengo tiempo.", "No, I don't have time. / No, I have no time."], ["No, porque trabajo todo el día.", "No, because I work all day. / No, because I work the whole day."]]},
+    {"who": "ana", "lines": [["La salud es importante.", "Health is important."], ["Tu salud es más importante.", "Your health is more important."]]},
+    {"who": "me", "lines": [["Tienes razón.", "You're right."], ["Tienes razón, voy a pedir cita.", "You're right, I'm going to make an appointment. / You're right, I'll make an appointment."]]},
+    {"who": "ana", "lines": [["¿Haces ejercicio?", "Do you exercise? / Do you do exercise? / Do you work out?"], ["¿Haces ejercicio o yoga?", "Do you exercise or do yoga? / Do you do exercise or yoga? / Do you work out or do yoga?"]]},
+    {"who": "me", "lines": [["No, casi nunca.", "No, almost never. / No, hardly ever."], ["Casi nunca, pero quiero empezar.", "Almost never, but I want to start. / Hardly ever, but I want to start."]]}
+  ]}
+]

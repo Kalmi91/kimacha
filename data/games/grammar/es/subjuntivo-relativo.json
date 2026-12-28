@@ -417,7 +417,7 @@
         "Busco un departamento que tenga balcón.",
         "Quiero una casa que tenga jardín."
       ],
-      "tr": { "en": "I'm looking for an apartment that has a balcony, but I haven't found anything yet.", "es": "Quiero un departamento que tenga balcón, pero todavía no encontré nada." }
+      "tr": { "en": "I want an apartment that has a balcony, but I haven't found anything yet.", "es": "Quiero un departamento que tenga balcón, pero todavía no encontré nada." }
     },
     {
       "id": "sr-02",
@@ -1317,6 +1317,9 @@
         "es": "Hay algo que me gusta en el menú."
       },
       "answer": "No hay nada que me guste en el menú.",
+      "accept": [
+        "No hay nada en el menú que me guste."
+      ],
       "wordIds": [
         "99",
         "88",
@@ -1916,12 +1919,12 @@
         "oír",
         "empezar"
       ],
-      "es": "La música que ___ es de mis vecinos.",
+      "es": "La música que tú ___ es de mis vecinos.",
       "word": "oír",
       "answer": "oyes",
       "tr": {
         "en": "The music you hear is from my neighbours.",
-        "es": "La música que oyes es de mis vecinos."
+        "es": "La música que tú oyes es de mis vecinos."
       },
       "why": {
         "en": "The antecedent exists and is known: indicative (oyes).",

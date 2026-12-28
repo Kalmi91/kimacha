@@ -382,7 +382,7 @@
     },
     {
       "id": "fokozas-c05",
-      "sentence": "Mexikóváros a ___ város.",
+      "sentence": "Mexikóváros a ___ város Mexikóban.",
       "options": ["legnagyobb", "nagyobb", "nagy"],
       "correct": 0,
       "why": {
@@ -400,7 +400,7 @@
         }
       },
       "examples": ["Ez a legnagyobb ház.", "A legnagyobb szoba a konyha."],
-      "tr": { "en": "Mexico City is the biggest city.", "es": "La Ciudad de México es la ciudad más grande." }
+      "tr": { "en": "Mexico City is the biggest city in Mexico.", "es": "La Ciudad de México es la ciudad más grande de México." }
     },
     {
       "id": "fokozas-f05",
@@ -474,6 +474,7 @@
       "verb": "rossz",
       "person": "felsőfok (leg-)",
       "answer": "legrosszabb",
+      "accept": ["a legrosszabb"],
       "table": "fok-regular"
     },
     {
@@ -504,6 +505,7 @@
       "verb": "kedves",
       "person": "felsőfok (leg-)",
       "answer": "legkedvesebb",
+      "accept": ["a legkedvesebb"],
       "table": "fok-regular"
     },
     {
@@ -652,12 +654,13 @@
       "verb": "szép",
       "person": "felsőfok (leg-)",
       "answer": "legszebb",
+      "accept": ["a legszebb"],
       "table": "fok-irregular"
     },
     {
       "id": "fokozas-c12",
       "sentence": "A piac ___ olcsóbb, mint a szupermarket.",
-      "options": ["sokkal", "nagyon", "kicsit"],
+      "options": ["sokkal", "nagyon", "nagy"],
       "correct": 0,
       "why": {
         "en": "Sokkal ('much') strengthens a comparative: sokkal olcsóbb = much cheaper.",
@@ -668,9 +671,9 @@
           "en": "nagyon means 'very' and goes with the plain adjective (nagyon olcsó), never with a comparative.",
           "es": "nagyon significa «muy» y va con el adjetivo simple (nagyon olcsó), nunca con un comparativo."
         },
-        "kicsit": {
-          "en": "kicsit means 'a bit': the sentence would say the market is only a little cheaper.",
-          "es": "kicsit significa «un poco»: la frase diría que el mercado es solo un poco más barato."
+        "nagy": {
+          "en": "nagy means \"big\". Before a comparative you need a word of degree: sokkal.",
+          "es": "nagy significa «grande». Delante de un comparativo hace falta una palabra de grado: sokkal."
         }
       },
       "examples": ["Budapest sokkal nagyobb, mint Szeged.", "Ez még drágább."],
@@ -748,6 +751,7 @@
       "verb": "nagy",
       "person": "felsőfok (leg-)",
       "answer": "legnagyobb",
+      "accept": ["a legnagyobb"],
       "table": "fok-irregular"
     },
     {

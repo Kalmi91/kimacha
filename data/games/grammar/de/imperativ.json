@@ -456,6 +456,7 @@
       "person": "du",
       "q": { "en": "What is the imperative of \"kommen\" when you speak to \"du\"?", "es": "¿Cuál es el imperativo de «kommen» cuando le hablas a «du»?" },
       "answer": "komm",
+      "accept": ["komme"],
       "table": "imperativ-regelmaessig"
     },
     {
@@ -538,6 +539,7 @@
       "person": "du",
       "q": { "en": "What is the imperative of \"aufstehen\" for \"du\"? (with the prefix separated)", "es": "¿Cuál es el imperativo de «aufstehen» para «du»? (con el prefijo separado)" },
       "answer": "steh auf",
+      "accept": ["stehe auf"],
       "table": "imperativ-trennbar"
     },
     {
@@ -983,6 +985,7 @@
       "person": "du",
       "q": { "en": "What is the imperative of \"fahren\" when you speak to \"du\"?", "es": "¿Cuál es el imperativo de «fahren» cuando le hablas a «du»?" },
       "answer": "fahr",
+      "accept": ["fahre"],
       "table": "imperativ-stammwechsel"
     },
     {
@@ -1024,6 +1027,7 @@
       "person": "du",
       "q": { "en": "What is the imperative of \"mitkommen\" for \"du\"? (with the prefix separated)", "es": "¿Cuál es el imperativo de «mitkommen» para «du»? (con el prefijo separado)" },
       "answer": "komm mit",
+      "accept": ["komme mit"],
       "table": "imperativ-trennbar"
     },
     {

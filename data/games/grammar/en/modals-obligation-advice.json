@@ -1199,6 +1199,7 @@
       "answers": [
         "must"
       ],
+      "accept": [["can", "may", "should", "could"]],
       "tr": {
         "en": "You must not park here. It is forbidden.",
         "es": "No debes aparcar aquí. Está prohibido."
@@ -1216,6 +1217,7 @@
       "answers": [
         "has"
       ],
+      "accept": [["needs", "had"]],
       "tr": {
         "en": "She has to get up early on weekdays because her bus leaves at six.",
         "es": "Tiene que levantarse temprano entre semana porque su autobús sale a las seis."
@@ -1250,6 +1252,7 @@
       "answers": [
         "should"
       ],
+      "accept": [["must"]],
       "tr": {
         "en": "You look tired. You should go to bed early.",
         "es": "Pareces cansado. Deberías acostarte temprano."
@@ -1266,6 +1269,7 @@
       "es": "She have to get up early on weekdays.",
       "wrongIndex": 1,
       "answer": "has",
+      "accept": ["had", "needs"],
       "explain": {
         "en": "Have to is an obligation that comes from outside (a schedule, a rule). With he / she / it we say has to: She has to get up early.",
         "es": "Have to es una obligación que viene de fuera (un horario, una regla). Con he / she / it se dice has to: She has to get up early."
@@ -1393,6 +1397,7 @@
       "es": "She ___ to wear a uniform at work.",
       "word": "have",
       "answer": "has",
+      "accept": ["had"],
       "tr": {
         "en": "She has to wear a uniform at work.",
         "es": "Tiene que llevar uniforme en el trabajo."

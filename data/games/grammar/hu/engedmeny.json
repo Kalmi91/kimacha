@@ -646,6 +646,7 @@
       "verb": "ellenére",
       "person": "eső",
       "answer": "az eső ellenére",
+      "accept": ["eső ellenére"],
       "table": "miatt-ellenere"
     },
     {
@@ -686,6 +687,7 @@
       "verb": "miatt",
       "person": "hideg",
       "answer": "a hideg miatt",
+      "accept": ["hideg miatt"],
       "table": "miatt-ellenere"
     },
     {
@@ -726,6 +728,7 @@
       "verb": "ellenére",
       "person": "szél",
       "answer": "a szél ellenére",
+      "accept": ["szél ellenére"],
       "table": "miatt-ellenere"
     },
     {
@@ -897,6 +900,7 @@
       "verb": "miatt",
       "person": "forgalom",
       "answer": "a forgalom miatt",
+      "accept": ["forgalom miatt"],
       "table": "miatt-ellenere"
     },
     {
@@ -1031,6 +1035,7 @@
       "verb": "miatt",
       "person": "baleset",
       "answer": "a baleset miatt",
+      "accept": ["baleset miatt"],
       "table": "miatt-ellenere"
     },
     {
@@ -1071,6 +1076,7 @@
       "verb": "ellenére",
       "person": "forgalom",
       "answer": "a forgalom ellenére",
+      "accept": ["forgalom ellenére"],
       "table": "miatt-ellenere"
     },
     {

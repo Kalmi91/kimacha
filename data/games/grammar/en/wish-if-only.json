@@ -1120,6 +1120,7 @@
       "answers": [
         "had"
       ],
+      "accept": [["could have"]],
       "tr": { "en": "I wish I had more free time.", "es": "Ojalá tuviera más tiempo libre." },
       "why": {
         "en": "After wish, a present situation takes the past simple: I wish I had.",
@@ -1134,6 +1135,7 @@
       "answers": [
         "had accepted"
       ],
+      "accept": [["had received", "had got", "had gotten", "had sent", "had read", "had seen", "had declined", "had refused", "had rejected", "hadn’t accepted"]],
       "tr": { "en": "She wishes she had accepted the invitation last week.", "es": "Ella desearía haber aceptado la invitación la semana pasada." },
       "why": {
         "en": "A regret about the past takes wish + past perfect: had accepted.",
@@ -1148,11 +1150,7 @@
       "answers": [
         "wouldn’t talk"
       ],
-      "accept": [
-        [
-          "would not talk"
-        ]
-      ],
+      "accept": [["would not talk", "didn’t talk", "wouldn’t speak", "wouldn’t complain", "wouldn’t shout", "didn’t speak", "didn’t complain", "didn’t shout"]],
       "tr": { "en": "I wish you wouldn’t talk so much. It is annoying.", "es": "Ojalá no hablaras tanto. Es molesto." },
       "why": {
         "en": "Wish + would + base verb complains about something that annoys us.",
@@ -1167,6 +1165,7 @@
       "answers": [
         "had studied"
       ],
+      "accept": [["had worked", "had tried", "had trained", "had practiced", "had practised"]],
       "tr": { "en": "If only I had studied harder last year.", "es": "Ojalá hubiera estudiado más el año pasado." },
       "why": {
         "en": "If only works like wish: if only + past perfect for a regret about the past.",
@@ -1181,6 +1180,7 @@
       "answers": [
         "could"
       ],
+      "accept": [["knew how to"]],
       "tr": { "en": "I wish I could swim, but I never learned.", "es": "Ojalá supiera nadar, pero nunca aprendí." },
       "why": {
         "en": "Use could after wish for an ability you do not have now: I wish I could swim.",

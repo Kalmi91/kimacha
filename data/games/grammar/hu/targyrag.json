@@ -673,16 +673,16 @@
     {
       "id": "targyrag-c11",
       "sentence": "Anna ___ keres.",
-      "options": ["engem", "téged", "te"],
+      "options": ["én", "téged", "te"],
       "correct": 1,
       "why": {
         "en": "The sentence is about you being looked for: te as an object becomes téged.",
         "es": "La frase trata de que te buscan a ti: te como objeto pasa a téged."
       },
       "wrong": {
-        "engem": {
-          "en": "With engem the sentence would mean 'Anna is looking for me', not for you.",
-          "es": "Con engem la frase significaría «Anna me busca a mí», no a ti."
+        "én": {
+          "en": "én is the subject form 'I'; the one who is looked for needs the object form.",
+          "es": "én es la forma de sujeto «yo»; la persona buscada necesita la forma de objeto."
         },
         "te": {
           "en": "te is the subject form (Te keresel); when you are the one being looked for, you need téged.",
@@ -704,7 +704,7 @@
     {
       "id": "targyrag-c12",
       "sentence": "Látsz ___?",
-      "options": ["én", "minket", "engem"],
+      "options": ["én", "nekem", "engem"],
       "correct": 2,
       "why": {
         "en": "Do you see me? I am the object, so én becomes engem.",
@@ -715,9 +715,9 @@
           "en": "én is the subject form (Én látok); as an object it must be engem.",
           "es": "én es la forma de sujeto (Én látok); como objeto debe ser engem."
         },
-        "minket": {
-          "en": "With minket the question would be 'Do you see us?'.",
-          "es": "Con minket la pregunta sería «¿Nos ves?»."
+        "nekem": {
+          "en": "nekem is 'to me' or 'for me'; the person you see needs the object form.",
+          "es": "nekem es «a mí» o «para mí»; la persona que ves necesita la forma de objeto."
         }
       },
       "examples": ["Hívnak engem.", "Engem keresnek."],
@@ -735,7 +735,7 @@
     {
       "id": "targyrag-c13",
       "sentence": "Várnak ___.",
-      "options": ["minket", "mi", "téged"],
+      "options": ["minket", "mi", "te"],
       "correct": 0,
       "why": {
         "en": "The ones waiting are they; we are the ones waited for, so mi becomes minket.",
@@ -746,9 +746,9 @@
           "en": "mi is the subject form (Mi várunk = we wait); as an object it must be minket.",
           "es": "mi es la forma de sujeto (Mi várunk = nosotros esperamos); como objeto debe ser minket."
         },
-        "téged": {
-          "en": "With téged the sentence would mean 'They are waiting for you'.",
-          "es": "Con téged la frase significaría «Te esperan a ti»."
+        "te": {
+          "en": "te is the subject form 'you'; the ones who are waited for need the object form.",
+          "es": "te es la forma de sujeto «tú»; las personas esperadas necesitan la forma de objeto."
         }
       },
       "examples": ["Hívnak minket.", "Keresnek minket."],

@@ -3,8 +3,13 @@
 // their own words do not fill a round (lib/sentenceGrow.ts).
 
 import type { PcicItem } from '@/data/pcic';
+import type { ResolvedTense } from '@/lib/knownSentence';
 import { GROW_WORDS, type GrowRound, type Vocabulary } from '@/lib/sentenceGrow';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
+
+/** The past tenses are A2 grammar: the B1 sentences use them, and whoever picks B1 is taken to know them, lesson done or not. */
+export const tensesAt = (level: string, lessons: ReadonlySet<ResolvedTense>): ReadonlySet<ResolvedTense> =>
+  level === 'B1' ? new Set<ResolvedTense>([...lessons, 'indefinido', 'imperfecto']) : lessons;
 
 /** The vocabulary for the learner's cards; with the words of the levels `below` when a round of their own words stays short. */
 export function vocabularyWithBelow(

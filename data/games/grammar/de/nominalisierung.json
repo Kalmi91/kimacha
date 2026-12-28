@@ -370,6 +370,7 @@
       "verb": "Nomen",
       "person": "entscheiden",
       "answer": "Entscheidung",
+      "accept": ["die Entscheidung"],
       "table": "nominalisierung-formen"
     },
     {
@@ -450,6 +451,7 @@
       "verb": "Nomen",
       "person": "besuchen",
       "answer": "Besuch",
+      "accept": ["der Besuch"],
       "table": "nominalisierung-formen"
     },
     {
@@ -569,6 +571,7 @@
       "verb": "Nomen",
       "person": "helfen",
       "answer": "Hilfe",
+      "accept": ["die Hilfe"],
       "table": "nominalisierung-formen"
     },
     {
@@ -688,6 +691,7 @@
       "verb": "Nomen",
       "person": "gesund",
       "answer": "Gesundheit",
+      "accept": ["die Gesundheit"],
       "table": "nominalisierung-formen"
     },
     {
@@ -768,6 +772,7 @@
       "verb": "Nomen",
       "person": "möglich",
       "answer": "Möglichkeit",
+      "accept": ["die Möglichkeit"],
       "table": "nominalisierung-formen"
     },
     {
@@ -887,6 +892,7 @@
       "verb": "Nomen",
       "person": "schwierig",
       "answer": "Schwierigkeit",
+      "accept": ["die Schwierigkeit"],
       "table": "nominalisierung-formen"
     },
     {
@@ -927,6 +933,7 @@
       "verb": "Nomen",
       "person": "neu",
       "answer": "Neuigkeit",
+      "accept": ["die Neuigkeit", "Neuheit", "die Neuheit"],
       "table": "nominalisierung-formen"
     },
     {

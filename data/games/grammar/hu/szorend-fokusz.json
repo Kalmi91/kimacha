@@ -528,7 +528,7 @@
     { "id": "szorend-fokusz-f09", "kind": "form", "verb": "leszáll", "person": "én", "answer": "leszállok", "table": "elotag-minta" },
     {
       "id": "szorend-fokusz-c12",
-      "sentence": "Nyolckor ___.",
+      "sentence": "Mikor kelsz fel? Nyolckor ___.",
       "options": ["kelek fel", "felkelek", "fel kelek"],
       "correct": 0,
       "why": {
@@ -546,7 +546,7 @@
         }
       },
       "examples": ["Hatkor kelek fel.", "Nyolckor megyek haza."],
-      "tr": { "en": "I get up at eight.", "es": "Me levanto a las ocho." }
+      "tr": { "en": "When do you get up? I get up at eight.", "es": "¿A qué hora te levantas? Me levanto a las ocho." }
     },
     { "id": "szorend-fokusz-f10", "kind": "form", "verb": "visszajön", "person": "nem + én", "answer": "nem jövök vissza", "table": "elotag-minta" },
     {

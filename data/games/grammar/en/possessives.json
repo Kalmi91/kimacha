@@ -893,6 +893,7 @@
         "your",
         "my"
       ],
+      "accept": [["his", "her", "their", "my", "our"], ["his", "her", "their", "your", "our"]],
       "tr": {
         "en": "Is this your bag? No, it is my bag.",
         "es": "¿Es esta tu bolsa? No, es mi bolsa."
@@ -1050,6 +1051,7 @@
       "es": "Is this ___ bag, Maria?",
       "word": "your",
       "answer": "your",
+      "accept": ["her", "our"],
       "tr": {
         "en": "Is this your bag, Maria?",
         "es": "¿Es este tu bolso, Maria?"
@@ -1113,6 +1115,7 @@
       "es": "We love ___ house.",
       "word": "our",
       "answer": "our",
+      "accept": ["their", "my"],
       "tr": {
         "en": "We love our house.",
         "es": "Queremos nuestra casa."

@@ -1221,7 +1221,8 @@
       },
       "answer": "Lo vi en el metro.",
       "accept": [
-        "Yo lo vi en el metro."
+        "Yo lo vi en el metro.",
+        "Le vi en el metro."
       ],
       "wordIds": [
         "78"
@@ -1463,6 +1464,12 @@
         "lo",
         "le"
       ],
+      "accept": [
+        [
+          "le"
+        ],
+        []
+      ],
       "tr": {
         "en": "I saw Luis yesterday and gave him your letter.",
         "es": "A Luis lo vi ayer y le di tu carta."
@@ -1570,6 +1577,12 @@
       "answers": [
         "lo",
         "le"
+      ],
+      "accept": [
+        [
+          "le"
+        ],
+        []
       ],
       "tr": {
         "en": "His aunt combed the boy's hair and put a white shirt on him.",
@@ -1766,23 +1779,23 @@
       "id": "ll-fix-09",
       "kind": "fix",
       "trial": true,
-      "es": "Al ladrón le detuvieron en la frontera.",
-      "wrongIndex": 2,
-      "answer": "lo",
+      "es": "A esos ladrones les detuvieron en la frontera.",
+      "wrongIndex": 3,
+      "answer": "los",
       "explain": {
-        "en": "It is a direct object, so it takes lo, la, los or las: detener al ladrón → lo.",
-        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: detener al ladrón → lo."
+        "en": "It is a direct object, so it takes lo, la, los or las: detener a esos ladrones → los.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: detener a esos ladrones → los."
       },
       "tr": {
-        "en": "They arrested the thief at the border.",
-        "es": "Al ladrón lo detuvieron en la frontera."
+        "en": "They arrested those thieves at the border.",
+        "es": "A esos ladrones los detuvieron en la frontera."
       }
     },
     {
       "id": "ll-fix-10",
       "kind": "fix",
       "trial": true,
-      "es": "A mis alumnas las enseño a escribir.",
+      "es": "A mis alumnas las enseño español.",
       "wrongIndex": 3,
       "answer": "les",
       "explain": {
@@ -1790,8 +1803,8 @@
         "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: enseñar algo a mis alumnas → les."
       },
       "tr": {
-        "en": "I teach my students to write.",
-        "es": "A mis alumnas les enseño a escribir."
+        "en": "I teach my students Spanish.",
+        "es": "A mis alumnas les enseño español."
       }
     },
     {
@@ -1827,6 +1840,9 @@
       "es": "A mi abuelo ___ operaron del corazón.",
       "word": "lo",
       "answer": "lo",
+      "accept": [
+        "le"
+      ],
       "tr": {
         "en": "My grandfather had a heart operation.",
         "es": "A mi abuelo lo operaron del corazón."
@@ -2015,7 +2031,9 @@
       "es": "A Marta no le gusta el vino.",
       "accept": [
         "No le gusta el vino a Marta",
-        "El vino no le gusta a Marta"
+        "El vino no le gusta a Marta",
+        "A Marta el vino no le gusta",
+        "No le gusta a Marta el vino"
       ]
     },
     {
@@ -2029,7 +2047,8 @@
       "es": "A mis abuelos los veo cada domingo.",
       "accept": [
         "Cada domingo los veo a mis abuelos",
-        "A mis abuelos cada domingo los veo"
+        "A mis abuelos cada domingo los veo",
+        "Cada domingo a mis abuelos los veo"
       ]
     },
     {
@@ -2067,7 +2086,10 @@
         "en": "The noise woke the girl up.",
         "es": "A la niña la despertó el ruido."
       },
-      "es": "A la niña la despertó el ruido."
+      "es": "A la niña la despertó el ruido.",
+      "accept": [
+        "A la niña el ruido la despertó"
+      ]
     },
     {
       "id": "ll-order-06",
@@ -2090,7 +2112,10 @@
         "en": "The dog took the shoes.",
         "es": "Los zapatos se los llevó el perro."
       },
-      "es": "Los zapatos se los llevó el perro."
+      "es": "Los zapatos se los llevó el perro.",
+      "accept": [
+        "Los zapatos el perro se los llevó"
+      ]
     },
     {
       "id": "ll-order-08",
@@ -2115,7 +2140,8 @@
       },
       "es": "Esa película la he visto tres veces.",
       "accept": [
-        "Esa película tres veces la he visto"
+        "Esa película tres veces la he visto",
+        "La he visto tres veces esa película"
       ]
     },
     {

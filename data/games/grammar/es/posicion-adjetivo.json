@@ -1604,7 +1604,7 @@
         "es": "Pobre Luis: ha perdido el trabajo, aunque no es un hombre pobre. (pobre)"
       },
       "why": {
-        "en": "The position changes the meaning: pobre Luis, da pena.",
+        "en": "The position changes the meaning: pobre Luis, you feel sorry for him.",
         "es": "El sitio cambia el significado: pobre Luis, da pena."
       }
     },
@@ -1734,7 +1734,7 @@
       "wrongIndex": 2,
       "answer": "buena",
       "explain": {
-        "en": "Before a masculine singular noun the final -o is dropped: solo en masculino: buen plan, pero buena idea.",
+        "en": "Before a masculine singular noun the final -o is dropped: only in the masculine: buen plan, but buena idea.",
         "es": "Delante de un sustantivo masculino singular se pierde la -o final: solo en masculino: buen plan, pero buena idea."
       },
       "tr": {
@@ -1750,7 +1750,7 @@
       "wrongIndex": 2,
       "answer": "tercera",
       "explain": {
-        "en": "Before a masculine singular noun the final -o is dropped: tercer día, pero tercera vez.",
+        "en": "Before a masculine singular noun the final -o is dropped: tercer día, but tercera vez.",
         "es": "Delante de un sustantivo masculino singular se pierde la -o final: tercer día, pero tercera vez."
       },
       "tr": {
@@ -1855,6 +1855,9 @@
       "es": "Llegas en ___ momento.",
       "word": "malo",
       "answer": "mal",
+      "accept": [
+        "buen"
+      ],
       "tr": {
         "en": "You have come at a bad moment.",
         "es": "Llegas en mal momento."
@@ -1876,6 +1879,10 @@
       "es": "Tu visita fue una ___ sorpresa.",
       "word": "grande",
       "answer": "gran",
+      "accept": [
+        "buena",
+        "mala"
+      ],
       "tr": {
         "en": "Your visit was a great surprise.",
         "es": "Tu visita fue una gran sorpresa."
@@ -1897,6 +1904,9 @@
       "es": "Ella fue mi ___ amor.",
       "word": "primero",
       "answer": "primer",
+      "accept": [
+        "tercer"
+      ],
       "tr": {
         "en": "She was my first love.",
         "es": "Ella fue mi primer amor."
@@ -1918,6 +1928,9 @@
       "es": "Su ___ hijo nació ayer.",
       "word": "tercero",
       "answer": "tercer",
+      "accept": [
+        "primer"
+      ],
       "tr": {
         "en": "Their third child was born yesterday.",
         "es": "Su tercer hijo nació ayer."
@@ -1944,7 +1957,7 @@
         "es": "No veo ninguna solución."
       },
       "why": {
-        "en": "Before a masculine singular noun the final -o is dropped: ningún plan, pero ninguna solución.",
+        "en": "Before a masculine singular noun the final -o is dropped: ningún plan, but ninguna solución.",
         "es": "Delante de un sustantivo masculino singular se pierde la -o final: ningún plan, pero ninguna solución."
       }
     },
@@ -1965,7 +1978,7 @@
         "es": "Prefiero un coche nuevo a un coche viejo."
       },
       "why": {
-        "en": "The position changes the meaning: coche viejo: con muchos años.",
+        "en": "The position changes the meaning: coche viejo: many years old.",
         "es": "El sitio cambia el significado: coche viejo: con muchos años."
       }
     },
@@ -1986,7 +1999,7 @@
         "es": "Hay ciertas cosas que no entiendo."
       },
       "why": {
-        "en": "The position changes the meaning: ciertas cosas: algunas.",
+        "en": "The position changes the meaning: ciertas cosas: some.",
         "es": "El sitio cambia el significado: ciertas cosas: algunas."
       }
     },
@@ -2007,7 +2020,7 @@
         "es": "El gobierno ayuda a las familias pobres."
       },
       "why": {
-        "en": "The position changes the meaning: familias pobres: sin dinero.",
+        "en": "The position changes the meaning: familias pobres: without money.",
         "es": "El sitio cambia el significado: familias pobres: sin dinero."
       }
     },
@@ -2023,6 +2036,9 @@
       "es": "Quiero ___ kilo de tomates.",
       "word": "medio",
       "answer": "medio",
+      "accept": [
+        "otro"
+      ],
       "tr": {
         "en": "I want half a kilo of tomatoes.",
         "es": "Quiero medio kilo de tomates."
@@ -2040,7 +2056,10 @@
         "en": "My new boss is a tall man.",
         "es": "Mi nuevo jefe es un hombre alto."
       },
-      "es": "Mi nuevo jefe es un hombre alto."
+      "es": "Mi nuevo jefe es un hombre alto.",
+      "accept": [
+        "Mi jefe nuevo es un hombre alto"
+      ]
     },
     {
       "id": "pa-order-02",
@@ -2065,7 +2084,8 @@
       },
       "es": "Me gusta mucho el vino blanco.",
       "accept": [
-        "El vino blanco me gusta mucho"
+        "El vino blanco me gusta mucho",
+        "Me gusta el vino blanco mucho"
       ]
     },
     {
@@ -2078,7 +2098,9 @@
       },
       "es": "Tengo malas noticias para ustedes.",
       "accept": [
-        "Para ustedes tengo malas noticias"
+        "Para ustedes tengo malas noticias",
+        "Tengo para ustedes malas noticias",
+        "Tengo noticias malas para ustedes"
       ]
     },
     {
@@ -2109,7 +2131,11 @@
         "en": "She lives in a small Italian village.",
         "es": "Vive en un pequeño pueblo italiano."
       },
-      "es": "Vive en un pequeño pueblo italiano."
+      "es": "Vive en un pequeño pueblo italiano.",
+      "accept": [
+        "Vive en un pueblo italiano pequeño",
+        "Vive en un pueblo pequeño italiano"
+      ]
     },
     {
       "id": "pa-order-08",

@@ -563,8 +563,8 @@
       ],
       "correct": 0,
       "why": {
-        "en": "Coches is masculine plural: nuevos.",
-        "es": "Coches es masculino plural: nuevos."
+        "en": "Carros is masculine plural: nuevos.",
+        "es": "Carros es masculino plural: nuevos."
       },
       "wrong": {
         "nuevo": {
@@ -1353,12 +1353,12 @@
         },
         {
           "text": {
-            "en": "-e or consonant: two forms",
-            "es": "-e o consonante: dos formas"
+            "en": "mixed gender: masculine plural",
+            "es": "género mixto: masculino plural"
           },
           "wrong": {
-            "en": "Although difícil is an -e/consonant-type adjective, here we are asking about its position (it goes after the noun), not its form.",
-            "es": "Aunque difícil es un adjetivo de tipo -e/consonante, aquí preguntamos por su posición (va detrás del sustantivo), no por su forma."
+            "en": "Mixed gender goes with a group of masculine and feminine nouns; here there is one single noun, problema, so this rule does not apply.",
+            "es": "El género mixto es para un grupo de sustantivos masculinos y femeninos; aquí hay un solo sustantivo, problema, así que esta regla no se aplica."
           }
         }
       ],
@@ -1406,7 +1406,7 @@
     {"id": "ac-noun-01", "kind": "noun", "trial": true, "base": "el chico alto", "ask": {"en": "Give the plural, with its article", "es": "Escribe el plural, con su artículo"}, "answer": "los chicos altos", "why": {"en": "Article, noun and adjective all take the plural: el chico alto, los chicos altos.", "es": "El artículo, el sustantivo y el adjetivo pasan al plural: el chico alto, los chicos altos."}},
     {"id": "ac-cloze-01", "kind": "opencloze", "trial": true, "text": "Mi padre es alto y delgado. Mi madre es ___ y delgada. Mis hermanos son ___ y delgados.", "answers": ["alta", "altos"], "tr": {"en": "My father is tall and thin. My mother is tall and thin. My brothers are tall and thin.", "es": "Mi padre es alto y delgado. Mi madre es alta y delgada. Mis hermanos son altos y delgados."}, "why": {"en": "The adjective agrees in gender and number: alta (feminine), altos (masculine plural).", "es": "El adjetivo concuerda en género y número: alta (femenino), altos (masculino plural)."}},
     {"id": "ac-fix-01", "kind": "fix", "trial": true, "es": "Las casas son blancos.", "wrongIndex": 3, "answer": "blancas", "explain": {"en": "Casas is feminine plural, so the adjective is blancas.", "es": "Casas es femenino plural, así que el adjetivo es blancas."}, "tr": {"en": "The houses are white.", "es": "Las casas son blancas."}},
-    {"id": "ac-bank-01", "kind": "bank", "trial": true, "bank": ["alto", "rojo", "pequeño"], "es": "Los coches ___ son nuevos.", "word": "rojo", "answer": "rojos", "accept": ["altos"], "tr": {"en": "The red cars are new.", "es": "Los coches rojos son nuevos."}, "why": {"en": "The adjective agrees with coches: masculine plural, rojos.", "es": "El adjetivo concuerda con coches: masculino plural, rojos."}},
+    {"id": "ac-bank-01", "kind": "bank", "trial": true, "bank": ["alto", "rojo", "pequeño"], "es": "Los coches ___ son nuevos.", "word": "rojo", "answer": "rojos", "accept": ["altos", "pequeños"], "tr": {"en": "The red cars are new.", "es": "Los coches rojos son nuevos."}, "why": {"en": "The adjective agrees with coches: masculine plural, rojos.", "es": "El adjetivo concuerda con coches: masculino plural, rojos."}},
     {
       "id": "ac-tr-01",
       "kind": "transform",
@@ -2107,7 +2107,7 @@
         "es": "Es una gran ciudad."
       },
       "why": {
-        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: delante de cualquier singular, grande → gran.",
+        "en": "Adjectives in -e or in a consonant do not change for gender, only in the plural: before any singular noun, grande → gran.",
         "es": "Los adjetivos en -e o en consonante no cambian con el género, solo en plural: delante de cualquier singular, grande → gran."
       }
     },
@@ -2249,7 +2249,10 @@
         "en": "We have two old cars.",
         "es": "Tenemos dos coches viejos."
       },
-      "es": "Tenemos dos coches viejos."
+      "es": "Tenemos dos coches viejos.",
+      "accept": [
+        "Tenemos dos viejos coches"
+      ]
     },
     {
       "id": "ac-order-08",

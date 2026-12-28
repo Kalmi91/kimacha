@@ -423,7 +423,7 @@
       "sentence": "Ayer, aunque la película ___ larga, nos gustó mucho.",
       "options": [
         "fue",
-        "es",
+        "ser",
         "será"
       ],
       "correct": 0,
@@ -432,9 +432,9 @@
         "es": "La película fue larga: es un hecho pasado que damos, así que va aunque + indicativo: fue."
       },
       "wrong": {
-        "es": {
-          "en": "Es is the present, but the film is already over (nos gustó); correctly: Aunque la película fue larga, nos gustó mucho.",
-          "es": "Es es presente, pero la película ya terminó (nos gustó); correctamente: Aunque la película fue larga, nos gustó mucho."
+        "ser": {
+          "en": "Ser is the infinitive; after aunque a conjugated verb is needed; correctly: Aunque la película fue larga, nos gustó mucho.",
+          "es": "Ser es el infinitivo; después de aunque hace falta un verbo conjugado; lo correcto: Aunque la película fue larga, nos gustó mucho."
         },
         "será": {
           "en": "Será is the future, but the film is already over (nos gustó); correctly: Aunque la película fue larga, nos gustó mucho.",
@@ -744,13 +744,8 @@
       "verb": "forma",
       "person": "Aunque ahora ___ (llover) mucho, salimos igual.",
       "answer": "llueve",
-      "table": "concesivas-forma",
-      "wrong": {
-        "llueva": {
-          "en": "Llueva is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: llueve.",
-          "es": "Llueva es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: llueve."
-        }
-      }
+      "accept": ["llueva"],
+      "table": "concesivas-forma"
     },
     {
       "kind": "form",
@@ -772,13 +767,8 @@
       "verb": "forma",
       "person": "Mira, aunque ya ___ (ser) las once, mi hijo no duerme.",
       "answer": "son",
-      "table": "concesivas-forma",
-      "wrong": {
-        "sean": {
-          "en": "Sean is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: son.",
-          "es": "Sean es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: son."
-        }
-      }
+      "accept": ["sean"],
+      "table": "concesivas-forma"
     },
     {
       "kind": "form",
@@ -910,13 +900,8 @@
       "verb": "forma",
       "person": "Mira, aunque ___ (tener, ella) dos años, ya habla mucho.",
       "answer": "tiene",
-      "table": "concesivas-forma",
-      "wrong": {
-        "tenga": {
-          "en": "Tenga is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: tiene.",
-          "es": "Tenga es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: tiene."
-        }
-      }
+      "accept": ["tenga"],
+      "table": "concesivas-forma"
     },
     {
       "kind": "why",
@@ -1459,14 +1444,14 @@
       "id": "cnc-cloze-01",
       "kind": "opencloze",
       "trial": true,
-      "text": "___ vivimos cerca, a ___ de todo nos vemos poco.",
+      "text": "___ vivimos cerca, nos vemos poco. A ___ de eso, somos buenos amigos.",
       "answers": [
         "Aunque",
         "pesar"
       ],
       "tr": {
-        "en": "Although we live close by, in spite of everything we see little of each other.",
-        "es": "Aunque vivimos cerca, a pesar de todo nos vemos poco."
+        "en": "Although we live close by, we see little of each other. In spite of that, we are good friends.",
+        "es": "Aunque vivimos cerca, nos vemos poco. A pesar de eso, somos buenos amigos."
       },
       "why": {
         "en": "Aunque + indicative: a real fact given as information (aunque vivimos cerca).",
@@ -1500,6 +1485,14 @@
         "más",
         "intente"
       ],
+      "accept": [
+        [
+          "mucho"
+        ],
+        [
+          "intento"
+        ]
+      ],
       "tr": {
         "en": "However hard I try, I can't forget her.",
         "es": "Por más que lo intente, no puedo olvidarla. (intentar, yo)"
@@ -1523,7 +1516,7 @@
         "es": "Aunque ayer llovió, el campo está seco; aunque mañana llueva, iremos. (llover)"
       },
       "why": {
-        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (un hecho: llovió).",
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (a fact: llovió; not certain: llueva).",
         "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (un hecho: llovió)."
       }
     },
@@ -1535,6 +1528,13 @@
       "answers": [
         "estar",
         "quiso"
+      ],
+      "accept": [
+        [],
+        [
+          "quiere",
+          "quería"
+        ]
       ],
       "tr": {
         "en": "In spite of being injured, the player refused to go off.",
@@ -1553,6 +1553,14 @@
       "answers": [
         "creas",
         "digo"
+      ],
+      "accept": [
+        [
+          "crees"
+        ],
+        [
+          "diré"
+        ]
       ],
       "tr": {
         "en": "Even if you don't believe me, I'm telling you the truth.",
@@ -1613,7 +1621,7 @@
         "es": "Aunque sé que es difícil, voy a intentarlo. (saber, yo; intentar)"
       },
       "why": {
-        "en": "Aunque + indicative: a real fact given as information (aunque sé, es un hecho).",
+        "en": "Aunque + indicative: a real fact given as information (aunque sé, it is a fact).",
         "es": "Aunque + indicativo: es un hecho real que se da como información (aunque sé, es un hecho)."
       }
     },
@@ -1625,6 +1633,12 @@
       "answers": [
         "embargo",
         "muy"
+      ],
+      "accept": [
+        [],
+        [
+          "bastante"
+        ]
       ],
       "tr": {
         "en": "He eats a lot and, nevertheless, he is very thin.",
@@ -1671,9 +1685,14 @@
       "id": "cnc-fix-03",
       "kind": "fix",
       "trial": true,
-      "es": "Aunque ayer estuviera enfermo, vino a trabajar.",
+      "es": "Aunque ayer está enfermo, vino a trabajar.",
       "wrongIndex": 2,
       "answer": "estuvo",
+      "accept": [
+        "estaba",
+        "estuviera",
+        "estuviese"
+      ],
       "explain": {
         "en": "Aunque + indicative: a real fact given as information (aunque estuvo enfermo).",
         "es": "Aunque + indicativo: es un hecho real que se da como información (aunque estuvo enfermo)."
@@ -1754,8 +1773,11 @@
       "es": "Aunque soy millonario, seguiría trabajando.",
       "wrongIndex": 1,
       "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
       "explain": {
-        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque fuera, no es real).",
+        "en": "Aunque + subjunctive: we don't know whether it happens, or it doesn't matter (aunque fuera, it is not real).",
         "es": "Aunque + subjuntivo: no se sabe o no importa si pasa (aunque fuera, no es real)."
       },
       "tr": {
@@ -1870,6 +1892,9 @@
       "es": "Aunque lo ___ desde niño, no confío en él.",
       "word": "conocer",
       "answer": "conozco",
+      "accept": [
+        "conozca"
+      ],
       "tr": {
         "en": "Although I have known him since childhood, I don't trust him.",
         "es": "Aunque lo conozco desde niño, no confío en él."
@@ -1933,6 +1958,9 @@
       "es": "A pesar de ___ el partido, los hinchas cantaron.",
       "word": "perder",
       "answer": "perder",
+      "accept": [
+        "haber perdido"
+      ],
       "tr": {
         "en": "In spite of losing the match, the fans sang.",
         "es": "A pesar de perder el partido, los hinchas cantaron."
@@ -1954,6 +1982,9 @@
       "es": "Aunque ya no ___ entradas, iremos a la puerta.",
       "word": "haber",
       "answer": "haya",
+      "accept": [
+        "hay"
+      ],
       "tr": {
         "en": "Even if there are no tickets left, we'll go to the entrance.",
         "es": "Aunque ya no haya entradas, iremos a la puerta."
@@ -1975,12 +2006,15 @@
       "es": "Aunque ahora ___ mucho, tiene un coche viejo.",
       "word": "ganar",
       "answer": "gana",
+      "accept": [
+        "gane"
+      ],
       "tr": {
         "en": "Although he earns a lot now, he has an old car.",
         "es": "Aunque ahora gana mucho, tiene un coche viejo."
       },
       "why": {
-        "en": "Aunque + indicative: a real fact given as information (aunque ahora gana mucho, es un hecho).",
+        "en": "Aunque + indicative: a real fact given as information (aunque ahora gana mucho, it is a fact).",
         "es": "Aunque + indicativo: es un hecho real que se da como información (aunque ahora gana mucho, es un hecho)."
       }
     },
@@ -1996,12 +2030,15 @@
       "es": "___ busco, no encuentro mis lentes.",
       "word": "por más que",
       "answer": "Por más que",
+      "accept": [
+        "Aunque"
+      ],
       "tr": {
         "en": "However much I look, I can't find my glasses.",
         "es": "Por más que busco, no encuentro mis lentes."
       },
       "why": {
-        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: si es un hecho repetido, puede ir en indicativo: por más que busco.",
+        "en": "Por más que and por mucho que take the subjunctive when they look ahead or the result doesn't matter: for a repeated fact the indicative is possible: por más que busco.",
         "es": "Por más que y por mucho que llevan subjuntivo cuando miran al futuro o no importa el resultado: si es un hecho repetido, puede ir en indicativo: por más que busco."
       }
     },

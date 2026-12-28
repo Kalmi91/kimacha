@@ -1097,6 +1097,7 @@
       "es": "I like big ___.",
       "word": "city",
       "answer": "cities",
+      "accept": ["babies"],
       "tr": {
         "en": "I like big cities.",
         "es": "Me gustan las ciudades grandes."
@@ -1118,6 +1119,7 @@
       "es": "I have three ___ in my bag.",
       "word": "book",
       "answer": "books",
+      "accept": ["boxes"],
       "tr": {
         "en": "I have three books in my bag.",
         "es": "Tengo tres libros en mi bolso."
@@ -1139,6 +1141,7 @@
       "es": "Two ___ are in the office.",
       "word": "man",
       "answer": "men",
+      "accept": ["women", "children"],
       "tr": {
         "en": "Two men are in the office.",
         "es": "Dos hombres están en la oficina."
@@ -1181,6 +1184,7 @@
       "es": "The ___ are green.",
       "word": "leaf",
       "answer": "leaves",
+      "accept": ["knives"],
       "tr": {
         "en": "The leaves are green.",
         "es": "Las hojas son verdes."
