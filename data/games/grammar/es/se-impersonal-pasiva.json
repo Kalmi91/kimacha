@@ -1345,7 +1345,8 @@
       },
       "answer": "En este pueblo se vive tranquilo.",
       "accept": [
-        "Se vive tranquilo en este pueblo."
+        "Se vive tranquilo en este pueblo.",
+        "En este pueblo se vive tranquilamente."
       ],
       "wordIds": [
         "48",
@@ -1439,14 +1440,14 @@
       "id": "sip-cloze-04",
       "kind": "opencloze",
       "trial": true,
-      "text": "Aquí no se ___ fumar; se ___ desde ayer. (poder; prohibir)",
+      "text": "Aquí no se ___ fumar; se ___ en todo el edificio. (poder; prohibir)",
       "answers": [
         "puede",
         "prohíbe"
       ],
       "tr": {
-        "en": "You can't smoke here; it has been forbidden since yesterday.",
-        "es": "Aquí no se puede fumar; se prohíbe desde ayer. (poder; prohibir)"
+        "en": "You can't smoke here; it is forbidden in the whole building.",
+        "es": "Aquí no se puede fumar; se prohíbe en todo el edificio. (poder; prohibir)"
       },
       "why": {
         "en": "With no thing to agree with, se + singular means \"people in general\": no se puede fumar.",
@@ -1485,7 +1486,7 @@
         "es": "En la fiesta se bailó mucho y se bebieron cien cervezas. (bailar; beber, ayer)"
       },
       "why": {
-        "en": "The verb agrees with what follows; with no thing it is singular: bailó sin cosa, cien cervezas → bebieron.",
+        "en": "The verb agrees with what follows; with no thing it is singular: bailó without a thing, cien cervezas → bebieron.",
         "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: bailó sin cosa, cien cervezas → bebieron."
       }
     },
@@ -1503,7 +1504,7 @@
         "es": "En este país se celebra la Navidad, pero no se trabaja ese día. (celebrar; trabajar)"
       },
       "why": {
-        "en": "The verb agrees with what follows; with no thing it is singular: la Navidad → celebra, trabaja sin cosa.",
+        "en": "The verb agrees with what follows; with no thing it is singular: la Navidad → celebra, trabaja without a thing.",
         "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: la Navidad → celebra, trabaja sin cosa."
       }
     },
@@ -1535,7 +1536,7 @@
         "escriben"
       ],
       "tr": {
-        "en": "How do you say \"book\" in Spanish and how are these words written?",
+        "en": "How do you say \"libro\" in English and how are these words written?",
         "es": "¿Cómo se dice \"libro\" en inglés y cómo se escriben estas palabras? (decir; escribir)"
       },
       "why": {
@@ -1557,7 +1558,7 @@
         "es": "Con este frío no se sale a la calle y se cierran las ventanas. (salir; cerrar)"
       },
       "why": {
-        "en": "The verb agrees with what follows; with no thing it is singular: sale sin cosa, las ventanas → cierran.",
+        "en": "The verb agrees with what follows; with no thing it is singular: sale without a thing, las ventanas → cierran.",
         "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: sale sin cosa, las ventanas → cierran."
       }
     },
@@ -1838,6 +1839,9 @@
       "es": "En el campo se ___ a los pájaros.",
       "word": "oír",
       "answer": "oye",
+      "accept": [
+        "ve"
+      ],
       "tr": {
         "en": "You can hear the birds in the countryside.",
         "es": "En el campo se oye a los pájaros."
@@ -1859,6 +1863,9 @@
       "es": "Hoy se ___ más que antes.",
       "word": "viajar",
       "answer": "viaja",
+      "accept": [
+        "paga"
+      ],
       "tr": {
         "en": "People travel more today than before.",
         "es": "Hoy se viaja más que antes."
@@ -1922,6 +1929,9 @@
       "es": "Las puertas se ___ solas.",
       "word": "abrir",
       "answer": "abren",
+      "accept": [
+        "cierran"
+      ],
       "tr": {
         "en": "The doors open by themselves.",
         "es": "Las puertas se abren solas."
@@ -1951,7 +1961,8 @@
       },
       "es": "En casa no se habla de política.",
       "accept": [
-        "No se habla de política en casa"
+        "No se habla de política en casa",
+        "No se habla en casa de política"
       ]
     },
     {

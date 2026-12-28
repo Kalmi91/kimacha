@@ -1607,13 +1607,19 @@
         "Lo",
         "el"
       ],
+      "accept": [
+        [],
+        [
+          "un"
+        ]
+      ],
       "tr": {
         "en": "The usual: the train didn't come and the taxi was very expensive.",
         "es": "Lo de siempre: el tren no llegó y el taxi era muy caro."
       },
       "why": {
-        "en": "Lo de + name or time means \"the matter of\": lo de siempre.",
-        "es": "Lo de + nombre o momento es \"el asunto de\": lo de siempre."
+        "en": "Lo de + name or time means \"the matter of\": lo de siempre; with a noun, use el.",
+        "es": "Lo de + nombre o momento es \"el asunto de\": lo de siempre; con un sustantivo va el."
       }
     },
     {
@@ -1848,12 +1854,15 @@
       "es": "Vendieron la fábrica, con ___ muchos perdieron su trabajo.",
       "word": "lo cual",
       "answer": "lo cual",
+      "accept": [
+        "lo que"
+      ],
       "tr": {
         "en": "They sold the factory, as a result of which many lost their jobs.",
         "es": "Vendieron la fábrica, con lo cual muchos perdieron su trabajo."
       },
       "why": {
-        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: después de una preposición, con lo cual.",
+        "en": "Lo cual and lo que, after a comma, refer to the whole sentence before: after a preposition, con lo cual.",
         "es": "Lo cual y lo que, después de una coma, recogen toda la frase anterior: después de una preposición, con lo cual."
       }
     },
@@ -1895,7 +1904,7 @@
         "es": "El mejor de los tres hermanos es Luis."
       },
       "why": {
-        "en": "Lo + masculine singular adjective names an idea, not a thing: una persona no lleva lo: el mejor.",
+        "en": "Lo + masculine singular adjective names an idea, not a thing: a person does not take lo: el mejor.",
         "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: una persona no lleva lo: el mejor."
       }
     },
@@ -1916,7 +1925,7 @@
         "es": "De todas las fotos, la más bonita es esta."
       },
       "why": {
-        "en": "Lo + masculine singular adjective names an idea, not a thing: una foto no lleva lo: la más bonita.",
+        "en": "Lo + masculine singular adjective names an idea, not a thing: a photo does not take lo: la más bonita.",
         "es": "Lo + adjetivo masculino singular nombra una idea, no una cosa: una foto no lleva lo: la más bonita."
       }
     },
@@ -1932,6 +1941,9 @@
       "es": "Me sorprendió lo ___ que eran las habitaciones.",
       "word": "grande",
       "answer": "grandes",
+      "accept": [
+        "raras"
+      ],
       "tr": {
         "en": "I was surprised how big the rooms were.",
         "es": "Me sorprendió lo grandes que eran las habitaciones."
@@ -1950,12 +1962,12 @@
         "tarde",
         "raro"
       ],
-      "es": "No me di cuenta de lo ___ que era.",
+      "es": "No me di cuenta de lo ___ que era y perdí el tren.",
       "word": "tarde",
       "answer": "tarde",
       "tr": {
-        "en": "I didn't realise how late it was.",
-        "es": "No me di cuenta de lo tarde que era."
+        "en": "I didn't realise how late it was and I missed the train.",
+        "es": "No me di cuenta de lo tarde que era y perdí el tren."
       },
       "why": {
         "en": "Lo + adjective or adverb + que adds emphasis, like \"how\"; the adjective agrees: lo tarde que era.",
@@ -2025,7 +2037,10 @@
         "en": "I don't understand what is written here.",
         "es": "No entiendo lo que está escrito aquí."
       },
-      "es": "No entiendo lo que está escrito aquí."
+      "es": "No entiendo lo que está escrito aquí.",
+      "accept": [
+        "No entiendo lo que aquí está escrito"
+      ]
     },
     {
       "id": "lon-order-03",
@@ -2068,7 +2083,10 @@
         "en": "I love how quiet the neighbourhood is.",
         "es": "Me encanta lo tranquilo que es el barrio."
       },
-      "es": "Me encanta lo tranquilo que es el barrio."
+      "es": "Me encanta lo tranquilo que es el barrio.",
+      "accept": [
+        "Lo tranquilo que es el barrio me encanta"
+      ]
     },
     {
       "id": "lon-order-07",
@@ -2080,7 +2098,8 @@
       },
       "es": "Lo del accidente salió en el periódico.",
       "accept": [
-        "En el periódico salió lo del accidente"
+        "En el periódico salió lo del accidente",
+        "Salió en el periódico lo del accidente"
       ]
     },
     {

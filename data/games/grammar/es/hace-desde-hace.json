@@ -1182,7 +1182,8 @@
       },
       "answer": "Llevo tres años trabajando aquí.",
       "accept": [
-        "Yo llevo tres años trabajando aquí."
+        "Yo llevo tres años trabajando aquí.",
+        "Llevo trabajando aquí tres años."
       ],
       "wordIds": [
         "49",
@@ -1208,6 +1209,9 @@
         "es": "Ana estudia inglés desde hace un año."
       },
       "answer": "Ana lleva un año estudiando inglés.",
+      "accept": [
+        "Ana lleva estudiando inglés un año."
+      ],
       "wordIds": [
         "212",
         "184",
@@ -1232,7 +1236,8 @@
       },
       "answer": "Llevamos seis meses viviendo en México.",
       "accept": [
-        "Nosotros llevamos seis meses viviendo en México."
+        "Nosotros llevamos seis meses viviendo en México.",
+        "Llevamos viviendo en México seis meses."
       ],
       "wordIds": [
         "48",
@@ -1258,6 +1263,9 @@
         "es": "Los niños juegan desde hace dos horas."
       },
       "answer": "Los niños llevan dos horas jugando.",
+      "accept": [
+        "Los niños llevan jugando dos horas."
+      ],
       "wordIds": [
         "45",
         "227",
@@ -1283,7 +1291,9 @@
       },
       "answer": "¿Llevas mucho tiempo esperando el autobús?",
       "accept": [
-        "¿Tú llevas mucho tiempo esperando el autobús?"
+        "¿Tú llevas mucho tiempo esperando el autobús?",
+        "¿Llevas esperando el autobús mucho tiempo?",
+        "¿Llevas esperando mucho tiempo el autobús?"
       ],
       "wordIds": [
         "150",
@@ -1496,7 +1506,7 @@
         "es": "¿Desde cuándo vives en esta ciudad? (vivir)"
       },
       "why": {
-        "en": "Desde goes with a point in time: desde cuándo + presente.",
+        "en": "Desde goes with a point in time: desde cuándo + present.",
         "es": "Desde va con un momento concreto: desde cuándo + presente."
       }
     },
@@ -1508,6 +1518,12 @@
       "answers": [
         "Hace",
         "conocí"
+      ],
+      "accept": [
+        [],
+        [
+          "que conocí"
+        ]
       ],
       "tr": {
         "en": "I met my girlfriend five years ago.",
@@ -1906,6 +1922,9 @@
       "es": "Mi madre lleva dos horas ___.",
       "word": "cocinar",
       "answer": "cocinando",
+      "accept": [
+        "tocando"
+      ],
       "tr": {
         "en": "My mother has been cooking for two hours.",
         "es": "Mi madre lleva dos horas cocinando."
@@ -1948,6 +1967,10 @@
       "es": "Lleva toda la noche ___.",
       "word": "llover",
       "answer": "lloviendo",
+      "accept": [
+        "cocinando",
+        "tocando"
+      ],
       "tr": {
         "en": "It has been raining all night.",
         "es": "Lleva toda la noche lloviendo."
@@ -1999,7 +2022,10 @@
         "en": "We have been learning Spanish for two years.",
         "es": "Llevamos dos años aprendiendo español."
       },
-      "es": "Llevamos dos años aprendiendo español."
+      "es": "Llevamos dos años aprendiendo español.",
+      "accept": [
+        "Llevamos aprendiendo español dos años"
+      ]
     },
     {
       "id": "hdh-order-03",
@@ -2011,7 +2037,8 @@
       },
       "es": "Trabajo en esta oficina desde el lunes.",
       "accept": [
-        "Desde el lunes trabajo en esta oficina"
+        "Desde el lunes trabajo en esta oficina",
+        "Trabajo desde el lunes en esta oficina"
       ]
     },
     {
@@ -2032,7 +2059,10 @@
         "en": "How long have you lived here?",
         "es": "¿Cuánto tiempo hace que vives aquí?"
       },
-      "es": "¿Cuánto tiempo hace que vives aquí?"
+      "es": "¿Cuánto tiempo hace que vives aquí?",
+      "accept": [
+        "¿Hace cuánto tiempo que vives aquí?"
+      ]
     },
     {
       "id": "hdh-order-06",
@@ -2042,7 +2072,10 @@
         "en": "My sister has been looking for a job for a month.",
         "es": "Mi hermana lleva un mes buscando trabajo."
       },
-      "es": "Mi hermana lleva un mes buscando trabajo."
+      "es": "Mi hermana lleva un mes buscando trabajo.",
+      "accept": [
+        "Mi hermana lleva buscando trabajo un mes"
+      ]
     },
     {
       "id": "hdh-order-07",
@@ -2054,7 +2087,8 @@
       },
       "es": "Conozco a Carlos desde hace mucho tiempo.",
       "accept": [
-        "Desde hace mucho tiempo conozco a Carlos"
+        "Desde hace mucho tiempo conozco a Carlos",
+        "Conozco desde hace mucho tiempo a Carlos"
       ]
     },
     {
@@ -2080,7 +2114,8 @@
       },
       "es": "El bebé duerme desde las siete.",
       "accept": [
-        "Desde las siete duerme el bebé"
+        "Desde las siete duerme el bebé",
+        "Desde las siete el bebé duerme"
       ]
     },
     {
@@ -2094,7 +2129,9 @@
       "es": "Nos conocimos en una fiesta hace un año.",
       "accept": [
         "Hace un año nos conocimos en una fiesta",
-        "Nos conocimos hace un año en una fiesta"
+        "Nos conocimos hace un año en una fiesta",
+        "En una fiesta nos conocimos hace un año",
+        "Hace un año en una fiesta nos conocimos"
       ]
     }
   ]

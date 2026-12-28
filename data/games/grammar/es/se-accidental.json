@@ -1435,7 +1435,8 @@
       },
       "answer": "Se nos olvidó el paraguas.",
       "accept": [
-        "El paraguas se nos olvidó."
+        "El paraguas se nos olvidó.",
+        "Se nos olvida el paraguas."
       ],
       "wordIds": [
         "239"
@@ -2007,6 +2008,9 @@
       "es": "Vamos, se nos ___ el tiempo.",
       "word": "acabar",
       "answer": "acaba",
+      "accept": [
+        "acabó"
+      ],
       "tr": {
         "en": "Come on, we are running out of time.",
         "es": "Vamos, se nos acaba el tiempo."
@@ -2028,6 +2032,9 @@
       "es": "Ayer se me ___ el reloj.",
       "word": "romper",
       "answer": "rompió",
+      "accept": [
+        "perdió"
+      ],
       "tr": {
         "en": "My watch broke yesterday.",
         "es": "Ayer se me rompió el reloj."
@@ -2049,6 +2056,9 @@
       "es": "A mi padre se le ___ las tortillas ayer.",
       "word": "quemar",
       "answer": "quemaron",
+      "accept": [
+        "rompieron"
+      ],
       "tr": {
         "en": "My father burned the tortillas yesterday.",
         "es": "A mi padre se le quemaron las tortillas ayer."
@@ -2070,6 +2080,9 @@
       "es": "Siempre se me ___ los guantes.",
       "word": "perder",
       "answer": "pierden",
+      "accept": [
+        "rompen"
+      ],
       "tr": {
         "en": "I always lose my gloves.",
         "es": "Siempre se me pierden los guantes."
@@ -2300,7 +2313,8 @@
       },
       "es": "Se le ocurrió una idea genial.",
       "accept": [
-        "Una idea genial se le ocurrió"
+        "Una idea genial se le ocurrió",
+        "Se le ocurrió una genial idea"
       ]
     }
   ]

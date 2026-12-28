@@ -1482,6 +1482,12 @@
         "para",
         "por"
       ],
+      "accept": [
+        [
+          "hacia"
+        ],
+        []
+      ],
       "tr": {
         "en": "Tomorrow I leave for Madrid and go via Barcelona.",
         "es": "Mañana salgo para Madrid y paso por Barcelona."
@@ -1523,7 +1529,7 @@
         "es": "Lo necesito para el lunes, así que mándalo por correo hoy."
       },
       "why": {
-        "en": "Por looks at the cause and para looks at the purpose: plazo → para, medio → por.",
+        "en": "Por looks at the cause and para looks at the purpose: deadline → para, means → por.",
         "es": "Por mira a la causa y para mira al fin: plazo → para, medio → por."
       }
     },
@@ -1541,7 +1547,7 @@
         "es": "Para ser extranjero, habla muy bien; lo felicitaron por eso."
       },
       "why": {
-        "en": "Por looks at the cause and para looks at the purpose: comparación → para, motivo → por.",
+        "en": "Por looks at the cause and para looks at the purpose: comparison → para, reason → por.",
         "es": "Por mira a la causa y para mira al fin: comparación → para, motivo → por."
       }
     },
@@ -1559,7 +1565,7 @@
         "es": "Por la lluvia no salimos; estudiamos para el examen."
       },
       "why": {
-        "en": "Por looks at the cause and para looks at the purpose: causa → por, fin → para.",
+        "en": "Por looks at the cause and para looks at the purpose: cause → por, purpose → para.",
         "es": "Por mira a la causa y para mira al fin: causa → por, fin → para."
       }
     },
@@ -1577,7 +1583,7 @@
         "es": "Para mí, el problema es otro, pero hablo solo por mí."
       },
       "why": {
-        "en": "Por looks at the cause and para looks at the purpose: opinión → para mí, en lugar de → por mí.",
+        "en": "Por looks at the cause and para looks at the purpose: opinion → para mí, instead of me → por mí.",
         "es": "Por mira a la causa y para mira al fin: opinión → para mí, en lugar de → por mí."
       }
     },
@@ -1595,7 +1601,7 @@
         "es": "Cambié mi moto por un coche para llevar a los niños."
       },
       "why": {
-        "en": "Por looks at the cause and para looks at the purpose: cambio → por, fin → para.",
+        "en": "Por looks at the cause and para looks at the purpose: exchange → por, purpose → para.",
         "es": "Por mira a la causa y para mira al fin: cambio → por, fin → para."
       }
     },
@@ -1608,12 +1614,19 @@
         "por",
         "para"
       ],
+      "accept": [
+        [
+          "cada",
+          "a la"
+        ],
+        []
+      ],
       "tr": {
         "en": "We run one hour a week to stay fit.",
         "es": "Corremos una hora por semana para estar en forma."
       },
       "why": {
-        "en": "Por looks at the cause and para looks at the purpose: frecuencia → por, fin → para.",
+        "en": "Por looks at the cause and para looks at the purpose: frequency → por, purpose → para.",
         "es": "Por mira a la causa y para mira al fin: frecuencia → por, fin → para."
       }
     },
@@ -1625,6 +1638,12 @@
       "answers": [
         "Por",
         "para"
+      ],
+      "accept": [
+        [],
+        [
+          "a"
+        ]
       ],
       "tr": {
         "en": "Luckily, there is a train to Madrid at six.",
@@ -1659,7 +1678,7 @@
       "wrongIndex": 3,
       "answer": "para",
       "explain": {
-        "en": "Para marks the purpose, the destination, a deadline or the person who receives: la persona que recibe.",
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: the person who receives.",
         "es": "Para marca el fin, el destino, el plazo o la persona que recibe: la persona que recibe."
       },
       "tr": {
@@ -1691,7 +1710,7 @@
       "wrongIndex": 4,
       "answer": "para",
       "explain": {
-        "en": "Para marks the purpose, the destination, a deadline or the person who receives: el plazo, para el viernes.",
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: the deadline, para el viernes.",
         "es": "Para marca el fin, el destino, el plazo o la persona que recibe: el plazo, para el viernes."
       },
       "tr": {
@@ -1707,7 +1726,7 @@
       "wrongIndex": 3,
       "answer": "por",
       "explain": {
-        "en": "Por marks the cause, the means, an exchange or the way through: el precio, por poco dinero.",
+        "en": "Por marks the cause, the means, an exchange or the way through: the price, por poco dinero.",
         "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: el precio, por poco dinero."
       },
       "tr": {
@@ -1738,6 +1757,9 @@
       "es": "Fuimos al mercado por comprar fruta.",
       "wrongIndex": 3,
       "answer": "para",
+      "accept": [
+        "a"
+      ],
       "explain": {
         "en": "Para marks the purpose, the destination, a deadline or the person who receives: para comprar.",
         "es": "Para marca el fin, el destino, el plazo o la persona que recibe: para comprar."
@@ -1755,7 +1777,7 @@
       "wrongIndex": 1,
       "answer": "por",
       "explain": {
-        "en": "Por marks the cause, the means, an exchange or the way through: el lugar por donde se pasa.",
+        "en": "Por marks the cause, the means, an exchange or the way through: the place you pass through.",
         "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: el lugar por donde se pasa."
       },
       "tr": {
@@ -1787,7 +1809,7 @@
       "wrongIndex": 2,
       "answer": "por",
       "explain": {
-        "en": "Por marks the cause, the means, an exchange or the way through: la causa, por mentir.",
+        "en": "Por marks the cause, the means, an exchange or the way through: the cause, por mentir.",
         "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: la causa, por mentir."
       },
       "tr": {
@@ -1851,7 +1873,7 @@
         "es": "La novela fue escrita por una mujer."
       },
       "why": {
-        "en": "Por marks the cause, the means, an exchange or the way through: quien hace la acción.",
+        "en": "Por marks the cause, the means, an exchange or the way through: the person who does the action.",
         "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: quien hace la acción."
       }
     },
@@ -1871,7 +1893,7 @@
         "es": "Es muy alto para su edad."
       },
       "why": {
-        "en": "Para marks the purpose, the destination, a deadline or the person who receives: la comparación, para su edad.",
+        "en": "Para marks the purpose, the destination, a deadline or the person who receives: the comparison, para su edad.",
         "es": "Para marca el fin, el destino, el plazo o la persona que recibe: la comparación, para su edad."
       }
     },
@@ -1891,7 +1913,7 @@
         "es": "Te cambio mi manzana por tu naranja."
       },
       "why": {
-        "en": "Por marks the cause, the means, an exchange or the way through: el cambio.",
+        "en": "Por marks the cause, the means, an exchange or the way through: the exchange.",
         "es": "Por marca la causa, el medio, el cambio o el lugar por donde se pasa: el cambio."
       }
     },
@@ -2006,7 +2028,10 @@
         "en": "He did it out of love for his family.",
         "es": "Lo hizo por amor a su familia."
       },
-      "es": "Lo hizo por amor a su familia."
+      "es": "Lo hizo por amor a su familia.",
+      "accept": [
+        "Por amor a su familia lo hizo"
+      ]
     },
     {
       "id": "ppa-order-02",
@@ -2080,7 +2105,8 @@
       },
       "es": "Guarda un poco de pan para mañana.",
       "accept": [
-        "Guarda para mañana un poco de pan"
+        "Guarda para mañana un poco de pan",
+        "Para mañana guarda un poco de pan"
       ]
     },
     {
@@ -2093,7 +2119,8 @@
       },
       "es": "Me enteré de la boda por mi prima.",
       "accept": [
-        "Por mi prima me enteré de la boda"
+        "Por mi prima me enteré de la boda",
+        "Me enteré por mi prima de la boda"
       ]
     },
     {

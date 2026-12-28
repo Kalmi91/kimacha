@@ -1331,7 +1331,8 @@
       "answer": "Cuanto más estudio, más aprendo.",
       "accept": [
         "Cuanto más estudio más aprendo.",
-        "Entre más estudio, más aprendo."
+        "Entre más estudio, más aprendo.",
+        "Mientras más estudio, más aprendo."
       ],
       "wordIds": [
         "212",
@@ -1357,7 +1358,8 @@
       "answer": "Cuanto menos duermes, peor rindes.",
       "accept": [
         "Cuanto menos duermes peor rindes.",
-        "Entre menos duermes, peor rindes."
+        "Entre menos duermes, peor rindes.",
+        "Mientras menos duermes, peor rindes."
       ],
       "wordIds": [
         "213",
@@ -1470,6 +1472,12 @@
         "de",
         "lo"
       ],
+      "accept": [
+        [
+          "que"
+        ],
+        []
+      ],
       "tr": {
         "en": "The film is worse than I had been told.",
         "es": "La película es peor de lo que me habían dicho."
@@ -1508,9 +1516,12 @@
       ],
       "accept": [
         [
-          "Entre"
+          "Entre",
+          "Mientras"
         ],
-        []
+        [
+          "más"
+        ]
       ],
       "tr": {
         "en": "The older I am, the less patience I have.",
@@ -1530,6 +1541,12 @@
         "que",
         "de"
       ],
+      "accept": [
+        [],
+        [
+          "que"
+        ]
+      ],
       "tr": {
         "en": "There are only three of us, fewer than the boss expected.",
         "es": "No somos más que tres, menos de los que esperaba el jefe."
@@ -1548,6 +1565,12 @@
         "de",
         "de"
       ],
+      "accept": [
+        [],
+        [
+          "que"
+        ]
+      ],
       "tr": {
         "en": "There are fewer than a hundred inhabitants and more houses than are used.",
         "es": "Hay menos de cien habitantes y más casas de las que se usan."
@@ -1565,6 +1588,14 @@
       "answers": [
         "la",
         "los"
+      ],
+      "accept": [
+        [
+          "lo"
+        ],
+        [
+          "lo"
+        ]
       ],
       "tr": {
         "en": "He has more patience than it seems and is older than he says.",
@@ -1601,6 +1632,12 @@
       "answers": [
         "más",
         "de"
+      ],
+      "accept": [
+        [],
+        [
+          "que"
+        ]
       ],
       "tr": {
         "en": "My sister is taller than me, but younger than you think.",
@@ -1684,6 +1721,10 @@
       "es": "Cuando más corro, mejor me siento.",
       "wrongIndex": 0,
       "answer": "Cuanto",
+      "accept": [
+        "Entre",
+        "Mientras"
+      ],
       "explain": {
         "en": "Cuanto más / cuanto menos…, más / menos…: two things change together (cuanto más corro, mejor).",
         "es": "Cuanto más / cuanto menos…, más / menos…: dos cosas cambian juntas (cuanto más corro, mejor)."
@@ -1713,9 +1754,12 @@
       "id": "cx-fix-06",
       "kind": "fix",
       "trial": true,
-      "es": "Es más inteligente que lo que crees.",
+      "es": "Es más inteligente como lo que crees.",
       "wrongIndex": 3,
       "answer": "de",
+      "accept": [
+        "que"
+      ],
       "explain": {
         "en": "When you compare with a whole idea, use de lo que + verb: de lo que crees.",
         "es": "Si se compara con toda una idea, va de lo que + verbo: de lo que crees."
@@ -1761,7 +1805,7 @@
       "id": "cx-fix-09",
       "kind": "fix",
       "trial": true,
-      "es": "Cuanto menos comes, más pesas.",
+      "es": "Cuanto menos comes, tan pesas.",
       "wrongIndex": 3,
       "answer": "menos",
       "explain": {
