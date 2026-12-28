@@ -1289,6 +1289,12 @@
         "mucho",
         "muy"
       ],
+      "accept": [
+        [],
+        [
+          "más"
+        ]
+      ],
       "tr": {
         "en": "This car is much better, but it is very expensive.",
         "es": "Este coche es mucho mejor, pero es muy caro."
@@ -1746,7 +1752,8 @@
       },
       "es": "Este libro me gusta mucho.",
       "accept": [
-        "Me gusta mucho este libro"
+        "Me gusta mucho este libro",
+        "Me gusta este libro mucho"
       ]
     },
     {

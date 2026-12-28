@@ -1659,6 +1659,12 @@
         "Diciendo",
         "tendrás"
       ],
+      "accept": [
+        [],
+        [
+          "tienes"
+        ]
+      ],
       "tr": {
         "en": "If you tell the truth, you won't have problems.",
         "es": "Diciendo la verdad, no tendrás problemas. (decir; tener, tú)"
@@ -1690,14 +1696,14 @@
       "id": "gpc-cloze-09",
       "kind": "opencloze",
       "trial": true,
-      "text": "Pasa el día ___ o ___ música. (dormir; oír)",
+      "text": "Pasa el día ___ u ___ música. (dormir; oír)",
       "answers": [
         "durmiendo",
         "oyendo"
       ],
       "tr": {
         "en": "He spends the day sleeping or listening to music.",
-        "es": "Pasa el día durmiendo o oyendo música. (dormir; oír)"
+        "es": "Pasa el día durmiendo u oyendo música. (dormir; oír)"
       },
       "why": {
         "en": "The form is irregular: dormir → durmiendo, oír → oyendo.",
@@ -1978,6 +1984,9 @@
       "es": "Pudimos viajar ___ un poco cada mes.",
       "word": "ahorrar",
       "answer": "ahorrando",
+      "accept": [
+        "pagando"
+      ],
       "tr": {
         "en": "We were able to travel by saving a little every month.",
         "es": "Pudimos viajar ahorrando un poco cada mes."
@@ -1999,6 +2008,9 @@
       "es": "No serás feliz ___ todo tu dinero.",
       "word": "gastar",
       "answer": "gastando",
+      "accept": [
+        "ahorrando"
+      ],
       "tr": {
         "en": "You won't be happy spending all your money.",
         "es": "No serás feliz gastando todo tu dinero."
@@ -2080,12 +2092,15 @@
         "esperar",
         "escuchar"
       ],
-      "es": "Me quedé dormido ___.",
+      "es": "Llegaste muy tarde: me quedé dormido ___.",
       "word": "esperar",
       "answer": "esperándote",
+      "accept": [
+        "esperando"
+      ],
       "tr": {
-        "en": "I fell asleep waiting for you.",
-        "es": "Me quedé dormido esperándote."
+        "en": "You arrived very late: I fell asleep waiting for you.",
+        "es": "Llegaste muy tarde: me quedé dormido esperándote."
       },
       "why": {
         "en": "The pronoun is attached after the gerund, and you write the accent: esperando + te → esperándote.",

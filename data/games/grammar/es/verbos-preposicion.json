@@ -1593,6 +1593,12 @@
         "de",
         "a"
       ],
+      "accept": [
+        [],
+        [
+          "en"
+        ]
+      ],
       "tr": {
         "en": "She said goodbye to us and got into a taxi.",
         "es": "Se despidió de nosotros y se subió a un taxi."
@@ -2048,7 +2054,9 @@
       },
       "es": "Mis vecinos hablan siempre de dinero.",
       "accept": [
-        "Mis vecinos siempre hablan de dinero"
+        "Mis vecinos siempre hablan de dinero",
+        "Siempre mis vecinos hablan de dinero",
+        "Mis vecinos hablan de dinero siempre"
       ]
     },
     {
@@ -2102,7 +2110,10 @@
         "en": "We are going to invite your parents to dinner.",
         "es": "Vamos a invitar a tus padres a cenar."
       },
-      "es": "Vamos a invitar a tus padres a cenar."
+      "es": "Vamos a invitar a tus padres a cenar.",
+      "accept": [
+        "Vamos a invitar a cenar a tus padres"
+      ]
     },
     {
       "id": "vp-order-09",
@@ -2114,7 +2125,9 @@
       },
       "es": "Trato de aprender diez palabras cada día.",
       "accept": [
-        "Cada día trato de aprender diez palabras"
+        "Cada día trato de aprender diez palabras",
+        "Trato cada día de aprender diez palabras",
+        "Trato de aprender cada día diez palabras"
       ]
     },
     {

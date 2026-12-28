@@ -1618,7 +1618,10 @@
       "answer": "Yo habría comprado esa casa.",
       "accept": [
         "Habría comprado esa casa.",
-        "Yo hubiera comprado esa casa."
+        "Yo hubiera comprado esa casa.",
+        "Yo hubiese comprado esa casa.",
+        "Hubiera comprado esa casa.",
+        "Hubiese comprado esa casa."
       ],
       "wordIds": [
         "1",
@@ -1644,7 +1647,8 @@
       },
       "answer": "Mis padres nunca habrían dicho eso.",
       "accept": [
-        "Mis padres nunca hubieran dicho eso."
+        "Mis padres nunca hubieran dicho eso.",
+        "Mis padres nunca hubiesen dicho eso."
       ],
       "wordIds": [
         "39",
@@ -1672,7 +1676,10 @@
       "answer": "¿Qué habrías hecho en mi lugar?",
       "accept": [
         "¿Qué hubieras hecho en mi lugar?",
-        "¿Tú qué habrías hecho en mi lugar?"
+        "¿Tú qué habrías hecho en mi lugar?",
+        "¿Qué hubieses hecho en mi lugar?",
+        "¿Tú qué hubieras hecho en mi lugar?",
+        "¿Tú qué hubieses hecho en mi lugar?"
       ],
       "wordIds": [
         "92",
@@ -1697,7 +1704,8 @@
       },
       "answer": "Nos habría gustado verte.",
       "accept": [
-        "Nos hubiera gustado verte."
+        "Nos hubiera gustado verte.",
+        "Nos hubiese gustado verte."
       ],
       "wordIds": [
         "88",
@@ -1721,7 +1729,8 @@
       },
       "answer": "Con más tiempo, habríamos cocinado mejor.",
       "accept": [
-        "Con más tiempo, hubiéramos cocinado mejor."
+        "Con más tiempo, hubiéramos cocinado mejor.",
+        "Con más tiempo, hubiésemos cocinado mejor."
       ],
       "wordIds": [
         "226",
@@ -1778,6 +1787,13 @@
         "habríamos",
         "encontrado"
       ],
+      "accept": [
+        [
+          "hubiéramos",
+          "hubiésemos"
+        ],
+        []
+      ],
       "tr": {
         "en": "Without your help, we would never have found the way.",
         "es": "Sin tu ayuda, nosotros nunca habríamos encontrado el camino. (haber; encontrar)"
@@ -1814,6 +1830,13 @@
         "habrías",
         "dicho"
       ],
+      "accept": [
+        [
+          "hubieras",
+          "hubieses"
+        ],
+        []
+      ],
       "tr": {
         "en": "Would you have told him the truth in my place?",
         "es": "¿Tú le habrías dicho la verdad en mi lugar? (haber; decir)"
@@ -1849,6 +1872,13 @@
       "answers": [
         "habría",
         "invitó"
+      ],
+      "accept": [
+        [
+          "hubiera",
+          "hubiese"
+        ],
+        []
       ],
       "tr": {
         "en": "I would have gone, but nobody invited me.",
@@ -1887,7 +1917,10 @@
         "hubieran"
       ],
       "accept": [
-        [],
+        [
+          "hubieran",
+          "hubiesen"
+        ],
         [
           "hubiesen"
         ]
@@ -1942,6 +1975,10 @@
       "es": "Nosotros habrían hecho lo mismo.",
       "wrongIndex": 1,
       "answer": "habríamos",
+      "accept": [
+        "hubiéramos",
+        "hubiésemos"
+      ],
       "explain": {
         "en": "The form of haber changes with the person, the participle does not: nosotros habríamos.",
         "es": "La forma de haber cambia con la persona, el participio no: nosotros habríamos."
@@ -1959,7 +1996,7 @@
       "wrongIndex": 3,
       "answer": "terminado",
       "explain": {
-        "en": "The form of haber changes with the person, the participle does not: habrán terminado, el participio no cambia.",
+        "en": "The form of haber changes with the person, the participle does not: habrán terminado, the participle stays the same.",
         "es": "La forma de haber cambia con la persona, el participio no: habrán terminado, el participio no cambia."
       },
       "tr": {
@@ -1974,6 +2011,10 @@
       "es": "Yo en tu lugar no había dicho nada.",
       "wrongIndex": 5,
       "answer": "habría",
+      "accept": [
+        "hubiera",
+        "hubiese"
+      ],
       "explain": {
         "en": "The conditional perfect tells what did not happen but was possible: yo en tu lugar no habría dicho.",
         "es": "El condicional compuesto cuenta lo que no pasó, pero era posible: yo en tu lugar no habría dicho."
@@ -1991,7 +2032,7 @@
       "wrongIndex": 5,
       "answer": "ido",
       "explain": {
-        "en": "The form of haber changes with the person, the participle does not: me habré ido, el participio no cambia.",
+        "en": "The form of haber changes with the person, the participle does not: me habré ido, the participle stays the same.",
         "es": "La forma de haber cambia con la persona, el participio no: me habré ido, el participio no cambia."
       },
       "tr": {
@@ -2051,7 +2092,7 @@
       "id": "fcp-fix-09",
       "kind": "fix",
       "trial": true,
-      "es": "Dentro de un año habremos vuelto los turistas.",
+      "es": "Dentro de un año habrá vuelto los turistas.",
       "wrongIndex": 4,
       "answer": "habrán",
       "explain": {
@@ -2088,12 +2129,12 @@
         "crecer",
         "gastar"
       ],
-      "es": "En cinco años tus hijos ___ mucho.",
+      "es": "Dentro de cinco años, cuando vuelvas, tus hijos ya ___ mucho.",
       "word": "crecer",
       "answer": "habrán crecido",
       "tr": {
-        "en": "In five years your children will have grown a lot.",
-        "es": "En cinco años tus hijos habrán crecido mucho."
+        "en": "In five years, when you come back, your children will already have grown a lot.",
+        "es": "Dentro de cinco años, cuando vuelvas, tus hijos ya habrán crecido mucho."
       },
       "why": {
         "en": "The future perfect tells what will already be finished before a future moment: habrán crecido.",
@@ -2109,12 +2150,12 @@
         "crecer",
         "gastar"
       ],
-      "es": "Al final del viaje nosotros ___ todo el dinero.",
+      "es": "Cuando termine el viaje, nosotros ya ___ todo el dinero.",
       "word": "gastar",
       "answer": "habremos gastado",
       "tr": {
-        "en": "By the end of the trip we will have spent all the money.",
-        "es": "Al final del viaje nosotros habremos gastado todo el dinero."
+        "en": "When the trip ends, we will already have spent all the money.",
+        "es": "Cuando termine el viaje, nosotros ya habremos gastado todo el dinero."
       },
       "why": {
         "en": "The future perfect tells what will already be finished before a future moment: habremos gastado.",
@@ -2133,6 +2174,10 @@
       "es": "Con mejores lentes, tú ___ el cartel.",
       "word": "ver",
       "answer": "habrías visto",
+      "accept": [
+        "hubieras visto",
+        "hubieses visto"
+      ],
       "tr": {
         "en": "With better glasses, you would have seen the sign.",
         "es": "Con mejores lentes, tú habrías visto el cartel."
@@ -2151,12 +2196,16 @@
         "casarse",
         "elegir"
       ],
-      "es": "Sin el médico, el perro ___.",
+      "es": "Sin el médico, el perro ___ anoche.",
       "word": "morir",
       "answer": "habría muerto",
+      "accept": [
+        "hubiera muerto",
+        "hubiese muerto"
+      ],
       "tr": {
-        "en": "Without the doctor, the dog would have died.",
-        "es": "Sin el médico, el perro habría muerto."
+        "en": "Without the doctor, the dog would have died last night.",
+        "es": "Sin el médico, el perro habría muerto anoche."
       },
       "why": {
         "en": "The participle is irregular: morir → muerto.",
@@ -2193,12 +2242,16 @@
         "casarse",
         "elegir"
       ],
-      "es": "Yo ___ el azul, no el verde.",
+      "es": "Yo, en tu lugar, ___ el azul, no el verde que compraste.",
       "word": "elegir",
       "answer": "habría elegido",
+      "accept": [
+        "hubiera elegido",
+        "hubiese elegido"
+      ],
       "tr": {
-        "en": "I would have chosen the blue one, not the green one.",
-        "es": "Yo habría elegido el azul, no el verde."
+        "en": "In your place, I would have chosen the blue one, not the green one you bought.",
+        "es": "Yo, en tu lugar, habría elegido el azul, no el verde que compraste."
       },
       "why": {
         "en": "The conditional perfect tells what did not happen but was possible: habría elegido.",
@@ -2264,7 +2317,7 @@
         "es": "Cuando nos vimos, ella ya había comido."
       },
       "why": {
-        "en": "The form of haber changes with the person, the participle does not: un hecho real anterior va con había: había comido.",
+        "en": "The form of haber changes with the person, the participle does not: an earlier real fact takes había: había comido.",
         "es": "La forma de haber cambia con la persona, el participio no: un hecho real anterior va con había: había comido."
       }
     },
@@ -2310,7 +2363,8 @@
       "es": "El domingo ya habremos llegado a casa.",
       "accept": [
         "Ya habremos llegado a casa el domingo",
-        "El domingo habremos llegado ya a casa"
+        "El domingo habremos llegado ya a casa",
+        "El domingo habremos llegado a casa ya"
       ]
     },
     {
@@ -2386,7 +2440,11 @@
         "en": "The children will already have gone to bed.",
         "es": "Los niños ya se habrán acostado."
       },
-      "es": "Los niños ya se habrán acostado."
+      "es": "Los niños ya se habrán acostado.",
+      "accept": [
+        "Los niños se habrán acostado ya",
+        "Ya se habrán acostado los niños"
+      ]
     },
     {
       "id": "fcp-order-09",

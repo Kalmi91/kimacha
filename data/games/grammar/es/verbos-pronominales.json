@@ -1929,6 +1929,9 @@
       "es": "Yo todavía ___ de mi primera casa.",
       "word": "acordarse",
       "answer": "me acuerdo",
+      "accept": [
+        "me quejo"
+      ],
       "tr": {
         "en": "I still remember my first house.",
         "es": "Yo todavía me acuerdo de mi primera casa."
@@ -1950,6 +1953,9 @@
       "es": "Tú nunca ___ de la comida.",
       "word": "quejarse",
       "answer": "te quejas",
+      "accept": [
+        "te acuerdas"
+      ],
       "tr": {
         "en": "You never complain about the food.",
         "es": "Tú nunca te quejas de la comida."
@@ -2013,6 +2019,9 @@
       "es": "De repente yo ___ de la verdad.",
       "word": "darse cuenta",
       "answer": "me di cuenta",
+      "accept": [
+        "me doy cuenta"
+      ],
       "tr": {
         "en": "Suddenly I realised the truth.",
         "es": "De repente yo me di cuenta de la verdad."
@@ -2055,6 +2064,9 @@
       "es": "Tú y yo ___ un poco.",
       "word": "parecerse",
       "answer": "nos parecemos",
+      "accept": [
+        "nos quejamos"
+      ],
       "tr": {
         "en": "You and I look a little alike.",
         "es": "Tú y yo nos parecemos un poco."
@@ -2076,6 +2088,9 @@
       "es": "Mis hijos ___ de la escuela.",
       "word": "quejarse",
       "answer": "se quejan",
+      "accept": [
+        "se acuerdan"
+      ],
       "tr": {
         "en": "My children complain about school.",
         "es": "Mis hijos se quejan de la escuela."
@@ -2097,6 +2112,9 @@
       "es": "¿Ustedes ___ de mi hermano?",
       "word": "acordarse",
       "answer": "se acuerdan",
+      "accept": [
+        "se quejan"
+      ],
       "tr": {
         "en": "Do you remember my brother?",
         "es": "¿Ustedes se acuerdan de mi hermano?"
@@ -2145,7 +2163,10 @@
         "en": "Your sister looks a lot like you.",
         "es": "Tu hermana se parece mucho a ti."
       },
-      "es": "Tu hermana se parece mucho a ti."
+      "es": "Tu hermana se parece mucho a ti.",
+      "accept": [
+        "Tu hermana se parece a ti mucho"
+      ]
     },
     {
       "id": "pv-order-03",
@@ -2187,7 +2208,8 @@
       },
       "es": "¿Por qué te quejas tanto hoy?",
       "accept": [
-        "¿Por qué hoy te quejas tanto?"
+        "¿Por qué hoy te quejas tanto?",
+        "¿Por qué te quejas hoy tanto?"
       ]
     },
     {

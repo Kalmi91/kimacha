@@ -1628,9 +1628,9 @@
       "id": "oc-cloze-09",
       "kind": "opencloze",
       "trial": true,
-      "text": "La carta llegó ___, de modo ___ no pude ir a la boda.",
+      "text": "La carta llegó tarde, ___ modo ___ no pude ir a la boda.",
       "answers": [
-        "tarde",
+        "de",
         "que"
       ],
       "tr": {
@@ -1650,6 +1650,13 @@
       "answers": [
         "tanto",
         "duelen"
+      ],
+      "accept": [
+        [],
+        [
+          "dolieron",
+          "dolían"
+        ]
       ],
       "tr": {
         "en": "We danced so much that our feet hurt.",
@@ -2058,7 +2065,10 @@
         "en": "I'm working tomorrow, so I'm going to bed now.",
         "es": "Mañana trabajo, por eso me acuesto ya."
       },
-      "es": "Mañana trabajo, por eso me acuesto ya."
+      "es": "Mañana trabajo, por eso me acuesto ya.",
+      "accept": [
+        "Mañana trabajo, por eso ya me acuesto"
+      ]
     },
     {
       "id": "oc-order-04",

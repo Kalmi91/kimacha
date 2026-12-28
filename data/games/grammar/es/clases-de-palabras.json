@@ -1330,7 +1330,7 @@
         "es": "Mi perro es grande y come mucho. (grande; mucho)"
       },
       "why": {
-        "en": "There are words of different classes here: grande describe al perro, mucho dice cuánto come.",
+        "en": "There are words of different classes here: grande describes the dog, mucho says how much it eats.",
         "es": "Aquí hay palabras de clases distintas: grande describe al perro, mucho dice cuánto come."
       }
     },
@@ -1348,7 +1348,7 @@
         "es": "Ana es una chica alta y canta muy bien. (alto; bien)"
       },
       "why": {
-        "en": "There are words of different classes here: alta es adjetivo, bien es adverbio.",
+        "en": "There are words of different classes here: alta is an adjective, bien is an adverb.",
         "es": "Aquí hay palabras de clases distintas: alta es adjetivo, bien es adverbio."
       }
     },
@@ -1384,7 +1384,7 @@
         "es": "La casa es vieja, pero las mesas son nuevas. (casa; mesa)"
       },
       "why": {
-        "en": "There are words of different classes here: casa y mesas son sustantivos, vieja y nuevas son adjetivos.",
+        "en": "There are words of different classes here: casa and mesas are nouns, vieja and nuevas are adjectives.",
         "es": "Aquí hay palabras de clases distintas: casa y mesas son sustantivos, vieja y nuevas son adjetivos."
       }
     },
@@ -1402,7 +1402,7 @@
         "es": "El agua está fría y el café está caliente. (frío; caliente)"
       },
       "why": {
-        "en": "There are words of different classes here: fría y caliente son adjetivos.",
+        "en": "There are words of different classes here: fría and caliente are adjectives.",
         "es": "Aquí hay palabras de clases distintas: fría y caliente son adjetivos."
       }
     },
@@ -1420,7 +1420,7 @@
         "es": "Vivo en una ciudad grande con mi hermana."
       },
       "why": {
-        "en": "There are words of different classes here: en y con son preposiciones.",
+        "en": "There are words of different classes here: en and con are prepositions.",
         "es": "Aquí hay palabras de clases distintas: en y con son preposiciones."
       }
     },
@@ -1438,7 +1438,7 @@
         "es": "Mi padre trabaja en un hospital y nosotros estudiamos. (trabajar; estudiar)"
       },
       "why": {
-        "en": "There are words of different classes here: trabaja y estudiamos son verbos.",
+        "en": "There are words of different classes here: trabaja and estudiamos are verbs.",
         "es": "Aquí hay palabras de clases distintas: trabaja y estudiamos son verbos."
       }
     },
@@ -1456,7 +1456,7 @@
         "es": "Quiero comer, pero no tengo pan. Voy a la tienda y compro pan."
       },
       "why": {
-        "en": "There are words of different classes here: pero y y son conjunciones.",
+        "en": "There are words of different classes here: pero and y are conjunctions.",
         "es": "Aquí hay palabras de clases distintas: pero y y son conjunciones."
       }
     },
@@ -1474,7 +1474,7 @@
         "es": "Mis zapatos son nuevos y mi camisa es vieja. (nuevo; viejo)"
       },
       "why": {
-        "en": "There are words of different classes here: nuevos va con zapatos, vieja va con camisa.",
+        "en": "There are words of different classes here: nuevos goes with zapatos, vieja goes with camisa.",
         "es": "Aquí hay palabras de clases distintas: nuevos va con zapatos, vieja va con camisa."
       }
     },
@@ -1482,17 +1482,25 @@
       "id": "cp-cloze-10",
       "kind": "opencloze",
       "trial": true,
-      "text": "___ trabajo mucho y ___ no trabajo.",
+      "text": "___ trabajo mucho y ___ no trabajo. (hoy; mañana)",
       "answers": [
         "Hoy",
         "mañana"
       ],
+      "accept": [
+        [
+          "Mañana"
+        ],
+        [
+          "hoy"
+        ]
+      ],
       "tr": {
         "en": "Today I work a lot and tomorrow I don't work.",
-        "es": "Hoy trabajo mucho y mañana no trabajo."
+        "es": "Hoy trabajo mucho y mañana no trabajo. (hoy; mañana)"
       },
       "why": {
-        "en": "There are words of different classes here: hoy y mañana son adverbios de tiempo.",
+        "en": "There are words of different classes here: hoy and mañana are adverbs of time.",
         "es": "Aquí hay palabras de clases distintas: hoy y mañana son adverbios de tiempo."
       }
     },
@@ -1896,7 +1904,8 @@
       },
       "es": "Tengo dos libros nuevos en la mesa.",
       "accept": [
-        "En la mesa tengo dos libros nuevos"
+        "En la mesa tengo dos libros nuevos",
+        "Tengo dos nuevos libros en la mesa"
       ]
     },
     {
@@ -1940,7 +1949,10 @@
         "en": "We live in an old house.",
         "es": "Vivimos en una casa vieja."
       },
-      "es": "Vivimos en una casa vieja."
+      "es": "Vivimos en una casa vieja.",
+      "accept": [
+        "Vivimos en una vieja casa"
+      ]
     },
     {
       "id": "cp-order-08",
@@ -1973,7 +1985,10 @@
         "en": "Where is the new school?",
         "es": "¿Dónde está la escuela nueva?"
       },
-      "es": "¿Dónde está la escuela nueva?"
+      "es": "¿Dónde está la escuela nueva?",
+      "accept": [
+        "¿Dónde está la nueva escuela?"
+      ]
     }
   ]
 }
