@@ -61,6 +61,9 @@ describe('UsageToast position', () => {
     expect(slotStyle().height).toBe(0);
     const boxStyle = () => StyleSheet.flatten(screen.getByTestId('usage-toast-content', { includeHiddenElements: true }).props.style);
     expect(boxStyle().opacity).toBe(0);
+    // measured without the closed slot's height: in the flow Android gave the text a height of 0, an empty strip on the phone
+    expect(boxStyle()).toMatchObject({ position: 'absolute', top: 0 });
+    expect(boxStyle().bottom).toBeUndefined();
     const slides = jest.spyOn(Animated, 'timing');
     fireEvent(screen.getByTestId('usage-toast', { includeHiddenElements: true }), 'layout', { nativeEvent: { layout: { width: 160, height: 42 } } });
     // the whole slot at once: a height that changes in every frame lays out the whole screen each time (stuttered on a phone's long lessons)
@@ -108,7 +111,7 @@ describe('UsageToast position', () => {
       const style = StyleSheet.flatten(screen.getByTestId('usage-toast-header', hidden).props.style);
       expect(style.top).toBe(43); // 30 + (64 - 30) / 2, less the 4 px above the box
       expect(style.transform).toEqual([{ translateX: -15 }]); // 80 + 200 / 2, from the window's middle (195)
-      expect(style.height).toBeUndefined();
+      expect(style.height).toBe(38);
       expect(style.zIndex).toBe(1);
       expect(style.elevation).toBeUndefined(); // its shadow would show as a grey bar on Android
       screen.rerender(wrap(<UsageToast route="(tabs)/sentences" />));

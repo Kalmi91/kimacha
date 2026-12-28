@@ -40,7 +40,7 @@ const SLIDE = 12; // how far above its place the box starts
 const NATIVE = Platform.OS !== 'web';
 
 // Where the toast stands: null until its box is measured, then the height of the slot, or the box's place in the header of `route`.
-type Place = null | number | { route: string; shiftX: number; top: number };
+type Place = null | number | { route: string; shiftX: number; top: number; height: number };
 
 // `hidden` (during onboarding) draws nothing, so it does not cover the title.
 // `route`: the current route's segments; only the tabs have a header with a gap in it.
@@ -157,7 +157,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
     measureHeaderGap(origin.current, (gap) => {
       if (gap && width + 2 * GAP_MARGIN <= gap.width) {
         // the box is centred in the window, so it is shifted from there to the middle of the gap
-        setPlace({ route, shiftX: gap.x + gap.width / 2 - windowWidth / 2, top: gap.y + (gap.height - height) / 2 - SLOT_PADDING });
+        setPlace({ route, shiftX: gap.x + gap.width / 2 - windowWidth / 2, top: gap.y + (gap.height - height) / 2 - SLOT_PADDING, height: height + 2 * SLOT_PADDING });
       } else {
         openSlot();
       }
@@ -174,7 +174,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
     <View
       pointerEvents="none"
       testID={inHeader ? 'usage-toast-header' : 'usage-toast-slot'}
-      style={inHeader ? [styles.inHeader, { top: place.top, transform: [{ translateX: place.shiftX }] }] : [styles.slot, windowWidth >= PHONE_MAX && styles.wideSlot, { height: place ?? 0, backgroundColor: g.bg }]}
+      style={inHeader ? [styles.inHeader, { top: place.top, height: place.height, transform: [{ translateX: place.shiftX }] }] : [styles.slot, windowWidth >= PHONE_MAX && styles.wideSlot, { height: place ?? 0, backgroundColor: g.bg }]}
     >
       <Animated.View testID="usage-toast-content" style={[styles.content, { opacity: open, transform: [{ translateY: slide }] }]}>
         {g.brutal ? (
@@ -205,10 +205,12 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
 }
 
 const styles = StyleSheet.create({
-  slot: { overflow: 'hidden', justifyContent: 'flex-end', zIndex: 1 },
+  slot: { overflow: 'hidden', zIndex: 1 },
   // On a laptop the feedback button stands in the window's corner, beside the message, not under it.
   wideSlot: { zIndex: 0 },
-  content: { flexShrink: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
+  // Out of the flow and held by its top alone. In the flow the closed slot (height 0) is the most its text may take, Android then measures
+  // the text 0 high, and the message was a thin empty strip on the phone (4.3.6). Browsers do not limit it.
+  content: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', paddingVertical: SLOT_PADDING },
   origin: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
   // over the navigator, which is drawn after it. No elevation: Android draws its shadow as a grey bar across the header while the view fades.
   // Same zIndex as the slot it is measured in: a zIndex that changes while the toast is up re-sorts the native siblings, Android
