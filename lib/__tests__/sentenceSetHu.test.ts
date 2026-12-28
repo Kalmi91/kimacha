@@ -134,6 +134,11 @@ describe('the answers', () => {
     [older, 'a húgom alszik', false],
     [wish, 'két almát szeretnék', true],
     [wish, 'három almát szeretnék', false],
+    [['Hatkor ~ kelek.', 'I get up at six.', 'I get up at six.'], 'hat órakor kelek', true],
+    [['Anna ~ Budapesten ~ lakik.', 'Anna lives in Budapest.', 'Anna lives in Budapest.'], 'Anna Budapesten él', true],
+    [['Szárítom ~ a hajamat.', "I'm drying my hair.", "I'm drying my hair."], 'szárítom a hajam', true],
+    [['Apa ~ soha nem főz.', 'Dad never cooks.', 'Dad never cooks.'], 'apa sosem főz', true],
+    [['Hogyan mész haza?', 'How are you going home?', 'How are you going home?'], 'hogy mész haza', true],
   ])('%j: "%s"', (pair, typed, ok) => expect(check(setOf('en'), pair, typed, true).ok).toBe(ok));
 
   it('a time may open or close an English or Spanish sentence', () => {
@@ -149,6 +154,12 @@ describe('the answers', () => {
     const set = setOf('en');
     expect(checkTranslation('a kis macska itt alszik', set.accepted('A kicsi macska itt alszik.', 'The small cat sleeps here.'), 'hu', 'The small cat sleeps here.').ok).toBe(true);
     expect(checkTranslation('a ház kis', set.accepted('A ház kicsi.', 'The house is small.'), 'hu', 'The house is small.').ok).toBe(false);
+  });
+
+  it('takes no "está llevando" for wearing and no "estoy viajando" for next month', () => {
+    expect(checkTranslation('estoy bebiendo café', 'Bebo café.', 'es', "I'm drinking coffee.").ok).toBe(true);
+    expect(checkTranslation('está llevando lentes', 'Lleva lentes.', 'es', 'He is wearing glasses.').ok).toBe(false);
+    expect(checkTranslation('estoy viajando a México el próximo mes', 'Viajo a México el próximo mes.', 'es', "I'm traveling to Mexico next month.").ok).toBe(false);
   });
 
   it('takes a Spanish answer with its pronoun and with the own gender', () => {
