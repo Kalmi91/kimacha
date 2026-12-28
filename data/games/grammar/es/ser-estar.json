@@ -1817,6 +1817,462 @@
       "es": "Mi carro está muy sucio."
     },
     {
+      "id": "se-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The boy is tall.",
+        "es": "El niño es alto."
+      },
+      "answer": "Los niños son altos.",
+      "wordIds": [
+        "289",
+        "45",
+        "11"
+      ],
+      "why": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: son altos.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: son altos."
+      }
+    },
+    {
+      "id": "se-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I'm ill.",
+        "es": "Estoy enfermo."
+      },
+      "answer": "Estamos enfermos.",
+      "accept": [
+        "Nosotros estamos enfermos."
+      ],
+      "wordIds": [
+        "2",
+        "142"
+      ],
+      "why": {
+        "en": "Estar says the state right now: estamos enfermos.",
+        "es": "Estar dice el estado de ahora: estamos enfermos."
+      }
+    },
+    {
+      "id": "se-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The glasses are in the kitchen.",
+        "es": "Los vasos están en la cocina."
+      },
+      "answer": "El vaso está en la cocina.",
+      "wordIds": [
+        "637",
+        "2",
+        "226"
+      ],
+      "why": {
+        "en": "Estar says the place: está en la cocina.",
+        "es": "Estar dice el lugar: está en la cocina."
+      }
+    },
+    {
+      "id": "se-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We are from Mexico.",
+        "es": "Somos de México."
+      },
+      "answer": "Soy de México.",
+      "accept": [
+        "Yo soy de México."
+      ],
+      "wordIds": [
+        "11"
+      ],
+      "why": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: soy de México.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: soy de México."
+      }
+    },
+    {
+      "id": "se-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My car is red.",
+        "es": "Mi carro es rojo."
+      },
+      "answer": "Mi carro no es rojo.",
+      "accept": [
+        "No es rojo mi carro."
+      ],
+      "wordIds": [
+        "616"
+      ],
+      "why": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: no es rojo.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: no es rojo."
+      }
+    },
+    {
+      "id": "se-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuela ___ de Oaxaca, pero ahora ___ en Puebla.",
+      "answers": [
+        "es",
+        "está"
+      ],
+      "tr": {
+        "en": "My grandmother is from Oaxaca, but now she is in Puebla.",
+        "es": "Mi abuela es de Oaxaca, pero ahora está en Puebla."
+      },
+      "why": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: es de Oaxaca, está en Puebla.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: es de Oaxaca, está en Puebla."
+      }
+    },
+    {
+      "id": "se-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Dónde ___ mis libros? ___ los libros rojos.",
+      "answers": [
+        "están",
+        "Son"
+      ],
+      "tr": {
+        "en": "Where are my books? They are the red books.",
+        "es": "¿Dónde están mis libros? Son los libros rojos."
+      },
+      "why": {
+        "en": "Estar says the place: dónde están, son los rojos.",
+        "es": "Estar dice el lugar: dónde están, son los rojos."
+      }
+    },
+    {
+      "id": "se-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy ___ lunes y yo ___ muy cansada.",
+      "answers": [
+        "es",
+        "estoy"
+      ],
+      "tr": {
+        "en": "Today is Monday and I'm very tired.",
+        "es": "Hoy es lunes y yo estoy muy cansada."
+      },
+      "why": {
+        "en": "Time, day and date go with ser: hoy es lunes, estoy cansada.",
+        "es": "La hora, el día y la fecha van con ser: hoy es lunes, estoy cansada."
+      }
+    },
+    {
+      "id": "se-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La sopa ___ fría, pero el restaurante ___ muy bueno.",
+      "answers": [
+        "está",
+        "es"
+      ],
+      "tr": {
+        "en": "The soup is cold, but the restaurant is very good.",
+        "es": "La sopa está fría, pero el restaurante es muy bueno."
+      },
+      "why": {
+        "en": "Estar says the state right now: la sopa está fría, el restaurante es bueno.",
+        "es": "Estar dice el estado de ahora: la sopa está fría, el restaurante es bueno."
+      }
+    },
+    {
+      "id": "se-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú ___ mi amigo. ¿Por qué ___ triste hoy?",
+      "answers": [
+        "eres",
+        "estás"
+      ],
+      "tr": {
+        "en": "You are my friend. Why are you sad today?",
+        "es": "Tú eres mi amigo. ¿Por qué estás triste hoy?"
+      },
+      "why": {
+        "en": "Estar says the state right now: estás triste, eres mi amigo.",
+        "es": "Estar dice el estado de ahora: estás triste, eres mi amigo."
+      }
+    },
+    {
+      "id": "se-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Dónde eres ahora?",
+      "wrongIndex": 1,
+      "answer": "estás",
+      "explain": {
+        "en": "Estar says the place: dónde estás.",
+        "es": "Estar dice el lugar: dónde estás."
+      },
+      "tr": {
+        "en": "Where are you now?",
+        "es": "¿Dónde estás ahora?"
+      }
+    },
+    {
+      "id": "se-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis zapatos están negros.",
+      "wrongIndex": 2,
+      "answer": "son",
+      "explain": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: son negros.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: son negros."
+      },
+      "tr": {
+        "en": "My shoes are black.",
+        "es": "Mis zapatos son negros."
+      }
+    },
+    {
+      "id": "se-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "El café es muy caliente ahora.",
+      "wrongIndex": 2,
+      "answer": "está",
+      "explain": {
+        "en": "Estar says the state right now: está caliente.",
+        "es": "Estar dice el estado de ahora: está caliente."
+      },
+      "tr": {
+        "en": "The coffee is very hot now.",
+        "es": "El café está muy caliente ahora."
+      }
+    },
+    {
+      "id": "se-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros estamos estudiantes.",
+      "wrongIndex": 1,
+      "answer": "somos",
+      "explain": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: somos estudiantes.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: somos estudiantes."
+      },
+      "tr": {
+        "en": "We are students.",
+        "es": "Nosotros somos estudiantes."
+      }
+    },
+    {
+      "id": "se-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Están las ocho de la noche.",
+      "wrongIndex": 0,
+      "answer": "Son",
+      "explain": {
+        "en": "Time, day and date go with ser: son las ocho.",
+        "es": "La hora, el día y la fecha van con ser: son las ocho."
+      },
+      "tr": {
+        "en": "It is eight o'clock at night.",
+        "es": "Son las ocho de la noche."
+      }
+    },
+    {
+      "id": "se-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "tener"
+      ],
+      "es": "Mis hijos ___ enfermos hoy.",
+      "word": "estar",
+      "answer": "están",
+      "tr": {
+        "en": "My children are ill today.",
+        "es": "Mis hijos están enfermos hoy."
+      },
+      "why": {
+        "en": "Estar says the state right now: están enfermos.",
+        "es": "Estar dice el estado de ahora: están enfermos."
+      }
+    },
+    {
+      "id": "se-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "tener"
+      ],
+      "es": "La casa de mis padres ___ blanca.",
+      "word": "ser",
+      "answer": "es",
+      "tr": {
+        "en": "My parents' house is white.",
+        "es": "La casa de mis padres es blanca."
+      },
+      "why": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: es blanca.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: es blanca."
+      }
+    },
+    {
+      "id": "se-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "ir"
+      ],
+      "es": "¿Por qué ___ ustedes en la calle?",
+      "word": "estar",
+      "answer": "están",
+      "tr": {
+        "en": "Why are you in the street?",
+        "es": "¿Por qué están ustedes en la calle?"
+      },
+      "why": {
+        "en": "Estar says the place: están en la calle.",
+        "es": "Estar dice el lugar: están en la calle."
+      }
+    },
+    {
+      "id": "se-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "tener"
+      ],
+      "es": "¿De qué color ___ tus zapatos?",
+      "word": "ser",
+      "answer": "son",
+      "tr": {
+        "en": "What colour are your shoes?",
+        "es": "¿De qué color son tus zapatos?"
+      },
+      "why": {
+        "en": "Ser says who or what someone is, where they are from and what they are always like: son rojos, son negros.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: son rojos, son negros."
+      }
+    },
+    {
+      "id": "se-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "haber"
+      ],
+      "es": "Mañana ___ domingo.",
+      "word": "ser",
+      "answer": "es",
+      "tr": {
+        "en": "Tomorrow is Sunday.",
+        "es": "Mañana es domingo."
+      },
+      "why": {
+        "en": "Time, day and date go with ser: mañana es domingo.",
+        "es": "La hora, el día y la fecha van con ser: mañana es domingo."
+      }
+    },
+    {
+      "id": "se-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brother is in the hospital.",
+        "es": "Mi hermano está en el hospital."
+      },
+      "es": "Mi hermano está en el hospital.",
+      "accept": [
+        "Está en el hospital mi hermano",
+        "En el hospital está mi hermano"
+      ]
+    },
+    {
+      "id": "se-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Where are your parents from?",
+        "es": "¿De dónde son tus padres?"
+      },
+      "es": "¿De dónde son tus padres?",
+      "accept": [
+        "¿Tus padres de dónde son?"
+      ]
+    },
+    {
+      "id": "se-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The door of the house is open.",
+        "es": "La puerta de la casa está abierta."
+      },
+      "es": "La puerta de la casa está abierta.",
+      "accept": [
+        "Está abierta la puerta de la casa"
+      ]
+    },
+    {
+      "id": "se-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Ana is not my sister.",
+        "es": "Ana no es mi hermana."
+      },
+      "es": "Ana no es mi hermana.",
+      "accept": [
+        "No es mi hermana Ana",
+        "Mi hermana no es Ana"
+      ]
+    },
+    {
+      "id": "se-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are very happy with the house.",
+        "es": "Estamos muy contentos con la casa."
+      },
+      "es": "Estamos muy contentos con la casa.",
+      "accept": [
+        "Con la casa estamos muy contentos"
+      ]
+    },
+    {
       "id": "se-01-w",
       "kind": "write",
       "trial": true,

@@ -28,6 +28,8 @@ const ALLOW: Record<string, string> = {
   'pa-bank-04': 'first/third in front of a noun: the choice is the short or the full form, the word to change is given',
   'pa-bank-05': 'first/third in front of a noun: the choice is the short or the full form, the word to change is given',
   'ta-bank-04': '"There are" + plural "taxis" rules out "a" and "one", so no digit cue is needed',
+  'nh-bank-08': 'un/una is the article here: the noun decides the gender form, no number to guess',
+  'sn-cloze-06': 'un/una is the article here: the noun decides the gender form, no number to guess',
 };
 
 type Item = { id?: string; kind?: string; text?: string; es?: string; answers?: string[]; answer?: string };

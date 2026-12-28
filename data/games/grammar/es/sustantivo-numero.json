@@ -2429,6 +2429,456 @@
       "trial": true,
       "prompt": { "en": "The children are very small.", "es": "Los niños son muy pequeños." },
       "es": "Los niños son muy pequeños."
+    },
+    {
+      "id": "sn-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The flower is white.",
+        "es": "La flor es blanca."
+      },
+      "answer": "Las flores son blancas.",
+      "wordIds": [
+        "606",
+        "608",
+        "11"
+      ],
+      "why": {
+        "en": "With a consonant at the end, the plural adds es; z becomes c: flor, flores.",
+        "es": "Con consonante al final, el plural añade es; la z pasa a c: flor, flores."
+      }
+    },
+    {
+      "id": "sn-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The hotel is expensive.",
+        "es": "El hotel es caro."
+      },
+      "answer": "Los hoteles son caros.",
+      "wordIds": [
+        "135",
+        "255",
+        "11"
+      ],
+      "why": {
+        "en": "With a consonant at the end, the plural adds es; z becomes c: hotel, hoteles.",
+        "es": "Con consonante al final, el plural añade es; la z pasa a c: hotel, hoteles."
+      }
+    },
+    {
+      "id": "sn-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The hand is dirty.",
+        "es": "La mano está sucia."
+      },
+      "answer": "Las manos están sucias.",
+      "wordIds": [
+        "2",
+        "414",
+        "266"
+      ],
+      "why": {
+        "en": "Words in ción and dad, and also mano and foto, are feminine: la mano, las manos.",
+        "es": "Las palabras en ción y dad, y también mano y foto, son femeninas: la mano, las manos."
+      }
+    },
+    {
+      "id": "sn-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The maps are new.",
+        "es": "Los mapas son nuevos."
+      },
+      "answer": "El mapa es nuevo.",
+      "wordIds": [
+        "976",
+        "11",
+        "67"
+      ],
+      "why": {
+        "en": "Many words in ma, and also día and mapa, are masculine: el mapa.",
+        "es": "Muchas palabras en ma, y también día y mapa, son masculinas: el mapa."
+      }
+    },
+    {
+      "id": "sn-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The songs are pretty.",
+        "es": "Las canciones son bonitas."
+      },
+      "answer": "La canción es bonita.",
+      "wordIds": [
+        "1001",
+        "11",
+        "134"
+      ],
+      "why": {
+        "en": "Words in ción and dad, and also mano and foto, are feminine: la canción.",
+        "es": "Las palabras en ción y dad, y también mano y foto, son femeninas: la canción."
+      }
+    },
+    {
+      "id": "sn-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En la mesa hay ___ mapa y ___ foto.",
+      "answers": [
+        "un",
+        "una"
+      ],
+      "tr": {
+        "en": "On the table there is a map and a photo.",
+        "es": "En la mesa hay un mapa y una foto."
+      },
+      "why": {
+        "en": "Many words in ma, and also día and mapa, are masculine: un mapa, una foto.",
+        "es": "Muchas palabras en ma, y también día y mapa, son masculinas: un mapa, una foto."
+      }
+    },
+    {
+      "id": "sn-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ día es largo y ___ noche es bonita.",
+      "answers": [
+        "El",
+        "la"
+      ],
+      "tr": {
+        "en": "The day is long and the night is beautiful.",
+        "es": "El día es largo y la noche es bonita."
+      },
+      "why": {
+        "en": "Many words in ma, and also día and mapa, are masculine: el día, la noche.",
+        "es": "Muchas palabras en ma, y también día y mapa, son masculinas: el día, la noche."
+      }
+    },
+    {
+      "id": "sn-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ hombres comen pan y ___ mujeres beben agua.",
+      "answers": [
+        "Los",
+        "las"
+      ],
+      "tr": {
+        "en": "The men eat bread and the women drink water.",
+        "es": "Los hombres comen pan y las mujeres beben agua."
+      },
+      "why": {
+        "en": "The article agrees with the noun: los hombres, las mujeres.",
+        "es": "El artículo concuerda con el sustantivo: los hombres, las mujeres."
+      }
+    },
+    {
+      "id": "sn-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me gustan ___ animales y ___ flores.",
+      "answers": [
+        "los",
+        "las"
+      ],
+      "tr": {
+        "en": "I like animals and flowers.",
+        "es": "Me gustan los animales y las flores."
+      },
+      "why": {
+        "en": "The article agrees with the noun: los animales, las flores.",
+        "es": "El artículo concuerda con el sustantivo: los animales, las flores."
+      }
+    },
+    {
+      "id": "sn-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ ciudad tiene un problema: ___ agua está sucia.",
+      "answers": [
+        "La",
+        "el"
+      ],
+      "tr": {
+        "en": "The city has a problem: the water is dirty.",
+        "es": "La ciudad tiene un problema: el agua está sucia."
+      },
+      "why": {
+        "en": "The article agrees with the noun: la ciudad, el agua es femenina con el.",
+        "es": "El artículo concuerda con el sustantivo: la ciudad, el agua es femenina con el."
+      }
+    },
+    {
+      "id": "sn-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis hermana viven aquí.",
+      "wrongIndex": 1,
+      "answer": "hermanas",
+      "explain": {
+        "en": "With a vowel at the end, the plural adds s: hermana, hermanas.",
+        "es": "Con vocal al final, el plural añade s: hermana, hermanas."
+      },
+      "tr": {
+        "en": "My sisters live here.",
+        "es": "Mis hermanas viven aquí."
+      }
+    },
+    {
+      "id": "sn-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "La mapa está en la pared.",
+      "wrongIndex": 0,
+      "answer": "El",
+      "explain": {
+        "en": "Many words in ma, and also día and mapa, are masculine: el mapa.",
+        "es": "Muchas palabras en ma, y también día y mapa, son masculinas: el mapa."
+      },
+      "tr": {
+        "en": "The map is on the wall.",
+        "es": "El mapa está en la pared."
+      }
+    },
+    {
+      "id": "sn-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "El foto es muy bonita.",
+      "wrongIndex": 0,
+      "answer": "La",
+      "explain": {
+        "en": "Words in ción and dad, and also mano and foto, are feminine: la foto.",
+        "es": "Las palabras en ción y dad, y también mano y foto, son femeninas: la foto."
+      },
+      "tr": {
+        "en": "The photo is very pretty.",
+        "es": "La foto es muy bonita."
+      }
+    },
+    {
+      "id": "sn-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hay cinco mujers en la oficina.",
+      "wrongIndex": 2,
+      "answer": "mujeres",
+      "explain": {
+        "en": "With a consonant at the end, the plural adds es; z becomes c: mujer, mujeres.",
+        "es": "Con consonante al final, el plural añade es; la z pasa a c: mujer, mujeres."
+      },
+      "tr": {
+        "en": "There are five women in the office.",
+        "es": "Hay cinco mujeres en la oficina."
+      }
+    },
+    {
+      "id": "sn-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Trabajo todos las días.",
+      "wrongIndex": 2,
+      "answer": "los",
+      "explain": {
+        "en": "Many words in ma, and also día and mapa, are masculine: los días.",
+        "es": "Muchas palabras en ma, y también día y mapa, son masculinas: los días."
+      },
+      "tr": {
+        "en": "I work every day.",
+        "es": "Trabajo todos los días."
+      }
+    },
+    {
+      "id": "sn-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "flor",
+        "casa",
+        "libro"
+      ],
+      "es": "Compro tres ___ para mi mamá.",
+      "word": "flor",
+      "answer": "flores",
+      "tr": {
+        "en": "I'm buying three flowers for my mom.",
+        "es": "Compro tres flores para mi mamá."
+      },
+      "why": {
+        "en": "With a consonant at the end, the plural adds es; z becomes c: flor, flores.",
+        "es": "Con consonante al final, el plural añade es; la z pasa a c: flor, flores."
+      }
+    },
+    {
+      "id": "sn-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hotel",
+        "mesa",
+        "mano"
+      ],
+      "es": "En la playa hay dos ___ muy caros.",
+      "word": "hotel",
+      "answer": "hoteles",
+      "tr": {
+        "en": "There are two very expensive hotels on the beach.",
+        "es": "En la playa hay dos hoteles muy caros."
+      },
+      "why": {
+        "en": "With a consonant at the end, the plural adds es; z becomes c: hotel, hoteles.",
+        "es": "Con consonante al final, el plural añade es; la z pasa a c: hotel, hoteles."
+      }
+    },
+    {
+      "id": "sn-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mano",
+        "pan",
+        "país"
+      ],
+      "es": "El niño tiene las ___ muy sucias.",
+      "word": "mano",
+      "answer": "manos",
+      "tr": {
+        "en": "The child's hands are very dirty.",
+        "es": "El niño tiene las manos muy sucias."
+      },
+      "why": {
+        "en": "With a vowel at the end, the plural adds s: mano, manos.",
+        "es": "Con vocal al final, el plural añade s: mano, manos."
+      }
+    },
+    {
+      "id": "sn-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "vez",
+        "día",
+        "mes"
+      ],
+      "es": "Voy a la playa tres ___ al año.",
+      "word": "vez",
+      "answer": "veces",
+      "tr": {
+        "en": "I go to the beach three times a year.",
+        "es": "Voy a la playa tres veces al año."
+      },
+      "why": {
+        "en": "With a consonant at the end, the plural adds es; z becomes c: vez, veces.",
+        "es": "Con consonante al final, el plural añade es; la z pasa a c: vez, veces."
+      }
+    },
+    {
+      "id": "sn-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "el",
+        "la",
+        "los"
+      ],
+      "es": "___ problema no es mi hermano.",
+      "word": "el",
+      "answer": "El",
+      "tr": {
+        "en": "The problem is not my brother.",
+        "es": "El problema no es mi hermano."
+      },
+      "why": {
+        "en": "Many words in ma, and also día and mapa, are masculine: el problema.",
+        "es": "Muchas palabras en ma, y también día y mapa, son masculinas: el problema."
+      }
+    },
+    {
+      "id": "sn-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The red flowers are very pretty.",
+        "es": "Las flores rojas son muy bonitas."
+      },
+      "es": "Las flores rojas son muy bonitas.",
+      "accept": [
+        "Son muy bonitas las flores rojas"
+      ]
+    },
+    {
+      "id": "sn-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The days are very long.",
+        "es": "Los días son muy largos."
+      },
+      "es": "Los días son muy largos.",
+      "accept": [
+        "Son muy largos los días"
+      ]
+    },
+    {
+      "id": "sn-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There are many hotels in the city.",
+        "es": "En la ciudad hay muchos hoteles."
+      },
+      "es": "En la ciudad hay muchos hoteles.",
+      "accept": [
+        "Hay muchos hoteles en la ciudad"
+      ]
+    },
+    {
+      "id": "sn-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mom sings very pretty songs.",
+        "es": "Mi mamá canta canciones muy bonitas."
+      },
+      "es": "Mi mamá canta canciones muy bonitas.",
+      "accept": [
+        "Canta canciones muy bonitas mi mamá"
+      ]
+    },
+    {
+      "id": "sn-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The map is in the backpack.",
+        "es": "El mapa está en la mochila."
+      },
+      "es": "El mapa está en la mochila.",
+      "accept": [
+        "En la mochila está el mapa"
+      ]
     }
   ]
 }

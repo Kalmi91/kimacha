@@ -431,6 +431,22 @@
     "en": "The present subjunctive form starts from the form for I in the present: drop the ending, and add the swapped ending. If the form for I is irregular, the subjunctive inherits it too. Stem-changing verbs follow the present pattern. Six verbs are completely irregular and must be memorized. The form does not only live in that-clauses, but also in negative commands and polite commands. Rule of thumb: if the form for I is irregular, so is the subjunctive.",
     "es": "La forma del subjuntivo presente parte de la forma de yo del presente: se quita la terminación y se añade la terminación cambiada. Si la forma de yo es irregular, el subjuntivo también la hereda. Los verbos con cambio de raíz siguen el patrón del presente. Seis verbos son completamente irregulares y hay que memorizarlos. La forma no vive solo en las oraciones con que, sino también en los mandatos negativos y en los mandatos de cortesía. Regla práctica: si la forma de yo es irregular, el subjuntivo también."
   },
+  "glossary": [
+    {
+      "word": "traiga",
+      "gloss": {
+        "en": "(that) he or she brings",
+        "es": "subjuntivo de traer: él, ella"
+      }
+    },
+    {
+      "word": "error",
+      "gloss": {
+        "en": "mistake, error",
+        "es": "algo que no está bien"
+      }
+    }
+  ],
   "items": [
     {
       "id": "sp-ch-01",
@@ -3075,6 +3091,344 @@
         "es": "Dudo que él pueda venir."
       },
       "es": "Dudo que él pueda venir."
+    },
+    {
+      "id": "sp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Espero que mis hijos ___ (estudiar) mucho y que ___ (leer) un poco cada día.",
+      "answers": [
+        "estudien",
+        "lean"
+      ],
+      "tr": {
+        "en": "I hope my children study a lot and read a little every day.",
+        "es": "Espero que mis hijos estudien (estudiar) mucho y que lean (leer) un poco cada día."
+      },
+      "why": {
+        "en": "The subjunctive swaps the vowel: ar takes e, er and ir take a: estudiar → estudien, leer → lean.",
+        "es": "El subjuntivo cambia la vocal: ar lleva e, er e ir llevan a: estudiar → estudien, leer → lean."
+      }
+    },
+    {
+      "id": "sp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es mejor que tú ___ (hacer) la cena y que yo ___ (poner) la mesa.",
+      "answers": [
+        "hagas",
+        "ponga"
+      ],
+      "tr": {
+        "en": "It's better for you to make dinner and for me to set the table.",
+        "es": "Es mejor que tú hagas (hacer) la cena y que yo ponga (poner) la mesa."
+      },
+      "why": {
+        "en": "The stem comes from the yo form of the present: hago → hagas, pongo → ponga.",
+        "es": "La raíz viene de la forma yo del presente: hago → hagas, pongo → ponga."
+      }
+    },
+    {
+      "id": "sp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No creo que el museo ___ (estar) abierto hoy ni que ___ (haber) mucha gente.",
+      "answers": [
+        "esté",
+        "haya"
+      ],
+      "tr": {
+        "en": "I don't think the museum is open today or that there are many people.",
+        "es": "No creo que el museo esté (estar) abierto hoy ni que haya (haber) mucha gente."
+      },
+      "why": {
+        "en": "Six verbs are completely irregular: estar → esté, haber → haya.",
+        "es": "Seis verbos son del todo irregulares: estar → esté, haber → haya."
+      }
+    },
+    {
+      "id": "sp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero que nosotros ___ (salir) temprano y que tú ___ (conducir).",
+      "answers": [
+        "salgamos",
+        "conduzcas"
+      ],
+      "tr": {
+        "en": "I want us to leave early and you to drive.",
+        "es": "Quiero que nosotros salgamos (salir) temprano y que tú conduzcas (conducir)."
+      },
+      "why": {
+        "en": "The stem comes from the yo form of the present: salgo → salgamos, conduzco → conduzcas.",
+        "es": "La raíz viene de la forma yo del presente: salgo → salgamos, conduzco → conduzcas."
+      }
+    },
+    {
+      "id": "sp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El profesor quiere que ustedes ___ (llegar) a las ocho y que ___ (buscar) la respuesta en el libro.",
+      "answers": [
+        "lleguen",
+        "busquen"
+      ],
+      "tr": {
+        "en": "The teacher wants you to arrive at eight and look for the answer in the book.",
+        "es": "El profesor quiere que ustedes lleguen (llegar) a las ocho y que busquen (buscar) la respuesta en el libro."
+      },
+      "why": {
+        "en": "The spelling changes to keep the sound: llegar → lleguen, buscar → busquen.",
+        "es": "La ortografía cambia para conservar el sonido: llegar → lleguen, buscar → busquen."
+      }
+    },
+    {
+      "id": "sp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quiero que tú me llamas mañana.",
+      "wrongIndex": 4,
+      "answer": "llames",
+      "explain": {
+        "en": "The subjunctive swaps the vowel: ar takes e, er and ir take a: llamar → llames.",
+        "es": "El subjuntivo cambia la vocal: ar lleva e, er e ir llevan a: llamar → llames."
+      },
+      "tr": {
+        "en": "I want you to call me tomorrow.",
+        "es": "Quiero que tú me llames mañana."
+      }
+    },
+    {
+      "id": "sp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es posible que nosotros vivemos en otra ciudad.",
+      "wrongIndex": 4,
+      "answer": "vivamos",
+      "explain": {
+        "en": "The subjunctive swaps the vowel: ar takes e, er and ir take a: vivir → vivamos.",
+        "es": "El subjuntivo cambia la vocal: ar lleva e, er e ir llevan a: vivir → vivamos."
+      },
+      "tr": {
+        "en": "It's possible that we'll live in another city.",
+        "es": "Es posible que nosotros vivamos en otra ciudad."
+      }
+    },
+    {
+      "id": "sp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Dudo que Ana conoca a mi primo.",
+      "wrongIndex": 3,
+      "answer": "conozca",
+      "explain": {
+        "en": "The stem comes from the yo form of the present: conozco → conozca.",
+        "es": "La raíz viene de la forma yo del presente: conozco → conozca."
+      },
+      "tr": {
+        "en": "I doubt that Ana knows my cousin.",
+        "es": "Dudo que Ana conozca a mi primo."
+      }
+    },
+    {
+      "id": "sp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Espero que tu abuelo está mejor.",
+      "wrongIndex": 4,
+      "answer": "esté",
+      "explain": {
+        "en": "Six verbs are completely irregular: estar → esté.",
+        "es": "Seis verbos son del todo irregulares: estar → esté."
+      },
+      "tr": {
+        "en": "I hope your grandfather is better.",
+        "es": "Espero que tu abuelo esté mejor."
+      }
+    },
+    {
+      "id": "sp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es mejor que ustedes pagen ahora.",
+      "wrongIndex": 4,
+      "answer": "paguen",
+      "explain": {
+        "en": "The spelling changes to keep the sound: pagar → paguen.",
+        "es": "La ortografía cambia para conservar el sonido: pagar → paguen."
+      },
+      "tr": {
+        "en": "It's better for you to pay now.",
+        "es": "Es mejor que ustedes paguen ahora."
+      }
+    },
+    {
+      "id": "sp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "traer",
+        "vivir",
+        "ser"
+      ],
+      "es": "Quiero que Luis ___ el vino.",
+      "word": "traer",
+      "answer": "traiga",
+      "tr": {
+        "en": "I want Luis to bring the wine.",
+        "es": "Quiero que Luis traiga el vino."
+      },
+      "why": {
+        "en": "The stem comes from the yo form of the present: traigo → traiga.",
+        "es": "La raíz viene de la forma yo del presente: traigo → traiga."
+      }
+    },
+    {
+      "id": "sp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dar",
+        "comer",
+        "ver"
+      ],
+      "es": "Espero que ellos me ___ trabajo.",
+      "word": "dar",
+      "answer": "den",
+      "tr": {
+        "en": "I hope they give me work.",
+        "es": "Espero que ellos me den trabajo."
+      },
+      "why": {
+        "en": "Six verbs are completely irregular: dar → den.",
+        "es": "Seis verbos son del todo irregulares: dar → den."
+      }
+    },
+    {
+      "id": "sp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "escribir",
+        "hablar",
+        "ser"
+      ],
+      "es": "Es importante que usted ___ su nombre aquí.",
+      "word": "escribir",
+      "answer": "escriba",
+      "tr": {
+        "en": "It's important that you write your name here.",
+        "es": "Es importante que usted escriba su nombre aquí."
+      },
+      "why": {
+        "en": "The subjunctive swaps the vowel: ar takes e, er and ir take a: escribir → escriba.",
+        "es": "El subjuntivo cambia la vocal: ar lleva e, er e ir llevan a: escribir → escriba."
+      }
+    },
+    {
+      "id": "sp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tocar",
+        "vivir",
+        "ir"
+      ],
+      "es": "No quiero que los niños ___ la pintura.",
+      "word": "tocar",
+      "answer": "toquen",
+      "tr": {
+        "en": "I don't want the children to touch the painting.",
+        "es": "No quiero que los niños toquen la pintura."
+      },
+      "why": {
+        "en": "The spelling changes to keep the sound: tocar → toquen.",
+        "es": "La ortografía cambia para conservar el sonido: tocar → toquen."
+      }
+    },
+    {
+      "id": "sp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "haber",
+        "comer",
+        "vivir"
+      ],
+      "es": "Es posible que ___ un error en la cuenta.",
+      "word": "haber",
+      "answer": "haya",
+      "tr": {
+        "en": "It's possible that there is a mistake in the bill.",
+        "es": "Es posible que haya un error en la cuenta."
+      },
+      "why": {
+        "en": "Six verbs are completely irregular: haber → haya.",
+        "es": "Seis verbos son del todo irregulares: haber → haya."
+      }
+    },
+    {
+      "id": "sp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't think there is class tomorrow.",
+        "es": "No creo que haya clase mañana."
+      },
+      "es": "No creo que haya clase mañana.",
+      "accept": [
+        "No creo que mañana haya clase"
+      ]
+    },
+    {
+      "id": "sp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I hope everyone is well.",
+        "es": "Espero que todos estén bien."
+      },
+      "es": "Espero que todos estén bien.",
+      "accept": [
+        "Espero que estén bien todos"
+      ]
+    },
+    {
+      "id": "sp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want you to meet my parents.",
+        "es": "Quiero que conozcas a mis padres."
+      },
+      "es": "Quiero que conozcas a mis padres."
+    },
+    {
+      "id": "sp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It's better for you to leave now.",
+        "es": "Es mejor que salgas ahora."
+      },
+      "es": "Es mejor que salgas ahora.",
+      "accept": [
+        "Es mejor que ahora salgas",
+        "Que salgas ahora es mejor"
+      ]
+    },
+    {
+      "id": "sp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I doubt that they are telling the truth.",
+        "es": "Dudo que ellos digan la verdad."
+      },
+      "es": "Dudo que ellos digan la verdad.",
+      "accept": [
+        "Dudo que digan la verdad ellos"
+      ]
     }
   ]
 }

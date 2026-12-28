@@ -405,6 +405,13 @@
     {
       "word": "mucho",
       "gloss": { "en": "a lot, very", "es": "mucho" }
+    },
+    {
+      "word": "beso",
+      "gloss": {
+        "en": "kiss",
+        "es": "lo das con la boca a quien quieres"
+      }
     }
   ],
   "items": [
@@ -1742,6 +1749,469 @@
       "trial": true,
       "es": "¿Me ayudas con la tarea?",
       "tr": { "en": "Will you help me with the homework?", "es": "¿Me ayudas con la tarea?" }
+    },
+    {
+      "id": "qq-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I see you in the photo.",
+        "es": "Te veo en la foto."
+      },
+      "answer": "No te veo en la foto.",
+      "accept": [
+        "Yo no te veo en la foto."
+      ],
+      "wordIds": [
+        "78"
+      ],
+      "why": {
+        "en": "No goes before the pronoun: no te veo.",
+        "es": "No va delante del pronombre: no te veo."
+      }
+    },
+    {
+      "id": "qq-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "She writes to me.",
+        "es": "Ella me escribe."
+      },
+      "answer": "Ella no me escribe.",
+      "accept": [
+        "No me escribe ella.",
+        "No me escribe."
+      ],
+      "wordIds": [
+        "13",
+        "146"
+      ],
+      "why": {
+        "en": "No goes before the pronoun: no me escribe.",
+        "es": "No va delante del pronombre: no me escribe."
+      }
+    },
+    {
+      "id": "qq-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "My friend helps me. (now: friends)",
+        "es": "Mi amigo me ayuda."
+      },
+      "answer": "Mis amigos me ayudan.",
+      "accept": [
+        "Me ayudan mis amigos.",
+        "Mis amigos nos ayudan."
+      ],
+      "wordIds": [
+        "148",
+        "40"
+      ],
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: mis amigos ayudan.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: mis amigos ayudan."
+      }
+    },
+    {
+      "id": "qq-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I give you my book. (now: books)",
+        "es": "Te doy mi libro."
+      },
+      "answer": "Te doy mis libros.",
+      "accept": [
+        "Yo te doy mis libros.",
+        "Te damos nuestros libros.",
+        "Les doy mis libros.",
+        "Les damos nuestros libros."
+      ],
+      "wordIds": [
+        "81",
+        "124"
+      ],
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: yo doy, a ti → te.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: yo doy, a ti → te."
+      }
+    },
+    {
+      "id": "qq-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "My sisters call you. (now: one sister)",
+        "es": "Mis hermanas te llaman."
+      },
+      "answer": "Mi hermana te llama.",
+      "accept": [
+        "Te llama mi hermana."
+      ],
+      "wordIds": [
+        "4368",
+        "89"
+      ],
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: mi hermana llama.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: mi hermana llama."
+      }
+    },
+    {
+      "id": "qq-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo te escribo y tú ___ escribes. Yo te ___ (llamar) y tú me llamas.",
+      "answers": [
+        "me",
+        "llamo"
+      ],
+      "tr": {
+        "en": "I write to you and you write to me. I call you and you call me.",
+        "es": "Yo te escribo y tú me escribes. Yo te llamo (llamar) y tú me llamas."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: tú → a mí: me escribes.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: tú → a mí: me escribes."
+      }
+    },
+    {
+      "id": "qq-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi mamá me ___ (querer) mucho y yo también ___ quiero.",
+      "answers": [
+        "quiere",
+        "la"
+      ],
+      "tr": {
+        "en": "My mom loves me very much and I love her too.",
+        "es": "Mi mamá me quiere (querer) mucho y yo también la quiero."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: mi mamá quiere, a ella → la.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: mi mamá quiere, a ella → la."
+      }
+    },
+    {
+      "id": "qq-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis abuelos nos ___ (ver) los domingos. Nosotros ___ damos un beso.",
+      "answers": [
+        "ven",
+        "les"
+      ],
+      "tr": {
+        "en": "My grandparents see us on Sundays. We give them a kiss.",
+        "es": "Mis abuelos nos ven (ver) los domingos. Nosotros les damos un beso."
+      },
+      "why": {
+        "en": "Dar, escribir and decir take le or les: les damos un beso.",
+        "es": "Dar, escribir y decir llevan le o les: les damos un beso."
+      }
+    },
+    {
+      "id": "qq-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú me ___ (dar) tu número y yo te ___ (dar) mi número.",
+      "answers": [
+        "das",
+        "doy"
+      ],
+      "tr": {
+        "en": "You give me your number and I give you my number.",
+        "es": "Tú me das (dar) tu número y yo te doy (dar) mi número."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: tú das, yo doy.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: tú das, yo doy."
+      }
+    },
+    {
+      "id": "qq-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Luis está enfermo. Yo ___ llamo y ___ digo: buenos días.",
+      "answers": [
+        "lo",
+        "le"
+      ],
+      "tr": {
+        "en": "Luis is ill. I call him and say to him: good morning.",
+        "es": "Luis está enfermo. Yo lo llamo y le digo: buenos días."
+      },
+      "why": {
+        "en": "Dar, escribir and decir take le or les: lo llamo, le digo.",
+        "es": "Dar, escribir y decir llevan le o les: lo llamo, le digo."
+      }
+    },
+    {
+      "id": "qq-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi papá me ayudo mucho.",
+      "wrongIndex": 3,
+      "answer": "ayuda",
+      "explain": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: mi papá ayuda.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: mi papá ayuda."
+      },
+      "tr": {
+        "en": "My dad helps me a lot.",
+        "es": "Mi papá me ayuda mucho."
+      }
+    },
+    {
+      "id": "qq-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ana está en casa y yo lo veo allí.",
+      "wrongIndex": 6,
+      "answer": "la",
+      "explain": {
+        "en": "Ver, llamar and ayudar take lo, la, los, las: a Ana → la.",
+        "es": "Ver, llamar y ayudar llevan lo, la, los, las: a Ana → la."
+      },
+      "tr": {
+        "en": "Ana is at home and I see her there.",
+        "es": "Ana está en casa y yo la veo allí."
+      }
+    },
+    {
+      "id": "qq-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo me doy mi teléfono y tú me llamas.",
+      "wrongIndex": 1,
+      "answer": "te",
+      "explain": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: yo → a ti: te doy.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: yo → a ti: te doy."
+      },
+      "tr": {
+        "en": "I give you my phone and you call me.",
+        "es": "Yo te doy mi teléfono y tú me llamas."
+      }
+    },
+    {
+      "id": "qq-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mis padres le digo la verdad.",
+      "wrongIndex": 3,
+      "answer": "les",
+      "explain": {
+        "en": "Dar, escribir and decir take le or les: a mis padres → les.",
+        "es": "Dar, escribir y decir llevan le o les: a mis padres → les."
+      },
+      "tr": {
+        "en": "I tell my parents the truth.",
+        "es": "A mis padres les digo la verdad."
+      }
+    },
+    {
+      "id": "qq-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ustedes me ve todos los días.",
+      "wrongIndex": 2,
+      "answer": "ven",
+      "explain": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: ustedes ven.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: ustedes ven."
+      },
+      "tr": {
+        "en": "You see me every day.",
+        "es": "Ustedes me ven todos los días."
+      }
+    },
+    {
+      "id": "qq-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "nos"
+      ],
+      "es": "Tú ___ das un vaso de agua a mí.",
+      "word": "me",
+      "answer": "me",
+      "tr": {
+        "en": "You give me a glass of water.",
+        "es": "Tú me das un vaso de agua a mí."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: a mí → me.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: a mí → me."
+      }
+    },
+    {
+      "id": "qq-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "le"
+      ],
+      "es": "Mi hermano vive lejos, pero yo ___ llamo los domingos.",
+      "word": "lo",
+      "answer": "lo",
+      "tr": {
+        "en": "My brother lives far away, but I call him on Sundays.",
+        "es": "Mi hermano vive lejos, pero yo lo llamo los domingos."
+      },
+      "why": {
+        "en": "Ver, llamar and ayudar take lo, la, los, las: a mi hermano → lo.",
+        "es": "Ver, llamar y ayudar llevan lo, la, los, las: a mi hermano → lo."
+      }
+    },
+    {
+      "id": "qq-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "le",
+        "les",
+        "la"
+      ],
+      "es": "A mi abuela ___ doy flores.",
+      "word": "le",
+      "answer": "le",
+      "tr": {
+        "en": "I give my grandmother flowers.",
+        "es": "A mi abuela le doy flores."
+      },
+      "why": {
+        "en": "Dar, escribir and decir take le or les: a mi abuela → le.",
+        "es": "Dar, escribir y decir llevan le o les: a mi abuela → le."
+      }
+    },
+    {
+      "id": "qq-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llamar",
+        "comer",
+        "vivir"
+      ],
+      "es": "Mis amigos me ___ por la noche.",
+      "word": "llamar",
+      "answer": "llaman",
+      "tr": {
+        "en": "My friends call me at night.",
+        "es": "Mis amigos me llaman por la noche."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: mis amigos llaman.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: mis amigos llaman."
+      }
+    },
+    {
+      "id": "qq-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ver",
+        "dormir",
+        "vivir"
+      ],
+      "es": "Nosotros te ___ en la playa.",
+      "word": "ver",
+      "answer": "vemos",
+      "tr": {
+        "en": "We see you on the beach.",
+        "es": "Nosotros te vemos en la playa."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action; the pronoun says who receives it: nosotros vemos.",
+        "es": "El verbo va con quien hace la acción; el pronombre dice quién la recibe: nosotros vemos."
+      }
+    },
+    {
+      "id": "qq-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I help you with the homework.",
+        "es": "Yo te ayudo con la tarea."
+      },
+      "es": "Yo te ayudo con la tarea.",
+      "accept": [
+        "Yo con la tarea te ayudo",
+        "Con la tarea te ayudo yo",
+        "Te ayudo yo con la tarea"
+      ]
+    },
+    {
+      "id": "qq-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Will you give me your number?",
+        "es": "¿Me das tu número?"
+      },
+      "es": "¿Me das tu número?"
+    },
+    {
+      "id": "qq-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My parents love us very much.",
+        "es": "Mis padres nos quieren mucho."
+      },
+      "es": "Mis padres nos quieren mucho.",
+      "accept": [
+        "Nos quieren mucho mis padres"
+      ]
+    },
+    {
+      "id": "qq-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She doesn't see you.",
+        "es": "Ella no te ve."
+      },
+      "es": "Ella no te ve.",
+      "accept": [
+        "No te ve ella"
+      ]
+    },
+    {
+      "id": "qq-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I give bread to the dog.",
+        "es": "Le doy pan al perro."
+      },
+      "es": "Le doy pan al perro.",
+      "accept": [
+        "Al perro le doy pan"
+      ]
     }
   ]
 }

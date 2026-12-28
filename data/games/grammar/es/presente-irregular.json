@@ -1454,6 +1454,27 @@
         "en": "radio",
         "es": "la radio"
       }
+    },
+    {
+      "word": "cuarto",
+      "gloss": {
+        "en": "room",
+        "es": "habitación de una casa"
+      }
+    },
+    {
+      "word": "tarea",
+      "gloss": {
+        "en": "homework",
+        "es": "trabajo de la escuela para casa"
+      }
+    },
+    {
+      "word": "oír",
+      "gloss": {
+        "en": "to hear",
+        "es": "lo que hacemos con las orejas"
+      }
     }
   ],
   "items": [
@@ -3124,6 +3145,399 @@
       "es": "Salimos en julio.",
       "accept": ["En julio salimos."],
       "traps": ["salgo"]
+    },
+    {
+      "id": "pi-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I go to the beach.",
+        "es": "Voy a la playa."
+      },
+      "answer": "Vamos a la playa.",
+      "accept": [
+        "Nosotros vamos a la playa."
+      ],
+      "wordIds": [
+        "33"
+      ],
+      "why": {
+        "en": "Each person has its own form: voy, vamos.",
+        "es": "Cada persona tiene su forma: voy, vamos."
+      }
+    },
+    {
+      "id": "pi-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "My son is coming today.",
+        "es": "Mi hijo viene hoy."
+      },
+      "answer": "Mis hijos vienen hoy.",
+      "accept": [
+        "Hoy vienen mis hijos."
+      ],
+      "wordIds": [
+        "80",
+        "52",
+        "110"
+      ],
+      "why": {
+        "en": "The stem changes too: viene, vienen.",
+        "es": "La raíz también cambia: viene, vienen."
+      }
+    },
+    {
+      "id": "pi-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We are making a pizza.",
+        "es": "Hacemos una pizza."
+      },
+      "answer": "Hago una pizza.",
+      "accept": [
+        "Yo hago una pizza."
+      ],
+      "wordIds": [
+        "76"
+      ],
+      "why": {
+        "en": "The yo form is irregular: hago.",
+        "es": "La persona yo es irregular: hago."
+      }
+    },
+    {
+      "id": "pi-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We leave home early.",
+        "es": "Salimos temprano de casa."
+      },
+      "answer": "Salgo temprano de casa.",
+      "accept": [
+        "Yo salgo temprano de casa."
+      ],
+      "wordIds": [
+        "176"
+      ],
+      "why": {
+        "en": "The yo form is irregular: salgo.",
+        "es": "La persona yo es irregular: salgo."
+      }
+    },
+    {
+      "id": "pi-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "We don't know anything.",
+        "es": "No sabemos nada."
+      },
+      "answer": "No sé nada.",
+      "accept": [
+        "Yo no sé nada."
+      ],
+      "wordIds": [
+        "74",
+        "98"
+      ],
+      "why": {
+        "en": "The yo form is irregular: sé.",
+        "es": "La persona yo es irregular: sé."
+      }
+    },
+    {
+      "id": "pi-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ (salir) a las siete y mi hermana ___ (salir) a las ocho.",
+      "answers": [
+        "salgo",
+        "sale"
+      ],
+      "tr": {
+        "en": "I leave at seven and my sister leaves at eight.",
+        "es": "Yo salgo (salir) a las siete y mi hermana sale (salir) a las ocho."
+      },
+      "why": {
+        "en": "The yo form is irregular: yo salgo, ella sale.",
+        "es": "La persona yo es irregular: yo salgo, ella sale."
+      }
+    },
+    {
+      "id": "pi-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo no ___ (saber) dónde vive Luis. ¿Tú lo ___ (saber)?",
+      "answers": [
+        "sé",
+        "sabes"
+      ],
+      "tr": {
+        "en": "I don't know where Luis lives. Do you know?",
+        "es": "Yo no sé (saber) dónde vive Luis. ¿Tú lo sabes (saber)?"
+      },
+      "why": {
+        "en": "The yo form is irregular: yo sé, tú sabes.",
+        "es": "La persona yo es irregular: yo sé, tú sabes."
+      }
+    },
+    {
+      "id": "pi-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis abuelos ___ (tener) un gato y yo le ___ (dar) leche.",
+      "answers": [
+        "tienen",
+        "doy"
+      ],
+      "tr": {
+        "en": "My grandparents have a cat and I give it milk.",
+        "es": "Mis abuelos tienen (tener) un gato y yo le doy (dar) leche."
+      },
+      "why": {
+        "en": "The yo form is irregular: ellos tienen, yo doy.",
+        "es": "La persona yo es irregular: ellos tienen, yo doy."
+      }
+    },
+    {
+      "id": "pi-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy ___ (venir, yo) en metro y ustedes ___ (venir) en carro.",
+      "answers": [
+        "vengo",
+        "vienen"
+      ],
+      "tr": {
+        "en": "Today I'm coming by metro and you are coming by car.",
+        "es": "Hoy vengo (venir, yo) en metro y ustedes vienen (venir) en carro."
+      },
+      "why": {
+        "en": "The stem changes too: yo vengo, ustedes vienen.",
+        "es": "La raíz también cambia: yo vengo, ustedes vienen."
+      }
+    },
+    {
+      "id": "pi-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Qué ___ (hacer, tú) hoy? No ___ (hacer) nada.",
+      "answers": [
+        "haces",
+        "hago"
+      ],
+      "tr": {
+        "en": "What are you doing today? I'm not doing anything.",
+        "es": "¿Qué haces (hacer, tú) hoy? No hago (hacer) nada."
+      },
+      "why": {
+        "en": "The yo form is irregular: tú haces, yo hago.",
+        "es": "La persona yo es irregular: tú haces, yo hago."
+      }
+    },
+    {
+      "id": "pi-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo hace la tarea en mi cuarto.",
+      "wrongIndex": 1,
+      "answer": "hago",
+      "explain": {
+        "en": "The yo form is irregular: hago.",
+        "es": "La persona yo es irregular: hago."
+      },
+      "tr": {
+        "en": "I do my homework in my room.",
+        "es": "Yo hago la tarea en mi cuarto."
+      }
+    },
+    {
+      "id": "pi-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros tienemos un perro.",
+      "wrongIndex": 1,
+      "answer": "tenemos",
+      "explain": {
+        "en": "Each person has its own form: tenemos.",
+        "es": "Cada persona tiene su forma: tenemos."
+      },
+      "tr": {
+        "en": "We have a dog.",
+        "es": "Nosotros tenemos un perro."
+      }
+    },
+    {
+      "id": "pi-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo pone el pan en la mesa.",
+      "wrongIndex": 1,
+      "answer": "pongo",
+      "explain": {
+        "en": "The yo form is irregular: pongo.",
+        "es": "La persona yo es irregular: pongo."
+      },
+      "tr": {
+        "en": "I put the bread on the table.",
+        "es": "Yo pongo el pan en la mesa."
+      }
+    },
+    {
+      "id": "pi-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Tú viene con nosotros?",
+      "wrongIndex": 1,
+      "answer": "vienes",
+      "explain": {
+        "en": "The stem changes too: tú vienes.",
+        "es": "La raíz también cambia: tú vienes."
+      },
+      "tr": {
+        "en": "Are you coming with us?",
+        "es": "¿Tú vienes con nosotros?"
+      }
+    },
+    {
+      "id": "pi-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres da dinero a mi hermano.",
+      "wrongIndex": 2,
+      "answer": "dan",
+      "explain": {
+        "en": "Each person has its own form: ellos dan.",
+        "es": "Cada persona tiene su forma: ellos dan."
+      },
+      "tr": {
+        "en": "My parents give money to my brother.",
+        "es": "Mis padres dan dinero a mi hermano."
+      }
+    },
+    {
+      "id": "pi-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ir",
+        "tener",
+        "ser"
+      ],
+      "es": "Yo ___ al mercado con mi mamá.",
+      "word": "ir",
+      "answer": "voy",
+      "tr": {
+        "en": "I go to the market with my mom.",
+        "es": "Yo voy al mercado con mi mamá."
+      },
+      "why": {
+        "en": "Each person has its own form: yo voy.",
+        "es": "Cada persona tiene su forma: yo voy."
+      }
+    },
+    {
+      "id": "pi-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "ir",
+        "ser"
+      ],
+      "es": "Yo ___ nadar.",
+      "word": "saber",
+      "answer": "sé",
+      "tr": {
+        "en": "I can swim.",
+        "es": "Yo sé nadar."
+      },
+      "why": {
+        "en": "The yo form is irregular: sé.",
+        "es": "La persona yo es irregular: sé."
+      }
+    },
+    {
+      "id": "pi-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poner",
+        "ver",
+        "oír"
+      ],
+      "es": "Mi mamá ___ flores en la mesa.",
+      "word": "poner",
+      "answer": "pone",
+      "tr": {
+        "en": "My mom puts flowers on the table.",
+        "es": "Mi mamá pone flores en la mesa."
+      },
+      "why": {
+        "en": "Each person has its own form: ella pone.",
+        "es": "Cada persona tiene su forma: ella pone."
+      }
+    },
+    {
+      "id": "pi-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "traer",
+        "ser",
+        "ir"
+      ],
+      "es": "Yo te ___ un vaso de agua.",
+      "word": "traer",
+      "answer": "traigo",
+      "tr": {
+        "en": "I'm bringing you a glass of water.",
+        "es": "Yo te traigo un vaso de agua."
+      },
+      "why": {
+        "en": "The yo form is irregular: traigo.",
+        "es": "La persona yo es irregular: traigo."
+      }
+    },
+    {
+      "id": "pi-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dar",
+        "ver",
+        "salir"
+      ],
+      "es": "Nosotros ___ a Luis en la calle.",
+      "word": "ver",
+      "answer": "vemos",
+      "tr": {
+        "en": "We see Luis in the street.",
+        "es": "Nosotros vemos a Luis en la calle."
+      },
+      "why": {
+        "en": "Each person has its own form: nosotros vemos.",
+        "es": "Cada persona tiene su forma: nosotros vemos."
+      }
     }
   ]
 }
