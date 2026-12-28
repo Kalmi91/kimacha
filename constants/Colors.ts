@@ -96,6 +96,7 @@ const THEMES = {
   'y2k-light': skinColors('y2k', 'light'),
   'y2k-dark': skinColors('y2k', 'dark'),
   'kawaii-light': skinColors('kawaii', 'light'),
+  'kawaii-dark': skinColors('kawaii', 'dark'),
   'gamer-dark': skinColors('gamer', 'dark'),
   'night-dark': skinColors('night', 'dark'),
   'vonal-light': skinColors('vonal', 'light'),
