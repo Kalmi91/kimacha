@@ -43,7 +43,7 @@ export default function MariaRows({ Row }: { Row: ComponentType<{ onPress?: () =
       <Row onPress={forget}>
         <View testID="settings-maria-forget" style={styles.box}>
           <Text style={[styles.label, { color: colors.text }]}>{mx.forget}</Text>
-          {forgotten && <Text testID="settings-maria-forgotten" style={[styles.hint, { color: colors.textMuted }]}>{mx.forgotten}</Text>}
+          <Text testID={forgotten ? 'settings-maria-forgotten' : undefined} style={[styles.hint, { color: colors.textMuted }]}>{forgotten ? mx.forgotten : mx.forgetHint}</Text>
         </View>
       </Row>
     </>

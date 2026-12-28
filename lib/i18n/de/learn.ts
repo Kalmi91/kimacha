@@ -367,6 +367,7 @@ const de: typeof en = {
     dailyHint: 'Eine Benachrichtigung pro Tag, auf Spanisch.',
     forgotten: 'Marías Notizen über dich sind gelöscht.',
     forget: 'Vergiss, was du über mich weißt',
+    forgetHint: 'Marías Notizen über dich, aus dem Chat.',
     forgetAsk: 'María vergisst ihre Notizen über dich. Sicher?',
     forgetYes: 'Ja, vergessen',
     cancel: 'Abbrechen',

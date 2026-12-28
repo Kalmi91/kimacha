@@ -400,6 +400,7 @@ export default {
     dailyHint: 'One notification a day, in Spanish.',
     forgotten: "María's notes about you are gone.",
     forget: 'Forget what you know about me',
+    forgetHint: "María's notes about you, from the chat.",
     forgetAsk: 'María will forget her notes about you. Sure?',
     forgetYes: 'Yes, forget',
     cancel: 'Cancel',

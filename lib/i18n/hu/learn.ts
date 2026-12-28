@@ -365,6 +365,7 @@ const hu: typeof en = {
     dailyHint: 'Naponta egy értesítés, spanyolul.',
     forgotten: 'María jegyzetei rólad törölve.',
     forget: 'Felejtsd el, amit rólam tudsz',
+    forgetHint: 'María jegyzetei rólad, a chatből.',
     forgetAsk: 'María elfelejti a rólad szóló jegyzeteit. Biztos?',
     forgetYes: 'Igen, felejtse el',
     cancel: 'Mégse',

@@ -371,6 +371,7 @@ const es: typeof en = {
     dailyHint: 'Una notificación al día, en español.',
     forgotten: 'Las notas de María sobre ti se han borrado.',
     forget: 'Olvida lo que sabes de mí',
+    forgetHint: 'Las notas de María sobre ti, del chat.',
     forgetAsk: 'María olvidará sus notas sobre ti. ¿Seguro?',
     forgetYes: 'Sí, olvidar',
     cancel: 'Cancelar',
