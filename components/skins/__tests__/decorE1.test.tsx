@@ -117,6 +117,19 @@ describe('decor of the 9 E1 themes', () => {
     view.unmount();
   });
 
+  it('loteria: at night glowing flags with a bulb between each two, by day no bulbs', async () => {
+    const day = await mountSkin('loteria');
+    expect(day.queryAllByTestId('decor-loteria-bulb')).toHaveLength(0);
+    day.unmount();
+    scheme.mockReturnValue('dark');
+    const night = await mountSkin('loteria');
+    const dark = SKINS.loteria.colors.dark!;
+    expect(night.getAllByTestId('decor-loteria-bulb')).toHaveLength(7);
+    expect(flat(night.getAllByTestId('decor-loteria-bulb')[0].props.style).backgroundColor).toBe(dark.extra!.bulb);
+    expect(flat(night.getByTestId('decor-loteria-number').props.style).backgroundColor).toBe(dark.a);
+    night.unmount();
+  });
+
   it('loteria: the card number is computed from the word (1-54), the card and the word share it through context', async () => {
     const view = await mountUi(
       'loteria',
@@ -247,6 +260,21 @@ describe('decor of the 9 E1 themes', () => {
     view.unmount();
   });
 
+  it('retro95 at night: the title bar stays navy with white text, though a is a light blue', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountUi(
+      'retro95',
+      <SkinHeader>
+        <Text>fejlec</Text>
+      </SkinHeader>,
+    );
+    const { a } = SKINS.retro95.colors.light!;
+    expect(flat(view.getByTestId('decor-retro95-titlebar').props.style).backgroundColor).toBe(a);
+    expect(flat(view.getByText('kimacha.exe').props.style).color).toBe('#FFFFFF');
+    expect(flat(view.getByTestId('decor-retro95-close').props.style).backgroundColor).toBe(SKINS.retro95.colors.dark!.paper);
+    view.unmount();
+  });
+
   it('y2k: +8° "new word" sticker, stars, no streak chip', async () => {
     await getDb().updateStreak();
     const view = await mountSkin('y2k');
@@ -260,12 +288,32 @@ describe('decor of the 9 E1 themes', () => {
     view.unmount();
   });
 
+  it('y2k at night: dark text on the pink sticker, lime stars', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('y2k');
+    const night = SKINS.y2k.colors.dark;
+    expect(flat(view.getByTestId('decor-y2k-sticker').props.style).backgroundColor).toBe(night?.extra?.sticker);
+    expect(flat(view.getByText('new word').props.style).color).toBe(night?.bg);
+    expect(flat(view.getAllByText('✦')[0].props.style).color).toBe(night?.extra?.star);
+    view.unmount();
+  });
+
   it("kawaii: smiling face above the word, heart in the header, with the theme's pink icon color", async () => {
     const view = await mountSkin('kawaii');
     const icon = SKINS.kawaii.colors.light?.extra?.icon;
     expect(flat(view.getByTestId('decor-kawaii-face').props.style).borderColor).toBe(icon);
     expect(view.getByTestId('decor-kawaii-heart')).toBeTruthy();
     expect(flat(view.getByText('♥').props.style).color).toBe(icon);
+    expect(view.queryByTestId('decor-kawaii-zz')).toBeNull();
+    view.unmount();
+  });
+
+  it('kawaii: in dark mode the face sleeps ("z z") in the dark icon color', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kawaii');
+    const icon = SKINS.kawaii.colors.dark?.extra?.icon;
+    expect(flat(view.getByTestId('decor-kawaii-face').props.style).borderColor).toBe(icon);
+    expect(view.getByTestId('decor-kawaii-zz')).toBeTruthy();
     view.unmount();
   });
 
