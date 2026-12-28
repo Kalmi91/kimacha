@@ -479,6 +479,19 @@ export function pcicItemsForLevel(level: PcicLevel): PcicItem[] {
   return activeDeck().byLevel[level];
 }
 
+const ALL_BY_TARGET = new Map<PcicTarget, PcicItem[]>();
+
+/** Every card of one target's deck, whichever pair is active: all four decks carry translations into the other languages. */
+export function pcicItemsOfTarget(target: PcicTarget): PcicItem[] {
+  let items = ALL_BY_TARGET.get(target);
+  if (!items) {
+    const byLevel = itemsByTarget(target);
+    items = PCIC_LEVELS.flatMap((level) => byLevel[level]);
+    ALL_BY_TARGET.set(target, items);
+  }
+  return items;
+}
+
 export function findPcicItem(id: string): PcicItem | undefined {
   return activeDeck().itemById.get(id);
 }

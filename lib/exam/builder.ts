@@ -16,6 +16,7 @@ import { activeSourceFor } from '@/lib/languagePair';
 import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import type { Sm2Card } from '@/lib/sm2';
+import { shareMeaning } from '@/lib/wordMeanings';
 import type { GapSource } from './grammarItems';
 import type { ExamItem } from './types';
 import { isExamLearned } from './unlock';
@@ -149,7 +150,7 @@ export function buildExam(input: ExamBuildInput): ExamItem[] {
   }
 
   // Matching: unambiguous, single-meaning words (no hint, slash alternative or parenthesis);
-  // within a group there is no repetition on either side.
+  // within a group there is no repetition and no shared meaning on either side.
   const matchable = (it: PcicItem) => {
     const a = answerOf(it);
     const p = promptOf(it);
@@ -165,7 +166,7 @@ export function buildExam(input: ExamBuildInput): ExamItem[] {
       const it = free[i];
       const l = answerOf(it).toLowerCase();
       const r = promptOf(it).toLowerCase();
-      if (usedWords.has(it.id) || lefts.has(l) || rights.has(r)) continue;
+      if (usedWords.has(it.id) || lefts.has(l) || rights.has(r) || group.some((g) => shareMeaning(g, it, [source, target]))) continue;
       lefts.add(l);
       rights.add(r);
       group.push(it);

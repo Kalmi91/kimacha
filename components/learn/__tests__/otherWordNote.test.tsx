@@ -51,6 +51,11 @@ it('shows the notice with the other word', () => {
   expect(view.getByTestId('learn-other-word')).toHaveTextContent(t().pcic.otherWordToo('megbízik'));
 });
 
+it('says that the dictionary form is asked when the word itself was typed in another form', () => {
+  const view = render(<PcicCardView {...props} otherWord="bízni" otherWordIsForm />);
+  expect(view.getByTestId('learn-other-word')).toHaveTextContent(t().pcic.otherFormToo('bízni'));
+});
+
 it('has no notice without another word, nor after Check', () => {
   const view = render(<PcicCardView {...props} />);
   expect(view.queryByTestId('learn-other-word')).toBeNull();

@@ -133,6 +133,8 @@ const hu: typeof en = {
     huVerbDictForm: 'Szótári alak: E/3, jelen idő (olvas, nem olvasni).',
     otherWordToo: (word: string) => `Ez is jó: „${word}”, de ez a kártya egy másik szót kér. Próbáld újra, nem számít hibának.`,
     otherWordTooShort: (word: string) => `„${word}” is jó. Írj egy másik szót!`,
+    otherFormToo: (word: string) => `„${word}” is jó, de ez a kártya a szó szótári alakját kéri. Próbáld újra, nem számít hibának.`,
+    otherFormTooShort: (word: string) => `„${word}” is jó. Írd a szótári alakot!`,
     wordOnlyHint: 'Csak a szót kérjük, nem az egész mondatot.',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: 'A mai új szavak megvannak, de még van ismétlés hátra. Kérsz még új szavakat?',

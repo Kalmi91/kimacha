@@ -44,6 +44,12 @@ describe('the tables', () => {
     expect(buildBoards(onlyDuplicates).flat()).toHaveLength(3);
   });
 
+  it('two words that share one meaning of several, on either side, never share a table', () => {
+    const [first, second] = buildBoards([word('a', 'difícil', 'difficult, hard'), word('b', 'duro', 'hard / tough')]);
+    expect([first, second]).toEqual([['a'], ['b']]);
+    expect(buildBoards([word('c', 'el carro / el coche', 'car'), word('d', 'el coche', 'automobile')])).toEqual([['c'], ['d']]);
+  });
+
   it('fewer words give smaller tables; a card shows the Spanish with its article and the English', () => {
     expect(buildBoards(items.slice(0, 7)).map((b) => b.length)).toEqual([5, 2]);
     expect(matchCard(word('x', 'el carro / el coche', 'car'))).toEqual({ es: 'el carro', en: 'car' });

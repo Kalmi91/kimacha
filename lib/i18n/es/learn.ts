@@ -139,6 +139,8 @@ const es: typeof en = {
     huVerbDictForm: 'Forma de diccionario: él/ella, presente (olvas, no olvasni).',
     otherWordToo: (word: string) => `"${word}" también es correcto, pero esta tarjeta pide otra palabra. Intenta de nuevo, no cuenta como error.`,
     otherWordTooShort: (word: string) => `"${word}" también es correcto. Escribe otra.`,
+    otherFormToo: (word: string) => `"${word}" también es correcto, pero esta tarjeta pide la forma de diccionario. Intenta de nuevo, no cuenta como error.`,
+    otherFormTooShort: (word: string) => `"${word}" también es correcto. Escribe la forma de diccionario.`,
     wordOnlyHint: 'Solo se pide la palabra, no la frase entera.',
     // FB542: asked when today's new words are done but reviews are left.
     moreNewAsk: 'Las palabras nuevas de hoy están hechas, pero quedan repasos. ¿Quieres más palabras nuevas?',

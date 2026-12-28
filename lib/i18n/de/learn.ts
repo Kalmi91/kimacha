@@ -136,6 +136,8 @@ const de: typeof en = {
     huVerbDictForm: 'Wörterbuchform: er/sie, Präsens (olvas, nicht olvasni).',
     otherWordToo: (word: string) => `„${word}“ ist auch richtig, aber diese Karte fragt nach einem anderen Wort. Versuch es noch einmal, es zählt nicht als Fehler.`,
     otherWordTooShort: (word: string) => `„${word}“ stimmt auch. Schreib ein anderes.`,
+    otherFormToo: (word: string) => `„${word}“ ist auch richtig, aber diese Karte fragt nach der Wörterbuchform. Versuch es noch einmal, es zählt nicht als Fehler.`,
+    otherFormTooShort: (word: string) => `„${word}“ stimmt auch. Schreib die Wörterbuchform.`,
     wordOnlyHint: 'Gefragt ist nur das Wort, nicht der ganze Satz.',
     moreNewAsk: 'Die neuen Wörter für heute sind geschafft, aber es stehen noch Wiederholungen an. Möchtest du mehr neue Wörter?',
     moreNewNo: 'Nein, nur Wiederholungen',

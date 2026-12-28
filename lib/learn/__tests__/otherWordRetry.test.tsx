@@ -1,4 +1,4 @@
-// Another card's right word with the same translation gets a notice and a free retry, on a Hungarian word card only.
+// Another card's right word with the same translation gets a notice and a free retry, on a word card of every language.
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('expo-router', () => ({
   useFocusEffect: (cb: () => void) => {
@@ -16,7 +16,7 @@ jest.mock('@/data/pcic', () => {
   ];
   return {
     PCIC_LEVELS: ['B1'], PCIC_VIEW_LEVELS: ['B1'],
-    pcicItemsForLevel: () => items,
+    pcicItemsOfTarget: () => [], pcicItemsForLevel: () => items,
     findPcicItem: (id: string) => items.find((item) => item.id === id),
     levelOfItem: () => 'B1',
     setPcicTarget: () => {},
@@ -125,11 +125,11 @@ it('reveals the answer on an empty Check after the notice', async () => {
   expect(hook.result.current.otherWord).toBeNull();
 });
 
-it.each(['de', 'es'] as const)('grades the same input as today with target %s', async (target) => {
+it.each(['de', 'es'] as const)('gives the same free retry with target %s', async (target) => {
   const hook = await open(target);
   await check(hook, 'megbízik');
-  expect(hook.result.current.grade?.match).toBe('wrong');
-  expect(hook.result.current.otherWord).toBeNull();
+  expect(hook.result.current.grade).toBeNull();
+  expect(hook.result.current.otherWord).toBe('megbízik');
 });
 
 // Enter blurs the field right after the submit event, so the focus has to be asked for again a moment later.

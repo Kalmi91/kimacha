@@ -47,7 +47,7 @@ import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
 // The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
 type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'recallCard' | 'handleRecall' | 'flowRows' | 'dailyNewLimit';
-export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | 'otherWord' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null; otherWord?: string | null }
+export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | 'otherWord' | 'otherWordIsForm' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null; otherWord?: string | null; otherWordIsForm?: boolean }
   & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
 export default function PcicCardView({
@@ -109,7 +109,7 @@ export default function PcicCardView({
   handleCheck,
   handleGrade,
   handleDontLearn,
-  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, flowRows, dailyNewLimit, otherWord,
+  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, flowRows, dailyNewLimit, otherWord, otherWordIsForm,
 }: PcicCardViewProps) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -139,7 +139,7 @@ export default function PcicCardView({
     const inner = (scrollRef.current as unknown as { getInnerViewRef?: () => View | null } | null)?.getInnerViewRef?.();
     if (inner) block.measureLayout(inner as never, (_x, y) => scrollRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: false }), () => {});
   };
-  const otherNote = !grade && !!otherWord && <OtherWordNote word={otherWord} short={fieldBesidePrompt || compactTyping} style={[styles.hintText, { color: colors.text }]} />;
+  const otherNote = !grade && !!otherWord && <OtherWordNote word={otherWord} form={otherWordIsForm} short={fieldBesidePrompt || compactTyping} style={[styles.hintText, { color: colors.text }]} />;
   const { setScrollerH, stepAside, onFieldLayout, relayout } = useAnswerAboveKeys(scrollRef, inputRef, kbHeight, dockH, dockLift, (!!currentItem && noteOpenFor === currentItem.id) || !!otherNote, { compact: compactTyping, promptRef, cardKey: retypeKey });
   // The keyed field stays mounted beside the prompt while optional details move below it on short screens.
   const field = useAnswerInput({
@@ -459,7 +459,7 @@ export default function PcicCardView({
       {look && !wide ? grade && <View ref={resultRef} collapsable={false} style={styles.resultAnchor}>{revealed()}</View> : revealed(columns ? 'answer' : undefined)}
       {grade && !!answerText && (
         <RetypePractice ref={retypeRef} key={`pcic-retype-${retypeKey}`} onPendingChange={setRetypePending} onOpen={() => setRetypeOpenKey(retypeKey)} onFocusField={scrollToRetype} onBlurField={() => setRetypeFocused(false)} rowScroll={rowScroll} colors={colors} answerText={answerText} target={target}
-          strictAccents={strictAccents} sentence={currentItem.kind === 'sentence'} />
+          strictAccents={strictAccents} sentence={currentItem.kind === 'sentence'} pos={currentItem.pos} />
       )}
     </>
   );
