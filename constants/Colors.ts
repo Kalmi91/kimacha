@@ -118,6 +118,7 @@ const THEMES = {
   'bauhaus-light': skinColors('bauhaus', 'light'),
   'popart-light': skinColors('popart', 'light'),
   'szecesszio-light': skinColors('szecesszio', 'light'),
+  'szecesszio-dark': skinColors('szecesszio', 'dark'),
   'kalocsai-light': skinColors('kalocsai', 'light'),
   'kalocsai-dark': skinColors('kalocsai', 'dark'),
   'memphis-light': skinColors('memphis', 'light'),
