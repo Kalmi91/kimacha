@@ -6,6 +6,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 
 // Memphis: in the background a zigzag (b) at the top right, a yellow circle (the theme's `yellow` colour,
 // fallback: the paper) at the bottom left, a turquoise (c) triangle at the bottom right. All of them sit behind the content.
+// The theme's `circle` / `triangle` colours replace the last two (at night: deep tones, so light text stays readable on them).
 
 function MemphisBackdrop() {
   const g = useGrammarColors();
@@ -14,8 +15,8 @@ function MemphisBackdrop() {
       <View style={styles.zigzag}>
         <Zigzag testID="decor-memphis-zigzag" segments={6} color={g.b} />
       </View>
-      <View testID="decor-memphis-circle" style={[styles.circle, { backgroundColor: g.extra.yellow ?? g.paper }]} />
-      <Triangle testID="decor-memphis-triangle" width={40} height={34} color={g.c} style={styles.triangle} />
+      <View testID="decor-memphis-circle" style={[styles.circle, { backgroundColor: g.extra.circle ?? g.extra.yellow ?? g.paper }]} />
+      <Triangle testID="decor-memphis-triangle" width={40} height={34} color={g.extra.triangle ?? g.c} style={styles.triangle} />
     </View>
   );
 }

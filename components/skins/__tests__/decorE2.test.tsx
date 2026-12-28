@@ -263,6 +263,19 @@ describe('decor of the 9 E2 themes', () => {
     view.unmount();
   });
 
+  it('memphis: at night the shapes take the dark colours, the text over them stays readable', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('memphis');
+    const c = SKINS.memphis.colors.dark!;
+    expect(flat(view.getAllByTestId('decor-memphis-zigzag-bar')[0].props.style).backgroundColor).toBe(c.b);
+    expect(flat(view.getByTestId('decor-memphis-circle').props.style).backgroundColor).toBe(c.extra!.circle);
+    expect(flat(view.getByTestId('decor-memphis-triangle').props.style).borderBottomColor).toBe(c.extra!.triangle);
+    for (const shape of [c.extra!.circle, c.extra!.triangle]) {
+      for (const text of [c.ink, c.mu]) expect(contrastRatio(text, shape)).toBeGreaterThanOrEqual(4.5);
+    }
+    view.unmount();
+  });
+
   it('kodex: inner border, initial in a gold box with a red letter, the other letters in the word element', async () => {
     const view = await mountSkin('kodex');
     // the mountSkin "casa" word: C drop cap + asa
