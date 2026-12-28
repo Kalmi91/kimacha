@@ -770,6 +770,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "bueno",
+      "q": {"en": "Superlative with the article (el …) of \"bueno\"?", "es": "¿Superlativo con artículo (el …) de «bueno»?"},
       "answer": "el mejor",
       "table": "irregulares",
       "wrong": {
@@ -788,6 +789,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "malo",
+      "q": {"en": "Superlative with the article (el …) of \"malo\"?", "es": "¿Superlativo con artículo (el …) de «malo»?"},
       "answer": "el peor",
       "table": "irregulares",
       "wrong": {
@@ -806,6 +808,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "grande (edad)",
+      "q": {"en": "Superlative with the article (el …) of \"grande (edad)\"?", "es": "¿Superlativo con artículo (el …) de «grande (edad)»?"},
       "answer": "el mayor",
       "table": "irregulares",
       "wrong": {
@@ -824,6 +827,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "pequeño (edad)",
+      "q": {"en": "Superlative with the article (el …) of \"pequeño (edad)\"?", "es": "¿Superlativo con artículo (el …) de «pequeño (edad)»?"},
       "answer": "el menor",
       "table": "irregulares",
       "wrong": {
@@ -842,6 +846,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "caro",
+      "q": {"en": "Superlative in -ísimo of \"caro\"?", "es": "¿Superlativo en -ísimo de «caro»?"},
       "answer": "carísimo",
       "table": "irregulares",
       "wrong": {
@@ -860,6 +865,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "fácil",
+      "q": {"en": "Superlative in -ísimo of \"fácil\"?", "es": "¿Superlativo en -ísimo de «fácil»?"},
       "answer": "facilísimo",
       "table": "irregulares",
       "wrong": {
@@ -874,6 +880,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "rico",
+      "q": {"en": "Superlative in -ísimo of \"rico\"?", "es": "¿Superlativo en -ísimo de «rico»?"},
       "answer": "riquísimo",
       "table": "irregulares",
       "wrong": {
@@ -892,6 +899,7 @@
       "kind": "form",
       "verb": "superlativo",
       "person": "largo",
+      "q": {"en": "Superlative in -ísimo of \"largo\"?", "es": "¿Superlativo en -ísimo de «largo»?"},
       "answer": "larguísimo",
       "table": "irregulares",
       "wrong": {
@@ -1293,14 +1301,7 @@
         "mayor",
         "joven"
       ],
-      "accept": [
-        [
-          "más grande"
-        ],
-        [
-          "pequeño"
-        ]
-      ],
+      "accept": [["más grande"], ["pequeño", "chico"]],
       "tr": {
         "en": "My brother is twenty and I am fifteen: he is older than I am and I am younger than he is.",
         "es": "Mi hermano tiene veinte años y yo tengo quince: él es mayor que yo y yo soy más joven que él."

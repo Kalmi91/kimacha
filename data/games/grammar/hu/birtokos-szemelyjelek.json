@@ -1027,11 +1027,11 @@
     },
     {
       "id": "birtokos-szemelyjelek-c07",
-      "sentence": "Péter magyar. A ___ kedves.",
+      "sentence": "Péter magyar. Az ő ___ kedves.",
       "options": [
         "főnöke",
         "főnököm",
-        "főnökük"
+        "főnökje"
       ],
       "correct": 0,
       "why": {
@@ -1043,9 +1043,9 @@
           "en": "főnököm means 'my boss'; the sentence is about Péter's boss.",
           "es": "főnököm significa «mi jefe»; la frase habla del jefe de Péter."
         },
-        "főnökük": {
-          "en": "főnökük means 'their boss'; Péter is one person.",
-          "es": "főnökük significa «el jefe de ellos»; Péter es una sola persona."
+        "főnökje": {
+          "en": "Not a real form: főnök takes -e in the 3rd person: főnöke.",
+          "es": "No es una forma real: főnök lleva -e en la 3.ª persona: főnöke."
         }
       },
       "examples": [
@@ -1198,7 +1198,7 @@
     },
     {
       "id": "birtokos-szemelyjelek-c10",
-      "sentence": "Kati itt van, és a ___ is itt van.",
+      "sentence": "Kati itt van, és az ő ___ is itt van.",
       "options": [
         "barátja",
         "baráta",
@@ -1242,11 +1242,11 @@
     },
     {
       "id": "birtokos-szemelyjelek-c11",
-      "sentence": "Anna otthon van. A ___ is otthon van.",
+      "sentence": "Anna otthon van. Az ő ___ is otthon van.",
       "options": [
         "kutyája",
         "kutyám",
-        "kutyájuk"
+        "kutyaja"
       ],
       "correct": 0,
       "why": {
@@ -1258,9 +1258,9 @@
           "en": "kutyám means 'my dog'; the sentence is about Anna.",
           "es": "kutyám significa «mi perro»; la frase habla de Anna."
         },
-        "kutyájuk": {
-          "en": "kutyájuk means 'their dog'; Anna is one person.",
-          "es": "kutyájuk significa «el perro de ellos»; Anna es una sola persona."
+        "kutyaja": {
+          "en": "Not a real form: the final -a lengthens before the ending: kutyája.",
+          "es": "No es una forma real: la -a final se alarga delante de la terminación: kutyája."
         }
       },
       "examples": [
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "birtokos-szemelyjelek-c13",
-      "sentence": "Kati itt van. Az ___ orvos.",
+      "sentence": "Kati itt van. Az ő ___ orvos.",
       "options": [
         "apja",
         "apája",

@@ -790,7 +790,7 @@
       "id": "genitiv-c10",
       "sentence": "___ der Kälte gehen wir spazieren.",
       "options": [
-        "Wegen",
+        "Obwohl",
         "Trotz",
         "Statt"
       ],
@@ -800,9 +800,9 @@
         "es": "Salimos a caminar aunque hace frío. A pesar de es trotz, con genitivo."
       },
       "wrong": {
-        "Wegen": {
-          "en": "Wegen means because of. The cold would then be the reason for the walk, which is not logical.",
-          "es": "Wegen significa a causa de. El frío sería entonces la razón del paseo, lo que no es lógico."
+        "Obwohl": {
+          "en": "Obwohl means although and opens a whole clause with a verb. Before a noun in the genitive you need a preposition.",
+          "es": "Obwohl significa aunque y abre una oración entera con verbo. Delante de un sustantivo en genitivo necesitas una preposición."
         },
         "Statt": {
           "en": "Statt means instead of. The cold cannot replace something in this sentence.",
@@ -914,7 +914,7 @@
       "sentence": "Das Auto der ___ ist alt.",
       "options": [
         "Frau",
-        "Frauen",
+        "Frauens",
         "Fraus"
       ],
       "correct": 0,
@@ -923,9 +923,9 @@
         "es": "Los sustantivos femeninos no cambian en genitivo: solo el artículo pasa a der. Así: der Frau."
       },
       "wrong": {
-        "Frauen": {
-          "en": "Frauen is the plural. The sentence talks about one woman, so the singular Frau is needed.",
-          "es": "Frauen es el plural. La oración habla de una mujer, así que se necesita el singular Frau."
+        "Frauens": {
+          "en": "Frauens puts a plural and an -s together. That form does not exist; after der the feminine singular stays Frau.",
+          "es": "Frauens junta un plural y una -s. Esa forma no existe; después de der, el singular femenino sigue siendo Frau."
         },
         "Fraus": {
           "en": "Fraus adds a masculine ending. Feminine nouns never take -s in the genitive.",

@@ -653,6 +653,7 @@
       "person": "das Haus",
       "q": { "en": "Write \"um\" followed by the neuter noun \"Haus\" with its definite article, in the accusative.", "es": "Escribe «um» seguido del sustantivo neutro «Haus» con su artículo determinado, en acusativo." },
       "answer": "um das Haus",
+      "accept": ["ums Haus"],
       "table": "akk-durch-um"
     },
     {
@@ -733,6 +734,7 @@
       "person": "um",
       "q": { "en": "How do you write \"um\" plus the definite article of a neuter noun?", "es": "¿Cómo se escribe «um» con el artículo determinado de un sustantivo neutro?" },
       "answer": "um das",
+      "accept": ["ums"],
       "table": "akk-artikel"
     },
     {

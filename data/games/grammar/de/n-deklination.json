@@ -416,7 +416,7 @@
       "sentence": "Das ist das Auto meines ___.",
       "options": [
         "Nachbar",
-        "Nachbars",
+        "Nachbarns",
         "Nachbarn"
       ],
       "correct": 2,
@@ -429,9 +429,9 @@
           "en": "Nachbar without an ending is the nominative. The genitive after meines needs the ending -n.",
           "es": "Nachbar sin terminación es el nominativo. El genitivo después de meines necesita la terminación -n."
         },
-        "Nachbars": {
-          "en": "Nachbars follows the pattern of normal masculine nouns (des Lehrers). Weak nouns take -n or -en instead of -s.",
-          "es": "Nachbars sigue el patrón de los sustantivos masculinos normales (des Lehrers). Los sustantivos débiles toman -n o -en en lugar de -s."
+        "Nachbarns": {
+          "en": "Nachbarns adds -s to the weak ending. Only a few nouns such as Name do that (des Namens); Nachbar takes just -n.",
+          "es": "Nachbarns añade -s a la terminación débil. Solo lo hacen unos pocos sustantivos como Name (des Namens); Nachbar lleva solo -n."
         }
       },
       "examples": [

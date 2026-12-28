@@ -1344,13 +1344,7 @@
         "es": "Dudo que ellos sepan la respuesta."
       },
       "answer": "Dudaba que ellos supieran la respuesta.",
-      "accept": [
-        "Dudaba que ellos supiesen la respuesta.",
-        "Dudaba que supieran la respuesta.",
-        "Dudaba que supiesen la respuesta.",
-        "Dudé que ellos supieran la respuesta.",
-        "Dudé que ellos supiesen la respuesta."
-      ],
+      "accept": ["Dudaba que ellos supiesen la respuesta.", "Dudaba que supieran la respuesta.", "Dudaba que supiesen la respuesta.", "Dudé que ellos supieran la respuesta.", "Dudé que ellos supiesen la respuesta.", "Dudé que supieran la respuesta.", "Dudé que supiesen la respuesta."],
       "wordIds": [
         "817",
         "74",

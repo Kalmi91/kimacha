@@ -782,6 +782,7 @@
       "verb": "expresión",
       "person": "Hoy no llueve, pero llevo el paraguas ___.",
       "answer": "por si acaso",
+      "accept": ["por si las dudas", "por las dudas"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "para si acaso": {
@@ -796,6 +797,7 @@
       "verb": "expresión",
       "person": "Necesito ___ dos horas para terminar el trabajo.",
       "answer": "por lo menos",
+      "accept": ["al menos", "como mínimo"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "para lo menos": {
@@ -838,6 +840,7 @@
       "verb": "expresión",
       "person": "Perdí el autobús, pero ___ pasó otro enseguida.",
       "answer": "por suerte",
+      "accept": ["por fortuna"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "para suerte": {
@@ -852,6 +855,7 @@
       "verb": "expresión",
       "person": "Quiero viajar, pero ___ no tengo dinero.",
       "answer": "por desgracia",
+      "accept": ["por ahora", "por el momento", "por lo pronto"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "para desgracia": {
@@ -866,6 +870,7 @@
       "verb": "expresión",
       "person": "Sin buscarla, vi a mi profesora en el mercado ___.",
       "answer": "por casualidad",
+      "accept": ["de casualidad"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "para casualidad": {
@@ -894,6 +899,7 @@
       "verb": "expresión",
       "person": "Hay carteles ___ en el centro.",
       "answer": "por todas partes",
+      "accept": ["por todos lados"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "para todas partes": {
@@ -922,6 +928,7 @@
       "verb": "expresión",
       "person": "Rompí un vaso, pero ___.",
       "answer": "no es para tanto",
+      "accept": ["no fue para tanto"],
       "table": "por-para-avanzado-expresiones",
       "wrong": {
         "no es por tanto": {

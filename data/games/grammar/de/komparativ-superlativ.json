@@ -501,7 +501,7 @@
     },
     {
       "id": "komparativ-superlativ-c04",
-      "sentence": "Im Sommer ist es ___.",
+      "sentence": "Von allen Jahreszeiten ist es im Sommer ___.",
       "options": [
         "am wärmsten",
         "wärmer",
@@ -527,8 +527,8 @@
         "Im August ist es am heißesten."
       ],
       "tr": {
-        "en": "In summer it is the warmest.",
-        "es": "En verano hace más calor."
+        "en": "Of all the seasons, it is warmest in summer.",
+        "es": "De todas las estaciones, en verano es cuando hace más calor."
       }
     },
     {
@@ -541,7 +541,7 @@
     },
     {
       "id": "komparativ-superlativ-c05",
-      "sentence": "Das Auto ist teuer, aber das Haus ist ___.",
+      "sentence": "Das Auto ist teuer, aber das Haus ist noch ___.",
       "options": [
         "teuerer",
         "teurer",
@@ -567,8 +567,8 @@
         "Die Jacke ist teurer als die Hose."
       ],
       "tr": {
-        "en": "The car is expensive, but the house is more expensive.",
-        "es": "El carro es caro, pero la casa es más cara."
+        "en": "The car is expensive, but the house is even more expensive.",
+        "es": "El carro es caro, pero la casa es todavía más cara."
       }
     },
     {

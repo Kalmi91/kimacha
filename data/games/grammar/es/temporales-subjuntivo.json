@@ -1109,11 +1109,7 @@
         "es": "Tú comes. Yo hago la tarea. (Antes de que…)"
       },
       "answer": "Antes de que tú comas, hago la tarea.",
-      "accept": [
-        "Antes de que comas, hago la tarea.",
-        "Hago la tarea antes de que comas.",
-        "Hago la tarea antes de que tú comas."
-      ],
+      "accept": ["Antes de que comas, hago la tarea.", "Hago la tarea antes de que comas.", "Hago la tarea antes de que tú comas.", "Antes de que tú comas, yo hago la tarea.", "Antes de que comas, yo hago la tarea.", "Yo hago la tarea antes de que comas.", "Yo hago la tarea antes de que tú comas."],
       "wordIds": [
         "25",
         "76",
@@ -1218,6 +1214,7 @@
         "salga",
         "comamos"
       ],
+      "accept": [[], [], ["comemos"]],
       "tr": {
         "en": "I always call my mom when I leave work. Today I am going to call her when I leave at five. After we eat, we go to the park.",
         "es": "Siempre llamo a mi mamá cuando yo salgo (salir) del trabajo. Hoy la voy a llamar cuando yo salga (salir) a las cinco. Después de que nosotros comamos (comer), vamos al parque."

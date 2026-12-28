@@ -1315,9 +1315,7 @@
       "es": "Anybody lives in that old house.",
       "wrongIndex": 0,
       "answer": "Somebody",
-      "accept": [
-        "Someone"
-      ],
+      "accept": ["Someone", "Nobody"],
       "explain": {
         "en": "A positive statement about an unknown person: somebody.",
         "es": "Una afirmación sobre alguien desconocido: somebody."

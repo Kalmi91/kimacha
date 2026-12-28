@@ -58,7 +58,7 @@
  "This would treat casa as masculine, but casa is feminine, so bonita is the right form; correctly: La casa es muy bonita.": "Das würde casa als maskulin behandeln, aber casa ist feminin, daher ist bonita die richtige Form; richtig: La casa es muy bonita.",
  "This would say there are several houses, but here it is about one, feminine house; correctly: La casa es muy bonita.": "Das würde mehrere Häuser andeuten, aber hier geht es um ein einziges, feminines Haus; richtig: La casa es muy bonita.",
  "The house is very beautiful.": "Das Haus ist sehr schön.",
- "Coches is masculine plural: nuevos.": "Coches ist maskulin Plural: nuevos.",
+ "Carros is masculine plural: nuevos.": "Carros ist maskulin Plural: nuevos.",
  "This would say there is a single car, but carros is plural; correctly: Los carros son nuevos.": "Das würde ein einziges Auto andeuten, aber carros steht im Plural; richtig: Los carros son nuevos.",
  "This would treat carros as feminine, but carro is masculine; correctly: Los carros son nuevos.": "Das würde carros als feminin behandeln, aber carro ist maskulin; richtig: Los carros son nuevos.",
  "The cars are new.": "Die Autos sind neu.",
@@ -266,5 +266,6 @@
  "rooms": "Zimmer (Plural)",
  "lesson": "Lektion",
  "comfortable": "bequem",
- "German (feminine plural)": "deutsche (Femininum Plural)"
+ "German (feminine plural)": "deutsche (Femininum Plural)",
+  "Mixed gender goes with a group of masculine and feminine nouns; here there is one single noun, problema, so this rule does not apply.": "Gemischtes Genus betrifft eine Gruppe aus maskulinen und femininen Nomen; hier steht nur ein Nomen, problema, also gilt diese Regel nicht."
 }

@@ -1417,6 +1417,7 @@
       "es": "When the baby is hungry, she ___.",
       "word": "cry",
       "answer": "cries",
+      "accept": ["eats"],
       "tr": {
         "en": "When the baby is hungry, she cries.",
         "es": "Cuando la bebé tiene hambre, llora."

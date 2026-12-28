@@ -586,7 +586,7 @@
       "options": [
         "Gáborral",
         "Gáborrel",
-        "Gábornak"
+        "Gáborval"
       ],
       "correct": 0,
       "why": {
@@ -598,9 +598,9 @@
           "en": "Gáborrel uses the front ending -vel; Gábor has back vowels, so it is -val.",
           "es": "Gáborrel usa la terminación anterior -vel; Gábor tiene vocales posteriores, así que es -val."
         },
-        "Gábornak": {
-          "en": "Gábornak is 'to / for Gábor'; the sentence would say that I work for Gábor, not with him.",
-          "es": "Gábornak es «a / para Gábor»; la frase diría que trabajo para Gábor, no con él."
+        "Gáborval": {
+          "en": "After a consonant the v copies it: Gábor + val is Gáborral, never Gáborval.",
+          "es": "Después de una consonante la v la copia: Gábor + val es Gáborral, nunca Gáborval."
         }
       },
       "examples": [
@@ -668,7 +668,7 @@
       "options": [
         "velem",
         "veled",
-        "vele"
+        "nekem"
       ],
       "correct": 0,
       "why": {
@@ -680,9 +680,9 @@
           "en": "veled is 'with you'; the question would ask Péter to come with himself.",
           "es": "veled es «contigo»; la pregunta pediría a Péter que viniera consigo mismo."
         },
-        "vele": {
-          "en": "vele is 'with him or her'; the question would be about a third person, not about the speaker.",
-          "es": "vele es «con él o con ella»; la pregunta trataría de una tercera persona, no del hablante."
+        "nekem": {
+          "en": "nekem is 'to me'; going together with someone needs -val/-vel.",
+          "es": "nekem es «a mí»; ir junto con alguien necesita -val/-vel."
         }
       },
       "examples": [
@@ -708,7 +708,7 @@
       "options": [
         "veled",
         "velem",
-        "vele"
+        "neked"
       ],
       "correct": 0,
       "why": {
@@ -720,9 +720,9 @@
           "en": "velem is 'with me'; the sentence would say 'I go with myself'.",
           "es": "velem es «conmigo»; la frase diría «voy conmigo mismo»."
         },
-        "vele": {
-          "en": "vele is 'with him or her'; Kati would be spoken about, not spoken to.",
-          "es": "vele es «con él o con ella»; se hablaría de Kati, no a Kati."
+        "neked": {
+          "en": "neked is 'to you'; going together with someone needs -val/-vel.",
+          "es": "neked es «a ti»; ir junto con alguien necesita -val/-vel."
         }
       },
       "examples": [
@@ -787,7 +787,7 @@
       "options": [
         "vele",
         "velük",
-        "velem"
+        "neki"
       ],
       "correct": 0,
       "why": {
@@ -799,9 +799,9 @@
           "en": "velük is 'with them'; Gábor would go with several people.",
           "es": "velük es «con ellos»; Gábor iría con varias personas."
         },
-        "velem": {
-          "en": "velem is 'with me'; Gábor would go with the speaker.",
-          "es": "velem es «conmigo»; Gábor iría con el hablante."
+        "neki": {
+          "en": "neki is 'to her'; going together with someone needs -val/-vel.",
+          "es": "neki es «a ella»; ir junto con alguien necesita -val/-vel."
         }
       },
       "examples": [
@@ -828,7 +828,7 @@
       "options": [
         "veletek",
         "velünk",
-        "velük"
+        "nektek"
       ],
       "correct": 0,
       "why": {
@@ -840,9 +840,9 @@
           "en": "velünk is 'with us'; the sentence would say 'we go with ourselves'.",
           "es": "velünk es «con nosotros»; la frase diría «vamos con nosotros mismos»."
         },
-        "velük": {
-          "en": "velük is 'with them'; another group would be involved, not the people asked.",
-          "es": "velük es «con ellos»; entraría otro grupo, no las personas a quienes se pregunta."
+        "nektek": {
+          "en": "nektek is 'to you all'; going together with someone needs -val/-vel.",
+          "es": "nektek es «a ustedes»; ir junto con alguien necesita -val/-vel."
         }
       },
       "examples": [
@@ -868,7 +868,7 @@
       "options": [
         "velük",
         "vele",
-        "velünk"
+        "nekik"
       ],
       "correct": 0,
       "why": {
@@ -880,9 +880,9 @@
           "en": "vele is 'with him or her'; it would mean only one of them.",
           "es": "vele es «con él o con ella»; significaría solo uno de ellos."
         },
-        "velünk": {
-          "en": "velünk is 'with us'; Kati would be with the speaker too.",
-          "es": "velünk es «con nosotros»; Kati estaría también con el hablante."
+        "nekik": {
+          "en": "nekik is 'to them'; being together with someone needs -val/-vel.",
+          "es": "nekik es «a ellos»; estar junto con alguien necesita -val/-vel."
         }
       },
       "examples": [
@@ -988,7 +988,7 @@
       "options": [
         "orvossal",
         "orvossel",
-        "orvosnál"
+        "orvosval"
       ],
       "correct": 0,
       "why": {
@@ -1000,9 +1000,9 @@
           "en": "orvossel uses the front ending -vel; orvos has back vowels (o, o), so it is -sal.",
           "es": "orvossel usa la terminación anterior -vel; orvos tiene vocales posteriores (o, o), así que es -sal."
         },
-        "orvosnál": {
-          "en": "orvosnál is 'at the doctor's'; the sentence would say where you talk, not with whom.",
-          "es": "orvosnál es «en la consulta del médico»; la frase diría dónde hablas, no con quién."
+        "orvosval": {
+          "en": "After a consonant the v copies it: orvos + val is orvossal, never orvosval.",
+          "es": "Después de una consonante la v la copia: orvos + val es orvossal, nunca orvosval."
         }
       },
       "examples": [

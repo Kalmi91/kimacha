@@ -640,6 +640,7 @@
       "person": "A la tienda.",
       "q": { "en": "Which question word goes with the answer \"A la tienda.\"?", "es": "¿Palabra interrogativa para la respuesta «A la tienda.»?" },
       "answer": "adónde",
+      "accept": ["a dónde"],
       "table": "interrogativos-respuestas",
       "wrong": {
         "dónde": {
@@ -1130,6 +1131,7 @@
         "Dónde",
         "quién"
       ],
+      "accept": [["En dónde"], []],
       "tr": {
         "en": "I live near the park. Where do you live? I work with my brother. Who do you work with?",
         "es": "Vivo cerca del parque. ¿Dónde vives tú? Trabajo con mi hermano. ¿Con quién trabajas tú?"
@@ -1148,6 +1150,7 @@
         "Cuándo",
         "Cuánto"
       ],
+      "accept": [["A qué hora"], []],
       "tr": {
         "en": "The class starts at eight. When does your class start? The coffee costs twenty pesos. How much does your coffee cost?",
         "es": "La clase empieza a las ocho. ¿Cuándo empieza tu clase? El café cuesta veinte pesos. ¿Cuánto cuesta tu café?"
@@ -1184,6 +1187,7 @@
         "Cuántos",
         "Cuándo"
       ],
+      "accept": [[], ["En qué mes"]],
       "tr": {
         "en": "My sister has three children. How many children do you have? My exam is in May. When is your exam?",
         "es": "Mi hermana tiene tres hijos. ¿Cuántos hijos tienes tú? Mi examen es en mayo. ¿Cuándo es tu examen?"

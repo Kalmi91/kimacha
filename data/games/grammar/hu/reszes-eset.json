@@ -399,7 +399,7 @@
       "options": [
         "Péternek",
         "Péternak",
-        "Péterrel"
+        "Pétert"
       ],
       "correct": 0,
       "why": {
@@ -411,9 +411,9 @@
           "en": "Péternak uses the back ending -nak; Péter has front vowels, so it is -nek.",
           "es": "Péternak usa la terminación posterior -nak; Péter tiene vocales anteriores, así que es -nek."
         },
-        "Péterrel": {
-          "en": "Péterrel means 'with Péter': 'I send a letter together with Péter', not 'to Péter'.",
-          "es": "Péterrel significa «con Péter»: «envío una carta junto con Péter», no «a Péter»."
+        "Pétert": {
+          "en": "Pétert is the object form (-t): it would mean that Péter himself is sent.",
+          "es": "Pétert es la forma de objeto (-t): significaría que se envía a Péter mismo."
         }
       },
       "examples": [
@@ -557,7 +557,7 @@
     },
     {
       "id": "reszes-eset-c05",
-      "sentence": "Kati, segítek ___.",
+      "sentence": "Kati, fáradt vagy? Segítek ___.",
       "options": [
         "neked",
         "nekem",
@@ -583,8 +583,8 @@
         "Adok neked egy ajándékot."
       ],
       "tr": {
-        "en": "Kati, I will help you.",
-        "es": "Kati, te ayudo."
+        "en": "Kati, are you tired? I will help you.",
+        "es": "Kati, ¿estás cansada? Te ayudo."
       }
     },
     {
@@ -1033,7 +1033,7 @@
       "options": [
         "Lupitának",
         "Lupitanak",
-        "Lupitával"
+        "Lupitát"
       ],
       "correct": 0,
       "why": {
@@ -1045,9 +1045,9 @@
           "en": "Lupitanak is not a real form: the final a must lengthen to á before the ending.",
           "es": "Lupitanak no es una forma real: la a final debe alargarse a á ante la terminación."
         },
-        "Lupitával": {
-          "en": "Lupitával means 'with Lupita'; Diego would write a message together with her, not to her.",
-          "es": "Lupitával significa «con Lupita»; Diego escribiría un mensaje junto con ella, no a ella."
+        "Lupitát": {
+          "en": "Lupitát is the object form (-t): what is written is the message, not Lupita.",
+          "es": "Lupitát es la forma de objeto (-t): lo que se escribe es el mensaje, no Lupita."
         }
       },
       "examples": [

@@ -1468,6 +1468,7 @@
         "otra",
         "misma"
       ],
+      "accept": [["toda"], [], []],
       "tr": {
         "en": "In every house there is a kitchen. This house is small, but the other one is big. My brother and I live together, in the same house.",
         "es": "En cada casa hay una cocina. Esta casa es pequeña, pero la otra es grande. Mi hermano y yo vivimos juntos, en la misma casa."

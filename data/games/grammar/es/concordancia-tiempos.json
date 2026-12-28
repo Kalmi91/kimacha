@@ -838,6 +838,7 @@
       "verb": "forma",
       "person": "Me alegra que por fin ___ (tú, terminar) la declaración de impuestos.",
       "answer": "hayas terminado",
+      "accept": ["termines"],
       "table": "concordancia-frases",
       "wrong": {
         "termines": {
@@ -852,6 +853,7 @@
       "verb": "forma",
       "person": "Es posible que el banco ya ___ (cobrar) la comisión de este mes.",
       "answer": "haya cobrado",
+      "accept": ["cobre"],
       "table": "concordancia-frases",
       "wrong": {
         "cobre": {
@@ -866,6 +868,7 @@
       "verb": "forma",
       "person": "Ojalá que los vecinos ya ___ (sacar) la basura.",
       "answer": "hayan sacado",
+      "accept": ["saquen"],
       "table": "concordancia-frases",
       "wrong": {
         "saquen": {

@@ -58,7 +58,7 @@
  "This would treat casa as masculine, but casa is feminine, so bonita is the right form; correctly: La casa es muy bonita.": "Ez a casa szót hímneműnek venné, de a casa nőnemű, ezért a bonita a helyes alak; helyesen: La casa es muy bonita.",
  "This would say there are several houses, but here it is about one, feminine house; correctly: La casa es muy bonita.": "Ez több házat jelentene, de itt egyetlen, nőnemű házról van szó; helyesen: La casa es muy bonita.",
  "The house is very beautiful.": "A ház nagyon szép.",
- "Coches is masculine plural: nuevos.": "A coches hímnemű többes számú: nuevos.",
+ "Carros is masculine plural: nuevos.": "A carros hímnemű többes számú: nuevos.",
  "This would say there is a single car, but carros is plural; correctly: Los carros son nuevos.": "Ez egyetlen autót jelentene, de a carros többes szám; helyesen: Los carros son nuevos.",
  "This would treat carros as feminine, but carro is masculine; correctly: Los carros son nuevos.": "Ez a carros szót nőneműnek venné, de a carro hímnemű; helyesen: Los carros son nuevos.",
  "The cars are new.": "Az autók újak.",
@@ -272,5 +272,6 @@
  "rooms": "szobák",
  "lesson": "lecke",
  "comfortable": "kényelmes",
- "German (feminine plural)": "német (nőnemű többes szám)"
+ "German (feminine plural)": "német (nőnemű többes szám)",
+  "Mixed gender goes with a group of masculine and feminine nouns; here there is one single noun, problema, so this rule does not apply.": "A vegyes nem szabálya hím- és nőnemű főnevek csoportjára vonatkozik; itt egyetlen főnév van, a problema, ezért ez a szabály nem játszik."
 }

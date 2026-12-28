@@ -913,6 +913,7 @@
       "person": "7. März",
       "q": { "en": "How do you say the date \"7. März\" in German? (with \"am\")", "es": "¿Cómo se dice la fecha «7. März» en alemán? (con «am»)" },
       "answer": "am siebten März",
+      "accept": ["am siebenten März"],
       "table": "datum"
     },
     {

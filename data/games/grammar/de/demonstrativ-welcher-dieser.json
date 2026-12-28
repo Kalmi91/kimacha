@@ -363,6 +363,7 @@
       "kind": "form",
       "verb": "Akkusativ",
       "person": "maskulin",
+      "q": {"en": "How do \"dieser\" and \"Pullover\" look together? (accusative, masculine)", "es": "¿Cómo quedan «dieser» y «Pullover» juntos? (acusativo, masculino)"},
       "answer": "diesen Pullover",
       "table": "dieser"
     },
@@ -403,6 +404,7 @@
       "kind": "form",
       "verb": "Akkusativ",
       "person": "maskulin",
+      "q": {"en": "How do \"welcher\" and \"Mann\" look together? (accusative, masculine)", "es": "¿Cómo quedan «welcher» y «Mann» juntos? (acusativo, masculino)"},
       "answer": "welchen Mann",
       "table": "welcher"
     },
@@ -443,6 +445,7 @@
       "kind": "form",
       "verb": "Dativ",
       "person": "feminin",
+      "q": {"en": "How do \"dieser\" and \"Tasche\" look together? (dative, feminine)", "es": "¿Cómo quedan «dieser» y «Tasche» juntos? (dativo, femenino)"},
       "answer": "dieser Tasche",
       "table": "dieser"
     },
@@ -522,6 +525,7 @@
       "kind": "form",
       "verb": "Dativ",
       "person": "feminin",
+      "q": {"en": "How do \"welcher\" and \"Frau\" look together? (dative, feminine)", "es": "¿Cómo quedan «welcher» y «Frau» juntos? (dativo, femenino)"},
       "answer": "welcher Frau",
       "table": "welcher"
     },
@@ -562,6 +566,7 @@
       "kind": "form",
       "verb": "Nominativ",
       "person": "neutral",
+      "q": {"en": "How do \"dieser\" and \"Hemd\" look together? (nominative, neuter)", "es": "¿Cómo quedan «dieser» y «Hemd» juntos? (nominativo, neutro)"},
       "answer": "dieses Hemd",
       "table": "dieser"
     },
@@ -602,6 +607,7 @@
       "kind": "form",
       "verb": "Dativ",
       "person": "neutral",
+      "q": {"en": "How do \"welcher\" and \"Kind\" look together? (dative, neuter)", "es": "¿Cómo quedan «welcher» y «Kind» juntos? (dativo, neutro)"},
       "answer": "welchem Kind",
       "table": "welcher"
     },
@@ -681,6 +687,7 @@
       "kind": "form",
       "verb": "Dativ",
       "person": "Plural",
+      "q": {"en": "How do \"dieser\" and \"Schuhe\" look together? (dative, plural)", "es": "¿Cómo quedan «dieser» y «Schuhe» juntos? (dativo, plural)"},
       "answer": "diesen Schuhen",
       "table": "dieser"
     },
@@ -721,6 +728,7 @@
       "kind": "form",
       "verb": "Nominativ",
       "person": "maskulin",
+      "q": {"en": "How do \"welcher\" and \"Mann\" look together? (nominative, masculine)", "es": "¿Cómo quedan «welcher» y «Mann» juntos? (nominativo, masculino)"},
       "answer": "welcher Mann",
       "table": "welcher"
     },
@@ -761,6 +769,7 @@
       "kind": "form",
       "verb": "Dativ",
       "person": "maskulin",
+      "q": {"en": "How do \"dieser\" and \"Pullover\" look together? (dative, masculine)", "es": "¿Cómo quedan «dieser» y «Pullover» juntos? (dativo, masculino)"},
       "answer": "diesem Pullover",
       "table": "dieser"
     },
@@ -840,6 +849,7 @@
       "kind": "form",
       "verb": "Dativ",
       "person": "Plural",
+      "q": {"en": "How do \"welcher\" and \"Kinder\" look together? (dative, plural)", "es": "¿Cómo quedan «welcher» y «Kinder» juntos? (dativo, plural)"},
       "answer": "welchen Kindern",
       "table": "welcher"
     },
@@ -880,6 +890,7 @@
       "kind": "form",
       "verb": "Nominativ",
       "person": "Plural",
+      "q": {"en": "How do \"dieser\" and \"Schuhe\" look together? (nominative, plural)", "es": "¿Cómo quedan «dieser» y «Schuhe» juntos? (nominativo, plural)"},
       "answer": "diese Schuhe",
       "table": "dieser"
     },
@@ -920,6 +931,7 @@
       "kind": "form",
       "verb": "Akkusativ",
       "person": "neutral",
+      "q": {"en": "How do \"welcher\" and \"Kind\" look together? (accusative, neuter)", "es": "¿Cómo quedan «welcher» y «Kind» juntos? (acusativo, neutro)"},
       "answer": "welches Kind",
       "table": "welcher"
     },

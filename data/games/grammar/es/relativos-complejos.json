@@ -930,6 +930,7 @@
       "verb": "hueco",
       "person": "Todo ___ tengo es tuyo.",
       "answer": "lo que",
+      "accept": ["cuanto"],
       "table": "relc-hueco",
       "wrong": {
         "que": {

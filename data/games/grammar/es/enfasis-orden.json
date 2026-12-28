@@ -545,8 +545,8 @@
       ],
       "correct": 2,
       "why": {
-        "en": "Pero sets her against mi marido: sí.",
-        "es": "Pero la opone a mi marido: sí."
+        "en": "Pero sets her against mi esposo: sí.",
+        "es": "Pero la opone a mi esposo: sí."
       },
       "wrong": {
         "tampoco": {
@@ -944,6 +944,7 @@
       "verb": "forma",
       "person": "No me devolvió el dinero y ___ (hasta o ni siquiera) me contestó.",
       "answer": "ni siquiera",
+      "accept": ["ni"],
       "table": "enfasis-frases",
       "wrong": {
         "hasta": {

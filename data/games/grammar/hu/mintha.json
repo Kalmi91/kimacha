@@ -486,6 +486,7 @@
       "verb": "van",
       "person": "mintha (most)",
       "answer": "lenne",
+      "accept": ["volna"],
       "table": "mintha-forms"
     },
     {
@@ -566,6 +567,7 @@
       "verb": "van",
       "person": "te",
       "answer": "lennél",
+      "accept": ["volnál"],
       "table": "mintha-persons"
     },
     {
@@ -804,6 +806,7 @@
       "verb": "van",
       "person": "ők / Önök",
       "answer": "lennének",
+      "accept": ["volnának"],
       "table": "mintha-persons"
     },
     {
@@ -948,6 +951,7 @@
       "verb": "van",
       "person": "ti",
       "answer": "lennétek",
+      "accept": ["volnátok"],
       "table": "mintha-persons"
     },
     {

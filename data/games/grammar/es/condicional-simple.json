@@ -1130,9 +1130,9 @@
       "id": "cd-01",
       "sentence": "No es una orden, pero tú ___ descansar más.",
       "options": [
-        "Deberías",
-        "Debes",
-        "Debería"
+        "deberías",
+        "debes",
+        "debería"
       ],
       "correct": 0,
       "why": {
@@ -1140,11 +1140,11 @@
         "es": "Consejo suave para tú: deberías, no una obligación."
       },
       "wrong": {
-        "Debes": {
+        "debes": {
           "en": "\"Debes\" is present tense: with it the sentence would mean you MUST rest, as an obligation, not the soft advice that deberías expresses.",
           "es": "«Debes» es presente: con él la frase diría que TIENES QUE descansar, como obligación, no el consejo suave que expresa deberías."
         },
-        "Debería": {
+        "debería": {
           "en": "\"Debería\" is a correct conditional form, but for yo/he-she-usted: with it the sentence would mean I or he/she should rest, not that YOU should.",
           "es": "«Debería» es una forma correcta del condicional, pero para yo/él-ella-usted: con ella la frase diría que YO o ÉL/ELLA debería descansar, no que TÚ."
         }
@@ -1159,7 +1159,7 @@
       },
       "tr": {
         "en": "It's not an order, but you should rest more.",
-        "es": "No es una orden, pero tú Deberías descansar más."
+        "es": "No es una orden, pero tú deberías descansar más."
       }
     },
     {
@@ -1238,9 +1238,9 @@
       "id": "cd-04",
       "sentence": "En tu lugar, ___ buena idea invitar a Ana.",
       "options": [
-        "Sería",
-        "Es",
-        "Era"
+        "sería",
+        "es",
+        "era"
       ],
       "correct": 0,
       "why": {
@@ -1248,11 +1248,11 @@
         "es": "Algo hipotético, aún no real: sería buena idea."
       },
       "wrong": {
-        "Es": {
+        "es": {
           "en": "\"Es\" is present tense: with it the sentence would state as a fact that it is a good idea to invite Ana, not the cautious hypothesis that sería expresses.",
           "es": "«Es» es presente: con él la frase afirmaría como hecho que es buena idea invitar a Ana, no la hipótesis cautelosa que expresa sería."
         },
-        "Era": {
+        "era": {
           "en": "\"Era\" is past tense: with it the sentence would mean it used to be a good idea to invite Ana, not that it would be one now, hypothetically.",
           "es": "«Era» es pasado: con él la frase significaría que antes era buena idea invitar a Ana, no que ahora, hipotéticamente, lo sería."
         }
@@ -1267,7 +1267,7 @@
       },
       "tr": {
         "en": "In your place, it would be a good idea to invite Ana.",
-        "es": "En tu lugar, Sería buena idea invitar a Ana."
+        "es": "En tu lugar, sería buena idea invitar a Ana."
       }
     },
     {
@@ -3411,8 +3411,8 @@
         "es": "Si pudiera, yo viviría (vivir) en la playa, comería (comer) pescado todos los días y sería (ser) muy feliz."
       },
       "why": {
-        "en": "A wish that is not real (si pudiera): condicional, yo: viviría, comería, sería (ser is irregular: ser + -ía).",
-        "es": "Un deseo que no es real (si pudiera): condicional, yo: viviría, comería, sería (ser es irregular: ser + -ía)."
+        "en": "A wish that is not real (si pudiera): condicional, yo: viviría, comería, sería (ser is regular here: ser + -ía).",
+        "es": "Un deseo que no es real (si pudiera): condicional, yo: viviría, comería, sería (ser es regular aquí: ser + -ía)."
       }
     },
     {
@@ -3605,12 +3605,12 @@
         "venir",
         "vivir"
       ],
-      "es": "Si ella tuviera tiempo, ___ una torta para la fiesta.",
+      "es": "Si ella tuviera tiempo, ___ un pastel para la fiesta.",
       "word": "hacer",
       "answer": "haría",
       "tr": {
         "en": "If she had time, she would make a cake for the party.",
-        "es": "Si ella tuviera tiempo, haría una torta para la fiesta."
+        "es": "Si ella tuviera tiempo, haría un pastel para la fiesta."
       },
       "why": {
         "en": "An imagined situation takes the condicional; hacer, ella: haría (short stem har-).",

@@ -840,9 +840,9 @@
       "id": "fu-06",
       "sentence": "¿Dónde está Luis? No sé, ___ en el trabajo, como siempre.",
       "options": [
-        "Estará",
-        "Estuvo",
-        "Está"
+        "estará",
+        "estuvo",
+        "está"
       ],
       "correct": 0,
       "why": {
@@ -850,11 +850,11 @@
         "es": "El futuro aquí es conjetura sobre el presente: estará trabajando."
       },
       "wrong": {
-        "Estuvo": {
+        "estuvo": {
           "en": "This would say: “he was there (a past fact), not a guess about now”, which does not fit here; correctly: Estará en el trabajo, como siempre.",
           "es": "Esto diría: «estuvo allí (hecho pasado), no una conjetura sobre ahora», lo cual no encaja aquí; correctamente: Estará en el trabajo, como siempre."
         },
-        "Está": {
+        "está": {
           "en": "This would say: “he is definitely there (a checked fact), not a guess”, which does not fit here; correctly: Estará en el trabajo, como siempre.",
           "es": "Esto diría: «está allí seguro (hecho comprobado), no una conjetura», lo cual no encaja aquí; correctamente: Estará en el trabajo, como siempre."
         }
@@ -867,7 +867,7 @@
         "from": "presente",
         "to": "futuro-simple"
       },
-      "tr": { "en": "Where is Luis? I don't know, he's probably at work, as always.", "es": "¿Dónde está Luis? No sé, Estará en el trabajo, como siempre." }
+      "tr": { "en": "Where is Luis? I don't know, he's probably at work, as always.", "es": "¿Dónde está Luis? No sé, estará en el trabajo, como siempre." }
     },
     {
       "id": "fu-07",

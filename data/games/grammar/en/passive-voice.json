@@ -447,7 +447,7 @@
       "options": [
         "were lost",
         "lost",
-        "are lost"
+        "have lost"
       ],
       "correct": 0,
       "why": {
@@ -459,9 +459,9 @@
           "en": "“Lost” would be an active past form with no object; the keys do not lose, they get lost: the passive is needed.",
           "es": "«Lost» sería un pasado activo sin objeto; las llaves no pierden, se pierden: hace falta la pasiva."
         },
-        "are lost": {
-          "en": "“Are lost” is present; what happened in the taxi is past, so were lost.",
-          "es": "«Are lost» es presente; lo que pasó en el taxi es pasado, por eso were lost."
+        "have lost": {
+          "en": "This is active: my keys lost something. The keys were lost, so you need the passive.",
+          "es": "Esto es activo: mis llaves perdieron algo. Las llaves se perdieron, así que necesitas la pasiva."
         }
       },
       "examples": [
@@ -1100,6 +1100,7 @@
       "answers": [
         "is"
       ],
+      "accept": [["was"]],
       "tr": {
         "en": "English is spoken in many countries.",
         "es": "En muchos países se habla inglés."
@@ -1134,6 +1135,7 @@
       "answers": [
         "are"
       ],
+      "accept": [["were"]],
       "tr": {
         "en": "The cars are made in Mexico.",
         "es": "Los coches se fabrican en México."
@@ -1169,6 +1171,7 @@
         "was",
         "broken"
       ],
+      "accept": [["got"], []],
       "tr": {
         "en": "The window was broken by the children yesterday.",
         "es": "La ventana fue rota por los niños ayer."
@@ -1201,6 +1204,7 @@
       "es": "These cars is made in Mexico.",
       "wrongIndex": 2,
       "answer": "are",
+      "accept": ["were"],
       "explain": {
         "en": "The form of be agrees with the subject and the time: is (one thing, now), are (more than one, now), was / were (past).",
         "es": "La forma de be concuerda con el sujeto y el tiempo: is (una cosa, ahora), are (más de una, ahora), was / were (pasado)."
@@ -1249,6 +1253,7 @@
       "es": "The song was written from my brother.",
       "wrongIndex": 4,
       "answer": "by",
+      "accept": ["for"],
       "explain": {
         "en": "We use by + the doer only when it matters: The letter was written by my sister. Not from, with or of.",
         "es": "Se usa by + quien hace la acción solo cuando importa: The letter was written by my sister. No from, with ni of."

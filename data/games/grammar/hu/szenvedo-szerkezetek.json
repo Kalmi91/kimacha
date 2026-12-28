@@ -764,6 +764,7 @@
       "kind": "form",
       "verb": "becsuk",
       "person": "ő, múlt",
+      "q": {"en": "Write the partner of \"becsuk\" that says it happens by itself (ő, past).", "es": "Escribe la pareja de «becsuk» que dice que ocurre por sí solo (ő, pasado)."},
       "answer": "becsukódott",
       "table": "ik-folyamat"
     },
@@ -804,6 +805,7 @@
       "kind": "form",
       "verb": "megold",
       "person": "ő, jelen",
+      "q": {"en": "Write the partner of \"megold\" that says it happens by itself (ő, present).", "es": "Escribe la pareja de «megold» que dice que ocurre por sí solo (ő, presente)."},
       "answer": "megoldódik",
       "table": "ik-folyamat"
     },
@@ -915,6 +917,7 @@
       "kind": "form",
       "verb": "kezd",
       "person": "ő, múlt",
+      "q": {"en": "Write the partner of \"kezd\" that says it happens by itself (ő, past).", "es": "Escribe la pareja de «kezd» que dice que ocurre por sí solo (ő, pasado)."},
       "answer": "kezdődött",
       "table": "ik-folyamat"
     },
@@ -923,7 +926,9 @@
       "kind": "form",
       "verb": "kinyit",
       "person": "ő, jelen",
+      "q": {"en": "Write the partner of \"kinyit\" that says it happens by itself (ő, present).", "es": "Escribe la pareja de «kinyit» que dice que ocurre por sí solo (ő, presente)."},
       "answer": "kinyílik",
+      "accept": ["kinyitódik"],
       "table": "ik-folyamat"
     },
     {
@@ -995,7 +1000,9 @@
       "kind": "form",
       "verb": "olvas",
       "person": "többes szám",
+      "q": {"en": "Write the -ható/-hető form of \"olvas\" (\"can be ...\", plural).", "es": "Escribe la forma en -ható/-hető de «olvas» («se puede ...», plural)."},
       "answer": "olvashatók",
+      "accept": ["olvashatóak"],
       "table": "hato-heto"
     },
     {
@@ -1106,6 +1113,7 @@
       "kind": "form",
       "verb": "ért",
       "person": "egyes szám",
+      "q": {"en": "Write the -ható/-hető form of \"ért\" (\"can be ...\", singular).", "es": "Escribe la forma en -ható/-hető de «ért» («se puede ...», singular)."},
       "answer": "érthető",
       "table": "hato-heto"
     },
@@ -1114,7 +1122,9 @@
       "kind": "form",
       "verb": "lát",
       "person": "többes szám",
+      "q": {"en": "Write the -ható/-hető form of \"lát\" (\"can be ...\", plural).", "es": "Escribe la forma en -ható/-hető de «lát» («se puede ...», plural)."},
       "answer": "láthatók",
+      "accept": ["láthatóak"],
       "table": "hato-heto"
     },
     {
@@ -1154,6 +1164,7 @@
       "kind": "form",
       "verb": "hall",
       "person": "egyes szám",
+      "q": {"en": "Write the -ható/-hető form of \"hall\" (\"can be ...\", singular).", "es": "Escribe la forma en -ható/-hető de «hall» («se puede ...», singular)."},
       "answer": "hallható",
       "table": "hato-heto"
     }

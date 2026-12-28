@@ -1254,11 +1254,7 @@
         "es": "No sale porque llueve mucho."
       },
       "answer": "No salía porque llovía mucho.",
-      "accept": [
-        "No salió porque llovía mucho.",
-        "Ella no salía porque llovía mucho.",
-        "Ella no salió porque llovía mucho."
-      ],
+      "accept": ["No salió porque llovía mucho.", "Ella no salía porque llovía mucho.", "Ella no salió porque llovía mucho.", "Él no salía porque llovía mucho.", "Él no salió porque llovía mucho."],
       "wordIds": [
         "199",
         "670",

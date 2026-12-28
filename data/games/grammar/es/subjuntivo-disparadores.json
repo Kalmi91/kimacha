@@ -1360,6 +1360,7 @@
       "es": "Creo que ellos vengan mañana.",
       "wrongIndex": 3,
       "answer": "vienen",
+      "accept": ["vendrán"],
       "explain": {
         "en": "Creo que states a belief, so the indicative follows: vienen, not vengan.",
         "es": "Creo que afirma una creencia, por eso sigue el indicativo: vienen, no vengan."
