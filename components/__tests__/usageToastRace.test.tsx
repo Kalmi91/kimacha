@@ -15,7 +15,7 @@ jest.mock('@/lib/usageTimer', () => {
       };
     },
     onDayRollover: () => () => {},
-    __fireMilestone: () => listeners.forEach((cb) => cb({ scope: 'session', minutes: 30 })),
+    __fireMilestone: (minutes = 30) => listeners.forEach((cb) => cb({ scope: 'session', minutes })),
   };
 });
 
@@ -62,7 +62,7 @@ describe('UsageToast: a new toast during the previous fade-out', () => {
     expect(screen.queryByTestId('usage-toast')).toBeTruthy();
 
     // a new toast is asked for during the fade-out
-    act(() => __fireMilestone());
+    act(() => __fireMilestone(60));
     expect(screen.queryByTestId('usage-toast')).toBeTruthy();
 
     // the old animation's end must not hide it

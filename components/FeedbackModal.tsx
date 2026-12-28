@@ -15,13 +15,13 @@ import CheckMark from '@/components/CheckMark';
 import { LineIcon } from '@/components/SpeakButton';
 import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
-import { useMinuteNote } from '@/lib/minuteNote';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { feedbackBuildTag } from '@/lib/appBuild';
 import { IS_PLAY_BUILD, FEEDBACK_URL } from '@/lib/buildFlavor';
 import { FeedbackHeaderContext } from '@/lib/feedbackHeader';
 import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { loadSession } from '@/lib/cloud/session';
+import { useButtonNote } from '@/lib/usageNote';
 import { useWideDialog, useWideLayout } from '@/lib/useWideLayout';
 
 // Maintainer: "if feedback comes from the web, show the account it was sent from".
@@ -125,8 +125,8 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
   // The mouse is over the button (a browser on a PC; a touch screen never sets it).
   const [hovered, setHovered] = useState(false);
 
-  // A full minute of learning: the button lights up in its hover colours and says "+1 minute" for a moment.
-  const minute = useMinuteNote();
+  // A full minute of learning, on a screen with no progress bar to say it over: the button lights up in its hover colours and says it.
+  const minute = useButtonNote() !== null;
   const lit = hovered || minute;
   const lookColor = lit ? (look === 'line' ? g.b : g.onA) : look === 'night' || look === 'folk' ? g.b : look === 'race' ? g.onB : look === 'sweet' || look === 'radio' ? g.a : g.ink;
   const brutalFill = !lit ? 'a' : g.b === g.a ? 'ink' : 'b';

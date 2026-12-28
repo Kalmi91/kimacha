@@ -4,6 +4,12 @@ export default {
   },
   usage: {
     plusOneMinute: '+1 min',
+    // over a progress bar (components/BarNote.tsx), in the UI language
+    barMinutes: '🎉 {min} minutes today!',
+    barSession: '🎉 {min} min in a row!',
+    barMinutesShort: '🎉 {min} min',
+    barGoal: (goal: number) => `🎯 Daily goal: ${goal} XP`,
+    barGoalShort: (goal: number) => `🎯 ${goal} XP`,
     milestoneSession: '🔥 Wow, {min} minutes in one go!',
     milestoneDaily: '🎉 {min} minutes today, you are doing great!',
     // past the first hour, every quarter of an hour, random line.

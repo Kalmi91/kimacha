@@ -10,7 +10,7 @@ import { measureHeaderRow } from '@/lib/headerGap';
 import { t, stringsFor } from '@/lib/i18n';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
-import { showMinuteNote } from '@/lib/minuteNote';
+import { hasNoteBar, showUsageNote, type UsageNote } from '@/lib/usageNote';
 import { onActiveMinute, onUsageMilestone, onDayRollover } from '@/lib/usageTimer';
 import { DAILY_XP_GOAL, onDailyGoalReached } from '@/lib/dailyXp';
 import { pickDayRolloverMessage } from '@/lib/dayRollover';
@@ -19,11 +19,12 @@ import { isLongHaulMilestone, pickMilestoneLine } from '@/lib/usageMilestones';
 // The usage messages: the milestones (30 min in one go, 30/60 min today), the day's greeting, the midnight line and the daily XP
 // goal, written in the language being LEARNED (the goal in the UI language).
 // No message ever moves the screen or covers its content. It stands in the tab's header for some seconds, in the place of the
-// title, up to the feedback button. A screen without that header (a lesson, an exercise) shows none: the message waits.
+// title, up to the feedback button. On a screen with a progress bar the bar shows its short form instead (lib/usageNote.ts).
+// A lesson or an exercise with neither shows none: the message waits.
 // Its size comes from the header, never from its text: a box measured in a closed slot had no text on Android (4.3.6).
 // Mounted once in the root layout.
 //
-// The "+1 minute" of every full active minute is not one of these: the 💬 button shows it (lib/minuteNote.ts).
+// The "+1 minute" of every full active minute only passes through here: the progress bar or the 💬 button shows it.
 
 const MILESTONE_VISIBLE_MS = 4000;
 // the midnight line carries the day's numbers, so it needs reading time.
@@ -48,7 +49,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   const colors = Colors[theme];
   const g = useGrammarColors();
   const { refresh } = useLearner();
-  const [asked, setAsked] = useState<{ text: string; visibleMs: number } | null>(null); // the newest message, until it has been shown
+  const [asked, setAsked] = useState<{ text: string; visibleMs: number; bar?: UsageNote } | null>(null); // the newest message, until it has been shown
   const inLesson = route !== '' && !route.startsWith('(tabs)');
   const [place, setPlace] = useState<Place | null>(null);
   const origin = useRef<View>(null);
@@ -82,29 +83,36 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
 
   useEffect(() => {
     // The strings are read when a message fires: this lives in the root layout and mounts before onboarding picks the language.
-    const show = (text: string, visibleMs = MILESTONE_VISIBLE_MS) => setAsked({ text, visibleMs });
+    const show = (text: string, bar?: UsageNote, visibleMs = MILESTONE_VISIBLE_MS) =>
+      // the day's first half hour in one go is both messages at once: the first one stays
+      setAsked((now) => (bar && now?.bar?.short === bar.short ? now : { text, visibleMs, bar }));
 
-    const unsubscribeMinute = onActiveMinute(showMinuteNote);
+    const unsubscribeMinute = onActiveMinute(() => showUsageNote({ text: t().usage.plusOneMinute, short: t().usage.plusOneMinute, milestone: false }));
     const unsubscribeMilestone = onUsageMilestone(({ scope, minutes }) => {
       const learned = stringsFor(learnedLang.current).usage;
+      const fill = (template: string) => template.replace('{min}', String(minutes));
+      const { barMinutes, barSession, barMinutesShort } = t().usage;
+      const bar = { text: fill(scope === 'daily' ? barMinutes : barSession), short: fill(barMinutesShort), milestone: true };
       // the quarter-hour crossings past the first hour draw from their own
       // pool, so an hours-long day never repeats the same congratulation.
       if (scope === 'daily' && isLongHaulMilestone(minutes)) {
-        show(pickMilestoneLine(learned.milestoneLong, minutes));
+        show(pickMilestoneLine(learned.milestoneLong, minutes), bar);
         return;
       }
       const template = scope === 'session' ? learned.milestoneSession : learned.milestoneDaily;
-      show(template.replace('{min}', String(minutes)));
+      show(fill(template), bar);
     });
     // playing THROUGH midnight, the finished day's stats + a celebration,
     // in the language being learned (same pattern), one line out of a pool.
     const unsubscribeRollover = onDayRollover(({ minutes, words }) => {
       const learned = stringsFor(learnedLang.current).usage;
-      show(pickDayRolloverMessage(learned.dayRollover, { minutes, words }), ROLLOVER_VISIBLE_MS);
+      show(pickDayRolloverMessage(learned.dayRollover, { minutes, words }), undefined, ROLLOVER_VISIBLE_MS);
     });
     // the daily XP goal, reached once a day (lib/dailyXp.ts), in the UI language
     // like the "+1 minute" pill, read when it fires.
-    const unsubscribeGoal = onDailyGoalReached(() => show(t().usage.dailyGoalReached(DAILY_XP_GOAL)));
+    const unsubscribeGoal = onDailyGoalReached(() => 
+      show(t().usage.dailyGoalReached(DAILY_XP_GOAL), { text: t().usage.barGoal(DAILY_XP_GOAL), short: t().usage.barGoalShort(DAILY_XP_GOAL), milestone: true }),
+    );
     // the day's greeting, shown once per app start (greetedRef keeps a
     // re-subscribe from repeating it).
     if (greeting && !greetedRef.current) {
@@ -123,7 +131,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
   // One turn of the newest message on this screen: find the header, slide in, stay, slide out. A newer message or another
   // screen ends the turn (`over`); a message that was not read to its end comes again there.
   useEffect(() => {
-    if (!asked || inLesson || hidden) return;
+    if (!asked || hidden || (inLesson && !asked.bar)) return;
     let over = false;
     let timer: ReturnType<typeof setTimeout>;
     const leave = () => {
@@ -133,7 +141,16 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
         setPlace(null);
       });
     };
-    const enter = () =>
+    const enter = () => {
+      if (asked.bar && hasNoteBar()) {
+        showUsageNote(asked.bar);
+        setAsked(null);
+        return;
+      }
+      if (inLesson) {
+        timer = setTimeout(enter, RETRY_MS);
+        return;
+      }
       measureHeaderRow(origin.current, (row) => {
         if (over) return;
         if (!row) {
@@ -146,6 +163,7 @@ export default function UsageToast({ hidden = false, route = '' }: { hidden?: bo
         Animated.timing(open, { toValue: 1, duration: ANIM_MS, useNativeDriver: NATIVE }).start();
         timer = setTimeout(leave, asked.visibleMs);
       });
+    };
     timer = setTimeout(enter, 0);
     return () => {
       over = true;

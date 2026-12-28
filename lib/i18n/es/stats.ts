@@ -13,6 +13,12 @@ const es: typeof en = {
   // kept 1:1 with the pre-cut Spanish strings, nothing paraphrased.
   usage: {
     plusOneMinute: '+1 min',
+    // over a progress bar (components/BarNote.tsx), in the UI language
+    barMinutes: '🎉 ¡{min} minutos hoy!',
+    barSession: '🎉 ¡{min} min seguidos!',
+    barMinutesShort: '🎉 {min} min',
+    barGoal: (goal: number) => `🎯 Objetivo: ${goal} XP`,
+    barGoalShort: (goal: number) => `🎯 ${goal} XP`,
     milestoneSession: '🔥 ¡Guau, {min} minutos seguidos!',
     milestoneDaily: '🎉 ¡{min} minutos hoy, lo estás haciendo genial!',
     // past the first hour, every quarter of an hour, random line.

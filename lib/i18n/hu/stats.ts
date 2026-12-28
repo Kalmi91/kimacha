@@ -8,6 +8,12 @@ const hu: typeof en = {
   // hu this block is shown to people learning Hungarian: simple A1-level Hungarian, {placeholders} kept.
   usage: {
     plusOneMinute: '+1 perc',
+    // over a progress bar (components/BarNote.tsx), in the UI language
+    barMinutes: '🎉 Ma már {min} perc!',
+    barSession: '🎉 {min} perc egyben!',
+    barMinutesShort: '🎉 {min} perc',
+    barGoal: (goal: number) => `🎯 Napi cél: ${goal} XP`,
+    barGoalShort: (goal: number) => `🎯 ${goal} XP`,
     milestoneSession: '🔥 Hű, {min} perc megállás nélkül!',
     milestoneDaily: '🎉 Ma már {min} perc! Nagyon ügyes vagy!',
     // past the first hour, every quarter of an hour, random line.
