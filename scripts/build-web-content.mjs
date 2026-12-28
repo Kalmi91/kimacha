@@ -6,6 +6,7 @@
  * bundle the lesson JSON (the `<x>.index.web.ts` twins read these packs, lib/games/content/webPacks.ts fetches them at start).
  * Hidden legacy entries (data/legacy-packs/<pack>/<id>.json) are added for ids a merge removed, so an older open tab still finds them.
  * The topic id is the lesson's `topic` field (file name if it has none); a sidecar takes the id of the lesson with the same file name.
+ * Rewrite tasks that an older open tab would crash on go into `itemsNew` (scripts/lib/late-items.mjs).
  * It also writes the looks' word pictures: <dist>/word-art-packs/ and content/word-art.json (scripts/lib/word-art-packs.mjs).
  * More than 20,000 files in <dist> fail the build too: Cloudflare takes no more in one version.
  * A pack over 24 MiB fails the build (Cloudflare Workers assets stop at 25 MiB per file).
@@ -17,6 +18,7 @@
 import { mkdirSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { basename, dirname, join, resolve } from 'path';
+import { splitLateItems } from './lib/late-items.mjs';
 import { writeWordArtPacks } from './lib/word-art-packs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,7 +38,7 @@ for (const { name, dir } of packs) {
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     if (!existsSync(join(lessons, f))) continue;
     const id = JSON.parse(readFileSync(join(lessons, f), 'utf8')).topic ?? f.slice(0, -5);
-    pack[id] = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    pack[id] = splitLateItems(JSON.parse(readFileSync(join(dir, f), 'utf8')));
   }
   // hidden legacy entries: ids a merge removed, kept for older web bundles that still list them (an open tab keeps its old
   // bundle across a deploy); the new client's indexes never list them (lib/games/__tests__/legacyPackIds.test.ts)
