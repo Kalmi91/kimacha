@@ -27,9 +27,9 @@ import { firstForm, wordIn } from '@/lib/pcicItemText';
 import { dropOrphanCards } from '@/lib/pcicSession';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { START, adapt, loadAdapt, saveAdapt, type Adapt } from '@/lib/sentenceAdapt';
+import { START, adapt, loadAdapt, maxWordsAt, saveAdapt, type Adapt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
-import { vocabularyWithBelow } from '@/lib/sentenceBelow';
+import { tensesAt, vocabularyWithBelow } from '@/lib/sentenceBelow';
 import { answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type Direction, type GrowRound, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import type { SentenceLevel } from '@/lib/sentenceLevel';
 import type { SentenceSet } from '@/lib/sentenceSet';
@@ -46,7 +46,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { awardXp, isHardSentence } from '@/lib/xpAward';
 
-// The Sentences tab at A1 and A2 of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
+// The Sentences tab at A1 and A2 (Spanish from English at B1 too) of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
 // English or Spanish; Kálmán 2026-12-27): two modes, both typed, both in the two
 // directions. "Growing sentence" (lib/sentenceGrow.ts) builds up a sentence around a freshly learned word; "Conversation"
 // (lib/sentenceTalk.ts) is a short talk with Ana (Anna in Hungarian). The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
@@ -129,7 +129,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
     const day = localDateString();
     const cards = dropOrphanCards(await db.getPcicCards(), (id) => findPcicItem(id) !== undefined);
     const items = pcicItemsForLevel(level);
-    const lessons = resolvedTensesFromLessons(doneGrammarTopicProgress(target, await db.getGameProgress(GRAMMAR_PROGRESS_KEY)).keys());
+    const lessons = tensesAt(level, resolvedTensesFromLessons(doneGrammarTopicProgress(target, await db.getGameProgress(GRAMMAR_PROGRESS_KEY)).keys()));
     const vocab = vocabularyWithBelow(
       cards,
       PCIC_LEVELS.slice(0, PCIC_LEVELS.indexOf(level)).flatMap((l) => pcicItemsForLevel(l)),
@@ -141,7 +141,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
     // The same level on the same day: what is on screen stays (only the words the learner knows were read again).
     const key = `${scope} ${day}`;
     if (loaded.current !== key) {
-      const state = await loadAdapt(db, scope);
+      const state = await loadAdapt(db, scope, maxWordsAt(level));
       setMode((await loadResumeValue(db, MODE_KEY)) === 'talk' ? 'talk' : 'grow');
       setLength(state);
       setGrow(parseGrowRound(await loadResumeValue(db, `sentences-grow:${scope}`), day, level) ?? (await newGrow(who, state)));
@@ -189,7 +189,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
     void runOnce(async () => {
       if (!pair || !learner) return;
       const db = getDb();
-      const state = adapt(length, correct);
+      const state = adapt(length, correct, maxWordsAt(level));
       await saveAdapt(db, scope, state);
       setLength(state);
       const similar = correct || tries > 0 ? null : similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: grow?.built, pairs: set.pairs, source });
