@@ -912,7 +912,7 @@
       "options": [
         "von",
         "vom",
-        "zum"
+        "von der"
       ],
       "correct": 1,
       "why": {
@@ -924,9 +924,9 @@
           "en": "von alone leaves the article out. The masculine noun Bahnhof needs dem, so use vom.",
           "es": "von solo omite el artículo. El sustantivo masculino Bahnhof necesita dem, así que usa vom."
         },
-        "zum": {
-          "en": "zum is zu + dem and means to. The train comes from the station, so you need vom.",
-          "es": "zum es zu + dem y significa «a». El tren viene de la estación, así que necesitas vom."
+        "von der": {
+          "en": "von der is the form for feminine nouns. Bahnhof is masculine, so you need von dem, short vom.",
+          "es": "von der es la forma para sustantivos femeninos. Bahnhof es masculino, así que necesitas von dem, abreviado vom."
         }
       },
       "examples": [

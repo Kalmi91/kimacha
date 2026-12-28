@@ -806,6 +806,7 @@
       "verb": "csak",
       "person": "Péter + eljön",
       "answer": "csak Péter jött el",
+      "accept": ["csak Péter jön el"],
       "table": "csak-is-sem"
     },
     {
@@ -878,6 +879,7 @@
       "verb": "is",
       "person": "Anna + hazamegy",
       "answer": "Anna is hazament",
+      "accept": ["Anna is hazamegy"],
       "table": "csak-is-sem"
     },
     {
@@ -958,9 +960,7 @@
       "person": "nemcsak ... hanem ... is",
       "answer": "nemcsak magyarul beszél, hanem angolul is",
       "table": "parok",
-      "accept": [
-        "nemcsak magyarul, hanem angolul is beszél"
-      ]
+      "accept": ["nemcsak magyarul, hanem angolul is beszél", "nemcsak magyarul, hanem angolul is"]
     },
     {
       "id": "fokusz-reszecskek-c05",
@@ -1001,9 +1001,7 @@
       "person": "Kati + bejön",
       "answer": "Kati sem jött be",
       "table": "csak-is-sem",
-      "accept": [
-        "Kati se jött be"
-      ]
+      "accept": ["Kati se jött be", "Kati sem jön be", "Kati se jön be"]
     },
     {
       "id": "fokusz-reszecskek-c06",
@@ -1197,6 +1195,7 @@
       "verb": "nem",
       "person": "már + dolgozik (én)",
       "answer": "már nem dolgozom",
+      "accept": ["már nem dolgozok"],
       "table": "meg-mar"
     },
     {
@@ -1276,6 +1275,7 @@
       "verb": "nem",
       "person": "még + dolgozik (én)",
       "answer": "még nem dolgozom",
+      "accept": ["még nem dolgozok"],
       "table": "meg-mar"
     },
     {
@@ -1317,9 +1317,7 @@
       "person": "sem ... sem ...",
       "answer": "sem magyarul, sem angolul nem beszél",
       "table": "parok",
-      "accept": [
-        "se magyarul, se angolul nem beszél"
-      ]
+      "accept": ["se magyarul, se angolul nem beszél", "nem beszél sem magyarul, sem angolul"]
     },
     {
       "id": "fokusz-reszecskek-c12",
@@ -1359,6 +1357,7 @@
       "verb": "az, aki",
       "person": "Kati + bejön",
       "answer": "Kati az, aki bejött",
+      "accept": ["Kati az, aki bejön"],
       "table": "kiemeles"
     },
     {
@@ -1511,9 +1510,7 @@
       "person": "Gábor + visszajön",
       "answer": "Gábor sem jött vissza",
       "table": "csak-is-sem",
-      "accept": [
-        "Gábor se jött vissza"
-      ]
+      "accept": ["Gábor se jött vissza", "Gábor sem jön vissza", "Gábor se jön vissza"]
     }
   ],
   "glossary": [

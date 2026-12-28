@@ -303,7 +303,7 @@
     { "id": "felteteles-mod-f02", "kind": "form", "verb": "kérni", "person": "te", "answer": "kérnél", "table": "cond-forms" },
     {
       "id": "felteteles-mod-c03",
-      "sentence": "Péter, ___ egy teát?",
+      "sentence": "Szia, Péter, ___ egy teát?",
       "options": ["innék", "inna", "innál"],
       "correct": 2,
       "why": {
@@ -321,9 +321,9 @@
         }
       },
       "examples": ["Innál egy kávét?", "Jönnél moziba?"],
-      "tr": { "en": "Péter, would you like a tea?", "es": "Péter, ¿te gustaría un té?" }
+      "tr": { "en": "Hi, Péter! Would you like a tea?", "es": "¡Hola, Péter! ¿Te gustaría un té?" }
     },
-    { "id": "felteteles-mod-f03", "kind": "form", "verb": "lenni", "person": "ő / Ön", "answer": "lenne", "table": "cond-forms" },
+    { "id": "felteteles-mod-f03", "kind": "form", "verb": "lenni", "person": "ő / Ön", "answer": "lenne", "accept": ["volna"], "table": "cond-forms" },
     {
       "id": "felteteles-mod-c04",
       "sentence": "Nincs időm. Ha ___ időm, moziba mennék.",

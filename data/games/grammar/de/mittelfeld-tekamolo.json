@@ -497,6 +497,7 @@
       "verb": "Frage",
       "person": "kausal",
       "answer": "warum",
+      "accept": ["weshalb", "wieso"],
       "table": "tekamolo-fragen"
     },
     {

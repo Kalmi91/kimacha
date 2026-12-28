@@ -1633,7 +1633,7 @@
       "options": [
         "tetted",
         "tettél",
-        "tettem"
+        "teszed"
       ],
       "correct": 0,
       "why": {
@@ -1645,9 +1645,9 @@
           "en": "tettél is the indefinite form (Mit tettél a táskába? = what did you put in the bag); the key is a specific one.",
           "es": "tettél es la forma indeterminada (Mit tettél a táskába? = qué pusiste en la bolsa); la llave es una concreta."
         },
-        "tettem": {
-          "en": "tettem is 'I put'; the question asks where you put it.",
-          "es": "tettem es «yo puse»; la pregunta es dónde la pusiste tú."
+        "teszed": {
+          "en": "teszed is the present, 'you put'; tegnap needs the past.",
+          "es": "teszed es el presente, «pones»; tegnap pide el pasado."
         }
       },
       "examples": [
@@ -1664,6 +1664,7 @@
       "kind": "form",
       "verb": "visz",
       "person": "te + a/az",
+      "q": {"en": "Write the command form of \"visz\" for \"te + a/az\".", "es": "Escribe la forma de orden de «visz» para «te + a/az»."},
       "answer": "vidd",
       "table": "imp-sz"
     },
@@ -1744,6 +1745,7 @@
       "kind": "form",
       "verb": "jön",
       "person": "ti",
+      "q": {"en": "Write the command form of \"jön\" for \"ti\".", "es": "Escribe la forma de orden de «jön» para «ti»."},
       "answer": "gyertek",
       "accept": [
         "jöjjetek"

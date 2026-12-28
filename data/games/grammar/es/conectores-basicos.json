@@ -1046,6 +1046,7 @@
       "person": "Baila bien, ___ canta mal.",
       "q": { "en": "Which connector is missing? Baila bien, ___ canta mal.", "es": "¿Qué conector falta? Baila bien, ___ canta mal." },
       "answer": "pero",
+      "accept": ["aunque"],
       "table": "conectores-basicos-frases",
       "wrong": {
         "y": {
@@ -1065,6 +1066,7 @@
       "person": "Mi hermano duerme mucho, ___ siempre está cansado.",
       "q": { "en": "Which connector is missing? Mi hermano duerme mucho, ___ siempre está cansado.", "es": "¿Qué conector falta? Mi hermano duerme mucho, ___ siempre está cansado." },
       "answer": "pero",
+      "accept": ["aunque"],
       "table": "conectores-basicos-frases",
       "wrong": {
         "y": {
@@ -1084,6 +1086,7 @@
       "person": "No llamas a tu mamá ___ es muy tarde.",
       "q": { "en": "Which connector is missing? No llamas a tu mamá ___ es muy tarde.", "es": "¿Qué conector falta? No llamas a tu mamá ___ es muy tarde." },
       "answer": "porque",
+      "accept": ["si", "cuando", "pues", "ya que"],
       "table": "conectores-basicos-frases",
       "wrong": {
         "por qué": {

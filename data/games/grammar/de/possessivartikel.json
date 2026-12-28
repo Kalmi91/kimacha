@@ -737,6 +737,7 @@
       "person": "ihr",
       "q": { "en": "Which possessive article for \"ihr\" goes before a plural noun (nominative)?", "es": "¿Qué artículo posesivo de «ihr» va delante de un sustantivo plural (nominativo)?" },
       "answer": "eure",
+      "accept": ["euere"],
       "table": "possessiv"
     },
     {
@@ -778,6 +779,7 @@
       "person": "wir",
       "q": { "en": "Which possessive article for \"wir\" goes before a masculine noun in the accusative?", "es": "¿Qué artículo posesivo de «wir» va delante de un sustantivo masculino en acusativo?" },
       "answer": "unseren",
+      "accept": ["unsren", "unsern"],
       "table": "possessiv-akkusativ"
     },
     {
@@ -785,7 +787,7 @@
       "sentence": "Kinder, wo ist ___ Tasche?",
       "options": [
         "euer",
-        "euere",
+        "euren",
         "eure"
       ],
       "correct": 2,
@@ -798,9 +800,9 @@
           "en": "euer has no ending and is for masculine and neuter nouns. Tasche is feminine, so you need eure.",
           "es": "euer no lleva terminación y es para sustantivos masculinos y neutros. Tasche es femenino, así que necesitas eure."
         },
-        "euere": {
-          "en": "euere keeps the second e, but with an ending the stem loses it: eure.",
-          "es": "euere conserva la segunda e, pero con una terminación la raíz la pierde: eure."
+        "euren": {
+          "en": "euren is the masculine accusative or the dative plural. Tasche is feminine and the subject, so you need eure.",
+          "es": "euren es el acusativo masculino o el dativo plural. Tasche es femenino y es el sujeto, así que necesitas eure."
         }
       },
       "examples": [
@@ -899,6 +901,7 @@
       "person": "ihr",
       "q": { "en": "Which possessive article for \"ihr\" goes before a masculine noun in the accusative?", "es": "¿Qué artículo posesivo de «ihr» va delante de un sustantivo masculino en acusativo?" },
       "answer": "euren",
+      "accept": ["eueren", "euern"],
       "table": "possessiv-akkusativ"
     },
     {
@@ -989,7 +992,7 @@
       "options": [
         "ihre",
         "seine",
-        "unsere"
+        "ihr"
       ],
       "correct": 0,
       "why": {
@@ -1001,9 +1004,9 @@
           "en": "seine has the stem of one male owner. The owners here are two people, so the stem is ihr-.",
           "es": "seine tiene la raíz de un poseedor masculino. Los poseedores aquí son dos personas, así que la raíz es ihr-."
         },
-        "unsere": {
-          "en": "unsere would mean our. Anna and Paul are talking about their own children, seen from outside, so you need ihre.",
-          "es": "unsere significaría «nuestros». Anna y Paul se ven desde fuera, así que necesitas ihre."
+        "ihr": {
+          "en": "ihr without an ending goes with masculine and neuter nouns. Kinder is plural, so you need the ending -e: ihre.",
+          "es": "ihr sin terminación va con sustantivos masculinos y neutros. Kinder es plural, así que necesitas la terminación -e: ihre."
         }
       },
       "examples": [

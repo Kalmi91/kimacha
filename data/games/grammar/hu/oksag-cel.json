@@ -1079,6 +1079,7 @@
       "kind": "form",
       "verb": "tanulni",
       "person": "én",
+      "q": {"en": "Write the form of \"tanulni\" for \"én\" that comes after \"hogy\" when you say a purpose.", "es": "Escribe la forma de «tanulni» para «én» que va después de «hogy» cuando dices una finalidad."},
       "answer": "tanuljak",
       "table": "j-purpose"
     },
@@ -1119,6 +1120,7 @@
       "kind": "form",
       "verb": "sietni",
       "person": "te",
+      "q": {"en": "Write the form of \"sietni\" for \"te\" that comes after \"hogy\" when you say a purpose.", "es": "Escribe la forma de «sietni» para «te» que va después de «hogy» cuando dices una finalidad."},
       "answer": "siess",
       "accept": [
         "siessél"
@@ -1201,6 +1203,7 @@
       "kind": "form",
       "verb": "beszélni",
       "person": "ő",
+      "q": {"en": "Write the form of \"beszélni\" for \"ő\" that comes after \"hogy\" when you say a purpose.", "es": "Escribe la forma de «beszélni» para «ő» que va después de «hogy» cuando dices una finalidad."},
       "answer": "beszéljen",
       "table": "j-purpose"
     },
@@ -1273,6 +1276,7 @@
       "kind": "form",
       "verb": "lenni",
       "person": "te",
+      "q": {"en": "Write the form of \"lenni\" for \"te\" that comes after \"hogy\" when you say a purpose.", "es": "Escribe la forma de «lenni» para «te» que va después de «hogy» cuando dices una finalidad."},
       "answer": "légy",
       "accept": [
         "legyél"
@@ -1316,6 +1320,7 @@
       "kind": "form",
       "verb": "tanulni",
       "person": "ti",
+      "q": {"en": "Write the form of \"tanulni\" for \"ti\" that comes after \"hogy\" when you say a purpose.", "es": "Escribe la forma de «tanulni» para «ti» que va después de «hogy» cuando dices una finalidad."},
       "answer": "tanuljatok",
       "table": "j-purpose"
     },
@@ -1395,6 +1400,7 @@
       "kind": "form",
       "verb": "sietni",
       "person": "ők",
+      "q": {"en": "Write the form of \"sietni\" for \"ők\" that comes after \"hogy\" when you say a purpose.", "es": "Escribe la forma de «sietni» para «ők» que va después de «hogy» cuando dices una finalidad."},
       "answer": "siessenek",
       "table": "j-purpose"
     }

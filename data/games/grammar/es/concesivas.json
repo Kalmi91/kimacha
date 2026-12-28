@@ -423,7 +423,7 @@
       "sentence": "Ayer, aunque la película ___ larga, nos gustó mucho.",
       "options": [
         "fue",
-        "es",
+        "ser",
         "será"
       ],
       "correct": 0,
@@ -432,9 +432,9 @@
         "es": "La película fue larga: es un hecho pasado que damos, así que va aunque + indicativo: fue."
       },
       "wrong": {
-        "es": {
-          "en": "Es is the present, but the film is already over (nos gustó); correctly: Aunque la película fue larga, nos gustó mucho.",
-          "es": "Es es presente, pero la película ya terminó (nos gustó); correctamente: Aunque la película fue larga, nos gustó mucho."
+        "ser": {
+          "en": "Ser is the infinitive; after aunque a conjugated verb is needed; correctly: Aunque la película fue larga, nos gustó mucho.",
+          "es": "Ser es el infinitivo; después de aunque hace falta un verbo conjugado; lo correcto: Aunque la película fue larga, nos gustó mucho."
         },
         "será": {
           "en": "Será is the future, but the film is already over (nos gustó); correctly: Aunque la película fue larga, nos gustó mucho.",
@@ -744,13 +744,8 @@
       "verb": "forma",
       "person": "Aunque ahora ___ (llover) mucho, salimos igual.",
       "answer": "llueve",
-      "table": "concesivas-forma",
-      "wrong": {
-        "llueva": {
-          "en": "Llueva is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: llueve.",
-          "es": "Llueva es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: llueve."
-        }
-      }
+      "accept": ["llueva"],
+      "table": "concesivas-forma"
     },
     {
       "kind": "form",
@@ -772,13 +767,8 @@
       "verb": "forma",
       "person": "Mira, aunque ya ___ (ser) las once, mi hijo no duerme.",
       "answer": "son",
-      "table": "concesivas-forma",
-      "wrong": {
-        "sean": {
-          "en": "Sean is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: son.",
-          "es": "Sean es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: son."
-        }
-      }
+      "accept": ["sean"],
+      "table": "concesivas-forma"
     },
     {
       "kind": "form",
@@ -910,13 +900,8 @@
       "verb": "forma",
       "person": "Mira, aunque ___ (tener, ella) dos años, ya habla mucho.",
       "answer": "tiene",
-      "table": "concesivas-forma",
-      "wrong": {
-        "tenga": {
-          "en": "Tenga is the present subjunctive form. “Aunque” introduces a fact the speaker knows to be true, so the verb stays in the indicative: tiene.",
-          "es": "Tenga es la forma del presente de subjuntivo. “Aunque” introduce un hecho que el hablante sabe que es cierto, así que el verbo va en indicativo: tiene."
-        }
-      }
+      "accept": ["tenga"],
+      "table": "concesivas-forma"
     },
     {
       "kind": "why",

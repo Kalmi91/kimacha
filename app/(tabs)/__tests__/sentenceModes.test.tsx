@@ -171,14 +171,30 @@ describe('Hungarian from Spanish', () => {
   });
 });
 
-describe('where the old ladder stays', () => {
-  it('at B1, and back at A1 the modes are there again', async () => {
+describe('at B1', () => {
+  it('has both modes for a learner with no B1 word yet', async () => {
+    await saveSentenceLevel(getDb(), 'en→es', 'B1');
+    for (const key of ['grow', 'talk', 'length']) await saveResumeValue(getDb(), `sentences-${key}:en→es:B1`, null);
     const r = render(<SentencesScreen />);
     await flush();
-    fireEvent.press(r.getByTestId('sentences-level-B1'));
+    const round = (await loadResumeValue(getDb(), 'sentences-grow:en→es:B1')) as GrowRound;
+    expect(round.words).toHaveLength(3);
+    expect(r.getByTestId('grow-word')).toBeTruthy();
+    fireEvent.press(r.getByTestId('sentence-mode-talk'));
+    await flush();
+    expect(r.getByTestId('talk-ana')).toBeTruthy();
+    expect(((await loadResumeValue(getDb(), 'sentences-talk:en→es:B1')) as TalkRound).talkId).toMatch(/^b1-/);
+  });
+});
+
+describe('where the old ladder stays', () => {
+  it('at B2, and back at A1 the modes are there again', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    fireEvent.press(r.getByTestId('sentences-level-B2'));
     await flush();
     expect(r.queryByTestId('sentence-modes')).toBeNull();
-    expect(await loadSentenceLevel(getDb(), 'en→es')).toBe('B1');
+    expect(await loadSentenceLevel(getDb(), 'en→es')).toBe('B2');
     fireEvent.press(r.getByTestId('sentences-level-A1'));
     await flush();
     expect(r.getByTestId('sentence-modes')).toBeTruthy();

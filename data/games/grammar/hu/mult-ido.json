@@ -349,7 +349,7 @@
     },
     {
       "id": "mult-ido-c03",
-      "sentence": "Hol ___ tegnap, Kati?",
+      "sentence": "Szia, Kati! Hol ___ tegnap?",
       "options": ["voltál", "volt", "voltam"],
       "correct": 0,
       "why": {
@@ -367,7 +367,7 @@
         }
       },
       "examples": ["Hol voltál?", "Hol voltak a gyerekek?"],
-      "tr": { "en": "Where were you yesterday, Kati?", "es": "¿Dónde estuviste ayer, Kati?" }
+      "tr": { "en": "Hi, Kati! Where were you yesterday?", "es": "¡Hola, Kati! ¿Dónde estuviste ayer?" }
     },
     {
       "id": "mult-ido-f03",

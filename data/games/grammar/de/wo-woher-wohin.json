@@ -965,6 +965,7 @@
       "person": "der Bahnhof",
       "q": { "en": "Answer the question \"wo?\" with \"der Bahnhof\": write the preposition (with the article where needed) and the place or person.", "es": "Responde a la pregunta «wo?» con «der Bahnhof»: escribe la preposición (con artículo, si hace falta) y el lugar o la persona." },
       "answer": "am Bahnhof",
+      "accept": ["im Bahnhof", "auf dem Bahnhof"],
       "table": "herkunft"
     },
     {

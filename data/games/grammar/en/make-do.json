@@ -1126,11 +1126,7 @@
       "answers": [
         "do"
       ],
-      "accept": [
-        [
-          "finish"
-        ]
-      ],
+      "accept": [["finish", "complete"]],
       "tr": {
         "en": "My son has to do his homework before he plays.",
         "es": "Mi hijo tiene que hacer la tarea antes de jugar."

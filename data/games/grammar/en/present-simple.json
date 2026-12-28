@@ -1243,6 +1243,7 @@
         "works",
         "speaks"
       ],
+      "accept": [["is", "studies"], ["teaches", "studies", "likes", "learns", "loves", "knows"]],
       "tr": {
         "en": "My sister works in a bank. She speaks English.",
         "es": "Mi hermana trabaja en un banco. Habla inglés."
@@ -1315,6 +1316,7 @@
         "does",
         "eats"
       ],
+      "accept": [["did"], ["likes", "prefers", "loves", "wants", "ate"]],
       "tr": {
         "en": "He does not eat meat. He eats fish.",
         "es": "Él no come carne. Come pescado."
@@ -1331,6 +1333,7 @@
       "es": "My brother work in an office.",
       "wrongIndex": 2,
       "answer": "works",
+      "accept": ["worked"],
       "explain": {
         "en": "“My brother” is “he”, so the verb takes -s: My brother works in an office.",
         "es": "«My brother» es «he», así que el verbo lleva -s: My brother works in an office."
@@ -1347,6 +1350,7 @@
       "es": "She don’t like tea.",
       "wrongIndex": 1,
       "answer": "doesn’t",
+      "accept": ["didn’t"],
       "explain": {
         "en": "With “she”, the negative is “doesn’t”: She doesn’t like tea.",
         "es": "Con «she», la negación es «doesn’t»: She doesn’t like tea."
@@ -1363,6 +1367,7 @@
       "es": "Do he speak English?",
       "wrongIndex": 0,
       "answer": "Does",
+      "accept": ["Did"],
       "explain": {
         "en": "A question with “he” starts with “Does”: Does he speak English?",
         "es": "Una pregunta con «he» empieza con «Does»: Does he speak English?"
@@ -1395,6 +1400,7 @@
       "es": "We goes to school by bus.",
       "wrongIndex": 1,
       "answer": "go",
+      "accept": ["went"],
       "explain": {
         "en": "With “we”, the verb has no -s: We go to school by bus.",
         "es": "Con «we», el verbo no lleva -s: We go to school by bus."
@@ -1416,6 +1422,7 @@
       "es": "My father ___ in a hospital.",
       "word": "work",
       "answer": "works",
+      "accept": ["studies", "lives"],
       "tr": {
         "en": "My father works in a hospital.",
         "es": "Mi padre trabaja en un hospital."
@@ -1479,6 +1486,7 @@
       "es": "I ___ coffee in the morning.",
       "word": "like",
       "answer": "like",
+      "accept": ["have"],
       "tr": {
         "en": "I like coffee in the morning.",
         "es": "Me gusta el café por la mañana."
@@ -1500,6 +1508,7 @@
       "es": "The baby ___ in the afternoon.",
       "word": "sleep",
       "answer": "sleeps",
+      "accept": ["eats"],
       "tr": {
         "en": "The baby sleeps in the afternoon.",
         "es": "El bebé duerme por la tarde."

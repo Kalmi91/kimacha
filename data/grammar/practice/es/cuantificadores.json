@@ -1616,9 +1616,9 @@
      "sentence": "___ estudiante tiene un bolígrafo.",
      "options": [
       "Cada",
-      "cadas",
-      "todos los",
-      "todo el"
+      "Cadas",
+      "Todos los",
+      "Todo el"
      ],
      "cat": 1,
      "why": {
@@ -1806,9 +1806,9 @@
      "sentence": "___ noches llamo a Ana.",
      "options": [
       "Todas las",
-      "todos las",
-      "toda la",
-      "todas noches"
+      "Todos las",
+      "Toda la",
+      "Todas noches"
      ],
      "cat": 1,
      "why": {
@@ -2479,7 +2479,8 @@
       "llamo a mi mamá cada día",
       "llamo a mi madre cada día",
       "cada día llamo a mi mamá",
-      "cada día llamo a mi madre"
+      "cada día llamo a mi madre",
+      "todos los días llamo a mi madre"
      ],
      "cat": 1,
      "why": {
@@ -2500,7 +2501,9 @@
      "accept": [
       "Necesito otro bolígrafo.",
       "necesito otro bolígrafo",
-      "yo necesito otro bolígrafo"
+      "yo necesito otro bolígrafo",
+      "necesito otra pluma",
+      "yo necesito otra pluma"
      ],
      "cat": 2,
      "why": {

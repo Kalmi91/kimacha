@@ -838,13 +838,8 @@
       "verb": "forma",
       "person": "Me alegra que por fin ___ (tú, terminar) la declaración de impuestos.",
       "answer": "hayas terminado",
-      "table": "concordancia-frases",
-      "wrong": {
-        "termines": {
-          "en": "Por fin says it is done already, so you need the perfect: hayas terminado.",
-          "es": "Por fin dice que ya está hecho, así que va el perfecto: hayas terminado."
-        }
-      }
+      "accept": ["termines"],
+      "table": "concordancia-frases"
     },
     {
       "id": "ct-form-05",
@@ -852,13 +847,8 @@
       "verb": "forma",
       "person": "Es posible que el banco ya ___ (cobrar) la comisión de este mes.",
       "answer": "haya cobrado",
-      "table": "concordancia-frases",
-      "wrong": {
-        "cobre": {
-          "en": "Ya asks about something done before now: haya cobrado.",
-          "es": "Ya pregunta por algo hecho antes de ahora: haya cobrado."
-        }
-      }
+      "accept": ["cobre"],
+      "table": "concordancia-frases"
     },
     {
       "id": "ct-form-06",
@@ -866,13 +856,8 @@
       "verb": "forma",
       "person": "Ojalá que los vecinos ya ___ (sacar) la basura.",
       "answer": "hayan sacado",
-      "table": "concordancia-frases",
-      "wrong": {
-        "saquen": {
-          "en": "Ya asks whether it is done by now: hayan sacado.",
-          "es": "Ya pregunta si a estas alturas está hecho: hayan sacado."
-        }
-      }
+      "accept": ["saquen"],
+      "table": "concordancia-frases"
     },
     {
       "id": "ct-form-07",

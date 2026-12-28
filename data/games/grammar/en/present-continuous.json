@@ -1052,6 +1052,7 @@
         "reading",
         "writing"
       ],
+      "accept": [["writing", "buying"], ["reading", "sending"]],
       "tr": {
         "en": "He is reading a book. She is writing a letter.",
         "es": "Él está leyendo un libro. Ella está escribiendo una carta."
@@ -1070,6 +1071,7 @@
         "sleeping",
         "waiting"
       ],
+      "accept": [["eating", "crying", "playing", "smiling"], ["sitting", "standing", "working", "eating", "sleeping"]],
       "tr": {
         "en": "The baby is sleeping now. We are waiting at the bus station.",
         "es": "El bebé está durmiendo ahora. Estamos esperando en la estación de autobuses."

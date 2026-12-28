@@ -314,7 +314,7 @@
   "items": [
     {
       "id": "passiversatz-zustandspassiv-c01",
-      "sentence": "Das Geschäft ___ geöffnet, wir können einkaufen.",
+      "sentence": "Das Geschäft ___ schon seit neun Uhr geöffnet, wir können einkaufen.",
       "options": [
         "wird",
         "ist",
@@ -340,8 +340,8 @@
         "Das Restaurant ist geschlossen."
       ],
       "tr": {
-        "en": "The shop is open, we can shop.",
-        "es": "La tienda está abierta, podemos comprar."
+        "en": "The shop has been open since nine o’clock, we can shop.",
+        "es": "La tienda está abierta desde las nueve, podemos comprar."
       }
     },
     {
@@ -394,7 +394,7 @@
     },
     {
       "id": "passiversatz-zustandspassiv-c03",
-      "sentence": "Die Tür ___ geschlossen. Wir kommen nicht ins Haus.",
+      "sentence": "Die Tür ___ schon seit Stunden geschlossen. Wir kommen nicht ins Haus.",
       "options": [
         "ist",
         "wird",
@@ -420,8 +420,8 @@
         "Die Bank ist geschlossen."
       ],
       "tr": {
-        "en": "The door is closed. We cannot get in.",
-        "es": "La puerta está cerrada. No podemos entrar."
+        "en": "The door has been closed for hours. We cannot get in.",
+        "es": "La puerta está cerrada desde hace horas. No podemos entrar."
       }
     },
     {
@@ -715,7 +715,7 @@
       "sentence": "Das Haus ___ gebaut. Jetzt können wir dort wohnen.",
       "options": [
         "wird",
-        "wurde",
+        "hat",
         "ist"
       ],
       "correct": 2,
@@ -728,9 +728,9 @@
           "en": "wird gebaut means the building is in progress. But we can already move in.",
           "es": "wird gebaut significa que la construcción está en curso. Pero ya podemos mudarnos."
         },
-        "wurde": {
-          "en": "wurde gebaut tells about the building in the past, not about the present state of the house.",
-          "es": "wurde gebaut cuenta la construcción en el pasado, no el estado presente de la casa."
+        "hat": {
+          "en": "hat gebaut is the Perfekt of an active sentence: somebody has built something. The house does not build.",
+          "es": "hat gebaut es el Perfekt de una oración activa: alguien ha construido algo. La casa no construye."
         }
       },
       "examples": [

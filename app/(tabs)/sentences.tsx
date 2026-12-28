@@ -14,7 +14,7 @@ import { MODE_LEVELS, sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet
 import { useTheme } from '@/lib/ThemeContext';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 
-// The tab: at A1 and A2 of a pair with a sentence set (lib/sentenceSet.ts) the two modes of
+// The tab: at a level a pair has sentences for (lib/sentenceSet.ts) the two modes of
 // components/sentences/SentenceModes.tsx, else (another pair, a higher level, or the Practice tab's `focus` words) the ladder
 // (components/sentences/SentenceLadder.tsx).
 export default function SentencesScreen() {
