@@ -63,7 +63,7 @@ interface Props {
   // The two sentence modes (components/sentences/SentenceModes.tsx): what stands above the card, in the same scroller.
   top?: ReactNode;
   // Their own check (several good translations, lib/sentenceAnswers.ts); `best` is the right sentence that is shown.
-  check?: (typed: string) => { ok: boolean; best: string };
+  check?: (typed: string) => { ok: boolean; best: string; sameWords?: boolean };
   // The prompt already stands above the card (a speech bubble): it is not repeated in it.
   hideSource?: boolean;
   // The bubble has its own speaker button.
@@ -168,7 +168,8 @@ export default function TypedSentenceCard({
   const handleCheck = () => {
     Keyboard.dismiss();
     if (check) {
-      const { ok, best } = check(typed);
+      const { ok, best, sameWords: moved } = check(typed);
+      setSameWords(!!moved);
       setShown(best);
       setResult(ok ? 'correct' : 'wrong');
       setMissed(!ok);

@@ -1,5 +1,5 @@
 // How long the sentences of the growing-sentence and conversation modes are (Kálmán 2026-12-27: start with 2-3 words, go up to 5,
-// a mistake never makes it harder, too easy makes it harder). One number per level, kept between rounds: `len` = the length in words
+// a mistake never makes it harder, too easy makes it harder). One number per pair and level, kept between rounds: `len` = the length in words
 // the learner is on, `streak` = right answers in a row (positive) or wrong ones (negative). Two right in a row = one word longer, two
 // wrong in a row = one word shorter. Pure, plus the save.
 
@@ -25,7 +25,7 @@ export function adapt(state: Adapt, right: boolean): Adapt {
   return { len: state.len, streak };
 }
 
-const keyOf = (level: string): string => `sentences-length:${level}`;
+const keyOf = (scope: string): string => `sentences-length:${scope}`;
 
 export function parseAdapt(raw: unknown): Adapt {
   const a = raw as Partial<Adapt> | null;
@@ -33,5 +33,5 @@ export function parseAdapt(raw: unknown): Adapt {
   return { len: Math.min(MAX_WORDS, Math.max(MIN_WORDS, a.len as number)), streak: Math.min(STREAK - 1, Math.max(1 - STREAK, a.streak as number)) };
 }
 
-export const loadAdapt = async (db: DB, level: string): Promise<Adapt> => parseAdapt(await loadResumeValue(db, keyOf(level)));
-export const saveAdapt = (db: DB, level: string, state: Adapt): Promise<boolean> => saveResumeValue(db, keyOf(level), state);
+export const loadAdapt = async (db: DB, scope: string): Promise<Adapt> => parseAdapt(await loadResumeValue(db, keyOf(scope)));
+export const saveAdapt = (db: DB, scope: string, state: Adapt): Promise<boolean> => saveResumeValue(db, keyOf(scope), state);

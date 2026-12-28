@@ -39,6 +39,7 @@ jest.mock('@/data/pcic', () => {
     pcicItemsForLevel: () => ITEMS,
     findPcicItem: (id: string) => ITEMS.find((i) => i.id === id),
     levelOfItem: () => 'A1',
+    getPcicTarget: () => 'es',
     setPcicTarget: () => {},
   };
 });

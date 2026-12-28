@@ -2,17 +2,20 @@
 // tab, lib/sentenceGrow.ts and lib/sentenceTalk.ts). A sentence has several good translations: the data lists them (' / '
 // between them, the first one is the one shown), and the rules here add what never needs to be written out: English
 // contractions, "I'm eating" for "I eat", mom / mother; Spanish left-out or added pronoun, "Hoy no trabajo" / "No trabajo hoy",
-// the regional word (carro / coche) and the learner's own gender (cansado / cansada). Pure.
+// the regional word (carro / coche) and the learner's own gender (cansado / cansada); Hungarian left-out or added pronoun, kis /
+// kicsi, anya / anyu. Pure.
 
 import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import { stripSentencePunct } from '@/lib/sentenceCards';
 
-export type AnswerSide = 'en' | 'es';
+export type AnswerSide = 'en' | 'es' | 'hu';
 
 export interface SentenceCheck {
   ok: boolean;
   /** The accepted answer closest to the typed one: what is shown as the right sentence. */
   best: string;
+  /** Hungarian: wrong, but the same words in another order (the card says so: the order may be fine too). */
+  sameWords?: boolean;
 }
 
 /** The accepted translations of the data, the shown one first. */
@@ -46,6 +49,7 @@ export function canonicalEnglish(sentence: string): string {
     .replace(/'m\b/g, ' am')
     .replace(/'re\b/g, ' are')
     .replace(/'ll\b/g, ' will')
+    .replace(/'d (like|love)\b/g, ' would $1')
     .replace(/'ve\b/g, ' have')
     .replace(/\b(it|he|she|that|this|what|where|who|how|there|here|everything|when)'s\b/g, '$1 is')
     .split(/\s+/)
@@ -191,11 +195,43 @@ function spanishForms(sentence: string, prompt: string): string[] {
   return [...forms.keys()];
 }
 
-// ---- both ----
+// ---- Hungarian ----
+
+const HU_SAME: readonly (readonly string[])[] = [
+  ['anya', 'anyu', 'anyuka'], ['apa', 'apu', 'apuka'], ['szia', 'helló'], ['köszönöm', 'köszi'], ['otthon', 'itthon'], ['bicikli', 'kerékpár'], ['biciklivel', 'kerékpárral'],
+  ['megint', 'újra', 'ismét'], ['iszom', 'iszok'], ['eszem', 'eszek'], ['alszom', 'alszok'], ['dolgozom', 'dolgozok'],
+];
+// The person of the English sentence and the Hungarian pronoun that may stand in front ("Kávét kérek." = "Én kávét kérek.").
+const HU_PRONOUNS: Record<string, string> = { i: 'én', you: 'te', we: 'mi', they: 'ők', he: 'ő', she: 'ő' };
+
+function hungarianForms(sentence: string, english: string): string[] {
+  const start = plainWords(sentence);
+  const forms = new Map<string, string[]>([[start.join(' '), start]]);
+  const add = (words: string[]) => forms.set(words.join(' '), words);
+  const grow = (step: (words: string[]) => void) => [...forms.values()].forEach(step);
+  const [, person = ''] = /^(?:(?:do|are|can|where do|where are|what do|what are) )?(i|you|we|they|he|she)\b/.exec(english.toLowerCase()) ?? [];
+  const pronoun = HU_PRONOUNS[person];
+  // The verb's ending says who it is: én, te, mi and ti may stay out ("Ő orvos." without its pronoun is no sentence).
+  if (/^(én|te|mi|ti)$/.test(start[0]) && start.length > 2 && start[1] !== 'is') add(start.slice(1));
+  else if (pronoun && !start.includes(pronoun)) add([pronoun, ...start]);
+  grow((words) => {
+    const at = words.indexOf('kicsi');
+    // "kis" stands only in front of its noun
+    if (at >= 0 && words[at + 1] && !/^(az?|ez|de|és)$/.test(words[at + 1])) add(words.map((w, i) => (i === at ? 'kis' : w)));
+    for (const same of HU_SAME) {
+      words.forEach((w, i) => {
+        if (same.includes(w)) for (const other of same) if (other !== w) add(words.map((x, j) => (j === i ? other : x)));
+      });
+    }
+  });
+  return [...forms.keys()];
+}
+
+// ---- all ----
 
 /**
  * Checks a typed translation. `accepted` = the text of the data, its alternatives between ' / '; `prompt` = the sentence that was
- * to be translated. An answer that is right by one of the rules is right; else the closest accepted one is shown.
+ * to be translated (its English when that is another language). An answer that is right by one of the rules is right; else the closest accepted one is shown.
  */
 export function checkTranslation(typed: string, accepted: string, side: AnswerSide, prompt: string, strictAccents = false): SentenceCheck {
   const answers = acceptedAnswers(accepted);
@@ -211,8 +247,16 @@ export function checkTranslation(typed: string, accepted: string, side: AnswerSi
     const best = answers.reduce((a, b) => (shared(b) > shared(a) ? b : a));
     return { ok: false, best };
   }
+  const plainTyped = stripSentencePunct(typed);
+  const forms = side === 'hu' ? hungarianForms : spanishForms;
+  let sameWords = false;
   const right = answers.find((answer) =>
-    [answer, ...spanishForms(answer, prompt)].some((form) => suggestedGrade(gradeSentenceAnswer(stripSentencePunct(typed), stripSentencePunct(form), strictAccents, 'es')) === 'good'),
+    [answer, ...forms(answer, prompt)].some((form) => {
+      const grade = gradeSentenceAnswer(plainTyped, stripSentencePunct(form), strictAccents, side, { altOrders: side === 'hu' });
+      sameWords ||= !!grade.sameWords;
+      return suggestedGrade(grade) === 'good';
+    }),
   );
-  return right ? { ok: true, best: right } : { ok: false, best: answers[0] };
+  if (right) return { ok: true, best: side === 'hu' ? answers[0] : right };
+  return { ok: false, best: answers[0], sameWords };
 }
