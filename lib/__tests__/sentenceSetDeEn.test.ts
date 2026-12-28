@@ -1,4 +1,4 @@
-// The growing sentence and the conversation for learners of German and of English (lib/sentenceSet.ts, data/sentences/modes-de-en.json):
+// The growing sentence and the conversation for learners of German and of English (lib/sentenceSet.ts, data/sentences/modes-de-en.json, modes-de-en-words.json):
 // one text in four languages for all six pairs.
 
 import { findPcicItem, levelOfItem, pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
@@ -50,7 +50,7 @@ describe.each(['de', 'en'] as const)('the sentences for learners of %s', (target
     };
     for (const source of SOURCES[target]) {
       const set = setOf(target, source);
-      expect(Object.keys(set.grow).length).toBeGreaterThan(500);
+      expect(Object.keys(set.grow).length).toBeGreaterThan(target === 'de' ? 3100 : 1950);
       for (const [id, steps] of Object.entries(set.grow)) {
         const level = levelOfItem(id) as 'A1' | 'A2';
         if (level !== 'A1' && level !== 'A2') bad.push(`${id}: ${level}`);

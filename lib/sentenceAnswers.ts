@@ -175,7 +175,9 @@ function englishAlso(answer: string): string[] {
 }
 
 function englishRight(typed: string, accepted: readonly string[], more: boolean): string | undefined {
-  const own = englishForms(more ? typed.replace(/\b(?:older|younger|elder|big|little) (?=brother|sister)/i, '') : typed);
+  const own = new Set(englishForms(typed));
+  // "bátyám" is an older brother, and the answers may just say "my brother"
+  if (more) for (const form of englishForms(typed.replace(/\b(?:older|younger|elder|big|little) (?=brother|sister)/i, ''))) own.add(form);
   return accepted.find((answer) => (more ? englishAlso(answer) : [answer]).some((one) => [...englishForms(one)].some((form) => own.has(form))));
 }
 

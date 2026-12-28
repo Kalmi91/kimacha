@@ -1,6 +1,7 @@
 // The sentences of the growing sentence and the conversation for a language pair: Spanish from English (data/sentences/grow.json,
 // talks.json, similar.json; at B1 grow-b1.json and talks-b1.json) and Hungarian from English or Spanish (grow-hu.json, talks-hu.json: the Hungarian text, its English and
-// its Spanish), German and English from any of the other languages (modes-de-en.json: one text in four languages for all six pairs).
+// its Spanish), German and English from any of the other languages (modes-de-en.json and modes-de-en-words.json: one text in four languages
+// for all six pairs).
 // Any other pair has none, and the Sentences tab shows the ladder there.
 
 import type { Lang } from '@/lib/languagePair';
@@ -8,6 +9,7 @@ import { PCIC_LEVELS, getPcicTarget, pcicItemsForLevel, type PcicLevel } from '@
 import growB1 from '@/data/sentences/grow-b1.json';
 import growHu from '@/data/sentences/grow-hu.json';
 import modesDeEn from '@/data/sentences/modes-de-en.json';
+import wordsDeEn from '@/data/sentences/modes-de-en-words.json';
 import talksB1 from '@/data/sentences/talks-b1.json';
 import talksHu from '@/data/sentences/talks-hu.json';
 import { exampleIn } from '@/lib/pcicItemText';
@@ -134,7 +136,7 @@ function sharedFrom(target: 'de' | 'en', source: Lang): SentenceSet {
   const orders: Orders = new Map();
   const pairOfRow = (row: SharedRow): SentencePair => [firstOf(orders, columnOf(row[to], withEnglish)), columnOf(row[from], withEnglish), acceptedAnswers(row[1])[0]];
   const grow: Record<string, SentencePair[]> = {};
-  for (const group of data.grow) {
+  for (const group of [...data.grow, ...(wordsDeEn as unknown as Pick<SharedData, 'grow'>).grow]) {
     const rows = group.rows.map(pairOfRow);
     for (const [id, own] of Object.entries(group[target])) grow[id] = own.map((at) => rows[at]);
   }
