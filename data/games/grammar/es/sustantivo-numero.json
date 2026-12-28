@@ -2626,7 +2626,7 @@
         "es": "La ciudad tiene un problema: el agua está sucia."
       },
       "why": {
-        "en": "The article agrees with the noun: la ciudad, el agua es femenina con el.",
+        "en": "The article agrees with the noun: la ciudad, el agua is feminine but takes el.",
         "es": "El artículo concuerda con el sustantivo: la ciudad, el agua es femenina con el."
       }
     },
@@ -2785,6 +2785,10 @@
       "es": "Voy a la playa tres ___ al año.",
       "word": "vez",
       "answer": "veces",
+      "accept": [
+        "días",
+        "meses"
+      ],
       "tr": {
         "en": "I go to the beach three times a year.",
         "es": "Voy a la playa tres veces al año."

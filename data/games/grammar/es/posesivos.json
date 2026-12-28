@@ -1548,6 +1548,14 @@
         "mis",
         "su"
       ],
+      "accept": [
+        [
+          "las"
+        ],
+        [
+          "el"
+        ]
+      ],
       "tr": {
         "en": "I'm looking for my keys and Luis is looking for his phone.",
         "es": "Yo busco mis llaves y Luis busca su teléfono."
@@ -1601,6 +1609,14 @@
       "answers": [
         "Nuestro",
         "Sus"
+      ],
+      "accept": [
+        [
+          "El"
+        ],
+        [
+          "Los"
+        ]
       ],
       "tr": {
         "en": "Ana and I have a dog. Our dog is old. Ana has two cats. Her cats are young.",
@@ -1665,12 +1681,12 @@
       "id": "po-fix-03",
       "kind": "fix",
       "trial": true,
-      "es": "Ana y yo vendemos su casa.",
+      "es": "Ana y yo vendemos nuestro casa.",
       "wrongIndex": 4,
       "answer": "nuestra",
       "explain": {
-        "en": "Each person has its own possessive: Ana y yo → nuestra.",
-        "es": "Cada persona tiene su posesivo: Ana y yo → nuestra."
+        "en": "The possessive agrees with the thing, not with the owner: nuestra casa.",
+        "es": "El posesivo concuerda con la cosa, no con el dueño: nuestra casa."
       },
       "tr": {
         "en": "Ana and I are selling our house.",
@@ -1685,7 +1701,7 @@
       "wrongIndex": 3,
       "answer": "tu",
       "explain": {
-        "en": "Each person has its own possessive: tu hermano, sin tilde.",
+        "en": "Each person has its own possessive: tu hermano, no accent.",
         "es": "Cada persona tiene su posesivo: tu hermano, sin tilde."
       },
       "tr": {
@@ -1802,12 +1818,12 @@
         "tuyo",
         "suyo"
       ],
-      "es": "Ana dice que el gato no es ___.",
+      "es": "El gato no es de Ana: no es ___.",
       "word": "suyo",
       "answer": "suyo",
       "tr": {
-        "en": "Ana says the cat isn't hers.",
-        "es": "Ana dice que el gato no es suyo."
+        "en": "The cat isn't Ana's: it isn't hers.",
+        "es": "El gato no es de Ana: no es suyo."
       },
       "why": {
         "en": "The long form goes after ser and agrees with the thing: el gato es suyo.",

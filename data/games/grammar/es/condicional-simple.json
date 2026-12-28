@@ -3715,6 +3715,12 @@
         "gustaría",
         "Sería"
       ],
+      "accept": [
+        [],
+        [
+          "Será"
+        ]
+      ],
       "tr": {
         "en": "Would you like to come to the concert? It would be great fun.",
         "es": "¿Te gustaría (gustar) venir al concierto? Sería (ser) muy divertido."
@@ -3732,6 +3738,15 @@
       "answers": [
         "podría",
         "Necesitaría"
+      ],
+      "accept": [
+        [
+          "puede",
+          "podrá"
+        ],
+        [
+          "Necesito"
+        ]
       ],
       "tr": {
         "en": "Sir, could you help me? I would need five minutes.",
@@ -3769,6 +3784,18 @@
         "venderían",
         "vendería"
       ],
+      "accept": [
+        [
+          "vendieron",
+          "venderán",
+          "vendían"
+        ],
+        [
+          "vendió",
+          "venderá",
+          "vendía"
+        ]
+      ],
       "tr": {
         "en": "My parents would never sell the house. My brother would.",
         "es": "Mis padres nunca venderían (vender) la casa. Mi hermano sí la vendería (vender)."
@@ -3798,7 +3825,7 @@
       "id": "cd-fix-07",
       "kind": "fix",
       "trial": true,
-      "es": "Yo en tu lugar compraré la casa blanca.",
+      "es": "Yo en tu lugar comprar la casa blanca.",
       "wrongIndex": 4,
       "answer": "compraría",
       "explain": {
@@ -3870,6 +3897,11 @@
       "es": "Con ese dinero yo ___ una bicicleta.",
       "word": "comprar",
       "answer": "compraría",
+      "accept": [
+        "compro",
+        "compré",
+        "compraré"
+      ],
       "tr": {
         "en": "With that money I would buy a bicycle.",
         "es": "Con ese dinero yo compraría una bicicleta."
@@ -3891,6 +3923,11 @@
       "es": "Yo ___ la mesa cerca de la ventana.",
       "word": "poner",
       "answer": "pondría",
+      "accept": [
+        "pongo",
+        "puse",
+        "pondré"
+      ],
       "tr": {
         "en": "I would put the table near the window.",
         "es": "Yo pondría la mesa cerca de la ventana."
@@ -3912,6 +3949,9 @@
       "es": "¿___ cerrar la puerta, Ana?",
       "word": "poder",
       "answer": "Podrías",
+      "accept": [
+        "Puedes"
+      ],
       "tr": {
         "en": "Could you close the door, Ana?",
         "es": "¿Podrías cerrar la puerta, Ana?"
@@ -3933,6 +3973,12 @@
       "es": "Mi abuela ___ qué hacer.",
       "word": "saber",
       "answer": "sabría",
+      "accept": [
+        "sabe",
+        "sabía",
+        "sabrá",
+        "supo"
+      ],
       "tr": {
         "en": "My grandmother would know what to do.",
         "es": "Mi abuela sabría qué hacer."
@@ -3954,6 +4000,11 @@
       "es": "En otra ciudad mis hijos ___ menos amigos.",
       "word": "tener",
       "answer": "tendrían",
+      "accept": [
+        "tienen",
+        "tendrán",
+        "tenían"
+      ],
       "tr": {
         "en": "In another city my children would have fewer friends.",
         "es": "En otra ciudad mis hijos tendrían menos amigos."

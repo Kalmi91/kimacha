@@ -1497,7 +1497,7 @@
         "271"
       ],
       "why": {
-        "en": "Each word asks about something different: dónde = el lugar.",
+        "en": "Each word asks about something different: dónde = the place.",
         "es": "Cada palabra pregunta por otra cosa: dónde = el lugar."
       }
     },
@@ -1519,7 +1519,7 @@
         "603"
       ],
       "why": {
-        "en": "Each word asks about something different: cuánto = el precio.",
+        "en": "Each word asks about something different: cuánto = the price.",
         "es": "Cada palabra pregunta por otra cosa: cuánto = el precio."
       }
     },
@@ -1541,7 +1541,7 @@
         "4368"
       ],
       "why": {
-        "en": "Each word asks about something different: cómo = el estado.",
+        "en": "Each word asks about something different: cómo = the condition.",
         "es": "Cada palabra pregunta por otra cosa: cómo = el estado."
       }
     },
@@ -1554,12 +1554,18 @@
         "Qué",
         "Cuándo"
       ],
+      "accept": [
+        [],
+        [
+          "A qué hora"
+        ]
+      ],
       "tr": {
         "en": "What are you eating? I'm eating an apple. When do you eat? I eat at two.",
         "es": "¿Qué comes? Como una manzana. ¿Cuándo comes? Como a las dos."
       },
       "why": {
-        "en": "Each word asks about something different: qué = la cosa, cuándo = la hora.",
+        "en": "Each word asks about something different: qué = the thing, cuándo = the time.",
         "es": "Cada palabra pregunta por otra cosa: qué = la cosa, cuándo = la hora."
       }
     },
@@ -1577,7 +1583,7 @@
         "es": "¿Quién es ella? Es mi hermana. ¿Cómo está? Está muy bien."
       },
       "why": {
-        "en": "Each word asks about something different: quién = la persona, cómo = el estado.",
+        "en": "Each word asks about something different: quién = the person, cómo = the condition.",
         "es": "Cada palabra pregunta por otra cosa: quién = la persona, cómo = el estado."
       }
     },
@@ -1638,7 +1644,7 @@
         "es": "¿Por qué no comes? Porque no tengo hambre. ¿Adónde vas? Voy a mi casa."
       },
       "why": {
-        "en": "Each word asks about something different: por qué = la causa, adónde = el lugar.",
+        "en": "Each word asks about something different: por qué = the reason, adónde = the place.",
         "es": "Cada palabra pregunta por otra cosa: por qué = la causa, adónde = el lugar."
       }
     },
@@ -1739,7 +1745,7 @@
         "es": "¿Dónde está mi mochila? En la sala."
       },
       "why": {
-        "en": "Each word asks about something different: dónde = el lugar.",
+        "en": "Each word asks about something different: dónde = the place.",
         "es": "Cada palabra pregunta por otra cosa: dónde = el lugar."
       }
     },
@@ -1760,7 +1766,7 @@
         "es": "¿Cuándo es la fiesta? El sábado."
       },
       "why": {
-        "en": "Each word asks about something different: cuándo = el día.",
+        "en": "Each word asks about something different: cuándo = the day.",
         "es": "Cada palabra pregunta por otra cosa: cuándo = el día."
       }
     },
@@ -1781,7 +1787,7 @@
         "es": "¿Qué hay en la mesa? Hay un libro."
       },
       "why": {
-        "en": "Each word asks about something different: qué = la cosa.",
+        "en": "Each word asks about something different: qué = the thing.",
         "es": "Cada palabra pregunta por otra cosa: qué = la cosa."
       }
     },
@@ -1823,7 +1829,7 @@
         "es": "¿Cómo está tu mamá? Muy bien, gracias."
       },
       "why": {
-        "en": "Each word asks about something different: cómo = el estado.",
+        "en": "Each word asks about something different: cómo = the condition.",
         "es": "Cada palabra pregunta por otra cosa: cómo = el estado."
       }
     },

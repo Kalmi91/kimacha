@@ -927,7 +927,8 @@
         "Si yo tuviese tiempo, viajaría a Oaxaca.",
         "Viajaría a Oaxaca si tuviera tiempo.",
         "Viajaría a Oaxaca si tuviese tiempo.",
-        "Yo viajaría a Oaxaca si yo tuviera tiempo."
+        "Yo viajaría a Oaxaca si yo tuviera tiempo.",
+        "Yo viajaría a Oaxaca si yo tuviese tiempo."
       ],
       "wordIds": [
         "16",
@@ -1493,7 +1494,9 @@
       "accept": [
         "Si tuviese dinero, compraría una casa.",
         "Si yo tuviera dinero, compraría una casa.",
-        "Compraría una casa si tuviera dinero."
+        "Compraría una casa si tuviera dinero.",
+        "Si yo tuviese dinero, compraría una casa.",
+        "Compraría una casa si tuviese dinero."
       ],
       "wordIds": [
         "451",
@@ -1520,7 +1523,8 @@
       "answer": "Si pudieras venir, te mostraría la ciudad.",
       "accept": [
         "Si pudieses venir, te mostraría la ciudad.",
-        "Te mostraría la ciudad si pudieras venir."
+        "Te mostraría la ciudad si pudieras venir.",
+        "Te mostraría la ciudad si pudieses venir."
       ],
       "wordIds": [
         "451",
@@ -1547,7 +1551,8 @@
       "answer": "Si hiciera sol, comeríamos en el jardín.",
       "accept": [
         "Si hiciese sol, comeríamos en el jardín.",
-        "Comeríamos en el jardín si hiciera sol."
+        "Comeríamos en el jardín si hiciera sol.",
+        "Comeríamos en el jardín si hiciese sol."
       ],
       "wordIds": [
         "451",
@@ -1573,7 +1578,8 @@
       "answer": "Si estudiaras medicina, ayudarías a mucha gente.",
       "accept": [
         "Si estudiases medicina, ayudarías a mucha gente.",
-        "Ayudarías a mucha gente si estudiaras medicina."
+        "Ayudarías a mucha gente si estudiaras medicina.",
+        "Ayudarías a mucha gente si estudiases medicina."
       ],
       "wordIds": [
         "451",
@@ -1600,7 +1606,9 @@
       "accept": [
         "Si ellos supiesen la respuesta, te la dirían.",
         "Si supieran la respuesta, te la dirían.",
-        "Te la dirían si supieran la respuesta."
+        "Te la dirían si supieran la respuesta.",
+        "Si supiesen la respuesta, te la dirían.",
+        "Te la dirían si supiesen la respuesta."
       ],
       "wordIds": [
         "451",

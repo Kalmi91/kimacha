@@ -1816,6 +1816,14 @@
         "estaba",
         "quería"
       ],
+      "accept": [
+        [
+          "está"
+        ],
+        [
+          "quiere"
+        ]
+      ],
       "tr": {
         "en": "My neighbour told me: \"I'm tired and I want to sleep.\" She told me that she was tired and wanted to sleep.",
         "es": "Mi vecina me dijo: \"Estoy cansada y quiero dormir\". Me dijo que estaba (estar) cansada y que quería (querer) dormir."
@@ -1895,6 +1903,14 @@
       "answers": [
         "habían llegado",
         "habían dormido"
+      ],
+      "accept": [
+        [
+          "llegaron"
+        ],
+        [
+          "durmieron"
+        ]
       ],
       "tr": {
         "en": "My friends told me: \"We arrived yesterday and slept in a hotel.\" They told me that they had arrived the day before and had slept in a hotel.",
@@ -2042,6 +2058,9 @@
       "es": "Mi abuela me pidió que le ___ un vaso de agua.",
       "word": "trajera",
       "answer": "trajera",
+      "accept": [
+        "trajese"
+      ],
       "tr": {
         "en": "My grandmother asked me to bring her a glass of water.",
         "es": "Mi abuela me pidió que le trajera un vaso de agua."

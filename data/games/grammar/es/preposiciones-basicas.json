@@ -1477,6 +1477,12 @@
         "con",
         "de"
       ],
+      "accept": [
+        [
+          "sin"
+        ],
+        []
+      ],
       "tr": {
         "en": "I drink tea with sugar at my grandmother's house.",
         "es": "Bebo té con azúcar en la casa de mi abuela."
@@ -1512,6 +1518,12 @@
       "answers": [
         "a",
         "de"
+      ],
+      "accept": [
+        [],
+        [
+          "sobre"
+        ]
       ],
       "tr": {
         "en": "I call my mom and we talk about my work.",
@@ -1614,6 +1626,9 @@
       "es": "El carro es ___ mi papá.",
       "word": "de",
       "answer": "de",
+      "accept": [
+        "para"
+      ],
       "tr": {
         "en": "The car is my dad's.",
         "es": "El carro es de mi papá."

@@ -1412,8 +1412,7 @@
       },
       "answer": "El jefe está enfermo, por eso no hay reunión.",
       "accept": [
-        "El jefe está enfermo",
-        "por eso no hay reunión.",
+        "El jefe está enfermo; por eso no hay reunión.",
         "El jefe está enfermo y por eso no hay reunión."
       ],
       "wordIds": [
