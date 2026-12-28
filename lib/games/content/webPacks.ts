@@ -4,7 +4,8 @@
 import { WEB_PACKS } from './webPacks.generated';
 
 // the list of the looks' word pictures (data/wordArtLooks.web.ts) comes the same way
-const NAMES = [...WEB_PACKS.map((p) => p.name), 'word-art'];
+const WORD_ART = 'word-art';
+const NAMES = [...WEB_PACKS.map((p) => p.name), WORD_ART];
 
 const cache = new Map<string, Record<string, unknown>>();
 let inflight: Promise<void> | null = null;
@@ -37,7 +38,7 @@ export function prefetchContentPacks(): Promise<void> {
         const res = await fetch(`/content/${name}.json`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`web content pack ${name}: HTTP ${res.status}`);
         const entries = (await res.json()) as Record<string, unknown>;
-        for (const id of Object.keys(entries)) entries[id] = withLateItems(entries[id]);
+        if (name !== WORD_ART) for (const id of Object.keys(entries)) entries[id] = withLateItems(entries[id]);
         cache.set(name, entries);
       }),
     ).then(() => undefined);
