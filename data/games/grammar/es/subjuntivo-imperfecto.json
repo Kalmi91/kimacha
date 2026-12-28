@@ -1849,7 +1849,9 @@
       "accept": [
         "Esperaba que ganases el premio.",
         "Yo esperaba que ganaras el premio.",
-        "Esperaba que tú ganaras el premio."
+        "Esperaba que tú ganaras el premio.",
+        "Yo esperaba que ganases el premio.",
+        "Esperaba que tú ganases el premio."
       ],
       "wordIds": [
         "150",
@@ -1875,7 +1877,8 @@
       "answer": "No creía que fuera verdad.",
       "accept": [
         "No creía que fuese verdad.",
-        "Yo no creía que fuera verdad."
+        "Yo no creía que fuera verdad.",
+        "Yo no creía que fuese verdad."
       ],
       "wordIds": [
         "215",
@@ -1926,7 +1929,9 @@
       "accept": [
         "Nos gustaba que cantases en casa.",
         "A nosotros nos gustaba que cantaras en casa.",
-        "Nos gustaba que tú cantaras en casa."
+        "Nos gustaba que tú cantaras en casa.",
+        "A nosotros nos gustaba que cantases en casa.",
+        "Nos gustaba que tú cantases en casa."
       ],
       "wordIds": [
         "88",
@@ -1952,7 +1957,8 @@
       "answer": "Mi jefe quería que trabajáramos el sábado.",
       "accept": [
         "Mi jefe quería que trabajásemos el sábado.",
-        "Mi jefe quería que nosotros trabajáramos el sábado."
+        "Mi jefe quería que nosotros trabajáramos el sábado.",
+        "Mi jefe quería que nosotros trabajásemos el sábado."
       ],
       "wordIds": [
         "23",
@@ -2247,7 +2253,9 @@
       "word": "dormir",
       "answer": "durmiera",
       "accept": [
-        "durmiese"
+        "durmiese",
+        "hubiera dormido",
+        "hubiese dormido"
       ],
       "tr": {
         "en": "The baby was crying as if it never slept.",

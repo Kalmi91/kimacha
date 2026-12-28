@@ -1712,11 +1712,12 @@
         "en": "They are my cousins. I travel with them. (whom)",
         "es": "Ellos son mis primos. Viajo con ellos. (quienes)"
       },
-      "answer": "Ellos son mis primos con quienes viajo.",
+      "answer": "Ellos son mis primos, con quienes viajo.",
       "accept": [
         "Ellos son los primos con quienes viajo.",
-        "Son mis primos con quienes viajo.",
-        "Ellos son mis primos, con quienes viajo.",
+        "Son los primos con quienes viajo.",
+        "Son mis primos, con quienes viajo.",
+        "Ellos son los primos con los que viajo.",
         "Mis primos, con quienes viajo, son ellos."
       ],
       "wordIds": [
@@ -1739,6 +1740,14 @@
         "que",
         "donde"
       ],
+      "accept": [
+        [],
+        [
+          "en la que",
+          "en donde",
+          "en que"
+        ]
+      ],
       "tr": {
         "en": "The dress Ana is wearing is new. The shop where she bought it is in the centre.",
         "es": "El vestido que lleva Ana es nuevo. La tienda donde lo compró está en el centro."
@@ -1756,6 +1765,14 @@
       "answers": [
         "quien",
         "quienes"
+      ],
+      "accept": [
+        [
+          "el que"
+        ],
+        [
+          "los que"
+        ]
       ],
       "tr": {
         "en": "The friend I called didn't answer. The colleagues I eat with are great fun.",
@@ -1775,6 +1792,14 @@
         "donde",
         "que"
       ],
+      "accept": [
+        [
+          "en el que",
+          "en donde",
+          "en que"
+        ],
+        []
+      ],
       "tr": {
         "en": "The hospital where my daughter was born is very big. The doctor who helped us is called Marta.",
         "es": "El hospital donde nació mi hija es muy grande. La médica que nos ayudó se llama Marta."
@@ -1793,6 +1818,12 @@
         "que",
         "quien"
       ],
+      "accept": [
+        [],
+        [
+          "la que"
+        ]
+      ],
       "tr": {
         "en": "I don't know the girl who is at the door. Is she the cousin you told me about?",
         "es": "No conozco a la chica que está en la puerta. ¿Es la prima de quien me hablaste?"
@@ -1810,6 +1841,16 @@
       "answers": [
         "donde",
         "que"
+      ],
+      "accept": [
+        [
+          "por el que",
+          "por donde",
+          "en el que",
+          "en donde",
+          "en que"
+        ],
+        []
       ],
       "tr": {
         "en": "The park where I run is nearby. The dogs I see there are huge.",
@@ -1843,6 +1884,11 @@
       "es": "La oficina que trabajo está cerca de mi casa.",
       "wrongIndex": 2,
       "answer": "donde",
+      "accept": [
+        "en la que",
+        "en donde",
+        "en que"
+      ],
       "explain": {
         "en": "Donde is for places and has no accent: la oficina donde trabajo.",
         "es": "Donde es para lugares y no lleva tilde: la oficina donde trabajo."
@@ -1875,6 +1921,9 @@
       "es": "La amiga con quienes viajé vive en Lima.",
       "wrongIndex": 3,
       "answer": "quien",
+      "accept": [
+        "la que"
+      ],
       "explain": {
         "en": "After a preposition, use quien for one person and quienes for several: la amiga con quien viajé.",
         "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: la amiga con quien viajé."
@@ -1891,6 +1940,9 @@
       "es": "Las profesoras de quien te hablé trabajan aquí.",
       "wrongIndex": 3,
       "answer": "quienes",
+      "accept": [
+        "las que"
+      ],
       "explain": {
         "en": "After a preposition, use quien for one person and quienes for several: las profesoras de quienes te hablé.",
         "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: las profesoras de quienes te hablé."

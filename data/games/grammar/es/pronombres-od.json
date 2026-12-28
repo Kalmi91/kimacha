@@ -1673,6 +1673,12 @@
         "la",
         "lo"
       ],
+      "accept": [
+        [],
+        [
+          "le"
+        ]
+      ],
       "tr": {
         "en": "Ana is my friend: I'm seeing her today. Luis is my friend: I'm seeing him tomorrow.",
         "es": "Ana es mi amiga: la veo hoy. Luis es mi amigo: lo veo mañana."
@@ -1732,7 +1738,7 @@
         "es": "¿El agua? No la bebo. ¿El café? Sí, lo bebo."
       },
       "why": {
-        "en": "The pronoun takes the gender and number of the word: el agua es femenina → la, el café → lo.",
+        "en": "The pronoun takes the gender and number of the word: el agua is feminine → la, el café → lo.",
         "es": "El pronombre toma el género y el número de la palabra: el agua es femenina → la, el café → lo."
       }
     },

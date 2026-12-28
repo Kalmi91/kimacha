@@ -2040,16 +2040,16 @@
       "id": "se-fix-07",
       "kind": "fix",
       "trial": true,
-      "es": "Mis zapatos están negros.",
+      "es": "Mis zapatos están de México.",
       "wrongIndex": 2,
       "answer": "son",
       "explain": {
-        "en": "Ser says who or what someone is, where they are from and what they are always like: son negros.",
-        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: son negros."
+        "en": "Ser says who or what someone is, where they are from and what they are always like: son de México.",
+        "es": "Ser dice quién o qué es alguien, de dónde es y cómo es siempre: son de México."
       },
       "tr": {
-        "en": "My shoes are black.",
-        "es": "Mis zapatos son negros."
+        "en": "My shoes are from Mexico.",
+        "es": "Mis zapatos son de México."
       }
     },
     {

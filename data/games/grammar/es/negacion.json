@@ -1736,7 +1736,7 @@
         "es": "Mi casa está sola: no hay nadie. En la cocina no hay nada."
       },
       "why": {
-        "en": "Nada is for things, nadie for people, nunca for time: nadie = personas, nada = cosas.",
+        "en": "Nada is for things, nadie for people, nunca for time: nadie = people, nada = things.",
         "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nadie = personas, nada = cosas."
       }
     },
@@ -1744,14 +1744,23 @@
       "id": "neg-cloze-07",
       "kind": "opencloze",
       "trial": true,
-      "text": "Luis no come carne. Yo ___ como carne, y mi papá ___ come pescado.",
+      "text": "Luis no come carne. Yo ___ como carne, y mi papá ___ bebe leche, solo agua.",
       "answers": [
         "tampoco",
         "no"
       ],
+      "accept": [
+        [
+          "no"
+        ],
+        [
+          "tampoco",
+          "nunca"
+        ]
+      ],
       "tr": {
-        "en": "Luis doesn't eat meat. I don't eat meat either, and my dad doesn't eat fish.",
-        "es": "Luis no come carne. Yo tampoco como carne, y mi papá no come pescado."
+        "en": "Luis doesn't eat meat. I don't eat meat either, and my dad doesn't drink milk, only water.",
+        "es": "Luis no come carne. Yo tampoco como carne, y mi papá no bebe leche, solo agua."
       },
       "why": {
         "en": "También becomes tampoco in the negative: yo tampoco como.",
@@ -1803,6 +1812,13 @@
         "ni",
         "Nunca"
       ],
+      "accept": [
+        [],
+        [
+          "No",
+          "Jamás"
+        ]
+      ],
       "tr": {
         "en": "I eat neither meat nor fish. I never eat meat.",
         "es": "Yo no como ni carne ni pescado. Nunca como carne."
@@ -1816,7 +1832,7 @@
       "id": "neg-fix-06",
       "kind": "fix",
       "trial": true,
-      "es": "Mi mamá no come siempre carne: no le gusta.",
+      "es": "Mi mamá no come nada carne: no le gusta.",
       "wrongIndex": 4,
       "answer": "nunca",
       "explain": {
@@ -1832,16 +1848,16 @@
       "id": "neg-fix-07",
       "kind": "fix",
       "trial": true,
-      "es": "No hay nada en la oficina: todos están en casa.",
-      "wrongIndex": 2,
+      "es": "No veo a nada en la oficina.",
+      "wrongIndex": 3,
       "answer": "nadie",
       "explain": {
-        "en": "Nada is for things, nadie for people, nunca for time: nadie = personas.",
+        "en": "Nada is for things, nadie for people, nunca for time: nadie = people.",
         "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nadie = personas."
       },
       "tr": {
-        "en": "There is nobody in the office: everyone is at home.",
-        "es": "No hay nadie en la oficina: todos están en casa."
+        "en": "I don't see anybody in the office.",
+        "es": "No veo a nadie en la oficina."
       }
     },
     {
@@ -1880,8 +1896,8 @@
       "id": "neg-fix-10",
       "kind": "fix",
       "trial": true,
-      "es": "No bebo leche y café.",
-      "wrongIndex": 3,
+      "es": "No bebo ni leche y café.",
+      "wrongIndex": 4,
       "answer": "ni",
       "explain": {
         "en": "In the negative, y becomes ni: ni café.",
@@ -1889,7 +1905,7 @@
       },
       "tr": {
         "en": "I don't drink milk or coffee.",
-        "es": "No bebo leche ni café."
+        "es": "No bebo ni leche ni café."
       }
     },
     {
@@ -1909,7 +1925,7 @@
         "es": "Es muy tarde y no quiero hacer nada."
       },
       "why": {
-        "en": "Nada is for things, nadie for people, nunca for time: nada = ninguna cosa.",
+        "en": "Nada is for things, nadie for people, nunca for time: nada = not a thing.",
         "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nada = ninguna cosa."
       }
     },
@@ -1930,7 +1946,7 @@
         "es": "Mi papá nunca va al cine: no le gusta."
       },
       "why": {
-        "en": "Nada is for things, nadie for people, nunca for time: nunca = en ningún momento.",
+        "en": "Nada is for things, nadie for people, nunca for time: nunca = at no time.",
         "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nunca = en ningún momento."
       }
     },

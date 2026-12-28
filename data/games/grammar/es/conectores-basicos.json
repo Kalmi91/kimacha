@@ -2170,16 +2170,16 @@
       "id": "cb-fix-08",
       "kind": "fix",
       "trial": true,
-      "es": "Como mucho pero tengo hambre.",
-      "wrongIndex": 2,
+      "es": "Voy al médico pero estoy enfermo.",
+      "wrongIndex": 3,
       "answer": "porque",
       "explain": {
-        "en": "Porque gives the cause; por eso and así que give the result: porque tengo hambre.",
-        "es": "Porque da la causa; por eso y así que dan el resultado: porque tengo hambre."
+        "en": "Porque gives the cause; por eso and así que give the result: porque estoy enfermo.",
+        "es": "Porque da la causa; por eso y así que dan el resultado: porque estoy enfermo."
       },
       "tr": {
-        "en": "I'm eating a lot because I'm hungry.",
-        "es": "Como mucho porque tengo hambre."
+        "en": "I'm going to the doctor because I'm ill.",
+        "es": "Voy al médico porque estoy enfermo."
       }
     },
     {

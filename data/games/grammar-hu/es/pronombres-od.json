@@ -238,7 +238,6 @@
  "I help you and you help me. They help us and we help them.": "Én segítek neked, te segítesz nekem. Ők segítenek nekünk, mi segítünk nekik.",
  "Each person has its own pronoun: yo → me, ellos → los.": "Minden személynek megvan a maga névmása: yo → me, ellos → los.",
  "The water? I don't drink it. The coffee? Yes, I drink it.": "A vizet? Nem iszom meg. A kávét? Igen, megiszom.",
- "The pronoun takes the gender and number of the word: el agua es femenina → la, el café → lo.": "A névmás átveszi a szó nemét és számát: el agua es femenina → la, el café → lo.",
  "The bread? I buy it at the shop.": "A kenyeret? A boltban veszem.",
  "The pronoun takes the gender and number of the word: las flores → las.": "A névmás átveszi a szó nemét és számát: las flores → las.",
  "The flowers? My aunt sells them.": "A virágokat? A nagynéném árulja.",
@@ -264,5 +263,6 @@
  "The coffee? I want it with milk.": "A kávét? Tejjel kérem.",
  "She doesn't know you well.": "Ő nem ismer téged jól.",
  "I listen": "hallgatok",
- "message": "üzenet"
+ "message": "üzenet",
+ "The pronoun takes the gender and number of the word: el agua is feminine → la, el café → lo.": "A névmás átveszi a szó nemét és számát: az el agua nőnemű → la, el café → lo."
 }

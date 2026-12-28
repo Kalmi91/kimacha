@@ -1671,6 +1671,9 @@
         "es": "Le gusta la flor."
       },
       "answer": "Le gustan las flores.",
+      "accept": [
+        "A ella le gustan las flores."
+      ],
       "wordIds": [
         "88",
         "608"
