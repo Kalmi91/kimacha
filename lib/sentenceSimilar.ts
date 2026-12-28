@@ -86,6 +86,8 @@ export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = A
     if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
     const fresh = words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
     const changed = Math.max(words.length, own.length) - shared(words, own);
+    // the same words with other punctuation ("¡Felicidades, Ana!" for "Felicidades, Ana.") are no other sentence
+    if (changed === 0) continue;
     const score = covers * 10 - changed * 4 - fresh * 5 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length);
     if (!found || score > found.score) found = { pair: one, score };
   }
