@@ -58,7 +58,7 @@
  "This would treat casa as masculine, but casa is feminine, so bonita is the right form; correctly: La casa es muy bonita.": "Ez a casa szót hímneműnek venné, de a casa nőnemű, ezért a bonita a helyes alak; helyesen: La casa es muy bonita.",
  "This would say there are several houses, but here it is about one, feminine house; correctly: La casa es muy bonita.": "Ez több házat jelentene, de itt egyetlen, nőnemű házról van szó; helyesen: La casa es muy bonita.",
  "The house is very beautiful.": "A ház nagyon szép.",
- "Coches is masculine plural: nuevos.": "A coches hímnemű többes számú: nuevos.",
+ "Carros is masculine plural: nuevos.": "A carros hímnemű többes számú: nuevos.",
  "This would say there is a single car, but carros is plural; correctly: Los carros son nuevos.": "Ez egyetlen autót jelentene, de a carros többes szám; helyesen: Los carros son nuevos.",
  "This would treat carros as feminine, but carro is masculine; correctly: Los carros son nuevos.": "Ez a carros szót nőneműnek venné, de a carro hímnemű; helyesen: Los carros son nuevos.",
  "The cars are new.": "Az autók újak.",
@@ -121,7 +121,6 @@
  "Bueno here does not stand in its full four-form shape, but in the shortened buen form before a masculine singular noun.": "A bueno itt nem a teljes, négyalakú formájában áll, hanem a megrövidült buen alakban, hímnemű egyes számú főnév előtt.",
  "I have a difficult problem.": "Nehéz problémám van.",
  "Difícil is not one of the buen/mal/gran shortening words, and here it goes AFTER the noun, so this exception rule doesn't apply.": "A difícil nem tartozik a buen/mal/gran megrövidülő szavai közé, és itt a főnév UTÁN áll, ezért ez a kivételszabály nem érvényes.",
- "Although difícil is an -e/consonant-type adjective, here we are asking about its position (it goes after the noun), not its form.": "Bár a difícil -e/mássalhangzó típusú melléknév, itt a helyzetét kérdezzük (a főnév után áll), nem az alakját.",
  "words of quantity agree with the noun, the intensifier never changes": "a mennyiséget kifejező szavak egyeznek a főnévvel, a fokozó szó soha nem változik",
  "Mucho is not just an example of the regular -o/-a four-form rule, it follows its own quantity-adjective rule, which is what this asks about.": "A mucho nem csupán példa a szokásos négyalakú -o/-a szabályra, hanem saját mennyiségi melléknévi szabályát követi, és erre kérdez rá a feladat.",
  "Here there is only one noun (ideas), no mixed-gender group; the form muchas comes from the quantity-agreement rule.": "Itt csak egy főnév van (ideas), nincs vegyes nemű csoport; a muchas alak a mennyiségi egyeztetés szabályából adódik.",
@@ -272,5 +271,6 @@
  "lesson": "lecke",
  "comfortable": "kényelmes",
  "German (feminine plural)": "német (nőnemű többes szám)",
+  "Mixed gender goes with a group of masculine and feminine nouns; here there is one single noun, problema, so this rule does not apply.": "A vegyes nem szabálya hím- és nőnemű főnevek csoportjára vonatkozik; itt egyetlen főnév van, a problema, ezért ez a szabály nem játszik.",
  "Adjectives in -e or in a consonant do not change for gender, only in the plural: before any singular noun, grande → gran.": "Az -e-re vagy mássalhangzóra végződő melléknév nem szerint nem változik, csak többes számban: bármilyen egyes számú főnév előtt grande → gran."
 }

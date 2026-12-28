@@ -78,7 +78,13 @@ export interface FormTask {
 
 /** The question of a form item: the item's own `q`, else one sentence generated from its verb, person and table. */
 export function formTask(item: FormItem, table: TableBlock | undefined, pick: Pick): FormTask {
-  if (item.q) return { question: pick(item.q) };
+  if (item.q) {
+    const question = pick(item.q);
+    const ci = table && !isPersonTable(table) ? askedColumn(table, item.verb) : -1;
+    const asked = table && ci > 0 ? pick(table.header[ci]) : undefined;
+    const termText = asked && [asked, lowerFirst(asked)].find((text) => question.includes(text));
+    return termText ? { question, termText } : { question };
+  }
   const s = t().levelTest;
   // a sentence as the person (a gap in a sentence) must not end the question with ".?"
   const person = item.person.replace(/[.!?]+$/, '');

@@ -1353,11 +1353,7 @@
       "answers": [
         "Moreover"
       ],
-      "accept": [
-        [
-          "Furthermore"
-        ]
-      ],
+      "accept": [["Furthermore", "Besides", "Additionally", "Also"]],
       "tr": { "en": "The plan is cheap. Moreover, it is easy to carry out.", "es": "El plan es barato. Además, es fácil de llevar a cabo." },
       "why": {
         "en": "Moreover adds a further point on the same side as the first one.",
@@ -1372,6 +1368,7 @@
       "answers": [
         "albeit"
       ],
+      "accept": [["though", "although", "but"]],
       "tr": { "en": "The test was successful, albeit limited.", "es": "La prueba fue un éxito, aunque limitado." },
       "why": {
         "en": "Albeit means although and comes before a short phrase, not a full clause.",
@@ -1405,6 +1402,7 @@
       "answers": [
         "Owing"
       ],
+      "accept": [["Due"]],
       "tr": { "en": "Owing to the heavy traffic, we arrived late.", "es": "Debido al tráfico denso, llegamos tarde." },
       "why": {
         "en": "Owing to + noun gives a reason: Owing to the traffic.",
@@ -1419,6 +1417,7 @@
       "answers": [
         "whereas"
       ],
+      "accept": [["but", "while", "although", "though", "yet"]],
       "tr": { "en": "The food was excellent, whereas the service was slow.", "es": "La comida era excelente, mientras que el servicio era lento." },
       "why": {
         "en": "Whereas sets two facts side by side in one sentence.",
@@ -1432,6 +1431,7 @@
       "es": "Although the traffic, we arrived on time.",
       "wrongIndex": 0,
       "answer": "Despite",
+      "accept": ["Notwithstanding"],
       "explain": {
         "en": "Before a noun (the traffic) we need despite; although needs a full clause.",
         "es": "Antes de un sustantivo (the traffic) hace falta despite; although necesita una oración completa."
@@ -1445,6 +1445,7 @@
       "es": "Despite it was cold, we went out.",
       "wrongIndex": 0,
       "answer": "Although",
+      "accept": ["Though"],
       "explain": {
         "en": "Before a full clause (it was cold) we need although; despite needs a noun.",
         "es": "Antes de una oración completa (it was cold) hace falta although; despite necesita un sustantivo."

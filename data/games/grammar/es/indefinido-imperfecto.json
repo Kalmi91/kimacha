@@ -1256,9 +1256,9 @@
       "id": "ii2-10",
       "sentence": "Todos los días ___ (yo) llamarte, pero no tenía tu número.",
       "options": [
-        "Quería",
-        "Quise",
-        "Quiero"
+        "quería",
+        "quise",
+        "quiero"
       ],
       "correct": 0,
       "why": {
@@ -1266,11 +1266,11 @@
         "es": "Quería es la intención, el fondo: quería llamarte y no ocurrió."
       },
       "wrong": {
-        "Quise": {
+        "quise": {
           "en": "\"Quise\" does not fit the repetition of \"todos los días\": the preterite would mean one single, closed attempt, not an intention that returned day after day; the background intention is the imperfect: quería.",
           "es": "\"Quise\" no encaja con la repetición de \"todos los días\": el perfecto simple significaría un solo intento cerrado, no una intención que volvía día tras día; la intención de fondo va en imperfecto: quería."
         },
-        "Quiero": {
+        "quiero": {
           "en": "\"Quiero\" is present tense; if used here it would mean I want to call you now, not that I wanted to back then.",
           "es": "\"Quiero\" es presente; si se usara aquí significaría que quiero llamarte ahora, no que quería entonces."
         }
@@ -1283,7 +1283,7 @@
         "from": "imperfecto",
         "to": "indefinido"
       },
-      "tr": { "en": "Every day I wanted to call you, but I didn't have your number.", "es": "Todos los días Quería (yo) llamarte, pero no tenía tu número." }
+      "tr": { "en": "Every day I wanted to call you, but I didn't have your number.", "es": "Todos los días quería (yo) llamarte, pero no tenía tu número." }
     },
     {
       "id": "ii2-11",
@@ -3288,7 +3288,7 @@
     {"id":"ii2-bank-05","kind":"bank","trial":true,"bank":["ver","comer","ir"],"es":"Ayer yo ___ a mi profesor en el parque.","word":"ver","answer":"vi","tr":{"en":"Yesterday I saw my teacher in the park.","es":"Ayer yo vi a mi profesor en el parque."},"why":{"en":"Ayer marks a finished event: the preterite, vi (ver is irregular).","es":"Ayer marca un hecho terminado: el perfecto simple, vi (ver es irregular)."}},
     {"id":"ii2-bank-06","kind":"bank","trial":true,"bank":["vivir","abrir","vender"],"es":"Cuando éramos niños, ___ en un pueblo pequeño.","word":"vivir","answer":"vivíamos","tr":{"en":"When we were children, we lived in a small town.","es":"Cuando éramos niños, vivíamos en un pueblo pequeño."},"why":{"en":"Cuando éramos niños sets the background: the imperfect, vivíamos.","es":"Cuando éramos niños marca el fondo: el imperfecto, vivíamos."}},
     {"id":"ii2-bank-07","kind":"bank","trial":true,"bank":["nadar","escribir","cerrar"],"es":"El sábado pasado mi primo ___ en el mar.","word":"nadar","answer":"nadó","tr":{"en":"Last Saturday my cousin swam in the sea.","es":"El sábado pasado mi primo nadó en el mar."},"why":{"en":"El sábado pasado is one finished day: the preterite, nadó.","es":"El sábado pasado es un día terminado: el perfecto simple, nadó."}},
-    {"id":"ii2-bank-08","kind":"bank","trial":true,"bank":["beber","correr","abrir"],"es":"Cada mañana mi padre ___ café.","word":"beber","answer":"bebía","tr":{"en":"Every morning my father drank coffee.","es":"Cada mañana mi padre bebía café."},"why":{"en":"Cada mañana marks a habit: the imperfect, bebía.","es":"Cada mañana marca una costumbre: el imperfecto, bebía."}},
+    {"id":"ii2-bank-08","kind":"bank","trial":true,"bank":["beber","correr","abrir"],"es":"Antes mi padre ___ café cada mañana.","word":"beber","answer":"bebía","tr":{"en":"In the past, my father drank coffee every morning.","es":"Antes mi padre bebía café cada mañana."},"why":{"en":"Cada mañana marks a habit: the imperfect, bebía.","es":"Cada mañana marca una costumbre: el imperfecto, bebía."}},
     {"id":"ii2-bank-09","kind":"bank","trial":true,"bank":["salir","tener","ser"],"es":"Ayer mis amigos ___ muy tarde de la fiesta.","word":"salir","answer":"salieron","tr":{"en":"Yesterday my friends left the party very late.","es":"Ayer mis amigos salieron muy tarde de la fiesta."},"why":{"en":"Ayer marks a finished event: the preterite, salieron.","es":"Ayer marca un hecho terminado: el perfecto simple, salieron."}},
     {"id":"ii2-bank-10","kind":"bank","trial":true,"bank":["jugar","cerrar","vender"],"es":"Cuando yo era pequeño, ___ mucho en el parque.","word":"jugar","answer":"jugaba","tr":{"en":"When I was little, I played a lot in the park.","es":"Cuando yo era pequeño, jugaba mucho en el parque."},"why":{"en":"Cuando yo era pequeño gives the background: the imperfect, jugaba.","es":"Cuando yo era pequeño da el fondo: el imperfecto, jugaba."}},
     {"id":"ii2-bank-11","kind":"bank","trial":true,"bank":["viajar","beber","dormir"],"es":"El año pasado nosotros ___ a México por primera vez.","word":"viajar","answer":"viajamos","tr":{"en":"Last year we traveled to Mexico for the first time.","es":"El año pasado nosotros viajamos a México por primera vez."},"why":{"en":"El año pasado is a finished period: the preterite, viajamos.","es":"El año pasado es un periodo terminado: el perfecto simple, viajamos."}},

@@ -444,9 +444,9 @@
       "id": "cp-05",
       "sentence": "¿Y mi libro? Mi hermana ___ trae hoy.",
       "options": [
-        "Lo me",
-        "Me lo",
-        "Me le"
+        "lo me",
+        "me lo",
+        "me le"
       ],
       "correct": 1,
       "why": {
@@ -454,11 +454,11 @@
         "es": "Me es el destinatario (a mí), lo es la cosa (el libro), y el pronombre indirecto va primero."
       },
       "wrong": {
-        "Lo me": {
+        "lo me": {
           "en": "The order is fixed: the indirect pronoun (me) goes first, the direct one (lo) after it. Correct: me lo trae.",
           "es": "El orden es fijo: el pronombre indirecto (me) va primero y el directo (lo) detrás. Lo correcto es me lo trae."
         },
-        "Me le": {
+        "me le": {
           "en": "Le cannot stand for the thing: the thing (el libro) is shown by a direct pronoun, lo. Le is only for a recipient. Correct: me lo trae.",
           "es": "Le no puede representar la cosa: la cosa (el libro) se marca con un pronombre directo, lo. Le solo sirve para un destinatario. Lo correcto es me lo trae."
         }
@@ -467,7 +467,7 @@
         "Mi tío me lo da mañana.",
         "Mi mamá me lo compra hoy."
       ],
-      "tr": { "en": "And my book? My sister is bringing it to me today.", "es": "¿Y mi libro? Mi hermana Me lo trae hoy." }
+      "tr": { "en": "And my book? My sister is bringing it to me today.", "es": "¿Y mi libro? Mi hermana me lo trae hoy." }
     },
     {
       "id": "cp-06",
@@ -502,9 +502,9 @@
       "id": "cp-07",
       "sentence": "¿Quién nos lleva los zapatos? Mi papá ___ lleva.",
       "options": [
-        "Nos los",
-        "Se los",
-        "Nos las"
+        "nos los",
+        "se los",
+        "nos las"
       ],
       "correct": 0,
       "why": {
@@ -512,11 +512,11 @@
         "es": "Nos representa al destinatario (a nosotros), y los representa los zapatos (masculino, plural); nos nunca se convierte en se."
       },
       "wrong": {
-        "Se los": {
+        "se los": {
           "en": "Only le and les turn into se; nos stays nos, because it is not a third person. Correct: nos los lleva.",
           "es": "Solo le y les se convierten en se; nos sigue siendo nos, porque no es de tercera persona. Lo correcto es nos los lleva."
         },
-        "Nos las": {
+        "nos las": {
           "en": "Las stands for feminine plural things, but zapatos is masculine. Correct: nos los lleva.",
           "es": "Las sustituye cosas femeninas en plural, pero zapatos es masculino. Lo correcto es nos los lleva."
         }
@@ -525,7 +525,7 @@
         "Mi hermano nos los compra.",
         "Mi jefe nos lo da cada mes."
       ],
-      "tr": { "en": "Who's taking our shoes for us? My dad's taking them for us.", "es": "¿Quién nos lleva los zapatos? Mi papá Nos los lleva." }
+      "tr": { "en": "Who's taking our shoes for us? My dad's taking them for us.", "es": "¿Quién nos lleva los zapatos? Mi papá nos los lleva." }
     },
     {
       "id": "cp-08",
@@ -730,6 +730,7 @@
       "verb": "pareja de pronombres",
       "person": "¿Y mi comida? Mi mamá ___ lleva ahora.",
       "answer": "me la",
+      "accept": ["te la"],
       "table": "combinacion-pares",
       "wrong": {
         "me lo": {
@@ -748,6 +749,7 @@
       "verb": "pareja de pronombres",
       "person": "¿Y mis zapatos? Mi tío ___ compra mañana.",
       "answer": "me los",
+      "accept": ["te los"],
       "table": "combinacion-pares",
       "wrong": {
         "me las": {
@@ -910,6 +912,7 @@
       "verb": "pareja de pronombres",
       "person": "¿Y mi café? Mi hermana ___ trae hoy.",
       "answer": "me lo",
+      "accept": ["te lo"],
       "table": "combinacion-pares",
       "wrong": {
         "me la": {

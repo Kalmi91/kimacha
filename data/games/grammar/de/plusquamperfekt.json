@@ -557,6 +557,7 @@
       "verb": "Hilfsverb",
       "person": "fahren",
       "answer": "war",
+      "accept": ["sein"],
       "table": "plusquamperfekt-verben"
     },
     {
@@ -795,6 +796,7 @@
       "verb": "Hilfsverb",
       "person": "sehen",
       "answer": "hatte",
+      "accept": ["haben"],
       "table": "plusquamperfekt-verben"
     },
     {
@@ -915,7 +917,7 @@
       "options": [
         "war",
         "hatte",
-        "ist"
+        "hat"
       ],
       "correct": 0,
       "why": {
@@ -927,9 +929,9 @@
           "en": "hatte would go with haben verbs. bleiben forms its perfect tenses with sein.",
           "es": "hatte iría con verbos con haben. bleiben forma sus tiempos perfectos con sein."
         },
-        "ist": {
-          "en": "ist makes a Perfekt. In the story the staying at home lies further back in the past.",
-          "es": "ist forma un Perfekt. En el relato quedarse en casa está más atrás en el pasado."
+        "hat": {
+          "en": "hat goes with haben verbs. bleiben takes sein, so here you need war.",
+          "es": "hat va con los verbos de haben. bleiben lleva sein, así que aquí necesitas war."
         }
       },
       "examples": [

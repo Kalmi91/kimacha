@@ -415,7 +415,7 @@
       "sentence": "Er geht, ___ jemand ihn sieht.",
       "options": [
         "indem",
-        "falls",
+        "ohne",
         "ohne dass"
       ],
       "correct": 2,
@@ -428,9 +428,9 @@
           "en": "indem would say that he leaves by means of someone seeing him. That makes no sense.",
           "es": "indem diría que se va por medio de que alguien lo vea. Eso no tiene sentido."
         },
-        "falls": {
-          "en": "falls would make it a condition (in case someone sees him). The sentence states that nobody notices it.",
-          "es": "falls lo convertiría en una condición (en caso de que alguien lo vea). La oración dice que nadie lo ve."
+        "ohne": {
+          "en": "ohne alone needs zu and an infinitive (ohne zu grüßen) or a noun. Before a clause with its own subject you need ohne dass.",
+          "es": "ohne solo necesita zu y un infinitivo (ohne zu grüßen) o un sustantivo. Delante de una oración con sujeto propio necesitas ohne dass."
         }
       },
       "examples": [
@@ -607,6 +607,7 @@
       "verb": "Konjunktion",
       "person": "Bedingung",
       "answer": "falls",
+      "accept": ["wenn", "sofern"],
       "table": "nebensaetze-b2-konjunktionen"
     },
     {
@@ -974,6 +975,7 @@
       "verb": "Konjunktion",
       "person": "Grund",
       "answer": "zumal",
+      "accept": ["weil", "da"],
       "table": "nebensaetze-b2-konjunktionen"
     },
     {

@@ -626,10 +626,7 @@
       "verb": "felhív",
       "person": "te!",
       "answer": "hívd fel",
-      "accept": [
-        "hívd fel!",
-        "Hívd fel!"
-      ],
+      "accept": ["hívd fel!", "Hívd fel!", "hívj fel"],
       "table": "prefix-imperative"
     },
     {
@@ -670,10 +667,7 @@
       "verb": "megnéz",
       "person": "ne + te!",
       "answer": "ne nézd meg",
-      "accept": [
-        "ne nézd meg!",
-        "Ne nézd meg!"
-      ],
+      "accept": ["ne nézd meg!", "Ne nézd meg!", "ne nézz meg"],
       "table": "prefix-imperative"
     },
     {
@@ -714,10 +708,7 @@
       "verb": "elolvas",
       "person": "Ön!",
       "answer": "olvassa el",
-      "accept": [
-        "olvassa el!",
-        "Olvassa el!"
-      ],
+      "accept": ["olvassa el!", "Olvassa el!", "olvasson el"],
       "table": "prefix-imperative"
     },
     {
@@ -758,10 +749,7 @@
       "verb": "kinyit",
       "person": "ne + Ön!",
       "answer": "ne nyissa ki",
-      "accept": [
-        "ne nyissa ki!",
-        "Ne nyissa ki!"
-      ],
+      "accept": ["ne nyissa ki!", "Ne nyissa ki!", "ne nyisson ki"],
       "table": "prefix-imperative"
     },
     {
@@ -769,7 +757,7 @@
       "sentence": "Elnézést, ___ az ablakot? Nagyon meleg van itt.",
       "options": [
         "kinyithatom",
-        "kinyitom",
+        "kinyithatok",
         "kinyitottam"
       ],
       "correct": 0,
@@ -778,9 +766,9 @@
         "es": "Pides permiso, así que el verbo necesita -hat/-het. Nada va delante del verbo, así que el prefijo se queda delante y el verbo es una sola palabra: kinyithatom."
       },
       "wrong": {
-        "kinyitom": {
-          "en": "kinyitom is \"I open it\", a statement about what you do. To ask whether you may, you need the -hat/-het form.",
-          "es": "kinyitom es «lo abro», una afirmación de lo que haces. Para preguntar si puedes, necesitas la forma con -hat/-het."
+        "kinyithatok": {
+          "en": "kinyithatok is the form without a definite object. Az ablakot is definite, so the ending is -om: kinyithatom.",
+          "es": "kinyithatok es la forma sin objeto definido. Az ablakot es definido, así que la terminación es -om: kinyithatom."
         },
         "kinyitottam": {
           "en": "kinyitottam is the past, \"I opened it\". The question is about now, and about permission.",
@@ -802,6 +790,7 @@
       "verb": "elolvas",
       "person": "én + -hat/-het",
       "answer": "elolvashatom",
+      "accept": ["elolvashatok"],
       "table": "prefix-modal"
     },
     {
@@ -880,6 +869,7 @@
       "kind": "form",
       "verb": "felhív",
       "person": "nem + -hat/-het",
+      "q": {"en": "Say it with \"nem\" for \"én\" (I): \"felhív\" with -hat/-het. The object is definite (the ...).", "es": "Dilo con «nem» para «én» (yo): «felhív» con -hat/-het. El objeto es definido (el ..., la ...)."},
       "answer": "nem hívhatom fel",
       "accept": [
         "nem hívhatom fel."
@@ -1002,6 +992,7 @@
       "kind": "form",
       "verb": "kinyit",
       "person": "nem + kell",
+      "q": {"en": "Say it with \"nem\" for \"én\" (I): \"kinyit\" with kell. The object is definite (the ...).", "es": "Dilo con «nem» para «én» (yo): «kinyit» con kell. El objeto es definido (el ..., la ...)."},
       "answer": "nem kell kinyitnom",
       "table": "prefix-modal"
     },
@@ -1043,6 +1034,7 @@
       "verb": "elolvas",
       "person": "én + akar",
       "answer": "el akarom olvasni",
+      "accept": ["el akarok olvasni"],
       "table": "prefix-modal"
     },
     {
@@ -1121,6 +1113,7 @@
       "kind": "form",
       "verb": "felhív",
       "person": "nem + akar",
+      "q": {"en": "Say it with \"nem\" for \"én\" (I): \"felhív\" with akar. The object is definite (the ...).", "es": "Dilo con «nem» para «én» (yo): «felhív» con akar. El objeto es definido (el ..., la ...)."},
       "answer": "nem akarom felhívni",
       "table": "prefix-modal"
     },
@@ -1162,9 +1155,7 @@
       "verb": "kinyit",
       "person": "én + szeretne",
       "answer": "ki szeretném nyitni",
-      "accept": [
-        "szeretném kinyitni"
-      ],
+      "accept": ["szeretném kinyitni", "ki szeretnék nyitni", "szeretnék kinyitni"],
       "table": "prefix-modal"
     },
     {
@@ -1204,6 +1195,7 @@
       "kind": "form",
       "verb": "megnéz",
       "person": "nem + szeretne",
+      "q": {"en": "Say it with \"nem\" for \"én\" (I): \"megnéz\" with szeretne. The object is definite (the ...).", "es": "Dilo con «nem» para «én» (yo): «megnéz» con szeretne. El objeto es definido (el ..., la ...)."},
       "answer": "nem szeretném megnézni",
       "table": "prefix-modal"
     },

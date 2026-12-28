@@ -1207,6 +1207,7 @@
       "es": "Who live in that apartment?",
       "wrongIndex": 1,
       "answer": "lives",
+      "accept": ["lived"],
       "explain": {
         "en": "Who is the subject, so the verb takes -s.",
         "es": "Who es el sujeto, el verbo lleva -s."
@@ -1239,6 +1240,7 @@
       "es": "Which bus go downtown?",
       "wrongIndex": 2,
       "answer": "goes",
+      "accept": ["went"],
       "explain": {
         "en": "Which bus is the subject: goes.",
         "es": "Which bus es el sujeto: goes."
@@ -1271,6 +1273,7 @@
       "es": "Who does you admire the most?",
       "wrongIndex": 1,
       "answer": "do",
+      "accept": ["did"],
       "explain": {
         "en": "You is the subject: the helper is do.",
         "es": "You es el sujeto: el auxiliar es do."

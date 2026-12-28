@@ -895,7 +895,7 @@
     },
     {
       "id": "praeteritum-sein-haben-c13",
-      "sentence": "Wo ___ du am Samstag?",
+      "sentence": "Wo ___ du letzten Samstag?",
       "options": [
         "warst",
         "bist",
@@ -903,8 +903,8 @@
       ],
       "correct": 0,
       "why": {
-        "en": "The question is about the past (am Samstag, last Saturday), and the simple past of sein for du is warst.",
-        "es": "La pregunta es sobre el pasado (am Samstag, el sábado pasado), y el pretérito de sein para du es warst."
+        "en": "The question is about the past (letzten Samstag, last Saturday), and the simple past of sein for du is warst.",
+        "es": "La pregunta es sobre el pasado (letzten Samstag, el sábado pasado), y el pretérito de sein para du es warst."
       },
       "wrong": {
         "bist": {
@@ -921,8 +921,8 @@
         "Wo wart ihr am Sonntag?"
       ],
       "tr": {
-        "en": "Where were you on Saturday?",
-        "es": "¿Dónde estuviste el sábado?"
+        "en": "Where were you last Saturday?",
+        "es": "¿Dónde estuviste el sábado pasado?"
       }
     },
     {

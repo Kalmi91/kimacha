@@ -932,6 +932,7 @@
         "bigger",
         "more"
       ],
+      "accept": [[], ["less"]],
       "tr": {
         "en": "This phone is bigger than that one, and it is more expensive.",
         "es": "Este teléfono es más grande que aquel y es más caro."
@@ -1150,6 +1151,7 @@
       "es": "I was sad last week, but now I am ___.",
       "word": "happy",
       "answer": "happier",
+      "accept": ["happy"],
       "tr": {
         "en": "I was sad last week, but now I am happier.",
         "es": "La semana pasada estaba triste, pero ahora estoy más contento."

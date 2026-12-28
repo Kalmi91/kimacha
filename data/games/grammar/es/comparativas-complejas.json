@@ -785,6 +785,7 @@
       "verb": "forma",
       "person": "El tráfico estuvo peor ___ anunciaron en la radio.",
       "answer": "de lo que",
+      "accept": ["que lo que"],
       "table": "comparaciones-frases",
       "wrong": {
         "que": {
@@ -799,6 +800,7 @@
       "verb": "forma",
       "person": "Mi vecina sabe mucho más ___ cuenta sobre el robo.",
       "answer": "de lo que",
+      "accept": ["que lo que"],
       "table": "comparaciones-frases",
       "wrong": {
         "que": {
@@ -813,6 +815,7 @@
       "verb": "forma",
       "person": "El colchón resultó mucho menos cómodo ___ parecía en la tienda.",
       "answer": "de lo que",
+      "accept": ["que lo que"],
       "table": "comparaciones-frases",
       "wrong": {
         "que": {

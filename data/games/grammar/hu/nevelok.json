@@ -303,7 +303,7 @@
     },
     {
       "id": "nevelok-c04",
-      "sentence": "Anna ___.",
+      "sentence": "Péter orvos, Anna ___.",
       "options": ["tanár", "a tanár", "egy tanár"],
       "correct": 0,
       "why": {
@@ -321,7 +321,7 @@
         }
       },
       "examples": ["Péter orvos.", "Kati diák."],
-      "tr": { "en": "Anna is a teacher.", "es": "Anna es profesora." }
+      "tr": { "en": "Péter is a doctor, Anna is a teacher.", "es": "Péter es médico, Anna es profesora." }
     },
     {
       "id": "nevelok-f04",

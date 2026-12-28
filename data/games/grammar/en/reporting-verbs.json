@@ -965,6 +965,7 @@
       "verb": "forma",
       "person": "insistir en (insist ...)",
       "answer": "on",
+      "accept": ["upon"],
       "table": "rep-forms"
     },
     {
@@ -1230,6 +1231,7 @@
       "answers": [
         "taking"
       ],
+      "accept": [["stealing", "having", "having taken"]],
       "tr": { "en": "He denied taking the money.", "es": "Negó haber cogido el dinero." },
       "why": {
         "en": "Deny is followed by the -ing form: denied taking.",
@@ -1286,6 +1288,7 @@
       "answers": [
         "going"
       ],
+      "accept": [["driving", "walking", "coming"]],
       "tr": { "en": "She suggested going to the beach.", "es": "Sugirió ir a la playa." },
       "why": {
         "en": "Suggest is followed by the -ing form: suggested going.",
@@ -1299,6 +1302,7 @@
       "es": "He denied take the money.",
       "wrongIndex": 2,
       "answer": "taking",
+      "accept": ["having taken"],
       "explain": {
         "en": "After denied the verb takes -ing: denied taking, not denied take.",
         "es": "Después de denied el verbo lleva -ing: denied taking, no denied take."
@@ -1351,6 +1355,7 @@
       "es": "She insisted in paying for dinner.",
       "wrongIndex": 2,
       "answer": "on",
+      "accept": ["upon"],
       "explain": {
         "en": "The preposition after insist is on: insisted on paying.",
         "es": "La preposición después de insist es on: insisted on paying."

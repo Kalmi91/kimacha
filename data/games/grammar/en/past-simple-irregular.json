@@ -356,7 +356,7 @@
       "options": [
         "ate",
         "eated",
-        "eat"
+        "eating"
       ],
       "correct": 0,
       "why": {
@@ -368,9 +368,9 @@
           "en": "“Eated” does not exist; eat is irregular: ate.",
           "es": "«Eated» no existe; eat es irregular: ate."
         },
-        "eat": {
-          "en": "“Eat” is present; the lunch here is in the past (ate).",
-          "es": "«Eat» es presente; el almuerzo aquí es pasado (ate)."
+        "eating": {
+          "en": "The -ing form cannot stand alone as the verb of the sentence.",
+          "es": "La forma con -ing no puede ser sola el verbo de la oración."
         }
       },
       "examples": [
@@ -556,7 +556,7 @@
       "options": [
         "came",
         "comed",
-        "come"
+        "coming"
       ],
       "correct": 0,
       "why": {
@@ -568,9 +568,9 @@
           "en": "“Comed” does not exist; come is irregular: came.",
           "es": "«Comed» no existe; come es irregular: came."
         },
-        "come": {
-          "en": "“Come” is present; the past is “came”.",
-          "es": "«Come» es presente; el pasado es «came»."
+        "coming": {
+          "en": "After we, coming needs are or were; alone it is not a full verb.",
+          "es": "Después de we, coming necesita are o were; solo no es un verbo completo."
         }
       },
       "examples": [
@@ -1044,6 +1044,7 @@
         "did",
         "had"
       ],
+      "accept": [["could"], []],
       "tr": {
         "en": "He did not go to school. He had a cold.",
         "es": "No fue a la escuela. Tenía un resfriado."

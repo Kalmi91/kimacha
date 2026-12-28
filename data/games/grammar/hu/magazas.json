@@ -1052,6 +1052,7 @@
       "kind": "form",
       "verb": "kér",
       "person": "Ön",
+      "q": {"en": "Write the command form (polite request) of \"kér\" for \"Ön\".", "es": "Escribe la forma de orden (petición cortés) de «kér» para «Ön»."},
       "answer": "kérjen",
       "table": "on-felszolito"
     },
@@ -1092,6 +1093,7 @@
       "kind": "form",
       "verb": "ül",
       "person": "Önök",
+      "q": {"en": "Write the command form (polite request) of \"ül\" for \"Önök\".", "es": "Escribe la forma de orden (petición cortés) de «ül» para «Önök»."},
       "answer": "üljenek",
       "table": "on-felszolito"
     },
@@ -1132,6 +1134,7 @@
       "kind": "form",
       "verb": "jön",
       "person": "Ön",
+      "q": {"en": "Write the command form (polite request) of \"jön\" for \"Ön\".", "es": "Escribe la forma de orden (petición cortés) de «jön» para «Ön»."},
       "answer": "jöjjön",
       "table": "on-felszolito"
     },
@@ -1243,6 +1246,7 @@
       "kind": "form",
       "verb": "segít",
       "person": "Ön",
+      "q": {"en": "Write the polite conditional of \"segít\" for \"Ön\".", "es": "Escribe el condicional de cortesía de «segít» para «Ön»."},
       "answer": "segítene",
       "table": "on-feltetel"
     },
@@ -1283,6 +1287,7 @@
       "kind": "form",
       "verb": "tud",
       "person": "Önök",
+      "q": {"en": "Write the polite conditional of \"tud\" for \"Önök\".", "es": "Escribe el condicional de cortesía de «tud» para «Önök»."},
       "answer": "tudnának",
       "table": "on-feltetel"
     },
@@ -1290,7 +1295,7 @@
       "id": "magazas-c10",
       "sentence": "___ Hölgyem/Uram! Szeretném megkérdezni, hogy még szabad-e az állás.",
       "options": [
-        "Kedves",
+        "Helló",
         "Szia",
         "Tisztelt"
       ],
@@ -1300,9 +1305,9 @@
         "es": "Tisztelt Hölgyem/Uram! es el saludo estándar de una carta formal a una persona que no conoces."
       },
       "wrong": {
-        "Kedves": {
-          "en": "Kedves goes with a name you know (Kedves Anna!); a formal letter to an unknown person opens with Tisztelt.",
-          "es": "Kedves va con un nombre que conoces (Kedves Anna!); una carta formal a una persona desconocida empieza con Tisztelt."
+        "Helló": {
+          "en": "Helló is an informal hello between friends; it does not open a formal letter.",
+          "es": "Helló es un saludo informal entre amigos; no abre una carta formal."
         },
         "Szia": {
           "en": "Szia is a spoken, informal hello between friends; it does not open a formal letter.",
@@ -1323,6 +1328,7 @@
       "kind": "form",
       "verb": "megmond + a nevét",
       "person": "Ön",
+      "q": {"en": "Write the polite conditional of \"megmond + a nevét\" for \"Ön\".", "es": "Escribe el condicional de cortesía de «megmond + a nevét» para «Ön»."},
       "answer": "megmondaná",
       "table": "on-feltetel"
     },

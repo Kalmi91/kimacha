@@ -340,6 +340,7 @@
       "verb": "Verb",
       "person": "Entscheidung",
       "answer": "treffen",
+      "accept": ["fällen"],
       "table": "funktionsverbgefuege-verben"
     },
     {
@@ -380,6 +381,7 @@
       "verb": "Einfaches Verb",
       "person": "eine Entscheidung treffen",
       "answer": "entscheiden",
+      "accept": ["sich entscheiden"],
       "table": "funktionsverbgefuege-synonyme"
     },
     {
@@ -701,6 +703,7 @@
       "verb": "Verb",
       "person": "Verantwortung",
       "answer": "tragen",
+      "accept": ["übernehmen"],
       "table": "funktionsverbgefuege-verben"
     },
     {
@@ -860,6 +863,7 @@
       "verb": "Verb",
       "person": "Kontakt",
       "answer": "aufnehmen",
+      "accept": ["knüpfen", "herstellen", "haben"],
       "table": "funktionsverbgefuege-verben"
     },
     {

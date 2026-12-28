@@ -392,9 +392,7 @@
       "verb": "Partikel",
       "person": "Komm ___ mit! (Einladung)",
       "answer": "doch",
-      "accept": [
-        "mal"
-      ],
+      "accept": ["mal", "doch mal"],
       "table": "modalpartikeln-liste"
     },
     {
@@ -762,6 +760,7 @@
       "verb": "Partikel",
       "person": "Du kannst ___ anfangen. (Erlaubnis)",
       "answer": "ruhig",
+      "accept": ["schon"],
       "table": "modalpartikeln-liste"
     },
     {
@@ -850,7 +849,7 @@
       "id": "modalpartikeln-c11",
       "sentence": "Was machst du ___ hier?",
       "options": [
-        "schon",
+        "eben",
         "ruhig",
         "eigentlich"
       ],
@@ -860,9 +859,9 @@
         "es": "eigentlich convierte la pregunta en un comentario casual: por cierto, ¿qué haces tú aquí?"
       },
       "wrong": {
-        "schon": {
-          "en": "schon would mean already and would change the question to a different meaning.",
-          "es": "schon significaría ya y cambiaría la pregunta a otro significado."
+        "eben": {
+          "en": "eben states a fact that cannot be changed. It does not fit an open question like this one.",
+          "es": "eben presenta un hecho que no se puede cambiar. No encaja en una pregunta abierta como esta."
         },
         "ruhig": {
           "en": "ruhig gives permission and does not fit a question about what somebody is doing.",
@@ -894,7 +893,7 @@
       "sentence": "Mensch, das habe ich dir ___ gesagt!",
       "options": [
         "doch",
-        "mal",
+        "denn",
         "ruhig"
       ],
       "correct": 0,
@@ -903,9 +902,9 @@
         "es": "doch recuerda al otro algo que debería saber: ¡pero si te lo dije!"
       },
       "wrong": {
-        "mal": {
-          "en": "mal softens a request. This is a reproach about the past, so mal does not fit.",
-          "es": "mal suaviza una petición. Esto es un reproche sobre el pasado, así que mal no encaja."
+        "denn": {
+          "en": "denn belongs in questions. This is a reproach in a statement, so denn does not fit.",
+          "es": "denn va en las preguntas. Esto es un reproche en una afirmación, así que denn no encaja."
         },
         "ruhig": {
           "en": "ruhig gives permission. A reproach about something already said has nothing to allow.",
@@ -927,9 +926,7 @@
       "verb": "Partikel",
       "person": "Komm ___ her! (freundlicher Befehl)",
       "answer": "mal",
-      "accept": [
-        "doch"
-      ],
+      "accept": ["doch", "doch mal"],
       "table": "modalpartikeln-liste"
     },
     {

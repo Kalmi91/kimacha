@@ -2587,7 +2587,8 @@
      "model": "Es la *cuarta* calle.",
      "accept": [
       "Es la cuarta calle.",
-      "es la cuarta calle"
+      "es la cuarta calle",
+      "esta es la cuarta calle"
      ],
      "cat": 1,
      "why": {
@@ -2628,7 +2629,8 @@
      "model": "Es la *quinta* vez.",
      "accept": [
       "Es la quinta vez.",
-      "es la quinta vez"
+      "es la quinta vez",
+      "esta es la quinta vez"
      ],
      "cat": 1,
      "why": {
@@ -2715,7 +2717,8 @@
      "model": "Es su *segundo* trabajo.",
      "accept": [
       "Es su segundo trabajo.",
-      "es su segundo trabajo"
+      "es su segundo trabajo",
+      "este es su segundo trabajo"
      ],
      "cat": 0,
      "why": {
@@ -2735,7 +2738,8 @@
      "model": "Es la *tercera* pregunta.",
      "accept": [
       "Es la tercera pregunta.",
-      "es la tercera pregunta"
+      "es la tercera pregunta",
+      "esta es la tercera pregunta"
      ],
      "cat": 1,
      "why": {
@@ -2776,7 +2780,8 @@
      "model": "Es la *cuarta* lección.",
      "accept": [
       "Es la cuarta lección.",
-      "es la cuarta lección"
+      "es la cuarta lección",
+      "esta es la cuarta lección"
      ],
      "cat": 1,
      "why": {

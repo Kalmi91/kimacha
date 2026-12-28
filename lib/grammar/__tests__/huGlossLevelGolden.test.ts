@@ -25,8 +25,8 @@ const GOLD: [string, string, string, Cls, Level | undefined, string | undefined,
   ['lenni-van', 'Anna és Péter otthon ___.', 'Péter', 'name', undefined, undefined],
   ['kerdoszavak', 'Hol laksz?', 'Hol', 'tappable', 'A1', 'hol', 'where'],
   // A2 lessons: the A1 words are plain, an inflected form of an A1 verb is plain, an A2 word is tappable
-  ['mult-ido', 'Hol ___ tegnap, Kati?', 'tegnap', 'plain', 'A1', 'tegnap', 'yesterday'],
-  ['mult-ido', 'Hol ___ tegnap, Kati?', 'Hol', 'plain', 'A1', 'hol'],
+  ['mult-ido', 'Szia, Kati! Hol ___ tegnap?', 'tegnap', 'plain', 'A1', 'tegnap', 'yesterday'],
+  ['mult-ido', 'Szia, Kati! Hol ___ tegnap?', 'Hol', 'plain', 'A1', 'hol'],
   ['mult-ido', 'Péter írt egy e-mailt.', 'e-mailt', 'tappable', 'A2', 'email', 'email'], // the deck has no e-mail card: authored in grammar-forms/hu.json
   ['mult-ido', 'Péter írt egy e-mailt.', 'Péter', 'name', undefined, undefined],
   ['felteteles-mod', 'Péter, ___ egy teát? (innál)', 'teát', 'plain', 'A1', 'a tea'],

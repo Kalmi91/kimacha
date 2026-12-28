@@ -535,20 +535,20 @@
     {
       "id": "birtokos-szerkezet-c09",
       "sentence": "Ez az ___ autója.",
-      "options": ["apám", "apád", "apja"],
+      "options": ["apám", "apámnak", "apámat"],
       "correct": 0,
       "why": {
         "en": "The owner can carry its own ending: apám is 'my father', and the car takes the 3rd person ending (autója).",
         "es": "El dueño puede llevar su propia terminación: apám es «mi padre», y el coche lleva la de 3.ª persona (autója)."
       },
       "wrong": {
-        "apád": {
-          "en": "apád is 'your father': the sentence would say it is your father's car.",
-          "es": "apád es «tu padre»: la frase diría que es el coche de tu padre."
+        "apámnak": {
+          "en": "apámnak is the -nak form. It would need the article before the car as well: apámnak az autója.",
+          "es": "apámnak es la forma con -nak. Necesitaría además el artículo delante del coche: apámnak az autója."
         },
-        "apja": {
-          "en": "apja is 'his or her father': the sentence would say it is someone else's father's car.",
-          "es": "apja es «su padre (de él o ella)»: la frase diría que es el coche del padre de otra persona."
+        "apámat": {
+          "en": "apámat is the object form (-t). The owner of a thing never takes -t.",
+          "es": "apámat es la forma de objeto (-t). El dueño de una cosa nunca lleva -t."
         }
       },
       "examples": ["Az apám kutyája nagy.", "A barátom autója piros."],

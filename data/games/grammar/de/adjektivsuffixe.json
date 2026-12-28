@@ -872,6 +872,7 @@
       "verb": "Adjektiv",
       "person": "man kann es essen",
       "answer": "essbar",
+      "accept": ["genießbar"],
       "table": "adjektivsuffixe-bedeutung"
     },
     {
@@ -896,6 +897,7 @@
       "verb": "Adjektiv",
       "person": "ohne Kosten",
       "answer": "kostenlos",
+      "accept": ["kostenfrei"],
       "table": "adjektivsuffixe-bedeutung"
     },
     {

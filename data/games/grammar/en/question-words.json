@@ -897,6 +897,7 @@
         "When",
         "Where"
       ],
+      "accept": [["What time"], []],
       "tr": {
         "en": "When do you work? At eight o’clock. Where do you work? In a bank.",
         "es": "¿Cuándo trabajas? A las ocho. ¿Dónde trabajas? En un banco."
@@ -933,6 +934,7 @@
         "Whose",
         "How many"
       ],
+      "accept": [["What", "Which"], ["What", "Which"]],
       "tr": {
         "en": "Whose phone is this? How many books do you have?",
         "es": "¿De quién es este teléfono? ¿Cuántos libros tienes?"
@@ -997,6 +999,7 @@
       "es": "Why does you go to school by bus?",
       "wrongIndex": 1,
       "answer": "do",
+      "accept": ["did"],
       "explain": {
         "en": "“You” goes with “do”: Why do you go to school by bus?",
         "es": "«You» va con «do»: Why do you go to school by bus?"
@@ -1013,6 +1016,7 @@
       "es": "What time do she work?",
       "wrongIndex": 2,
       "answer": "does",
+      "accept": ["did"],
       "explain": {
         "en": "“She” goes with “does”: What time does she work?",
         "es": "«She» va con «does»: What time does she work?"

@@ -157,7 +157,7 @@
       ],
       "options": [
         "a",
-        "the",
+        "two",
         "an",
         "some"
       ],
@@ -205,8 +205,8 @@
       "topic": "articles",
       "kind": "gap",
       "lines": [
-        "– Is there a bank near here?",
-        "– Yes, it is next to ___ hotel."
+        "– I have a cat and a dog.",
+        "– What is ___ name of the dog?"
       ],
       "options": [
         "a",
@@ -215,7 +215,7 @@
         "–"
       ],
       "correct": 1,
-      "why": "Both speakers know which hotel, so the."
+      "why": "The dog has one name, so we know which one: the."
     },
     {
       "id": "en-bt-a1-13",
@@ -745,8 +745,8 @@
       "topic": "prepositions",
       "kind": "gap",
       "lines": [
-        "– Where is the cat?",
-        "– It is ___ the box."
+        "– Where is my pen?",
+        "– It is ___ your pocket."
       ],
       "options": [
         "in",
@@ -755,7 +755,7 @@
         "to"
       ],
       "correct": 0,
-      "why": "The cat is inside the box, so in."
+      "why": "The pen is inside the pocket, so in."
     },
     {
       "id": "en-bt-a1-43",
@@ -1572,7 +1572,7 @@
       "kind": "gap",
       "lines": [
         "– Is this the shortest way?",
-        "– No, the other road is ___."
+        "– Yes, it is ___ of all the roads."
       ],
       "options": [
         "shorter",
@@ -2345,7 +2345,7 @@
       ],
       "options": [
         "was running",
-        "ran",
+        "runs",
         "is running",
         "has run"
       ],
@@ -2380,7 +2380,7 @@
         "– Yes, the children ___ in the street."
       ],
       "options": [
-        "shouted",
+        "shout",
         "were shouting",
         "was shouting",
         "are shouting"
@@ -2399,7 +2399,7 @@
       ],
       "options": [
         "would stay",
-        "stay",
+        "stays",
         "will stay",
         "stayed"
       ],
@@ -2517,7 +2517,7 @@
       "kind": "gap",
       "lines": [
         "– Would you move abroad?",
-        "– If I ___ a good job there, yes."
+        "– Yes, I would move if I ___ a good job there."
       ],
       "options": [
         "get",
@@ -2680,7 +2680,7 @@
       ],
       "options": [
         "has lost",
-        "lost",
+        "loses",
         "had lost",
         "was losing"
       ],
@@ -2697,7 +2697,7 @@
       ],
       "options": [
         "had already started",
-        "already started",
+        "already starts",
         "has already started",
         "was already start"
       ],
@@ -2714,7 +2714,7 @@
         "– No, he ___ by the time I got there."
       ],
       "options": [
-        "already ate",
+        "already eats",
         "has already eaten",
         "was already eating",
         "had already eaten"
@@ -2728,13 +2728,13 @@
       "topic": "past_perfect",
       "kind": "gap",
       "lines": [
-        "– I didn't recognise Sam.",
-        "– He ___ a lot since I last saw him."
+        "– Did you recognise Sam?",
+        "– No, by the time we met again in 2015, he ___ a lot."
       ],
       "options": [
         "has changed",
         "had changed",
-        "changed",
+        "changes",
         "was changing"
       ],
       "correct": 1,
@@ -3030,8 +3030,8 @@
       "topic": "reported_speech",
       "kind": "gap",
       "lines": [
-        "– What did Tom say?",
-        "– He said that he ___ tired."
+        "– How was Tom last night?",
+        "– He said that he ___ tired, and he went to bed early."
       ],
       "options": [
         "is",
@@ -3054,7 +3054,7 @@
       "options": [
         "lived",
         "do live",
-        "live",
+        "living",
         "was lived"
       ],
       "correct": 0,
@@ -3120,7 +3120,7 @@
       "topic": "third_conditional",
       "kind": "gap",
       "lines": [
-        "– If it hadn't rained, we ___ to the beach."
+        "– If it hadn't rained last Sunday, we ___ to the beach."
       ],
       "options": [
         "would have gone",
@@ -3150,10 +3150,10 @@
       "kind": "which",
       "lines": [
         "If they hadn't missed the bus, they would have been on time.",
-        "If they hadn't missed the bus, they would be on time."
+        "If they wouldn't have missed the bus, they would have been on time."
       ],
       "correct": 0,
-      "why": "A wholly past situation needs would have been."
+      "why": "Not would have in the if-clause: hadn't missed."
     },
     {
       "id": "en-bt-b2-05",
@@ -3166,7 +3166,7 @@
       ],
       "options": [
         "is",
-        "would be",
+        "has been",
         "will be",
         "were"
       ],
@@ -3255,7 +3255,7 @@
       "topic": "passive_advanced",
       "kind": "gap",
       "lines": [
-        "– He is said ___ a fortune."
+        "– He is said ___ a fortune in the 1990s."
       ],
       "options": [
         "to make",
@@ -3698,7 +3698,7 @@
         "– I ___ for an hour."
       ],
       "options": [
-        "was crying",
+        "am crying",
         "have cried",
         "had cry",
         "had been crying"
@@ -4060,11 +4060,11 @@
       "topic": "subjunctive_hypothetical",
       "kind": "which",
       "lines": [
-        "I suggest that he takes a break.",
+        "I suggest him to take a break.",
         "I suggest that he take a break."
       ],
       "correct": 1,
-      "why": "After suggest that, the subjunctive uses the base form."
+      "why": "Suggest takes that + a clause, not a person + to-infinitive."
     },
     {
       "id": "en-bt-c1-16",

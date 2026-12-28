@@ -933,7 +933,7 @@
     },
     {
       "id": "praeteritum-modalverben-c13",
-      "sentence": "Ich ___ gestern nicht kommen, ich war krank.",
+      "sentence": "Ich ___ gestern leider nicht kommen, mein Auto war kaputt.",
       "options": [
         "konnte",
         "wollte",
@@ -941,8 +941,8 @@
       ],
       "correct": 0,
       "why": {
-        "en": "Being sick means you were not able to: konnte. The meaning decides which modal fits.",
-        "es": "Estar enfermo significa que no pudiste: konnte. El significado decide qué modal encaja."
+        "en": "A broken car means you were not able to: konnte. The meaning decides which modal fits.",
+        "es": "Un carro averiado significa que no pudiste: konnte. El significado decide qué modal encaja."
       },
       "wrong": {
         "wollte": {
@@ -959,8 +959,8 @@
         "Paul war krank und konnte nicht kommen."
       ],
       "tr": {
-        "en": "I could not come yesterday, I was sick.",
-        "es": "Ayer no pude venir, estaba enfermo."
+        "en": "Unfortunately I could not come yesterday, my car was broken.",
+        "es": "Por desgracia ayer no pude venir, mi carro estaba averiado."
       }
     },
     {

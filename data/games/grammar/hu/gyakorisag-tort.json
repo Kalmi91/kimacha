@@ -748,6 +748,7 @@
       "verb": "fél",
       "person": "a ... -a/-e",
       "answer": "a fele",
+      "accept": ["fele"],
       "table": "part-forms"
     },
     {
@@ -788,6 +789,7 @@
       "verb": "harmad",
       "person": "a ... -a/-e",
       "answer": "a harmada",
+      "accept": ["harmada"],
       "table": "part-forms"
     },
     {
@@ -867,6 +869,7 @@
       "verb": "negyed",
       "person": "a ... -a/-e",
       "answer": "a negyede",
+      "accept": ["negyede"],
       "table": "part-forms"
     },
     {
@@ -907,6 +910,7 @@
       "verb": "háromnegyed",
       "person": "a ... -a/-e",
       "answer": "a háromnegyede",
+      "accept": ["háromnegyede"],
       "table": "part-forms"
     },
     {

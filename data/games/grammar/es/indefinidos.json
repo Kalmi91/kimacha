@@ -895,6 +895,7 @@
       "verb": "indefinido",
       "person": "¿Tienes ___ pregunta sobre el trabajo?",
       "answer": "alguna",
+      "accept": ["una"],
       "table": "indefinidos",
       "wrong": {
         "algún": {
@@ -1397,6 +1398,7 @@
         "algún",
         "ninguno"
       ],
+      "accept": [[], ["un"], []],
       "tr": {
         "en": "I want to visit Oaxaca some day. Is there a good restaurant here? No, there is none.",
         "es": "Quiero visitar Oaxaca algún día. ¿Hay algún restaurante bueno aquí? No, no hay ninguno."
@@ -1415,6 +1417,7 @@
         "alguna",
         "ninguna"
       ],
+      "accept": [["una"], []],
       "tr": {
         "en": "Is there a free table in the restaurant? No, there is no free table.",
         "es": "¿Hay alguna mesa libre en el restaurante? No, no hay ninguna mesa libre."
@@ -1433,6 +1436,7 @@
         "ningún",
         "algún"
       ],
+      "accept": [[], ["un"]],
       "tr": {
         "en": "I have no problem with that. Do you have a problem?",
         "es": "No tengo ningún problema con eso. ¿Tienes tú algún problema?"
