@@ -1,7 +1,7 @@
 import { PCIC_LEVELS, findPcicItem, levelOfItem, pcicItemsForLevel } from '@/data/pcic';
 import { MAX_WORDS, START, adapt, parseAdapt, type Adapt } from '@/lib/sentenceAdapt';
 import { GROW, answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, firstStep, growProgress, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type GrowRound, type SentencePair } from '@/lib/sentenceGrow';
-import { TALKS, answerTalk, currentLine, findTalk, lineFor, parseTalkRound, pickTalk, spanishFor, spokenLines, startTalk } from '@/lib/sentenceTalk';
+import { TALKS, answerTalk, currentLine, findTalk, lineFor, parseTalkRound, pickTalk, sameMeaning, spokenLines, startTalk } from '@/lib/sentenceTalk';
 import similarData from '@/data/sentences/similar.json';
 import { missedWords, similarTo } from '@/lib/sentenceSimilar';
 import { isSentenceKnownIn, sentenceTokens } from '@/lib/knownSentence';
@@ -167,7 +167,7 @@ describe('the conversation', () => {
     expect(pickTalk('A1', vocab, [...ids.slice(1), ids[0]])!.id).toBe(ids[1]);
   });
   it('takes the other Spanish sentences that mean the same', () => {
-    const accepted = spanishFor('Estoy mal.', "I'm not well.");
+    const accepted = sameMeaning('Estoy mal.', "I'm not well.");
     expect(accepted.split(' / ')[0]).toBe('Estoy mal.');
     expect(checkTranslation('no estoy bien', accepted, 'es', "I'm not well.").ok).toBe(true);
     expect(checkTranslation('estoy bien', accepted, 'es', "I'm not well.").ok).toBe(false);

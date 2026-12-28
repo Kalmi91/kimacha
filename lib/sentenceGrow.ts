@@ -2,17 +2,19 @@
 // last of them one that comes next in the Words tab, and each word gets its own sentences from 2 words up to 5
 // (data/sentences/grow.json: "Bebo leche." -> "No bebo leche en casa."). The direction turns with every sentence, English to
 // Spanish and Spanish to English. How long the sentences are follows lib/sentenceAdapt.ts. Everything here is pure; the screen is
-// components/sentences/SentenceModes.tsx.
+// components/sentences/SentenceModes.tsx. The sentences here are the Spanish ones; the Hungarian ones are in lib/sentenceSet.ts.
 
 import growData from '@/data/sentences/grow.json';
 import type { PcicItem } from '@/data/pcic';
-import { isSentenceKnownIn, knownTokens, sentenceTokens, type ResolvedTense } from '@/lib/knownSentence';
+import { isKnownWord, isSentenceKnownIn, knownTokens, sentenceTokens, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
 import { learnedEntries, learnedEntryOf, tileWords } from '@/lib/sentenceCards';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 import type { Adapt } from '@/lib/sentenceAdapt';
 
-/** A sentence: the Spanish text and its accepted English translations (' / ' between them, the first is shown). */
-export type SentencePair = [es: string, en: string];
+/** A sentence: the text in the learned language and its accepted translations (' / ' between the alternatives, the first is
+ *  shown). `english`: the English of a sentence that is translated to another language (who it speaks about, lib/sentenceAnswers.ts). */
+export type SentencePair = [target: string, source: string, english?: string];
+/** 'en-es' = into the learned language, 'es-en' = out of it, whatever the pair is. */
 export type Direction = 'en-es' | 'es-en';
 
 export const GROW = growData as unknown as Record<string, SentencePair[]>;
@@ -24,6 +26,11 @@ const FRESH_POOL = 12;
 
 // The names the sentences use: a name is never an unknown word, not even at the start of a sentence.
 const NAMES = ['ana', 'max', 'pablo', 'luna', 'méxico'];
+// Hungarian names take suffixes (Annát, Budapesten), so they go through the gate as learned words.
+const HU_NAMES: LearnedEntry[] = ['Anna', 'Péter', 'Budapest', 'Mexikó', 'Magyarország'].map((text) => ({ text, pos: 'noun' }));
+
+/** The languages with sentences for the two modes. */
+export type ModeLang = 'es' | 'hu';
 
 export const wordCount = (sentence: string): number => tileWords(sentence).length;
 
@@ -59,12 +66,13 @@ export interface GrowRound {
 }
 
 export interface Vocabulary {
+  lang: ModeLang;
   /** Everything a sentence may use with the learned words alone. */
   known: Set<string>;
   /** The same with the next SOON_WORDS words of the level. */
   wider: Set<string>;
-  /** token -> the not yet learned word it belongs to. */
-  soonOwner: Map<string, string>;
+  /** The next words of the level, each with the tokens it brings. */
+  soon: { id: string; tokens: Set<string> }[];
 }
 
 /** The next words of the level that were not started yet, in the Words tab's order. */
@@ -73,28 +81,29 @@ export function nextWords(items: readonly PcicItem[], cards: readonly Sm2Card[])
   return items.filter((i) => !started.has(i.id) && i.kind !== 'sentence');
 }
 
-export function vocabularyOf(cards: readonly Sm2Card[], items: readonly PcicItem[], findItem: (id: string) => PcicItem | undefined, unlocked: ReadonlySet<ResolvedTense> = new Set()): Vocabulary {
+export function vocabularyOf(cards: readonly Sm2Card[], items: readonly PcicItem[], findItem: (id: string) => PcicItem | undefined, unlocked: ReadonlySet<ResolvedTense> = new Set(), lang: ModeLang = 'es'): Vocabulary {
   // The present tense is what these sentences are written in: it needs no grammar lesson first.
   const tenses = new Set<ResolvedTense>([...unlocked, 'presente']);
-  const known = knownTokens('es', { learned: learnedEntries(cards, 'es', findItem), tenses });
-  for (const name of NAMES) known.add(name);
+  const names = lang === 'hu' ? HU_NAMES : [];
+  const known = knownTokens(lang, { learned: [...names, ...learnedEntries(cards, lang, findItem)], tenses });
+  if (lang === 'es') for (const name of NAMES) known.add(name);
   const wider = new Set(known);
-  const soonOwner = new Map<string, string>();
+  const soon: Vocabulary['soon'] = [];
   for (const item of nextWords(items, cards).slice(0, SOON_WORDS)) {
-    const entry = learnedEntryOf({ ...sm2NewCard(item.id), state: 'review', reps: 1 }, 'es', findItem);
+    const entry = learnedEntryOf({ ...sm2NewCard(item.id), state: 'review', reps: 1 }, lang, findItem);
     if (!entry) continue;
-    for (const token of knownTokens('es', { learned: [entry], tenses })) {
-      if (known.has(token)) continue;
-      wider.add(token);
-      if (!soonOwner.has(token)) soonOwner.set(token, item.id);
-    }
+    const tokens = knownTokens(lang, { learned: [entry], tenses });
+    for (const token of tokens) wider.add(token);
+    soon.push({ id: item.id, tokens });
   }
-  return { known, wider, soonOwner };
+  return { lang, known, wider, soon };
 }
 
 /** The not yet learned words of a sentence: their meaning is shown with it. */
 export function newWordsIn(sentence: string, vocab: Vocabulary): string[] {
-  return [...new Set(sentenceTokens(sentence, 'es').flatMap((t) => (vocab.known.has(t) ? [] : vocab.soonOwner.get(t) ?? [])))];
+  const { lang, known, soon } = vocab;
+  const unknown = sentenceTokens(sentence, lang).filter((t) => !isKnownWord(t, lang, known));
+  return [...new Set(unknown.flatMap((t) => soon.find(({ tokens }) => isKnownWord(t, lang, tokens))?.id ?? []))];
 }
 
 export interface GrowDeps {
@@ -122,7 +131,7 @@ const firstDirection = (soon: boolean): Direction => (soon ? 'es-en' : 'en-es');
 /** A fresh round, or null when no word has two sentences the learner can read. */
 export function buildGrowRound({ cards, items, vocab, day, level, adapt: state, missed = [], recent = [], data = GROW }: GrowDeps): GrowRound | null {
   const inLevel = new Set(items.map((i) => i.id));
-  const readable = (id: string, words: ReadonlySet<string>) => (data[id] ?? []).filter(([es]) => isSentenceKnownIn(es, 'es', words));
+  const readable = (id: string, words: ReadonlySet<string>) => (data[id] ?? []).filter(([text]) => isSentenceKnownIn(text, vocab.lang, words));
   const newestFirst = cards
     .filter((c) => c.state !== 'new' && inLevel.has(c.itemId) && data[c.itemId])
     .sort((a, b) => (b.introducedAt ?? '').localeCompare(a.introducedAt ?? '') || (b.lastReview ?? '').localeCompare(a.lastReview ?? ''))
@@ -197,13 +206,16 @@ export function answerGrow(round: GrowRound, right: boolean, state: Adapt, simil
 /** How far the round is: the words done out of all of them. */
 export const growProgress = (round: GrowRound): { done: number; total: number } => ({ done: round.done ? round.words.length : round.word, total: round.words.length });
 
+/** A sentence as it was saved (the English of the third place is optional). */
+export const isPair = (x: unknown): x is SentencePair => Array.isArray(x) && (x.length === 2 || x.length === 3) && x.every((part) => typeof part === 'string');
+
 /** A saved round that can go on today, or null. */
 export function parseGrowRound(raw: unknown, day: string, level: string): GrowRound | null {
   const r = raw as Partial<GrowRound> | null;
   if (typeof r !== 'object' || r === null || r.v !== 1 || r.day !== day || r.level !== level || r.done !== false) return null;
   if (!Array.isArray(r.words) || !Array.isArray(r.built) || !Array.isArray(r.missed)) return null;
-  if (!r.words.every((w) => typeof w?.id === 'string' && Array.isArray(w.steps) && w.steps.every((s) => Array.isArray(s) && s.length === 2))) return null;
-  if (r.alt && !(Array.isArray(r.alt) && r.alt.length === 2)) return null;
+  if (!r.words.every((w) => typeof w?.id === 'string' && Array.isArray(w.steps) && w.steps.every(isPair))) return null;
+  if (r.alt && !isPair(r.alt)) return null;
   const word = r.words[r.word ?? -1];
   if (!word?.steps[r.step ?? -1] || (r.dir !== 'en-es' && r.dir !== 'es-en')) return null;
   return r as GrowRound;

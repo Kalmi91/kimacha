@@ -3,23 +3,24 @@
 // candidates are all sentences of the two modes plus data/sentences/similar.json. Only words the learner has, or that come next
 // in the Words tab, may be in it.
 
-import { sentenceTokens } from '@/lib/knownSentence';
-import { acceptedAnswers, canonicalEnglish } from '@/lib/sentenceAnswers';
+import { isKnownWord, sentenceTokens } from '@/lib/knownSentence';
+import { acceptedAnswers, canonicalEnglish, type AnswerSide } from '@/lib/sentenceAnswers';
 import { wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import { ALL_PAIRS } from '@/lib/sentenceTalk';
 
 // Missing one of these is not "the word that went wrong" when another word did too.
 const SMALL = new Set(
   ('el la los las un una unos unas de del a al en con y o no mi tu su me te se lo le yo tú él ella es ' +
-    'the an i you he she it we they is are am do does not to of in on at my your his her and').split(' '),
+    'the an i you he she it we they is are am do does not to of in on at my your his her and ' +
+    'az egy és nem is van én ő ez').split(' '),
 );
 /** A sentence of 2 words may be answered with one of 3; else a similar one is not longer (unless nothing else has the word). */
 const SHORT = 3;
 
-const wordsOf = (text: string, side: 'es' | 'en'): string[] => (side === 'es' ? sentenceTokens(text, 'es') : canonicalEnglish(text).split(' ').filter(Boolean));
+const wordsOf = (text: string, side: AnswerSide): string[] => (side !== 'en' ? sentenceTokens(text, side) : canonicalEnglish(text).split(' ').filter(Boolean));
 
 /** The words of the right answer that the typed one does not have. */
-export function missedWords(typed: string, best: string, side: 'es' | 'en'): string[] {
+export function missedWords(typed: string, best: string, side: AnswerSide): string[] {
   const own = new Set(wordsOf(typed, side));
   const all = [...new Set(wordsOf(best, side))];
   const missed = all.filter((w) => !own.has(w));
@@ -50,28 +51,31 @@ export interface SimilarDeps {
   /** Sentences that were just on screen. */
   avoid?: readonly string[];
   pairs?: readonly SentencePair[];
+  /** The language the sentence is translated from. */
+  source?: AnswerSide;
 }
 
 /** The most similar other sentence with the missed word in it, or null. */
-export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = ALL_PAIRS }: SimilarDeps): SentencePair | null {
-  const side = dir === 'en-es' ? 'es' : 'en';
+export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = ALL_PAIRS, source = 'en' }: SimilarDeps): SentencePair | null {
+  const { lang } = vocab;
+  const side = dir === 'en-es' ? lang : source;
   const missed = missedWords(typed, best, side);
-  const spanish = wordsOf(pair[0], 'es');
-  const english = acceptedAnswers(pair[1]);
+  const own = wordsOf(pair[0], lang);
+  const meanings = acceptedAnswers(pair[1]);
   const size = wordCount(pair[0]);
   let found: { pair: SentencePair; score: number } | null = null;
   for (const one of pairs) {
-    if (one[0] === pair[0] || one[0] === best || avoid.includes(one[0]) || acceptedAnswers(one[1]).some((en) => english.includes(en))) continue;
+    if (one[0] === pair[0] || one[0] === best || avoid.includes(one[0]) || acceptedAnswers(one[1]).some((meaning) => meanings.includes(meaning))) continue;
     const longer = wordCount(one[0]) - Math.max(size, SHORT);
     if (longer > 1) continue;
-    const answer = new Set(wordsOf(side === 'es' ? one[0] : acceptedAnswers(one[1])[0], side));
+    const answer = new Set(wordsOf(side === lang ? one[0] : acceptedAnswers(one[1])[0], side));
     const covers = missed.filter((w) => answer.has(w)).length;
     if (covers === 0) continue;
-    const words = wordsOf(one[0], 'es');
-    if (!words.every((w) => vocab.wider.has(w) || spanish.includes(w))) continue;
-    const fresh = words.filter((w) => !vocab.known.has(w) && !spanish.includes(w)).length;
-    const changed = Math.max(words.length, spanish.length) - shared(words, spanish);
-    const score = covers * 10 - changed * 4 - fresh * 5 - (longer > 0 ? 15 : 0) - Math.abs(words.length - spanish.length);
+    const words = wordsOf(one[0], lang);
+    if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
+    const fresh = words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
+    const changed = Math.max(words.length, own.length) - shared(words, own);
+    const score = covers * 10 - changed * 4 - fresh * 5 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length);
     if (!found || score > found.score) found = { pair: one, score };
   }
   return found?.pair ?? null;

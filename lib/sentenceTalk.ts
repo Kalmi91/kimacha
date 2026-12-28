@@ -5,10 +5,10 @@
 
 import similarData from '@/data/sentences/similar.json';
 import talkData from '@/data/sentences/talks.json';
-import { sentenceTokens } from '@/lib/knownSentence';
+import { isKnownWord, sentenceTokens } from '@/lib/knownSentence';
 import type { Adapt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers } from '@/lib/sentenceAnswers';
-import { GROW, wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { GROW, isPair, wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 
 export interface TalkTurn {
   who: 'ana' | 'me';
@@ -50,8 +50,8 @@ export function lineFor(turn: TalkTurn, len: number): number {
 
 /** The words of a talk that the learner does not know yet. */
 function unknownIn(talk: Talk, vocab: Vocabulary): number {
-  const tokens = new Set(talk.turns.flatMap((t) => t.lines.flatMap(([es]) => sentenceTokens(es, 'es'))));
-  return [...tokens].filter((t) => !vocab.known.has(t)).length;
+  const tokens = new Set(talk.turns.flatMap((t) => t.lines.flatMap(([es]) => sentenceTokens(es, vocab.lang))));
+  return [...tokens].filter((t) => !isKnownWord(t, vocab.lang, vocab.known)).length;
 }
 
 /** The next talk of the level: one that was not played lately, with the fewest unknown words (equals in the order of the data). */
@@ -96,24 +96,26 @@ export function parseTalkRound(raw: unknown, day: string, level: string, talks: 
   const talk = typeof r.talkId === 'string' ? findTalk(r.talkId, talks) : undefined;
   if (!talk || !Array.isArray(r.lines) || r.lines.length === 0 || r.lines.length > talk.turns.length) return null;
   if (!r.lines.every((line, i) => talk.turns[i].lines[line])) return null;
-  if (r.alt && !(Array.isArray(r.alt) && r.alt.length === 2)) return null;
+  if (r.alt && !isPair(r.alt)) return null;
   return r as TalkRound;
 }
 
-const plain = (english: string): string => english.toLowerCase().replace(/[^a-z' ]/g, '').trim();
-let byEnglish: Map<string, string[]> | null = null;
+const plain = (source: string): string => source.toLowerCase().replace(/[^\p{L}' ]/gu, '').trim();
+const bySource = new WeakMap<readonly SentencePair[], Map<string, string[]>>();
 
 /** Every sentence of the two modes: the growing ones, the talks and the similar ones asked after a mistake. */
 export const ALL_PAIRS: readonly SentencePair[] = [...Object.values(GROW).flat(), ...TALKS.flatMap((t) => t.turns.flatMap((turn) => turn.lines)), ...(similarData as unknown as SentencePair[])];
 
-/** Every Spanish sentence of the two modes with this English one among its translations, `es` first (' / ' between them):
+/** Every sentence of `pairs` with this translation among its own, `text` first (' / ' between them):
  *  "I'm not well." asks for "Estoy mal.", and "No estoy bien." says the same. */
-export function spanishFor(es: string, english: string): string {
-  if (!byEnglish) {
-    byEnglish = new Map();
-    for (const [spanish, translations] of ALL_PAIRS) {
-      for (const one of acceptedAnswers(translations)) byEnglish.set(plain(one), [...(byEnglish.get(plain(one)) ?? []), spanish]);
+export function sameMeaning(text: string, source: string, pairs: readonly SentencePair[] = ALL_PAIRS): string {
+  let table = bySource.get(pairs);
+  if (!table) {
+    table = new Map();
+    for (const [target, translations] of pairs) {
+      for (const one of acceptedAnswers(translations)) table.set(plain(one), [...(table.get(plain(one)) ?? []), target]);
     }
+    bySource.set(pairs, table);
   }
-  return [...new Set([es, ...(byEnglish.get(plain(english)) ?? [])])].join(' / ');
+  return [...new Set([text, ...(table.get(plain(source)) ?? [])])].join(' / ');
 }

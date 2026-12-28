@@ -20,7 +20,7 @@ import { pcicItemsForLevel } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { loadAdapt } from '@/lib/sentenceAdapt';
-import { currentGrowPair, wordCount, type GrowRound } from '@/lib/sentenceGrow';
+import { currentGrowPair, wordCount, type GrowRound, type SentencePair } from '@/lib/sentenceGrow';
 import { loadSentenceLevel, saveSentenceLevel } from '@/lib/sentenceLevel';
 import { currentLine, findTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { sm2NewCard } from '@/lib/sm2';
@@ -31,9 +31,9 @@ import SentencesScreen from '../sentences';
 jest.setTimeout(30000);
 const flush = makeFlush(20);
 
-const KEYS = ['sentences-mode', ...['grow', 'talk', 'grow-recent', 'grow-missed', 'talk-recent', 'length'].map((k) => `sentences-${k}:A1`)];
-const grow = async () => (await loadResumeValue(getDb(), 'sentences-grow:A1')) as GrowRound;
-const talk = async () => (await loadResumeValue(getDb(), 'sentences-talk:A1')) as TalkRound;
+const KEYS = ['sentences-mode', ...['grow', 'talk', 'grow-recent', 'grow-missed', 'talk-recent', 'length'].map((k) => `sentences-${k}:en→es:A1`)];
+const grow = async () => (await loadResumeValue(getDb(), 'sentences-grow:en→es:A1')) as GrowRound;
+const talk = async () => (await loadResumeValue(getDb(), 'sentences-talk:en→es:A1')) as TalkRound;
 
 beforeEach(async () => {
   mockParams = {};
@@ -59,7 +59,7 @@ const goOn = async (r: Screen) => {
   fireEvent.press(r.getByText(/^Next(?! comes)/));
   await flush();
 };
-const rightText = (pair: readonly [string, string], dir: string) => (dir === 'en-es' ? pair[0] : pair[1].split(' / ')[0]);
+const rightText = (pair: SentencePair, dir: string) => (dir === 'en-es' ? pair[0] : pair[1].split(' / ')[0]);
 
 describe('the growing sentence', () => {
   it('opens at A1, asks for Spanish first and grows with the right answers', async () => {
@@ -87,7 +87,7 @@ describe('the growing sentence', () => {
     expect(currentGrowPair(after)).not.toEqual(before);
     expect(wordCount(currentGrowPair(after)![0])).toBeLessThanOrEqual(3);
     expect(after).toMatchObject({ tries: 1, right: 0 });
-    expect(await loadAdapt(getDb(), 'A1')).toEqual({ len: 2, streak: -1 });
+    expect(await loadAdapt(getDb(), 'en→es:A1')).toEqual({ len: 2, streak: -1 });
   });
 
   it('plays to the end and offers another round with other words', async () => {
@@ -123,6 +123,32 @@ describe('the conversation', () => {
     await flush();
     expect(again.getByTestId('sentence-mode-talk').props.accessibilityState.selected).toBe(true);
     expect(again.getByTestId('sentence-mode-task').props.children).toBe('Answer in Spanish');
+  });
+});
+
+describe('Hungarian from Spanish', () => {
+  beforeEach(async () => {
+    await getDb().resetPcicCards();
+    await getDb().setOnboarding('es', 'hu');
+    await getDb().setPcicLevel('A1');
+    await saveSentenceLevel(getDb(), 'es→hu', 'A1');
+    for (const key of KEYS) await saveResumeValue(getDb(), key.replace('en→es', 'es→hu'), null);
+  });
+
+  it('plays a round of growing sentences, then a talk with Anna', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    const round = async () => (await loadResumeValue(getDb(), 'sentences-grow:es→hu:A1')) as GrowRound;
+    for (let i = 0; i < 20 && !r.queryByTestId('sentence-mode-done'); i++) {
+      const now = await round();
+      expect(r.getByTestId('sentence-mode-task').props.children).toBe(now.dir === 'en-es' ? 'Write it in Hungarian' : 'Write it in Spanish');
+      await answer(r, rightText(currentGrowPair(now)!, now.dir));
+      await goOn(r);
+    }
+    expect(r.getByTestId('sentence-mode-done')).toBeTruthy();
+    fireEvent.press(r.getByTestId('sentence-mode-talk'));
+    await flush();
+    expect(r.getByTestId('sentence-mode-task').props.children).toBe('What does Anna say?');
   });
 });
 
