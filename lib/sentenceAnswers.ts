@@ -406,7 +406,10 @@ const GERUNDS: Record<string, string> = { duerm: 'durmiendo', hierv: 'hirviendo'
 
 /** "Está llegando" where the data has "Llega": right when the English sentence says "is arriving". The typed gerund must belong to the verb of the answer. */
 function progressiveRight(typed: string, forms: readonly string[], english: string, strictAccents: boolean): string | undefined {
-  if (!/(?:'m|'re|'s|\b(?:am|is|are)) (?:not |\w+ )?\w{2,}ing\b/.test(english.toLowerCase())) return undefined;
+  const prompted = english.toLowerCase();
+  if (!/(?:'m|'re|'s|\b(?:am|is|are)) (?:not |\w+ )?\w{2,}ing\b/.test(prompted)) return undefined;
+  // "is wearing" and "I'm traveling next month" are no "está llevando" / "estoy viajando"
+  if (/\b(?:wearing|tomorrow|next (?:week|month|year|summer))\b/.test(prompted)) return undefined;
   if (!/\best(?:oy|ás|as|á|a|amos|án|an) \w+ndo\b/.test(plainWords(typed).join(' '))) return undefined;
   for (const form of forms) {
     const words = form.split(' ');
@@ -468,7 +471,9 @@ const HU_SAME: readonly (readonly string[])[] = [
   ['anya', 'anyu', 'anyuka'], ['apa', 'apu', 'apuka'], ['szia', 'helló'], ['köszönöm', 'köszi'], ['otthon', 'itthon'], ['bicikli', 'kerékpár'], ['biciklivel', 'kerékpárral'],
   ['megint', 'újra', 'ismét'], ['iszom', 'iszok'], ['eszem', 'eszek'], ['alszom', 'alszok'], ['dolgozom', 'dolgozok'],
   ['nagymama', 'nagyi', 'nagymamám', 'nagyanyám'], ['nagyapám', 'nagypapám', 'nagypapa'], ['gyerek', 'gyermek'], ['gyerekek', 'gyermekek'], ['tévé', 'televízió'], ['tévét', 'televíziót'],
-  ['hűtő', 'hűtőszekrény'], ['hűtőben', 'hűtőszekrényben'], ['hűtőbe', 'hűtőszekrénybe'], ['bolt', 'üzlet'], ['boltban', 'üzletben'], ['boltba', 'üzletbe'], ['krumpli', 'burgonya'], ['krumplit', 'burgonyát'],
+  ['koszos', 'piszkos'], ['csokoládé', 'csoki'], ['csokoládét', 'csokit'], ['fagylalt', 'fagyi'], ['fagylaltot', 'fagyit'], ['azután', 'aztán'], ['fénykép', 'fotó'], ['fényképet', 'fotót'],
+  ['szálloda', 'hotel'], ['szállodában', 'hotelben'], ['szállodába', 'hotelbe'], ['krumpli', 'burgonya'],
+  ['hűtő', 'hűtőszekrény'], ['hűtőben', 'hűtőszekrényben'], ['hűtőbe', 'hűtőszekrénybe'], ['bolt', 'üzlet'], ['boltban', 'üzletben'], ['boltba', 'üzletbe'], ['krumplit', 'burgonyát'],
   ...['', 't', 'm', 'd', 'nk', 'ja', 'mat', 'ban', 'ba', 'ból', 'val', 'hoz', 'k'].map((end) => [`autó${end}`, `kocsi${end}`]),
 ];
 // English and Spanish do not tell the elder from the younger one unless they say so ("My sister" is "a nővérem" and "a húgom").
@@ -476,6 +481,9 @@ const HU_SIBLINGS: readonly (readonly [RegExp, readonly (readonly string[])[]])[
   [/\bsisters?\b/, [['nővérem', 'húgom'], ['nővéred', 'húgod'], ['nővére', 'húga'], ['nővéremmel', 'húgommal'], ['nővéremnek', 'húgomnak'], ['nővéremet', 'húgomat']]],
   [/\bbrothers?\b/, [['bátyám', 'öcsém', 'fivérem'], ['bátyád', 'öcséd', 'fivéred'], ['bátyja', 'öccse', 'fivére'], ['bátyámmal', 'öcsémmel', 'fivéremmel'], ['bátyámnak', 'öcsémnek', 'fivéremnek'], ['bátyámat', 'öcsémet', 'fivéremet']]],
 ];
+// "live" of where somebody lives
+const HU_LIVE: readonly (readonly string[])[] = [['lakom', 'élek', 'lakok'], ['laksz', 'élsz'], ['lakik', 'él'], ['lakunk', 'élünk'], ['laknak', 'élnek']];
+const HU_HOURS = /^(egy|kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|tizenegy|tizenkettő)kor$/;
 const HU_WISH: readonly (readonly string[])[] = [['kérek', 'szeretnék'], ['kérünk', 'szeretnénk'], ['kérsz', 'szeretnél']];
 // The person of the English sentence and the Hungarian pronoun that may stand in front ("Kávét kérek." = "Én kávét kérek.").
 const HU_PRONOUNS: Record<string, string> = { i: 'én', you: 'te', we: 'mi', they: 'ők', he: 'ő', she: 'ő' };
@@ -490,6 +498,7 @@ function hungarianForms(sentence: string, english: string): string[] {
   const prompt = english.toLowerCase();
   const same = [...HU_SAME];
   if (!/\b(?:older|elder|big|younger|little|baby)\b/.test(prompt)) for (const [word, siblings] of HU_SIBLINGS) if (word.test(prompt)) same.push(...siblings);
+  if (/\bliv(?:e|es|ed|ing)\b/.test(prompt)) same.push(...HU_LIVE);
   // "I'd like a coffee" is asked for with both verbs; "I'd like to sleep" only with szeretnék
   if (/\b(?:i'd like|we'd like|would you like|do you want)\b/.test(prompt) && !start.some((w) => /ni$/.test(w))) same.push(...HU_WISH);
   // The verb's ending says who it is: én, te, mi and ti may stay out ("Ő orvos." without its pronoun is no sentence).
@@ -502,6 +511,24 @@ function hungarianForms(sentence: string, english: string): string[] {
     // "Írok egy levelet" = "Írok levelet"
     if (/\ban? /.test(prompt)) words.forEach((w, i) => w === 'egy' && words.length > 2 && add(words.filter((_, j) => j !== i)));
   });
+  // "hatkor" = "hat órakor"
+  grow((words) => {
+    const at = words.findIndex((w) => HU_HOURS.test(w));
+    if (at >= 0) add([...words.slice(0, at), words[at].slice(0, -3).replace('kettő', 'két'), 'órakor', ...words.slice(at + 1)]);
+  });
+  // "Hogyan mész haza?" = "Hogy mész haza?", "Apa soha nem szid meg." = "Apa sosem szid meg."
+  grow((words) => {
+    if (words[0] === 'hogyan') add(['hogy', ...words.slice(1)]);
+    const never = words.findIndex((w, i) => w === 'soha' && words[i + 1] === 'nem');
+    if (never >= 0) for (const one of ['sosem', 'sohasem']) add([...words.slice(0, never), one, ...words.slice(never + 2)]);
+  });
+  // "Szárítom a hajamat." = "Szárítom a hajam."
+  if (/\b(?:my|your)\b/.test(prompt)) {
+    grow((words) => {
+      const at = words.findIndex((w) => /..[aáeéiíoóöőuúüű][md][ae]t$/.test(w));
+      if (at >= 0) add(words.map((w, i) => (i === at ? w.slice(0, -2) : w)));
+    });
+  }
   grow((words) => {
     for (const group of same) {
       words.forEach((w, i) => {
