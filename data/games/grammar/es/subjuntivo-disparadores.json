@@ -343,6 +343,22 @@
     "en": "The subjunctive doesn't appear on its own, the verb of the main clause triggers it in the subordinate clause. If you want something, you need the subjunctive. If you express a feeling, the subjunctive comes too. If you doubt or deny an opinion, the subjunctive follows again. But if you state it as fact, the indicative stays. After the word meaning I hope there's always the subjunctive. If the subject stays the same, there's no subjunctive, just the infinitive.",
     "es": "El subjuntivo no aparece solo, lo desencadena el verbo de la oración principal en la subordinada. Si quieres algo, necesitas el subjuntivo. Si expresas un sentimiento, también viene el subjuntivo. Si dudas de una opinión o la niegas, el subjuntivo sigue de nuevo. Pero si lo afirmas como un hecho, se queda el indicativo. Después de la palabra que significa ojalá siempre va el subjuntivo. Si el sujeto es el mismo, no hay subjuntivo, solo el infinitivo."
   },
+  "glossary": [
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "justo",
+      "gloss": {
+        "en": "fair",
+        "es": "que da a cada uno lo que merece"
+      }
+    }
+  ],
   "items": [
     {
       "id": "sp-ch-01",
@@ -1571,6 +1587,463 @@
         "es": "Me alegro de que vengas."
       },
       "es": "Me alegro de que vengas."
+    },
+    {
+      "id": "sp-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "My children eat fruit. (I want…)",
+        "es": "Mis hijos comen fruta. (Quiero que…)"
+      },
+      "answer": "Quiero que mis hijos coman fruta.",
+      "accept": [
+        "Yo quiero que mis hijos coman fruta.",
+        "Quiero que coman fruta mis hijos."
+      ],
+      "wordIds": [
+        "110",
+        "25",
+        "2359",
+        "23"
+      ],
+      "why": {
+        "en": "Wishes and requests take the subjunctive if the other person is different: quiero que coman.",
+        "es": "Deseo y petición piden subjuntivo si la otra persona es diferente: quiero que coman."
+      }
+    },
+    {
+      "id": "sp-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "It rains tomorrow. (It is possible that…)",
+        "es": "Llueve mañana. (Es posible que…)"
+      },
+      "answer": "Es posible que llueva mañana.",
+      "accept": [
+        "Es posible que mañana llueva."
+      ],
+      "wordIds": [
+        "670",
+        "173",
+        "409"
+      ],
+      "why": {
+        "en": "Doubt and denial take the subjunctive: es posible que llueva.",
+        "es": "La duda y la negación piden subjuntivo: es posible que llueva."
+      }
+    },
+    {
+      "id": "sp-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "My grandmother is alone. (I don't like it that…)",
+        "es": "Mi abuela está sola. (No me gusta que…)"
+      },
+      "answer": "No me gusta que mi abuela esté sola.",
+      "accept": [
+        "No me gusta que esté sola mi abuela.",
+        "A mí no me gusta que mi abuela esté sola."
+      ],
+      "wordIds": [
+        "2",
+        "141",
+        "88"
+      ],
+      "why": {
+        "en": "A feeling about someone else's action takes the subjunctive: no me gusta que esté.",
+        "es": "Una emoción sobre la acción de otro pide subjuntivo: no me gusta que esté."
+      }
+    },
+    {
+      "id": "sp-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "The teacher speaks slowly. (I ask the teacher to…)",
+        "es": "El profesor habla despacio. (Le pido al profesor que…)"
+      },
+      "answer": "Le pido al profesor que hable despacio.",
+      "accept": [
+        "Yo le pido al profesor que hable despacio."
+      ],
+      "wordIds": [
+        "47",
+        "703",
+        "223"
+      ],
+      "why": {
+        "en": "Wishes and requests take the subjunctive if the other person is different: le pido que hable.",
+        "es": "Deseo y petición piden subjuntivo si la otra persona es diferente: le pido que hable."
+      }
+    },
+    {
+      "id": "sp-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I think Ana is ill.",
+        "es": "Creo que Ana está enferma."
+      },
+      "answer": "No creo que Ana esté enferma.",
+      "accept": [
+        "Yo no creo que Ana esté enferma.",
+        "No creo que esté enferma Ana."
+      ],
+      "wordIds": [
+        "215",
+        "2",
+        "142"
+      ],
+      "why": {
+        "en": "Doubt and denial take the subjunctive: creo que está, no creo que esté.",
+        "es": "La duda y la negación piden subjuntivo: creo que está, no creo que esté."
+      }
+    },
+    {
+      "id": "sp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero ___ (comprar) un perro, pero mi esposo no quiere que ___ (tener, nosotros) animales.",
+      "answers": [
+        "comprar",
+        "tengamos"
+      ],
+      "tr": {
+        "en": "I want to buy a dog, but my husband doesn't want us to have animals.",
+        "es": "Quiero comprar (comprar) un perro, pero mi esposo no quiere que tengamos (tener, nosotros) animales."
+      },
+      "why": {
+        "en": "If the person is the same, you use the infinitive: quiero comprar, quiere que tengamos.",
+        "es": "Si la persona es la misma, va el infinitivo: quiero comprar, quiere que tengamos."
+      }
+    },
+    {
+      "id": "sp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Está claro que Luis ___ (trabajar) mucho, pero no es justo que ___ (ganar) tan poco.",
+      "answers": [
+        "trabaja",
+        "gane"
+      ],
+      "tr": {
+        "en": "It's clear that Luis works a lot, but it isn't fair that he earns so little.",
+        "es": "Está claro que Luis trabaja (trabajar) mucho, pero no es justo que gane (ganar) tan poco."
+      },
+      "why": {
+        "en": "What you know or believe goes in the indicative: está claro que trabaja, no es justo que gane.",
+        "es": "Lo que se sabe o se cree va en indicativo: está claro que trabaja, no es justo que gane."
+      }
+    },
+    {
+      "id": "sp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me da pena que ustedes no ___ (poder) venir. Espero que ___ (venir) en verano.",
+      "answers": [
+        "puedan",
+        "vengan"
+      ],
+      "tr": {
+        "en": "I'm sorry that you can't come. I hope you come in summer.",
+        "es": "Me da pena que ustedes no puedan (poder) venir. Espero que vengan (venir) en verano."
+      },
+      "why": {
+        "en": "A feeling about someone else's action takes the subjunctive: me da pena que no puedan, espero que vengan.",
+        "es": "Una emoción sobre la acción de otro pide subjuntivo: me da pena que no puedan, espero que vengan."
+      }
+    },
+    {
+      "id": "sp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi médico me recomienda que ___ (dormir, yo) más y que no ___ (beber, yo) café por la noche.",
+      "answers": [
+        "duerma",
+        "beba"
+      ],
+      "tr": {
+        "en": "My doctor recommends that I sleep more and don't drink coffee at night.",
+        "es": "Mi médico me recomienda que duerma (dormir, yo) más y que no beba (beber, yo) café por la noche."
+      },
+      "why": {
+        "en": "Wishes and requests take the subjunctive if the other person is different: me recomienda que duerma.",
+        "es": "Deseo y petición piden subjuntivo si la otra persona es diferente: me recomienda que duerma."
+      }
+    },
+    {
+      "id": "sp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Creo que la tienda ___ (cerrar) a las ocho, pero no estoy segura de que hoy ___ (estar) abierta.",
+      "answers": [
+        "cierra",
+        "esté"
+      ],
+      "tr": {
+        "en": "I think the shop closes at eight, but I'm not sure it's open today.",
+        "es": "Creo que la tienda cierra (cerrar) a las ocho, pero no estoy segura de que hoy esté (estar) abierta."
+      },
+      "why": {
+        "en": "Doubt and denial take the subjunctive: creo que cierra, no estoy segura de que esté.",
+        "es": "La duda y la negación piden subjuntivo: creo que cierra, no estoy segura de que esté."
+      }
+    },
+    {
+      "id": "sp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es necesario que usted llega temprano.",
+      "wrongIndex": 4,
+      "answer": "llegue",
+      "explain": {
+        "en": "Wishes and requests take the subjunctive if the other person is different: es necesario que llegue.",
+        "es": "Deseo y petición piden subjuntivo si la otra persona es diferente: es necesario que llegue."
+      },
+      "tr": {
+        "en": "It is necessary for you to arrive early.",
+        "es": "Es necesario que usted llegue temprano."
+      }
+    },
+    {
+      "id": "sp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Prefiero que nosotros comemos en casa.",
+      "wrongIndex": 3,
+      "answer": "comamos",
+      "explain": {
+        "en": "Wishes and requests take the subjunctive if the other person is different: prefiero que comamos.",
+        "es": "Deseo y petición piden subjuntivo si la otra persona es diferente: prefiero que comamos."
+      },
+      "tr": {
+        "en": "I prefer us to eat at home.",
+        "es": "Prefiero que nosotros comamos en casa."
+      }
+    },
+    {
+      "id": "sp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es verdad que el tren salga a las seis.",
+      "wrongIndex": 5,
+      "answer": "sale",
+      "explain": {
+        "en": "What you know or believe goes in the indicative: es verdad que sale.",
+        "es": "Lo que se sabe o se cree va en indicativo: es verdad que sale."
+      },
+      "tr": {
+        "en": "It is true that the train leaves at six.",
+        "es": "Es verdad que el tren sale a las seis."
+      }
+    },
+    {
+      "id": "sp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me molesta que mis vecinos hacen ruido.",
+      "wrongIndex": 5,
+      "answer": "hagan",
+      "explain": {
+        "en": "A feeling about someone else's action takes the subjunctive: me molesta que hagan.",
+        "es": "Una emoción sobre la acción de otro pide subjuntivo: me molesta que hagan."
+      },
+      "tr": {
+        "en": "It bothers me that my neighbours make noise.",
+        "es": "Me molesta que mis vecinos hagan ruido."
+      }
+    },
+    {
+      "id": "sp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quiero estudie medicina.",
+      "wrongIndex": 1,
+      "answer": "estudiar",
+      "explain": {
+        "en": "If the person is the same, you use the infinitive: quiero estudiar.",
+        "es": "Si la persona es la misma, va el infinitivo: quiero estudiar."
+      },
+      "tr": {
+        "en": "I want to study medicine.",
+        "es": "Quiero estudiar medicina."
+      }
+    },
+    {
+      "id": "sp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dar",
+        "ser",
+        "ir"
+      ],
+      "es": "Espero que el jefe me ___ una respuesta mañana.",
+      "word": "dar",
+      "answer": "dé",
+      "tr": {
+        "en": "I hope the boss gives me an answer tomorrow.",
+        "es": "Espero que el jefe me dé una respuesta mañana."
+      },
+      "why": {
+        "en": "Wishes and requests take the subjunctive if the other person is different: espero que me dé.",
+        "es": "Deseo y petición piden subjuntivo si la otra persona es diferente: espero que me dé."
+      }
+    },
+    {
+      "id": "sp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "perder",
+        "ser",
+        "comer"
+      ],
+      "es": "Tengo miedo de que nosotros ___ el tren.",
+      "word": "perder",
+      "answer": "perdamos",
+      "tr": {
+        "en": "I'm afraid that we'll miss the train.",
+        "es": "Tengo miedo de que nosotros perdamos el tren."
+      },
+      "why": {
+        "en": "A feeling about someone else's action takes the subjunctive: tengo miedo de que perdamos.",
+        "es": "Una emoción sobre la acción de otro pide subjuntivo: tengo miedo de que perdamos."
+      }
+    },
+    {
+      "id": "sp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "costar",
+        "ir",
+        "ver"
+      ],
+      "es": "Dudo que esta casa ___ tan poco.",
+      "word": "costar",
+      "answer": "cueste",
+      "tr": {
+        "en": "I doubt that this house costs so little.",
+        "es": "Dudo que esta casa cueste tan poco."
+      },
+      "why": {
+        "en": "Doubt and denial take the subjunctive: dudo que cueste.",
+        "es": "La duda y la negación piden subjuntivo: dudo que cueste."
+      }
+    },
+    {
+      "id": "sp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "vivir",
+        "leer"
+      ],
+      "es": "Sé que ustedes siempre ___ a tiempo.",
+      "word": "llegar",
+      "answer": "llegan",
+      "tr": {
+        "en": "I know that you always arrive on time.",
+        "es": "Sé que ustedes siempre llegan a tiempo."
+      },
+      "why": {
+        "en": "What you know or believe goes in the indicative: sé que llegan.",
+        "es": "Lo que se sabe o se cree va en indicativo: sé que llegan."
+      }
+    },
+    {
+      "id": "sp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "viajar",
+        "viaje",
+        "viaja"
+      ],
+      "es": "Mi hermana prefiere ___ en tren.",
+      "word": "viajar",
+      "answer": "viajar",
+      "tr": {
+        "en": "My sister prefers to travel by train.",
+        "es": "Mi hermana prefiere viajar en tren."
+      },
+      "why": {
+        "en": "If the person is the same, you use the infinitive: prefiere viajar.",
+        "es": "Si la persona es la misma, va el infinitivo: prefiere viajar."
+      }
+    },
+    {
+      "id": "sp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I hope you have a good trip.",
+        "es": "Espero que tengas un buen viaje."
+      },
+      "es": "Espero que tengas un buen viaje."
+    },
+    {
+      "id": "sp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't want anyone to know.",
+        "es": "No quiero que nadie lo sepa."
+      },
+      "es": "No quiero que nadie lo sepa."
+    },
+    {
+      "id": "sp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It's a shame that you can't come.",
+        "es": "Es una lástima que no puedas venir."
+      },
+      "es": "Es una lástima que no puedas venir."
+    },
+    {
+      "id": "sp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My parents want me to study more.",
+        "es": "Mis padres quieren que estudie más."
+      },
+      "es": "Mis padres quieren que estudie más."
+    },
+    {
+      "id": "sp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It's better for you to talk to her.",
+        "es": "Es mejor que hables con ella."
+      },
+      "es": "Es mejor que hables con ella.",
+      "accept": [
+        "Que hables con ella es mejor"
+      ]
     }
   ]
 }

@@ -1604,6 +1604,455 @@
       "trial": true,
       "prompt": { "en": "She is twenty years old.", "es": "Ella tiene veinte años." },
       "es": "Ella tiene veinte años."
+    },
+    {
+      "id": "te-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "My sister is cold.",
+        "es": "Mi hermana tiene frío."
+      },
+      "answer": "Mis hermanas tienen frío.",
+      "wordIds": [
+        "16",
+        "138",
+        "4368"
+      ],
+      "why": {
+        "en": "Tener changes with the person: tiene, tienen.",
+        "es": "Tener cambia con la persona: tiene, tienen."
+      }
+    },
+    {
+      "id": "te-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I'm in a big hurry.",
+        "es": "Tengo mucha prisa."
+      },
+      "answer": "Tenemos mucha prisa.",
+      "accept": [
+        "Nosotros tenemos mucha prisa."
+      ],
+      "wordIds": [
+        "16"
+      ],
+      "why": {
+        "en": "Tener changes with the person: tengo, tenemos.",
+        "es": "Tener cambia con la persona: tengo, tenemos."
+      }
+    },
+    {
+      "id": "te-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The children are afraid.",
+        "es": "Los niños tienen miedo."
+      },
+      "answer": "El niño tiene miedo.",
+      "wordIds": [
+        "45",
+        "16"
+      ],
+      "why": {
+        "en": "Tener changes with the person: los niños tienen, el niño tiene.",
+        "es": "Tener cambia con la persona: los niños tienen, el niño tiene."
+      }
+    },
+    {
+      "id": "te-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I'm very hot.",
+        "es": "Tengo mucho calor."
+      },
+      "answer": "No tengo mucho calor.",
+      "accept": [
+        "Yo no tengo mucho calor."
+      ],
+      "wordIds": [
+        "16",
+        "66"
+      ],
+      "why": {
+        "en": "You have hunger, thirst, cold, heat, sleepiness and fear in Spanish: no tengo calor.",
+        "es": "Hambre, sed, frío, calor, sueño y miedo se tienen: no tengo calor."
+      }
+    },
+    {
+      "id": "te-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "Your brother is right.",
+        "es": "Tu hermano tiene razón."
+      },
+      "answer": "Tu hermano no tiene razón.",
+      "accept": [
+        "No tiene razón tu hermano."
+      ],
+      "wordIds": [
+        "16"
+      ],
+      "why": {
+        "en": "You have hunger, thirst, cold, heat, sleepiness and fear in Spanish: tener razón.",
+        "es": "Hambre, sed, frío, calor, sueño y miedo se tienen: tener razón."
+      }
+    },
+    {
+      "id": "te-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy ___ mucho calor. Yo ___ calor y bebo agua.",
+      "answers": [
+        "hace",
+        "tengo"
+      ],
+      "tr": {
+        "en": "It's very hot today. I'm hot and I'm drinking water.",
+        "es": "Hoy hace mucho calor. Yo tengo calor y bebo agua."
+      },
+      "why": {
+        "en": "Things take estar with cold and hot; the weather takes hacer: hace calor, tengo calor.",
+        "es": "Las cosas están frías o calientes; el tiempo hace frío o calor: hace calor, tengo calor."
+      }
+    },
+    {
+      "id": "te-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuelo ___ noventa ___ y camina todos los días.",
+      "answers": [
+        "tiene",
+        "años"
+      ],
+      "tr": {
+        "en": "My grandfather is ninety years old and walks every day.",
+        "es": "Mi abuelo tiene noventa años y camina todos los días."
+      },
+      "why": {
+        "en": "Age goes with tener: tiene noventa años.",
+        "es": "La edad va con tener: tiene noventa años."
+      }
+    },
+    {
+      "id": "te-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es muy tarde y ___ (yo) mucho ___. Quiero dormir.",
+      "answers": [
+        "tengo",
+        "sueño"
+      ],
+      "tr": {
+        "en": "It's very late and I'm very sleepy. I want to sleep.",
+        "es": "Es muy tarde y tengo (yo) mucho sueño. Quiero dormir."
+      },
+      "why": {
+        "en": "You have hunger, thirst, cold, heat, sleepiness and fear in Spanish: tengo sueño.",
+        "es": "Hambre, sed, frío, calor, sueño y miedo se tienen: tengo sueño."
+      }
+    },
+    {
+      "id": "te-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No tengo ganas ___ trabajar, pero ___ que ir a la oficina.",
+      "answers": [
+        "de",
+        "tengo"
+      ],
+      "tr": {
+        "en": "I don't feel like working, but I have to go to the office.",
+        "es": "No tengo ganas de trabajar, pero tengo que ir a la oficina."
+      },
+      "why": {
+        "en": "Tener ganas takes de, and tener que takes an infinitive: ganas de trabajar, tengo que ir.",
+        "es": "Tener ganas lleva de y tener que lleva infinitivo: ganas de trabajar, tengo que ir."
+      }
+    },
+    {
+      "id": "te-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú ___ mucha hambre, pero la sopa ___ muy caliente.",
+      "answers": [
+        "tienes",
+        "está"
+      ],
+      "tr": {
+        "en": "You are very hungry, but the soup is very hot.",
+        "es": "Tú tienes mucha hambre, pero la sopa está muy caliente."
+      },
+      "why": {
+        "en": "Things take estar with cold and hot; the weather takes hacer: tienes hambre, la sopa está caliente.",
+        "es": "Las cosas están frías o calientes; el tiempo hace frío o calor: tienes hambre, la sopa está caliente."
+      }
+    },
+    {
+      "id": "te-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi abuela es noventa años.",
+      "wrongIndex": 2,
+      "answer": "tiene",
+      "explain": {
+        "en": "Age goes with tener: tiene noventa años.",
+        "es": "La edad va con tener: tiene noventa años."
+      },
+      "tr": {
+        "en": "My grandmother is ninety years old.",
+        "es": "Mi abuela tiene noventa años."
+      }
+    },
+    {
+      "id": "te-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo muy frío.",
+      "wrongIndex": 1,
+      "answer": "mucho",
+      "explain": {
+        "en": "They are nouns, so they take mucho or mucha, not muy: mucho frío.",
+        "es": "Son sustantivos, por eso llevan mucho o mucha, no muy: mucho frío."
+      },
+      "tr": {
+        "en": "I'm very cold.",
+        "es": "Tengo mucho frío."
+      }
+    },
+    {
+      "id": "te-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hija está sueño y va a dormir.",
+      "wrongIndex": 2,
+      "answer": "tiene",
+      "explain": {
+        "en": "You have hunger, thirst, cold, heat, sleepiness and fear in Spanish: tiene sueño.",
+        "es": "Hambre, sed, frío, calor, sueño y miedo se tienen: tiene sueño."
+      },
+      "tr": {
+        "en": "My daughter is sleepy and is going to sleep.",
+        "es": "Mi hija tiene sueño y va a dormir."
+      }
+    },
+    {
+      "id": "te-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hoy tiene mucho frío en la calle.",
+      "wrongIndex": 1,
+      "answer": "hace",
+      "explain": {
+        "en": "Things take estar with cold and hot; the weather takes hacer: hace frío.",
+        "es": "Las cosas están frías o calientes; el tiempo hace frío o calor: hace frío."
+      },
+      "tr": {
+        "en": "It's very cold in the street today.",
+        "es": "Hoy hace mucho frío en la calle."
+      }
+    },
+    {
+      "id": "te-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo ganas que comer pizza.",
+      "wrongIndex": 2,
+      "answer": "de",
+      "explain": {
+        "en": "Tener ganas takes de, and tener que takes an infinitive: ganas de comer.",
+        "es": "Tener ganas lleva de y tener que lleva infinitivo: ganas de comer."
+      },
+      "tr": {
+        "en": "I feel like eating pizza.",
+        "es": "Tengo ganas de comer pizza."
+      }
+    },
+    {
+      "id": "te-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "ser",
+        "estar"
+      ],
+      "es": "El bebé ___ tres meses.",
+      "word": "tener",
+      "answer": "tiene",
+      "tr": {
+        "en": "The baby is three months old.",
+        "es": "El bebé tiene tres meses."
+      },
+      "why": {
+        "en": "Age goes with tener: tiene tres meses.",
+        "es": "La edad va con tener: tiene tres meses."
+      }
+    },
+    {
+      "id": "te-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "estar",
+        "ser"
+      ],
+      "es": "¿Por qué ___ tú miedo del perro?",
+      "word": "tener",
+      "answer": "tienes",
+      "tr": {
+        "en": "Why are you afraid of the dog?",
+        "es": "¿Por qué tienes tú miedo del perro?"
+      },
+      "why": {
+        "en": "You have hunger, thirst, cold, heat, sleepiness and fear in Spanish: tienes miedo.",
+        "es": "Hambre, sed, frío, calor, sueño y miedo se tienen: tienes miedo."
+      }
+    },
+    {
+      "id": "te-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "estar",
+        "ser"
+      ],
+      "es": "El agua ___ muy fría hoy.",
+      "word": "estar",
+      "answer": "está",
+      "tr": {
+        "en": "The water is very cold today.",
+        "es": "El agua está muy fría hoy."
+      },
+      "why": {
+        "en": "Things take estar with cold and hot; the weather takes hacer: el agua está fría.",
+        "es": "Las cosas están frías o calientes; el tiempo hace frío o calor: el agua está fría."
+      }
+    },
+    {
+      "id": "te-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "mucho",
+        "muy",
+        "bien"
+      ],
+      "es": "Nosotros tenemos ___ suerte.",
+      "word": "mucho",
+      "answer": "mucha",
+      "tr": {
+        "en": "We are very lucky.",
+        "es": "Nosotros tenemos mucha suerte."
+      },
+      "why": {
+        "en": "They are nouns, so they take mucho or mucha, not muy: mucha suerte.",
+        "es": "Son sustantivos, por eso llevan mucho o mucha, no muy: mucha suerte."
+      }
+    },
+    {
+      "id": "te-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hambre",
+        "sed",
+        "sueño"
+      ],
+      "es": "Tengo ___: quiero un vaso de agua.",
+      "word": "sed",
+      "answer": "sed",
+      "tr": {
+        "en": "I'm thirsty: I want a glass of water.",
+        "es": "Tengo sed: quiero un vaso de agua."
+      },
+      "why": {
+        "en": "You have hunger, thirst, cold, heat, sleepiness and fear in Spanish: tengo sed.",
+        "es": "Hambre, sed, frío, calor, sueño y miedo se tienen: tengo sed."
+      }
+    },
+    {
+      "id": "te-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My dad is always in a hurry.",
+        "es": "Mi papá siempre tiene prisa."
+      },
+      "es": "Mi papá siempre tiene prisa.",
+      "accept": [
+        "Siempre tiene prisa mi papá",
+        "Mi papá tiene prisa siempre",
+        "Mi papá tiene siempre prisa"
+      ]
+    },
+    {
+      "id": "te-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't feel like going out.",
+        "es": "No tengo ganas de salir."
+      },
+      "es": "No tengo ganas de salir."
+    },
+    {
+      "id": "te-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Are you cold or hot?",
+        "es": "¿Tienes frío o calor?"
+      },
+      "es": "¿Tienes frío o calor?",
+      "accept": [
+        "¿Tienes calor o frío?"
+      ]
+    },
+    {
+      "id": "te-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You are quite right.",
+        "es": "Ustedes tienen mucha razón."
+      },
+      "es": "Ustedes tienen mucha razón."
+    },
+    {
+      "id": "te-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My daughter is afraid of dogs.",
+        "es": "Mi hija tiene miedo de los perros."
+      },
+      "es": "Mi hija tiene miedo de los perros.",
+      "accept": [
+        "Tiene miedo de los perros mi hija"
+      ]
     }
   ]
 }

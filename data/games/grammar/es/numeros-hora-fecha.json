@@ -324,6 +324,13 @@
         "en": "peso (Mexican currency)",
         "es": "el peso (moneda mexicana)"
       }
+    },
+    {
+      "word": "fiesta",
+      "gloss": {
+        "en": "party",
+        "es": "reunión para divertirse"
+      }
     }
   ],
   "items": [
@@ -1550,6 +1557,461 @@
         "es": "El libro cuesta cien pesos."
       },
       "es": "El libro cuesta cien pesos."
+    },
+    {
+      "id": "nh-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The train arrives at one.",
+        "es": "El tren llega a la una."
+      },
+      "answer": "Los trenes llegan a la una.",
+      "accept": [
+        "A la una llegan los trenes."
+      ],
+      "wordIds": [
+        "149",
+        "628"
+      ],
+      "why": {
+        "en": "The time of a plan takes a: a la una.",
+        "es": "La hora de un plan lleva a: a la una."
+      }
+    },
+    {
+      "id": "nh-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My class is at four.",
+        "es": "Mi clase es a las cuatro."
+      },
+      "answer": "Mi clase no es a las cuatro.",
+      "wordIds": [
+        "190"
+      ],
+      "why": {
+        "en": "The time does not change in the negative sentence: no es a las cuatro.",
+        "es": "La hora no cambia en la frase negativa: no es a las cuatro."
+      }
+    },
+    {
+      "id": "nh-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I am thirty years old.",
+        "es": "Tengo treinta años."
+      },
+      "answer": "Tenemos treinta años.",
+      "accept": [
+        "Nosotros tenemos treinta años."
+      ],
+      "wordIds": [
+        "16",
+        "622",
+        "111"
+      ],
+      "why": {
+        "en": "Age goes with tener and años: tenemos treinta años.",
+        "es": "La edad va con tener y años: tenemos treinta años."
+      }
+    },
+    {
+      "id": "nh-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "My sisters are twenty years old.",
+        "es": "Mis hermanas tienen veinte años."
+      },
+      "answer": "Mi hermana tiene veinte años.",
+      "wordIds": [
+        "4368",
+        "16",
+        "195",
+        "111"
+      ],
+      "why": {
+        "en": "Age goes with tener and años: tiene veinte años.",
+        "es": "La edad va con tener y años: tiene veinte años."
+      }
+    },
+    {
+      "id": "nh-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "Today is the second of April.",
+        "es": "Hoy es el dos de abril."
+      },
+      "answer": "Hoy no es el dos de abril.",
+      "accept": [
+        "No es hoy el dos de abril."
+      ],
+      "wordIds": [
+        "52",
+        "106"
+      ],
+      "why": {
+        "en": "The date takes de before the month: el dos de abril.",
+        "es": "La fecha lleva de delante del mes: el dos de abril."
+      }
+    },
+    {
+      "id": "nh-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ las cinco. El autobús sale ___ las seis.",
+      "answers": [
+        "Son",
+        "a"
+      ],
+      "tr": {
+        "en": "It is five o'clock. The bus leaves at six.",
+        "es": "Son las cinco. El autobús sale a las seis."
+      },
+      "why": {
+        "en": "The time of a plan takes a: son las cinco, sale a las seis.",
+        "es": "La hora de un plan lleva a: son las cinco, sale a las seis."
+      }
+    },
+    {
+      "id": "nh-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ hora es? ___ la una y diez.",
+      "answers": [
+        "Qué",
+        "Es"
+      ],
+      "tr": {
+        "en": "What time is it? It's ten past one.",
+        "es": "¿Qué hora es? Es la una y diez."
+      },
+      "why": {
+        "en": "With la una you use es; with the other hours, son: es la una.",
+        "es": "Con la una se usa es; con las otras horas, son: es la una."
+      }
+    },
+    {
+      "id": "nh-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El examen es ___ lunes, diez ___ junio.",
+      "answers": [
+        "el",
+        "de"
+      ],
+      "tr": {
+        "en": "The exam is on Monday, the tenth of June.",
+        "es": "El examen es el lunes, diez de junio."
+      },
+      "why": {
+        "en": "The date takes de before the month: el lunes, diez de junio.",
+        "es": "La fecha lleva de delante del mes: el lunes, diez de junio."
+      }
+    },
+    {
+      "id": "nh-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuela ___ ochenta ___ y mi abuelo también.",
+      "answers": [
+        "tiene",
+        "años"
+      ],
+      "tr": {
+        "en": "My grandmother is eighty years old and so is my grandfather.",
+        "es": "Mi abuela tiene ochenta años y mi abuelo también."
+      },
+      "why": {
+        "en": "Age goes with tener and años: tiene ochenta años.",
+        "es": "La edad va con tener y años: tiene ochenta años."
+      }
+    },
+    {
+      "id": "nh-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Trabajo ___ ocho a cinco. Como a ___ una.",
+      "answers": [
+        "de",
+        "la"
+      ],
+      "tr": {
+        "en": "I work from eight to five. I eat at one.",
+        "es": "Trabajo de ocho a cinco. Como a la una."
+      },
+      "why": {
+        "en": "The time of a plan takes a: de ocho a cinco, a la una.",
+        "es": "La hora de un plan lleva a: de ocho a cinco, a la una."
+      }
+    },
+    {
+      "id": "nh-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿A cuál hora llega tu hermano?",
+      "wrongIndex": 1,
+      "answer": "qué",
+      "explain": {
+        "en": "The time of a plan takes a: a qué hora.",
+        "es": "La hora de un plan lleva a: a qué hora."
+      },
+      "tr": {
+        "en": "What time does your brother arrive?",
+        "es": "¿A qué hora llega tu hermano?"
+      }
+    },
+    {
+      "id": "nh-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "El trabajo empieza en las siete.",
+      "wrongIndex": 3,
+      "answer": "a",
+      "explain": {
+        "en": "The time of a plan takes a: a las siete.",
+        "es": "La hora de un plan lleva a: a las siete."
+      },
+      "tr": {
+        "en": "Work starts at seven.",
+        "es": "El trabajo empieza a las siete."
+      }
+    },
+    {
+      "id": "nh-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "La fiesta es el tres en abril.",
+      "wrongIndex": 5,
+      "answer": "de",
+      "explain": {
+        "en": "The date takes de before the month: el tres de abril.",
+        "es": "La fecha lleva de delante del mes: el tres de abril."
+      },
+      "tr": {
+        "en": "The party is on the third of April.",
+        "es": "La fiesta es el tres de abril."
+      }
+    },
+    {
+      "id": "nh-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hija es siete años.",
+      "wrongIndex": 2,
+      "answer": "tiene",
+      "explain": {
+        "en": "Age goes with tener and años: tiene siete años.",
+        "es": "La edad va con tener y años: tiene siete años."
+      },
+      "tr": {
+        "en": "My daughter is seven years old.",
+        "es": "Mi hija tiene siete años."
+      }
+    },
+    {
+      "id": "nh-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo uno perro y dos gatos.",
+      "wrongIndex": 1,
+      "answer": "un",
+      "explain": {
+        "en": "Uno loses its o before a masculine noun; with a feminine one it is una: un perro.",
+        "es": "Uno pierde la o delante de un nombre masculino; con uno femenino es una: un perro."
+      },
+      "tr": {
+        "en": "I have one dog and two cats.",
+        "es": "Tengo un perro y dos gatos."
+      }
+    },
+    {
+      "id": "nh-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "es",
+        "son",
+        "hay"
+      ],
+      "es": "¿Ya ___ las diez?",
+      "word": "son",
+      "answer": "son",
+      "tr": {
+        "en": "Is it ten o'clock already?",
+        "es": "¿Ya son las diez?"
+      },
+      "why": {
+        "en": "With la una you use es; with the other hours, son: son las diez.",
+        "es": "Con la una se usa es; con las otras horas, son: son las diez."
+      }
+    },
+    {
+      "id": "nh-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cien",
+        "ciento",
+        "dos"
+      ],
+      "es": "El café cuesta ___ pesos (100).",
+      "word": "cien",
+      "answer": "cien",
+      "tr": {
+        "en": "The coffee costs a hundred pesos.",
+        "es": "El café cuesta cien pesos (100)."
+      },
+      "why": {
+        "en": "Cien is exact; with more numbers it is ciento: cien pesos.",
+        "es": "Cien es exacto; con más números es ciento: cien pesos."
+      }
+    },
+    {
+      "id": "nh-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "un",
+        "una",
+        "uno"
+      ],
+      "es": "En la calle hay ___ carro y una moto.",
+      "word": "un",
+      "answer": "un",
+      "tr": {
+        "en": "There is a car and a motorbike in the street.",
+        "es": "En la calle hay un carro y una moto."
+      },
+      "why": {
+        "en": "Uno loses its o before a masculine noun; with a feminine one it is una: un carro, una moto.",
+        "es": "Uno pierde la o delante de un nombre masculino; con uno femenino es una: un carro, una moto."
+      }
+    },
+    {
+      "id": "nh-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "de",
+        "en"
+      ],
+      "es": "Son las ocho ___ la mañana.",
+      "word": "de",
+      "answer": "de",
+      "tr": {
+        "en": "It is eight in the morning.",
+        "es": "Son las ocho de la mañana."
+      },
+      "why": {
+        "en": "With la una you use es; with the other hours, son: las ocho de la mañana.",
+        "es": "Con la una se usa es; con las otras horas, son: las ocho de la mañana."
+      }
+    },
+    {
+      "id": "nh-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "media",
+        "cuarto",
+        "medio"
+      ],
+      "es": "La película empieza a las nueve y ___ (9:30).",
+      "word": "media",
+      "answer": "media",
+      "tr": {
+        "en": "The film starts at half past nine.",
+        "es": "La película empieza a las nueve y media (9:30)."
+      },
+      "why": {
+        "en": "The time of a plan takes a: a las nueve y media.",
+        "es": "La hora de un plan lleva a: a las nueve y media."
+      }
+    },
+    {
+      "id": "nh-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My son is eight years old.",
+        "es": "Mi hijo tiene ocho años."
+      },
+      "es": "Mi hijo tiene ocho años.",
+      "accept": [
+        "Tiene ocho años mi hijo"
+      ]
+    },
+    {
+      "id": "nh-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The exam is on the second of April.",
+        "es": "El examen es el dos de abril."
+      },
+      "es": "El examen es el dos de abril.",
+      "accept": [
+        "El dos de abril es el examen"
+      ]
+    },
+    {
+      "id": "nh-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The bank closes at four.",
+        "es": "El banco cierra a las cuatro."
+      },
+      "es": "El banco cierra a las cuatro.",
+      "accept": [
+        "A las cuatro cierra el banco",
+        "Cierra el banco a las cuatro",
+        "Cierra a las cuatro el banco"
+      ]
+    },
+    {
+      "id": "nh-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How old is your mother?",
+        "es": "¿Cuántos años tiene tu madre?"
+      },
+      "es": "¿Cuántos años tiene tu madre?",
+      "accept": [
+        "¿Tu madre cuántos años tiene?"
+      ]
+    },
+    {
+      "id": "nh-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is a quarter past one.",
+        "es": "Es la una y cuarto."
+      },
+      "es": "Es la una y cuarto."
     }
   ]
 }

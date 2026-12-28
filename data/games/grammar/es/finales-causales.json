@@ -1685,6 +1685,489 @@
         "es": "Como llovía, no salimos."
       },
       "es": "Como llovía, no salimos."
+    },
+    {
+      "id": "fc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "I open the window so that air comes in.",
+        "es": "Abro la ventana para que entre aire."
+      },
+      "answer": "Abrí la ventana para que entrara aire.",
+      "accept": [
+        "Abrí la ventana para que entrase aire.",
+        "Yo abrí la ventana para que entrara aire."
+      ],
+      "wordIds": [
+        "147",
+        "182",
+        "200"
+      ],
+      "why": {
+        "en": "The main verb is in the past, so para que takes the imperfect subjunctive: abrí para que entrara.",
+        "es": "Verbo principal en pasado, así que para que lleva imperfecto de subjuntivo: abrí para que entrara."
+      }
+    },
+    {
+      "id": "fc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "My dad works so that we can study.",
+        "es": "Mi papá trabaja para que podamos estudiar."
+      },
+      "answer": "Mi papá trabajó para que pudiéramos estudiar.",
+      "accept": [
+        "Mi papá trabajó para que pudiésemos estudiar.",
+        "Mi papá trabajó para que nosotros pudiéramos estudiar."
+      ],
+      "wordIds": [
+        "49",
+        "77",
+        "212"
+      ],
+      "why": {
+        "en": "The main verb is in the past, so para que takes the imperfect subjunctive: trabajó para que pudiéramos.",
+        "es": "Verbo principal en pasado, así que para que lleva imperfecto de subjuntivo: trabajó para que pudiéramos."
+      }
+    },
+    {
+      "id": "fc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "We speak quietly so that they don't hear us.",
+        "es": "Hablamos en voz baja para que no nos escuchen."
+      },
+      "answer": "Hablamos en voz baja para que no nos escucharan.",
+      "accept": [
+        "Hablamos en voz baja para que no nos escuchasen.",
+        "Nosotros hablamos en voz baja para que no nos escucharan."
+      ],
+      "wordIds": [
+        "47",
+        "327",
+        "209"
+      ],
+      "why": {
+        "en": "The main verb is in the past, so para que takes the imperfect subjunctive: hablamos para que no nos escucharan.",
+        "es": "Verbo principal en pasado, así que para que lleva imperfecto de subjuntivo: hablamos para que no nos escucharan."
+      }
+    },
+    {
+      "id": "fc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "As it's cold, I'm wearing a coat.",
+        "es": "Como hace frío, llevo abrigo."
+      },
+      "answer": "Como hacía frío, llevaba abrigo.",
+      "accept": [
+        "Como hacía frío, yo llevaba abrigo."
+      ],
+      "wordIds": [
+        "25",
+        "76",
+        "138",
+        "202"
+      ],
+      "why": {
+        "en": "A cause at the start of the sentence takes como: como hacía frío.",
+        "es": "La causa al principio de la frase lleva como: como hacía frío."
+      }
+    },
+    {
+      "id": "fc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "We don't eat meat because it's expensive.",
+        "es": "No comemos carne porque es cara."
+      },
+      "answer": "No comíamos carne porque era cara.",
+      "accept": [
+        "Nosotros no comíamos carne porque era cara."
+      ],
+      "wordIds": [
+        "25",
+        "72",
+        "135",
+        "11"
+      ],
+      "why": {
+        "en": "A real cause goes in the indicative: porque era cara.",
+        "es": "La causa real va en indicativo: porque era cara."
+      }
+    },
+    {
+      "id": "fc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Le presté dinero a Luis ___ que ___ (comprar) un billete de tren.",
+      "answers": [
+        "para",
+        "comprara"
+      ],
+      "accept": [
+        [],
+        [
+          "comprase"
+        ]
+      ],
+      "tr": {
+        "en": "I lent Luis money so that he could buy a train ticket.",
+        "es": "Le presté dinero a Luis para que comprara (comprar) un billete de tren."
+      },
+      "why": {
+        "en": "The main verb is in the past, so para que takes the imperfect subjunctive: para que comprara.",
+        "es": "Verbo principal en pasado, así que para que lleva imperfecto de subjuntivo: para que comprara."
+      }
+    },
+    {
+      "id": "fc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ nadie contestaba el teléfono, fui a su casa ___ ver si estaba bien.",
+      "answers": [
+        "Como",
+        "para"
+      ],
+      "tr": {
+        "en": "As nobody was answering the phone, I went to his house to see whether he was all right.",
+        "es": "Como nadie contestaba el teléfono, fui a su casa para ver si estaba bien."
+      },
+      "why": {
+        "en": "A cause at the start of the sentence takes como: como nadie contestaba.",
+        "es": "La causa al principio de la frase lleva como: como nadie contestaba."
+      }
+    },
+    {
+      "id": "fc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cerraron la escuela ___ la nieve, ___ que los niños no ___ (tener) problemas en el camino.",
+      "answers": [
+        "por",
+        "para",
+        "tuvieran"
+      ],
+      "accept": [
+        [],
+        [],
+        [
+          "tuviesen"
+        ]
+      ],
+      "tr": {
+        "en": "They closed the school because of the snow, so that the children wouldn't have problems on the way.",
+        "es": "Cerraron la escuela por la nieve, para que los niños no tuvieran (tener) problemas en el camino."
+      },
+      "why": {
+        "en": "Before a noun or an infinitive the cause takes por: por la nieve.",
+        "es": "Delante de un nombre o de un infinitivo la causa lleva por: por la nieve."
+      }
+    },
+    {
+      "id": "fc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Te lo digo ___ que lo ___ (saber, tú), no ___ quiera molestarte.",
+      "answers": [
+        "para",
+        "sepas",
+        "porque"
+      ],
+      "tr": {
+        "en": "I'm telling you so that you know, not because I want to bother you.",
+        "es": "Te lo digo para que lo sepas (saber, tú), no porque quiera molestarte."
+      },
+      "why": {
+        "en": "Two different people: para que + subjunctive: para que lo sepas.",
+        "es": "Dos personas distintas: para que + subjuntivo: para que lo sepas."
+      }
+    },
+    {
+      "id": "fc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ya que ___ (ir, tú) al mercado, compra fruta ___ que los niños ___ (comer) algo.",
+      "answers": [
+        "vas",
+        "para",
+        "coman"
+      ],
+      "tr": {
+        "en": "Since you're going to the market, buy fruit so that the children eat something.",
+        "es": "Ya que vas (ir, tú) al mercado, compra fruta para que los niños coman (comer) algo."
+      },
+      "why": {
+        "en": "A real cause goes in the indicative: ya que vas.",
+        "es": "La causa real va en indicativo: ya que vas."
+      }
+    },
+    {
+      "id": "fc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Te doy la llave para que puedes entrar.",
+      "wrongIndex": 6,
+      "answer": "puedas",
+      "explain": {
+        "en": "Two different people: para que + subjunctive: para que puedas.",
+        "es": "Dos personas distintas: para que + subjuntivo: para que puedas."
+      },
+      "tr": {
+        "en": "I'm giving you the key so that you can come in.",
+        "es": "Te doy la llave para que puedas entrar."
+      }
+    },
+    {
+      "id": "fc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Voy al mercado para compro pan.",
+      "wrongIndex": 4,
+      "answer": "comprar",
+      "explain": {
+        "en": "The same person: para + infinitive: voy para comprar.",
+        "es": "La misma persona: para + infinitivo: voy para comprar."
+      },
+      "tr": {
+        "en": "I'm going to the market to buy bread.",
+        "es": "Voy al mercado para comprar pan."
+      }
+    },
+    {
+      "id": "fc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llegamos tarde porque el tráfico.",
+      "wrongIndex": 2,
+      "answer": "por",
+      "explain": {
+        "en": "Before a noun or an infinitive the cause takes por: por el tráfico.",
+        "es": "Delante de un nombre o de un infinitivo la causa lleva por: por el tráfico."
+      },
+      "tr": {
+        "en": "We arrived late because of the traffic.",
+        "es": "Llegamos tarde por el tráfico."
+      }
+    },
+    {
+      "id": "fc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Le escribí para que me ayude ayer.",
+      "wrongIndex": 5,
+      "answer": "ayudara",
+      "accept": [
+        "ayudase"
+      ],
+      "explain": {
+        "en": "The main verb is in the past, so para que takes the imperfect subjunctive: escribí para que me ayudara.",
+        "es": "Verbo principal en pasado, así que para que lleva imperfecto de subjuntivo: escribí para que me ayudara."
+      },
+      "tr": {
+        "en": "I wrote to him yesterday so that he would help me.",
+        "es": "Le escribí para que me ayudara ayer."
+      }
+    },
+    {
+      "id": "fc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "No como carne porque no me guste.",
+      "wrongIndex": 6,
+      "answer": "gusta",
+      "explain": {
+        "en": "A real cause goes in the indicative: porque no me gusta.",
+        "es": "La causa real va en indicativo: porque no me gusta."
+      },
+      "tr": {
+        "en": "I don't eat meat because I don't like it.",
+        "es": "No como carne porque no me gusta."
+      }
+    },
+    {
+      "id": "fc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "para",
+        "porque",
+        "como"
+      ],
+      "es": "Ahorramos dinero ___ comprar una casa.",
+      "word": "para",
+      "answer": "para",
+      "tr": {
+        "en": "We're saving money to buy a house.",
+        "es": "Ahorramos dinero para comprar una casa."
+      },
+      "why": {
+        "en": "The same person: para + infinitive: ahorramos para comprar.",
+        "es": "La misma persona: para + infinitivo: ahorramos para comprar."
+      }
+    },
+    {
+      "id": "fc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "como",
+        "porque",
+        "para"
+      ],
+      "es": "___ no había pan, comimos arroz.",
+      "word": "como",
+      "answer": "Como",
+      "tr": {
+        "en": "As there was no bread, we ate rice.",
+        "es": "Como no había pan, comimos arroz."
+      },
+      "why": {
+        "en": "A cause at the start of the sentence takes como: como no había pan.",
+        "es": "La causa al principio de la frase lleva como: como no había pan."
+      }
+    },
+    {
+      "id": "fc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "por",
+        "para",
+        "porque"
+      ],
+      "es": "Lo castigaron ___ llegar tarde.",
+      "word": "por",
+      "answer": "por",
+      "tr": {
+        "en": "He was punished for arriving late.",
+        "es": "Lo castigaron por llegar tarde."
+      },
+      "why": {
+        "en": "Before a noun or an infinitive the cause takes por: por llegar tarde.",
+        "es": "Delante de un nombre o de un infinitivo la causa lleva por: por llegar tarde."
+      }
+    },
+    {
+      "id": "fc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "para que",
+        "porque",
+        "como"
+      ],
+      "es": "Pongo música ___ bailen mis amigos.",
+      "word": "para que",
+      "answer": "para que",
+      "tr": {
+        "en": "I'm putting on music so that my friends dance.",
+        "es": "Pongo música para que bailen mis amigos."
+      },
+      "why": {
+        "en": "Two different people: para que + subjunctive: para que bailen.",
+        "es": "Dos personas distintas: para que + subjuntivo: para que bailen."
+      }
+    },
+    {
+      "id": "fc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "porque",
+        "para que",
+        "por"
+      ],
+      "es": "Ana está contenta ___ su hijo aprobó el examen.",
+      "word": "porque",
+      "answer": "porque",
+      "tr": {
+        "en": "Ana is happy because her son passed the exam.",
+        "es": "Ana está contenta porque su hijo aprobó el examen."
+      },
+      "why": {
+        "en": "A real cause goes in the indicative: porque aprobó.",
+        "es": "La causa real va en indicativo: porque aprobó."
+      }
+    },
+    {
+      "id": "fc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm calling you so that you don't worry.",
+        "es": "Te llamo para que no te preocupes."
+      },
+      "es": "Te llamo para que no te preocupes.",
+      "accept": [
+        "Para que no te preocupes te llamo"
+      ]
+    },
+    {
+      "id": "fc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "As it's Sunday, there is no class.",
+        "es": "Como es domingo, no hay clase."
+      },
+      "es": "Como es domingo, no hay clase."
+    },
+    {
+      "id": "fc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I came so that you would give me some advice.",
+        "es": "Vine a que me dieras un consejo."
+      },
+      "es": "Vine a que me dieras un consejo."
+    },
+    {
+      "id": "fc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She was crying because of her dog's death.",
+        "es": "Lloraba por la muerte de su perro."
+      },
+      "es": "Lloraba por la muerte de su perro.",
+      "accept": [
+        "Por la muerte de su perro lloraba"
+      ]
+    },
+    {
+      "id": "fc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She studies in the evenings because she works.",
+        "es": "Estudia por las noches porque trabaja."
+      },
+      "es": "Estudia por las noches porque trabaja.",
+      "accept": [
+        "Por las noches estudia porque trabaja"
+      ]
     }
   ]
 }
