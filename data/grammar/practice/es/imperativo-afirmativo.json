@@ -2865,7 +2865,9 @@
       "Carlos habla más despacio",
       "habla más despacio Carlos",
       "Carlos hablá más despacio",
-      "hablá más despacio Carlos"
+      "hablá más despacio Carlos",
+      "carlos habla más lento",
+      "habla más lento carlos"
      ],
      "cat": 0,
      "why": {
@@ -2909,7 +2911,11 @@
      "accept": [
       "Señores, pasen por aquí.",
       "señores pasen por aquí",
-      "pasen por aquí señores"
+      "pasen por aquí señores",
+      "señores vengan por aquí",
+      "vengan por aquí señores",
+      "señores pasen por acá",
+      "pasen por acá señores"
      ],
      "cat": 2,
      "why": {
@@ -2976,7 +2982,9 @@
       "Luis ven aquí",
       "ven aquí Luis",
       "Luis vení aquí",
-      "vení aquí Luis"
+      "vení aquí Luis",
+      "luis ven acá",
+      "ven acá luis"
      ],
      "cat": 0,
      "why": {
@@ -3041,7 +3049,9 @@
       "Sara sal de casa ahora",
       "sal de casa ahora Sara",
       "Sara salí de casa ahora",
-      "salí de casa ahora Sara"
+      "salí de casa ahora Sara",
+      "sara sal de la casa ahora",
+      "sal de la casa ahora sara"
      ],
      "cat": 0,
      "why": {
@@ -3106,7 +3116,11 @@
       "Pedro haz la tarea",
       "haz la tarea Pedro",
       "Pedro hacé la tarea",
-      "hacé la tarea Pedro"
+      "hacé la tarea Pedro",
+      "pedro haz tu tarea",
+      "haz tu tarea pedro",
+      "pedro haz los deberes",
+      "haz los deberes pedro"
      ],
      "cat": 0,
      "why": {
@@ -3258,7 +3272,7 @@
       "hu": [
        "Hölgyeim, egyenek valamit",
        "egyenek valamit, hölgyeim",
-       "hölgyeim, egyenek valami",
+       "hölgyeim, egyenek valamit",
        "hölgyeim, egyenek"
       ],
       "de": [

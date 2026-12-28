@@ -4134,7 +4134,9 @@
      "model": "*Ha visto* la película.",
      "accept": [
       "Ha visto la película.",
-      "ella ha visto la película"
+      "ella ha visto la película",
+      "él ha visto la película",
+      "usted ha visto la película"
      ],
      "why": {
       "en": "ve → ha visto (irregular participle)",
@@ -4185,7 +4187,9 @@
      "model": "*Ha vivido* en Perú.",
      "accept": [
       "Ha vivido en Perú.",
-      "ella ha vivido en Perú"
+      "ella ha vivido en Perú",
+      "él ha vivido en Perú",
+      "usted ha vivido en Perú"
      ],
      "why": {
       "en": "vive → ha vivido (-ido participle)",

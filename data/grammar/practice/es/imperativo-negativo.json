@@ -2170,9 +2170,9 @@
      "sentence": "Mi hermano ___ inglés.",
      "options": [
       "no habla",
-      "No hable",
-      "No hables",
-      "No hablan"
+      "no hable",
+      "no hables",
+      "no hablan"
      ],
      "cat": 1,
      "why": {
@@ -2208,9 +2208,9 @@
      "sentence": "Ellos ___ a la fiesta.",
      "options": [
       "no van",
-      "No vayan",
-      "No va",
-      "No vamos"
+      "no vayan",
+      "no va",
+      "no vamos"
      ],
      "cat": 1,
      "why": {

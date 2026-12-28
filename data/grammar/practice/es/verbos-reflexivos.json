@@ -1479,9 +1479,9 @@
      "sentence": "Ana ___ en casa esta noche.",
      "options": [
       "se queda",
-      "Me quedo",
-      "Se quedan",
-      "Se quedó"
+      "me quedo",
+      "se quedan",
+      "se quedó"
      ],
      "cat": -1,
      "why": {
@@ -1631,9 +1631,9 @@
      "sentence": "Ana ___ nerviosa antes del examen.",
      "options": [
       "se pone",
-      "Me pone",
-      "Se pongo",
-      "Se ponen"
+      "me pone",
+      "se pongo",
+      "se ponen"
      ],
      "cat": -1,
      "why": {
@@ -2467,7 +2467,8 @@
      "accept": [
       "Mi hermana baña al bebé.",
       "mi hermana baña al bebé",
-      "mi hermana baña al bebe"
+      "mi hermana baña al bebe",
+      "mi hermana baña a la bebé"
      ],
      "cat": 2,
      "why": {
