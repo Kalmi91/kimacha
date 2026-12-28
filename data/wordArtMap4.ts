@@ -223,7 +223,7 @@ export const WORD_ART_4: Record<string, WordArt> = {
   half: { get source() { return require('../assets/word-art/rooftop/4/half.webp'); }, ids: ['h20221', 'o1177', 'd101177'] },
   'half-done-halfway': { get source() { return require('../assets/word-art/rooftop/4/half-done-halfway.webp'); }, ids: ['o5453'] },
   'half-one-of-two-parts': { get source() { return require('../assets/word-art/rooftop/4/half-one-of-two-parts.webp'); }, ids: ['h21791', 'o1290', 'h25188', 'e8401', 'e8641', 'd101290', 'd325188'] },
-  hallway: { get source() { return require('../assets/word-art/rooftop/4/hallway.webp'); }, ids: ['h20246', 'o1522', 'd101522', 'e9300', 'd400083'] },
+  hallway: { get source() { return require('../assets/word-art/rooftop/4/hallway.webp'); }, ids: ['h20246', 'o1522', 'd101522', 'e9300'] },
   ham: { get source() { return require('../assets/word-art/rooftop/4/ham.webp'); }, ids: ['h9507', 'o1090', 'd309507'] },
   hamburger: { get source() { return require('../assets/word-art/rooftop/4/hamburger.webp'); }, ids: ['h20187', 'o1091', 'd101091'] },
   'hamlet-rural-settlement': { get source() { return require('../assets/word-art/rooftop/4/hamlet-rural-settlement.webp'); }, ids: ['o5298', 'd105298'] },
