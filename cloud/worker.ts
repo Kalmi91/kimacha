@@ -291,7 +291,7 @@ export class KimachaUsers extends DurableObject<Env> {
     const user = sql.exec<UserRow>('SELECT * FROM users WHERE name_key = ?', key).toArray()[0];
 
     if (!user) {
-      // A PIN too short for a new account is an old one: whoever typed it mistyped the name, and must not get an empty new account.
+      // A PIN too long for a new account is one of the 6 to 8 digit ones (validate.ts): whoever typed it mistyped the name, and must not get an empty new account.
       if (!isValidNewPin(input.pin)) return json({ error: 'no_account' }, 404);
       if (this.boardOwnerOf(key)?.startsWith('d:')) return json({ error: 'name_taken' }, 409); // a device of the app already plays under this name
       const day = new Date(now).toISOString().slice(0, 10);

@@ -35,11 +35,11 @@ describe('isValidPin', () => {
 });
 
 describe('isValidNewPin', () => {
-  it.each(['123456', '1234567', '12345678'])('accepts %s', (pin) => {
+  it.each(['0000', '1234'])('accepts %s', (pin) => {
     expect(isValidNewPin(pin)).toBe(true);
   });
 
-  it.each(['1234', '12345', '123456789', 'abcdef'])('rejects "%s"', (pin) => {
+  it.each(['', '123', '12345', '123456', '12345678', 'abcd'])('rejects "%s"', (pin) => {
     expect(isValidNewPin(pin)).toBe(false);
   });
 });

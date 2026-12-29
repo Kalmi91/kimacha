@@ -61,65 +61,72 @@ async function startCloud(guess: (report: unknown) => Promise<unknown> = async (
   };
 }
 
-// An account from before the 6-digit rule: the PIN hash is swapped for the one of 1234.
-async function oldAccount(cloud: Awaited<ReturnType<typeof startCloud>>) {
+// An account from the hours when a new PIN had 6 to 8 digits: the PIN hash is swapped for the one of `pin`.
+async function longPinAccount(cloud: Awaited<ReturnType<typeof startCloud>>, pin = '123456') {
   const { createHash } = require('crypto');
-  const token = (await cloud.login('Ana', '123456')).body.token as string;
+  const token = (await cloud.login('Ana', '1234')).body.token as string;
   const { salt } = cloud.rows('SELECT salt FROM users')[0];
-  cloud.run('UPDATE users SET pin_hash = ?', createHash('sha256').update(salt + '1234').digest('hex'));
+  cloud.run('UPDATE users SET pin_hash = ?', createHash('sha256').update(salt + pin).digest('hex'));
   return token;
 }
 
-describe('a new account needs a longer PIN', () => {
-  it('answers no_account for an unknown name with an old, short PIN, and creates nothing', async () => {
+describe('a new account has a 4-digit PIN', () => {
+  it('is made with 4 digits', async () => {
     const cloud = await startCloud();
-    expect(await cloud.login('Ana', '1234')).toEqual({ status: 404, body: { error: 'no_account' } });
+    expect((await cloud.login('Ana', '1234')).body.created).toBe(true);
+    expect((await cloud.login('Ana', '1234')).body.created).toBe(false);
+  });
+
+  it('answers no_account for an unknown name with a 6-digit PIN, and creates nothing', async () => {
+    const cloud = await startCloud();
+    expect(await cloud.login('Ana', '123456')).toEqual({ status: 404, body: { error: 'no_account' } });
     expect(cloud.rows('SELECT * FROM users')).toEqual([]);
   });
 
-  it('still lets an old account in with its 4 digits', async () => {
+  it.each(['123456', '1234567', '12345678'])('still lets an account in with its longer PIN %s', async (pin) => {
     const cloud = await startCloud();
-    await oldAccount(cloud);
-    expect((await cloud.login('Ana', '1234')).status).toBe(200);
+    await longPinAccount(cloud, pin);
+    expect((await cloud.login('Ana', pin)).status).toBe(200);
+    expect((await cloud.login('Ana', '1234')).body).toEqual({ error: 'bad_pin' });
   });
 });
 
 describe('POST /api/pin', () => {
   it('changes the PIN, keeps this device signed in and signs out the others of this account only', async () => {
     const cloud = await startCloud();
-    const mine = await oldAccount(cloud);
-    const other = (await cloud.login('Ana', '1234')).body.token as string;
-    const bela = (await cloud.login('Bela', '123456')).body.token as string;
-    expect(await cloud.changePin(mine, '1234', '654321')).toEqual({ status: 200, body: {} });
+    const mine = await longPinAccount(cloud);
+    const other = (await cloud.login('Ana', '123456')).body.token as string;
+    const bela = (await cloud.login('Bela', '1234')).body.token as string;
+    expect(await cloud.changePin(mine, '123456', '4321')).toEqual({ status: 200, body: {} });
     expect((await cloud.call('GET', '/api/progress', { token: mine })).status).toBe(200);
     expect((await cloud.call('GET', '/api/progress', { token: other })).status).toBe(401);
     expect((await cloud.call('GET', '/api/progress', { token: bela })).status).toBe(200);
-    expect((await cloud.login('Ana', '1234')).body).toEqual({ error: 'bad_pin' });
-    expect((await cloud.login('Ana', '654321')).status).toBe(200);
+    expect((await cloud.login('Ana', '123456')).body).toEqual({ error: 'bad_pin' });
+    expect((await cloud.login('Ana', '4321')).status).toBe(200);
   });
 
-  it('refuses a missing token, a short new PIN and a wrong current PIN', async () => {
+  it('refuses a missing token, a new PIN of 3 or 6 digits and a wrong current PIN', async () => {
     const cloud = await startCloud();
-    const token = (await cloud.login('Ana', '123456')).body.token as string;
-    expect((await cloud.changePin(undefined, '123456', '654321')).body).toEqual({ error: 'bad_token' });
-    expect((await cloud.changePin(token, '123456', '6543')).body).toEqual({ error: 'bad_input' });
-    expect((await cloud.changePin(token, '000000', '654321')).body).toEqual({ error: 'bad_pin' });
-    expect((await cloud.login('Ana', '123456')).status).toBe(200);
+    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    expect((await cloud.changePin(undefined, '1234', '4321')).body).toEqual({ error: 'bad_token' });
+    for (const bad of ['654', '654321']) expect((await cloud.changePin(token, '1234', bad)).body).toEqual({ error: 'bad_input' });
+    expect((await cloud.changePin(token, '0000', '4321')).body).toEqual({ error: 'bad_pin' });
+    expect((await cloud.login('Ana', '1234')).status).toBe(200);
   });
 
   it('locks a signed-in device that guesses the current PIN', async () => {
     const cloud = await startCloud();
-    const token = (await cloud.login('Ana', '123456')).body.token as string;
-    for (let i = 0; i < 10; i++) expect((await cloud.changePin(token, '000000', '654321')).status).toBe(401);
-    expect((await cloud.changePin(token, '123456', '654321')).status).toBe(429);
+    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    for (let i = 0; i < 10; i++) expect((await cloud.changePin(token, '0000', '4321')).status).toBe(401);
+    expect((await cloud.changePin(token, '1234', '4321')).status).toBe(429);
   });
 });
 
 describe('the board never shows an account name', () => {
   it('shows the forum nick, else a number', async () => {
     const cloud = await startCloud();
-    const ana = (await cloud.login('Ana', '123456')).body.token as string;
-    const bela = (await cloud.login('Bela', '123456')).body.token as string;
+    const ana = (await cloud.login('Ana', '1234')).body.token as string;
+    const bela = (await cloud.login('Bela', '1234')).body.token as string;
     await cloud.call('POST', '/api/forum/nick', { token: bela, body: { nick: 'Macska' } });
     for (const token of [ana, bela]) await cloud.call('PUT', '/api/board/xp', { token, body: { days: [['2026-11-03', 100]] } });
     const { body } = await cloud.call('GET', '/api/board', { token: ana });
@@ -133,29 +140,29 @@ describe('someone guessing PINs', () => {
     const guess = jest.fn().mockRejectedValue(new Error('monitor down')); // which must not reach the sign-in
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
     const cloud = await startCloud(guess);
-    const mine = (await cloud.login('User 0', '123456')).body.token as string;
-    for (let i = 1; i < 8; i++) await cloud.login('User ' + i, '123456');
+    const mine = (await cloud.login('User 0', '1234')).body.token as string;
+    for (let i = 1; i < 8; i++) await cloud.login('User ' + i, '1234');
     const from = { ip: '6.6.6.6' };
-    for (let i = 0; i < 9; i++) expect((await cloud.login('User ' + (i % 8), '000000', from)).status).toBe(401);
+    for (let i = 0; i < 9; i++) expect((await cloud.login('User ' + (i % 8), '0000', from)).status).toBe(401);
     expect(guess).not.toHaveBeenCalled();
     for (const minutes of [3, 6, 12, 24, 48, 96, 192, 384, 768, 1440]) {
-      expect((await cloud.login('User 1', '000000', from)).status).toBe(401);
+      expect((await cloud.login('User 1', '0000', from)).status).toBe(401);
       expect(guess).toHaveBeenLastCalledWith(expect.objectContaining({ app: 'Kimacha', kind: 'address', minutes, from: '6.6.6.6' }));
-      expect(await cloud.login('User 7', '123456', from)).toEqual({ status: 429, body: { error: 'locked', retryAfterSec: minutes * 60 } });
-      expect((await cloud.login('User 0', '123456', { ...from, token: mine })).status).toBe(200); // already signed in
-      expect((await cloud.login('User 7', '123456')).status).toBe(200); // another address
+      expect(await cloud.login('User 7', '1234', from)).toEqual({ status: 429, body: { error: 'locked', retryAfterSec: minutes * 60 } });
+      expect((await cloud.login('User 0', '1234', { ...from, token: mine })).status).toBe(200); // already signed in
+      expect((await cloud.login('User 7', '1234')).status).toBe(200); // another address
       clock += minutes * 60_000;
     }
     expect(guess).toHaveBeenCalledTimes(10);
-    for (let i = 0; i < 9; i++) expect((await cloud.login('User 1', '000000', from)).status).toBe(401); // a day later all is forgotten
-    expect((await cloud.login('User 7', '123456', from)).status).toBe(200);
+    for (let i = 0; i < 9; i++) expect((await cloud.login('User 1', '0000', from)).status).toBe(401); // a day later all is forgotten
+    expect((await cloud.login('User 7', '1234', from)).status).toBe(200);
   });
 
   it('from many addresses at one account is reported, without the name', async () => {
     const guess = jest.fn().mockResolvedValue(true);
     const cloud = await startCloud(guess);
-    await cloud.login('Ana', '123456');
-    for (let i = 0; i < 50; i++) await cloud.login('Ana', '000000', { ip: '7.7.7.' + i });
+    await cloud.login('Ana', '1234');
+    for (let i = 0; i < 50; i++) await cloud.login('Ana', '0000', { ip: '7.7.7.' + i });
     expect(guess.mock.calls).toEqual([[{ app: 'Kimacha', kind: 'account', fails: 50 }]]);
   });
 });
@@ -163,21 +170,21 @@ describe('someone guessing PINs', () => {
 describe('limits for one sender', () => {
   it('takes NEW_ACCOUNTS_PER_DAY accounts from one address (an IPv6 /64 is one), and again the next day', async () => {
     const cloud = await startCloud();
-    for (let i = 0; i < NEW_ACCOUNTS_PER_DAY; i++) expect((await cloud.login('User ' + i, '123456', { ip: '2001:db8:1:2::' + i })).status).toBe(200);
-    const full = await cloud.login('One more', '123456', { ip: '2001:db8:1:2::ffff' });
+    for (let i = 0; i < NEW_ACCOUNTS_PER_DAY; i++) expect((await cloud.login('User ' + i, '1234', { ip: '2001:db8:1:2::' + i })).status).toBe(200);
+    const full = await cloud.login('One more', '1234', { ip: '2001:db8:1:2::ffff' });
     expect(full.status).toBe(429);
     expect(full.body.error).toBe('signup_limit');
-    expect((await cloud.login('User 1', '123456', { ip: '2001:db8:1:2::ffff' })).status).toBe(200); // signing in is not limited
-    expect((await cloud.login('Elsewhere', '123456', { ip: '10.0.0.9' })).status).toBe(200);
+    expect((await cloud.login('User 1', '1234', { ip: '2001:db8:1:2::ffff' })).status).toBe(200); // signing in is not limited
+    expect((await cloud.login('Elsewhere', '1234', { ip: '10.0.0.9' })).status).toBe(200);
     clock += 86_400_000;
-    expect((await cloud.login('One more', '123456', { ip: '2001:db8:1:2::ffff' })).status).toBe(200);
+    expect((await cloud.login('One more', '1234', { ip: '2001:db8:1:2::ffff' })).status).toBe(200);
   });
 
   it('counts the wrong PINs of one IPv6 line together', async () => {
     const cloud = await startCloud();
-    await cloud.login('Ana', '123456');
-    for (let i = 0; i < 10; i++) await cloud.login('Ana', '000000', { ip: '2001:db8:1:2::' + i });
-    expect((await cloud.login('Ana', '000000', { ip: '2001:db8:1:2::99' })).status).toBe(429);
+    await cloud.login('Ana', '1234');
+    for (let i = 0; i < 10; i++) await cloud.login('Ana', '0000', { ip: '2001:db8:1:2::' + i });
+    expect((await cloud.login('Ana', '0000', { ip: '2001:db8:1:2::99' })).status).toBe(429);
   });
 
   it.each([
@@ -189,7 +196,7 @@ describe('limits for one sender', () => {
     ['PUT', '/api/progress', PROGRESS_BODY_MAX_BYTES],
   ])('stops reading %s %s past its limit, without a Content-Length', async (method, path, max) => {
     const cloud = await startCloud();
-    const token = (await cloud.login('Ana', '123456')).body.token as string;
+    const token = (await cloud.login('Ana', '1234')).body.token as string;
     const chunk = new Uint8Array(64 * 1024).fill(32);
     let sent = 0;
     const endless = new ReadableStream({
@@ -204,7 +211,7 @@ describe('limits for one sender', () => {
 
   it('still takes the largest save, with every character escaped', async () => {
     const cloud = await startCloud();
-    const token = (await cloud.login('Ana', '123456')).body.token as string;
+    const token = (await cloud.login('Ana', '1234')).body.token as string;
     expect((await cloud.call('PUT', '/api/progress', { token, body: { payload: '"'.repeat(1_000_000) } })).status).toBe(200);
   });
 });
