@@ -505,6 +505,14 @@ def collect_sentences():
         add_own("sentence-chunks", "en", en.split(" / ")[0])
         add_own("sentence-chunks", "es", es.split(" / ")[0])
 
+    # the German and the English ones: one text in four languages (Hungarian has its own voice); ' /+ ' starts more answers
+    shared = read_json(DATA / "sentences" / "modes-de-en.json") or {"grow": [], "talks": []}
+    words = read_json(DATA / "sentences" / "modes-de-en-words.json") or {"grow": []}
+    for row in [r for g in shared["grow"] + words["grow"] for r in g["rows"]] + [r for talk in shared["talks"] for turn in talk["turns"] for r in turn]:
+        for lang, text in zip(("de", "en", "hu", "es"), row):
+            if lang in LANGS:
+                add_own("sentence-chunks", lang, text.split(" / ")[0].split(" /+ ")[0])
+
     # rule 3: the situation game (es)
     for sit in read_json(DATA / "practice" / "situations.json") or []:
         for text in [l.get("es") for l in sit.get("lines", [])] + [p.get("example") for p in sit.get("patterns", [])] + [w.get("es") for w in sit.get("words", [])]:

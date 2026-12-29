@@ -4,7 +4,8 @@
 // in the Words tab, may be in it.
 
 import { isKnownWord, sentenceTokens } from '@/lib/knownSentence';
-import { acceptedAnswers, canonicalEnglish, type AnswerSide } from '@/lib/sentenceAnswers';
+import { acceptedAnswers, type AnswerSide } from '@/lib/sentenceAnswers';
+import { canonicalEnglish } from '@/lib/sentenceEnglish';
 import { wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import { ALL_PAIRS } from '@/lib/sentenceTalk';
 
@@ -12,13 +13,14 @@ import { ALL_PAIRS } from '@/lib/sentenceTalk';
 const SMALL = new Set(
   ('el la los las un una unos unas de del a al en con y o no mi tu su me te se lo le yo tú él ella es ' +
     'the an i you he she it we they is are am do does not to of in on at my your his her and ' +
-    'az egy és nem is van én ő ez').split(' '),
+    'az egy és nem is van én ő ez ' +
+    'der die das den dem ein eine einen ich du er sie es wir ihr und ist sind bin bist nicht mein dein sein mir dir zu').split(' '),
 );
 /** A sentence of 2 words may be answered with one of 3; else a similar one is not longer (unless nothing else has the word). */
 const SHORT = 3;
 
 // Every sentence is looked through after each mistake: its words are cut up once.
-const cut: Record<AnswerSide, Map<string, string[]>> = { en: new Map(), es: new Map(), hu: new Map() };
+const cut: Record<AnswerSide, Map<string, string[]>> = { en: new Map(), es: new Map(), hu: new Map(), de: new Map() };
 function wordsOf(text: string, side: AnswerSide): string[] {
   let words = cut[side].get(text);
   if (!words) {

@@ -197,6 +197,13 @@ def collect():
     for row in rows:
         for lang, text in zip(("hu", "en", "es"), row):
             put(u, lang, text.split(" / ")[0].replace(" ~ ", " "), "sentence")
+    # and in German and English, from each of the other languages: one text in four languages; ' /+ ' starts more answers
+    u = unit("modes/de-en", "sentence-modes-de-en")
+    shared = rj(DATA / "sentences" / "modes-de-en.json") or {"grow": [], "talks": []}
+    words = rj(DATA / "sentences" / "modes-de-en-words.json") or {"grow": []}
+    for row in [r for g in shared["grow"] + words["grow"] for r in g["rows"]] + [r for talk in shared["talks"] for turn in talk["turns"] for r in turn]:
+        for lang, text in zip(("de", "en", "hu", "es"), row):
+            put(u, lang, text.split(" / ")[0].split(" /+ ")[0], "sentence")
     # ---- reading stories ----
     for fname, lang in (("stories.json", "es"), ("stories-en.json", "en"), ("stories-hu.json", "hu"), ("stories-de.json", "de")):
         for story in rj(DATA / "practice" / fname) or []:

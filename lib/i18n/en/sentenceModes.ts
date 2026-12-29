@@ -1,4 +1,4 @@
-// The two modes of the Sentences tab at A1 and A2 of Spanish and Hungarian (components/sentences/SentenceModes.tsx).
+// The two modes of the Sentences tab (components/sentences/SentenceModes.tsx).
 export default {
   sentenceModes: {
     grow: 'Growing sentence',
@@ -7,9 +7,12 @@ export default {
     writeEs: 'Write it in Spanish',
     writeEn: 'Write it in English',
     writeHu: 'Write it in Hungarian',
+    writeDe: 'Write it in German',
     partnerSays: (name: string) => `What does ${name} say?`,
     answerEs: 'Answer in Spanish',
     answerHu: 'Answer in Hungarian',
+    answerDe: 'Answer in German',
+    answerEn: 'Answer in English',
     wordOf: (n: number, total: number) => `Word ${n} of ${total}`,
     words: (n: number) => (n === 1 ? '1 word' : `${n} words`),
     soon: 'Coming up next',

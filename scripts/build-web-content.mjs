@@ -7,6 +7,7 @@
  * Hidden legacy entries (data/legacy-packs/<pack>/<id>.json) are added for ids a merge removed, so an older open tab still finds them.
  * The topic id is the lesson's `topic` field (file name if it has none); a sidecar takes the id of the lesson with the same file name.
  * Rewrite tasks that an older open tab would crash on go into `itemsNew` (scripts/lib/late-items.mjs).
+ * content/sentences-de-en.json holds the sentences of data/sentences/modesDeEn.ts, for its web twin.
  * It also writes the looks' word pictures: <dist>/word-art-packs/ and content/word-art.json (scripts/lib/word-art-packs.mjs).
  * More than 20,000 files in <dist> fail the build too: Cloudflare takes no more in one version.
  * A pack over 24 MiB fails the build (Cloudflare Workers assets stop at 25 MiB per file).
@@ -57,6 +58,10 @@ for (const { name, dir } of packs) {
   writeFileSync(join(outDir, `${name}.json`), text);
   console.log(`wrote content/${name}.json (${Object.keys(pack).length} entries, ${(bytes / 1048576).toFixed(2)} MiB)`);
 }
+
+const sentences = (file) => JSON.parse(readFileSync(join(root, 'data', 'sentences', file), 'utf8'));
+const modes = sentences('modes-de-en.json');
+writeFileSync(join(outDir, 'sentences-de-en.json'), JSON.stringify({ grow: [...modes.grow, ...sentences('modes-de-en-words.json').grow], talks: modes.talks }));
 
 for (const [look, count] of Object.entries(writeWordArtPacks(root, dirname(outDir)))) console.log(`packed ${count} word pictures of ${look}`);
 const files = readdirSync(dirname(outDir), { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).length;

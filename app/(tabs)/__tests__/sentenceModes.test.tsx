@@ -28,6 +28,7 @@ import { currentGrowPair, wordCount, type GrowRound, type SentencePair } from '@
 import { loadSentenceLevel, saveSentenceLevel } from '@/lib/sentenceLevel';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { currentLine, findTalk, type TalkRound } from '@/lib/sentenceTalk';
+import { sentenceSetFor } from '@/lib/sentenceSet';
 import { sm2NewCard } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
 import { makeFlush } from '@/test-utils/flush';
@@ -186,6 +187,38 @@ describe('Hungarian from Spanish', () => {
     await flush();
     expect(r.queryByTestId('sentence-mode-empty')).toBeNull();
     expect(r.getByTestId('grow-word')).toBeTruthy();
+  });
+});
+
+describe.each([
+  ['hu', 'de', 'hu→de', 'Write it in German', 'Lena', 'Answer in German'],
+  ['de', 'en', 'de→en', 'Write it in English', 'Emma', 'Answer in English'],
+] as const)('from %s to %s', (source, target, pair, write, partner, reply) => {
+  beforeEach(async () => {
+    await getDb().resetPcicCards();
+    await getDb().setOnboarding(source, target);
+    await getDb().setPcicLevel('A1');
+    await saveSentenceLevel(getDb(), pair, 'A1');
+    for (const key of KEYS) await saveResumeValue(getDb(), key.replace('en→es', pair), null);
+  });
+
+  it('plays a round with no word learned yet, then a talk', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    for (let i = 0; i < 20 && !r.queryByTestId('sentence-mode-done'); i++) {
+      const now = (await loadResumeValue(getDb(), `sentences-grow:${pair}:A1`)) as GrowRound;
+      if (now.dir === 'en-es') expect(r.getByTestId('sentence-mode-task').props.children).toBe(write);
+      await answer(r, rightText(currentGrowPair(now)!, now.dir));
+      await goOn(r);
+    }
+    expect(r.getByTestId('sentence-mode-done')).toBeTruthy();
+    fireEvent.press(r.getByTestId('sentence-mode-talk'));
+    await flush();
+    expect(r.getByTestId('sentence-mode-task').props.children).toBe(`What does ${partner} say?`);
+    const now = (await loadResumeValue(getDb(), `sentences-talk:${pair}:A1`)) as TalkRound;
+    await answer(r, currentLine(now, findTalk(now.talkId, sentenceSetFor(target, source)!.talks)!)!.pair[1].split(' / ')[0]);
+    await goOn(r);
+    expect(r.getByTestId('sentence-mode-task').props.children).toBe(reply);
   });
 });
 
