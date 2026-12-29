@@ -37,6 +37,7 @@ export default {
     ],
   },
   stats: {
+    streakNote: (n: number) => `Day ${n} in a row!`,
     today: 'Today',
     thisWeek: 'This week',
     allTime: 'All-time total',

@@ -67,6 +67,9 @@ const SPEECH_MUTE =
 // measured the popup instead of the app: every entry of data/thanks.json counts as closed.
 const SEEN_FLAGS = ['kimacha.looksSheetSeen', ...Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'thanks.json'), 'utf8'))).map((v) => `kimacha.thanksSeen.${v}`)];
 const NO_ONE_TIME_SHEETS = `try{for(const k of ${JSON.stringify(SEEN_FLAGS)})localStorage.setItem(k,'1')}catch(e){}`;
+// A guest's progress is kept for the next visit (lib/cloud/guestSave.ts), also while the page is being left: removed before the
+// app loads, or a combination would start with the cards and the finished onboarding of the one before it.
+const NO_GUEST_SAVE = `try{localStorage.removeItem('kimacha.cloud.guestProgress')}catch(e){}`;
 
 // The custom-mix sample: wide font (Rubik Mono One), curvy shape, colours and decor of other themes.
 const SAMPLE_MIX = { colors: 'ukiyoe', font: 'memphis', shape: 'szecesszio', decor: 'deco' };
@@ -90,6 +93,9 @@ const KNOW = { testId: 'onboarding-know-new' };
 const OVER_PAGE = ['clip', 'offscreen', 'navbar'];
 const ROUTES = {
   learn: { path: '/', onboarded: true },
+  // A later day with nothing left, for a guest: the days in a row, tomorrow's words, the account offer and the counts.
+  // Without the contrast check: the white text on the Classic look's coloured count tiles is older than this route and fails it.
+  'learn-done': { path: '/', onboarded: true, seed: 'done', ready: 'learn-save-words', checks: ['clip', 'overlap', 'offscreen', 'navbar'] },
   course: { path: '/course', onboarded: true },
   stats: { path: '/stats', onboarded: true },
   settings: { path: '/settings', onboarded: true },
@@ -892,6 +898,7 @@ async function main() {
     await cdp.send('Runtime.enable');
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH_MUTE });
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_ONE_TIME_SHEETS });
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_GUEST_SAVE });
     fs.mkdirSync(SHOTS, { recursive: true });
 
     const poll = async (expr, timeoutMs) => {

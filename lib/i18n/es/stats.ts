@@ -46,6 +46,7 @@ const es: typeof en = {
     ],
   },
   stats: {
+    streakNote: (n: number) => `¡${n} días seguidos!`,
     today: 'Hoy',
     thisWeek: 'Esta semana',
     allTime: 'Total histórico',

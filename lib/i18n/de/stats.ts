@@ -41,6 +41,7 @@ const de: typeof en = {
     ],
   },
   stats: {
+    streakNote: (n: number) => `Tag ${n} in Folge!`,
     today: 'Heute',
     thisWeek: 'Diese Woche',
     allTime: 'Gesamt',
