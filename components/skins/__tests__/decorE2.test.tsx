@@ -115,6 +115,20 @@ describe('decor of the 9 E2 themes', () => {
     view.unmount();
   });
 
+  it('plakat at night: a dimmed cream circle, a deeper red band the text stays readable on', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('plakat');
+    const c = SKINS.plakat.colors.dark!;
+    const band = flat(view.getByTestId('decor-plakat-stripe').props.style).backgroundColor as string;
+    expect(band).toBe(c.extra!.stripe);
+    for (const text of [c.ink, c.mu]) expect(contrastRatio(text, band)).toBeGreaterThanOrEqual(4.5);
+    // The disc is the cream ink, dimmed until the muted text reads on it.
+    const disc = flat(view.getByTestId('decor-plakat-disc').props.style).backgroundColor as string;
+    expect(disc).not.toBe(c.bg);
+    expect(contrastRatio(c.mu, disc)).toBeGreaterThanOrEqual(4.5);
+    view.unmount();
+  });
+
   it('plakat: no hammer-and-sickle and red star', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'plakat.tsx'), 'utf8');
     expect(src).not.toMatch(/☭|⚒|🔨|⭐|★|☆|✯|🌟|🚩/);
@@ -130,9 +144,19 @@ describe('decor of the 9 E2 themes', () => {
     expect(flat(view.getByTestId('decor-bauhaus-sun').props.style)).toMatchObject({ backgroundColor: c.c, borderRadius: 32 });
     expect(flat(view.getByTestId('decor-bauhaus-bar').props.style)).toMatchObject({ backgroundColor: c.b, left: 0, width: 10 });
     view.unmount();
+
+    // at night the three shapes keep their hue in the night set
+    scheme.mockReturnValue('dark');
+    const dark = await mountSkin('bauhaus');
+    const d = SKINS.bauhaus.colors.dark!;
+    expect(flat(dark.getByTestId('decor-bauhaus-circle').props.style).backgroundColor).toBe(d.a);
+    expect(flat(dark.getByTestId('decor-bauhaus-square').props.style).backgroundColor).toBe(d.b);
+    expect(flat(dark.getByTestId('decor-bauhaus-sun').props.style).backgroundColor).toBe(d.c);
+    expect(flat(dark.getByTestId('decor-bauhaus-bar').props.style).backgroundColor).toBe(d.b);
+    dark.unmount();
   });
 
-  it('popart: at most 150 Ben-Day dots (a, 40%), speech-bubble tail at the bottom-left corner of the card', async () => {
+  it('popart: at most 150 Ben-Day dots (a, 40%), speech-bubble tail at the bottom-left corner of the card, in dark mode the night colors', async () => {
     const view = await mountSkin('popart');
     const c = light('popart');
     const dots = view.getAllByTestId('decor-popart-dot');
@@ -143,6 +167,14 @@ describe('decor of the 9 E2 themes', () => {
     expect(flat(view.getByTestId('decor-popart-tail-fill').props.style).borderTopColor).toBe(c.paper);
     expect(flat(view.getByTestId('decor-popart-tail').props.style).left).toBeLessThan(80);
     view.unmount();
+
+    scheme.mockReturnValue('dark');
+    const night = await mountSkin('popart');
+    const d = SKINS.popart.colors.dark!;
+    expect(flat(night.getAllByTestId('decor-popart-dot')[0].props.style).backgroundColor).toBe(d.a);
+    expect(flat(night.getByTestId('decor-popart-tail-edge').props.style).borderTopColor).toBe(d.ink);
+    expect(flat(night.getByTestId('decor-popart-tail-fill').props.style).borderTopColor).toBe(d.paper);
+    night.unmount();
   });
 
   it('szecesszio: 1 px b outer border with a 3 px gap (arched top), flower above the word and on both sides of the title', async () => {
@@ -182,6 +214,16 @@ describe('decor of the 9 E2 themes', () => {
     title.unmount();
   });
 
+  it('szecesszio at night: the outer border and the petals take the night gold', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('szecesszio');
+    const gold = SKINS.szecesszio.colors.dark!.b;
+    expect(gold).not.toBe(light('szecesszio').b);
+    expect(flat(view.getByTestId('decor-szecesszio-outer').props.style).borderColor).toBe(gold);
+    expect(flat(view.getAllByTestId('decor-szecesszio-bloom-petal')[0].props.style).backgroundColor).toBe(gold);
+    view.unmount();
+  });
+
   it('kalocsai: five-color flower row, plant icon in the two top corners, the secondary button has a dashed b border', async () => {
     const view = await mountSkin(
       'kalocsai',
@@ -202,6 +244,17 @@ describe('decor of the 9 E2 themes', () => {
     view.unmount();
   });
 
+  it('kalocsai in dark mode: the flower row and the flower centers use the night thread and cloth colors', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kalocsai', <BrutalBox testID="secondary" kind="button" fill="paper" />);
+    const c = SKINS.kalocsai.colors.dark!;
+    const flowers = view.getAllByTestId('decor-kalocsai-flower');
+    const petalColors = flowers.map((f) => flat(f.findAll((n) => typeof n.props.testID === 'string' && n.props.testID.endsWith('-petal'))[0].props.style).backgroundColor);
+    expect(petalColors).toEqual(Object.values(c.extra!));
+    expect(flat(view.getByTestId('secondary').props.style)).toMatchObject({ backgroundColor: c.paper, borderStyle: 'dashed', borderColor: c.b });
+    view.unmount();
+  });
+
   it('memphis: zigzag (b), yellow circle, turquoise (c) triangle in the background', async () => {
     const view = await mountSkin('memphis');
     const c = light('memphis');
@@ -210,6 +263,19 @@ describe('decor of the 9 E2 themes', () => {
     expect(bars.every((b) => flat(b.props.style).backgroundColor === c.b)).toBe(true);
     expect(flat(view.getByTestId('decor-memphis-circle').props.style).backgroundColor).toBe('#FFD23F');
     expect(flat(view.getByTestId('decor-memphis-triangle').props.style).borderBottomColor).toBe(c.c);
+    view.unmount();
+  });
+
+  it('memphis: at night the shapes take the dark colours, the text over them stays readable', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('memphis');
+    const c = SKINS.memphis.colors.dark!;
+    expect(flat(view.getAllByTestId('decor-memphis-zigzag-bar')[0].props.style).backgroundColor).toBe(c.b);
+    expect(flat(view.getByTestId('decor-memphis-circle').props.style).backgroundColor).toBe(c.extra!.circle);
+    expect(flat(view.getByTestId('decor-memphis-triangle').props.style).borderBottomColor).toBe(c.extra!.triangle);
+    for (const shape of [c.extra!.circle, c.extra!.triangle]) {
+      for (const text of [c.ink, c.mu]) expect(contrastRatio(text, shape)).toBeGreaterThanOrEqual(4.5);
+    }
     view.unmount();
   });
 
@@ -226,6 +292,16 @@ describe('decor of the 9 E2 themes', () => {
       borderWidth: 1,
       borderColor: c.border,
     });
+    view.unmount();
+  });
+
+  it('kodex at night: the initial stays gold with a red letter that reads on it', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('kodex');
+    const c = SKINS.kodex.colors.dark!;
+    expect(flat(view.getByTestId('skin-kodex-initial').props.style)).toMatchObject({ backgroundColor: c.b, borderColor: c.border });
+    expect(contrastRatio(flat(view.getByText('C').props.style).color as string, c.b!)).toBeGreaterThanOrEqual(4.5);
+    expect(flat(view.getByTestId('decor-kodex-inner').props.style)).toMatchObject({ borderColor: c.border });
     view.unmount();
   });
 
