@@ -47,6 +47,7 @@ const de: typeof en = {
     webNoEngine: 'Dieser Browser kann nicht vorlesen.',
   },
   onboarding: {
+    speakTitle: 'Welche Sprache sprichst du?',
     learnTitle: 'Welche Sprache möchtest du lernen?',
     knowTitle: 'Wie viel kannst du schon?',
     knowNew: 'Ich fange bei null an',

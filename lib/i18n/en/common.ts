@@ -46,6 +46,8 @@ export default {
     webNoEngine: 'This browser cannot read aloud.',
   },
   onboarding: {
+    // English is also the fallback when the reader's language is not known yet, so this one speaks Spanish too.
+    speakTitle: 'Which language do you speak? / ¿Qué idioma hablas?',
     learnTitle: 'Which language do you want to learn?',
     knowTitle: 'How much do you know already?',
     knowNew: "I'm new to it",

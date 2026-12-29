@@ -14,6 +14,7 @@ jest.mock('expo-router', () => ({
 
 import { act, fireEvent, render } from '@testing-library/react-native';
 
+import { setLanguage } from '@/lib/i18n';
 import { setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
 import { getDb } from '@/lib/database';
 import { loadBand } from '@/lib/pcicBands';
@@ -32,6 +33,13 @@ describe('OnboardingScreen: language and level step', () => {
     expect(getByText('Español')).toBeTruthy();
     expect(getByText('Magyar')).toBeTruthy();
     expect(getByText('Deutsch')).toBeTruthy();
+  });
+
+  it('the title is in the language the web start screens already use', () => {
+    setLanguage('hu');
+    const { getByText } = render(<OnboardingScreen />);
+    expect(getByText('Milyen nyelven beszélsz?')).toBeTruthy();
+    setLanguage('en');
   });
 
   it('after the "I speak" step comes "I learn", with the targets the supported pairs allow for that source', () => {
