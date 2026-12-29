@@ -4,12 +4,12 @@
 // `main`); the app does not import it. The owner's /admin page and /api/admin/stats (user list, no PIN or progress content)
 // are guarded by the ADMIN_KEY secret.
 import { DurableObject } from 'cloudflare:workers';
-import { nameKey } from '../lib/cloud/validate';
+import { isValidNewPin, nameKey } from '../lib/cloud/validate';
 import { ADMIN_PAGE } from './admin';
 import { handleBooks } from './books';
 import * as forum from './forum';
 import { handleMove } from './move';
-import { BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, adminAuthorized, afterBadPin, afterBadPinForName, bearerToken, boardToday, clientIp, displayName, lockRemainingSec, mergeBoardMinutes, mergeBoardSections, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseBoardSections, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, rankBoard, safeEqual, secondsToNextUtcDay, toAdminPlayers, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
+import { FORGET_SEC, MAX_NAME_FAILS, BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, NEWS_LIST_MAX, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, FUNNEL_SRC_OVERFLOW, FORUM_REQUEST_MAX_BYTES, NEW_ACCOUNTS_PER_DAY, PROGRESS_BODY_MAX_BYTES, SMALL_BODY_MAX_BYTES, adminAuthorized, afterBadPinForName, banSec, bearerToken, boardToday, clientIp, displayName, forumAddress, lockRemainingSec, mergeBoardMinutes, mergeBoardSections, parseBaseRev, parseBoardDays, parseBoardMetric, parseBoardMinutes, parseBoardName, parseBoardSections, parseFunnelEvent, parseLogin, parseNewsId, parseNewsTexts, parsePayload, parsePinChange, rankBoard, safeEqual, secondsToNextUtcDay, toAdminPlayers, toAdminStats, toFunnelStats, toHex, weekStartOf } from './logic';
 import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
@@ -26,10 +26,15 @@ interface Env {
   ADMIN_KEY?: string;
   // where a new crash is announced (the feedback sheet's script). A secret, so that a local `wrangler dev` never writes there.
   CRASH_NOTIFY_URL?: string;
+  // the owner's monitor (the felho-or Worker, entrypoint Jelzo): mails them when someone is guessing PINs. Missing in a local run.
+  GUARD?: { guess(report: GuessReport): Promise<unknown> };
   // the move of the web app to a new address (move.ts): on only when both are set and differ
   APP_ORIGIN?: string;
   OLD_ORIGIN?: string;
 }
+
+// `address`: one address tried too often; `account`: one account from many addresses. No name and no address of the account in it.
+type GuessReport = { app: 'Kimacha'; kind: 'address' | 'account'; fails: number; minutes?: number; from?: string };
 
 type UserRow = {
   display_name: string;
@@ -60,15 +65,7 @@ async function sha256Hex(text: string): Promise<string> {
   return toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))));
 }
 
-async function readJson(req: Request): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    return null; // a body that is not JSON is handled like a wrong one: bad_input
-  }
-}
-
-// readJson with a size limit: null when the body is larger. Content-Length may be missing or wrong, so the bytes are counted
+// The body as JSON (null inside when it is not JSON: handled like a wrong one, bad_input), or null when it is larger than `max`. Content-Length may be missing or wrong, so the bytes are counted
 // while they come in, and the reading stops at the limit.
 async function readCappedJson(req: Request, max: number): Promise<{ body: unknown } | null> {
   if (Number(req.headers.get('Content-Length')) > max) return null;
@@ -96,6 +93,15 @@ async function readCappedJson(req: Request, max: number): Promise<{ body: unknow
   }
 }
 
+class BodyTooLarge extends Error {}
+
+// readCappedJson for the routes that answer 413 too_large (KimachaUsers.fetch turns the error into it).
+async function readJson(req: Request, max = SMALL_BODY_MAX_BYTES): Promise<unknown> {
+  const read = await readCappedJson(req, max);
+  if (!read) throw new BodyTooLarge();
+  return read.body;
+}
+
 export class KimachaUsers extends DurableObject<Env> {
   // Logins run one after the other: the lock counter is read, the PIN hashed (an await), the counter written. Run in
   // parallel, a burst of guesses would all read the same count and never trip the lock.
@@ -112,11 +118,10 @@ export class KimachaUsers extends DurableObject<Env> {
         payload TEXT, updated_at TEXT, fail_count INTEGER NOT NULL DEFAULT 0, locked_until INTEGER)`,
     );
     sql.exec('CREATE TABLE IF NOT EXISTS tokens (token TEXT PRIMARY KEY, name_key TEXT NOT NULL, created_at INTEGER NOT NULL)');
-    // The lock of one name from one address: users.fail_count / locked_until count the name over all addresses (MAX_NAME_FAILS).
-    sql.exec(
-      `CREATE TABLE IF NOT EXISTS login_fails (
-        name_key TEXT NOT NULL, ip TEXT NOT NULL, fail_count INTEGER NOT NULL DEFAULT 0, locked_until INTEGER, PRIMARY KEY (name_key, ip))`,
-    );
+    // The wrong PINs of one address, over all names (banSec), `last_at` epoch ms; users.fail_count / locked_until count one name over all
+    // addresses (MAX_NAME_FAILS). login_fails was the counter before it, per name and address.
+    sql.exec('CREATE TABLE IF NOT EXISTS address_fails (ip TEXT PRIMARY KEY, count INTEGER NOT NULL, last_at INTEGER NOT NULL)');
+    sql.exec('DROP TABLE IF EXISTS login_fails');
     // Migration: an older users table gets the columns below here, once each; its rows and payloads are untouched.
     // `rev` counts the saves of an account (PUT /api/progress is conditional on it), rows start at 0.
     // `fail_since` (epoch ms) is when the current window of the name-wide wrong-PIN count began (afterBadPinForName), NULL = none.
@@ -136,6 +141,8 @@ export class KimachaUsers extends DurableObject<Env> {
     // `daily_sections`: the learning minutes per day and part of the app, a JSON array of [date, { section: minutes }]; only /admin reads it.
     if (!boardColumns.has('daily_sections')) sql.exec("ALTER TABLE board ADD COLUMN daily_sections TEXT NOT NULL DEFAULT '[]'");
     sql.exec('CREATE TABLE IF NOT EXISTS board_joins (ip TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, day))');
+    // The accounts one address made per UTC day (NEW_ACCOUNTS_PER_DAY); past days are deleted with the next new account.
+    sql.exec('CREATE TABLE IF NOT EXISTS signups (ip TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, day))');
     // An account that left the board (DELETE /api/board/me) stays off it: its next automatic push would otherwise put it back.
     sql.exec('CREATE TABLE IF NOT EXISTS board_optout (name_key TEXT PRIMARY KEY)');
     // Anonymous daily totals per shared-link label; no identifier, no address.
@@ -154,14 +161,31 @@ export class KimachaUsers extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     const { pathname } = new URL(req.url);
     try {
-      if (pathname === '/api/login') return req.method === 'POST' ? await this.serial(async () => this.login(await readJson(req), req)) : this.wrongMethod();
+      // the body is read before the queue: a slow sender must not hold up the others
+      if (pathname === '/api/login') {
+        if (req.method !== 'POST') return this.wrongMethod();
+        const body = await readJson(req);
+        return await this.serial(() => this.login(body, req));
+      }
+      if (pathname === '/api/pin') {
+        if (req.method !== 'POST') return this.wrongMethod();
+        const body = await readJson(req);
+        return await this.serial(() => this.changePin(body, req));
+      }
       if (pathname === '/api/progress') {
         if (req.method === 'GET') return this.getProgress(req);
-        if (req.method === 'PUT') return this.putProgress(req, await readJson(req));
+        if (req.method === 'PUT') {
+          if (this.authedKey(req) === null) return json({ error: 'bad_token' }, 401); // a stranger's large body is not read
+          return this.putProgress(req, await readJson(req, PROGRESS_BODY_MAX_BYTES));
+        }
         return this.wrongMethod();
       }
       if (pathname === '/api/logout') return req.method === 'POST' ? this.logout(req) : this.wrongMethod();
-      if (pathname === '/api/board/join') return req.method === 'POST' ? await this.serial(async () => this.boardJoin(await readJson(req), req)) : this.wrongMethod();
+      if (pathname === '/api/board/join') {
+        if (req.method !== 'POST') return this.wrongMethod();
+        const body = await readJson(req);
+        return await this.serial(() => this.boardJoin(body, req));
+      }
       if (pathname === '/api/board/xp') return req.method === 'PUT' ? await this.putBoardXp(req, await readJson(req)) : this.wrongMethod();
       if (pathname === '/api/board/me') return req.method === 'DELETE' ? await this.deleteBoardMe(req) : this.wrongMethod();
       if (pathname === '/api/board') return req.method === 'GET' ? await this.getBoard(req) : this.wrongMethod();
@@ -205,7 +229,8 @@ export class KimachaUsers extends DurableObject<Env> {
       if (pathname === '/api/admin/forum/author') return req.method === 'DELETE' ? await this.forumAdmin(req, () => forum.adminDeleteAuthor(sql, query)) : this.wrongMethod();
       if (pathname === '/api/admin/forum/post') return req.method === 'POST' ? await this.forumAdmin(req, (body) => forum.adminPost(sql, body)) : this.wrongMethod();
       return json({ error: 'not_found' }, 404);
-    } catch {
+    } catch (e) {
+      if (e instanceof BodyTooLarge) return json({ error: 'too_large' }, 413);
       return json({ error: 'server_error' }, 500);
     }
   }
@@ -252,8 +277,8 @@ export class KimachaUsers extends DurableObject<Env> {
     return token;
   }
 
-  // The lock is per name AND address: the 5th wrong PIN from one address locks that address for the name, so a stranger who
-  // knows only the name locks himself out, not the owner. All addresses together lock the whole name only at MAX_NAME_FAILS inside one window.
+  // Wrong PINs ban the address they come from, over all names (banSec), so a stranger who knows only a name shuts himself out, not the
+  // owner. All addresses together lock one name only at MAX_NAME_FAILS inside one window.
   // A device that already holds a token of this account (Authorization: Bearer) is not held back by either lock, and its
   // wrong PINs are not counted.
   private async login(body: unknown, req: Request): Promise<Response> {
@@ -262,10 +287,18 @@ export class KimachaUsers extends DurableObject<Env> {
     const sql = this.ctx.storage.sql;
     const key = nameKey(input.name);
     const now = Date.now();
+    const ip = this.address(req);
     const user = sql.exec<UserRow>('SELECT * FROM users WHERE name_key = ?', key).toArray()[0];
 
     if (!user) {
+      // A PIN too short for a new account is an old one: whoever typed it mistyped the name, and must not get an empty new account.
+      if (!isValidNewPin(input.pin)) return json({ error: 'no_account' }, 404);
       if (this.boardOwnerOf(key)?.startsWith('d:')) return json({ error: 'name_taken' }, 409); // a device of the app already plays under this name
+      const day = new Date(now).toISOString().slice(0, 10);
+      sql.exec('DELETE FROM signups WHERE day < ?', day);
+      const made = sql.exec<{ count: number }>('SELECT count FROM signups WHERE ip = ? AND day = ?', ip, day).toArray()[0]?.count ?? 0;
+      if (made >= NEW_ACCOUNTS_PER_DAY) return json({ error: 'signup_limit', retryAfterSec: secondsToNextUtcDay(now) }, 429);
+      sql.exec('INSERT INTO signups (ip, day, count) VALUES (?, ?, 1) ON CONFLICT (ip, day) DO UPDATE SET count = count + 1', ip, day);
       const salt = randomHex(16);
       const pinHash = await sha256Hex(salt + input.pin);
       const display = displayName(input.name);
@@ -273,27 +306,65 @@ export class KimachaUsers extends DurableObject<Env> {
       return json({ token: this.newToken(key, now), displayName: display, created: true, payload: null, updatedAt: null, rev: 0 });
     }
 
-    const ip = clientIp(req.headers.get('CF-Connecting-IP'));
-    const holdsToken = this.authedKey(req) === key;
-    const here = sql.exec<{ fail_count: number; locked_until: number | null }>('SELECT fail_count, locked_until FROM login_fails WHERE name_key = ? AND ip = ?', key, ip).toArray()[0];
-    if (!holdsToken) {
-      const wait = Math.max(lockRemainingSec(here?.locked_until ?? null, now), lockRemainingSec(user.locked_until, now));
+    const refused = await this.checkPin(user, key, req, input.pin, now, this.authedKey(req) === key);
+    if (refused) return refused;
+    return json({ token: this.newToken(key, now), displayName: user.display_name, created: false, payload: user.payload, updatedAt: user.updated_at, rev: user.rev });
+  }
+
+  // The PIN against the account, behind the two locks above: null when it is right (the counter of the name is then cleared), else the
+  // answer to send. `trusted`: neither held back by a lock nor counted.
+  private async checkPin(user: UserRow, key: string, req: Request, pin: string, now: number, trusted: boolean): Promise<Response | null> {
+    const sql = this.ctx.storage.sql;
+    const ip = this.address(req);
+    const row = sql.exec<{ count: number; last_at: number }>('SELECT count, last_at FROM address_fails WHERE ip = ?', ip).toArray()[0];
+    const fails = row && now - row.last_at < FORGET_SEC * 1000 ? row.count : 0;
+    if (!trusted) {
+      const wait = Math.max(fails ? lockRemainingSec(row.last_at + banSec(fails) * 1000, now) : 0, lockRemainingSec(user.locked_until, now));
       if (wait > 0) return json({ error: 'locked', retryAfterSec: wait }, 429);
     }
-
-    if (!safeEqual(await sha256Hex(user.salt + input.pin), user.pin_hash)) {
-      if (!holdsToken) {
-        const mine = afterBadPin(here?.fail_count ?? 0, now);
-        sql.exec('INSERT OR REPLACE INTO login_fails (name_key, ip, fail_count, locked_until) VALUES (?, ?, ?, ?)', key, ip, mine.failCount, mine.lockedUntil);
+    if (!safeEqual(await sha256Hex(user.salt + pin), user.pin_hash)) {
+      if (!trusted) {
         const name = afterBadPinForName(user.fail_count, user.fail_since, now);
         sql.exec('UPDATE users SET fail_count = ?, locked_until = ?, fail_since = ? WHERE name_key = ?', name.failCount, name.lockedUntil, name.failSince, key);
+        sql.exec('DELETE FROM address_fails WHERE last_at <= ?', now - FORGET_SEC * 1000);
+        sql.exec('INSERT OR REPLACE INTO address_fails (ip, count, last_at) VALUES (?, ?, ?)', ip, fails + 1, now);
+        const ban = banSec(fails + 1);
+        if (ban > 0) this.reportGuess({ app: 'Kimacha', kind: 'address', fails: fails + 1, minutes: ban / 60, from: [ip, req.headers.get('CF-IPCountry')].filter(Boolean).join(', ') });
+        if (name.lockedUntil !== null) this.reportGuess({ app: 'Kimacha', kind: 'account', fails: MAX_NAME_FAILS });
       }
       return json({ error: 'bad_pin' }, 401);
     }
-
     sql.exec('UPDATE users SET fail_count = 0, locked_until = NULL WHERE name_key = ?', key);
-    sql.exec('DELETE FROM login_fails WHERE name_key = ? AND ip = ?', key, ip);
-    return json({ token: this.newToken(key, now), displayName: user.display_name, created: false, payload: user.payload, updatedAt: user.updated_at, rev: user.rev });
+    return null;
+  }
+
+  // A new PIN for the signed-in account. It needs the current PIN too (a borrowed browser is not enough, and here the locks hold
+  // for a signed-in device as well), and it signs out every other device: whoever got in with the old PIN is out.
+  private async changePin(body: unknown, req: Request): Promise<Response> {
+    const key = this.authedKey(req);
+    if (key === null) return json({ error: 'bad_token' }, 401);
+    const input = parsePinChange(body);
+    if (!input) return json({ error: 'bad_input' }, 400);
+    const sql = this.ctx.storage.sql;
+    const user = sql.exec<UserRow>('SELECT * FROM users WHERE name_key = ?', key).toArray()[0];
+    if (!user) return json({ error: 'bad_token' }, 401);
+    const refused = await this.checkPin(user, key, req, input.pin, Date.now(), false);
+    if (refused) return refused;
+    const salt = randomHex(16);
+    const pinHash = await sha256Hex(salt + input.newPin);
+    sql.exec('UPDATE users SET salt = ?, pin_hash = ? WHERE name_key = ?', salt, pinHash, key);
+    sql.exec('DELETE FROM tokens WHERE name_key = ? AND token <> ?', key, bearerToken(req.headers.get('Authorization')));
+    return json({});
+  }
+
+  /** Tells the owner that someone is guessing. A failure of it never reaches the sign-in. */
+  private reportGuess(report: GuessReport): void {
+    if (this.env.GUARD) this.ctx.waitUntil(this.env.GUARD.guess(report).catch((e: unknown) => console.error('guess report failed', e)));
+  }
+
+  /** What the counters call the caller's address: an IPv6 line counts as one, not as its 2^64 addresses. */
+  private address(req: Request): string {
+    return forumAddress(clientIp(req.headers.get('CF-Connecting-IP')));
   }
 
   /** The account key behind the request's bearer token, or null. */
@@ -370,6 +441,16 @@ export class KimachaUsers extends DurableObject<Env> {
     sql.exec('DELETE FROM board_joins WHERE day < ?', new Date(now).toISOString().slice(0, 10));
   }
 
+  // The name the other players see for an account: its forum nick, else "Player <number>". Never the account name, which is half
+  // of the login. (The board row keeps the account name for /admin.) Null when there is no such account.
+  private boardNameOf(key: string): string | null {
+    return (
+      this.ctx.storage.sql
+        .exec<{ name: string }>("SELECT COALESCE(n.nick, 'Player ' || u.rowid) AS name FROM users u LEFT JOIN forum_names n ON n.name_key = u.name_key WHERE u.name_key = ?", key)
+        .toArray()[0]?.name ?? null
+    );
+  }
+
   /** Whether this account left the board (DELETE /api/board/me) and has not come back (POST /api/board/join). */
   private optedOut(key: string): boolean {
     return this.ctx.storage.sql.exec('SELECT name_key FROM board_optout WHERE name_key = ?', key).toArray().length > 0;
@@ -384,10 +465,10 @@ export class KimachaUsers extends DurableObject<Env> {
     this.purgeBoard(now);
     const accountKey = this.authedKey(req);
     if (accountKey !== null) {
-      const user = this.ctx.storage.sql.exec<{ display_name: string }>('SELECT display_name FROM users WHERE name_key = ?', accountKey).toArray()[0];
-      if (user) {
+      const name = this.boardNameOf(accountKey);
+      if (name !== null) {
         this.ctx.storage.sql.exec('DELETE FROM board_optout WHERE name_key = ?', accountKey);
-        return json({ displayName: user.display_name });
+        return json({ displayName: name });
       }
     }
     const name = parseBoardName(body);
@@ -395,7 +476,7 @@ export class KimachaUsers extends DurableObject<Env> {
     const sql = this.ctx.storage.sql;
     const key = nameKey(name);
     const day = new Date(now).toISOString().slice(0, 10);
-    const ip = clientIp(req.headers.get('CF-Connecting-IP'));
+    const ip = this.address(req);
     const token = randomHex(32);
     const owner = 'd:' + (await sha256Hex(token));
     const joined = sql.exec<{ count: number }>('SELECT count FROM board_joins WHERE ip = ? AND day = ?', ip, day).toArray()[0]?.count ?? 0;
@@ -458,13 +539,13 @@ export class KimachaUsers extends DurableObject<Env> {
     const entries = this.ctx.storage.sql
       .exec<{ owner: string; display_name: string; daily_xp: string; daily_minutes: string }>('SELECT owner, display_name, daily_xp, daily_minutes FROM board')
       .toArray()
-      .map((r) => ({ owner: r.owner, name: r.display_name, dailyXp: r.daily_xp, dailyMinutes: r.daily_minutes }));
+      .map((r) => ({ owner: r.owner, name: r.owner.startsWith('u:') ? (this.boardNameOf(r.owner.slice(2)) ?? 'Player') : r.display_name, dailyXp: r.daily_xp, dailyMinutes: r.daily_minutes }));
     // `?metric=time` ranks by learning minutes; the answer says which metric it is (an old worker's answer has no `metric`).
     const metric = parseBoardMetric(new URL(req.url).searchParams.get('metric'));
     // An account that left sees the list but is not on it: `me` null, `left` true.
     if (caller.web && this.optedOut(caller.key)) return json({ weekStart, metric, ...rankBoard(entries, weekStart, caller.owner, metric), me: null, left: true });
     // An account that has not pushed yet has no row, but still sees itself: 0 XP, last.
-    if (!entries.some((e) => e.owner === caller.owner)) entries.push({ owner: caller.owner, name: caller.name, dailyXp: '[]', dailyMinutes: '[]' });
+    if (!entries.some((e) => e.owner === caller.owner)) entries.push({ owner: caller.owner, name: this.boardNameOf(caller.key) ?? caller.name, dailyXp: '[]', dailyMinutes: '[]' });
     return json({ weekStart, metric, ...rankBoard(entries, weekStart, caller.owner, metric) });
   }
 
@@ -534,8 +615,7 @@ export class KimachaUsers extends DurableObject<Env> {
 
   // Reads and stores nothing about the caller (no address, no header), and does not log.
   private async crashReport(req: Request): Promise<Response> {
-    if (Number(req.headers.get('Content-Length')) > CRASH_MAX_BODY_BYTES) return json({ error: 'too_large' }, 413);
-    const crash = parseCrash(await readJson(req));
+    const crash = parseCrash(await readJson(req, CRASH_MAX_BODY_BYTES));
     if (!crash) return json({ error: 'bad_input' }, 400);
     const sql = this.ctx.storage.sql;
     const now = Date.now();

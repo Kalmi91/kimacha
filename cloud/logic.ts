@@ -1,15 +1,24 @@
 // The decisions of the web cloud API that need no Workers runtime: input parsing, the lock rule, the token header.
 // worker.ts calls these; lib/cloud/__tests__/workerLogic.test.ts tests them under jest. Keep this file free of Workers
 // globals and types, because the root typecheck pulls it in through that test.
-import { isValidName, isValidPin } from '../lib/cloud/validate';
+import { isValidName, isValidNewPin, isValidPin } from '../lib/cloud/validate';
 import { USAGE_SECTIONS, type SectionDay, type SectionMinutes } from '../lib/usageSections';
 
-export const MAX_FAILS = 5;
+// Wrong PINs from one address, over all names, before its first ban of BAN_FIRST_SEC. Every further wrong PIN doubles the ban, up to
+// BAN_MAX_SEC. The count is forgotten after FORGET_SEC without a wrong PIN, not by a good login: a guesser has an account too.
+export const MAX_FAILS = 10;
+export const BAN_FIRST_SEC = 3 * 60;
+export const BAN_MAX_SEC = 24 * 60 * 60;
+export const FORGET_SEC = 24 * 60 * 60;
 export const LOCK_SEC = 15 * 60;
 // Wrong PINs for one name from all addresses together, inside one window of LOCK_SEC, before the whole name is locked.
-// MAX_FAILS is the limit of one address (name + IP), so a stranger who knows only the name locks his own address, not the owner's.
+// A stranger who knows only the name gets his own address banned (MAX_FAILS) long before that.
 export const MAX_NAME_FAILS = 50;
 export const MAX_PAYLOAD_CHARS = 1_000_000;
+// The largest request bodies that are read at all. Progress is JSON inside JSON, so its quotes take more bytes than characters.
+export const SMALL_BODY_MAX_BYTES = 64 * 1024;
+export const PROGRESS_BODY_MAX_BYTES = 4 * MAX_PAYLOAD_CHARS;
+export const NEW_ACCOUNTS_PER_DAY = 20; // accounts made from one address per UTC day (a school class behind one address still fits)
 
 function asRecord(body: unknown): Record<string, unknown> | null {
   return typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
@@ -21,6 +30,14 @@ export function parseLogin(body: unknown): { name: string; pin: string } | null 
   if (!rec || typeof rec.name !== 'string' || typeof rec.pin !== 'string') return null;
   if (!isValidName(rec.name) || !isValidPin(rec.pin)) return null;
   return { name: rec.name, pin: rec.pin };
+}
+
+/** The POST /api/pin body: the current PIN and the new one, or null (-> 400 bad_input). */
+export function parsePinChange(body: unknown): { pin: string; newPin: string } | null {
+  const rec = asRecord(body);
+  if (!rec || typeof rec.pin !== 'string' || typeof rec.newPin !== 'string') return null;
+  if (!isValidPin(rec.pin) || !isValidNewPin(rec.newPin)) return null;
+  return { pin: rec.pin, newPin: rec.newPin };
 }
 
 export type PayloadResult = { ok: true; payload: string } | { ok: false; status: 400 | 413; error: 'bad_input' | 'too_large' };
@@ -60,10 +77,15 @@ export function lockRemainingSec(lockedUntil: number | null, now: number): numbe
 }
 
 /** The counter state after one more wrong PIN: the `maxFails`-th in a row locks for LOCK_SEC and restarts the count. */
-export function afterBadPin(failCount: number, now: number, maxFails = MAX_FAILS): { failCount: number; lockedUntil: number | null } {
+export function afterBadPin(failCount: number, now: number, maxFails: number): { failCount: number; lockedUntil: number | null } {
   const next = failCount + 1;
   if (next >= maxFails) return { failCount: 0, lockedUntil: now + LOCK_SEC * 1000 };
   return { failCount: next, lockedUntil: null };
+}
+
+/** How long `count` wrong PINs ban an address, counted from the last of them: 0 below MAX_FAILS, then 3 minutes, 6, 12, ... */
+export function banSec(count: number): number {
+  return count < MAX_FAILS ? 0 : Math.min(BAN_FIRST_SEC * 2 ** (count - MAX_FAILS), BAN_MAX_SEC);
 }
 
 /**

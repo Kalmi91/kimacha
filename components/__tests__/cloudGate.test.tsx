@@ -223,7 +223,7 @@ describe('CloudGate: the first visit', () => {
     gate();
     await flush();
     act(() => void requestGate('create'));
-    expect(screen.getByText('PIN (4 digits, you make it up)')).toBeTruthy();
+    expect(screen.getByText('PIN (6-8 digits, you make it up)')).toBeTruthy();
     expect(screen.getByText(/Pick a name/)).toBeTruthy();
     fireEvent.press(screen.getByTestId('cloud-login-back'));
     expect(screen.queryByTestId('cloud-login')).toBeNull();
@@ -336,12 +336,12 @@ describe('CloudGate: a returning visitor without a saved sign-in', () => {
     await flush();
 
     fireEvent.press(screen.getByTestId('cloud-welcome-signin'));
-    expect(screen.getByText(/Enter the name and the 4-digit PIN/)).toBeTruthy();
+    expect(screen.getByText(/Enter the name and the PIN you created/)).toBeTruthy();
     fireEvent.press(screen.getByTestId('cloud-login-back'));
     expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
 
     fireEvent.press(screen.getByTestId('cloud-welcome-create'));
-    expect(screen.getByText('PIN (4 digits, you make it up)')).toBeTruthy();
+    expect(screen.getByText('PIN (6-8 digits, you make it up)')).toBeTruthy();
   });
 
   it('the cat says an outage at sign-in, a wrong PIN stays a plain line', async () => {
@@ -350,9 +350,9 @@ describe('CloudGate: a returning visitor without a saved sign-in', () => {
     gate();
     await flush();
     fireEvent.press(screen.getByTestId('cloud-welcome-signin'));
-    await signInAs('Kálmán', '1234');
+    await signInAs('Kálmán', '123456');
     expect(screen.getByTestId('cloud-login-error')).toHaveTextContent(new RegExp(en.trouble.cat));
-    await signInAs('Kálmán', '4321');
+    await signInAs('Kálmán', '432100');
     expect(screen.getByTestId('cloud-login-error')).toHaveTextContent(en.cloud.errorBadPin);
   });
 
@@ -362,7 +362,7 @@ describe('CloudGate: a returning visitor without a saved sign-in', () => {
     gate();
     await flush();
     fireEvent.press(screen.getByTestId('cloud-welcome-signin'));
-    await signInAs('Kálmán', '1234');
+    await signInAs('Kálmán', '123456');
     expect(mockRestore).toHaveBeenCalledWith(payloadOf({}));
     expect(mockStartSync).toHaveBeenCalledWith('tok', 'snap', expect.any(Function), 4);
     expect(screen.getByTestId('app')).toBeTruthy();
@@ -416,7 +416,7 @@ describe('CloudGate: a guest who comes back', () => {
     gate();
     await flush();
     act(() => void requestGate('create'));
-    await signInAs('Anna', '1234');
+    await signInAs('Anna', '123456');
     expect(mockStartSync).toHaveBeenCalledWith('tok', null, expect.any(Function), 0);
     expect(store.map.has(GUEST_SAVE_KEY)).toBe(false);
   });
@@ -458,7 +458,7 @@ describe('CloudGate: a guest signs in', () => {
     const store = memoryStorage();
     mockLogin.mockResolvedValue({ ok: true, data: { token: 'tok', displayName: 'Kálmán', created: true, payload: null, updatedAt: null, rev: 0 } });
     await toCreateForm();
-    await signInAs('Kálmán', '1234');
+    await signInAs('Kálmán', '123456');
 
     expect(JSON.parse(store.map.get(SESSION_KEY)!)).toEqual({ name: 'Kálmán', token: 'tok' });
     expect(mockStartSync).toHaveBeenCalledWith('tok', null, expect.any(Function), 0);
@@ -484,7 +484,7 @@ describe('CloudGate: a guest signs in', () => {
     mockLogin.mockResolvedValue({ ok: true, data: { token: 'tok', displayName: 'Kálmán', created: false, payload: account, updatedAt: 'x', rev: 7 } });
     mockExportPayload.mockResolvedValue(guest);
     await toCreateForm();
-    await signInAs('Kálmán', '1234');
+    await signInAs('Kálmán', '123456');
 
     expect(mockPutProgress).toHaveBeenCalledTimes(1);
     const [token, sent, keepalive, baseRev] = mockPutProgress.mock.calls[0];
@@ -503,7 +503,7 @@ describe('CloudGate: a guest signs in', () => {
     mockLogin.mockResolvedValue({ ok: true, data: { token: 'tok', displayName: 'Kálmán', created: false, payload: payloadOf({}), updatedAt: 'x', rev: 7 } });
     mockExportPayload.mockRejectedValue(new Error('export failed'));
     await toCreateForm();
-    await signInAs('Kálmán', '1234');
+    await signInAs('Kálmán', '123456');
 
     expect(mockPutProgress).not.toHaveBeenCalled();
     expect(loadSession()).toEqual({ name: 'Kálmán', token: 'tok' });

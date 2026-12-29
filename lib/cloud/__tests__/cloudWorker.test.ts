@@ -6,7 +6,7 @@
 // code does not have yet: they pass while the gap exists and go red the day it is fixed, so the `.failing` has to come off then.
 import { createHash } from 'crypto';
 import { SESSION_KEY } from '../session';
-import { FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, LOCK_SEC, MAX_FAILS, MAX_NAME_FAILS, MAX_PAYLOAD_CHARS, usageSummary } from '../../../cloud/logic';
+import { BAN_FIRST_SEC, FUNNEL_MAX_EVENTS_PER_DAY, FUNNEL_MAX_SRC_PER_DAY, LOCK_SEC, MAX_FAILS, MAX_NAME_FAILS, MAX_PAYLOAD_CHARS, usageSummary } from '../../../cloud/logic';
 
 jest.mock(
   'cloudflare:workers',
@@ -87,19 +87,19 @@ function makeSql(legacy = false) {
       Object.assign(users.get(b[0]) ?? {}, { fail_count: 0, locked_until: null });
       return cursor([]);
     }
+    // the counts per address and day: run for real in accountSafety.test.ts
+    if (q.startsWith('delete from signups') || q.startsWith('select count from signups') || q.startsWith('insert into signups')) return cursor([]);
     if (q === 'select name_key from tokens where token = ?') return cursor(tokens.has(b[0]) ? [{ name_key: tokens.get(b[0])!.name_key }] : []);
     if (q === 'select owner from board where name_key = ?') return cursor([]); // login asks whether a device holds the new name; the board itself is tested in boardWorker.test.ts
     if (q.startsWith('select display_name, substr(owner')) return cursor([]); // the admin page's players, same place
-    if (q === 'select fail_count, locked_until from login_fails where name_key = ? and ip = ?') {
-      const f = fails.get(b[0] + '|' + b[1]);
-      return cursor(f ? [{ fail_count: f.fail_count, locked_until: f.locked_until }] : []);
-    }
-    if (q === 'insert or replace into login_fails (name_key, ip, fail_count, locked_until) values (?, ?, ?, ?)') {
-      fails.set(b[0] + '|' + b[1], { fail_count: b[2], locked_until: b[3] });
+    if (q === 'drop table if exists login_fails') return cursor([]);
+    if (q === 'select count, last_at from address_fails where ip = ?') return cursor(fails.has(b[0]) ? [{ ...fails.get(b[0]) }] : []);
+    if (q === 'insert or replace into address_fails (ip, count, last_at) values (?, ?, ?)') {
+      fails.set(b[0], { count: b[1], last_at: b[2] });
       return cursor([]);
     }
-    if (q === 'delete from login_fails where name_key = ? and ip = ?') {
-      fails.delete(b[0] + '|' + b[1]);
+    if (q === 'delete from address_fails where last_at <= ?') {
+      for (const [ip, f] of fails) if (f.last_at <= b[0]) fails.delete(ip);
       return cursor([]);
     }
     if (q === 'select payload, updated_at, rev from users where name_key = ?') {
@@ -208,19 +208,19 @@ async function guessFromAddresses(cloud: Cloud, prefix: string, batches: number,
 describe('login and the lock', () => {
   it('creates the account on the first login, and the same name in any case or spacing gets back into it', async () => {
     const cloud = startCloud();
-    const first = await cloud.login('Ana', '1234');
+    const first = await cloud.login('Ana', '123456');
     expect(first.status).toBe(200);
     expect(first.body).toMatchObject({ created: true, displayName: 'Ana', payload: null });
     expect(first.body.token).toMatch(/^[0-9a-f]{64}$/);
-    const again = await cloud.login('  ANA ', '1234');
+    const again = await cloud.login('  ANA ', '123456');
     expect(again.body).toMatchObject({ created: false, displayName: 'Ana' });
     expect(again.body.token).not.toBe(first.body.token);
     expect(cloud.sql.users.size).toBe(1);
   });
 
-  it('answers 401 bad_pin for a wrong PIN, and locks on the MAX_FAILS-th: 429 locked with the whole lock time', async () => {
+  it('answers 401 bad_pin for a wrong PIN, and bans on the MAX_FAILS-th: 429 locked with the whole time of the first ban', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) {
       const bad = await cloud.login('Ana', '0000');
       expect(bad.status).toBe(401);
@@ -228,90 +228,79 @@ describe('login and the lock', () => {
     }
     const locked = await cloud.login('Ana', '0000');
     expect(locked.status).toBe(429);
-    expect(locked.body).toEqual({ error: 'locked', retryAfterSec: LOCK_SEC });
+    expect(locked.body).toEqual({ error: 'locked', retryAfterSec: BAN_FIRST_SEC });
   });
 
   it('refuses even the right PIN from the locked address and issues no token for it, but lets the owner in from another address', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234', { ip: '10.0.0.1' });
+    await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000', { ip: '6.6.6.6' }); // a stranger who knows only the name
     const tokensBefore = cloud.sql.tokens.size;
-    const right = await cloud.login('Ana', '1234', { ip: '6.6.6.6' });
+    const right = await cloud.login('Ana', '123456', { ip: '6.6.6.6' });
     expect(right.status).toBe(429);
     expect(right.body.token).toBeUndefined();
     expect(cloud.sql.tokens.size).toBe(tokensBefore);
-    const owner = await cloud.login('Ana', '1234', { ip: '10.0.0.1' });
+    const owner = await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
     expect(owner.status).toBe(200);
     expect(owner.body.token).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it('counts the requests without an address as one address', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    const right = await cloud.login('Ana', '1234');
+    const right = await cloud.login('Ana', '123456');
     expect(right.status).toBe(429);
     expect(right.body.token).toBeUndefined();
   });
 
   it('locks the whole name only at MAX_NAME_FAILS wrong PINs from many addresses, and a device with a token of the account still gets in', async () => {
     const cloud = startCloud();
-    const ownerToken = (await cloud.login('Ana', '1234', { ip: '10.0.0.1' })).body.token as string;
+    const ownerToken = (await cloud.login('Ana', '123456', { ip: '10.0.0.1' })).body.token as string;
     const wrongFrom = async (n: number, from: number) => {
       for (let a = 0; a < n / MAX_FAILS; a++) for (let i = 0; i < MAX_FAILS; i++) expect((await cloud.login('Ana', '0000', { ip: `7.7.${from + a}.1` })).status).toBe(401);
     };
     await wrongFrom(MAX_NAME_FAILS - MAX_FAILS, 0);
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.2' })).status).toBe(200); // one wrong PIN short of the name lock, a new address is fine
+    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.2' })).status).toBe(200); // one wrong PIN short of the name lock, a new address is fine
     await wrongFrom(MAX_NAME_FAILS, 100); // the count was zeroed by that login: MAX_NAME_FAILS more lock the name
-    const fresh = await cloud.login('Ana', '1234', { ip: '10.0.0.3' });
+    const fresh = await cloud.login('Ana', '123456', { ip: '10.0.0.3' });
     expect(fresh.status).toBe(429);
     expect(fresh.body.retryAfterSec).toBe(LOCK_SEC);
-    const holder = await cloud.login('Ana', '1234', { ip: '10.0.0.3', token: ownerToken });
+    const holder = await cloud.login('Ana', '123456', { ip: '10.0.0.3', token: ownerToken });
     expect(holder.status).toBe(200);
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.4' })).status).toBe(200); // the good login of the holder lifted the name lock
+    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.4' })).status).toBe(200); // the good login of the holder lifted the name lock
   });
 
   it('does not count the wrong PINs of a device that holds a token of the account', async () => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234', { ip: '10.0.0.1' })).body.token as string;
+    const token = (await cloud.login('Ana', '123456', { ip: '10.0.0.1' })).body.token as string;
     for (let i = 0; i < 2 * MAX_FAILS; i++) expect((await cloud.login('Ana', '0000', { ip: '10.0.0.1', token })).status).toBe(401);
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.1' })).status).toBe(200);
+    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.1' })).status).toBe(200);
     expect(cloud.sql.users.get('ana')?.fail_count).toBe(0);
   });
 
-  it('counts the name-wide wrong PINs inside one window only: 45 now and 45 a window later do not lock the name', async () => {
+  it('counts the name-wide wrong PINs inside one window only: 40 now and 40 a window later do not lock the name', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234', { ip: '10.0.0.1' });
-    await guessFromAddresses(cloud, '7.1', 9);
+    await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
+    await guessFromAddresses(cloud, '7.1', 4);
     clock = START + LOCK_SEC * 1000;
-    await guessFromAddresses(cloud, '7.2', 9);
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.2' })).status).toBe(200);
+    await guessFromAddresses(cloud, '7.2', 4);
+    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.2' })).status).toBe(200);
   });
 
   it('does not lock the name for a guesser who spreads 60 wrong PINs over an hour, whatever the gaps', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234', { ip: '10.0.0.1' });
-    await guessFromAddresses(cloud, '7.3', 12, 5 * 60 * 1000);
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.2' })).status).toBe(200);
-  });
-
-  it('does not lock the name for one address that guesses again every time its own lock has run out', async () => {
-    const cloud = startCloud();
-    await cloud.login('Ana', '1234', { ip: '10.0.0.1' });
-    for (let window = 0; window < 12; window++) {
-      for (let i = 0; i < MAX_FAILS; i++) expect((await cloud.login('Ana', '0000', { ip: '7.4.0.1' })).status).toBe(401);
-      expect((await cloud.login('Ana', '0000', { ip: '7.4.0.1' })).status).toBe(429);
-      clock += LOCK_SEC * 1000;
-    }
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.2' })).status).toBe(200);
+    await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
+    await guessFromAddresses(cloud, '7.3', 6, 10 * 60 * 1000);
+    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.2' })).status).toBe(200);
   });
 
   it('lets a name-locked owner in through the client: login() sends the token of the stored session', async () => {
     const cloud = startCloud();
-    const ownerToken = (await cloud.login('Ana', '1234', { ip: '10.0.0.1' })).body.token as string;
-    const beaToken = (await cloud.login('Bea', '5678', { ip: '10.0.0.5' })).body.token as string;
+    const ownerToken = (await cloud.login('Ana', '123456', { ip: '10.0.0.1' })).body.token as string;
+    const beaToken = (await cloud.login('Bea', '567890', { ip: '10.0.0.5' })).body.token as string;
     await guessFromAddresses(cloud, '7.5', MAX_NAME_FAILS / MAX_FAILS);
-    expect((await cloud.login('Ana', '1234', { ip: '10.0.0.3' })).status).toBe(429); // the whole name is locked
+    expect((await cloud.login('Ana', '123456', { ip: '10.0.0.3' })).status).toBe(429); // the whole name is locked
     const { login: clientLogin } = jest.requireActual<typeof import('../api')>('../api');
     const realFetch = (globalThis as any).fetch;
     (globalThis as any).fetch = async (url: string, init: { method: string; headers: Record<string, string>; body: string }) => {
@@ -321,11 +310,11 @@ describe('login and the lock', () => {
     const stored = (token: string) =>
       Object.defineProperty(globalThis, 'localStorage', { value: { getItem: (k: string) => (k === SESSION_KEY ? JSON.stringify({ name: 'Ana', token }) : null) }, configurable: true, writable: true });
     try {
-      expect(await clientLogin('Ana', '1234')).toMatchObject({ ok: false, error: 'locked' }); // no stored session
+      expect(await clientLogin('Ana', '123456')).toMatchObject({ ok: false, error: 'locked' }); // no stored session
       stored(beaToken);
-      expect(await clientLogin('Ana', '1234')).toMatchObject({ ok: false, error: 'locked' }); // the token of another account
+      expect(await clientLogin('Ana', '123456')).toMatchObject({ ok: false, error: 'locked' }); // the token of another account
       stored(ownerToken);
-      const res = await clientLogin('Ana', '1234');
+      const res = await clientLogin('Ana', '123456');
       expect(res).toMatchObject({ ok: true, data: { created: false, displayName: 'Ana' } });
       expect((res as any).data.token).toMatch(/^[0-9a-f]{64}$/);
     } finally {
@@ -336,67 +325,60 @@ describe('login and the lock', () => {
 
   it('does not let the token of another account past the lock', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234', { ip: '10.0.0.1' });
-    const bea = (await cloud.login('Bea', '5678', { ip: '10.0.0.2' })).body.token as string;
+    await cloud.login('Ana', '123456', { ip: '10.0.0.1' });
+    const bea = (await cloud.login('Bea', '567890', { ip: '10.0.0.2' })).body.token as string;
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000', { ip: '6.6.6.6' });
-    expect((await cloud.login('Ana', '1234', { ip: '6.6.6.6', token: bea })).status).toBe(429);
+    expect((await cloud.login('Ana', '123456', { ip: '6.6.6.6', token: bea })).status).toBe(429);
   });
 
   it('lets the right PIN in at the very end of the lock, and not one second before', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    clock = START + LOCK_SEC * 1000 - 1000;
-    expect((await cloud.login('Ana', '1234')).body).toEqual({ error: 'locked', retryAfterSec: 1 });
-    clock = START + LOCK_SEC * 1000;
-    const ok = await cloud.login('Ana', '1234');
+    clock = START + BAN_FIRST_SEC * 1000 - 1000;
+    expect((await cloud.login('Ana', '123456')).body).toEqual({ error: 'locked', retryAfterSec: 1 });
+    clock = START + BAN_FIRST_SEC * 1000;
+    const ok = await cloud.login('Ana', '123456');
     expect(ok.status).toBe(200);
     expect(ok.body.created).toBe(false);
   });
 
-  it('starts the count again after the lock: it takes MAX_FAILS wrong PINs in the new round to lock again', async () => {
+  it('goes on counting after the ban and after a good login: one more wrong PIN bans twice as long', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    clock = START + LOCK_SEC * 1000;
-    for (let i = 0; i < MAX_FAILS; i++) expect((await cloud.login('Ana', '0000')).status).toBe(401);
-    expect((await cloud.login('Ana', '0000')).status).toBe(429);
-  });
-
-  it('zeroes the count on a good login: the wrong PINs before it do not add up with the ones after it', async () => {
-    const cloud = startCloud();
-    await cloud.login('Ana', '1234');
-    for (let i = 0; i < MAX_FAILS - 1; i++) await cloud.login('Ana', '0000');
-    expect((await cloud.login('Ana', '1234')).status).toBe(200);
-    for (let i = 0; i < MAX_FAILS - 1; i++) expect((await cloud.login('Ana', '0000')).status).toBe(401);
-    expect((await cloud.login('Ana', '1234')).status).toBe(200);
+    clock = START + BAN_FIRST_SEC * 1000;
+    expect((await cloud.login('Ana', '123456')).status).toBe(200);
+    expect((await cloud.login('Ana', '0000')).status).toBe(401);
+    expect((await cloud.login('Ana', '123456')).body).toEqual({ error: 'locked', retryAfterSec: 2 * BAN_FIRST_SEC });
   });
 
   it('trips the lock for a burst of parallel guesses: exactly MAX_FAILS are judged, the rest are refused', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234');
+    await cloud.login('Ana', '123456');
     const burst = await Promise.all(Array.from({ length: 12 }, () => cloud.login('Ana', '0000')));
     expect(burst.filter((r) => r.status === 401)).toHaveLength(MAX_FAILS);
     expect(burst.filter((r) => r.status === 429)).toHaveLength(12 - MAX_FAILS);
   });
 
-  it('locks one name only: another account stays usable', async () => {
+  it('bans the address, not the names: another account stays usable from elsewhere', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '1234');
-    await cloud.login('Bea', '5678');
+    await cloud.login('Ana', '123456');
+    await cloud.login('Bea', '567890');
     for (let i = 0; i < MAX_FAILS; i++) await cloud.login('Ana', '0000');
-    expect((await cloud.login('Bea', '5678')).status).toBe(200);
+    expect((await cloud.login('Bea', '567890')).status).toBe(429);
+    for (const [name, pin] of [['Ana', '123456'], ['Bea', '567890']]) expect((await cloud.login(name, pin, { ip: '10.0.0.9' })).status).toBe(200);
   });
 
   it('stores a salted hash, never the PIN: the same PIN gives two accounts two different hashes', async () => {
     const cloud = startCloud();
-    await cloud.login('Ana', '4821');
-    await cloud.login('Bea', '4821');
+    await cloud.login('Ana', '482167');
+    await cloud.login('Bea', '482167');
     const [a, b] = [...cloud.sql.users.values()];
     for (const u of [a, b]) {
       expect(u.pin_hash).toMatch(/^[0-9a-f]{64}$/);
       expect(u.salt).toMatch(/^[0-9a-f]{32}$/);
-      expect(u.pin_hash).not.toBe('4821');
+      expect(u.pin_hash).not.toBe('482167');
     }
     expect(a.salt).not.toBe(b.salt);
     expect(a.pin_hash).not.toBe(b.pin_hash);
@@ -406,8 +388,8 @@ describe('login and the lock', () => {
     ['text that is not JSON', { raw: 'not json' }],
     ['an empty body', { raw: '' }],
     ['an empty object', { body: {} }],
-    ['an array', { body: ['Ana', '1234'] }],
-    ['a name that is too long', { body: { name: 'x'.repeat(40), pin: '1234' } }],
+    ['an array', { body: ['Ana', '123456'] }],
+    ['a name that is too long', { body: { name: 'x'.repeat(40), pin: '123456' } }],
     ['a PIN of letters', { body: { name: 'Ana', pin: 'abcd' } }],
   ])('answers 400 bad_input for %s, never a server error, and creates no account', async (_label, o) => {
     const cloud = startCloud();
@@ -421,8 +403,8 @@ describe('login and the lock', () => {
 describe('tokens', () => {
   it('revokes only the token that logs out', async () => {
     const cloud = startCloud();
-    const t1 = (await cloud.login('Ana', '1234')).body.token;
-    const t2 = (await cloud.login('Ana', '1234')).body.token;
+    const t1 = (await cloud.login('Ana', '123456')).body.token;
+    const t2 = (await cloud.login('Ana', '123456')).body.token;
     expect((await cloud.call('POST', '/api/logout', { token: t1 })).status).toBe(200);
     expect((await cloud.get(t1)).body).toEqual({ error: 'bad_token' });
     expect((await cloud.get(t2)).status).toBe(200);
@@ -437,7 +419,7 @@ describe('tokens', () => {
     ['the token as a cookie-like header', { header: 'Cookie token=' }],
   ] as const)('answers 401 bad_token for %s', async (_label, o) => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     const path = 'path' in o ? o.path + token : '/api/progress';
     const header = 'header' in o ? o.header + token : undefined;
     const r = await cloud.call('GET', path, { token: 'token' in o ? o.token : undefined, header });
@@ -447,8 +429,8 @@ describe('tokens', () => {
 
   it('never lets one account read or write another account\'s progress', async () => {
     const cloud = startCloud();
-    const a = (await cloud.login('Ana', '1234')).body.token as string;
-    const b = (await cloud.login('Bea', '5678')).body.token as string;
+    const a = (await cloud.login('Ana', '123456')).body.token as string;
+    const b = (await cloud.login('Bea', '567890')).body.token as string;
     await cloud.put(a, '{"mine":"Ana"}');
     expect((await cloud.get(b)).body.payload).toBeNull();
     await cloud.put(b, '{"mine":"Bea"}');
@@ -459,7 +441,7 @@ describe('tokens', () => {
 describe('the progress route', () => {
   it('keeps the old progress when an upload is refused (too large, wrong shape, no token)', async () => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     expect((await cloud.put(token, '{"keep":1}')).status).toBe(200);
     const tooLarge = await cloud.put(token, 'x'.repeat(MAX_PAYLOAD_CHARS + 1));
     expect(tooLarge.status).toBe(413);
@@ -476,7 +458,7 @@ describe('the progress route', () => {
 
   it('accepts a payload of exactly the limit and gives it back whole', async () => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     const payload = 'é'.repeat(MAX_PAYLOAD_CHARS);
     expect((await cloud.put(token, payload)).status).toBe(200);
     expect((await cloud.get(token)).body.payload).toBe(payload);
@@ -484,20 +466,20 @@ describe('the progress route', () => {
 
   it('counts the saves: rev 0 for a new account, plus one per save, told by the login and by GET', async () => {
     const cloud = startCloud();
-    const first = await cloud.login('Ana', '1234');
+    const first = await cloud.login('Ana', '123456');
     expect(first.body.rev).toBe(0);
     const token = first.body.token as string;
     expect((await cloud.get(token)).body).toMatchObject({ payload: null, rev: 0 });
     expect((await cloud.put(token, '{"a":1}', 0)).body).toMatchObject({ rev: 1 });
     expect((await cloud.put(token, '{"a":2}', 1)).body).toMatchObject({ rev: 2 });
     expect((await cloud.get(token)).body).toMatchObject({ payload: '{"a":2}', rev: 2 });
-    expect((await cloud.login('Ana', '1234')).body).toMatchObject({ payload: '{"a":2}', rev: 2 });
+    expect((await cloud.login('Ana', '123456')).body).toMatchObject({ payload: '{"a":2}', rev: 2 });
   });
 
   it('refuses a save based on an older revision with 409 and the current state, and writes nothing', async () => {
     const cloud = startCloud();
-    const a = (await cloud.login('Ana', '1234')).body.token as string;
-    const b = (await cloud.login('Ana', '1234')).body.token as string;
+    const a = (await cloud.login('Ana', '123456')).body.token as string;
+    const b = (await cloud.login('Ana', '123456')).body.token as string;
     await cloud.put(a, '{"from":"A"}', 0);
     const stale = await cloud.put(b, '{"from":"B"}', 0);
     expect(stale.status).toBe(409);
@@ -509,14 +491,14 @@ describe('the progress route', () => {
 
   it('refuses a save from the future as well: the revision has to be the current one', async () => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     expect((await cloud.put(token, '{}', 5)).status).toBe(409);
     expect((await cloud.get(token)).body.payload).toBeNull();
   });
 
   it('still writes a save without a revision (an old client), and counts it', async () => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     await cloud.put(token, '{"a":1}', 0);
     expect((await cloud.put(token, '{"old":true}')).body).toMatchObject({ rev: 2 });
     expect((await cloud.get(token)).body).toMatchObject({ payload: '{"old":true}', rev: 2 });
@@ -524,7 +506,7 @@ describe('the progress route', () => {
 
   it.each([-1, 1.5, '1', null, true, [1]])('answers 400 bad_input for the revision %j and keeps the progress', async (rev) => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     const r = await cloud.call('PUT', '/api/progress', { token, body: { payload: '{"x":1}', rev } });
     expect(r.status).toBe(400);
     expect(r.body).toEqual({ error: 'bad_input' });
@@ -546,26 +528,25 @@ describe('the progress route', () => {
 
   it('answers 404 for an unknown route and 405 for a wrong method, never a server error', async () => {
     const cloud = startCloud();
-    const token = (await cloud.login('Ana', '1234')).body.token as string;
+    const token = (await cloud.login('Ana', '123456')).body.token as string;
     expect((await cloud.call('GET', '/api/nothing', { token })).status).toBe(404);
     expect((await cloud.call('DELETE', '/api/progress', { token })).status).toBe(405);
     expect((await cloud.call('GET', '/api/login')).status).toBe(405);
     expect((await cloud.call('GET', '/api/logout', { token })).status).toBe(405);
   });
 
-  it.failing('does not parse the body of a request that has no valid token', async () => {
+  it('does not read the body of a save that has no valid token', async () => {
     const cloud = startCloud();
-    const json = jest.spyOn(Request.prototype, 'json');
-    await cloud.call('PUT', '/api/progress', { body: { payload: '{}' } });
-    await cloud.call('PUT', '/api/progress', { token: 'f'.repeat(64), body: { payload: '{}' } });
-    expect(json).not.toHaveBeenCalled();
+    const read = jest.spyOn(Request.prototype, 'body', 'get');
+    for (const token of [undefined, 'f'.repeat(64)]) expect((await cloud.call('PUT', '/api/progress', { token, body: { payload: '{}' } })).status).toBe(401);
+    expect(read).not.toHaveBeenCalled();
   });
 });
 
 describe('the admin route', () => {
   const KEY = 'k'.repeat(32);
   const seed = async (cloud: Cloud) => {
-    const token = (await cloud.login('Ana', '4821')).body.token as string;
+    const token = (await cloud.login('Ana', '482167')).body.token as string;
     await cloud.put(token, JSON.stringify({ v: 1, store: JSON.stringify({ v: 1, note: 'PRIVATE-NOTE-77' }), resume: {} }));
     return token;
   };
@@ -684,7 +665,7 @@ describe('the funnel counters', () => {
 
   it('shows the admin key the totals next to the users, and 401 without it', async () => {
     const cloud = startCloud({ ADMIN_KEY: KEY });
-    await cloud.login('Ana', '4821');
+    await cloud.login('Ana', '482167');
     await send(cloud, { event: 'open', src: 'grp-a' });
     await send(cloud, { event: 'open', src: 'grp-a' });
     await send(cloud, { event: 'start', src: 'grp-a' });
@@ -726,7 +707,7 @@ describe('two devices on one account', () => {
   }
 
   async function signIn(dev: Device, cloud: Cloud, name: string) {
-    const res = (await cloud.login(name, '1234')).body;
+    const res = (await cloud.login(name, '123456')).body;
     await dev.sync.restoreFromCloud(res.payload);
     return dev.sync.startSync(res.token, await dev.sync.snapshotKey(), () => {}, res.rev);
   }
