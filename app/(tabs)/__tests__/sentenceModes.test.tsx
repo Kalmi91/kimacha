@@ -18,8 +18,10 @@ jest.mock('@/lib/sentenceSimilar', () => {
 });
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
+import { Keyboard, StyleSheet } from 'react-native';
 
+import Colors from '@/constants/Colors';
 import { pcicItemsForLevel } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
@@ -57,7 +59,7 @@ beforeEach(async () => {
 
 type Screen = ReturnType<typeof render>;
 const answer = async (r: Screen, text: string) => {
-  fireEvent.changeText(r.getByPlaceholderText('Type the sentence'), text);
+  fireEvent.changeText(r.getByPlaceholderText(/^Type the sentence/), text);
   fireEvent.press(r.getByText('✓ Check'));
   await flush();
 };
@@ -71,15 +73,28 @@ describe('the growing sentence', () => {
   it('opens at A1, asks for Spanish first and grows with the right answers', async () => {
     const r = render(<SentencesScreen />);
     await flush();
-    expect(r.getByTestId('grow-word')).toBeTruthy();
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe('Write it in Spanish');
+    // Kálmán, 2026-12-29: the field says the language, nothing repeats the word above the card.
+    expect(r.getByPlaceholderText('Type the sentence here in Spanish')).toBeTruthy();
+    expect(r.queryByTestId('sentence-mode-task')).toBeNull();
+    expect(r.queryByTestId('sentence-mode-gloss')).toBeNull();
+    expect(r.queryByText(/^Word \d of/)).toBeNull();
     const first = currentGrowPair(await grow())!;
     await answer(r, first[0]);
     await goOn(r);
     const next = await grow();
     expect(next).toMatchObject({ right: 1, answered: 1, built: [first[0]], dir: 'es-en' });
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe('Write it in English');
+    expect(r.getByPlaceholderText('Type the sentence here in English')).toBeTruthy();
     expect(r.getAllByTestId('grow-built')).toHaveLength(1);
+  });
+
+  it('a right answer gets a green frame, not a green field', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    const right = currentGrowPair(await grow())![0];
+    await answer(r, right);
+    const style = StyleSheet.flatten(r.getByDisplayValue(right).props.style);
+    expect(style).toMatchObject({ borderColor: Colors.light.successFill, borderWidth: 2 });
+    expect(style.backgroundColor).not.toBe(Colors.light.successFill);
   });
 
   it('a mistake asks a similar sentence, not a longer one', async () => {
@@ -125,6 +140,32 @@ describe('the growing sentence', () => {
   });
 });
 
+describe('the row of level and modes', () => {
+  it('stays when the keyboard opens, so nothing moves', async () => {
+    const listeners: Record<string, (e: unknown) => void> = {};
+    const spy = jest.spyOn(Keyboard, 'addListener').mockImplementation(((name: string, cb: (e: unknown) => void) => {
+      listeners[name] = cb;
+      return { remove: jest.fn() };
+    }) as never);
+    const r = render(<SentencesScreen />);
+    await flush();
+    act(() => listeners.keyboardDidShow({ endCoordinates: { height: 300 } }));
+    expect(r.getByTestId('sentence-level-chip')).toBeTruthy();
+    expect(r.getByTestId('sentence-mode-grow')).toBeTruthy();
+    spy.mockRestore();
+  });
+
+  it('the level chip opens the levels in the place of the modes, the same level closes them', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    fireEvent.press(r.getByTestId('sentence-level-chip'));
+    expect(r.queryByTestId('sentence-mode-grow')).toBeNull();
+    fireEvent.press(r.getByTestId('sentences-level-A1'));
+    expect(r.getByTestId('sentence-mode-grow')).toBeTruthy();
+    expect(r.queryByTestId('sentences-levels')).toBeNull();
+  });
+});
+
 describe('a learner who starts at A2', () => {
   it('has a growing sentence with no word learned yet', async () => {
     await getDb().resetPcicCards();
@@ -132,7 +173,9 @@ describe('a learner who starts at A2', () => {
     const r = render(<SentencesScreen />);
     await flush();
     expect(r.queryByTestId('sentence-mode-empty')).toBeNull();
-    expect(r.getByTestId('grow-word')).toBeTruthy();
+    // not learned yet: the word and its meaning stand above the card
+    expect(r.getAllByTestId('sentence-mode-gloss').length).toBeGreaterThan(0);
+    expect(r.getByPlaceholderText(/^Type the sentence here/)).toBeTruthy();
   });
 });
 
@@ -171,7 +214,7 @@ describe('Hungarian from Spanish', () => {
     const round = async () => (await loadResumeValue(getDb(), 'sentences-grow:es→hu:A1')) as GrowRound;
     for (let i = 0; i < 20 && !r.queryByTestId('sentence-mode-done'); i++) {
       const now = await round();
-      expect(r.getByTestId('sentence-mode-task').props.children).toBe(now.dir === 'en-es' ? 'Write it in Hungarian' : 'Write it in Spanish');
+      expect(r.getByPlaceholderText(now.dir === 'en-es' ? 'Type the sentence here in Hungarian' : 'Type the sentence here in Spanish')).toBeTruthy();
       await answer(r, rightText(currentGrowPair(now)!, now.dir));
       await goOn(r);
     }
@@ -186,13 +229,13 @@ describe('Hungarian from Spanish', () => {
     const r = render(<SentencesScreen />);
     await flush();
     expect(r.queryByTestId('sentence-mode-empty')).toBeNull();
-    expect(r.getByTestId('grow-word')).toBeTruthy();
+    expect(r.getByPlaceholderText(/^Type the sentence here/)).toBeTruthy();
   });
 });
 
 describe.each([
-  ['hu', 'de', 'hu→de', 'Write it in German', 'Lena', 'Answer in German'],
-  ['de', 'en', 'de→en', 'Write it in English', 'Emma', 'Answer in English'],
+  ['hu', 'de', 'hu→de', 'Type the sentence here in German', 'Lena', 'Answer in German'],
+  ['de', 'en', 'de→en', 'Type the sentence here in English', 'Emma', 'Answer in English'],
 ] as const)('from %s to %s', (source, target, pair, write, partner, reply) => {
   beforeEach(async () => {
     await getDb().resetPcicCards();
@@ -207,7 +250,7 @@ describe.each([
     await flush();
     for (let i = 0; i < 20 && !r.queryByTestId('sentence-mode-done'); i++) {
       const now = (await loadResumeValue(getDb(), `sentences-grow:${pair}:A1`)) as GrowRound;
-      if (now.dir === 'en-es') expect(r.getByTestId('sentence-mode-task').props.children).toBe(write);
+      if (now.dir === 'en-es') expect(r.getByPlaceholderText(write)).toBeTruthy();
       await answer(r, rightText(currentGrowPair(now)!, now.dir));
       await goOn(r);
     }
@@ -230,7 +273,7 @@ describe('at B1', () => {
     await flush();
     const round = (await loadResumeValue(getDb(), 'sentences-grow:en→es:B1')) as GrowRound;
     expect(round.words).toHaveLength(3);
-    expect(r.getByTestId('grow-word')).toBeTruthy();
+    expect(r.getByPlaceholderText(/^Type the sentence here/)).toBeTruthy();
     fireEvent.press(r.getByTestId('sentence-mode-talk'));
     await flush();
     expect(r.getByTestId('talk-ana')).toBeTruthy();
@@ -242,6 +285,7 @@ describe('where the old ladder stays', () => {
   it('at B2, and back at A1 the modes are there again', async () => {
     const r = render(<SentencesScreen />);
     await flush();
+    fireEvent.press(r.getByTestId('sentence-level-chip'));
     fireEvent.press(r.getByTestId('sentences-level-B2'));
     await flush();
     expect(r.queryByTestId('sentence-modes')).toBeNull();
