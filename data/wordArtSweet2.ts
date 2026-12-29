@@ -109,7 +109,7 @@ export const WORD_ART_SWEET_2: Record<string, { source: ImageSourcePropType }> =
   purple: { get source() { return require('../assets/word-art/sweet/purple.webp'); } },
   pyjamas: { get source() { return require('../assets/word-art/sweet/pyjamas.webp'); } },
   'quick-answer': { get source() { return require('../assets/word-art/sweet/quick-answer.webp'); } },
-  quiet: { get source() { return require('../assets/word-art/sweet/quiet.webp'); } },
+  quiet: { get source() { return require('../assets/word-art-newer/sweet/quiet.webp'); } },
   'quiet-sound': { get source() { return require('../assets/word-art/sweet/quiet-sound.webp'); } },
   rabbit: { get source() { return require('../assets/word-art/sweet/rabbit.webp'); } },
   radiator: { get source() { return require('../assets/word-art/sweet/radiator.webp'); } },

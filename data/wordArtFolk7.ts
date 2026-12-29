@@ -194,7 +194,7 @@ export const WORD_ART_FOLK_7: Record<string, { source: ImageSourcePropType }> = 
   queue: { get source() { return require('../assets/word-art/folk/7/queue.webp'); } },
   'quick-answer': { get source() { return require('../assets/word-art/folk/7/quick-answer.webp'); } },
   quickly: { get source() { return require('../assets/word-art/folk/7/quickly.webp'); } },
-  quiet: { get source() { return require('../assets/word-art/folk/7/quiet.webp'); } },
+  quiet: { get source() { return require('../assets/word-art-newer/folk/quiet.webp'); } },
   'quiet-city': { get source() { return require('../assets/word-art/folk/7/quiet-city.webp'); } },
   'quiet-not-talking': { get source() { return require('../assets/word-art/folk/7/quiet-not-talking.webp'); } },
   'quiet-sound': { get source() { return require('../assets/word-art/folk/7/quiet-sound.webp'); } },

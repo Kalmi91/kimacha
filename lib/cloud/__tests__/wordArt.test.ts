@@ -48,9 +48,11 @@ test('the web twin has the same keys in every look as the bundle', () => {
 test('the Worker answers an address with that picture, to be kept for good', async () => {
   for (const look of LOOKS) {
     const files = (fs.readdirSync(path.join(ROOT, 'assets/word-art', look), { recursive: true }) as string[]).filter((f) => f.endsWith('.webp'));
-    for (const f of files.filter((_, i) => i % 97 === 0)) {
+    for (const f of files.filter((f, i) => i % 97 === 0 || path.basename(f) === 'quiet.webp')) {
       const res = await ask(address(look, path.basename(f, '.webp')));
-      expect(Buffer.from(await res!.arrayBuffer()).equals(fs.readFileSync(path.join(ROOT, 'assets/word-art', look, f)))).toBe(true);
+      const newer = path.join(ROOT, 'assets/word-art-newer', look, path.basename(f)); // data/wordArtNewer.ts
+      const file = fs.existsSync(newer) ? newer : path.join(ROOT, 'assets/word-art', look, f);
+      expect(Buffer.from(await res!.arrayBuffer()).equals(fs.readFileSync(file))).toBe(true);
       expect(res!.headers.get('Content-Type')).toBe('image/webp');
       expect(res!.headers.get('Cache-Control')).toContain('immutable');
     }
