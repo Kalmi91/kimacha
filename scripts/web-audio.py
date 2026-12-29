@@ -803,8 +803,9 @@ def cmd_gen_supertonic(args):
         spoken = lang if key in own else kind.split("-")[1]
         text = supertonic_text(key) if spoken == lang else (key if key[-1] in ".?!" else key.rstrip(",:;") + ",")
         best = None
-        listen = args.listener and len(letters(key)) > 3  # Whisper does not know a word this short
-        for _ in range(3 if listen else 1):
+        # Whisper does not know a shorter word, and in a longer text its doubts were only numbers written in digits and its own repeats
+        listen = args.listener and 3 < len(letters(key)) < 20
+        for _ in range(3):  # until the listener and the hiss are right
             config = sherpa_onnx.GenerationConfig()
             config.sid, config.speed, config.num_steps, config.extra = 0, 0.85 if spoken == lang else 0.92, 16, {"lang": spoken}
             made = tts.generate(text, config)
