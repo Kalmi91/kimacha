@@ -39,6 +39,8 @@ export interface DeckCell {
   /** the cell's English prompt ("she spoke"), if the table has one;
    *  the deck screen shows it instead of the bare person·verb prompt. */
   enPrompt?: string;
+  /** the card's whole prompt in the other learner languages ("ő beszélt"), where the lesson's sidecar has one. */
+  prompts?: { hu?: string; de?: string };
 }
 
 export interface DeckCellState {
@@ -141,7 +143,9 @@ export function tableCellsForLesson(lesson: GrammarTopicData | null | undefined,
       });
     }
   }
-  return cells;
+  const { hu, de } = lesson.deckPrompts ?? {};
+  if (!hu && !de) return cells;
+  return cells.map((c) => ({ ...c, prompts: { ...(hu?.[c.id] ? { hu: hu[c.id] } : {}), ...(de?.[c.id] ? { de: de[c.id] } : {}) } }));
 }
 
 /**

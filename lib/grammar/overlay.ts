@@ -38,11 +38,19 @@ function mapLang4(value: unknown, fn: (l4: Record<string, unknown>) => Record<st
   return out;
 }
 
-/** A copy of the lesson with `lang` set on every Lang4 that the sidecar has an entry for (the input is not changed). */
+/** A sidecar key with this prefix + a table-deck cell id is that card's prompt in the sidecar's language (lib/grammar/tableDeck.ts). */
+export const DECK_PROMPT_PREFIX = 'deck::';
+
+/** A copy of the lesson with `lang` set on every Lang4 that the sidecar has an entry for, and with the sidecar's
+ *  table-deck prompts under `deckPrompts[lang]` (the input is not changed). */
 export function withOverlay<T>(lesson: T, lang: OverlayLang, map: OverlayMap): T {
-  return mapLang4(lesson, (l4) =>
+  const out = mapLang4(lesson, (l4) =>
     Object.prototype.hasOwnProperty.call(map, l4.en as string) ? { ...l4, [lang]: map[l4.en as string] } : l4,
-  ) as T;
+  );
+  const prompts = Object.entries(map).filter(([k]) => k.startsWith(DECK_PROMPT_PREFIX));
+  if (!isRecord(out) || prompts.length === 0) return out as T;
+  const own = Object.fromEntries(prompts.map(([k, v]) => [k.slice(DECK_PROMPT_PREFIX.length), v]));
+  return { ...out, deckPrompts: { ...(out.deckPrompts as object | undefined), [lang]: own } } as T;
 }
 
 /** The `en` text (= the sidecar key) of every Lang4 in the lesson, in order, one entry per object. */

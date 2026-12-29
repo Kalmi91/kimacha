@@ -19,7 +19,7 @@ import { dirname, join } from 'path';
 import { importTs } from './lib/importTs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { lang4Keys } = await importTs(join(root, 'lib', 'grammar', 'overlay.ts'));
+const { DECK_PROMPT_PREFIX, lang4Keys } = await importTs(join(root, 'lib', 'grammar', 'overlay.ts'));
 const args = process.argv.slice(2);
 const lang = args.includes('--lang') ? args[args.indexOf('--lang') + 1] : 'hu';
 const all = args.includes('--all');
@@ -51,7 +51,7 @@ for (const course of COURSES[lang]) {
     const map = existsSync(sidecar) ? JSON.parse(readFileSync(sidecar, 'utf8')) : {};
     const have = keys.filter((k) => Object.prototype.hasOwnProperty.call(map, k)).length;
     const present = new Set(keys);
-    const staleKeys = Object.keys(map).filter((k) => !present.has(k));
+    const staleKeys = Object.keys(map).filter((k) => !present.has(k) && !k.startsWith(DECK_PROMPT_PREFIX));
     covered += have;
     count += keys.length;
     stale += staleKeys.length;

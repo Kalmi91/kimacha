@@ -284,5 +284,10 @@
  "When are you going to call Luis?": "Mikor hívod fel Luist?",
  "party": "buli",
  "to put": "tenni, rakni",
- "I leave, I go out": "kimegyek, elmegyek"
+ "I leave, I go out": "kimegyek, elmegyek",
+ "deck::ir-a-presente::yo::ir a + infinitivo": "én fogok (csinálni valamit)",
+ "deck::ir-a-presente::tú::ir a + infinitivo": "te fogsz (csinálni valamit)",
+ "deck::ir-a-presente::él/ella/usted::ir a + infinitivo": "ő fog (csinálni valamit)",
+ "deck::ir-a-presente::nosotros::ir a + infinitivo": "mi fogunk (csinálni valamit)",
+ "deck::ir-a-presente::ellos/ellas/ustedes::ir a + infinitivo": "ők fognak (csinálni valamit)"
 }

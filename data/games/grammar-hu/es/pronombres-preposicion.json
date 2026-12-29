@@ -171,5 +171,15 @@
  "with me": "velem",
  "with you": "veled",
  "according to you": "szerinted",
- "with you (all)": "önökkel"
+ "with you (all)": "önökkel",
+ "deck::pronombres-preposicion::yo::después de para, sin, de, en": "én · para, sin, de, en után",
+ "deck::pronombres-preposicion::yo::después de con": "én · con után",
+ "deck::pronombres-preposicion::tú::después de para, sin, de, en": "te · para, sin, de, en után",
+ "deck::pronombres-preposicion::tú::después de con": "te · con után",
+ "deck::pronombres-preposicion::él/ella/usted::después de para, sin, de, en": "ő / ön · para, sin, de, en után",
+ "deck::pronombres-preposicion::él/ella/usted::después de con": "ő / ön · con után",
+ "deck::pronombres-preposicion::nosotros::después de para, sin, de, en": "mi · para, sin, de, en után",
+ "deck::pronombres-preposicion::nosotros::después de con": "mi · con után",
+ "deck::pronombres-preposicion::ellos/ellas/ustedes::después de para, sin, de, en": "ők / önök · para, sin, de, en után",
+ "deck::pronombres-preposicion::ellos/ellas/ustedes::después de con": "ők / önök · con után"
 }

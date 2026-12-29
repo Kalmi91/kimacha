@@ -76,11 +76,11 @@ interface DeckItem {
   /** The big prompt text: "person · verb" for a table cell, the English
    *  meaning for a word card. */
   promptBig: string;
-  /** the cell's English prompt ("she spoke"), table cells only; when
-   *  set, promptBig shows it (with `verb` as the infinitive underneath)
-   *  instead of the bare person·verb prompt. */
-  enPrompt?: string;
-  /** The table cell's infinitive, shown under an enPrompt. */
+  /** promptBig is a translated form ("she spoke", "ő beszélt"), table cells only:
+   *  `verb` is shown as the infinitive underneath, instead of the bare
+   *  person·verb prompt. */
+  translated?: boolean;
+  /** The table cell's infinitive, shown under a translated prompt. */
   verb?: string;
   /** The table row's person label ("yo", "ellos/ellas/ustedes"), table cells only. */
   person?: string;
@@ -141,7 +141,8 @@ export default function TableDeckScreen() {
     const { target, source } = await refresh(['direction']);
     setLearnedLang(target);
     // a Hungarian speaker's word cards ask in Hungarian, where the card has the meaning (else the card's own side).
-    const huSource = sourceFor(target, source) === 'hu';
+    const from = sourceFor(target, source);
+    const huSource = from === 'hu';
     const lesson = lessonFor(target, id);
     const lessonCells = askedTableCellsForLesson(lesson, target);
     const askedTables = tablesParam ? String(tablesParam).split(',').filter(Boolean) : [];
@@ -157,8 +158,8 @@ export default function TableDeckScreen() {
             id: c.id,
             answer: c.answer,
             // the hidden infinitive is not in the prompt (the hint button shows it).
-            promptBig: c.enPrompt ?? (isInfinitive(c.verb) ? c.person : `${c.person} · ${c.verb}`),
-            enPrompt: c.enPrompt,
+            promptBig: (from === 'hu' || from === 'de' ? c.prompts?.[from] : undefined) ?? c.enPrompt ?? (isInfinitive(c.verb) ? c.person : `${c.person} · ${c.verb}`),
+            translated: !!c.enPrompt,
             verb: c.verb,
             person: c.person,
             hintVerb: isInfinitive(c.verb),
@@ -220,7 +221,7 @@ export default function TableDeckScreen() {
   // `asRight` = the "I mistyped" button: a wrong answer counts as right (FB723).
   const advance = (asRight: boolean) => {
     if (!current || !checked) return;
-    if (!asRight && !checked.correct) setMisses((m) => [...m, { prompt: current.enPrompt ? `${current.enPrompt}${current.verb ? ` (${current.verb})` : ''}` : current.promptBig, given: typed.trim(), correct: current.answer }]);
+    if (!asRight && !checked.correct) setMisses((m) => [...m, { prompt: current.translated ? `${current.promptBig}${current.verb ? ` (${current.verb})` : ''}` : current.promptBig, given: typed.trim(), correct: current.answer }]);
     const nowMs = Date.now();
     const right = asRight || checked.correct;
     // a cell whose verb was shown comes back in the next ten, also when it was typed right
@@ -387,7 +388,7 @@ export default function TableDeckScreen() {
               brutalStyle={styles.hintBtnBrutal}
               labelStyle={[styles.hintLabel, { color: colors.tintText }]}
             />
-          ) : (current.hintVerb || current.enPrompt) && current.verb ? (
+          ) : (current.hintVerb || current.translated) && current.verb ? (
             <View testID="tabledeck-infinitive" style={[styles.infChip, { backgroundColor: colors.background, borderColor: colors.tabIconDefault }, themedEdgeStyle(g)]}>
               <Text style={[styles.infChipText, { color: colors.text }]}>{current.verb}</Text>
             </View>
