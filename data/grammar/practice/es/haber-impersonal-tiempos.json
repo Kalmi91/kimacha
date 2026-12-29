@@ -1794,7 +1794,9 @@
      "accept": [
       "Ahora hay mucha gente.",
       "ahora hay mucha gente",
-      "hay mucha gente ahora"
+      "hay mucha gente ahora",
+      "ahora hay muchas personas",
+      "hay muchas personas ahora"
      ],
      "cat": 0,
      "why": {
@@ -1817,7 +1819,8 @@
       "hay un banco cerca",
       "hay un banco aquí cerca",
       "hay un banco por aquí",
-      "cerca hay un banco"
+      "cerca hay un banco",
+      "hay un banco cerca de aquí"
      ],
      "cat": 0,
      "why": {
@@ -1881,7 +1884,9 @@
      "accept": [
       "Siempre había mucha gente.",
       "siempre había mucha gente",
-      "había mucha gente siempre"
+      "había mucha gente siempre",
+      "siempre había muchas personas",
+      "había muchas personas siempre"
      ],
      "cat": 1,
      "why": {
@@ -2015,7 +2020,9 @@
      "accept": [
       "Ayer hubo que cambiar el plan.",
       "ayer hubo que cambiar el plan",
-      "hubo que cambiar el plan ayer"
+      "hubo que cambiar el plan ayer",
+      "ayer tuvimos que cambiar el plan",
+      "tuvimos que cambiar el plan ayer"
      ],
      "cat": 2,
      "why": {
@@ -2036,7 +2043,9 @@
      "accept": [
       "Hoy hay poca gente en mi calle.",
       "hoy hay poca gente en mi calle",
-      "hay poca gente en mi calle hoy"
+      "hay poca gente en mi calle hoy",
+      "hoy hay pocas personas en mi calle",
+      "hay pocas personas en mi calle hoy"
      ],
      "cat": 0,
      "why": {
@@ -2057,7 +2066,10 @@
      "accept": [
       "Antes había que esperar una hora.",
       "antes había que esperar una hora",
-      "había que esperar una hora antes"
+      "había que esperar una hora antes",
+      "antes teníamos que esperar una hora",
+      "teníamos que esperar una hora antes",
+      "teníamos que esperar una hora"
      ],
      "cat": 1,
      "why": {

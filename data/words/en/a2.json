@@ -368,7 +368,7 @@
     "topic": "travel",
     "topicOrder": 10,
     "sentence_es": "¡Nuestras vacaciones empiezan la próxima semana!",
-    "sentence_en": "Our holiday starts next week!",
+    "sentence_en": "Our vacation starts next week!",
     "pos": "noun",
     "gender": "f"
   },
@@ -605,8 +605,8 @@
     "en": "promise",
     "topic": "will",
     "topicOrder": 7,
-    "sentence_es": "Te lo prometo, no voy a llegar tarde otra vez.",
-    "sentence_en": "I promise I will not be late again.",
+    "sentence_es": "Es una promesa: no voy a llegar tarde otra vez.",
+    "sentence_en": "It's a promise: I will not be late again.",
     "pos": "noun",
     "gender": "f"
   },
@@ -743,7 +743,7 @@
     "topic": "shopping",
     "topicOrder": 7,
     "sentence_es": "¿Paga en efectivo o con tarjeta?",
-    "sentence_en": "Do you pay by cash or by card?",
+    "sentence_en": "Do you pay in cash or by card?",
     "pos": "phrase"
   },
   {
@@ -1523,7 +1523,7 @@
     "topic": "education",
     "topicOrder": 3,
     "sentence_es": "Tengo un examen el viernes, así que estudio.",
-    "sentence_en": "I have an exam on Friday, so I study.",
+    "sentence_en": "I have an exam on Friday, so I'm studying.",
     "pos": "noun",
     "gender": "m"
   },
@@ -1848,8 +1848,8 @@
     "en": "break / rest",
     "topic": "office_work",
     "topicOrder": 8,
-    "sentence_es": "Descansemos diez minutos.",
-    "sentence_en": "Let's rest for ten minutes.",
+    "sentence_es": "Tomemos un descanso de diez minutos.",
+    "sentence_en": "Let's take a ten-minute break.",
     "pos": "noun",
     "gender": "m"
   },
@@ -2314,7 +2314,7 @@
     "en": "brought",
     "topic": "past_simple_irregular",
     "topicOrder": 24,
-    "sentence_es": "Ella llevó un pastel a la fiesta.",
+    "sentence_es": "Ella trajo un pastel a la fiesta.",
     "sentence_en": "She brought a cake to the party.",
     "pos": "adj"
   },
@@ -2860,11 +2860,11 @@
     "id": 5655,
     "level": "A2",
     "es": "el carrito",
-    "en": "trolley / shopping cart",
+    "en": "shopping cart / trolley",
     "topic": "shopping",
     "topicOrder": 18,
     "sentence_es": "Toma un carrito, las bolsas están pesadas.",
-    "sentence_en": "Take a trolley, the bags are heavy.",
+    "sentence_en": "Take a shopping cart, the bags are heavy.",
     "pos": "noun",
     "gender": "m"
   },
@@ -4680,7 +4680,7 @@
     "topic": "travel",
     "topicOrder": 33,
     "sentence_es": "La renta de carros cerca del aeropuerto es barata.",
-    "sentence_en": "The car hire near the airport is cheap.",
+    "sentence_en": "The car rental near the airport is cheap.",
     "pos": "noun",
     "gender": "m"
   },
@@ -4688,11 +4688,11 @@
     "id": 8825,
     "level": "A2",
     "es": "el viaje de ida y vuelta",
-    "en": "return trip / round trip",
+    "en": "round trip / return trip",
     "topic": "travel",
     "topicOrder": 34,
     "sentence_es": "El viaje de ida y vuelta es más barato que dos boletos.",
-    "sentence_en": "The return trip is cheaper than two tickets.",
+    "sentence_en": "The round trip is cheaper than two tickets.",
     "pos": "noun",
     "gender": "m"
   },
@@ -5046,7 +5046,7 @@
     "topic": "feelings",
     "topicOrder": 33,
     "sentence_es": "Esta mañana está de buen humor.",
-    "sentence_en": "His mood is good this morning.",
+    "sentence_en": "He is in a good mood this morning.",
     "pos": "noun",
     "gender": "m"
   },
@@ -5898,11 +5898,11 @@
     "id": 9000,
     "level": "A2",
     "es": "el vecino de al lado",
-    "en": "next door neighbor",
+    "en": "next-door neighbor",
     "topic": "feelings",
     "topicOrder": 37,
     "sentence_es": "El vecino de al lado es muy tranquilo.",
-    "sentence_en": "The next door neighbor is very quiet.",
+    "sentence_en": "The next-door neighbor is very quiet.",
     "pos": "noun",
     "gender": "m"
   },
@@ -6144,9 +6144,8 @@
   {
     "id": 9021,
     "level": "A2",
-    "es": "el más cerca",
+    "es": "el más cercano",
     "en": "the nearest",
-    "hint_es": "Es la tienda *más cerca* de mi casa.",
     "topic": "superlatives",
     "topicOrder": 36,
     "sentence_es": "La farmacia más cercana está en la plaza.",
@@ -6236,7 +6235,7 @@
     "topic": "shopping",
     "topicOrder": 37,
     "sentence_es": "El descuento de estudiante es del diez por ciento.",
-    "sentence_en": "The student discount is ten per cent.",
+    "sentence_en": "The student discount is ten percent.",
     "pos": "noun",
     "gender": "m"
   },
@@ -6244,11 +6243,11 @@
     "id": 9033,
     "level": "A2",
     "es": "el por ciento",
-    "en": "per cent",
+    "en": "percent / per cent",
     "topic": "shopping",
     "topicOrder": 38,
     "sentence_es": "Hoy el precio está veinte por ciento más bajo.",
-    "sentence_en": "The price is twenty per cent lower today.",
+    "sentence_en": "The price is twenty percent lower today.",
     "pos": "noun",
     "gender": "m"
   },
@@ -6505,7 +6504,7 @@
     "topic": "education",
     "topicOrder": 41,
     "sentence_es": "Esta frase es muy larga para mí.",
-    "sentence_en": "This phrase is too long for me.",
+    "sentence_en": "This sentence is too long for me.",
     "pos": "noun",
     "gender": "f"
   },
@@ -6582,11 +6581,11 @@
     "id": 9062,
     "level": "A2",
     "es": "repasar",
-    "en": "to revise / to review",
+    "en": "to review / to revise",
     "topic": "education",
     "topicOrder": 48,
     "sentence_es": "Repaso las palabras todas las tardes.",
-    "sentence_en": "I revise the words every afternoon.",
+    "sentence_en": "I review the words every afternoon.",
     "pos": "verb"
   },
   {
@@ -6702,7 +6701,7 @@
     "topic": "education",
     "topicOrder": 56,
     "sentence_es": "No recuerdo su nombre.",
-    "sentence_en": "I do not recall his name.",
+    "sentence_en": "I do not remember his name.",
     "pos": "verb"
   },
   {
@@ -6970,11 +6969,11 @@
     "id": 9127,
     "level": "A2",
     "es": "cambiar de trabajo",
-    "en": "to change job",
+    "en": "to change jobs",
     "topic": "office_work",
     "topicOrder": 55,
     "sentence_es": "Él quiere cambiar de trabajo este año.",
-    "sentence_en": "He wants to change job this year.",
+    "sentence_en": "He wants to change jobs this year.",
     "pos": "phrase"
   },
   {
@@ -6985,7 +6984,7 @@
     "topic": "office_work",
     "topicOrder": 56,
     "sentence_es": "Ella busca trabajo en otra ciudad.",
-    "sentence_en": "She looks for a job in another city.",
+    "sentence_en": "She is looking for a job in another city.",
     "pos": "phrase"
   },
   {
@@ -7008,7 +7007,7 @@
     "topic": "office_work",
     "topicOrder": 58,
     "sentence_es": "Las ventas suben en diciembre.",
-    "sentence_en": "The sales go up in December.",
+    "sentence_en": "Sales go up in December.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7021,7 +7020,7 @@
     "topic": "office_work",
     "topicOrder": 59,
     "sentence_es": "Los precios suben cada año.",
-    "sentence_en": "The prices go up every year.",
+    "sentence_en": "Prices go up every year.",
     "pos": "verb"
   },
   {
@@ -7075,8 +7074,8 @@
     "en": "restaurant bill",
     "topic": "shopping",
     "topicOrder": 46,
-    "sentence_es": "¿Nos trae la cuenta, por favor?",
-    "sentence_en": "Can we have the restaurant bill, please?",
+    "sentence_es": "Pagué la cuenta del restaurante con tarjeta.",
+    "sentence_en": "I paid the restaurant bill by card.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7163,11 +7162,11 @@
     "id": 9144,
     "level": "A2",
     "es": "esperamos mucho",
-    "en": "we waited a lot",
+    "en": "we waited a long time",
     "topic": "past_simple_regular",
     "topicOrder": 38,
     "sentence_es": "Esperamos mucho en el aeropuerto.",
-    "sentence_en": "We waited a lot at the airport.",
+    "sentence_en": "We waited a long time at the airport.",
     "pos": "phrase"
   },
   {
@@ -7229,11 +7228,11 @@
     "id": 9150,
     "level": "A2",
     "es": "pude ayudar",
-    "en": "I could help",
+    "en": "I was able to help",
     "topic": "past_simple_irregular",
     "topicOrder": 40,
     "sentence_es": "Pude ayudarlo con las cajas.",
-    "sentence_en": "I could help him with the boxes.",
+    "sentence_en": "I was able to help him with the boxes.",
     "pos": "phrase"
   },
   {
@@ -7591,7 +7590,7 @@
     "topic": "shopping",
     "topicOrder": 49,
     "sentence_es": "La ropa de invierno está en oferta en marzo.",
-    "sentence_en": "The winter clothes are on sale in March.",
+    "sentence_en": "Winter clothes are on sale in March.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7603,7 +7602,7 @@
     "topic": "shopping",
     "topicOrder": 50,
     "sentence_es": "La ropa de verano es más barata en septiembre.",
-    "sentence_en": "The summer clothes are cheaper in September.",
+    "sentence_en": "Summer clothes are cheaper in September.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7680,11 +7679,11 @@
     "id": 9222,
     "level": "A2",
     "es": "la comida para llevar",
-    "en": "takeaway food / takeout food",
+    "en": "takeout food / takeaway food",
     "topic": "shopping",
     "topicOrder": 57,
     "sentence_es": "Pedimos comida para llevar y vimos la tele.",
-    "sentence_en": "We ordered takeaway food and watched TV.",
+    "sentence_en": "We ordered takeout food and watched TV.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7751,11 +7750,11 @@
     "id": 9228,
     "level": "A2",
     "es": "el trabajo a tiempo parcial",
-    "en": "part time job",
+    "en": "part-time job",
     "topic": "office_work",
     "topicOrder": 63,
     "sentence_es": "Mi hermana tiene un trabajo de medio tiempo en una tienda.",
-    "sentence_en": "My sister has a part time job in a store.",
+    "sentence_en": "My sister has a part-time job in a store.",
     "pos": "noun",
     "gender": "m"
   },
@@ -7763,11 +7762,11 @@
     "id": 9229,
     "level": "A2",
     "es": "el trabajo a tiempo completo",
-    "en": "full time job",
+    "en": "full-time job",
     "topic": "office_work",
     "topicOrder": 64,
     "sentence_es": "Él busca un trabajo de tiempo completo.",
-    "sentence_en": "He looks for a full time job.",
+    "sentence_en": "He is looking for a full-time job.",
     "pos": "noun",
     "gender": "m"
   },
@@ -8096,7 +8095,6 @@
     "level": "A2",
     "es": "más cerca",
     "en": "nearer",
-    "hint_es": "La farmacia está *más cerca* que el hospital.",
     "topic": "comparatives",
     "topicOrder": 41,
     "sentence_es": "La farmacia está más cerca que el hospital.",
@@ -8142,7 +8140,7 @@
   {
     "id": 9264,
     "level": "A2",
-    "es": "el hotel más cerca",
+    "es": "el hotel más cercano",
     "en": "the nearest hotel",
     "topic": "superlatives",
     "topicOrder": 40,
@@ -8298,7 +8296,7 @@
     "topic": "technology",
     "topicOrder": 52,
     "sentence_es": "Mis fotos están en la nube.",
-    "sentence_en": "My photos are in the cloud storage.",
+    "sentence_en": "My photos are in cloud storage.",
     "pos": "noun",
     "gender": "f"
   },
@@ -8309,7 +8307,7 @@
     "en": "computer mouse",
     "topic": "technology",
     "topicOrder": 53,
-    "sentence_es": "El ratón de la computadora está descompuesto.",
+    "sentence_es": "El ratón de la computadora está descompuesto, necesito uno nuevo.",
     "sentence_en": "The computer mouse is broken, I need a new one.",
     "pos": "noun",
     "gender": "m"
@@ -8322,7 +8320,7 @@
     "topic": "technology",
     "topicOrder": 54,
     "sentence_es": "La tecla A de mi teclado no funciona.",
-    "sentence_en": "The A key of my keyboard doesn't work.",
+    "sentence_en": "The A key on my keyboard doesn't work.",
     "pos": "noun",
     "gender": "f"
   },
@@ -8576,7 +8574,7 @@
   {
     "id": 9332,
     "level": "A2",
-    "es": "la fruta del día",
+    "es": "la fruta diaria",
     "en": "daily fruit",
     "topic": "health",
     "topicOrder": 63,
@@ -8870,11 +8868,11 @@
     "id": 9358,
     "level": "A2",
     "es": "mudarse",
-    "en": "to move house",
+    "en": "to move (to a new home)",
     "topic": "going_to",
     "topicOrder": 40,
     "sentence_es": "Nos mudamos de casa en septiembre.",
-    "sentence_en": "We move house in September.",
+    "sentence_en": "We are moving to a new home in September.",
     "pos": "verb"
   },
   {
@@ -8918,7 +8916,7 @@
     "topic": "shopping",
     "topicOrder": 61,
     "sentence_es": "El pago con tarjeta es fácil y rápido.",
-    "sentence_en": "The payment by card is easy and fast.",
+    "sentence_en": "Payment by card is easy and fast.",
     "pos": "noun",
     "gender": "m"
   },

@@ -288,6 +288,27 @@
         "en": "owner (female)",
         "es": "dueña (la propietaria)"
       }
+    },
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "traiga",
+      "gloss": {
+        "en": "(that) he or she brings",
+        "es": "subjuntivo de traer: él, ella"
+      }
+    },
+    {
+      "word": "amaneciera",
+      "gloss": {
+        "en": "(before) it got light",
+        "es": "subjuntivo pasado de amanecer: salir el sol"
+      }
     }
   ],
   "items": [
@@ -817,13 +838,8 @@
       "verb": "forma",
       "person": "Me alegra que por fin ___ (tú, terminar) la declaración de impuestos.",
       "answer": "hayas terminado",
-      "table": "concordancia-frases",
-      "wrong": {
-        "termines": {
-          "en": "Por fin says it is done already, so you need the perfect: hayas terminado.",
-          "es": "Por fin dice que ya está hecho, así que va el perfecto: hayas terminado."
-        }
-      }
+      "accept": ["termines"],
+      "table": "concordancia-frases"
     },
     {
       "id": "ct-form-05",
@@ -831,13 +847,8 @@
       "verb": "forma",
       "person": "Es posible que el banco ya ___ (cobrar) la comisión de este mes.",
       "answer": "haya cobrado",
-      "table": "concordancia-frases",
-      "wrong": {
-        "cobre": {
-          "en": "Ya asks about something done before now: haya cobrado.",
-          "es": "Ya pregunta por algo hecho antes de ahora: haya cobrado."
-        }
-      }
+      "accept": ["cobre"],
+      "table": "concordancia-frases"
     },
     {
       "id": "ct-form-06",
@@ -845,13 +856,8 @@
       "verb": "forma",
       "person": "Ojalá que los vecinos ya ___ (sacar) la basura.",
       "answer": "hayan sacado",
-      "table": "concordancia-frases",
-      "wrong": {
-        "saquen": {
-          "en": "Ya asks whether it is done by now: hayan sacado.",
-          "es": "Ya pregunta si a estas alturas está hecho: hayan sacado."
-        }
-      }
+      "accept": ["saquen"],
+      "table": "concordancia-frases"
     },
     {
       "id": "ct-form-07",
@@ -1224,6 +1230,1035 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "ct-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I want you to come soon. (Begin: Quería…)",
+        "es": "Quiero que vengas pronto."
+      },
+      "answer": "Quería que vinieras pronto.",
+      "accept": [
+        "Quería que vinieses pronto.",
+        "Yo quería que vinieras pronto.",
+        "Yo quería que vinieses pronto."
+      ],
+      "wordIds": [
+        "23",
+        "80",
+        "175"
+      ],
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (quería que vinieras).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (quería que vinieras)."
+      }
+    },
+    {
+      "id": "ct-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "It is necessary that everyone helps. (Begin: Era…)",
+        "es": "Es necesario que todos ayuden."
+      },
+      "answer": "Era necesario que todos ayudaran.",
+      "accept": [
+        "Era necesario que todos ayudasen.",
+        "Era necesario que ayudaran todos.",
+        "Era necesario que ayudasen todos."
+      ],
+      "wordIds": [
+        "408",
+        "148",
+        "11"
+      ],
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (era necesario que ayudaran).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (era necesario que ayudaran)."
+      }
+    },
+    {
+      "id": "ct-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "The doctor asks me to eat less. (pidió)",
+        "es": "El médico me pide que coma menos."
+      },
+      "answer": "El médico me pidió que comiera menos.",
+      "accept": [
+        "El médico me pidió que comiese menos."
+      ],
+      "wordIds": [
+        "223",
+        "25",
+        "154"
+      ],
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (pidió que comiera).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (pidió que comiera)."
+      }
+    },
+    {
+      "id": "ct-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I don't think they know the truth. (Begin: No creía…)",
+        "es": "No creo que sepan la verdad."
+      },
+      "answer": "No creía que supieran la verdad.",
+      "accept": [
+        "No creía que supiesen la verdad."
+      ],
+      "wordIds": [
+        "215",
+        "74"
+      ],
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (no creía que supieran).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (no creía que supieran)."
+      }
+    },
+    {
+      "id": "ct-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I like you telling me the truth. (Begin: Me gustaba…)",
+        "es": "Me gusta que me digas la verdad."
+      },
+      "answer": "Me gustaba que me dijeras la verdad.",
+      "accept": [
+        "Me gustaba que me dijeses la verdad."
+      ],
+      "wordIds": [
+        "88",
+        "79"
+      ],
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (me gustaba que dijeras).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (me gustaba que dijeras)."
+      }
+    },
+    {
+      "id": "ct-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I'm afraid the dog will escape. (Begin: Temía…)",
+        "es": "Temo que el perro se escape."
+      },
+      "answer": "Temía que el perro se escapara.",
+      "accept": [
+        "Temía que el perro se escapase.",
+        "Temía que se escapara el perro.",
+        "Temía que se escapase el perro."
+      ],
+      "wordIds": [
+        "1654",
+        "1208"
+      ],
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (temía que se escapara).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (temía que se escapara)."
+      }
+    },
+    {
+      "id": "ct-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "I hope Ana arrives safely. (Now: it has already happened.)",
+        "es": "Espero que Ana llegue bien."
+      },
+      "answer": "Espero que Ana haya llegado bien.",
+      "accept": [
+        "Espero que haya llegado bien Ana."
+      ],
+      "wordIds": [
+        "150",
+        "149",
+        "3",
+        "105"
+      ],
+      "why": {
+        "en": "Main verb in the present, earlier action: haya + participle (espero que haya llegado).",
+        "es": "Principal en presente y acción anterior: haya + participio (espero que haya llegado)."
+      }
+    },
+    {
+      "id": "ct-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "subjuntivo-perfecto"
+      },
+      "prompt": {
+        "en": "I'm glad you are winning. (Now: it has already happened.)",
+        "es": "Me alegro de que ganes."
+      },
+      "answer": "Me alegro de que hayas ganado.",
+      "accept": [
+        "Me alegro de que tú hayas ganado."
+      ],
+      "wordIds": [
+        "812",
+        "232",
+        "105"
+      ],
+      "why": {
+        "en": "Main verb in the present, earlier action: haya + participle (me alegro de que hayas ganado).",
+        "es": "Principal en presente y acción anterior: haya + participio (me alegro de que hayas ganado)."
+      }
+    },
+    {
+      "id": "ct-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I'm sorry they have missed the flight. (Begin: Sentí…)",
+        "es": "Siento que hayan perdido el vuelo."
+      },
+      "answer": "Sentí que hubieran perdido el vuelo.",
+      "accept": [
+        "Sentí que hubiesen perdido el vuelo.",
+        "Sentía que hubieran perdido el vuelo.",
+        "Sentía que hubiesen perdido el vuelo."
+      ],
+      "wordIds": [
+        "222",
+        "105",
+        "233",
+        "1655"
+      ],
+      "why": {
+        "en": "Main verb in the past, earlier action: hubiera + participle (sentí que hubieran perdido).",
+        "es": "Principal en pasado y acción anterior: hubiera + participio (sentí que hubieran perdido)."
+      }
+    },
+    {
+      "id": "ct-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-perfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "I find it odd that nobody has called. (Begin: Me extrañó…)",
+        "es": "Me extraña que nadie haya llamado."
+      },
+      "answer": "Me extrañó que nadie hubiera llamado.",
+      "accept": [
+        "Me extrañó que nadie hubiese llamado.",
+        "Me extrañaba que nadie hubiera llamado.",
+        "Me extrañaba que nadie hubiese llamado."
+      ],
+      "wordIds": [
+        "1061",
+        "164",
+        "105",
+        "89"
+      ],
+      "why": {
+        "en": "Main verb in the past, earlier action: hubiera + participle (me extrañó que hubiera llamado).",
+        "es": "Principal en pasado y acción anterior: hubiera + participio (me extrañó que hubiera llamado)."
+      }
+    },
+    {
+      "id": "ct-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer mi jefe me ___ que me ___ hasta las ocho. (pedir; quedarse)",
+      "answers": [
+        "pidió",
+        "quedara"
+      ],
+      "accept": [
+        [],
+        [
+          "quedase"
+        ]
+      ],
+      "tr": {
+        "en": "Yesterday my boss asked me to stay until eight.",
+        "es": "Ayer mi jefe me pidió que me quedara hasta las ocho. (pedir; quedarse)"
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (pidió que me quedara).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (pidió que me quedara)."
+      }
+    },
+    {
+      "id": "ct-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mañana te ___ dónde estoy para que ___ a buscarme. (decir, yo; venir, tú)",
+      "answers": [
+        "diré",
+        "vengas"
+      ],
+      "tr": {
+        "en": "Tomorrow I'll tell you where I am so that you can come and pick me up.",
+        "es": "Mañana te diré dónde estoy para que vengas a buscarme. (decir, yo; venir, tú)"
+      },
+      "why": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (diré para que vengas).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (diré para que vengas)."
+      }
+    },
+    {
+      "id": "ct-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Habla como si ___ rico y como si ___ viajado mucho. (ser; haber)",
+      "answers": [
+        "fuera",
+        "hubiera"
+      ],
+      "accept": [
+        [
+          "fuese"
+        ],
+        [
+          "hubiese"
+        ]
+      ],
+      "tr": {
+        "en": "He talks as if he were rich and as if he had travelled a lot.",
+        "es": "Habla como si fuera rico y como si hubiera viajado mucho. (ser; haber)"
+      },
+      "why": {
+        "en": "Como si always takes the imperfect or past perfect subjunctive: como si fuera, como si hubiera viajado.",
+        "es": "Como si lleva siempre imperfecto o pluscuamperfecto de subjuntivo: como si fuera, como si hubiera viajado."
+      }
+    },
+    {
+      "id": "ct-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me ___ que ___ a mi boda. (gustar; venir, tú)",
+      "answers": [
+        "gustaría",
+        "vinieras"
+      ],
+      "accept": [
+        [
+          "gusta",
+          "gustó",
+          "gustaba"
+        ],
+        [
+          "vinieses",
+          "vengas"
+        ]
+      ],
+      "tr": {
+        "en": "I would like you to come to my wedding.",
+        "es": "Me gustaría que vinieras a mi boda. (gustar; venir, tú)"
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (me gustaría que vinieras).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (me gustaría que vinieras)."
+      }
+    },
+    {
+      "id": "ct-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es raro que Luis no ___ ___ todavía. (haber; llamar)",
+      "answers": [
+        "haya",
+        "llamado"
+      ],
+      "tr": {
+        "en": "It is strange that Luis hasn't called yet.",
+        "es": "Es raro que Luis no haya llamado todavía. (haber; llamar)"
+      },
+      "why": {
+        "en": "Main verb in the present, earlier action: haya + participle (es raro que haya llamado).",
+        "es": "Principal en presente y acción anterior: haya + participio (es raro que haya llamado)."
+      }
+    },
+    {
+      "id": "ct-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El profesor nos prohibió que ___ el celular y que ___. (usar; hablar, nosotros)",
+      "answers": [
+        "usáramos",
+        "habláramos"
+      ],
+      "accept": [
+        [
+          "usásemos"
+        ],
+        [
+          "hablásemos"
+        ]
+      ],
+      "tr": {
+        "en": "The teacher forbade us to use our phones and to talk.",
+        "es": "El profesor nos prohibió que usáramos el celular y que habláramos. (usar; hablar, nosotros)"
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (prohibió que usáramos).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (prohibió que usáramos)."
+      }
+    },
+    {
+      "id": "ct-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En la clase de ayer no ___ nadie que ___ la respuesta. (haber; saber)",
+      "answers": [
+        "había",
+        "supiera"
+      ],
+      "accept": [
+        [
+          "hubo"
+        ],
+        [
+          "supiese"
+        ]
+      ],
+      "tr": {
+        "en": "In yesterday's class there was nobody who knew the answer.",
+        "es": "En la clase de ayer no había nadie que supiera la respuesta. (haber; saber)"
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (no había nadie que supiera).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (no había nadie que supiera)."
+      }
+    },
+    {
+      "id": "ct-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Dudo que ayer ___ en casa; no creo que ___ ahora. (estar; mentir, ellos)",
+      "answers": [
+        "estuvieran",
+        "mientan"
+      ],
+      "accept": [
+        [
+          "estuviesen",
+          "hayan estado"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "I doubt that they were at home yesterday; I don't think they are lying now.",
+        "es": "Dudo que ayer estuvieran en casa; no creo que mientan ahora. (estar; mentir, ellos)"
+      },
+      "why": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (now: que mientan).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (ahora: que mientan)."
+      }
+    },
+    {
+      "id": "ct-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El año pasado le ___ un abrigo para que no ___ frío. (comprar, yo; tener)",
+      "answers": [
+        "compré",
+        "tuviera"
+      ],
+      "accept": [
+        [],
+        [
+          "tuviese"
+        ]
+      ],
+      "tr": {
+        "en": "Last year I bought him a coat so that he wouldn't be cold.",
+        "es": "El año pasado le compré un abrigo para que no tuviera frío. (comprar, yo; tener)"
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (compré para que tuviera).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (compré para que tuviera)."
+      }
+    },
+    {
+      "id": "ct-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me dolió que ella no me ___ ___. (haber; invitar)",
+      "answers": [
+        "hubiera",
+        "invitado"
+      ],
+      "accept": [
+        [
+          "hubiese",
+          "haya"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "It hurt me that she hadn't invited me.",
+        "es": "Me dolió que ella no me hubiera invitado. (haber; invitar)"
+      },
+      "why": {
+        "en": "Main verb in the past, earlier action: hubiera + participle (me dolió que hubiera invitado).",
+        "es": "Principal en pasado y acción anterior: hubiera + participio (me dolió que hubiera invitado)."
+      }
+    },
+    {
+      "id": "ct-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quería que tú me ayudes.",
+      "wrongIndex": 4,
+      "answer": "ayudaras",
+      "accept": [
+        "ayudases"
+      ],
+      "explain": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (quería que ayudaras).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (quería que ayudaras)."
+      },
+      "tr": {
+        "en": "I wanted you to help me.",
+        "es": "Quería que tú me ayudaras."
+      }
+    },
+    {
+      "id": "ct-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Espero que mañana hiciera buen tiempo.",
+      "wrongIndex": 3,
+      "answer": "haga",
+      "explain": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (espero que haga).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (espero que haga)."
+      },
+      "tr": {
+        "en": "I hope the weather is good tomorrow.",
+        "es": "Espero que mañana haga buen tiempo."
+      }
+    },
+    {
+      "id": "ct-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me mira como si soy un fantasma.",
+      "wrongIndex": 4,
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "explain": {
+        "en": "Como si always takes the imperfect or past perfect subjunctive: como si fuera.",
+        "es": "Como si lleva siempre imperfecto o pluscuamperfecto de subjuntivo: como si fuera."
+      },
+      "tr": {
+        "en": "She looks at me as if I were a ghost.",
+        "es": "Me mira como si fuera un fantasma."
+      }
+    },
+    {
+      "id": "ct-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Era importante que ellos lleguen temprano.",
+      "wrongIndex": 4,
+      "answer": "llegaran",
+      "accept": [
+        "llegasen"
+      ],
+      "explain": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (era importante que llegaran).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (era importante que llegaran)."
+      },
+      "tr": {
+        "en": "It was important that they arrived early.",
+        "es": "Era importante que ellos llegaran temprano."
+      }
+    },
+    {
+      "id": "ct-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me alegro de que ya hubieras terminado.",
+      "wrongIndex": 5,
+      "answer": "hayas",
+      "explain": {
+        "en": "Main verb in the present, earlier action: haya + participle (me alegro de que hayas terminado).",
+        "es": "Principal en presente y acción anterior: haya + participio (me alegro de que hayas terminado)."
+      },
+      "tr": {
+        "en": "I'm glad you have already finished.",
+        "es": "Me alegro de que ya hayas terminado."
+      }
+    },
+    {
+      "id": "ct-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nos pidieron que salgamos del edificio.",
+      "wrongIndex": 3,
+      "answer": "saliéramos",
+      "accept": [
+        "saliésemos"
+      ],
+      "explain": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (pidieron que saliéramos).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (pidieron que saliéramos)."
+      },
+      "tr": {
+        "en": "They asked us to leave the building.",
+        "es": "Nos pidieron que saliéramos del edificio."
+      }
+    },
+    {
+      "id": "ct-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Le diré a Marta que te llamara.",
+      "wrongIndex": 6,
+      "answer": "llame",
+      "explain": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (le diré que llame).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (le diré que llame)."
+      },
+      "tr": {
+        "en": "I'll tell Marta to call you.",
+        "es": "Le diré a Marta que te llame."
+      }
+    },
+    {
+      "id": "ct-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Preferiría que no fumas aquí.",
+      "wrongIndex": 3,
+      "answer": "fumaras",
+      "accept": [
+        "fumases"
+      ],
+      "explain": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (preferiría que no fumaras).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (preferiría que no fumaras)."
+      },
+      "tr": {
+        "en": "I would prefer you not to smoke here.",
+        "es": "Preferiría que no fumaras aquí."
+      }
+    },
+    {
+      "id": "ct-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me sorprendió que el tren ya ha salido.",
+      "wrongIndex": 6,
+      "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
+      "explain": {
+        "en": "Main verb in the past, earlier action: hubiera + participle (me sorprendió que hubiera salido).",
+        "es": "Principal en pasado y acción anterior: hubiera + participio (me sorprendió que hubiera salido)."
+      },
+      "tr": {
+        "en": "I was surprised that the train had already left.",
+        "es": "Me sorprendió que el tren ya hubiera salido."
+      }
+    },
+    {
+      "id": "ct-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Buscaban a alguien que habla francés.",
+      "wrongIndex": 4,
+      "answer": "hablara",
+      "accept": [
+        "hablase"
+      ],
+      "explain": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (buscaban a alguien que hablara).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (buscaban a alguien que hablara)."
+      },
+      "tr": {
+        "en": "They were looking for someone who spoke French.",
+        "es": "Buscaban a alguien que hablara francés."
+      }
+    },
+    {
+      "id": "ct-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "ser",
+        "haber"
+      ],
+      "es": "Ahorraron para que su hija ___ estudiar.",
+      "word": "poder",
+      "answer": "pudiera",
+      "accept": [
+        "pueda",
+        "pudiese"
+      ],
+      "tr": {
+        "en": "They saved so that their daughter could study.",
+        "es": "Ahorraron para que su hija pudiera estudiar."
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (ahorraron para que pudiera).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (ahorraron para que pudiera)."
+      }
+    },
+    {
+      "id": "ct-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "ser",
+        "haber"
+      ],
+      "es": "Quiero que mi hijo ___ feliz.",
+      "word": "ser",
+      "answer": "sea",
+      "tr": {
+        "en": "I want my son to be happy.",
+        "es": "Quiero que mi hijo sea feliz."
+      },
+      "why": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (quiero que sea).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (quiero que sea)."
+      }
+    },
+    {
+      "id": "ct-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "ser",
+        "haber"
+      ],
+      "es": "Ojalá no ___ guerras en el mundo.",
+      "word": "haber",
+      "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
+      "tr": {
+        "en": "I wish there were no wars in the world.",
+        "es": "Ojalá no hubiera guerras en el mundo."
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (ojalá + something not real now: hubiera).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (ojalá + algo no real ahora: hubiera)."
+      }
+    },
+    {
+      "id": "ct-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "irse",
+        "traer",
+        "abrir"
+      ],
+      "es": "Les dije a los niños que ___ a la cama.",
+      "word": "irse",
+      "answer": "se fueran",
+      "accept": [
+        "se fuesen"
+      ],
+      "tr": {
+        "en": "I told the children to go to bed.",
+        "es": "Les dije a los niños que se fueran a la cama."
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (dije que se fueran).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (dije que se fueran)."
+      }
+    },
+    {
+      "id": "ct-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "irse",
+        "traer",
+        "abrir"
+      ],
+      "es": "Dile al mesero que nos ___ más pan.",
+      "word": "traer",
+      "answer": "traiga",
+      "tr": {
+        "en": "Tell the waiter to bring us more bread.",
+        "es": "Dile al mesero que nos traiga más pan."
+      },
+      "why": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (dile que traiga).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (dile que traiga)."
+      }
+    },
+    {
+      "id": "ct-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "irse",
+        "traer",
+        "abrir"
+      ],
+      "es": "La policía ordenó que el hombre ___ el coche.",
+      "word": "abrir",
+      "answer": "abriera",
+      "accept": [
+        "abriese"
+      ],
+      "tr": {
+        "en": "The police ordered the man to open the car.",
+        "es": "La policía ordenó que el hombre abriera el coche."
+      },
+      "why": {
+        "en": "Main verb in the past or conditional, action at the same time or later: imperfect subjunctive (ordenó que abriera).",
+        "es": "Principal en pasado o condicional y acción simultánea o posterior: imperfecto de subjuntivo (ordenó que abriera)."
+      }
+    },
+    {
+      "id": "ct-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dormir",
+        "saber",
+        "romper"
+      ],
+      "es": "No hagas ruido para que el bebé ___.",
+      "word": "dormir",
+      "answer": "duerma",
+      "accept": [
+        "se duerma"
+      ],
+      "tr": {
+        "en": "Don't make any noise so that the baby sleeps.",
+        "es": "No hagas ruido para que el bebé duerma."
+      },
+      "why": {
+        "en": "Main verb in the present or future, action at the same time or later: present subjunctive (no hagas ruido para que duerma).",
+        "es": "Principal en presente o futuro y acción simultánea o posterior: presente de subjuntivo (no hagas ruido para que duerma)."
+      }
+    },
+    {
+      "id": "ct-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dormir",
+        "saber",
+        "romper"
+      ],
+      "es": "Actuó como si no ___ nada.",
+      "word": "saber",
+      "answer": "supiera",
+      "accept": [
+        "supiese"
+      ],
+      "tr": {
+        "en": "She acted as if she knew nothing.",
+        "es": "Actuó como si no supiera nada."
+      },
+      "why": {
+        "en": "Como si always takes the imperfect or past perfect subjunctive: como si no supiera.",
+        "es": "Como si lleva siempre imperfecto o pluscuamperfecto de subjuntivo: como si no supiera."
+      }
+    },
+    {
+      "id": "ct-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dormir",
+        "saber",
+        "romper"
+      ],
+      "es": "Temo que los niños ya ___ el juguete.",
+      "word": "romper",
+      "answer": "hayan roto",
+      "tr": {
+        "en": "I'm afraid the children have already broken the toy.",
+        "es": "Temo que los niños ya hayan roto el juguete."
+      },
+      "why": {
+        "en": "Main verb in the present, earlier action: haya + participle (temo que hayan roto).",
+        "es": "Principal en presente y acción anterior: haya + participio (temo que hayan roto)."
+      }
+    },
+    {
+      "id": "ct-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "haya",
+        "hubiera",
+        "ha"
+      ],
+      "es": "Negó que su hermano ___ estado allí esa noche.",
+      "word": "hubiera",
+      "answer": "hubiera",
+      "accept": [
+        "haya",
+        "hubiese"
+      ],
+      "tr": {
+        "en": "He denied that his brother had been there that night.",
+        "es": "Negó que su hermano hubiera estado allí esa noche."
+      },
+      "why": {
+        "en": "Main verb in the past, earlier action: hubiera + participle (negó que hubiera estado).",
+        "es": "Principal en pasado y acción anterior: hubiera + participio (negó que hubiera estado)."
+      }
+    },
+    {
+      "id": "ct-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I didn't want anyone to find out.",
+        "es": "No quería que nadie se enterara."
+      },
+      "es": "No quería que nadie se enterara."
+    },
+    {
+      "id": "ct-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm telling you so that you know.",
+        "es": "Te lo cuento para que lo sepas."
+      },
+      "es": "Te lo cuento para que lo sepas.",
+      "accept": [
+        "Para que lo sepas te lo cuento"
+      ]
+    },
+    {
+      "id": "ct-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I would love you to write to me soon.",
+        "es": "Me encantaría que me escribieras pronto."
+      },
+      "es": "Me encantaría que me escribieras pronto."
+    },
+    {
+      "id": "ct-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He was shouting as if something hurt him.",
+        "es": "Gritaba como si le doliera algo."
+      },
+      "es": "Gritaba como si le doliera algo.",
+      "accept": [
+        "Gritaba como si algo le doliera"
+      ]
+    },
+    {
+      "id": "ct-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is better that we talk tomorrow.",
+        "es": "Es mejor que hablemos mañana."
+      },
+      "es": "Es mejor que hablemos mañana.",
+      "accept": [
+        "Es mejor que mañana hablemos"
+      ]
+    },
+    {
+      "id": "ct-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We left before dawn.",
+        "es": "Salimos antes de que amaneciera."
+      },
+      "es": "Salimos antes de que amaneciera.",
+      "accept": [
+        "Antes de que amaneciera salimos"
+      ]
+    },
+    {
+      "id": "ct-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I found it odd that you hadn't eaten.",
+        "es": "Me extrañó que no hubieras comido."
+      },
+      "es": "Me extrañó que no hubieras comido."
+    },
+    {
+      "id": "ct-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They advised us to drink a lot of water.",
+        "es": "Nos aconsejaron que bebiéramos mucha agua."
+      },
+      "es": "Nos aconsejaron que bebiéramos mucha agua."
+    },
+    {
+      "id": "ct-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish we could stay another week.",
+        "es": "Ojalá pudiéramos quedarnos una semana más."
+      },
+      "es": "Ojalá pudiéramos quedarnos una semana más."
+    },
+    {
+      "id": "ct-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I doubt that they have understood the question.",
+        "es": "Dudo que hayan entendido la pregunta."
+      },
+      "es": "Dudo que hayan entendido la pregunta."
     }
   ]
 }

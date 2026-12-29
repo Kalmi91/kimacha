@@ -9,7 +9,7 @@ import { dismissKeyboardOnTap } from '@/lib/keyboardTap';
 import { useTheme } from '@/lib/ThemeContext';
 import { useModalInsets } from '@/lib/useModalInsets';
 import { useGrammarColors } from '@/lib/grammarColors';
-import { BrutalBox, BrutalButton } from '@/components/grammar/Brutal';
+import { BrutalBox, BrutalButton, textOnFill } from '@/components/grammar/Brutal';
 import TroubleCat from '@/components/TroubleCat';
 import CheckMark from '@/components/CheckMark';
 import { LineIcon } from '@/components/SpeakButton';
@@ -21,6 +21,7 @@ import { IS_PLAY_BUILD, FEEDBACK_URL } from '@/lib/buildFlavor';
 import { FeedbackHeaderContext } from '@/lib/feedbackHeader';
 import { HEADER_CHIP } from '@/components/learn/pcicStyles';
 import { loadSession } from '@/lib/cloud/session';
+import { useButtonNote } from '@/lib/usageNote';
 import { useWideDialog, useWideLayout } from '@/lib/useWideLayout';
 
 // Maintainer: "if feedback comes from the web, show the account it was sent from".
@@ -99,6 +100,18 @@ function ThanksCard() {
   );
 }
 
+// "+1 minute" in the place of the button's icon, on two lines, or on one in the old looks' low button (`low`); the button keeps its size, so the text does not follow the phone's font size.
+function MinuteNote({ color, low = false }: { color: string; low?: boolean }) {
+  const [count, unit] = t().usage.plusOneMinute.split(' ');
+  if (low) return <Text testID="minute-note" allowFontScaling={false} numberOfLines={1} style={[styles.minuteLow, { color }]}>{t().usage.plusOneMinute}</Text>;
+  return (
+    <View testID="minute-note" style={styles.minute}>
+      <Text allowFontScaling={false} style={[styles.minuteCount, { color }]}>{count}</Text>
+      <Text allowFontScaling={false} style={[styles.minuteUnit, { color }]}>{unit}</Text>
+    </View>
+  );
+}
+
 function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props, 'placement'> & { slot: Slot }) {
   const { theme } = useTheme();
   const modalInsets = useModalInsets();
@@ -111,6 +124,12 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
   const wide = useWideLayout();
   // The mouse is over the button (a browser on a PC; a touch screen never sets it).
   const [hovered, setHovered] = useState(false);
+
+  // A full minute of learning, on a screen with no progress bar to say it over: the button lights up in its hover colours and says it.
+  const minute = useButtonNote() !== null;
+  const lit = hovered || minute;
+  const lookColor = lit ? (look === 'line' ? g.b : g.onA) : look === 'night' || look === 'folk' ? g.b : look === 'race' ? g.onB : look === 'sweet' || look === 'radio' ? g.a : g.ink;
+  const brutalFill = !lit ? 'a' : g.b === g.a ? 'ink' : 'b';
 
   const [visible, setVisible] = useState(false);
   // The modal is its own window on Android: its field asks for the keyboard only once that window is up (onShow),
@@ -235,15 +254,17 @@ function FeedbackControl({ level, languagePair, currentCard, slot }: Omit<Props,
       >
         {look ? (
           // The three looks: a line icon in the shape of the level button (One line: no box).
-          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && look !== 'race' && { backgroundColor: hovered ? g.a : g.paper, borderColor: hovered ? g.a : g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' || look === 'folk' ? 24 : look === 'radio' ? 10 : 14 }]}>
-            {look === 'race' ? <SlantFill color={hovered ? g.a : g.b} cut={10} /> : null}
-            <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={hovered ? (look === 'line' ? g.b : g.onA) : look === 'night' || look === 'folk' ? g.b : look === 'race' ? g.onB : look === 'sweet' || look === 'radio' ? g.a : g.ink} size={24} />
+          <View testID="feedback-fab" style={[styles.lookBox, look !== 'line' && look !== 'race' && { backgroundColor: lit ? g.a : g.paper, borderColor: lit ? g.a : g.border, borderWidth: look === 'radio' ? 2 : 1, borderRadius: look === 'sweet' || look === 'folk' ? 24 : look === 'radio' ? 10 : 14 }]}>
+            {look === 'race' ? <SlantFill color={lit ? g.a : g.b} cut={10} /> : null}
+            {minute ? <MinuteNote color={lookColor} /> : <LineIcon name={look === 'sweet' ? { ios: 'heart', android: 'favorite', web: 'favorite' } : { ios: 'bubble', android: 'chat_bubble', web: 'chat_bubble' }} color={lookColor} size={24} />}
           </View>
         ) : g.brutal ? (
           // A square BrutalBox with the fill instead of the circle; the offset is the Learn level chip's, so the shadows match.
-          <BrutalBox testID="feedback-fab" fill={!hovered ? 'a' : g.b === g.a ? 'ink' : 'b'} offset={2} boxStyle={styles.brutalSlotBox}>
-            <Text style={styles.slotText}>💬</Text>
+          <BrutalBox testID="feedback-fab" fill={brutalFill} offset={2} boxStyle={styles.brutalSlotBox}>
+            {minute ? <MinuteNote low color={textOnFill(g, brutalFill)} /> : <Text style={styles.slotText}>💬</Text>}
           </BrutalBox>
+        ) : minute ? (
+          <MinuteNote low color={hovered ? colors.background : colors.onTint} />
         ) : (
           <Text style={styles.slotText}>💬</Text>
         )}
@@ -363,6 +384,10 @@ const styles = StyleSheet.create({
   brutalSlot: { width: HEADER_CHIP.width + 2, height: HEADER_CHIP.height + 2, borderRadius: 0, backgroundColor: 'transparent' },
   brutalSlotBox: { width: HEADER_CHIP.width, height: HEADER_CHIP.height, alignItems: 'center', justifyContent: 'center' },
   slotText: { fontSize: 15 },
+  minute: { alignItems: 'center', justifyContent: 'center' },
+  minuteLow: { fontSize: 13, lineHeight: 16, fontWeight: '700' },
+  minuteCount: { fontSize: 14, lineHeight: 14, fontWeight: '800' },
+  minuteUnit: { fontSize: 11, lineHeight: 12, fontWeight: '700' },
   brutalModal: { padding: 24 },
   brutalModalBtn: { flex: 1 },
   overlay: {

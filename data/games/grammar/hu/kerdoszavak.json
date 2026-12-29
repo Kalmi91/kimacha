@@ -366,7 +366,7 @@
     },
     {
       "id": "kerdoszavak-c05",
-      "sentence": "___ vagy fáradt?",
+      "sentence": "___ vagy fáradt? Mert sokat dolgozom.",
       "options": ["Mikor", "Mennyi", "Miért"],
       "correct": 2,
       "why": {
@@ -384,7 +384,7 @@
         }
       },
       "examples": ["Miért nem jössz?", "Miért nem alszol?"],
-      "tr": { "en": "Why are you tired?", "es": "¿Por qué estás cansado?" }
+      "tr": { "en": "Why are you tired? Because I work a lot.", "es": "¿Por qué estás cansado? Porque trabajo mucho." }
     },
     {
       "id": "kerdoszavak-f05",
@@ -527,7 +527,7 @@
     {
       "id": "kerdoszavak-c09",
       "sentence": "___ víz van a pohárban?",
-      "options": ["Hány", "Milyen", "Mennyi"],
+      "options": ["Hány", "Hogyan", "Mennyi"],
       "correct": 2,
       "why": {
         "en": "víz (water) is not counted one by one, so you ask about the amount: mennyi.",
@@ -538,9 +538,9 @@
           "en": "hány asks for a number of countable things (hány pohár, hány tojás); you cannot count víz that way.",
           "es": "hány pide un número de cosas contables (hány pohár, hány tojás); el víz no se cuenta así."
         },
-        "Milyen": {
-          "en": "Milyen víz van a pohárban? would mean 'What kind of water is in the glass?' (cold, hot), not how much.",
-          "es": "Milyen víz van a pohárban? sería «¿Qué tipo de agua hay en el vaso?» (fría, caliente), no cuánta."
+        "Hogyan": {
+          "en": "hogyan asks how something is done; it cannot stand in front of a noun.",
+          "es": "hogyan pregunta cómo se hace algo; no puede ir delante de un sustantivo."
         }
       },
       "examples": ["Mennyi tej van a hűtőben?", "Mennyi ez?"],
@@ -557,7 +557,7 @@
     },
     {
       "id": "kerdoszavak-c10",
-      "sentence": "___ busz megy a központba?",
+      "sentence": "___ busz megy a központba? A kettes.",
       "options": ["Melyik", "Milyen", "Mikor"],
       "correct": 0,
       "why": {
@@ -575,7 +575,7 @@
         }
       },
       "examples": ["Melyik étterem olcsó?", "Melyik busz jön?"],
-      "tr": { "en": "Which bus goes to the centre?", "es": "¿Qué autobús va al centro?" }
+      "tr": { "en": "Which bus goes to the centre? Number two.", "es": "¿Qué autobús va al centro? El dos." }
     },
     {
       "id": "kerdoszavak-w03",
@@ -620,7 +620,7 @@
       "person": "válasz: busszal",
       "q": { "en": "Which question word asks for the answer \"busszal\"?", "es": "¿Qué palabra interrogativa pregunta por la respuesta «busszal»?" },
       "answer": "hogyan",
-      "accept": ["hogy"],
+      "accept": ["hogy", "mivel"],
       "table": "qw-answers"
     },
     {
@@ -710,20 +710,20 @@
     {
       "id": "kerdoszavak-c14",
       "sentence": "Nem tudom, ___ a bolt.",
-      "options": ["hol van", "mikor van nyitva", "nyitva van-e"],
+      "options": ["e nyitva van", "nyitva-e van", "nyitva van-e"],
       "correct": 2,
       "why": {
         "en": "-e on the verb turns the clause into 'if/whether' (a yes/no question): nyitva van-e.",
         "es": "-e en el verbo convierte la cláusula en «si» (una pregunta de sí o no): nyitva van-e."
       },
       "wrong": {
-        "hol van": {
-          "en": "With this the sentence would mean 'I don't know where the shop is'; hol asks about a place, not yes or no.",
-          "es": "Con esto la frase significaría «no sé dónde está la tienda»; hol pregunta por un lugar, no sí o no."
+        "e nyitva van": {
+          "en": "-e never stands alone in front: it is joined to the verb with a hyphen: van-e.",
+          "es": "-e nunca va solo delante: se une al verbo con un guion: van-e."
         },
-        "mikor van nyitva": {
-          "en": "With this the sentence would mean 'I don't know when the shop is open'; mikor asks about time.",
-          "es": "Con esto la frase significaría «no sé cuándo está abierta la tienda»; mikor pregunta por el tiempo."
+        "nyitva-e van": {
+          "en": "-e is joined to the verb, not to nyitva: nyitva van-e.",
+          "es": "-e se une al verbo, no a nyitva: nyitva van-e."
         }
       },
       "examples": ["Nem tudom, otthon van-e Anna.", "Nem tudom, jön-e Péter."],

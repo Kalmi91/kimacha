@@ -202,10 +202,10 @@
     { "es": "Este regalo es para ti.", "en": "This gift is for you." }
   ],
   "o698": [
-    { "es": "Compro un pastel.", "en": "I buy a chocolate cake." }
+    { "es": "Compro un pastel.", "en": "I buy a cake." }
   ],
   "o699": [
-    { "es": "Pongo la ropa.", "en": "I put the clothes." }
+    { "es": "Pongo la ropa.", "en": "I put the clothes in." }
   ],
   "o700": [
     { "es": "No quiero tanto azúcar.", "en": "I don't want so much sugar." }
@@ -229,10 +229,10 @@
     { "es": "El próximo tren sale.", "en": "The next train leaves." }
   ],
   "o711": [
-    { "es": "En este punto está el hotel.", "en": "At this point is the hotel." }
+    { "es": "En este punto está el hotel.", "en": "The hotel is at this point." }
   ],
   "o712": [
-    { "es": "Te lo juro.", "en": "I swear it to you." }
+    { "es": "Te lo juro.", "en": "I swear to you." }
   ],
   "o715": [
     { "es": "Hablo inglés.", "en": "I speak English." }
@@ -373,7 +373,7 @@
     { "es": "No te preocupes.", "en": "Don't worry." }
   ],
   "o775": [
-    { "es": "La película dura.", "en": "The movie lasts." }
+    { "es": "Dura dos horas.", "en": "It lasts two hours." }
   ],
   "o776": [
     { "es": "Me lavo los dientes.", "en": "I brush my teeth." }
@@ -403,7 +403,7 @@
     { "es": "Qué raro.", "en": "How strange." }
   ],
   "o892": [
-    { "es": "No soy tan alto.", "en": "I am not as tall." }
+    { "es": "No soy tan alto.", "en": "I am not that tall." }
   ],
   "o896": [
     { "es": "La tienda está adelante.", "en": "The store is ahead." }
@@ -436,7 +436,7 @@
     { "es": "Te quiero.", "en": "I love you." }
   ],
   "o940": [
-    { "es": "Pongo tomate y queso.", "en": "I put tomato and cheese." }
+    { "es": "Pongo tomate y queso.", "en": "I add tomato and cheese." }
   ],
   "o953": [
     { "es": "Me gusta el mango.", "en": "I like mango." }
@@ -736,13 +736,13 @@
     { "es": "El piloto maneja.", "en": "The pilot flies." }
   ],
   "o1143": [
-    { "es": "Mi sobrino es el hijo.", "en": "My nephew is the son." }
+    { "es": "Es el hijo de mi hermano.", "en": "He is my brother's son." }
   ],
   "o1144": [
-    { "es": "El nieto es el hijo.", "en": "The grandson is the son." }
+    { "es": "Es el hijo de mi hijo.", "en": "He is my son's son." }
   ],
   "o1145": [
-    { "es": "Mi suegro es el padre.", "en": "My father-in-law is the father." }
+    { "es": "Es el padre de mi esposa.", "en": "He is my wife's father." }
   ],
   "o1146": [
     { "es": "Esta parte es difícil.", "en": "This part is difficult." }
@@ -799,7 +799,7 @@
     { "es": "La calle es ancha.", "en": "The street is wide." }
   ],
   "o1169": [
-    { "es": "Con el cielo nublado.", "en": "With a cloudy sky." }
+    { "es": "Hace menos calor.", "en": "It is less hot." }
   ],
   "o1170": [
     { "es": "Mañana va a estar soleado.", "en": "Tomorrow will be sunny." }
@@ -823,7 +823,7 @@
     { "es": "En mi calle hay tiendas.", "en": "On my street there are shops." }
   ],
   "o1182": [
-    { "es": "El sábado jugamos contra.", "en": "On Saturday we play against." }
+    { "es": "El sábado jugamos.", "en": "On Saturday we play." }
   ],
   "o1483": [
     { "es": "El cartero llega a las diez.", "en": "The mail carrier arrives at ten." }
@@ -850,10 +850,10 @@
     { "es": "Me duele la barriga.", "en": "My belly hurts." }
   ],
   "o1493": [
-    { "es": "Pongo el codo.", "en": "I put my elbow." }
+    { "es": "Pongo el codo.", "en": "I put my elbow down." }
   ],
   "o1494": [
-    { "es": "El tobillo está cerca.", "en": "The ankle is near." }
+    { "es": "Está cerca del pie.", "en": "It is near the foot." }
   ],
   "o1495": [
     { "es": "Llevo una pulsera.", "en": "I wear a bracelet." }
@@ -910,7 +910,7 @@
     { "es": "¿Quién camina por el pasillo?", "en": "Who is walking down the hallway?" }
   ],
   "o1524": [
-    { "es": "Para cocinar un huevo.", "en": "To cook an egg." }
+    { "es": "Necesito una sartén.", "en": "I need a frying pan." }
   ],
   "o1525": [
     { "es": "Uso el microondas.", "en": "I use the microwave." }
@@ -1117,7 +1117,7 @@
     { "es": "Quiero decorar mi casa.", "en": "I want to decorate my home." }
   ],
   "o1640": [
-    { "es": "Echa la carne.", "en": "Put the meat." }
+    { "es": "Echa la carne.", "en": "Put the meat in." }
   ],
   "o1642": [
     { "es": "Quiero felicitar a mi amigo.", "en": "I want to congratulate my friend." }
@@ -1141,7 +1141,7 @@
     { "es": "Un ladrón quiere robar.", "en": "A thief wants to steal." }
   ],
   "o1649": [
-    { "es": "El médico puede salvar.", "en": "The doctor can save." }
+    { "es": "Puede salvar a mi abuelo.", "en": "He can save my grandfather." }
   ],
   "o1650": [
     { "es": "El mesero va a servir.", "en": "The waiter is going to serve." }
@@ -1150,7 +1150,7 @@
     { "es": "Tapa la olla.", "en": "Cover the pot." }
   ],
   "o1654": [
-    { "es": "Mucha gente teme.", "en": "Many people fear." }
+    { "es": "Mucha gente teme.", "en": "Many people are afraid." }
   ],
   "o1655": [
     { "es": "Quiero volar a la isla.", "en": "I want to fly to the island." }
@@ -1162,7 +1162,7 @@
     { "es": "El pastel necesita una hora.", "en": "The cake needs an hour." }
   ],
   "o1658": [
-    { "es": "Con este calor.", "en": "In this heat." }
+    { "es": "La mantequilla se derrite.", "en": "The butter melts." }
   ],
   "o1659": [
     { "es": "Tengo que empacar.", "en": "I have to pack." }
@@ -1178,9 +1178,6 @@
   ],
   "o1663": [
     { "es": "Me duelen los pulmones.", "en": "My lungs hurt." }
-  ],
-  "o1664": [
-    { "es": "Con el cerebro.", "en": "With the brain." }
   ],
   "o1665": [
     { "es": "Mis músculos están cansados.", "en": "My muscles are tired." }
@@ -1249,7 +1246,7 @@
     { "es": "Comemos chuleta de cerdo.", "en": "We eat pork chop." }
   ],
   "o1698": [
-    { "es": "Hay un enchufe.", "en": "There is a plug." }
+    { "es": "Hay un enchufe.", "en": "There is an outlet." }
   ],
   "o1699": [
     { "es": "Necesito una linterna.", "en": "I need a flashlight." }
@@ -1462,10 +1459,10 @@
     { "es": "¿Quién quiere brócoli?", "en": "Who wants broccoli?" }
   ],
   "o2094": [
-    { "es": "Pongo mostaza amarilla.", "en": "I put yellow mustard." }
+    { "es": "Pongo mostaza amarilla.", "en": "I add yellow mustard." }
   ],
   "o2095": [
-    { "es": "No pongo mayonesa.", "en": "I don't put mayonnaise." }
+    { "es": "No pongo mayonesa.", "en": "I don't add mayonnaise." }
   ],
   "o2096": [
     { "es": "Mi hija pide papas.", "en": "My daughter orders fries." }
@@ -1531,7 +1528,7 @@
     { "es": "Me duele la cadera.", "en": "My hip hurts." }
   ],
   "o2139": [
-    { "es": "El talón es la parte del pie.", "en": "The heel is the part of the foot." }
+    { "es": "El talón es la parte de atrás.", "en": "The heel is the back part." }
   ],
   "o2145": [
     { "es": "Mi compadre es mi mejor amigo.", "en": "My compadre is my best friend." }
@@ -1567,7 +1564,7 @@
     { "es": "El toro es un animal.", "en": "The bull is an animal." }
   ],
   "o2167": [
-    { "es": "La cebra es blanca.", "en": "The zebra is white." }
+    { "es": "La cebra es blanca y negra.", "en": "The zebra is black and white." }
   ],
   "o2171": [
     { "es": "Llueve casi todos los días.", "en": "It rains almost every day." }
@@ -1594,13 +1591,13 @@
     { "es": "¡Mira, hay un arcoíris!", "en": "Look, there is a rainbow!" }
   ],
   "o2180": [
-    { "es": "Cuando hay tormenta.", "en": "When there is a storm." }
+    { "es": "No salimos de casa.", "en": "We do not leave the house." }
   ],
   "o2181": [
     { "es": "Buscamos un lugar con sombra.", "en": "We look for a shady place." }
   ],
   "o2183": [
-    { "es": "Una planta sin raíz.", "en": "A plant without a root." }
+    { "es": "Sin raíz no vive.", "en": "Without a root it does not live." }
   ],
   "o2184": [
     { "es": "Compro semillas.", "en": "I buy seeds." }
@@ -1636,7 +1633,7 @@
     { "es": "Tomo té caliente.", "en": "I drink hot tea." }
   ],
   "o2205": [
-    { "es": "Cuando termina la canción.", "en": "When the song ends." }
+    { "es": "Aplaudimos mucho.", "en": "We clap a lot." }
   ],
   "o2207": [
     { "es": "Alguien golpea la puerta.", "en": "Someone pounds on the door." }
@@ -1657,7 +1654,7 @@
     { "es": "Salimos temprano.", "en": "We leave early." }
   ],
   "o2222": [
-    { "es": "Desde la torre.", "en": "From the tower." }
+    { "es": "Se ve toda la ciudad.", "en": "You can see the whole city." }
   ],
   "o2223": [
     { "es": "Pasamos las vacaciones en un rancho.", "en": "We spend the vacation at a ranch." }
@@ -1687,7 +1684,7 @@
     { "es": "El hierro es más fuerte.", "en": "Iron is stronger." }
   ],
   "o2238": [
-    { "es": "Un anillo de oro.", "en": "A gold ring." }
+    { "es": "Un anillo cuesta mucho.", "en": "A ring costs a lot." }
   ],
   "o2239": [
     { "es": "¿Este collar es de plata?", "en": "Is this necklace silver?" }
@@ -1771,7 +1768,7 @@
     { "es": "¿Quién hace el primer gol?", "en": "Who scores the first goal?" }
   ],
   "o2276": [
-    { "es": "Pongo la pelota.", "en": "I put the ball." }
+    { "es": "Pongo la pelota.", "en": "I put the ball down." }
   ],
   "o2277": [
     { "es": "Necesitas una raqueta.", "en": "You need a racket." }
@@ -1813,13 +1810,13 @@
     { "es": "Compro regalos para todos.", "en": "I buy presents for everyone." }
   ],
   "o2300": [
-    { "es": "Pon los libros.", "en": "Put the books." }
+    { "es": "Pon los libros.", "en": "Put the books away." }
   ],
   "o2301": [
     { "es": "¿Qué hay en la repisa?", "en": "What is on the shelf?" }
   ],
   "o2303": [
-    { "es": "¿Cuánto detergente pongo?", "en": "How much detergent do I put?" }
+    { "es": "¿Cuánto detergente pongo?", "en": "How much detergent do I put in?" }
   ],
   "o2304": [
     { "es": "Usa una esponja.", "en": "Use a sponge." }
@@ -1831,10 +1828,10 @@
     { "es": "Con la sequía no hay agua.", "en": "With the drought there is no water." }
   ],
   "o2308": [
-    { "es": "Después de la inundación.", "en": "After the flood." }
+    { "es": "No hay luz.", "en": "There is no power." }
   ],
   "o2309": [
-    { "es": "En un terremoto.", "en": "In an earthquake." }
+    { "es": "La gente tiene miedo.", "en": "People are afraid." }
   ],
   "o2311": [
     { "es": "Llama a los bomberos.", "en": "Call the firefighters." }
@@ -1846,7 +1843,7 @@
     { "es": "Voy a la costa.", "en": "I go to the coast." }
   ],
   "o2315": [
-    { "es": "Pongo mis zapatos.", "en": "I put my shoes." }
+    { "es": "Pongo mis zapatos.", "en": "I put my shoes down." }
   ],
   "o2318": [],
   "o2319": [
@@ -1870,7 +1867,7 @@
     { "es": "Habla con el guardia.", "en": "Talk to the guard." }
   ],
   "o2329": [
-    { "es": "Un marinero pasa meses.", "en": "A sailor spends months." }
+    { "es": "Un marinero pasa meses lejos.", "en": "A sailor spends months away." }
   ],
   "o2330": [
     { "es": "¿Eres bailarín?", "en": "Are you a dancer?" }
@@ -1948,7 +1945,7 @@
     { "es": "El profesor regaña a los niños.", "en": "The teacher scolds the kids." }
   ],
   "o2369": [
-    { "es": "Para remar en el lago.", "en": "To row on the lake." }
+    { "es": "Necesitas un barco.", "en": "You need a boat." }
   ],
   "o2372": [
     { "es": "Sacude tus zapatos.", "en": "Shake out your shoes." }
@@ -2008,7 +2005,7 @@
     { "es": "Mi amiga lleva a su bebé.", "en": "My friend takes her baby." }
   ],
   "o2713": [
-    { "es": "¿Este microbús pasa?", "en": "Does this minibus pass?" }
+    { "es": "¿Pasa por mi calle?", "en": "Does it go down my street?" }
   ],
   "o2714": [
     { "es": "Nos vemos en la terminal.", "en": "See you at the terminal." }
@@ -2026,7 +2023,7 @@
     { "es": "Leo un libro.", "en": "I read a book." }
   ],
   "o2723": [
-    { "es": "Pon un cojín.", "en": "Put a cushion." }
+    { "es": "Pon un cojín.", "en": "Put down a cushion." }
   ],
   "o2724": [
     { "es": "Abro el primer cajón.", "en": "I open the first drawer." }
@@ -2041,7 +2038,7 @@
     { "es": "Uso un delantal.", "en": "I wear an apron." }
   ],
   "o2731": [
-    { "es": "Esta camisa tiene la manga.", "en": "This shirt has the sleeve." }
+    { "es": "Esta camisa tiene la manga corta.", "en": "This shirt has short sleeves." }
   ],
   "o2732": [
     { "es": "Quito la etiqueta.", "en": "I remove the tag." }
@@ -2050,16 +2047,16 @@
     { "es": "Llevo un impermeable.", "en": "I carry a raincoat." }
   ],
   "o2736": [
-    { "es": "Usa mi gorro.", "en": "Use my hat." }
+    { "es": "Usa mi gorro.", "en": "Wear my hat." }
   ],
   "o2748": [
     { "es": "Un jaguar camina.", "en": "A jaguar walks." }
   ],
   "o2760": [
-    { "es": "Pongo apio.", "en": "I put celery." }
+    { "es": "Pongo apio.", "en": "I add celery." }
   ],
   "o2763": [
-    { "es": "Pongo col verde.", "en": "I put green cabbage." }
+    { "es": "Pongo col verde.", "en": "I add green cabbage." }
   ],
   "o2775": [
     { "es": "Compro pechuga de pollo.", "en": "I buy chicken breast." }
@@ -2305,7 +2302,7 @@
     { "es": "Cierro la olla.", "en": "I close the pot." }
   ],
   "o2968": [
-    { "es": "Echo una gota de limón.", "en": "I put a drop of lemon." }
+    { "es": "Echo una gota de limón.", "en": "I add a drop of lemon." }
   ],
   "o2971": [
     { "es": "¿Qué hay en ese rincón?", "en": "What is in that corner?" }
@@ -2314,7 +2311,7 @@
     { "es": "¿Me das un pedazo?", "en": "Can you give me a piece?" }
   ],
   "o2973": [
-    { "es": "Pongo una rebanada de queso.", "en": "I put a slice of cheese." }
+    { "es": "Pongo una rebanada de queso.", "en": "I add a slice of cheese." }
   ],
   "o2978": [
     { "es": "El jabón hace burbujas.", "en": "Soap makes bubbles." }
@@ -2335,7 +2332,7 @@
     { "es": "¿Qué marca usas?", "en": "What brand do you wear?" }
   ],
   "o3291": [
-    { "es": "Necesito un billete.", "en": "I need a note." }
+    { "es": "Necesito un billete.", "en": "I need a bill." }
   ],
   "o3294": [
     { "es": "Mi compañía es grande.", "en": "My company is big." }
@@ -2365,7 +2362,7 @@
     { "es": "Compro una guía.", "en": "I buy a guidebook." }
   ],
   "o3306": [
-    { "es": "Después de la lectura.", "en": "After the reading." }
+    { "es": "Hago preguntas.", "en": "I ask questions." }
   ],
   "o3307": [
     { "es": "El lenguaje es difícil.", "en": "The language is difficult." }
@@ -2401,7 +2398,7 @@
     { "es": "Busco la salida.", "en": "I am looking for the exit." }
   ],
   "o3327": [
-    { "es": "Dale mis saludos.", "en": "Give my regards." }
+    { "es": "Dale mis saludos.", "en": "Give them my regards." }
   ],
   "o3330": [
     { "es": "El sonido es malo.", "en": "The sound is bad." }
@@ -2428,7 +2425,7 @@
     { "es": "La conversación es en español.", "en": "The conversation is in Spanish." }
   ],
   "o3347": [
-    { "es": "El costo del viaje.", "en": "The cost of the trip." }
+    { "es": "El costo es de mil pesos.", "en": "The cost is a thousand pesos." }
   ],
   "o3350": [
     { "es": "¿Qué objeto es ese?", "en": "What object is that?" }
@@ -2437,7 +2434,7 @@
     { "es": "Hacemos una caminata.", "en": "We take a hike." }
   ],
   "o3355": [
-    { "es": "Después de una espera larga.", "en": "After a long wait." }
+    { "es": "El médico me llama.", "en": "The doctor calls me." }
   ],
   "o3356": [
     { "es": "No tengo ganas.", "en": "I do not feel like it." }
@@ -2449,7 +2446,7 @@
     { "es": "Escribo un comentario.", "en": "I write a comment." }
   ],
   "o3363": [
-    { "es": "Un millón de pesos.", "en": "A million pesos." }
+    { "es": "Un millón es mucho dinero.", "en": "A million is a lot of money." }
   ],
   "o3371": [
     { "es": "Ese restaurante es popular.", "en": "That restaurant is popular." }
@@ -2521,7 +2518,7 @@
     { "es": "No tomo ron.", "en": "I do not drink rum." }
   ],
   "o3933": [
-    { "es": "¿Ponemos aceitunas?", "en": "Shall we put olives?" }
+    { "es": "¿Ponemos aceitunas?", "en": "Shall we add olives?" }
   ],
   "o3935": [
     { "es": "Compro hongos frescos.", "en": "I buy fresh mushrooms." }
@@ -2554,7 +2551,7 @@
     { "es": "Los hotcakes llevan huevo.", "en": "Pancakes have egg." }
   ],
   "o3969": [
-    { "es": "Hago puré.", "en": "I make mash." }
+    { "es": "Hago puré.", "en": "I make mashed potatoes." }
   ],
   "o3976": [
     { "es": "¿Cuánto cuesta cada porción?", "en": "How much is each slice?" }
@@ -2629,7 +2626,7 @@
     { "es": "Entro a la boutique.", "en": "I go into the boutique." }
   ],
   "o4101": [
-    { "es": "El carrito tiene una rueda.", "en": "The cart has a wheel." }
+    { "es": "El carrito tiene una rueda rota.", "en": "The cart has a broken wheel." }
   ],
   "o4102": [
     { "es": "Llevo una canasta.", "en": "I carry a basket." }
@@ -2655,14 +2652,11 @@
   "o4261": [
     { "es": "Necesito un monitor más grande.", "en": "I need a bigger monitor." }
   ],
-  "o4301": [
-    { "es": "Viven pumas.", "en": "Pumas live there." }
-  ],
   "o4325": [
     { "es": "Quiero un gatito.", "en": "I want a kitten." }
   ],
   "o2143": [
-    { "es": "Mi cuñado es el esposo.", "en": "My brother-in-law is the husband." }
+    { "es": "Es el esposo de mi hermana.", "en": "He is my sister's husband." }
   ],
   "o116": [
     { "es": "Quiero ir a la cama.", "en": "I want to go to bed." }
@@ -2671,7 +2665,7 @@
     { "es": "El cuerpo necesita agua.", "en": "The body needs water." }
   ],
   "o724": [
-    { "es": "La ensalada de hoy.", "en": "Today's salad." }
+    { "es": "La ensalada lleva queso.", "en": "The salad has cheese." }
   ],
   "o859": [
     { "es": "Mi equipo juega fútbol.", "en": "My team plays soccer." }
@@ -2755,7 +2749,7 @@
     { "es": "La iguana es verde.", "en": "The iguana is green." }
   ],
   "o2746": [
-    { "es": "El gorila es el mono.", "en": "The gorilla is the ape." }
+    { "es": "El gorila es grande y fuerte.", "en": "The gorilla is big and strong." }
   ],
   "o2758": [
     { "es": "Quiero una ciruela.", "en": "I want a plum." }
@@ -2875,7 +2869,7 @@
     { "es": "¿Quieres chilaquiles?", "en": "Do you want chilaquiles?" }
   ],
   "o2773": [
-    { "es": "Pongo chorizo.", "en": "I put chorizo." }
+    { "es": "Pongo chorizo.", "en": "I add chorizo." }
   ],
   "o2774": [
     { "es": "¿La milanesa es de pollo?", "en": "Is the cutlet chicken?" }
@@ -2884,7 +2878,7 @@
     { "es": "Me duele una muela.", "en": "One of my molars hurts." }
   ],
   "o1675": [
-    { "es": "El resfriado dura.", "en": "A cold lasts." }
+    { "es": "Dura una semana.", "en": "It lasts a week." }
   ],
   "o1683": [
     { "es": "Por dentro la papaya es naranja.", "en": "Inside, papaya is orange." }
@@ -3073,7 +3067,7 @@
     { "es": "Suma los números.", "en": "Add up the numbers." }
   ],
   "o3922": [
-    { "es": "Pongo chipotle.", "en": "I put chipotle." }
+    { "es": "Pongo chipotle.", "en": "I add chipotle." }
   ],
   "o4054": [
     { "es": "Estudio fotografía.", "en": "I study photography." }
@@ -3130,7 +3124,7 @@
     { "es": "Llego a casa.", "en": "I get home." }
   ],
   "o605": [
-    { "es": "Mi gato es gris.", "en": "My cat is grey." }
+    { "es": "Mi gato es gris.", "en": "My cat is gray." }
   ],
   "o608": [
     { "es": "Quiero comprar una flor.", "en": "I want to buy a flower." }
@@ -3154,7 +3148,7 @@
     { "es": "Me gusta bailar.", "en": "I like dancing." }
   ],
   "o656": [
-    { "es": "Me gusta el fútbol.", "en": "I like football." }
+    { "es": "Me gusta el fútbol.", "en": "I like soccer." }
   ],
   "o685": [
     { "es": "Soy ingeniero.", "en": "I am an engineer." }
@@ -3166,7 +3160,7 @@
     { "es": "La sopa está salada.", "en": "The soup is salty." }
   ],
   "o227": [
-    { "es": "Los niños juegan fútbol.", "en": "The children play football." }
+    { "es": "Los niños juegan fútbol.", "en": "The children play soccer." }
   ],
   "o215": [
     { "es": "El examen es difícil.", "en": "The exam is difficult." }
@@ -3370,16 +3364,16 @@
     { "es": "Las sábanas son blancas.", "en": "The sheets are white." }
   ],
   "o1501": [
-    { "es": "Me gustan las cerezas.", "en": "I like the cherries." }
+    { "es": "Me gustan las cerezas.", "en": "I like cherries." }
   ],
   "o2165": [
-    { "es": "Vive un burro fuerte.", "en": "A strong donkey lives." }
+    { "es": "En el campo vive un burro.", "en": "A donkey lives in the countryside." }
   ],
   "o4302": [
-    { "es": "El panda es blanco.", "en": "The panda is white." }
+    { "es": "El panda es blanco y negro.", "en": "The panda is black and white." }
   ],
   "o2789": [
-    { "es": "Pongo perejil verde.", "en": "I put green parsley." }
+    { "es": "Pongo perejil verde.", "en": "I add green parsley." }
   ],
   "o4123": [
     { "es": "En verano uso short.", "en": "In summer I wear shorts." }
@@ -3397,7 +3391,7 @@
     { "es": "Tienes dos opciones.", "en": "You have two options." }
   ],
   "o4104": [
-    { "es": "Cien centavos.", "en": "A hundred centavos." }
+    { "es": "Son cien centavos.", "en": "It is a hundred centavos." }
   ],
   "o2310": [
     { "es": "El granizo es hielo.", "en": "Hail is ice." }

@@ -136,10 +136,10 @@ describe('Learn tab: the night skin word picture', () => {
     }
   });
 
-  it('night: the revealed answer of a card with a photo has no word picture', async () => {
+  it('night: the revealed answer of a card with a photo has the word picture too', async () => {
     mockFirst = { ...CAT, image: mockPhoto };
     try {
-      expect((await reveal('night')).queryByTestId('word-art')).toBeNull();
+      expect((await reveal('night')).getByTestId('word-art').findByType(RN.Image).props.source).toBe(WORD_ART.cat.source);
     } finally {
       mockFirst = null;
     }

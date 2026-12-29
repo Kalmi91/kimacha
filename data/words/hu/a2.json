@@ -520,7 +520,7 @@
     "hu": "hiányzik",
     "en": "to be missing, to lack",
     "sentence_es": "Me falta tiempo para estudiar.",
-    "sentence_hu": "Hiányzik még egy kis időm a tanuláshoz.",
+    "sentence_hu": "Hiányzik az idő a tanuláshoz.",
     "sentence_en": "I lack the time to study.",
     "pos": "verb"
   },
@@ -794,9 +794,9 @@
     "es": "la prisa",
     "hu": "sietség",
     "en": "hurry",
-    "sentence_es": "Tengo prisa porque llego tarde.",
-    "sentence_hu": "Sietek, mert elkések.",
-    "sentence_en": "I am in a hurry because I am late.",
+    "sentence_es": "Con la prisa, olvidé mi teléfono en casa.",
+    "sentence_hu": "A sietségben otthon felejtettem a telefonomat.",
+    "sentence_en": "In my hurry, I forgot my phone at home.",
     "pos": "noun",
     "gender": "f"
   },
@@ -1118,7 +1118,7 @@
   {
     "id": 20103,
     "level": "A2",
-    "es": "repente / de repente / de repente",
+    "es": "de repente",
     "hu": "hirtelen",
     "en": "suddenly",
     "sentence_es": "De repente llega mi padre.",
@@ -1253,11 +1253,11 @@
   {
     "id": 20114,
     "level": "A2",
-    "es": "hermoso / precioso / bello / hermoso (despampanante)",
+    "es": "hermoso / precioso / bello",
     "hu": "gyönyörű / szép",
     "en": "beautiful, gorgeous",
     "sentence_es": "El mar es muy hermoso.",
-    "sentence_hu": "A tenger nagyon gyönyörű.",
+    "sentence_hu": "A tenger gyönyörű.",
     "sentence_en": "The sea is very beautiful.",
     "pos": "adj"
   },
@@ -1418,9 +1418,9 @@
     "es": "el sueño",
     "hu": "álmosság",
     "en": "sleepiness",
-    "sentence_es": "Tengo mucho sueño.",
-    "sentence_hu": "Nagyon álmos vagyok.",
-    "sentence_en": "I am very sleepy.",
+    "sentence_es": "El café ayuda contra el sueño.",
+    "sentence_hu": "A kávé segít az álmosság ellen.",
+    "sentence_en": "Coffee helps against sleepiness.",
     "pos": "noun",
     "gender": "m"
   },
@@ -1766,7 +1766,7 @@
     "en": "to put away, to store",
     "sentence_es": "Guardo mis zapatos en el ropero.",
     "sentence_hu": "A cipőimet elteszem a szekrénybe.",
-    "sentence_en": "I keep my shoes in the closet.",
+    "sentence_en": "I put my shoes away in the closet.",
     "pos": "verb"
   },
   {
@@ -2003,7 +2003,7 @@
   {
     "id": 20177,
     "level": "A2",
-    "es": "ponerse / recoger / grabar / grabar (audio o video) / contratar",
+    "es": "ponerse / recoger / grabar / contratar",
     "hu": "felvesz",
     "en": "to put on (clothes); to get (+ adj.) / to pick up, to collect / to record / to hire",
     "sentence_es": "Me pongo la chamarra porque hace frío.",
@@ -2062,9 +2062,9 @@
     "es": "la gripa / el resfriado",
     "hu": "megfázás / influenza",
     "en": "flu; cold (MX) / common cold",
-    "sentence_es": "Mi hermano tiene gripa y no come.",
-    "sentence_hu": "A fivérem megfázott, és nem eszik.",
-    "sentence_en": "My brother has the flu and does not eat.",
+    "sentence_es": "Mi hermano no come por la gripa.",
+    "sentence_hu": "A fivérem a megfázás miatt nem eszik.",
+    "sentence_en": "My brother is not eating because of his cold.",
     "pos": "noun",
     "gender": "f"
   },
@@ -2254,7 +2254,7 @@
     "hu": "fodrászat",
     "en": "hair salon, barbershop",
     "sentence_es": "Mi madre está en la peluquería.",
-    "sentence_hu": "Anyám a fodrásznál van.",
+    "sentence_hu": "Anyám a fodrászatban van.",
     "sentence_en": "My mother is at the hair salon.",
     "pos": "noun",
     "gender": "f"
@@ -3452,7 +3452,7 @@
     "hu": "őrült / bolond",
     "en": "crazy",
     "sentence_es": "Mi abuelo está loco por el fútbol.",
-    "sentence_hu": "A nagyapám megőrül a focért.",
+    "sentence_hu": "A nagyapám őrült focirajongó.",
     "sentence_en": "My grandfather is crazy about soccer.",
     "pos": "adj"
   },
@@ -4147,7 +4147,7 @@
     "hu": "allergia",
     "en": "allergy",
     "sentence_es": "Tengo alergia a los gatos.",
-    "sentence_hu": "Allergiás vagyok a macskákra.",
+    "sentence_hu": "Macskaallergiám van.",
     "sentence_en": "I have an allergy to cats.",
     "pos": "noun",
     "gender": "f"
@@ -5022,7 +5022,7 @@
     "en": "dizzy, seasick",
     "sentence_es": "Estoy mareado en el barco.",
     "sentence_hu": "Tengeribeteg vagyok a hajón.",
-    "sentence_en": "I feel dizzy on the boat.",
+    "sentence_en": "I feel seasick on the boat.",
     "pos": "adj"
   },
   {
@@ -5061,9 +5061,9 @@
   {
     "id": 20420,
     "level": "A2",
-    "es": "normalmente / generalmente / comúnmente / normalmente / por lo general / por lo regular",
+    "es": "normalmente / generalmente / comúnmente / por lo general / por lo regular",
     "hu": "általában / rendszerint",
-    "en": "normally, usually / commonly / generally / typically / usually",
+    "en": "normally, usually / commonly / generally / typically",
     "sentence_es": "Normalmente desayuno a las siete.",
     "sentence_hu": "Általában hétkor reggelizem.",
     "sentence_en": "I normally have breakfast at seven.",
@@ -6187,7 +6187,7 @@
     "en": "to sting, to bite (insect); to chop",
     "sentence_es": "Los mosquitos pican de noche.",
     "sentence_hu": "A szúnyogok éjjel csípnek.",
-    "sentence_en": "Mosquitoes sting at night.",
+    "sentence_en": "Mosquitoes bite at night.",
     "pos": "verb"
   },
   {
@@ -6230,7 +6230,7 @@
     "hu": "fagyasztott",
     "en": "frozen",
     "sentence_es": "El pescado está congelado.",
-    "sentence_hu": "A hal le van fagyasztva.",
+    "sentence_hu": "A hal fagyasztott.",
     "sentence_en": "The fish is frozen.",
     "pos": "adj"
   },
@@ -6729,9 +6729,9 @@
     "es": "el volante / el manubrio / el gobierno",
     "hu": "kormány",
     "en": "steering wheel / handlebars (MX) / government",
-    "sentence_es": "Las manos están en el volante.",
+    "sentence_es": "Mis manos están en el volante.",
     "sentence_hu": "A kezeim a kormányon vannak.",
-    "sentence_en": "The hands are on the steering wheel.",
+    "sentence_en": "My hands are on the steering wheel.",
     "pos": "noun",
     "gender": "m"
   },
@@ -6896,9 +6896,9 @@
     "es": "el susto",
     "hu": "ijedtség",
     "en": "scare, fright",
-    "sentence_es": "Me da un susto el perro.",
-    "sentence_hu": "A kutya ijedtséget okoz nekem.",
-    "sentence_en": "The dog gives me a scare.",
+    "sentence_es": "El niño llora por el susto.",
+    "sentence_hu": "A kisfiú sír az ijedtségtől.",
+    "sentence_en": "The boy is crying from the scare.",
     "pos": "noun",
     "gender": "m"
   },
@@ -6908,9 +6908,9 @@
     "es": "la vergüenza",
     "hu": "szégyen",
     "en": "shame, embarrassment",
-    "sentence_es": "Tengo vergüenza de hablar español.",
-    "sentence_hu": "Szégyellek spanyolul beszélni.",
-    "sentence_en": "I am embarrassed to speak Spanish.",
+    "sentence_es": "Tiene la cara roja de vergüenza.",
+    "sentence_hu": "Piros az arca a szégyentől.",
+    "sentence_en": "His face is red with shame.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7111,7 +7111,7 @@
     "hu": "aszály",
     "en": "drought",
     "sentence_es": "Hay sequía en el campo este año.",
-    "sentence_hu": "Idén aszály van a vidéken.",
+    "sentence_hu": "Idén aszály van vidéken.",
     "sentence_en": "There is a drought in the countryside this year.",
     "pos": "noun",
     "gender": "f"
@@ -7170,9 +7170,9 @@
     "es": "la marea",
     "hu": "árapály / dagály",
     "en": "tide",
-    "sentence_es": "La marea está alta.",
-    "sentence_hu": "Az árapály magas.",
-    "sentence_en": "The tide is high.",
+    "sentence_es": "La marea es fuerte aquí.",
+    "sentence_hu": "Az árapály itt erős.",
+    "sentence_en": "The tide is strong here.",
     "pos": "noun",
     "gender": "f"
   },
@@ -7507,7 +7507,7 @@
   {
     "id": 20611,
     "level": "A2",
-    "es": "puntual / exacto / preciso / exacto / preciso",
+    "es": "puntual / exacto / preciso",
     "hu": "pontos",
     "en": "punctual / exact / accurate / precise",
     "sentence_es": "El autobús no es puntual.",
@@ -7743,7 +7743,7 @@
     "en": "to wet, to soak",
     "sentence_es": "La lluvia moja mi ropa.",
     "sentence_hu": "Az eső átáztatja a ruhámat.",
-    "sentence_en": "The rain wets my clothes.",
+    "sentence_en": "The rain soaks my clothes.",
     "pos": "verb"
   },
   {
@@ -8332,7 +8332,7 @@
     "en": "raincoat",
     "sentence_es": "Hoy llueve y necesito un impermeable.",
     "sentence_hu": "Ma esik, és szükségem van egy esőkabátra.",
-    "sentence_en": "Today it rains and I need a raincoat.",
+    "sentence_en": "It is raining today and I need a raincoat.",
     "pos": "noun",
     "gender": "m"
   },
@@ -8607,7 +8607,7 @@
     "en": "to quarrel",
     "sentence_es": "Los hermanos vuelven a pelearse.",
     "sentence_hu": "A testvérek megint veszekszenek.",
-    "sentence_en": "The siblings are about to quarrel again.",
+    "sentence_en": "The siblings are quarreling again.",
     "pos": "verb"
   },
   {
@@ -10305,7 +10305,7 @@
     "hu": "vásárlás / bevásárlás",
     "en": "shopping, buying / acquisition, purchase",
     "sentence_es": "Hago las compras en el mercado.",
-    "sentence_hu": "A piacon vásárolok be.",
+    "sentence_hu": "A vásárlást a piacon intézem.",
     "sentence_en": "I do the shopping at the market.",
     "pos": "noun",
     "gender": "f"
@@ -10449,7 +10449,7 @@
     "hu": "olvasás",
     "en": "reading",
     "sentence_es": "Me gusta la lectura por la noche.",
-    "sentence_hu": "Szeretek este olvasni.",
+    "sentence_hu": "Szeretem az esti olvasást.",
     "sentence_en": "I like reading at night.",
     "pos": "noun",
     "gender": "f"
@@ -10484,9 +10484,9 @@
     "es": "la lucha",
     "hu": "küzdelem / harc",
     "en": "fight, struggle",
-    "sentence_es": "La lucha es un deporte difícil.",
-    "sentence_hu": "A birkózás nehéz küzdősport.",
-    "sentence_en": "Wrestling is a difficult sport.",
+    "sentence_es": "La lucha es larga y difícil.",
+    "sentence_hu": "A küzdelem hosszú és nehéz.",
+    "sentence_en": "The fight is long and difficult.",
     "pos": "noun",
     "gender": "f"
   },
@@ -10568,9 +10568,9 @@
     "es": "la pena",
     "hu": "szégyenlősség / bánat",
     "en": "shyness (MX); distress",
-    "sentence_es": "Me da pena hablar con la gente.",
-    "sentence_hu": "Szégyenlős vagyok, ha emberekkel beszélek.",
-    "sentence_en": "I feel shy talking with people.",
+    "sentence_es": "Por pena no habla con nadie.",
+    "sentence_hu": "Szégyenlősségből nem beszél senkivel.",
+    "sentence_en": "Out of shyness, he does not talk to anyone.",
     "pos": "noun",
     "gender": "f"
   },
@@ -10604,9 +10604,9 @@
     "es": "el regreso",
     "hu": "hazatérés / visszaút",
     "en": "return trip, coming back",
-    "sentence_es": "Mi regreso a casa es a las seis.",
-    "sentence_hu": "A hazatérésem hatkor lesz.",
-    "sentence_en": "My return home is at six.",
+    "sentence_es": "Espero tu regreso a casa.",
+    "sentence_hu": "Várom a hazatérésedet.",
+    "sentence_en": "I am waiting for your return home.",
     "pos": "noun",
     "gender": "m"
   },
@@ -10772,9 +10772,9 @@
     "es": "el mandado",
     "hu": "elintéznivaló / megbízás",
     "en": "errand",
-    "sentence_es": "Hago un mandado para mi madre.",
-    "sentence_hu": "Elintézek valamit anyámnak.",
-    "sentence_en": "I run an errand for my mother.",
+    "sentence_es": "Tengo que hacer un mandado.",
+    "sentence_hu": "Van egy elintéznivalóm.",
+    "sentence_en": "I have an errand to run.",
     "pos": "noun",
     "gender": "m"
   },
@@ -10785,7 +10785,7 @@
     "hu": "kisvendéglő",
     "en": "small eatery (MX)",
     "sentence_es": "Comemos en una fonda cerca de la oficina.",
-    "sentence_hu": "Egy irodához közeli kisvendéglőben ebédelünk.",
+    "sentence_hu": "Az iroda közelében, egy kisvendéglőben ebédelünk.",
     "sentence_en": "We eat at a small eatery near the office.",
     "pos": "noun",
     "gender": "f"
@@ -10916,9 +10916,9 @@
     "es": "la disculpa",
     "hu": "bocsánatkérés",
     "en": "apology",
-    "sentence_es": "Te pido una disculpa por llegar tarde.",
-    "sentence_hu": "Bocsánatot kérek, hogy késtem.",
-    "sentence_en": "I apologize for arriving late.",
+    "sentence_es": "Acepto tu disculpa.",
+    "sentence_hu": "Elfogadom a bocsánatkérésedet.",
+    "sentence_en": "I accept your apology.",
     "pos": "noun",
     "gender": "f"
   },
@@ -10953,7 +10953,7 @@
     "hu": "hazugság",
     "en": "lie",
     "sentence_es": "Esa mentira es muy grande.",
-    "sentence_hu": "Ez a hazugság nagyon nagy.",
+    "sentence_hu": "Az a hazugság nagyon nagy.",
     "sentence_en": "That lie is very big.",
     "pos": "noun",
     "gender": "f"
@@ -10976,7 +10976,7 @@
     "es": "el empleado de limpieza",
     "hu": "a takarító",
     "en": "cleaner",
-    "sentence_es": "El empleado de limpieza empieza a las siete.",
+    "sentence_es": "El empleado de limpieza empieza a las siete de la mañana.",
     "sentence_hu": "A takarító reggel hétkor kezd.",
     "sentence_en": "The cleaner starts at seven in the morning.",
     "pos": "noun",
@@ -11259,7 +11259,7 @@
     "hu": "ünnepi",
     "en": "holiday (adj.) / festive",
     "sentence_es": "El lunes es día festivo.",
-    "sentence_hu": "A hétfő ünnepnap.",
+    "sentence_hu": "A hétfő ünnepi nap.",
     "sentence_en": "Monday is a holiday.",
     "pos": "adj"
   },
@@ -11413,7 +11413,7 @@
     "en": "pork rind",
     "sentence_es": "Me gusta el chicharrón con limón.",
     "sentence_hu": "Szeretem a tepertőt lime-mal.",
-    "sentence_en": "I like pork rinds with lemon.",
+    "sentence_en": "I like pork rinds with lime.",
     "pos": "noun",
     "gender": "m"
   },
@@ -11543,7 +11543,7 @@
     "hu": "cérnametélt",
     "en": "thin noodle",
     "sentence_es": "Hoy comemos sopa de fideo.",
-    "sentence_hu": "Ma cérnametélt levest eszünk.",
+    "sentence_hu": "Ma cérnametéltes levest eszünk.",
     "sentence_en": "Today we eat noodle soup.",
     "pos": "noun",
     "gender": "m"
@@ -11781,7 +11781,7 @@
     "hu": "fényképezés / fotózás",
     "en": "photography",
     "sentence_es": "Me gusta la fotografía.",
-    "sentence_hu": "Szeretek fényképezni.",
+    "sentence_hu": "Szeretem a fényképezést.",
     "sentence_en": "I like photography.",
     "pos": "noun",
     "gender": "f"
@@ -12865,9 +12865,9 @@
     "es": "irse",
     "hu": "elmegy / távozik",
     "en": "to go away, to head off",
-    "sentence_es": "Quiero irme a casa.",
-    "sentence_hu": "Haza akarok menni.",
-    "sentence_en": "I want to go home.",
+    "sentence_es": "Quiero irme.",
+    "sentence_hu": "El akarok menni.",
+    "sentence_en": "I want to go away.",
     "pos": "verb"
   },
   {
@@ -12878,7 +12878,7 @@
     "en": "to see each other / to meet up, to get together",
     "sentence_es": "Nos vemos mañana en la escuela.",
     "sentence_hu": "Holnap találkozunk az iskolában.",
-    "sentence_en": "We see each other tomorrow at school.",
+    "sentence_en": "We will see each other tomorrow at school.",
     "pos": "verb"
   },
   {
@@ -13304,7 +13304,7 @@
     "hu": "ijedt / rémült",
     "en": "scared / afraid",
     "sentence_es": "Los niños tienen miedo de la tormenta.",
-    "sentence_hu": "A gyerekek ijedtek a vihartól.",
+    "sentence_hu": "A gyerekek ijedtek a vihar miatt.",
     "sentence_en": "The children are scared of the storm.",
     "pos": "adj"
   },
@@ -13521,10 +13521,10 @@
     "id": 21187,
     "level": "A2",
     "es": "el destino",
-    "hu": "úticél",
+    "hu": "úti cél",
     "en": "destination",
     "sentence_es": "Nuestro destino es una isla pequeña en España.",
-    "sentence_hu": "Az úticélunk egy kis sziget Spanyolországban.",
+    "sentence_hu": "Az úti célunk egy kis sziget Spanyolországban.",
     "sentence_en": "Our destination is a small island in Spain.",
     "pos": "noun",
     "gender": "m"
@@ -13999,7 +13999,7 @@
     "es": "molesto / disgustado",
     "hu": "bosszús / ideges",
     "en": "annoyed / upset",
-    "sentence_es": "Me molestó que el camión llegó tarde.",
+    "sentence_es": "Me molestó que el camión llegara tarde.",
     "sentence_hu": "Bosszús voltam, mert késett a busz.",
     "sentence_en": "I was annoyed because the bus was late.",
     "pos": "adj"
@@ -14305,10 +14305,10 @@
     "level": "A2",
     "es": "el viaje de ida y vuelta",
     "hu": "oda-vissza út / retúr",
-    "en": "return trip / round trip",
+    "en": "round trip / return trip",
     "sentence_es": "El viaje de ida y vuelta es más barato que dos boletos.",
     "sentence_hu": "Az oda-vissza út olcsóbb, mint két jegy.",
-    "sentence_en": "The return trip is cheaper than two tickets.",
+    "sentence_en": "The round trip is cheaper than two tickets.",
     "pos": "noun",
     "gender": "m"
   },
@@ -14698,7 +14698,7 @@
     "hu": "egyetért",
     "en": "to agree",
     "sentence_es": "Estoy de acuerdo con tu plan.",
-    "sentence_hu": "Egyetértek a tervvel.",
+    "sentence_hu": "Egyetértek a terveddel.",
     "sentence_en": "I agree with your plan.",
     "pos": "verb"
   },
@@ -15019,10 +15019,10 @@
     "level": "A2",
     "es": "repasar",
     "hu": "átismétel",
-    "en": "to revise / to review / to go over again, to study again",
+    "en": "to review / to go over again, to study again",
     "sentence_es": "Repaso las palabras todas las tardes.",
     "sentence_hu": "Minden délután átismétlem a szavakat.",
-    "sentence_en": "I revise the words every afternoon.",
+    "sentence_en": "I review the words every afternoon.",
     "pos": "verb"
   },
   {
@@ -15077,7 +15077,7 @@
     "level": "A2",
     "es": "practicar / ejercer",
     "hu": "gyakorol",
-    "en": "to practice (a profession); to exert",
+    "en": "to practice / to exert",
     "sentence_es": "Practico inglés todos los días con una aplicación.",
     "sentence_hu": "Minden nap gyakorlom az angolt egy alkalmazással.",
     "sentence_en": "I practice English every day with an app.",
@@ -15191,7 +15191,7 @@
   {
     "id": 21449,
     "level": "A2",
-    "es": "el objetivo / el objetivo / la meta / el propósito",
+    "es": "el objetivo / la meta / el propósito",
     "hu": "cél / célkitűzés",
     "en": "goal / objective / aim / purpose",
     "sentence_es": "Nuestro objetivo de este mes es claro.",
@@ -15250,7 +15250,7 @@
   {
     "id": 21454,
     "level": "A2",
-    "es": "arreglar / arreglar / reparar",
+    "es": "arreglar / reparar",
     "hu": "kijavít / megjavít",
     "en": "to fix, to repair, to arrange",
     "sentence_es": "Voy a arreglar el error mañana.",
@@ -15263,10 +15263,10 @@
     "level": "A2",
     "es": "cambiar de trabajo",
     "hu": "munkahelyet vált",
-    "en": "to change job",
+    "en": "to change jobs",
     "sentence_es": "Él quiere cambiar de trabajo este año.",
     "sentence_hu": "Idén munkahelyet akar váltani.",
-    "sentence_en": "He wants to change job this year.",
+    "sentence_en": "He wants to change jobs this year.",
     "pos": "phrase"
   },
   {
@@ -15322,7 +15322,7 @@
     "hu": "idősebb",
     "en": "older",
     "sentence_es": "Mi hermana es mayor que yo.",
-    "sentence_hu": "A nővérem idősebb nálam.",
+    "sentence_hu": "A testvérem idősebb nálam.",
     "sentence_en": "My sister is older than me.",
     "pos": "adj"
   },
@@ -15440,7 +15440,7 @@
     "en": "full time job",
     "sentence_es": "Él busca un trabajo de tiempo completo.",
     "sentence_hu": "Teljes munkaidős állást keres.",
-    "sentence_en": "He looks for a full time job.",
+    "sentence_en": "He is looking for a full time job.",
     "pos": "noun",
     "gender": "m"
   },
@@ -15541,7 +15541,7 @@
     "hu": "látogatás / látogató",
     "en": "visit, visitor",
     "sentence_es": "La visita al doctor fue corta.",
-    "sentence_hu": "Az orvosi látogatás rövid volt.",
+    "sentence_hu": "A látogatás az orvosnál rövid volt.",
     "sentence_en": "The visit to the doctor was short.",
     "pos": "noun",
     "gender": "f"
@@ -15729,7 +15729,7 @@
     "hu": "álom",
     "en": "dream",
     "sentence_es": "Anoche tuve un sueño muy malo.",
-    "sentence_hu": "Tegnap éjjel nagyon rossz álmot láttam.",
+    "sentence_hu": "Tegnap éjjel nagyon rossz álmom volt.",
     "sentence_en": "Last night I had a very bad dream.",
     "pos": "noun",
     "gender": "m"

@@ -758,6 +758,7 @@
       "verb": "relativo",
       "person": "El amigo con ___ vivo es de Oaxaca.",
       "answer": "quien",
+      "accept": ["el que", "el cual"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -776,6 +777,7 @@
       "verb": "relativo",
       "person": "Las chicas con ___ estudio son de México.",
       "answer": "quienes",
+      "accept": ["las que", "las cuales"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -794,6 +796,7 @@
       "verb": "relativo",
       "person": "El jefe para ___ trabajo es muy amable.",
       "answer": "quien",
+      "accept": ["el que", "el cual"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -808,6 +811,7 @@
       "verb": "relativo",
       "person": "Las señoras a ___ ayudé son mis vecinas.",
       "answer": "quienes",
+      "accept": ["las que", "las cuales"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -826,6 +830,7 @@
       "verb": "relativo",
       "person": "La ciudad ___ vivo es muy grande.",
       "answer": "donde",
+      "accept": ["en la que", "en donde", "en que"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -840,6 +845,7 @@
       "verb": "relativo",
       "person": "El café ___ trabajo está cerca.",
       "answer": "donde",
+      "accept": ["en el que", "en donde", "en que"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -854,6 +860,7 @@
       "verb": "relativo",
       "person": "La casa ___ nací es muy vieja.",
       "answer": "donde",
+      "accept": ["en la que", "en donde", "en que"],
       "table": "relativos",
       "wrong": {
         "que": {
@@ -868,6 +875,7 @@
       "verb": "relativo",
       "person": "Mi tía, a ___ quiero mucho, vive en Madrid.",
       "answer": "quien",
+      "accept": ["la que", "la cual"],
       "table": "relativos",
       "wrong": {
         "quienes": {
@@ -1275,6 +1283,7 @@
         "quien",
         "que"
       ],
+      "accept": [["en la que", "en donde", "en que"], ["el que"], []],
       "tr": {
         "en": "The house where I live is small. The man I talk to is my uncle. The book I am reading is very good.",
         "es": "La casa donde vivo es pequeña. El hombre con quien hablo es mi tío. El libro que leo es muy bueno."
@@ -1294,6 +1303,7 @@
         "donde",
         "que"
       ],
+      "accept": [["los que"], ["en la que", "en donde", "en que"], []],
       "tr": {
         "en": "The friends I met yesterday are from Puebla. The city where I was born is very big. The clothes I bought are cheap.",
         "es": "Los amigos a quienes conocí ayer son de Puebla. La ciudad donde nací es muy grande. La ropa que compré es barata."
@@ -1313,6 +1323,7 @@
         "donde",
         "que"
       ],
+      "accept": [["los que"], ["en la que", "en donde", "en que"], []],
       "tr": {
         "en": "The boys I play football with live nearby. The shop where I buy bread is on the corner. The lady who sells the bread is very kind.",
         "es": "Los chicos con quienes juego al fútbol viven cerca. La tienda donde compro pan está en la esquina. La señora que vende el pan es muy amable."
@@ -1332,6 +1343,7 @@
         "donde",
         "que"
       ],
+      "accept": [["la que"], ["en el que", "en donde", "en que"], []],
       "tr": {
         "en": "My neighbor, whom I know well, works at a bank. The restaurant where we eat today is new. The food my mom cooked is delicious.",
         "es": "Mi vecina, a quien conozco bien, trabaja en un banco. El restaurante donde comemos hoy es nuevo. La comida que cocinó mi mamá es deliciosa."
@@ -1351,6 +1363,7 @@
         "quien",
         "que"
       ],
+      "accept": [["en la que", "en donde", "en que"], ["el que"], []],
       "tr": {
         "en": "This is the school where I studied. The teacher I told you about is very young. The books I read are from the library.",
         "es": "Esta es la escuela donde estudié. El profesor de quien te hablé es muy joven. Los libros que leo son de la biblioteca."
@@ -1367,6 +1380,7 @@
       "es": "La casa que vivo es pequeña.",
       "wrongIndex": 2,
       "answer": "donde",
+      "accept": ["en la que", "en que", "en donde", "en la cual"],
       "explain": {
         "en": "A place needs donde here: the house is where I live, not an object of vivo.",
         "es": "Un lugar necesita donde aquí: la casa es donde vivo, no el objeto de vivo."
@@ -1383,6 +1397,7 @@
       "es": "El señor con que hablé es mi jefe.",
       "wrongIndex": 3,
       "answer": "quien",
+      "accept": ["el que", "el cual"],
       "explain": {
         "en": "A person after a preposition takes quien: con quien, not con que.",
         "es": "Una persona después de una preposición lleva quien: con quien, no con que."
@@ -1399,6 +1414,7 @@
       "es": "Los amigos con quien trabajo son de Oaxaca.",
       "wrongIndex": 3,
       "answer": "quienes",
+      "accept": ["los que", "los cuales"],
       "explain": {
         "en": "Several people take the plural quienes: con quienes, not con quien.",
         "es": "Varias personas llevan el plural quienes: con quienes, no con quien."
@@ -1431,6 +1447,7 @@
       "es": "La señora a que ayudé es muy amable.",
       "wrongIndex": 3,
       "answer": "quien",
+      "accept": ["la que", "la cual"],
       "explain": {
         "en": "A person after a preposition takes quien: a quien, not a que.",
         "es": "Una persona después de una preposición lleva quien: a quien, no a que."
@@ -1594,6 +1611,530 @@
         "es": "La señora que vende pan es amable."
       },
       "es": "La señora que vende pan es amable."
+    },
+    {
+      "id": "rel-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I have a neighbour. The neighbour sings very well. (who)",
+        "es": "Tengo una vecina. La vecina canta muy bien. (que)"
+      },
+      "answer": "Tengo una vecina que canta muy bien.",
+      "accept": [
+        "Yo tengo una vecina que canta muy bien."
+      ],
+      "wordIds": [
+        "16",
+        "228",
+        "3"
+      ],
+      "why": {
+        "en": "Que works for people and things, without a preposition: una vecina que canta.",
+        "es": "Que sirve para personas y cosas, sin preposición: una vecina que canta."
+      }
+    },
+    {
+      "id": "rel-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I bought some shoes. The shoes are very comfortable. (that)",
+        "es": "Compré unos zapatos. Los zapatos son muy cómodos. (que)"
+      },
+      "answer": "Los zapatos que compré son muy cómodos.",
+      "accept": [
+        "Compré unos zapatos que son muy cómodos.",
+        "Los zapatos que compré, son muy cómodos.",
+        "Yo compré unos zapatos que son muy cómodos."
+      ],
+      "wordIds": [
+        "144",
+        "604",
+        "11",
+        "1160"
+      ],
+      "why": {
+        "en": "Que works for people and things, without a preposition: los zapatos que compré.",
+        "es": "Que sirve para personas y cosas, sin preposición: los zapatos que compré."
+      }
+    },
+    {
+      "id": "rel-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "This is the village. My grandfather was born in this village. (where)",
+        "es": "Este es el pueblo. Mi abuelo nació en este pueblo. (donde)"
+      },
+      "answer": "Este es el pueblo donde nació mi abuelo.",
+      "accept": [
+        "Este es el pueblo donde mi abuelo nació.",
+        "Este es el pueblo en donde nació mi abuelo."
+      ],
+      "wordIds": [
+        "2",
+        "322",
+        "447"
+      ],
+      "why": {
+        "en": "Donde is for places and has no accent: el pueblo donde nació.",
+        "es": "Donde es para lugares y no lleva tilde: el pueblo donde nació."
+      }
+    },
+    {
+      "id": "rel-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "She is the doctor. I spoke with her. (whom)",
+        "es": "Ella es la doctora. Hablé con ella. (quien)"
+      },
+      "answer": "Ella es la doctora con quien hablé.",
+      "accept": [
+        "Ella es la doctora con quien yo hablé.",
+        "Es la doctora con quien hablé.",
+        "Ella es la doctora con la que hablé."
+      ],
+      "wordIds": [
+        "13",
+        "47",
+        "891"
+      ],
+      "why": {
+        "en": "After a preposition, use quien for one person and quienes for several: con quien hablé.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: con quien hablé."
+      }
+    },
+    {
+      "id": "rel-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "They are my cousins. I travel with them. (whom)",
+        "es": "Ellos son mis primos. Viajo con ellos. (quienes)"
+      },
+      "answer": "Ellos son mis primos, con quienes viajo.",
+      "accept": [
+        "Ellos son los primos con quienes viajo.",
+        "Son los primos con quienes viajo.",
+        "Son mis primos, con quienes viajo.",
+        "Ellos son los primos con los que viajo.",
+        "Mis primos, con quienes viajo, son ellos."
+      ],
+      "wordIds": [
+        "36",
+        "11",
+        "697",
+        "230"
+      ],
+      "why": {
+        "en": "After a preposition, use quien for one person and quienes for several: con quienes viajo.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: con quienes viajo."
+      }
+    },
+    {
+      "id": "rel-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El vestido ___ lleva Ana es nuevo. La tienda ___ lo compró está en el centro.",
+      "answers": [
+        "que",
+        "donde"
+      ],
+      "accept": [
+        [],
+        [
+          "en la que",
+          "en donde",
+          "en que"
+        ]
+      ],
+      "tr": {
+        "en": "The dress Ana is wearing is new. The shop where she bought it is in the centre.",
+        "es": "El vestido que lleva Ana es nuevo. La tienda donde lo compró está en el centro."
+      },
+      "why": {
+        "en": "Donde is for places and has no accent: el vestido que lleva, la tienda donde lo compró.",
+        "es": "Donde es para lugares y no lleva tilde: el vestido que lleva, la tienda donde lo compró."
+      }
+    },
+    {
+      "id": "rel-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El amigo a ___ llamé no contestó. Los compañeros con ___ como son muy divertidos.",
+      "answers": [
+        "quien",
+        "quienes"
+      ],
+      "accept": [
+        [
+          "el que"
+        ],
+        [
+          "los que"
+        ]
+      ],
+      "tr": {
+        "en": "The friend I called didn't answer. The colleagues I eat with are great fun.",
+        "es": "El amigo a quien llamé no contestó. Los compañeros con quienes como son muy divertidos."
+      },
+      "why": {
+        "en": "After a preposition, use quien for one person and quienes for several: a quien llamé, con quienes como.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: a quien llamé, con quienes como."
+      }
+    },
+    {
+      "id": "rel-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El hospital ___ nació mi hija es muy grande. La médica ___ nos ayudó se llama Marta.",
+      "answers": [
+        "donde",
+        "que"
+      ],
+      "accept": [
+        [
+          "en el que",
+          "en donde",
+          "en que"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "The hospital where my daughter was born is very big. The doctor who helped us is called Marta.",
+        "es": "El hospital donde nació mi hija es muy grande. La médica que nos ayudó se llama Marta."
+      },
+      "why": {
+        "en": "Donde is for places and has no accent: el hospital donde nació, la médica que nos ayudó.",
+        "es": "Donde es para lugares y no lleva tilde: el hospital donde nació, la médica que nos ayudó."
+      }
+    },
+    {
+      "id": "rel-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No conozco a la chica ___ está en la puerta. ¿Es la prima de ___ me hablaste?",
+      "answers": [
+        "que",
+        "quien"
+      ],
+      "accept": [
+        [],
+        [
+          "la que"
+        ]
+      ],
+      "tr": {
+        "en": "I don't know the girl who is at the door. Is she the cousin you told me about?",
+        "es": "No conozco a la chica que está en la puerta. ¿Es la prima de quien me hablaste?"
+      },
+      "why": {
+        "en": "After a preposition, use quien for one person and quienes for several: la chica que está, la prima de quien me hablaste.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: la chica que está, la prima de quien me hablaste."
+      }
+    },
+    {
+      "id": "rel-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El parque ___ corro está cerca. Los perros ___ veo allí son enormes.",
+      "answers": [
+        "donde",
+        "que"
+      ],
+      "accept": [
+        [
+          "por el que",
+          "por donde",
+          "en el que",
+          "en donde",
+          "en que"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "The park where I run is nearby. The dogs I see there are huge.",
+        "es": "El parque donde corro está cerca. Los perros que veo allí son enormes."
+      },
+      "why": {
+        "en": "Donde is for places and has no accent: el parque donde corro, los perros que veo.",
+        "es": "Donde es para lugares y no lleva tilde: el parque donde corro, los perros que veo."
+      }
+    },
+    {
+      "id": "rel-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "El café quien tomo es de México.",
+      "wrongIndex": 2,
+      "answer": "que",
+      "explain": {
+        "en": "Que works for people and things, without a preposition: el café que tomo.",
+        "es": "Que sirve para personas y cosas, sin preposición: el café que tomo."
+      },
+      "tr": {
+        "en": "The coffee I drink is from Mexico.",
+        "es": "El café que tomo es de México."
+      }
+    },
+    {
+      "id": "rel-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "La oficina que trabajo está cerca de mi casa.",
+      "wrongIndex": 2,
+      "answer": "donde",
+      "accept": [
+        "en la que",
+        "en donde",
+        "en que"
+      ],
+      "explain": {
+        "en": "Donde is for places and has no accent: la oficina donde trabajo.",
+        "es": "Donde es para lugares y no lleva tilde: la oficina donde trabajo."
+      },
+      "tr": {
+        "en": "The office where I work is near my house.",
+        "es": "La oficina donde trabajo está cerca de mi casa."
+      }
+    },
+    {
+      "id": "rel-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los señores quien viven arriba son médicos.",
+      "wrongIndex": 2,
+      "answer": "que",
+      "explain": {
+        "en": "Que works for people and things, without a preposition: los señores que viven arriba.",
+        "es": "Que sirve para personas y cosas, sin preposición: los señores que viven arriba."
+      },
+      "tr": {
+        "en": "The people who live upstairs are doctors.",
+        "es": "Los señores que viven arriba son médicos."
+      }
+    },
+    {
+      "id": "rel-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "La amiga con quienes viajé vive en Lima.",
+      "wrongIndex": 3,
+      "answer": "quien",
+      "accept": [
+        "la que"
+      ],
+      "explain": {
+        "en": "After a preposition, use quien for one person and quienes for several: la amiga con quien viajé.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: la amiga con quien viajé."
+      },
+      "tr": {
+        "en": "The friend I travelled with lives in Lima.",
+        "es": "La amiga con quien viajé vive en Lima."
+      }
+    },
+    {
+      "id": "rel-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las profesoras de quien te hablé trabajan aquí.",
+      "wrongIndex": 3,
+      "answer": "quienes",
+      "accept": [
+        "las que"
+      ],
+      "explain": {
+        "en": "After a preposition, use quien for one person and quienes for several: las profesoras de quienes te hablé.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: las profesoras de quienes te hablé."
+      },
+      "tr": {
+        "en": "The teachers I told you about work here.",
+        "es": "Las profesoras de quienes te hablé trabajan aquí."
+      }
+    },
+    {
+      "id": "rel-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quien",
+        "donde"
+      ],
+      "es": "Las fotos ___ tomaste en la playa son preciosas.",
+      "word": "que",
+      "answer": "que",
+      "tr": {
+        "en": "The photos you took at the beach are gorgeous.",
+        "es": "Las fotos que tomaste en la playa son preciosas."
+      },
+      "why": {
+        "en": "Que works for people and things, without a preposition: las fotos que tomaste.",
+        "es": "Que sirve para personas y cosas, sin preposición: las fotos que tomaste."
+      }
+    },
+    {
+      "id": "rel-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quien",
+        "quienes"
+      ],
+      "es": "El vecino a ___ saludé es muy viejo.",
+      "word": "quien",
+      "answer": "quien",
+      "tr": {
+        "en": "The neighbour I greeted is very old.",
+        "es": "El vecino a quien saludé es muy viejo."
+      },
+      "why": {
+        "en": "After a preposition, use quien for one person and quienes for several: el vecino a quien saludé.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: el vecino a quien saludé."
+      }
+    },
+    {
+      "id": "rel-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quienes",
+        "donde"
+      ],
+      "es": "El cajón ___ guardo las llaves está roto.",
+      "word": "donde",
+      "answer": "donde",
+      "tr": {
+        "en": "The drawer where I keep the keys is broken.",
+        "es": "El cajón donde guardo las llaves está roto."
+      },
+      "why": {
+        "en": "Donde is for places and has no accent: el cajón donde guardo.",
+        "es": "Donde es para lugares y no lleva tilde: el cajón donde guardo."
+      }
+    },
+    {
+      "id": "rel-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "quien",
+        "quienes",
+        "donde"
+      ],
+      "es": "Mis tías, a ___ visito en Navidad, viven en Madrid.",
+      "word": "quienes",
+      "answer": "quienes",
+      "tr": {
+        "en": "My aunts, whom I visit at Christmas, live in Madrid.",
+        "es": "Mis tías, a quienes visito en Navidad, viven en Madrid."
+      },
+      "why": {
+        "en": "After a preposition, use quien for one person and quienes for several: mis tías, a quienes visito.",
+        "es": "Detrás de una preposición, para una persona se usa quien, y para varias, quienes: mis tías, a quienes visito."
+      }
+    },
+    {
+      "id": "rel-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quien",
+        "donde"
+      ],
+      "es": "El autobús ___ va al aeropuerto sale a las seis.",
+      "word": "que",
+      "answer": "que",
+      "tr": {
+        "en": "The bus that goes to the airport leaves at six.",
+        "es": "El autobús que va al aeropuerto sale a las seis."
+      },
+      "why": {
+        "en": "Que works for people and things, without a preposition: el autobús que va.",
+        "es": "Que sirve para personas y cosas, sin preposición: el autobús que va."
+      }
+    },
+    {
+      "id": "rel-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The film we saw was boring.",
+        "es": "La película que vimos fue aburrida."
+      },
+      "es": "La película que vimos fue aburrida.",
+      "accept": [
+        "Fue aburrida la película que vimos"
+      ]
+    },
+    {
+      "id": "rel-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I can't find the book you gave me.",
+        "es": "No encuentro el libro que me diste."
+      },
+      "es": "No encuentro el libro que me diste.",
+      "accept": [
+        "El libro que me diste no encuentro"
+      ]
+    },
+    {
+      "id": "rel-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is a bar where they play music.",
+        "es": "Hay un bar donde tocan música."
+      },
+      "es": "Hay un bar donde tocan música."
+    },
+    {
+      "id": "rel-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The person you are talking to is my boss.",
+        "es": "La persona con quien hablas es mi jefa."
+      },
+      "es": "La persona con quien hablas es mi jefa.",
+      "accept": [
+        "Mi jefa es la persona con quien hablas"
+      ]
+    },
+    {
+      "id": "rel-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I know someone who speaks Japanese.",
+        "es": "Conozco a alguien que habla japonés."
+      },
+      "es": "Conozco a alguien que habla japonés.",
+      "accept": [
+        "A alguien que habla japonés conozco"
+      ]
     }
   ]
 }

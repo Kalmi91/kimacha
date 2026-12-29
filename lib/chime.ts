@@ -8,6 +8,7 @@
 import { Platform } from 'react-native';
 
 import { makeChimePlayer } from './chimePlayer';
+import { freePlayer } from './freePlayer';
 import { otherAudioStarts } from './listening/audioInterrupt';
 
 // The file is 250 ms long; a chime that has not finished by now did not load.
@@ -33,11 +34,10 @@ function playSound(sound: 'right' | 'wrong', onDone?: () => void): void {
     if (timer) clearTimeout(timer);
     try {
       sub?.remove();
-      player?.pause();
-      player?.remove();
     } catch {
-      // already released
+      // already removed
     }
+    freePlayer(player);
     onDone?.();
   };
   if (Platform.OS === 'web') {

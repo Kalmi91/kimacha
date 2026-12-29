@@ -28,6 +28,7 @@ import { say } from '@/lib/say';
 import { speechLang } from '@/lib/languages';
 import { buildGrammarRound, grammarRoundItemKind, isChoiceRoundItem, wrongExplanation } from '@/lib/games/grammarChoice';
 import { pickTransformRound, TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
+import { kindRoundSize, pickKindRound } from '@/lib/grammar/kindRounds';
 import type { KindRun } from '@/lib/grammar/lessonScore';
 import { useGrammarRoundProgress } from '@/lib/grammar/useGrammarRoundProgress';
 import { buildGlossMap } from '@/lib/games/gloss';
@@ -71,6 +72,7 @@ interface Props {
   kinds?: readonly GrammarKind[];
   /** for the "transform" round's least-practiced-first ordering. */
   transformSeen?: Record<string, number>;
+  kindSeen?: Record<string, number>; // how often each item was practised: a big pool is then played in parts (kindRounds.ts)
   /** for the feedback context: id of the item currently visible. */
   onItemChange?: (itemId: string) => void;
   onAnswer?: (itemId: string, correct: boolean) => void; // every answered item, for the XP (FB591)
@@ -152,7 +154,7 @@ function findFormTable(topic: GrammarTopicData, tableId: string): Extract<Lesson
   return topic.body.find((b): b is Extract<LessonBlock, { kind: 'table' }> => b.kind === 'table' && b.id === tableId);
 }
 
-export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish, footer, kinds = CHOICE_ONLY, transformSeen, onItemChange, onAnswer, onRoundStats, onClose, feedback, resume, onProgress }: Props) {
+export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish, footer, kinds = CHOICE_ONLY, transformSeen, kindSeen, onItemChange, onAnswer, onRoundStats, onClose, feedback, resume, onProgress }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -172,8 +174,9 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     if (useTransformRounds) {
       return pickTransformRound(transformPool, transformSeen ?? {}, TRANSFORM_ROUND_SIZE, seed).map((item) => ({ item }));
     }
-    return fullRound.filter((r) => kinds.includes(grammarRoundItemKind(r)));
-  }, [useTransformRounds, transformPool, transformSeen, seed, fullRound, kinds]);
+    const pool = fullRound.filter((r) => kinds.includes(grammarRoundItemKind(r)));
+    return kindSeen && kinds.length === 1 ? pickKindRound(pool, kindSeen, kindRoundSize(kinds[0], pool.length, learnedLang), seed) : pool;
+  }, [useTransformRounds, transformPool, transformSeen, kindSeen, learnedLang, seed, fullRound, kinds]);
   // id list of the round's items (for saving an unfinished round and for validating
   // the resume) and the round's units: one item is 1 unit, matching is as many as it has
   // pairs (the partial credit is the ratio of right pairs, so the round total is in pairs too).
@@ -235,11 +238,8 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
       seconds: secondsSince(startedAt),
       misses: missesRef.current,
     });
-    if (useTransformRounds) {
-      onFinish(finalCorrectCount, totalUnits, round.map((r) => r.item.id));
-    } else {
-      onFinish(finalCorrectCount, totalUnits);
-    }
+    if (useTransformRounds || kindSeen) onFinish(finalCorrectCount, totalUnits, round.map((r) => r.item.id));
+    else onFinish(finalCorrectCount, totalUnits);
   };
 
   // The gap/mark answer that got us here was scored on selection (below), so

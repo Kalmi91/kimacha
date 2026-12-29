@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -322,7 +323,7 @@ function SmallTestLevel() {
             <Text style={[styles.rowsTitle, { color: colors.textMuted }]}>{s.introTopics}</Text>
             {run.topics.map((tp) => (
               <View key={tp.id} testID={`small-test-intro-topic-${tp.id}`} style={styles.topicRow}>
-                <Text style={[styles.topicName, { color: colors.text }]} numberOfLines={2}>{titleOf(tp.id)}</Text>
+                <Text style={[styles.topicName, { color: colors.text }]}>{titleOf(tp.id)}</Text>
                 <Text
                   testID={`small-test-intro-tag-${tp.id}`}
                   style={[styles.tag, { color: { gap: colors.dangerText, weak: colors.warningText, new: colors.tintText, repeat: colors.textMuted }[topicWhy(tp)] }, topicWhy(tp) !== 'repeat' && { fontWeight: fontWeight.bold }]}
@@ -422,7 +423,7 @@ function SmallTestLevel() {
                 style={styles.topicRow}
                 onPress={() => router.push(`/grammar/${r.id}` as never)}
               >
-                <Text style={[styles.topicName, { color: colors.text }]} numberOfLines={2}>{titleOf(r.id)}</Text>
+                <Text style={[styles.topicName, { color: colors.text }]}>{titleOf(r.id)}</Text>
                 <Text testID={`small-test-end-status-${r.id}`} style={[styles.status, { color: colors[STATUS_COLOR[r.status]] }]}>{label(r.status)}</Text>
               </Pressable>
             ))}

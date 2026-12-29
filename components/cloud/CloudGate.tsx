@@ -58,13 +58,8 @@ function Notice({ title, text, spinner = false, trouble = false, children }: { t
   );
 }
 
-function LoadingNotice() {
+function LoadingNotice({ slow }: { slow: boolean }) {
   const s = t().cloud;
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setSlow(true), SLOW_LOAD_MS);
-    return () => clearTimeout(timer);
-  }, []);
   if (!slow) return <Notice text={s.loading} spinner />;
   return (
     <Notice text={s.loadSlow} spinner trouble>
@@ -118,6 +113,18 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>('boot');
   // the first render is English (see above); a change here renders the loading text again in the visitor's language
   const [gateLang, setGateLang] = useState('en');
+  // One clock for the whole wait: the lessons and then the saved progress load behind the same spinner, so a slow first part must
+  // not start the second part's 20 s again (up to 40 s without a way on).
+  const waiting = phase === 'boot' || phase === 'loading';
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => setSlow(true), SLOW_LOAD_MS);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [waiting]);
   const token = useRef<string | null>(initial?.token ?? null);
   const stopSync = useRef<(() => void) | null>(null);
   const started = useRef(false);
@@ -278,7 +285,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   const s = t().cloud;
   return (
     <ThemeProvider newVisitor={phase === 'welcome'}>
-      {phase === 'boot' || phase === 'loading' ? <LoadingNotice key={`${phase}-${gateLang}`} /> : null}
+      {waiting ? <LoadingNotice key={gateLang} slow={slow} /> : null}
       {phase === 'contentError' ? (
         <Notice text={s.contentLoadFailed} trouble>
           <NoticeButton testID="cloud-retry" label={s.retry} onPress={retry} />

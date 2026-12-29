@@ -1,0 +1,272 @@
+[
+  {"id": "hungry", "level": "A1", "title": "Time to eat", "turns": [
+    {"who": "ana", "lines": [["¿Tienes hambre?", "Are you hungry?"], ["¿Tienes hambre ahora?", "Are you hungry now?"]]},
+    {"who": "me", "lines": [["Sí, tengo hambre.", "Yes, I'm hungry."], ["Sí, tengo mucha hambre.", "Yes, I'm very hungry."]]},
+    {"who": "ana", "lines": [["¿Qué quieres comer?", "What do you want to eat?"], ["¿Qué quieres comer hoy?", "What do you want to eat today?"]]},
+    {"who": "me", "lines": [["Quiero sopa.", "I want soup."], ["Quiero sopa con pan.", "I want soup with bread. / I want soup and bread."]]},
+    {"who": "ana", "lines": [["¿Y para beber?", "And to drink?"], ["¿Quieres agua o jugo?", "Do you want water or juice?"]]},
+    {"who": "me", "lines": [["Quiero agua.", "I want water."], ["Quiero agua con hielo.", "I want water with ice."]]},
+    {"who": "ana", "lines": [["Muy bien.", "Very well. / Very good."], ["Muy bien, vamos a comer.", "Very well, let's eat. / Very good, let's eat. / OK, let's eat."]]},
+    {"who": "me", "lines": [["Gracias, Ana.", "Thank you, Ana. / Thanks, Ana."], ["Gracias, eres muy amable.", "Thank you, you're very kind. / Thanks, you're very kind. / Thank you, you're very nice."]]}
+  ]},
+  {"id": "meet", "level": "A1", "title": "Nice to meet you", "turns": [
+    {"who": "ana", "lines": [["¿Cómo te llamas?", "What is your name? / What are you called?"], ["Hola, ¿cómo te llamas?", "Hello, what is your name? / Hi, what is your name?"]]},
+    {"who": "me", "lines": [["Me llamo Max.", "My name is Max. / I'm called Max."], ["Hola, me llamo Max.", "Hello, my name is Max. / Hi, my name is Max. / Hi, I'm called Max."]]},
+    {"who": "ana", "lines": [["¿Dónde vives?", "Where do you live?"], ["¿Dónde vives ahora?", "Where do you live now? / Where are you living now?"]]},
+    {"who": "me", "lines": [["Vivo aquí.", "I live here."], ["Vivo aquí con mi familia.", "I live here with my family."]]},
+    {"who": "ana", "lines": [["¿Tienes hermanos?", "Do you have siblings? / Do you have brothers? / Do you have any siblings? / Do you have brothers and sisters?"], ["¿Tienes hermanos o hermanas?", "Do you have brothers or sisters? / Do you have any brothers or sisters?"]]},
+    {"who": "me", "lines": [["Tengo un hermano.", "I have a brother. / I have one brother."], ["Tengo un hermano muy alto.", "I have a very tall brother."]]},
+    {"who": "ana", "lines": [["¿Hablas español?", "Do you speak Spanish?"], ["¿Hablas español en casa?", "Do you speak Spanish at home?"]]},
+    {"who": "me", "lines": [["No, hablo francés.", "No, I speak French."], ["No, en casa hablo francés.", "No, at home I speak French. / No, I speak French at home."]]}
+  ]},
+  {"id": "cafe", "level": "A1", "title": "At the caf\u00e9", "turns": [
+    {"who": "ana", "lines": [["¿Quieres un café?", "Do you want a coffee? / Would you like a coffee?"], ["¿Quieres un café con leche?", "Do you want a coffee with milk? / Would you like a coffee with milk?"]]},
+    {"who": "me", "lines": [["No, quiero té.", "No, I want tea."], ["No, quiero un té caliente.", "No, I want a hot tea. / No, I want hot tea."]]},
+    {"who": "ana", "lines": [["¿Con azúcar?", "With sugar?"], ["¿Con azúcar o sin azúcar?", "With sugar or without sugar? / With or without sugar?"]]},
+    {"who": "me", "lines": [["Sin azúcar.", "Without sugar. / No sugar."], ["Sin azúcar, por favor.", "Without sugar, please. / No sugar, please."]]},
+    {"who": "ana", "lines": [["¿Quieres comer algo?", "Do you want to eat something? / Would you like to eat something?"], ["¿Quieres comer algo dulce?", "Do you want to eat something sweet?"]]},
+    {"who": "me", "lines": [["Sí, una galleta.", "Yes, a cookie. / Yes, one cookie."], ["Sí, quiero una galleta.", "Yes, I want a cookie. / Yes, I want one cookie."]]},
+    {"who": "ana", "lines": [["Aquí está.", "Here it is."], ["Aquí está todo.", "Here is everything. / Everything is here."]]},
+    {"who": "me", "lines": [["¿Cuánto cuesta?", "How much does it cost? / How much is it?"], ["¿Cuánto cuesta todo?", "How much does everything cost? / How much does it all cost? / How much is everything?"]]}
+  ]},
+  {"id": "family", "level": "A1", "title": "Your family", "turns": [
+    {"who": "ana", "lines": [["¿Tienes hijos?", "Do you have children? / Do you have any children?"], ["¿Tienes hijos o hijas?", "Do you have sons or daughters? / Do you have any sons or daughters?"]]},
+    {"who": "me", "lines": [["Tengo una hija.", "I have a daughter. / I have one daughter."], ["Tengo una hija muy inteligente.", "I have a very intelligent daughter. / I have a very smart daughter."]]},
+    {"who": "ana", "lines": [["¿Cuántos años tiene?", "How old is she?"], ["¿Cuántos años tiene tu hija?", "How old is your daughter?"]]},
+    {"who": "me", "lines": [["Tiene ocho años.", "She's eight years old. / She's eight."], ["Mi hija tiene ocho años.", "My daughter is eight years old. / My daughter is eight."]]},
+    {"who": "ana", "lines": [["¿Va a la escuela?", "Does she go to school?"], ["¿Tu hija ya estudia?", "Does your daughter study already? / Does your daughter already study? / Is your daughter already in school?"]]},
+    {"who": "me", "lines": [["Sí, todos los días.", "Yes, every day."], ["Sí, estudia todos los días.", "Yes, she studies every day."]]},
+    {"who": "ana", "lines": [["Qué bonito.", "How nice. / How beautiful. / How pretty. / How lovely."], ["Tu familia es muy bonita.", "Your family is very beautiful. / Your family is very nice. / Your family is lovely."]]},
+    {"who": "me", "lines": [["Gracias, Ana.", "Thank you, Ana. / Thanks, Ana."], ["Gracias, la tuya también.", "Thank you, yours too. / Thanks, yours too."]]}
+  ]},
+  {"id": "work", "level": "A1", "title": "Your job", "turns": [
+    {"who": "ana", "lines": [["¿Trabajas hoy?", "Do you work today? / Are you working today?"], ["¿Trabajas todo el día?", "Do you work all day? / Are you working all day?"]]},
+    {"who": "me", "lines": [["Sí, trabajo mucho.", "Yes, I work a lot."], ["Sí, hoy trabajo mucho.", "Yes, today I work a lot. / Yes, I work a lot today. / Yes, I'm working a lot today."]]},
+    {"who": "ana", "lines": [["¿Dónde trabajas?", "Where do you work?"], ["¿Trabajas en una oficina?", "Do you work in an office? / Do you work at an office?"]]},
+    {"who": "me", "lines": [["En una tienda.", "In a store. / In a shop. / At a store. / At a shop."], ["Trabajo en una tienda.", "I work in a store. / I work in a shop. / I work at a store. / I work at a shop."]]},
+    {"who": "ana", "lines": [["¿Te gusta?", "Do you like it?"], ["¿Te gusta tu trabajo?", "Do you like your job? / Do you like your work?"]]},
+    {"who": "me", "lines": [["Sí, me gusta.", "Yes, I like it."], ["Sí, me gusta mucho.", "Yes, I like it a lot. / Yes, I really like it. / Yes, I like it very much."]]},
+    {"who": "ana", "lines": [["¿Estás cansado?", "Are you tired?"], ["¿Estás cansado ahora?", "Are you tired now?"]]},
+    {"who": "me", "lines": [["Estoy muy cansado.", "I'm very tired."], ["Sí, estoy muy cansado.", "Yes, I'm very tired."]]}
+  ]},
+  {"id": "pets", "level": "A1", "title": "Dogs and cats", "turns": [
+    {"who": "ana", "lines": [["¿Tienes un perro?", "Do you have a dog?"], ["¿Tienes perro o gato?", "Do you have a dog or a cat?"]]},
+    {"who": "me", "lines": [["Tengo un gato.", "I have a cat."], ["Tengo un gato negro.", "I have a black cat."]]},
+    {"who": "ana", "lines": [["¿Cómo se llama?", "What is its name? / What is his name? / What is it called? / What's he called?"], ["¿Cómo se llama tu gato?", "What is your cat's name? / What is your cat called?"]]},
+    {"who": "me", "lines": [["Se llama Luna.", "Her name is Luna. / Its name is Luna. / She's called Luna. / It's called Luna."], ["Mi gato se llama Luna.", "My cat's name is Luna. / My cat is called Luna."]]},
+    {"who": "ana", "lines": [["¿Es grande?", "Is it big? / Is she big? / Is he big?"], ["¿Es grande o pequeño?", "Is it big or small? / Is he big or small?"]]},
+    {"who": "me", "lines": [["Es muy pequeño.", "It's very small. / He's very small."], ["No, es muy pequeño.", "No, it's very small. / No, he's very small."]]},
+    {"who": "ana", "lines": [["¿Duerme mucho?", "Does it sleep a lot? / Does he sleep a lot? / Does she sleep a lot?"], ["¿Duerme en tu cama?", "Does it sleep in your bed? / Does he sleep in your bed? / Does she sleep in your bed? / Does it sleep on your bed?"]]},
+    {"who": "me", "lines": [["Sí, siempre.", "Yes, always."], ["Sí, siempre duerme conmigo.", "Yes, it always sleeps with me. / Yes, he always sleeps with me. / Yes, she always sleeps with me."]]}
+  ]},
+  {"id": "movies", "level": "A1", "title": "Going out tonight", "turns": [
+    {"who": "ana", "lines": [["¿Vamos al cine?", "Shall we go to the movies? / Are we going to the movies? / Do we go to the movies? / Shall we go to the cinema? / Are we going to the cinema?"], ["¿Vamos al cine esta noche?", "Shall we go to the movies tonight? / Are we going to the movies tonight? / Shall we go to the cinema tonight? / Are we going to the cinema tonight?"]]},
+    {"who": "me", "lines": [["Sí, vamos.", "Yes, let's go."], ["Sí, quiero ver una película.", "Yes, I want to see a movie. / Yes, I want to watch a movie. / Yes, I want to see a film. / Yes, I want to watch a film."]]},
+    {"who": "ana", "lines": [["¿A qué hora?", "At what time? / What time?"], ["¿A qué hora vamos?", "At what time do we go? / What time do we go? / What time are we going? / What time shall we go?"]]},
+    {"who": "me", "lines": [["A las ocho.", "At eight. / At eight o'clock."], ["Vamos a las ocho.", "Let's go at eight. / We go at eight. / We're going at eight."]]},
+    {"who": "ana", "lines": [["¿Tienes dinero?", "Do you have money? / Do you have any money?"], ["¿Tienes dinero para el cine?", "Do you have money for the movies? / Do you have money for the cinema?"]]},
+    {"who": "me", "lines": [["Tengo diez dólares.", "I have ten dollars."], ["Sí, tengo diez dólares.", "Yes, I have ten dollars."]]},
+    {"who": "ana", "lines": [["Está bien.", "It's OK. / It's fine. / That's fine. / OK."], ["Está bien, te espero aquí.", "OK, I'll wait for you here. / It's OK, I'll wait for you here. / That's fine, I'll wait for you here. / OK, I wait for you here."]]},
+    {"who": "me", "lines": [["Voy ahora.", "I'm coming now. / I'm going now. / I go now."], ["Voy a tu casa ahora.", "I'm coming to your house now. / I'm going to your house now. / I go to your house now."]]}
+  ]},
+  {"id": "lost", "level": "A1", "title": "Where is it?", "turns": [
+    {"who": "ana", "lines": [["¿Dónde estás?", "Where are you?"], ["¿Dónde estás ahora?", "Where are you now?"]]},
+    {"who": "me", "lines": [["En la calle.", "In the street. / On the street."], ["Estoy en la calle.", "I'm in the street. / I'm on the street."]]},
+    {"who": "ana", "lines": [["¿Qué ves?", "What do you see? / What can you see?"], ["¿Qué ves en la calle?", "What do you see in the street? / What can you see in the street? / What do you see on the street?"]]},
+    {"who": "me", "lines": [["Veo una iglesia.", "I see a church. / I can see a church."], ["Veo una iglesia muy grande.", "I see a very big church. / I can see a very big church. / I see a very large church."]]},
+    {"who": "ana", "lines": [["¿Tienes un mapa?", "Do you have a map?"], ["¿Tienes un mapa o internet?", "Do you have a map or internet?"]]},
+    {"who": "me", "lines": [["No tengo mapa.", "I don't have a map. / I have no map."], ["No, no tengo un mapa.", "No, I don't have a map."]]},
+    {"who": "ana", "lines": [["Voy por ti.", "I'm coming for you. / I'll come for you. / I'll pick you up. / I'm going for you."], ["Espera, voy por ti ahora.", "Wait, I'm coming for you now. / Wait, I'll come for you now. / Wait, I'll pick you up now."]]},
+    {"who": "me", "lines": [["Gracias, te espero.", "Thank you, I'll wait for you. / Thanks, I'll wait for you. / Thank you, I'm waiting for you. / Thanks, I'm waiting for you."], ["Gracias, te espero aquí.", "Thank you, I'll wait for you here. / Thanks, I'll wait for you here. / Thank you, I'm waiting for you here. / Thanks, I'm waiting for you here."]]}
+  ]},
+  {"id": "market", "level": "A1", "title": "At the market", "turns": [
+    {"who": "ana", "lines": [["Hola, ¿qué quieres?", "Hello, what do you want? / Hi, what do you want?"], ["Hola, ¿qué quieres comprar hoy?", "Hello, what do you want to buy today? / Hi, what do you want to buy today?"]]},
+    {"who": "me", "lines": [["Quiero fruta.", "I want fruit. / I want some fruit."], ["Quiero comprar fruta.", "I want to buy fruit. / I want to buy some fruit."]]},
+    {"who": "ana", "lines": [["Hay manzanas.", "There are apples."], ["Hay manzanas y plátanos.", "There are apples and bananas."]]},
+    {"who": "me", "lines": [["Dos manzanas.", "Two apples."], ["Quiero dos manzanas rojas.", "I want two red apples."]]},
+    {"who": "ana", "lines": [["¿Algo más?", "Anything else? / Something else? / Something more?"], ["¿Quieres algo más?", "Do you want anything else? / Do you want something else? / Do you want something more?"]]},
+    {"who": "me", "lines": [["No, gracias.", "No, thank you. / No, thanks."], ["No, es todo, gracias.", "No, that's all, thank you. / No, that's all, thanks. / No, it's all, thank you."]]},
+    {"who": "ana", "lines": [["Son diez pesos.", "It's ten pesos. / That's ten pesos. / They're ten pesos."], ["Son diez pesos por todo.", "It's ten pesos for everything. / That's ten pesos for everything. / It's ten pesos for all."]]},
+    {"who": "me", "lines": [["Es muy barato.", "It's very cheap."], ["Gracias, es muy barato.", "Thank you, it's very cheap. / Thanks, it's very cheap."]]}
+  ]},
+  {"id": "weather", "level": "A1", "title": "The weather", "turns": [
+    {"who": "ana", "lines": [["Hoy hace calor.", "It's hot today. / Today it's hot. / It's warm today."], ["Hoy hace mucho calor.", "It's very hot today. / Today it's very hot. / It's very warm today."]]},
+    {"who": "me", "lines": [["Sí, tengo calor.", "Yes, I'm hot. / Yes, I'm warm."], ["Sí, tengo mucho calor.", "Yes, I'm very hot. / Yes, I'm very warm."]]},
+    {"who": "ana", "lines": [["¿Tienes sed?", "Are you thirsty?"], ["¿Tienes sed o hambre?", "Are you thirsty or hungry?"]]},
+    {"who": "me", "lines": [["Tengo sed.", "I'm thirsty."], ["Tengo mucha sed ahora.", "I'm very thirsty now. / Now I'm very thirsty."]]},
+    {"who": "ana", "lines": [["Hay limonada.", "There is lemonade."], ["Hay limonada fría en casa.", "There is cold lemonade at home."]]},
+    {"who": "me", "lines": [["Muy bien, gracias.", "Very good, thank you. / Very well, thank you. / Very good, thanks. / Very well, thanks."], ["Quiero un vaso grande.", "I want a big glass. / I want a large glass."]]},
+    {"who": "ana", "lines": [["¿Vamos a la playa?", "Shall we go to the beach? / Are we going to the beach? / Do we go to the beach?"], ["Después vamos a la playa.", "Then we go to the beach. / Afterwards we're going to the beach. / Then we're going to the beach. / Later we're going to the beach. / Afterwards we go to the beach."]]},
+    {"who": "me", "lines": [["Sí, quiero nadar.", "Yes, I want to swim."], ["Sí, me gusta mucho nadar.", "Yes, I like to swim a lot. / Yes, I like swimming a lot. / Yes, I really like swimming. / Yes, I really like to swim."]]}
+  ]},
+  {"id": "school", "level": "A1", "title": "Learning Spanish", "turns": [
+    {"who": "ana", "lines": [["¿Estudias español?", "Do you study Spanish? / Are you studying Spanish?"], ["¿Estudias español todos los días?", "Do you study Spanish every day? / Are you studying Spanish every day?"]]},
+    {"who": "me", "lines": [["Sí, estudio mucho.", "Yes, I study a lot. / Yes, I'm studying a lot."], ["Sí, estudio en la noche.", "Yes, I study at night. / Yes, I study in the evening."]]},
+    {"who": "ana", "lines": [["¿Es difícil?", "Is it difficult? / Is it hard?"], ["¿Es difícil para ti?", "Is it difficult for you? / Is it hard for you?"]]},
+    {"who": "me", "lines": [["No es fácil.", "It isn't easy."], ["No es fácil, pero aprendo.", "It isn't easy, but I learn. / It isn't easy, but I'm learning."]]},
+    {"who": "ana", "lines": [["¿Lees libros?", "Do you read books?"], ["¿Lees libros en español?", "Do you read books in Spanish?"]]},
+    {"who": "me", "lines": [["Leo un libro.", "I read a book. / I'm reading a book."], ["Leo un libro muy corto.", "I read a very short book. / I'm reading a very short book."]]},
+    {"who": "ana", "lines": [["Hablas bien.", "You speak well."], ["Hablas muy bien español.", "You speak Spanish very well."]]},
+    {"who": "me", "lines": [["Gracias, Ana.", "Thank you, Ana. / Thanks, Ana."], ["Gracias, quiero hablar más.", "Thank you, I want to speak more. / Thanks, I want to speak more. / Thank you, I want to talk more. / Thanks, I want to talk more."]]}
+  ]},
+  {"id": "shopping", "level": "A1", "title": "New clothes", "turns": [
+    {"who": "ana", "lines": [["¿Qué necesitas?", "What do you need?"], ["¿Qué necesitas comprar hoy?", "What do you need to buy today?"]]},
+    {"who": "me", "lines": [["Necesito una camisa.", "I need a shirt."], ["Necesito una camisa nueva.", "I need a new shirt."]]},
+    {"who": "ana", "lines": [["¿De qué color?", "What color? / In what color? / Of what color?"], ["¿Qué color te gusta?", "What color do you like? / Which color do you like?"]]},
+    {"who": "me", "lines": [["Me gusta el azul.", "I like blue."], ["Me gusta mucho el azul.", "I like blue a lot. / I really like blue. / I like blue very much."]]},
+    {"who": "ana", "lines": [["Esta es bonita.", "This one is pretty. / This one is nice. / This is pretty. / This one is beautiful."], ["Esta camisa azul es bonita.", "This blue shirt is pretty. / This blue shirt is nice. / This blue shirt is beautiful."]]},
+    {"who": "me", "lines": [["Es muy cara.", "It's very expensive."], ["Sí, pero es muy cara.", "Yes, but it's very expensive."]]},
+    {"who": "ana", "lines": [["Hay otra.", "There is another. / There is another one."], ["Aquí hay una más barata.", "Here is a cheaper one. / There is a cheaper one here."]]},
+    {"who": "me", "lines": [["Me gusta.", "I like it."], ["Me gusta, quiero esta.", "I like it, I want this one. / I like it, I want this."]]}
+  ]},
+  {"id": "home", "level": "A1", "title": "A new house", "turns": [
+    {"who": "ana", "lines": [["¿Tu casa es grande?", "Is your house big? / Is your home big? / Is your house large?"], ["¿Tu casa nueva es grande?", "Is your new house big? / Is your new house large? / Is your new home big?"]]},
+    {"who": "me", "lines": [["No, es pequeña.", "No, it's small."], ["No, es una casa pequeña.", "No, it's a small house."]]},
+    {"who": "ana", "lines": [["¿Tiene jardín?", "Does it have a garden? / Does it have a yard?"], ["¿Tiene un jardín grande?", "Does it have a big garden? / Does it have a large garden?"]]},
+    {"who": "me", "lines": [["Sí, muy bonito.", "Yes, very pretty. / Yes, very nice. / Yes, very beautiful."], ["Sí, tiene muchas flores.", "Yes, it has many flowers. / Yes, it has a lot of flowers."]]},
+    {"who": "ana", "lines": [["¿Vives solo?", "Do you live alone?"], ["¿Vives solo o con amigos?", "Do you live alone or with friends?"]]},
+    {"who": "me", "lines": [["Vivo solo.", "I live alone."], ["Vivo con dos amigos.", "I live with two friends."]]},
+    {"who": "ana", "lines": [["Quiero ver tu casa.", "I want to see your house. / I want to see your home."], ["Mañana voy a tu casa.", "Tomorrow I'm going to your house. / I'm coming to your house tomorrow. / I'm going to your house tomorrow. / Tomorrow I'm coming to your house."]]},
+    {"who": "me", "lines": [["Bienvenida, Ana.", "Welcome, Ana."], ["Bienvenida a mi casa, Ana.", "Welcome to my house, Ana. / Welcome to my home, Ana."]]}
+  ]},
+  {"id": "sick", "level": "A1", "title": "Not feeling well", "turns": [
+    {"who": "ana", "lines": [["¿Cómo estás?", "How are you?"], ["Hola, ¿cómo estás hoy?", "Hello, how are you today? / Hi, how are you today?"]]},
+    {"who": "me", "lines": [["Estoy enfermo.", "I'm sick. / I'm ill."], ["Hoy estoy muy enfermo.", "Today I'm very sick. / I'm very sick today. / I'm very ill today. / Today I'm very ill."]]},
+    {"who": "ana", "lines": [["¿Tomas medicina?", "Do you take medicine? / Are you taking medicine? / Do you take medication? / Are you taking medication?"], ["¿Tomas alguna medicina ahora?", "Are you taking any medicine now? / Do you take any medicine now? / Are you taking any medication now?"]]},
+    {"who": "me", "lines": [["No tengo medicina.", "I don't have medicine. / I have no medicine. / I don't have any medicine."], ["No tengo medicina en casa.", "I don't have medicine at home. / I have no medicine at home. / I don't have any medicine at home."]]},
+    {"who": "ana", "lines": [["Voy a la farmacia.", "I'm going to the pharmacy. / I go to the pharmacy. / I'm going to the drugstore."], ["Ahora voy a la farmacia.", "Now I'm going to the pharmacy. / I'm going to the pharmacy now. / I'm going to the drugstore now."]]},
+    {"who": "me", "lines": [["Eres muy amable.", "You're very kind. / You're very nice."], ["Gracias, eres muy amable.", "Thank you, you're very kind. / Thanks, you're very kind. / Thank you, you're very nice."]]},
+    {"who": "ana", "lines": [["Ahora, a dormir.", "Now, to sleep. / Now, go to sleep. / Now, time to sleep."], ["Ahora necesitas dormir mucho.", "Now you need to sleep a lot. / You need to sleep a lot now."]]},
+    {"who": "me", "lines": [["Sí, voy a dormir.", "Yes, I'm going to sleep. / Yes, I'm going to bed."], ["Hoy voy a dormir mucho.", "Today I'm going to sleep a lot. / I'm going to sleep a lot today."]]}
+  ]},
+  {"id": "sunday", "level": "A1", "title": "Sunday plans", "turns": [
+    {"who": "ana", "lines": [["Hoy es domingo.", "Today is Sunday. / It's Sunday today."], ["Hoy es domingo, no trabajo.", "Today is Sunday, I don't work. / Today is Sunday, I'm not working. / It's Sunday today, I'm not working."]]},
+    {"who": "me", "lines": [["Yo tampoco.", "Me neither. / Neither do I. / I don't either."], ["Yo tampoco trabajo hoy.", "I'm not working today either. / I don't work today either."]]},
+    {"who": "ana", "lines": [["¿Qué quieres hacer?", "What do you want to do?"], ["¿Qué quieres hacer hoy?", "What do you want to do today?"]]},
+    {"who": "me", "lines": [["Quiero caminar.", "I want to walk."], ["Quiero caminar en el parque.", "I want to walk in the park."]]},
+    {"who": "ana", "lines": [["Me gusta caminar.", "I like walking. / I like to walk."], ["Me gusta, vamos al parque.", "I like it, let's go to the park. / I like it, we're going to the park."]]},
+    {"who": "me", "lines": [["¿Llevas a tu perro?", "Are you taking your dog? / Do you take your dog? / Are you bringing your dog?"], ["¿Tu perro viene también?", "Is your dog coming too? / Does your dog come too?"]]},
+    {"who": "ana", "lines": [["Sí, siempre viene.", "Yes, he always comes. / Yes, it always comes. / Yes, she always comes."], ["Sí, siempre viene conmigo.", "Yes, he always comes with me. / Yes, it always comes with me. / Yes, she always comes with me."]]},
+    {"who": "me", "lines": [["Muy bien.", "Very good. / Very well. / Great."], ["Muy bien, vamos juntos.", "Very good, let's go together. / Very well, let's go together. / Great, let's go together."]]}
+  ]},
+  {"id": "phone", "level": "A1", "title": "My phone", "turns": [
+    {"who": "ana", "lines": [["¿Tienes teléfono?", "Do you have a phone? / Do you have a telephone?"], ["¿Tienes un teléfono nuevo?", "Do you have a new phone?"]]},
+    {"who": "me", "lines": [["Sí, es nuevo.", "Yes, it's new."], ["Sí, mi teléfono es nuevo.", "Yes, my phone is new."]]},
+    {"who": "ana", "lines": [["¿Es caro?", "Is it expensive?"], ["¿Es caro o barato?", "Is it expensive or cheap?"]]},
+    {"who": "me", "lines": [["No es caro.", "It isn't expensive."], ["No es caro, es barato.", "It isn't expensive, it's cheap."]]},
+    {"who": "ana", "lines": [["Me gusta el color.", "I like the color."], ["Me gusta mucho el color.", "I like the color a lot. / I really like the color. / I like the color very much."]]},
+    {"who": "me", "lines": [["Es rojo.", "It's red."], ["El rojo me gusta también.", "I like red too. / I also like red. / I like the red one too. / I also like the red one."]]},
+    {"who": "ana", "lines": [["¿Me llamas mañana?", "Will you call me tomorrow? / Are you calling me tomorrow? / Do you call me tomorrow? / Can you call me tomorrow?"], ["¿Me llamas hoy o mañana?", "Will you call me today or tomorrow? / Are you calling me today or tomorrow? / Can you call me today or tomorrow?"]]},
+    {"who": "me", "lines": [["Sí, te llamo.", "Yes, I'll call you. / Yes, I call you. / Yes, I'm calling you."], ["Sí, te llamo mañana temprano.", "Yes, I'll call you early tomorrow. / Yes, I'll call you tomorrow morning."]]}
+  ]},
+  {"id": "music", "level": "A2", "title": "Music", "turns": [
+    {"who": "ana", "lines": [["¿Escuchas música?", "Do you listen to music? / Are you listening to music?"], ["¿Escuchas música cada día?", "Do you listen to music every day? / Do you listen to music each day?"]]},
+    {"who": "me", "lines": [["Sí, siempre.", "Yes, always."], ["Sí, casi todos los días.", "Yes, almost every day. / Yes, nearly every day."]]},
+    {"who": "ana", "lines": [["¿Tocas la guitarra?", "Do you play the guitar? / Do you play guitar?"], ["¿Tocas guitarra o piano?", "Do you play the guitar or the piano? / Do you play guitar or piano?"]]},
+    {"who": "me", "lines": [["Toco la guitarra.", "I play the guitar. / I play guitar."], ["Toco un poco la guitarra.", "I play the guitar a little. / I play guitar a little. / I play a little guitar. / I play the guitar a bit."]]},
+    {"who": "ana", "lines": [["Hay un concierto mañana.", "There is a concert tomorrow. / Tomorrow there is a concert."], ["Mañana hay un concierto gratis.", "Tomorrow there is a free concert. / There is a free concert tomorrow."]]},
+    {"who": "me", "lines": [["¿A qué hora empieza?", "What time does it start? / At what time does it start? / What time does it begin? / When does it start?"], ["¿A qué hora empieza todo?", "What time does everything start? / What time does it all start? / At what time does everything start?"]]},
+    {"who": "ana", "lines": [["Empieza a las nueve.", "It starts at nine. / It begins at nine."], ["Mañana empieza a las nueve.", "Tomorrow it starts at nine. / It starts at nine tomorrow. / It begins at nine tomorrow. / Tomorrow it begins at nine."]]},
+    {"who": "me", "lines": [["Me encanta la idea.", "I love the idea."], ["Voy contigo, me encanta.", "I'm going with you, I love it. / I'll go with you, I love it. / I go with you, I love it."]]}
+  ]},
+  {"id": "trip", "level": "A2", "title": "A trip", "turns": [
+    {"who": "ana", "lines": [["¿Viajas este mes?", "Are you traveling this month? / Do you travel this month? / Are you travelling this month?"], ["¿Viajas mucho este año?", "Are you traveling a lot this year? / Do you travel a lot this year? / Are you travelling a lot this year?"]]},
+    {"who": "me", "lines": [["Viajo mañana.", "I travel tomorrow. / I'm traveling tomorrow. / I'm travelling tomorrow."], ["Sí, viajo mañana temprano.", "Yes, I travel early tomorrow. / Yes, I'm traveling early tomorrow. / Yes, I'm traveling tomorrow morning. / Yes, I'm travelling early tomorrow."]]},
+    {"who": "ana", "lines": [["¿Tienes tu pasaporte?", "Do you have your passport?"], ["¿Tienes listo tu pasaporte?", "Do you have your passport ready? / Is your passport ready?"]]},
+    {"who": "me", "lines": [["No lo encuentro.", "I can't find it. / I don't find it."], ["Lo busco y no está.", "I'm looking for it and it isn't there. / I look for it and it isn't there. / I'm looking for it and it isn't here."]]},
+    {"who": "ana", "lines": [["Está en la mesa.", "It's on the table."], ["Está en la mesa, mira.", "It's on the table, look."]]},
+    {"who": "me", "lines": [["Gracias, Ana.", "Thank you, Ana. / Thanks, Ana."], ["Gracias, siempre olvido todo.", "Thank you, I always forget everything. / Thanks, I always forget everything."]]},
+    {"who": "ana", "lines": [["¿Y tu maleta?", "And your suitcase?"], ["¿Tu maleta es muy pesada?", "Is your suitcase very heavy?"]]},
+    {"who": "me", "lines": [["Ya está lista.", "It's ready. / It's already ready. / It's ready now."], ["No, no es muy pesada.", "No, it isn't very heavy."]]}
+  ]},
+  {"id": "party", "level": "A2", "title": "A birthday", "turns": [
+    {"who": "ana", "lines": [["Hoy es mi cumpleaños.", "Today is my birthday. / It's my birthday today."], ["Mañana es mi cumpleaños.", "Tomorrow is my birthday. / It's my birthday tomorrow."]]},
+    {"who": "me", "lines": [["Felicidades, Ana.", "Congratulations, Ana. / Happy birthday, Ana."], ["¿Tienes una fiesta grande?", "Do you have a big party? / Are you having a big party?"]]},
+    {"who": "ana", "lines": [["Hay una fiesta.", "There is a party."], ["Hay una fiesta en casa.", "There is a party at home. / There is a party at my house."]]},
+    {"who": "me", "lines": [["¿Qué necesitas?", "What do you need?"], ["¿Necesitas ayuda con algo?", "Do you need help with something? / Do you need help with anything?"]]},
+    {"who": "ana", "lines": [["Necesito un pastel.", "I need a cake."], ["Necesito un pastel de chocolate.", "I need a chocolate cake."]]},
+    {"who": "me", "lines": [["Yo lo compro.", "I'll buy it. / I buy it. / I'm buying it."], ["Yo compro el pastel mañana.", "I'll buy the cake tomorrow. / I buy the cake tomorrow. / I'm buying the cake tomorrow."]]},
+    {"who": "ana", "lines": [["Eres muy amable.", "You're very kind. / You're very nice."], ["Gracias, eres muy generoso.", "Thank you, you're very generous. / Thanks, you're very generous."]]},
+    {"who": "me", "lines": [["Tengo un regalo.", "I have a gift. / I have a present."], ["Tengo un regalo para ti.", "I have a gift for you. / I have a present for you."]]}
+  ]},
+  {"id": "doctor", "level": "A2", "title": "At the doctor", "turns": [
+    {"who": "ana", "lines": [["¿Qué te duele?", "What hurts? / What hurts you? / Where does it hurt?"], ["Hola, ¿qué te duele hoy?", "Hello, what hurts today? / Hi, what hurts today? / Hello, where does it hurt today?"]]},
+    {"who": "me", "lines": [["Me duele la cabeza.", "My head hurts. / I have a headache."], ["Me duele mucho la cabeza.", "My head hurts a lot. / I have a bad headache."]]},
+    {"who": "ana", "lines": [["¿Tienes fiebre?", "Do you have a fever? / Do you have fever?"], ["¿Tienes fiebre o tos?", "Do you have a fever or a cough? / Do you have fever or cough?"]]},
+    {"who": "me", "lines": [["Tengo tos.", "I have a cough."], ["Tengo tos desde ayer.", "I have had a cough since yesterday. / I've had a cough since yesterday. / I have a cough since yesterday."]]},
+    {"who": "ana", "lines": [["Debes dormir más.", "You must sleep more. / You should sleep more. / You have to sleep more."], ["Debes dormir y beber agua.", "You must sleep and drink water. / You should sleep and drink water. / You have to sleep and drink water."]]},
+    {"who": "me", "lines": [["¿Necesito medicina?", "Do I need medicine? / Do I need medication?"], ["¿Necesito tomar una medicina?", "Do I need to take medicine? / Do I need to take a medicine? / Do I need to take medication?"]]},
+    {"who": "ana", "lines": [["Una pastilla.", "One pill. / A pill."], ["Una pastilla cada ocho horas.", "One pill every eight hours. / A pill every eight hours."]]},
+    {"who": "me", "lines": [["Está bien, gracias.", "OK, thank you. / OK, thanks. / It's OK, thank you. / That's fine, thank you."], ["Gracias, ya me siento mejor.", "Thank you, I feel better already. / Thanks, I feel better already. / Thank you, I already feel better. / Thanks, I already feel better."]]}
+  ]},
+  {"id": "restaurant", "level": "A2", "title": "In a restaurant", "turns": [
+    {"who": "ana", "lines": [["¿Tienen una reserva?", "Do you have a reservation? / Do you have a booking?"], ["Hola, ¿tienen una reserva?", "Hello, do you have a reservation? / Hi, do you have a reservation? / Hello, do you have a booking?"]]},
+    {"who": "me", "lines": [["No tengo reserva.", "I don't have a reservation. / I don't have a booking. / I have no reservation."], ["No, quiero una mesa tranquila.", "No, I want a quiet table."]]},
+    {"who": "ana", "lines": [["¿Qué desean cenar?", "What would you like for dinner? / What do you want for dinner? / What do you wish to have for dinner? / What would you like to have for dinner?"], ["Hoy la sopa está deliciosa.", "Today the soup is delicious. / The soup is delicious today."]]},
+    {"who": "me", "lines": [["Quiero la sopa.", "I want the soup."], ["Quiero la sopa y ensalada.", "I want the soup and salad. / I want the soup and a salad."]]},
+    {"who": "ana", "lines": [["¿Algo de postre?", "Any dessert? / Something for dessert? / Anything for dessert?"], ["¿Quieres un postre dulce?", "Do you want a sweet dessert?"]]},
+    {"who": "me", "lines": [["Quiero pastel.", "I want cake. / I want some cake."], ["Quiero pastel de chocolate.", "I want chocolate cake."]]},
+    {"who": "ana", "lines": [["¿La cuenta?", "The bill? / The check?"], ["¿Quieren la cuenta ahora?", "Do you want the bill now? / Do you want the check now?"]]},
+    {"who": "me", "lines": [["Sí, por favor.", "Yes, please."], ["Sí, ¿puedo pagar aquí?", "Yes, can I pay here?"]]}
+  ]},
+  {"id": "late", "level": "A2", "title": "Running late", "turns": [
+    {"who": "ana", "lines": [["¿Dónde estás?", "Where are you?"], ["Te espero, ¿dónde estás?", "I'm waiting for you, where are you? / I'll wait for you, where are you?"]]},
+    {"who": "me", "lines": [["Ya voy.", "I'm coming. / I'm on my way."], ["Ya salgo de casa.", "I'm leaving home now. / I'm leaving the house now. / I'm leaving home."]]},
+    {"who": "ana", "lines": [["Siempre llegas tarde.", "You always arrive late. / You're always late."], ["Casi siempre llegas muy tarde.", "You almost always arrive very late. / You're almost always very late."]]},
+    {"who": "me", "lines": [["El metro es lento.", "The subway is slow. / The metro is slow."], ["Hoy el metro es lento.", "The subway is slow today. / Today the subway is slow. / The metro is slow today. / Today the metro is slow."]]},
+    {"who": "ana", "lines": [["Tengo prisa.", "I'm in a hurry."], ["Tengo prisa y tengo hambre.", "I'm in a hurry and I'm hungry."]]},
+    {"who": "me", "lines": [["Llego pronto.", "I'll arrive soon. / I arrive soon. / I'll be there soon. / I'm arriving soon."], ["Llego en diez minutos.", "I'll arrive in ten minutes. / I arrive in ten minutes. / I'll be there in ten minutes. / I'm arriving in ten minutes."]]},
+    {"who": "ana", "lines": [["Te creo.", "I believe you."], ["No sé si te creo.", "I don't know if I believe you."]]},
+    {"who": "me", "lines": [["Lo juro.", "I swear. / I swear it."], ["Es verdad, lo juro.", "It's true, I swear. / It's true, I swear it."]]}
+  ]},
+  {"id": "neighbor", "level": "A2", "title": "The new neighbor", "turns": [
+    {"who": "ana", "lines": [["Tengo un vecino nuevo.", "I have a new neighbor."], ["Tengo un vecino muy raro.", "I have a very strange neighbor. / I have a very weird neighbor."]]},
+    {"who": "me", "lines": [["¿Cómo es?", "What is he like? / What's he like? / How is he?"], ["¿Cómo es tu vecino?", "What is your neighbor like? / What's your neighbor like?"]]},
+    {"who": "ana", "lines": [["Es muy serio.", "He's very serious."], ["Nunca sonríe, es muy serio.", "He never smiles, he's very serious."]]},
+    {"who": "me", "lines": [["¿Hace ruido?", "Does he make noise?"], ["¿Hace ruido en la noche?", "Does he make noise at night? / Does he make noise in the evening?"]]},
+    {"who": "ana", "lines": [["Sí, toca la guitarra.", "Yes, he plays the guitar. / Yes, he plays guitar."], ["Toca la guitarra muy mal.", "He plays the guitar very badly. / He plays guitar very badly."]]},
+    {"who": "me", "lines": [["No me gusta.", "I don't like it."], ["Eso me molesta mucho.", "That bothers me a lot. / That annoys me a lot. / That really bothers me."]]},
+    {"who": "ana", "lines": [["A mí tampoco.", "Me neither. / Neither do I."], ["Hoy hablo con él.", "Today I'll talk to him. / I'll talk to him today. / I'm talking to him today. / Today I'm talking to him. / I'll talk with him today. / Today I talk to him. / I talk to him today."]]},
+    {"who": "me", "lines": [["Buena idea.", "Good idea."], ["Es una muy buena idea.", "It's a very good idea. / That's a very good idea."]]}
+  ]},
+  {"id": "sport", "level": "A2", "title": "Sports", "turns": [
+    {"who": "ana", "lines": [["¿Haces deporte?", "Do you do sports? / Do you play sports? / Do you exercise?"], ["¿Haces deporte cada semana?", "Do you do sports every week? / Do you play sports every week? / Do you exercise every week?"]]},
+    {"who": "me", "lines": [["Juego fútbol.", "I play soccer. / I play football."], ["Juego fútbol con mis amigos.", "I play soccer with my friends. / I play football with my friends."]]},
+    {"who": "ana", "lines": [["¿Tu equipo gana?", "Does your team win? / Is your team winning?"], ["¿Tu equipo gana siempre?", "Does your team always win?"]]},
+    {"who": "me", "lines": [["No, siempre pierde.", "No, it always loses. / No, they always lose."], ["Casi nunca, siempre pierde.", "Almost never, it always loses. / Almost never, they always lose. / Hardly ever, it always loses."]]},
+    {"who": "ana", "lines": [["¿Cuándo juegas?", "When do you play? / When are you playing?"], ["¿Cuándo es el próximo juego?", "When is the next game? / When is the next match?"]]},
+    {"who": "me", "lines": [["El sábado.", "On Saturday. / Saturday."], ["El sábado en el estadio.", "On Saturday in the stadium. / On Saturday at the stadium. / Saturday at the stadium."]]},
+    {"who": "ana", "lines": [["Quiero ir.", "I want to go."], ["Quiero ver a tu equipo.", "I want to see your team. / I want to watch your team."]]},
+    {"who": "me", "lines": [["Te espero allí.", "I'll wait for you there. / I'll be waiting for you there. / I wait for you there."], ["Muy bien, te espero allí.", "Very good, I'll wait for you there. / Very well, I'll wait for you there. / Great, I'll wait for you there."]]}
+  ]},
+  {"id": "kitchen", "level": "A2", "title": "Cooking together", "turns": [
+    {"who": "ana", "lines": [["¿Me ayudas?", "Will you help me? / Can you help me? / Are you helping me? / Do you help me?"], ["¿Me ayudas en la cocina?", "Will you help me in the kitchen? / Can you help me in the kitchen? / Are you helping me in the kitchen? / Do you help me in the kitchen?"]]},
+    {"who": "me", "lines": [["Sí, ¿qué hago?", "Yes, what do I do? / Yes, what should I do?"], ["Sí, ¿qué hago primero?", "Yes, what do I do first? / Yes, what should I do first?"]]},
+    {"who": "ana", "lines": [["Corta la cebolla.", "Cut the onion. / Chop the onion."], ["Corta la cebolla muy pequeña.", "Cut the onion very small. / Chop the onion very small."]]},
+    {"who": "me", "lines": [["No encuentro el cuchillo.", "I can't find the knife. / I don't find the knife."], ["No encuentro el cuchillo grande.", "I can't find the big knife. / I don't find the big knife. / I can't find the large knife."]]},
+    {"who": "ana", "lines": [["Está aquí.", "It's here."], ["Está aquí, en la mesa.", "It's here, on the table."]]},
+    {"who": "me", "lines": [["Huele bien.", "It smells good."], ["Ya huele muy bien.", "It already smells very good. / It smells very good already. / It already smells really good."]]},
+    {"who": "ana", "lines": [["Falta sal.", "It needs salt. / Salt is missing."], ["Falta un poco de sal.", "It needs a little salt. / It needs a bit of salt. / A little salt is missing."]]},
+    {"who": "me", "lines": [["Está delicioso.", "It's delicious."], ["Para mí está delicioso.", "For me it's delicious. / To me it's delicious."]]}
+  ]},
+  {"id": "freetime", "level": "A2", "title": "Free time", "turns": [
+    {"who": "ana", "lines": [["¿Estás ocupado?", "Are you busy?"], ["¿Estás ocupado esta tarde?", "Are you busy this afternoon? / Are you busy this evening?"]]},
+    {"who": "me", "lines": [["No, hoy no.", "No, not today."], ["No, hoy no estoy ocupado.", "No, I'm not busy today. / No, today I'm not busy."]]},
+    {"who": "ana", "lines": [["Estoy aburrida.", "I'm bored."], ["Estoy muy aburrida en casa.", "I'm very bored at home."]]},
+    {"who": "me", "lines": [["¿Quieres salir?", "Do you want to go out?"], ["¿Quieres salir a caminar?", "Do you want to go out for a walk? / Do you want to go for a walk? / Do you want to go out to walk?"]]},
+    {"who": "ana", "lines": [["Quiero nadar.", "I want to swim."], ["Quiero ir a la alberca.", "I want to go to the pool."]]},
+    {"who": "me", "lines": [["Me encanta nadar.", "I love to swim. / I love swimming."], ["Me encanta nadar contigo.", "I love to swim with you. / I love swimming with you."]]},
+    {"who": "ana", "lines": [["Lleva una toalla.", "Bring a towel. / Take a towel."], ["Lleva una toalla y agua.", "Bring a towel and water. / Take a towel and water."]]},
+    {"who": "me", "lines": [["Ya la tengo.", "I already have it. / I have it already."], ["Ya tengo mi toalla.", "I already have my towel. / I have my towel already."]]}
+  ]},
+  {"id": "money", "level": "A2", "title": "Saving money", "turns": [
+    {"who": "ana", "lines": [["¿Quieres comprar algo?", "Do you want to buy something? / Do you want to buy anything?"], ["¿Quieres comprar una bicicleta nueva?", "Do you want to buy a new bicycle? / Do you want to buy a new bike?"]]},
+    {"who": "me", "lines": [["Sí, una bicicleta.", "Yes, a bicycle. / Yes, a bike."], ["Sí, la roja me encanta.", "Yes, I love the red one."]]},
+    {"who": "ana", "lines": [["Es muy cara.", "It's very expensive."], ["Es bonita, pero muy cara.", "It's pretty, but very expensive. / It's nice, but very expensive. / It's beautiful, but very expensive."]]},
+    {"who": "me", "lines": [["Tengo poco dinero.", "I have little money. / I don't have much money."], ["Hoy tengo poco dinero.", "Today I have little money. / I have little money today. / I don't have much money today."]]},
+    {"who": "ana", "lines": [["Gastas mucho.", "You spend a lot."], ["Siempre gastas mucho dinero.", "You always spend a lot of money."]]},
+    {"who": "me", "lines": [["No es verdad.", "It isn't true. / That's not true. / That isn't true."], ["Eso no es verdad.", "That's not true. / That isn't true."]]},
+    {"who": "ana", "lines": [["Yo te ayudo.", "I'll help you. / I help you."], ["Yo te presto el dinero.", "I'll lend you the money. / I lend you the money."]]},
+    {"who": "me", "lines": [["Eres la mejor.", "You're the best."], ["Gracias, eres la mejor.", "Thank you, you're the best. / Thanks, you're the best."]]}
+  ]}
+]

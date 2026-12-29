@@ -12,8 +12,13 @@ const es: typeof en = {
   // `lib/i18n/index.ts`'s `stringsFor()` reads this `usage` object. Content
   // kept 1:1 with the pre-cut Spanish strings, nothing paraphrased.
   usage: {
-    plusOneMinute: '¡+1 minuto, guau!',
-    plusOneMinuteShort: '+1 min',
+    plusOneMinute: '+1 min',
+    // over a progress bar (components/BarNote.tsx), in the UI language
+    barMinutes: '🎉 ¡{min} minutos hoy!',
+    barSession: '🎉 ¡{min} min seguidos!',
+    barMinutesShort: '🎉 {min} min',
+    barGoal: (goal: number) => `🎯 Objetivo: ${goal} XP`,
+    barGoalShort: (goal: number) => `🎯 ${goal} XP`,
     milestoneSession: '🔥 ¡Guau, {min} minutos seguidos!',
     milestoneDaily: '🎉 ¡{min} minutos hoy, lo estás haciendo genial!',
     // past the first hour, every quarter of an hour, random line.

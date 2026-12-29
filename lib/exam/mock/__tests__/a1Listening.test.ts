@@ -3,6 +3,7 @@
 
 import { ES_A1_LISTENING_DIALOGUES, ES_A1_LISTENING_TEXTS, type A1ListeningText } from '@/data/exams/mock/es-a1-listening-texts';
 import { pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
+import { exampleIn } from '@/lib/pcicItemText';
 import { buildMockExam } from '../build';
 import { getMockBlueprint } from '../blueprint';
 import { scoreMockTask } from '../score';
@@ -170,4 +171,14 @@ describe('score / review of an authored listen task', () => {
     const right = Object.fromEntries(lm.questions.map((q, i) => [String(i), q.correct]));
     expect(scoreMockTask(lm, right).items.every((i) => i.ok)).toBe(true);
   });
+});
+
+it.each([['en', 'hu'], ['es', 'hu'], ['en', 'es'], ['es', 'en']] as const)('the generated %s papers answer in the language of the learner: %s', (target, source) => {
+  setPcicTarget(target);
+  const items = pcicItemsForLevel('A2');
+  const own = new Set(items.map((it) => exampleIn(it, source)?.trim()).filter(Boolean));
+  const exam = buildMockExam({ target, source, level: 'A2', items, seed: 7, authored: [] });
+  const options = exam.papers.flatMap((p) => p.tasks).flatMap((t) => (t.kind === 'match' && !t.optionsInTarget ? t.options.map((o) => o.text) : []));
+  expect(options.length).toBeGreaterThan(0);
+  for (const text of options) expect(own.has(text)).toBe(true);
 });

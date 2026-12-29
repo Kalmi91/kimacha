@@ -478,6 +478,9 @@ function isKnownToken(
 
 const NO_PREFIXES: ReadonlySet<string> = new Set();
 
+/** Whether one token of a sentence is known (a Hungarian suffixed form by its stem); a proper name is not looked for. */
+export const isKnownWord = (token: string, lang: KnownLang, known: ReadonlySet<string>): boolean => isKnownToken(token, lang, known, NO_PREFIXES);
+
 /** The (lowercase) tokens a German sentence writes with a capital (nouns, and the first word of a sentence). */
 function capitalTokens(sentence: string): Set<string> {
   const out = new Set<string>();

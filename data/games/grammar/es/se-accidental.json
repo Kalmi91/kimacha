@@ -530,6 +530,13 @@
         "en": "they fell",
         "es": "bajaron de golpe al suelo"
       }
+    },
+    {
+      "word": "reloj",
+      "gloss": {
+        "en": "watch, clock",
+        "es": "objeto que dice la hora"
+      }
     }
   ],
   "items": [
@@ -1367,6 +1374,948 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "sa-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "I broke the glass.",
+        "es": "Rompí el vaso."
+      },
+      "answer": "Se me rompió el vaso.",
+      "accept": [
+        "El vaso se me rompió."
+      ],
+      "wordIds": [
+        "329"
+      ],
+      "why": {
+        "en": "With se + pronoun nobody is to blame, it happened by accident: rompí → se me rompió.",
+        "es": "Con se + pronombre no hay culpa, pasó sin querer: rompí → se me rompió."
+      }
+    },
+    {
+      "id": "sa-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "You lost the keys.",
+        "es": "Perdiste las llaves."
+      },
+      "answer": "Se te perdieron las llaves.",
+      "accept": [
+        "Las llaves se te perdieron."
+      ],
+      "wordIds": [
+        "233",
+        "271"
+      ],
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: las llaves → se te perdieron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: las llaves → se te perdieron."
+      }
+    },
+    {
+      "id": "sa-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "We forgot the umbrella.",
+        "es": "Olvidamos el paraguas."
+      },
+      "answer": "Se nos olvidó el paraguas.",
+      "accept": [
+        "El paraguas se nos olvidó.",
+        "Se nos olvida el paraguas."
+      ],
+      "wordIds": [
+        "239"
+      ],
+      "why": {
+        "en": "The pronoun says who it happened to: olvidamos → se nos olvidó.",
+        "es": "El pronombre dice a quién le pasó: olvidamos → se nos olvidó."
+      }
+    },
+    {
+      "id": "sa-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "Ana burned the rice.",
+        "es": "Ana quemó el arroz."
+      },
+      "answer": "A Ana se le quemó el arroz.",
+      "accept": [
+        "Se le quemó el arroz a Ana.",
+        "El arroz se le quemó a Ana."
+      ],
+      "wordIds": [
+        "1044"
+      ],
+      "why": {
+        "en": "The pronoun says who it happened to: a Ana → se le quemó.",
+        "es": "El pronombre dice a quién le pasó: a Ana → se le quemó."
+      }
+    },
+    {
+      "id": "sa-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "I forgot your name.",
+        "es": "Olvidé tu nombre."
+      },
+      "answer": "Se me olvidó tu nombre.",
+      "accept": [
+        "Tu nombre se me olvidó."
+      ],
+      "wordIds": [
+        "239",
+        "1831"
+      ],
+      "why": {
+        "en": "The pronoun says who it happened to: olvidé → se me olvidó.",
+        "es": "El pronombre dice a quién le pasó: olvidé → se me olvidó."
+      }
+    },
+    {
+      "id": "sa-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I dropped the egg.",
+        "es": "Se me cayó el huevo."
+      },
+      "answer": "Se me cayeron los huevos.",
+      "accept": [
+        "Los huevos se me cayeron."
+      ],
+      "wordIds": [
+        "132"
+      ],
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: cayó → cayeron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: cayó → cayeron."
+      }
+    },
+    {
+      "id": "sa-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "His chair broke.",
+        "es": "Se le rompió la silla."
+      },
+      "answer": "Se le rompieron las sillas.",
+      "accept": [
+        "Las sillas se le rompieron."
+      ],
+      "wordIds": [
+        "329",
+        "4450",
+        "612"
+      ],
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: rompió → rompieron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: rompió → rompieron."
+      }
+    },
+    {
+      "id": "sa-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "We lost the suitcase.",
+        "es": "Se nos perdió la maleta."
+      },
+      "answer": "Se nos perdieron las maletas.",
+      "accept": [
+        "Las maletas se nos perdieron."
+      ],
+      "wordIds": [
+        "233",
+        "699"
+      ],
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: perdió → perdieron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: perdió → perdieron."
+      }
+    },
+    {
+      "id": "sa-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "I am running out of money.",
+        "es": "Se me acaba el dinero."
+      },
+      "answer": "Se me acabó el dinero.",
+      "accept": [
+        "El dinero se me acabó."
+      ],
+      "wordIds": [
+        "346"
+      ],
+      "why": {
+        "en": "With se + pronoun nobody is to blame, it happened by accident: se me acaba → se me acabó.",
+        "es": "Con se + pronombre no hay culpa, pasó sin querer: se me acaba → se me acabó."
+      }
+    },
+    {
+      "id": "sa-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "My son is losing his teeth.",
+        "es": "A mi hijo se le caen los dientes."
+      },
+      "answer": "A mi hijo se le cayeron los dientes.",
+      "accept": [
+        "Se le cayeron los dientes a mi hijo.",
+        "A mi hijo los dientes se le cayeron."
+      ],
+      "wordIds": [
+        "4421",
+        "776"
+      ],
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: se le caen → se le cayeron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: se le caen → se le cayeron."
+      }
+    },
+    {
+      "id": "sa-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Perdona, ___ me ___ llamarte ayer. (olvidar)",
+      "answers": [
+        "se",
+        "olvidó"
+      ],
+      "tr": {
+        "en": "Sorry, I forgot to call you yesterday.",
+        "es": "Perdona, se me olvidó llamarte ayer. (olvidar)"
+      },
+      "why": {
+        "en": "The order is always se + me, te, le, nos, les + verb: se me olvidó.",
+        "es": "El orden es siempre se + me, te, le, nos, les + verbo: se me olvidó."
+      }
+    },
+    {
+      "id": "sa-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A Luis se ___ ___ los lentes ayer. (romper)",
+      "answers": [
+        "le",
+        "rompieron"
+      ],
+      "tr": {
+        "en": "Luis's glasses broke yesterday.",
+        "es": "A Luis se le rompieron los lentes ayer. (romper)"
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: los lentes → rompieron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: los lentes → rompieron."
+      }
+    },
+    {
+      "id": "sa-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A nosotros se ___ ___ la gasolina en el camino. (acabar)",
+      "answers": [
+        "nos",
+        "acabó"
+      ],
+      "tr": {
+        "en": "We ran out of petrol on the way.",
+        "es": "A nosotros se nos acabó la gasolina en el camino. (acabar)"
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a nosotros → se nos acabó.",
+        "es": "El pronombre dice a quién le pasó: a nosotros → se nos acabó."
+      }
+    },
+    {
+      "id": "sa-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿A ustedes se ___ ___ los pasaportes ayer? (perder)",
+      "answers": [
+        "les",
+        "perdieron"
+      ],
+      "tr": {
+        "en": "Did you lose your passports yesterday?",
+        "es": "¿A ustedes se les perdieron los pasaportes ayer? (perder)"
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a ustedes → se les perdieron.",
+        "es": "El pronombre dice a quién le pasó: a ustedes → se les perdieron."
+      }
+    },
+    {
+      "id": "sa-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mí se ___ cayó el café y a ella se ___ cayó el pan.",
+      "answers": [
+        "me",
+        "le"
+      ],
+      "tr": {
+        "en": "I dropped the coffee and she dropped the bread.",
+        "es": "A mí se me cayó el café y a ella se le cayó el pan."
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a mí → me, a ella → le.",
+        "es": "El pronombre dice a quién le pasó: a mí → me, a ella → le."
+      }
+    },
+    {
+      "id": "sa-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Corre, que se ___ ___ el tren. (a nosotros; ir)",
+      "answers": [
+        "nos",
+        "va"
+      ],
+      "tr": {
+        "en": "Run, we are missing the train.",
+        "es": "Corre, que se nos va el tren. (a nosotros; ir)"
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: se nos va.",
+        "es": "El pronombre dice a quién le pasó: se nos va."
+      }
+    },
+    {
+      "id": "sa-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mi abuela siempre ___ ___ olvidan los cumpleaños.",
+      "answers": [
+        "se",
+        "le"
+      ],
+      "tr": {
+        "en": "My grandmother always forgets birthdays.",
+        "es": "A mi abuela siempre se le olvidan los cumpleaños."
+      },
+      "why": {
+        "en": "The order is always se + me, te, le, nos, les + verb: se le olvidan.",
+        "es": "El orden es siempre se + me, te, le, nos, les + verbo: se le olvidan."
+      }
+    },
+    {
+      "id": "sa-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A ti se ___ ___ tarde ayer, ¿verdad? (hacer)",
+      "answers": [
+        "te",
+        "hizo"
+      ],
+      "tr": {
+        "en": "It got late for you yesterday, didn't it?",
+        "es": "A ti se te hizo tarde ayer, ¿verdad? (hacer)"
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a ti → se te hizo tarde.",
+        "es": "El pronombre dice a quién le pasó: a ti → se te hizo tarde."
+      }
+    },
+    {
+      "id": "sa-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mis padres se ___ ___ la comida ayer. (quemar)",
+      "answers": [
+        "les",
+        "quemó"
+      ],
+      "tr": {
+        "en": "My parents burned the food yesterday.",
+        "es": "A mis padres se les quemó la comida ayer. (quemar)"
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a mis padres → se les quemó.",
+        "es": "El pronombre dice a quién le pasó: a mis padres → se les quemó."
+      }
+    },
+    {
+      "id": "sa-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A Marta se ___ ___ las llaves en casa ayer. (quedar)",
+      "answers": [
+        "le",
+        "quedaron"
+      ],
+      "tr": {
+        "en": "Marta left her keys at home yesterday.",
+        "es": "A Marta se le quedaron las llaves en casa ayer. (quedar)"
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: las llaves → se le quedaron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: las llaves → se le quedaron."
+      }
+    },
+    {
+      "id": "sa-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se me olvidaron la contraseña.",
+      "wrongIndex": 2,
+      "answer": "olvidó",
+      "explain": {
+        "en": "The verb agrees with the thing, not with the person: la contraseña → olvidó.",
+        "es": "El verbo concuerda con la cosa, no con la persona: la contraseña → olvidó."
+      },
+      "tr": {
+        "en": "I forgot the password.",
+        "es": "Se me olvidó la contraseña."
+      }
+    },
+    {
+      "id": "sa-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mi hermana se la perdió el gato.",
+      "wrongIndex": 4,
+      "answer": "le",
+      "explain": {
+        "en": "The pronoun says who it happened to: a mi hermana → se le perdió.",
+        "es": "El pronombre dice a quién le pasó: a mi hermana → se le perdió."
+      },
+      "tr": {
+        "en": "My sister lost her cat.",
+        "es": "A mi hermana se le perdió el gato."
+      }
+    },
+    {
+      "id": "sa-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se nos rompió los platos.",
+      "wrongIndex": 2,
+      "answer": "rompieron",
+      "explain": {
+        "en": "The verb agrees with the thing, not with the person: los platos → rompieron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: los platos → rompieron."
+      },
+      "tr": {
+        "en": "Our plates broke.",
+        "es": "Se nos rompieron los platos."
+      }
+    },
+    {
+      "id": "sa-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "A los niños se le cayó el helado.",
+      "wrongIndex": 4,
+      "answer": "les",
+      "explain": {
+        "en": "The pronoun says who it happened to: a los niños → se les cayó.",
+        "es": "El pronombre dice a quién le pasó: a los niños → se les cayó."
+      },
+      "tr": {
+        "en": "The children dropped the ice cream.",
+        "es": "A los niños se les cayó el helado."
+      }
+    },
+    {
+      "id": "sa-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mí se mí hace tarde.",
+      "wrongIndex": 3,
+      "answer": "me",
+      "explain": {
+        "en": "The pronoun says who it happened to: a mí → se me hace tarde.",
+        "es": "El pronombre dice a quién le pasó: a mí → se me hace tarde."
+      },
+      "tr": {
+        "en": "I'm running late.",
+        "es": "A mí se me hace tarde."
+      }
+    },
+    {
+      "id": "sa-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "A Carlos se le acabó las ideas.",
+      "wrongIndex": 4,
+      "answer": "acabaron",
+      "explain": {
+        "en": "The verb agrees with the thing, not with the person: las ideas → acabaron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: las ideas → acabaron."
+      },
+      "tr": {
+        "en": "Carlos ran out of ideas.",
+        "es": "A Carlos se le acabaron las ideas."
+      }
+    },
+    {
+      "id": "sa-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se te cayeron un botón.",
+      "wrongIndex": 2,
+      "answer": "cayó",
+      "explain": {
+        "en": "The verb agrees with the thing, not with the person: un botón → cayó.",
+        "es": "El verbo concuerda con la cosa, no con la persona: un botón → cayó."
+      },
+      "tr": {
+        "en": "You lost a button.",
+        "es": "Se te cayó un botón."
+      }
+    },
+    {
+      "id": "sa-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Se ti apagó el teléfono?",
+      "wrongIndex": 1,
+      "answer": "te",
+      "explain": {
+        "en": "The pronoun says who it happened to: se te apagó.",
+        "es": "El pronombre dice a quién le pasó: se te apagó."
+      },
+      "tr": {
+        "en": "Did your phone switch off?",
+        "es": "¿Se te apagó el teléfono?"
+      }
+    },
+    {
+      "id": "sa-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se nos perdieron el perro en el parque.",
+      "wrongIndex": 2,
+      "answer": "perdió",
+      "explain": {
+        "en": "The verb agrees with the thing, not with the person: el perro → perdió.",
+        "es": "El verbo concuerda con la cosa, no con la persona: el perro → perdió."
+      },
+      "tr": {
+        "en": "We lost the dog in the park.",
+        "es": "Se nos perdió el perro en el parque."
+      }
+    },
+    {
+      "id": "sa-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "A usted se te olvidó firmar aquí.",
+      "wrongIndex": 3,
+      "answer": "le",
+      "explain": {
+        "en": "The pronoun says who it happened to: a usted → se le olvidó.",
+        "es": "El pronombre dice a quién le pasó: a usted → se le olvidó."
+      },
+      "tr": {
+        "en": "You forgot to sign here.",
+        "es": "A usted se le olvidó firmar aquí."
+      }
+    },
+    {
+      "id": "sa-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "caer",
+        "olvidar",
+        "acabar"
+      ],
+      "es": "Cuidado, que se te van a ___ los huevos.",
+      "word": "caer",
+      "answer": "caer",
+      "tr": {
+        "en": "Be careful, you are going to drop the eggs.",
+        "es": "Cuidado, que se te van a caer los huevos."
+      },
+      "why": {
+        "en": "With se + pronoun nobody is to blame, it happened by accident: se te van a caer.",
+        "es": "Con se + pronombre no hay culpa, pasó sin querer: se te van a caer."
+      }
+    },
+    {
+      "id": "sa-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "caer",
+        "olvidar",
+        "acabar"
+      ],
+      "es": "A mí nunca se me ___ tus palabras.",
+      "word": "olvidar",
+      "answer": "olvidan",
+      "tr": {
+        "en": "I never forget your words.",
+        "es": "A mí nunca se me olvidan tus palabras."
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: tus palabras → olvidan.",
+        "es": "El verbo concuerda con la cosa, no con la persona: tus palabras → olvidan."
+      }
+    },
+    {
+      "id": "sa-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "caer",
+        "olvidar",
+        "acabar"
+      ],
+      "es": "Vamos, se nos ___ el tiempo.",
+      "word": "acabar",
+      "answer": "acaba",
+      "accept": [
+        "acabó"
+      ],
+      "tr": {
+        "en": "Come on, we are running out of time.",
+        "es": "Vamos, se nos acaba el tiempo."
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: el tiempo → acaba.",
+        "es": "El verbo concuerda con la cosa, no con la persona: el tiempo → acaba."
+      }
+    },
+    {
+      "id": "sa-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "romper",
+        "quemar",
+        "perder"
+      ],
+      "es": "Ayer se me ___ el reloj.",
+      "word": "romper",
+      "answer": "rompió",
+      "accept": [
+        "perdió"
+      ],
+      "tr": {
+        "en": "My watch broke yesterday.",
+        "es": "Ayer se me rompió el reloj."
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: el reloj → rompió.",
+        "es": "El verbo concuerda con la cosa, no con la persona: el reloj → rompió."
+      }
+    },
+    {
+      "id": "sa-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "romper",
+        "quemar",
+        "perder"
+      ],
+      "es": "A mi padre se le ___ las tortillas ayer.",
+      "word": "quemar",
+      "answer": "quemaron",
+      "accept": [
+        "rompieron"
+      ],
+      "tr": {
+        "en": "My father burned the tortillas yesterday.",
+        "es": "A mi padre se le quemaron las tortillas ayer."
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: las tortillas → quemaron.",
+        "es": "El verbo concuerda con la cosa, no con la persona: las tortillas → quemaron."
+      }
+    },
+    {
+      "id": "sa-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "romper",
+        "quemar",
+        "perder"
+      ],
+      "es": "Siempre se me ___ los guantes.",
+      "word": "perder",
+      "answer": "pierden",
+      "accept": [
+        "rompen"
+      ],
+      "tr": {
+        "en": "I always lose my gloves.",
+        "es": "Siempre se me pierden los guantes."
+      },
+      "why": {
+        "en": "The verb agrees with the thing, not with the person: los guantes → pierden.",
+        "es": "El verbo concuerda con la cosa, no con la persona: los guantes → pierden."
+      }
+    },
+    {
+      "id": "sa-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "le",
+        "nos",
+        "les"
+      ],
+      "es": "A mi esposa y a mí se ___ perdió el pasaporte.",
+      "word": "nos",
+      "answer": "nos",
+      "tr": {
+        "en": "My wife and I lost the passport.",
+        "es": "A mi esposa y a mí se nos perdió el pasaporte."
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a mi esposa y a mí → nos.",
+        "es": "El pronombre dice a quién le pasó: a mi esposa y a mí → nos."
+      }
+    },
+    {
+      "id": "sa-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "le",
+        "nos",
+        "les"
+      ],
+      "es": "A mis vecinos se ___ murió el gato.",
+      "word": "les",
+      "answer": "les",
+      "tr": {
+        "en": "My neighbours' cat died.",
+        "es": "A mis vecinos se les murió el gato."
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a mis vecinos → les.",
+        "es": "El pronombre dice a quién le pasó: a mis vecinos → les."
+      }
+    },
+    {
+      "id": "sa-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "le",
+        "nos",
+        "les"
+      ],
+      "es": "A la doctora se ___ cayó una pluma.",
+      "word": "le",
+      "answer": "le",
+      "tr": {
+        "en": "The doctor dropped a pen.",
+        "es": "A la doctora se le cayó una pluma."
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a la doctora → le.",
+        "es": "El pronombre dice a quién le pasó: a la doctora → le."
+      }
+    },
+    {
+      "id": "sa-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "le",
+        "nos",
+        "les"
+      ],
+      "es": "¿A ti también se ___ rompió la computadora?",
+      "word": "te",
+      "answer": "te",
+      "tr": {
+        "en": "Did your computer break too?",
+        "es": "¿A ti también se te rompió la computadora?"
+      },
+      "why": {
+        "en": "The pronoun says who it happened to: a ti → te.",
+        "es": "El pronombre dice a quién le pasó: a ti → te."
+      }
+    },
+    {
+      "id": "sa-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I dropped the cup on the floor.",
+        "es": "Se me cayó la taza al suelo."
+      },
+      "es": "Se me cayó la taza al suelo.",
+      "accept": [
+        "La taza se me cayó al suelo",
+        "Se me cayó al suelo la taza"
+      ]
+    },
+    {
+      "id": "sa-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Laura lost her ring.",
+        "es": "A Laura se le perdió el anillo."
+      },
+      "es": "A Laura se le perdió el anillo.",
+      "accept": [
+        "Se le perdió el anillo a Laura",
+        "El anillo se le perdió a Laura"
+      ]
+    },
+    {
+      "id": "sa-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Don't forget to buy bread.",
+        "es": "No se te olvide comprar pan."
+      },
+      "es": "No se te olvide comprar pan."
+    },
+    {
+      "id": "sa-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We ran out of hot water.",
+        "es": "Se nos acabó el agua caliente."
+      },
+      "es": "Se nos acabó el agua caliente.",
+      "accept": [
+        "El agua caliente se nos acabó"
+      ]
+    },
+    {
+      "id": "sa-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Where did you lose your phone?",
+        "es": "¿Dónde se te perdió el teléfono?"
+      },
+      "es": "¿Dónde se te perdió el teléfono?",
+      "accept": [
+        "¿El teléfono dónde se te perdió?"
+      ]
+    },
+    {
+      "id": "sa-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Their car broke down on the road.",
+        "es": "Se les rompió el coche en la carretera."
+      },
+      "es": "Se les rompió el coche en la carretera.",
+      "accept": [
+        "En la carretera se les rompió el coche",
+        "El coche se les rompió en la carretera",
+        "Se les rompió en la carretera el coche"
+      ]
+    },
+    {
+      "id": "sa-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The boy lost a tooth.",
+        "es": "Al niño se le cayó un diente."
+      },
+      "es": "Al niño se le cayó un diente.",
+      "accept": [
+        "Se le cayó un diente al niño"
+      ]
+    },
+    {
+      "id": "sa-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I burned the beans yesterday.",
+        "es": "Ayer se me quemaron los frijoles."
+      },
+      "es": "Ayer se me quemaron los frijoles.",
+      "accept": [
+        "Se me quemaron los frijoles ayer",
+        "Ayer los frijoles se me quemaron"
+      ]
+    },
+    {
+      "id": "sa-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We all forget things.",
+        "es": "A todos se nos olvidan cosas."
+      },
+      "es": "A todos se nos olvidan cosas.",
+      "accept": [
+        "Se nos olvidan cosas a todos"
+      ]
+    },
+    {
+      "id": "sa-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She had a brilliant idea.",
+        "es": "Se le ocurrió una idea genial."
+      },
+      "es": "Se le ocurrió una idea genial.",
+      "accept": [
+        "Una idea genial se le ocurrió",
+        "Se le ocurrió una genial idea"
+      ]
     }
   ]
 }

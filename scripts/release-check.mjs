@@ -286,6 +286,8 @@ const recovers = (faultPath, how, stored) => async (page) => {
   await page.reset(stored);
   page.faults = [{ path: faultPath, how }];
   await page.open();
+  // the learner's patience counts from the first thing on the screen: a slow test machine needs many seconds just to load the bundle
+  await page.until(has('cloud-notice'), 'nothing on the screen while the app starts');
   await page.until(js(pageTappable, 'cloud-retry'), 'the learner is stuck: no "Try again" button', PATIENCE_MS);
   page.faults = [];
   await page.tap('cloud-retry');

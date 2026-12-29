@@ -1610,6 +1610,466 @@
       },
       "es": "Nos gusta la canción.",
       "accept": ["La canción nos gusta."]
+    },
+    {
+      "id": "gu-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I like the film.",
+        "es": "Me gusta la película."
+      },
+      "answer": "Me gustan las películas.",
+      "accept": [
+        "A mí me gustan las películas."
+      ],
+      "wordIds": [
+        "88",
+        "284"
+      ],
+      "why": {
+        "en": "Several things: gustan (gustan las películas).",
+        "es": "Varias cosas: gustan (gustan las películas)."
+      }
+    },
+    {
+      "id": "gu-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "You like the dogs.",
+        "es": "Te gustan los perros."
+      },
+      "answer": "Te gusta el perro.",
+      "accept": [
+        "A ti te gusta el perro."
+      ],
+      "wordIds": [
+        "88",
+        "112"
+      ],
+      "why": {
+        "en": "One thing or an infinitive: gusta (gusta el perro).",
+        "es": "Una cosa o un infinitivo: gusta (gusta el perro)."
+      }
+    },
+    {
+      "id": "gu-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "She likes the flower.",
+        "es": "Le gusta la flor."
+      },
+      "answer": "Le gustan las flores.",
+      "accept": [
+        "A ella le gustan las flores."
+      ],
+      "wordIds": [
+        "88",
+        "608"
+      ],
+      "why": {
+        "en": "Several things: gustan (gustan las flores).",
+        "es": "Varias cosas: gustan (gustan las flores)."
+      }
+    },
+    {
+      "id": "gu-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I like tea.",
+        "es": "Me gusta el té."
+      },
+      "answer": "No me gusta el té.",
+      "accept": [
+        "A mí no me gusta el té."
+      ],
+      "wordIds": [
+        "88"
+      ],
+      "why": {
+        "en": "No goes before the pronoun: no me gusta.",
+        "es": "No va delante del pronombre: no me gusta."
+      }
+    },
+    {
+      "id": "gu-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My dad likes cats.",
+        "es": "A mi papá le gustan los gatos."
+      },
+      "answer": "A mi papá no le gustan los gatos.",
+      "accept": [
+        "No le gustan los gatos a mi papá."
+      ],
+      "wordIds": [
+        "88",
+        "113"
+      ],
+      "why": {
+        "en": "No goes before the pronoun: no le gustan.",
+        "es": "No va delante del pronombre: no le gustan."
+      }
+    },
+    {
+      "id": "gu-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mi hija le ___ el helado y le ___ los perros.",
+      "answers": [
+        "gusta",
+        "gustan"
+      ],
+      "tr": {
+        "en": "My daughter likes ice cream and she likes dogs.",
+        "es": "A mi hija le gusta el helado y le gustan los perros."
+      },
+      "why": {
+        "en": "Several things: gustan (el helado → gusta, los perros → gustan).",
+        "es": "Varias cosas: gustan (el helado → gusta, los perros → gustan)."
+      }
+    },
+    {
+      "id": "gu-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿A ustedes ___ gusta el pescado? Sí, ___ gusta mucho.",
+      "answers": [
+        "les",
+        "nos"
+      ],
+      "tr": {
+        "en": "Do you like fish? Yes, we like it a lot.",
+        "es": "¿A ustedes les gusta el pescado? Sí, nos gusta mucho."
+      },
+      "why": {
+        "en": "The pronoun says who likes it: a ustedes → les, a nosotros → nos.",
+        "es": "El pronombre dice a quién le gusta: a ustedes → les, a nosotros → nos."
+      }
+    },
+    {
+      "id": "gu-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A Luis no ___ gusta el queso, pero a mí ___ gusta mucho.",
+      "answers": [
+        "le",
+        "me"
+      ],
+      "tr": {
+        "en": "Luis doesn't like cheese, but I like it a lot.",
+        "es": "A Luis no le gusta el queso, pero a mí me gusta mucho."
+      },
+      "why": {
+        "en": "The pronoun says who likes it: a Luis → le, a mí → me.",
+        "es": "El pronombre dice a quién le gusta: a Luis → le, a mí → me."
+      }
+    },
+    {
+      "id": "gu-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Me ___ tus zapatos y me ___ tu camisa.",
+      "answers": [
+        "gustan",
+        "gusta"
+      ],
+      "tr": {
+        "en": "I like your shoes and I like your shirt.",
+        "es": "Me gustan tus zapatos y me gusta tu camisa."
+      },
+      "why": {
+        "en": "Several things: gustan (tus zapatos → gustan, tu camisa → gusta).",
+        "es": "Varias cosas: gustan (tus zapatos → gustan, tu camisa → gusta)."
+      }
+    },
+    {
+      "id": "gu-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mis hijos les ___ nadar y les ___ las playas.",
+      "answers": [
+        "gusta",
+        "gustan"
+      ],
+      "tr": {
+        "en": "My children like swimming and they like beaches.",
+        "es": "A mis hijos les gusta nadar y les gustan las playas."
+      },
+      "why": {
+        "en": "Several things: gustan (nadar → gusta, las playas → gustan).",
+        "es": "Varias cosas: gustan (nadar → gusta, las playas → gustan)."
+      }
+    },
+    {
+      "id": "gu-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mi mamá le gusta las flores.",
+      "wrongIndex": 4,
+      "answer": "gustan",
+      "explain": {
+        "en": "Several things: gustan (le gustan las flores).",
+        "es": "Varias cosas: gustan (le gustan las flores)."
+      },
+      "tr": {
+        "en": "My mom likes flowers.",
+        "es": "A mi mamá le gustan las flores."
+      }
+    },
+    {
+      "id": "gu-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nos gustamos el café.",
+      "wrongIndex": 1,
+      "answer": "gusta",
+      "explain": {
+        "en": "One thing or an infinitive: gusta (nos gusta el café).",
+        "es": "Una cosa o un infinitivo: gusta (nos gusta el café)."
+      },
+      "tr": {
+        "en": "We like coffee.",
+        "es": "Nos gusta el café."
+      }
+    },
+    {
+      "id": "gu-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mi tío se gusta el fútbol.",
+      "wrongIndex": 3,
+      "answer": "le",
+      "explain": {
+        "en": "The pronoun says who likes it: a mi tío → le.",
+        "es": "El pronombre dice a quién le gusta: a mi tío → le."
+      },
+      "tr": {
+        "en": "My uncle likes football.",
+        "es": "A mi tío le gusta el fútbol."
+      }
+    },
+    {
+      "id": "gu-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mis hermanas le gusta cantar.",
+      "wrongIndex": 3,
+      "answer": "les",
+      "explain": {
+        "en": "The pronoun says who likes it: a mis hermanas → les.",
+        "es": "El pronombre dice a quién le gusta: a mis hermanas → les."
+      },
+      "tr": {
+        "en": "My sisters like singing.",
+        "es": "A mis hermanas les gusta cantar."
+      }
+    },
+    {
+      "id": "gu-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "A Ana le gusta canta.",
+      "wrongIndex": 4,
+      "answer": "cantar",
+      "explain": {
+        "en": "One thing or an infinitive: gusta (gusta cantar).",
+        "es": "Una cosa o un infinitivo: gusta (gusta cantar)."
+      },
+      "tr": {
+        "en": "Ana likes singing.",
+        "es": "A Ana le gusta cantar."
+      }
+    },
+    {
+      "id": "gu-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "gusta",
+        "gustan",
+        "gusto"
+      ],
+      "es": "A Luis le ___ los libros viejos.",
+      "word": "gustan",
+      "answer": "gustan",
+      "tr": {
+        "en": "Luis likes old books.",
+        "es": "A Luis le gustan los libros viejos."
+      },
+      "why": {
+        "en": "Several things: gustan (le gustan los libros).",
+        "es": "Varias cosas: gustan (le gustan los libros)."
+      }
+    },
+    {
+      "id": "gu-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "gusta",
+        "gustan",
+        "gusto"
+      ],
+      "es": "No me ___ cocinar.",
+      "word": "gusta",
+      "answer": "gusta",
+      "tr": {
+        "en": "I don't like cooking.",
+        "es": "No me gusta cocinar."
+      },
+      "why": {
+        "en": "One thing or an infinitive: gusta (gusta cocinar).",
+        "es": "Una cosa o un infinitivo: gusta (gusta cocinar)."
+      }
+    },
+    {
+      "id": "gu-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "te",
+        "les"
+      ],
+      "es": "¿A ti ___ gusta mi casa?",
+      "word": "te",
+      "answer": "te",
+      "tr": {
+        "en": "Do you like my house?",
+        "es": "¿A ti te gusta mi casa?"
+      },
+      "why": {
+        "en": "The pronoun says who likes it: a ti → te.",
+        "es": "El pronombre dice a quién le gusta: a ti → te."
+      }
+    },
+    {
+      "id": "gu-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "nos",
+        "le"
+      ],
+      "es": "A mí ___ gustan mucho los lunes.",
+      "word": "me",
+      "answer": "me",
+      "tr": {
+        "en": "I like Mondays a lot.",
+        "es": "A mí me gustan mucho los lunes."
+      },
+      "why": {
+        "en": "The pronoun says who likes it: a mí → me.",
+        "es": "El pronombre dice a quién le gusta: a mí → me."
+      }
+    },
+    {
+      "id": "gu-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "le",
+        "les",
+        "nos"
+      ],
+      "es": "A los niños ___ gusta el chocolate.",
+      "word": "les",
+      "answer": "les",
+      "tr": {
+        "en": "Children like chocolate.",
+        "es": "A los niños les gusta el chocolate."
+      },
+      "why": {
+        "en": "The pronoun says who likes it: a los niños → les.",
+        "es": "El pronombre dice a quién le gusta: a los niños → les."
+      }
+    },
+    {
+      "id": "gu-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't like fish.",
+        "es": "No me gusta el pescado."
+      },
+      "es": "No me gusta el pescado.",
+      "accept": [
+        "El pescado no me gusta"
+      ]
+    },
+    {
+      "id": "gu-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brother likes reading.",
+        "es": "A mi hermano le gusta leer."
+      },
+      "es": "A mi hermano le gusta leer.",
+      "accept": [
+        "Le gusta leer a mi hermano"
+      ]
+    },
+    {
+      "id": "gu-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What music do you like?",
+        "es": "¿Qué música te gusta?"
+      },
+      "es": "¿Qué música te gusta?",
+      "accept": [
+        "¿Te gusta qué música?"
+      ]
+    },
+    {
+      "id": "gu-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We like animals a lot.",
+        "es": "Nos gustan mucho los animales."
+      },
+      "es": "Nos gustan mucho los animales.",
+      "accept": [
+        "Los animales nos gustan mucho",
+        "Nos gustan los animales mucho"
+      ]
+    },
+    {
+      "id": "gu-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My parents like walking.",
+        "es": "A mis papás les gusta caminar."
+      },
+      "es": "A mis papás les gusta caminar.",
+      "accept": [
+        "Les gusta caminar a mis papás"
+      ]
     }
   ]
 }

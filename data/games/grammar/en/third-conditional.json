@@ -1137,6 +1137,7 @@
       "answers": [
         "had read"
       ],
+      "accept": [["had heard", "had known", "had seen", "had watched"]],
       "tr": { "en": "If I had read the news, I would have called you.", "es": "Si hubiera leído la noticia, te habría llamado." },
       "why": {
         "en": "The if-clause of the third conditional takes the past perfect: had + participle.",
@@ -1151,6 +1152,7 @@
       "answers": [
         "would have passed"
       ],
+      "accept": [["could have passed", "might have passed"]],
       "tr": { "en": "She would have passed the exam if she had studied harder.", "es": "Habría aprobado el examen si hubiera estudiado más." },
       "why": {
         "en": "The result uses would have + participle: would have passed.",
@@ -1166,6 +1168,7 @@
         "had brought",
         "would have found"
       ],
+      "accept": [["had had", "had followed", "had checked", "had used", "had read", "had looked at"], ["could have found", "might have found", "would have reached"]],
       "tr": { "en": "If we had brought the map, we would have found the hotel.", "es": "Si hubiéramos traído el mapa, habríamos encontrado el hotel." },
       "why": {
         "en": "Both parts talk about the past: had + participle in the if-clause, would have + participle in the result.",
@@ -1181,14 +1184,7 @@
         "hadn’t left",
         "wouldn’t have missed"
       ],
-      "accept": [
-        [
-          "had not left"
-        ],
-        [
-          "would not have missed"
-        ]
-      ],
+      "accept": [["had not left", "hadn’t arrived", "hadn’t come", "hadn’t got up", "hadn’t gotten up", "hadn’t woken up", "hadn’t been", "hadn’t finished"], ["would not have missed", "would have caught"]],
       "tr": { "en": "If he hadn’t left so late, he wouldn’t have missed the train.", "es": "Si no hubiera salido tan tarde, no habría perdido el tren." },
       "why": {
         "en": "The negative uses hadn’t in the if-clause and wouldn’t have in the result.",
@@ -1204,6 +1200,7 @@
         "had had",
         "could have bought"
       ],
+      "accept": [["had earned", "had saved", "had brought"], ["would have bought", "might have bought"]],
       "tr": { "en": "If I had had more money, I could have bought the bike.", "es": "Si hubiera tenido más dinero, habría podido comprar la bicicleta." },
       "why": {
         "en": "Could have + participle says that something was possible but did not happen; had had is the past perfect of have.",
@@ -1230,6 +1227,7 @@
       "es": "If she had studied, she will have passed the exam.",
       "wrongIndex": 5,
       "answer": "would",
+      "accept": ["could", "might"],
       "explain": {
         "en": "The result of a third conditional takes would, not will.",
         "es": "El resultado de un tercer condicional lleva would, no will."

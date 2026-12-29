@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import BarNote from '@/components/BarNote';
 import { CloseButton, ProgressBar } from '@/components/grammar/Themed';
 import XpChip from '@/components/XpChip';
 import Colors from '@/constants/Colors';
@@ -48,6 +49,7 @@ export default function RoundHeader({
             fillColor={colors.tint}
             trackProps={progressTestID ? { testID: progressTestID } : undefined}
           />
+          <BarNote />
         </View>
       ) : null}
       {center}

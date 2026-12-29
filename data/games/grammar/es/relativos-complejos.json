@@ -27,6 +27,34 @@
         "en": "cuyas: the feminine plural form of cuyo (whose)",
         "es": "cuyas: forma femenina plural de cuyo (de quienes)"
       }
+    },
+    {
+      "word": "entristeció",
+      "gloss": {
+        "en": "saddened",
+        "es": "puso triste"
+      }
+    },
+    {
+      "word": "confíe",
+      "gloss": {
+        "en": "(that) I trust",
+        "es": "subjuntivo de confiar: yo, él, ella"
+      }
+    },
+    {
+      "word": "escritora",
+      "gloss": {
+        "en": "writer (woman)",
+        "es": "mujer que escribe libros"
+      }
+    },
+    {
+      "word": "frutos",
+      "gloss": {
+        "en": "fruits",
+        "es": "lo que da una planta"
+      }
     }
   ],
   "body": [
@@ -902,6 +930,7 @@
       "verb": "hueco",
       "person": "Todo ___ tengo es tuyo.",
       "answer": "lo que",
+      "accept": ["cuanto"],
       "table": "relc-hueco",
       "wrong": {
         "que": {
@@ -1254,6 +1283,941 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "rc-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I have a friend. His father is a judge. (cuyo)",
+        "es": "Tengo un amigo. Su padre es juez."
+      },
+      "answer": "Tengo un amigo cuyo padre es juez.",
+      "accept": [
+        "Yo tengo un amigo cuyo padre es juez."
+      ],
+      "wordIds": [
+        "16",
+        "600"
+      ],
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: padre → cuyo padre.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: padre → cuyo padre."
+      }
+    },
+    {
+      "id": "rc-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "She is a writer. Her books sell very well. (cuyo)",
+        "es": "Es una escritora. Sus libros se venden mucho."
+      },
+      "answer": "Es una escritora cuyos libros se venden mucho.",
+      "wordIds": [
+        "124",
+        "238",
+        "66"
+      ],
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: libros → cuyos libros.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: libros → cuyos libros."
+      }
+    },
+    {
+      "id": "rc-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I live on a street. Its houses are old. (cuyo)",
+        "es": "Vivo en una calle. Sus casas son viejas."
+      },
+      "answer": "Vivo en una calle cuyas casas son viejas.",
+      "accept": [
+        "Yo vivo en una calle cuyas casas son viejas."
+      ],
+      "wordIds": [
+        "48",
+        "3376",
+        "19",
+        "11",
+        "68"
+      ],
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: casas → cuyas casas.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: casas → cuyas casas."
+      }
+    },
+    {
+      "id": "rc-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "This is the table. I work at it. (en la que)",
+        "es": "Esta es la mesa. Trabajo en ella."
+      },
+      "answer": "Esta es la mesa en la que trabajo.",
+      "accept": [
+        "Esta es la mesa en que trabajo.",
+        "Esta es la mesa donde trabajo.",
+        "Esta es la mesa en la cual trabajo."
+      ],
+      "wordIds": [
+        "2",
+        "49",
+        "13"
+      ],
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: la mesa → en la que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: la mesa → en la que."
+      }
+    },
+    {
+      "id": "rc-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "That is the boy. I go out with him. (con el que)",
+        "es": "Ese es el chico. Salgo con él."
+      },
+      "answer": "Ese es el chico con el que salgo.",
+      "accept": [
+        "Ese es el chico con quien salgo.",
+        "Ese es el chico con el cual salgo."
+      ],
+      "wordIds": [
+        "156",
+        "61",
+        "199",
+        "12"
+      ],
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: el chico → con el que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: el chico → con el que."
+      }
+    },
+    {
+      "id": "rc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "They are serious problems. We talked about them yesterday. (de los que)",
+        "es": "Son problemas graves. Hablamos de ellos ayer."
+      },
+      "answer": "Son problemas graves de los que hablamos ayer.",
+      "accept": [
+        "Son problemas graves de los cuales hablamos ayer.",
+        "Son problemas graves de los que ayer hablamos."
+      ],
+      "wordIds": [
+        "11",
+        "129",
+        "1317",
+        "47",
+        "36"
+      ],
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: problemas → de los que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: problemas → de los que."
+      }
+    },
+    {
+      "id": "rc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "He sold the house. That surprised everyone. (lo cual)",
+        "es": "Vendió la casa. Eso sorprendió a todos."
+      },
+      "answer": "Vendió la casa, lo cual sorprendió a todos.",
+      "accept": [
+        "Vendió la casa, lo que sorprendió a todos.",
+        "Vendió la casa lo cual sorprendió a todos."
+      ],
+      "wordIds": [
+        "238",
+        "1194",
+        "158",
+        "735",
+        "448"
+      ],
+      "why": {
+        "en": "Lo cual or lo que refer to the whole sentence before: lo cual sorprendió a todos.",
+        "es": "Lo cual o lo que recogen toda la frase anterior: lo cual sorprendió a todos."
+      }
+    },
+    {
+      "id": "rc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "There are ten students. Three of them are Chinese. (de los cuales)",
+        "es": "Hay diez alumnos. Tres de ellos son chinos."
+      },
+      "answer": "Hay diez alumnos, tres de los cuales son chinos.",
+      "accept": [
+        "Hay diez alumnos tres de los cuales son chinos."
+      ],
+      "wordIds": [
+        "109",
+        "4214",
+        "107",
+        "36",
+        "11"
+      ],
+      "why": {
+        "en": "After an amount with de use los cuales or las cuales: tres de los cuales.",
+        "es": "Después de una cantidad con de se usa los cuales o las cuales: tres de los cuales."
+      }
+    },
+    {
+      "id": "rc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I met a woman. Her son is an actor. (cuyo)",
+        "es": "Conocí a una mujer. Su hijo es actor."
+      },
+      "answer": "Conocí a una mujer cuyo hijo es actor.",
+      "accept": [
+        "Yo conocí a una mujer cuyo hijo es actor."
+      ],
+      "wordIds": [
+        "216",
+        "600"
+      ],
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: hijo → cuyo hijo.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: hijo → cuyo hijo."
+      }
+    },
+    {
+      "id": "rc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "It is the reason. I left my job because of it. (por la que)",
+        "es": "Es la razón. Dejé el trabajo por ella."
+      },
+      "answer": "Es la razón por la que dejé el trabajo.",
+      "accept": [
+        "Es la razón por la cual dejé el trabajo.",
+        "Es la razón por la que yo dejé el trabajo."
+      ],
+      "wordIds": [
+        "324",
+        "49",
+        "13"
+      ],
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: la razón → por la que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: la razón → por la que."
+      }
+    },
+    {
+      "id": "rc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Un país ___ capital no conozco y ___ ríos son famosos. (cuyo)",
+      "answers": [
+        "cuya",
+        "cuyos"
+      ],
+      "tr": {
+        "en": "A country whose capital I don't know and whose rivers are famous.",
+        "es": "Un país cuya capital no conozco y cuyos ríos son famosos. (cuyo)"
+      },
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: cuya capital, cuyos ríos.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: cuya capital, cuyos ríos."
+      }
+    },
+    {
+      "id": "rc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La empresa ___ ___ que trabajo está en el centro.",
+      "answers": [
+        "para",
+        "la"
+      ],
+      "accept": [
+        [
+          "en"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "The company I work for is in the centre.",
+        "es": "La empresa para la que trabajo está en el centro."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: trabajar para la empresa → para la que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: trabajar para la empresa → para la que."
+      }
+    },
+    {
+      "id": "rc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El amigo ___ ___ viajé vive ahora en Perú.",
+      "answers": [
+        "con",
+        "quien"
+      ],
+      "tr": {
+        "en": "The friend I travelled with now lives in Peru.",
+        "es": "El amigo con quien viajé vive ahora en Perú."
+      },
+      "why": {
+        "en": "With people, after a preposition you can use quien or quienes: viajar con un amigo → con quien.",
+        "es": "Con personas, después de una preposición se puede usar quien o quienes: viajar con un amigo → con quien."
+      }
+    },
+    {
+      "id": "rc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las tijeras con ___ que corté el papel están ___ el cajón.",
+      "answers": [
+        "las",
+        "en"
+      ],
+      "tr": {
+        "en": "The scissors I cut the paper with are in the drawer.",
+        "es": "Las tijeras con las que corté el papel están en el cajón."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: las tijeras → con las que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: las tijeras → con las que."
+      }
+    },
+    {
+      "id": "rc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Perdió el partido, ___ ___ no le importó nada.",
+      "answers": [
+        "lo",
+        "cual"
+      ],
+      "accept": [
+        [],
+        [
+          "que"
+        ]
+      ],
+      "tr": {
+        "en": "He lost the match, which he didn't mind at all.",
+        "es": "Perdió el partido, lo cual no le importó nada."
+      },
+      "why": {
+        "en": "Lo cual or lo que refer to the whole sentence before: lo cual no le importó.",
+        "es": "Lo cual o lo que recogen toda la frase anterior: lo cual no le importó."
+      }
+    },
+    {
+      "id": "rc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Compré seis vasos, dos ___ los ___ ya están rotos.",
+      "answers": [
+        "de",
+        "cuales"
+      ],
+      "tr": {
+        "en": "I bought six glasses, two of which are already broken.",
+        "es": "Compré seis vasos, dos de los cuales ya están rotos."
+      },
+      "why": {
+        "en": "After an amount with de use los cuales or las cuales: dos de los cuales.",
+        "es": "Después de una cantidad con de se usa los cuales o las cuales: dos de los cuales."
+      }
+    },
+    {
+      "id": "rc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La profesora a ___ que admiro es ___ que enseña historia.",
+      "answers": [
+        "la",
+        "la"
+      ],
+      "tr": {
+        "en": "The teacher I admire is the one who teaches history.",
+        "es": "La profesora a la que admiro es la que enseña historia."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: admirar a la profesora → a la que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: admirar a la profesora → a la que."
+      }
+    },
+    {
+      "id": "rc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El hotel ___ dormimos y la playa ___ la que fuimos eran preciosos.",
+      "answers": [
+        "donde",
+        "a"
+      ],
+      "tr": {
+        "en": "The hotel where we slept and the beach we went to were beautiful.",
+        "es": "El hotel donde dormimos y la playa a la que fuimos eran preciosos."
+      },
+      "why": {
+        "en": "With places, donde equals en el que or en la que: el hotel donde dormimos.",
+        "es": "Con lugares, donde equivale a en el que o en la que: el hotel donde dormimos."
+      }
+    },
+    {
+      "id": "rc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los vecinos ___ los que me quejé son ___ mismos de siempre.",
+      "answers": [
+        "de",
+        "los"
+      ],
+      "tr": {
+        "en": "The neighbours I complained about are the same ones as always.",
+        "es": "Los vecinos de los que me quejé son los mismos de siempre."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: quejarse de los vecinos → de los que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: quejarse de los vecinos → de los que."
+      }
+    },
+    {
+      "id": "rc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La niña ___ padres murieron vive con ___ la cuida. (cuyo; quien)",
+      "answers": [
+        "cuyos",
+        "quien"
+      ],
+      "tr": {
+        "en": "The girl whose parents died lives with the person who looks after her.",
+        "es": "La niña cuyos padres murieron vive con quien la cuida. (cuyo; quien)"
+      },
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: padres → cuyos padres.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: padres → cuyos padres."
+      }
+    },
+    {
+      "id": "rc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es un pintor cuyo obras valen millones.",
+      "wrongIndex": 3,
+      "answer": "cuyas",
+      "explain": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: obras → cuyas obras.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: obras → cuyas obras."
+      },
+      "tr": {
+        "en": "He is a painter whose works are worth millions.",
+        "es": "Es un pintor cuyas obras valen millones."
+      }
+    },
+    {
+      "id": "rc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi cuchillo con la que corto la carne es viejo.",
+      "wrongIndex": 3,
+      "answer": "el",
+      "explain": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: mi cuchillo → con el que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: mi cuchillo → con el que."
+      },
+      "tr": {
+        "en": "My knife that I cut the meat with is old.",
+        "es": "Mi cuchillo con el que corto la carne es viejo."
+      }
+    },
+    {
+      "id": "rc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las amigas con quien salgo son de Chile.",
+      "wrongIndex": 3,
+      "answer": "quienes",
+      "explain": {
+        "en": "With people, after a preposition you can use quien or quienes: las amigas → con quienes.",
+        "es": "Con personas, después de una preposición se puede usar quien o quienes: las amigas → con quienes."
+      },
+      "tr": {
+        "en": "The friends I go out with are from Chile.",
+        "es": "Las amigas con quienes salgo son de Chile."
+      }
+    },
+    {
+      "id": "rc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "No me saludó, el cual me dolió.",
+      "wrongIndex": 3,
+      "answer": "lo",
+      "explain": {
+        "en": "Lo cual or lo que refer to the whole sentence before: lo cual me dolió.",
+        "es": "Lo cual o lo que recogen toda la frase anterior: lo cual me dolió."
+      },
+      "tr": {
+        "en": "He didn't greet me, which hurt me.",
+        "es": "No me saludó, lo cual me dolió."
+      }
+    },
+    {
+      "id": "rc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "La ciudad que nací es muy pequeña.",
+      "wrongIndex": 2,
+      "answer": "donde",
+      "explain": {
+        "en": "With places, donde equals en el que or en la que: nacer en la ciudad → donde nací.",
+        "es": "Con lugares, donde equivale a en el que o en la que: nacer en la ciudad → donde nací."
+      },
+      "tr": {
+        "en": "The city where I was born is very small.",
+        "es": "La ciudad donde nací es muy pequeña."
+      }
+    },
+    {
+      "id": "rc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tiene cuatro hijos, dos de los que son médicos.",
+      "wrongIndex": 6,
+      "answer": "cuales",
+      "explain": {
+        "en": "After an amount with de use los cuales or las cuales: dos de los cuales.",
+        "es": "Después de una cantidad con de se usa los cuales o las cuales: dos de los cuales."
+      },
+      "tr": {
+        "en": "She has four children, two of whom are doctors.",
+        "es": "Tiene cuatro hijos, dos de los cuales son médicos."
+      }
+    },
+    {
+      "id": "rc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es el hombre de el que confío.",
+      "wrongIndex": 3,
+      "answer": "en",
+      "explain": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: confiar en → en el que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: confiar en → en el que."
+      },
+      "tr": {
+        "en": "He is the man I trust.",
+        "es": "Es el hombre en el que confío."
+      }
+    },
+    {
+      "id": "rc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "La mujer cuya esposo murió es mi tía.",
+      "wrongIndex": 2,
+      "answer": "cuyo",
+      "explain": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: esposo → cuyo esposo.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: esposo → cuyo esposo."
+      },
+      "tr": {
+        "en": "The woman whose husband died is my aunt.",
+        "es": "La mujer cuyo esposo murió es mi tía."
+      }
+    },
+    {
+      "id": "rc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tus cartas en los que pienso están quemadas.",
+      "wrongIndex": 3,
+      "answer": "las",
+      "explain": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: las cartas → en las que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: las cartas → en las que."
+      },
+      "tr": {
+        "en": "Your letters that I am thinking about are burned.",
+        "es": "Tus cartas en las que pienso están quemadas."
+      }
+    },
+    {
+      "id": "rc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este es el tema por que quería hablarte.",
+      "wrongIndex": 4,
+      "answer": "del",
+      "accept": [
+        "sobre el"
+      ],
+      "explain": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: hablar de un tema → del que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: hablar de un tema → del que."
+      },
+      "tr": {
+        "en": "This is the subject I wanted to talk to you about.",
+        "es": "Este es el tema del que quería hablarte."
+      }
+    },
+    {
+      "id": "rc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cuyo",
+        "cuya",
+        "cuyos",
+        "cuyas"
+      ],
+      "es": "Es un actor ___ vida fue muy triste.",
+      "word": "cuya",
+      "answer": "cuya",
+      "tr": {
+        "en": "He is an actor whose life was very sad.",
+        "es": "Es un actor cuya vida fue muy triste."
+      },
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: vida → cuya vida.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: vida → cuya vida."
+      }
+    },
+    {
+      "id": "rc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cuyo",
+        "cuya",
+        "cuyos",
+        "cuyas"
+      ],
+      "es": "Busco una planta ___ frutos sean azules.",
+      "word": "cuyos",
+      "answer": "cuyos",
+      "tr": {
+        "en": "I am looking for a plant whose fruits are blue.",
+        "es": "Busco una planta cuyos frutos sean azules."
+      },
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: frutos → cuyos frutos.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: frutos → cuyos frutos."
+      }
+    },
+    {
+      "id": "rc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cuyo",
+        "cuya",
+        "cuyos",
+        "cuyas"
+      ],
+      "es": "Leí un libro ___ final me hizo llorar.",
+      "word": "cuyo",
+      "answer": "cuyo",
+      "tr": {
+        "en": "I read a book whose ending made me cry.",
+        "es": "Leí un libro cuyo final me hizo llorar."
+      },
+      "why": {
+        "en": "Cuyo means \"whose\" and agrees with the thing owned, not with the owner: final → cuyo final.",
+        "es": "Cuyo quiere decir \"de quien\" o \"del que\" y concuerda con la cosa poseída, no con el dueño: final → cuyo final."
+      }
+    },
+    {
+      "id": "rc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "El dinero ___ el que pagué era falso.",
+      "word": "con",
+      "answer": "con",
+      "tr": {
+        "en": "The money I paid with was fake.",
+        "es": "El dinero con el que pagué era falso."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: pagar con dinero → con el que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: pagar con dinero → con el que."
+      }
+    },
+    {
+      "id": "rc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "El hombre ___ quien te hablé acaba de entrar.",
+      "word": "de",
+      "answer": "de",
+      "tr": {
+        "en": "The man I told you about has just come in.",
+        "es": "El hombre de quien te hablé acaba de entrar."
+      },
+      "why": {
+        "en": "With people, after a preposition you can use quien or quienes: hablar de alguien → de quien.",
+        "es": "Con personas, después de una preposición se puede usar quien o quienes: hablar de alguien → de quien."
+      }
+    },
+    {
+      "id": "rc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "La persona ___ la que llamas no contesta.",
+      "word": "a",
+      "answer": "a",
+      "tr": {
+        "en": "The person you are calling is not answering.",
+        "es": "La persona a la que llamas no contesta."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: llamar a una persona → a la que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: llamar a una persona → a la que."
+      }
+    },
+    {
+      "id": "rc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "con",
+        "de",
+        "en"
+      ],
+      "es": "El año ___ que nos conocimos nevó mucho.",
+      "word": "en",
+      "answer": "en",
+      "tr": {
+        "en": "The year we met it snowed a lot.",
+        "es": "El año en que nos conocimos nevó mucho."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: en un año → en que.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: en un año → en que."
+      }
+    },
+    {
+      "id": "rc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo cual",
+        "el cual",
+        "la cual"
+      ],
+      "es": "Canceló la boda, ___ entristeció a la novia.",
+      "word": "lo cual",
+      "answer": "lo cual",
+      "tr": {
+        "en": "He called off the wedding, which saddened the bride.",
+        "es": "Canceló la boda, lo cual entristeció a la novia."
+      },
+      "why": {
+        "en": "Lo cual or lo que refer to the whole sentence before: the whole sentence → lo cual.",
+        "es": "Lo cual o lo que recogen toda la frase anterior: toda la frase → lo cual."
+      }
+    },
+    {
+      "id": "rc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo cual",
+        "el cual",
+        "la cual"
+      ],
+      "es": "Hay una ventana desde ___ se ve el mar.",
+      "word": "la cual",
+      "answer": "la cual",
+      "tr": {
+        "en": "There is a window from which you can see the sea.",
+        "es": "Hay una ventana desde la cual se ve el mar."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: una ventana → desde la cual.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: una ventana → desde la cual."
+      }
+    },
+    {
+      "id": "rc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo cual",
+        "el cual",
+        "la cual"
+      ],
+      "es": "El motivo por ___ discutieron es ridículo.",
+      "word": "el cual",
+      "answer": "el cual",
+      "tr": {
+        "en": "The reason they argued is ridiculous.",
+        "es": "El motivo por el cual discutieron es ridículo."
+      },
+      "why": {
+        "en": "The verb's preposition goes before the relative, and the article agrees with the antecedent: el motivo → por el cual.",
+        "es": "La preposición del verbo va delante del relativo, y el artículo concuerda con el antecedente: el motivo → por el cual."
+      }
+    },
+    {
+      "id": "rc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He is a writer whose work I admire.",
+        "es": "Es un escritor cuya obra admiro."
+      },
+      "es": "Es un escritor cuya obra admiro."
+    },
+    {
+      "id": "rc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The chair you sat on is broken.",
+        "es": "La silla en la que te sentaste está rota."
+      },
+      "es": "La silla en la que te sentaste está rota."
+    },
+    {
+      "id": "rc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "That is the dog I'm afraid of.",
+        "es": "Ese es el perro del que tengo miedo."
+      },
+      "es": "Ese es el perro del que tengo miedo."
+    },
+    {
+      "id": "rc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is no one I trust more.",
+        "es": "No hay nadie en quien confíe más."
+      },
+      "es": "No hay nadie en quien confíe más.",
+      "accept": [
+        "No hay nadie en quien más confíe"
+      ]
+    },
+    {
+      "id": "rc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I remember the day you were born.",
+        "es": "Recuerdo el día en que naciste."
+      },
+      "es": "Recuerdo el día en que naciste."
+    },
+    {
+      "id": "rc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The boys you play with are older.",
+        "es": "Los chicos con los que juegas son mayores."
+      },
+      "es": "Los chicos con los que juegas son mayores."
+    },
+    {
+      "id": "rc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It rained all day, which ruined the party.",
+        "es": "Llovió todo el día, lo que arruinó la fiesta."
+      },
+      "es": "Llovió todo el día, lo que arruinó la fiesta."
+    },
+    {
+      "id": "rc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is an illness whose cause nobody knows.",
+        "es": "Es una enfermedad cuya causa nadie conoce."
+      },
+      "es": "Es una enfermedad cuya causa nadie conoce."
+    },
+    {
+      "id": "rc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This is the bridge we crossed.",
+        "es": "Este es el puente por el que pasamos."
+      },
+      "es": "Este es el puente por el que pasamos."
+    },
+    {
+      "id": "rc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nothing ventured, nothing gained.",
+        "es": "Quien no arriesga no gana."
+      },
+      "es": "Quien no arriesga no gana."
     }
   ]
 }

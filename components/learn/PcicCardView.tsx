@@ -403,7 +403,7 @@ export default function PcicCardView({
       {/* the 🔊 next to the word speaks the English again (added afterwards),
           with the same call as the read-aloud on opening a card. */}
       <PromptWord rowRef={promptRef} word={promptSource ?? ''} lang={sourceLang} maxLines={compactTyping ? 2 : 3} onSpeak={() => speak(promptSource ?? '', speechLang(sourceLang))} />
-      <WebSoundHint langs={[sourceLang, target]} color={colors.warning} />{fieldBesidePrompt && otherNote}{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
+      <WebSoundHint texts={{ [sourceLang]: promptSource ?? '', [target]: answerText }} color={colors.warning} />{fieldBesidePrompt && otherNote}{fieldBesidePrompt && field.row}{fieldBesidePrompt && field.input}
       {sourceLang === 'es' && <SpainFormLabel forms={spainFormsInAnswer(promptSource ?? '')} label={s.pcic.spainLabel} color={colors.text} testID="pcic-prompt-spain" />}
       {/* a short sentence under the word when the question has several
           meanings; the part marked `*…*` is bold + pink underline, the asterisks are not

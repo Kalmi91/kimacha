@@ -306,6 +306,27 @@
         "en": "great; the short form of grande",
         "es": "grande delante de un sustantivo"
       }
+    },
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "escritora",
+      "gloss": {
+        "en": "writer (woman)",
+        "es": "mujer que escribe libros"
+      }
+    },
+    {
+      "word": "escritoras",
+      "gloss": {
+        "en": "writers (women)",
+        "es": "mujeres que escriben libros"
+      }
     }
   ],
   "items": [
@@ -1216,6 +1237,938 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "pa-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "They are good doctors.",
+        "es": "Son buenos médicos."
+      },
+      "answer": "Es un buen médico.",
+      "accept": [
+        "Es buen médico.",
+        "Él es un buen médico."
+      ],
+      "wordIds": [
+        "11",
+        "62",
+        "244"
+      ],
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: buenos médicos → buen médico.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: buenos médicos → buen médico."
+      }
+    },
+    {
+      "id": "pa-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "They are bad examples.",
+        "es": "Son malos ejemplos."
+      },
+      "answer": "Es un mal ejemplo.",
+      "accept": [
+        "Es mal ejemplo."
+      ],
+      "wordIds": [
+        "11",
+        "63",
+        "251",
+        "14"
+      ],
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: malos ejemplos → mal ejemplo.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: malos ejemplos → mal ejemplo."
+      }
+    },
+    {
+      "id": "pa-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "They are great writers.",
+        "es": "Son grandes escritoras."
+      },
+      "answer": "Es una gran escritora.",
+      "accept": [
+        "Ella es una gran escritora."
+      ],
+      "wordIds": [
+        "11",
+        "60"
+      ],
+      "why": {
+        "en": "Grande becomes gran before any singular noun, and there it means \"great\": grandes escritoras → gran escritora.",
+        "es": "Grande pasa a gran delante de cualquier sustantivo en singular, y ahí quiere decir \"excelente\": grandes escritoras → gran escritora."
+      }
+    },
+    {
+      "id": "pa-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "They were great nights.",
+        "es": "Fueron grandes noches."
+      },
+      "answer": "Fue una gran noche.",
+      "wordIds": [
+        "11",
+        "60",
+        "55"
+      ],
+      "why": {
+        "en": "Grande becomes gran before any singular noun, and there it means \"great\": grandes noches → gran noche.",
+        "es": "Grande pasa a gran delante de cualquier sustantivo en singular, y ahí quiere decir \"excelente\": grandes noches → gran noche."
+      }
+    },
+    {
+      "id": "pa-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "It is a great book.",
+        "es": "Es un gran libro."
+      },
+      "answer": "Son grandes libros.",
+      "accept": [
+        "Son unos grandes libros."
+      ],
+      "wordIds": [
+        "11",
+        "60",
+        "124"
+      ],
+      "why": {
+        "en": "In the plural the short form disappears and the adjective agrees: gran libro → grandes libros.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: gran libro → grandes libros."
+      }
+    },
+    {
+      "id": "pa-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The first student arrives.",
+        "es": "El primer alumno llega."
+      },
+      "answer": "Los primeros alumnos llegan.",
+      "wordIds": [
+        "738",
+        "149",
+        "4214"
+      ],
+      "why": {
+        "en": "In the plural the short form disappears and the adjective agrees: el primer alumno → los primeros alumnos.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: el primer alumno → los primeros alumnos."
+      }
+    },
+    {
+      "id": "pa-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "He is an old friend.",
+        "es": "Es un viejo amigo."
+      },
+      "answer": "Son viejos amigos.",
+      "accept": [
+        "Son unos viejos amigos."
+      ],
+      "wordIds": [
+        "68",
+        "11",
+        "40"
+      ],
+      "why": {
+        "en": "In the plural the short form disappears and the adjective agrees: viejo amigo → viejos amigos.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: viejo amigo → viejos amigos."
+      }
+    },
+    {
+      "id": "pa-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I have some problem.",
+        "es": "Tengo algún problema."
+      },
+      "answer": "No tengo ningún problema.",
+      "accept": [
+        "Yo no tengo ningún problema.",
+        "No tengo problema alguno."
+      ],
+      "wordIds": [
+        "16",
+        "701",
+        "742"
+      ],
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: alguno → algún, ninguno → ningún.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: alguno → algún, ninguno → ningún."
+      }
+    },
+    {
+      "id": "pa-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "There is some hotel available.",
+        "es": "Hay algún hotel libre."
+      },
+      "answer": "No hay ningún hotel libre.",
+      "wordIds": [
+        "701",
+        "411",
+        "742"
+      ],
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: algún hotel → ningún hotel.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: algún hotel → ningún hotel."
+      }
+    },
+    {
+      "id": "pa-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I know some cheap bar.",
+        "es": "Conozco algún bar barato."
+      },
+      "answer": "No conozco ningún bar barato.",
+      "accept": [
+        "Yo no conozco ningún bar barato."
+      ],
+      "wordIds": [
+        "216",
+        "701",
+        "136",
+        "742"
+      ],
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: algún bar → ningún bar.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: algún bar → ningún bar."
+      }
+    },
+    {
+      "id": "pa-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es un ___ actor, pero ayer tuvo un ___ día. (bueno; malo)",
+      "answers": [
+        "buen",
+        "mal"
+      ],
+      "tr": {
+        "en": "He is a good actor, but yesterday he had a bad day.",
+        "es": "Es un buen actor, pero ayer tuvo un mal día. (bueno; malo)"
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: buen actor, mal día.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: buen actor, mal día."
+      }
+    },
+    {
+      "id": "pa-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Vivo en el ___ piso y mi madre en la ___ planta. (tercero; primero)",
+      "answers": [
+        "tercer",
+        "primera"
+      ],
+      "tr": {
+        "en": "I live on the third floor and my mother on the first floor.",
+        "es": "Vivo en el tercer piso y mi madre en la primera planta. (tercero; primero)"
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: tercer piso.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: tercer piso."
+      }
+    },
+    {
+      "id": "pa-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ella fue una ___ mujer que vivió en una casa muy ___. (grande)",
+      "answers": [
+        "gran",
+        "grande"
+      ],
+      "tr": {
+        "en": "She was a great woman who lived in a very big house.",
+        "es": "Ella fue una gran mujer que vivió en una casa muy grande. (grande)"
+      },
+      "why": {
+        "en": "Grande becomes gran before any singular noun, and there it means \"great\": gran mujer, casa grande.",
+        "es": "Grande pasa a gran delante de cualquier sustantivo en singular, y ahí quiere decir \"excelente\": gran mujer, casa grande."
+      }
+    },
+    {
+      "id": "pa-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No tengo ___ coche, pero sí ___ bicicletas. (ninguno; alguno)",
+      "answers": [
+        "ningún",
+        "algunas"
+      ],
+      "tr": {
+        "en": "I have no car, but I do have some bicycles.",
+        "es": "No tengo ningún coche, pero sí algunas bicicletas. (ninguno; alguno)"
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: ningún coche.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: ningún coche."
+      }
+    },
+    {
+      "id": "pa-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Son ___ vecinos y su hijo es un ___ chico. (bueno)",
+      "answers": [
+        "buenos",
+        "buen"
+      ],
+      "tr": {
+        "en": "They are good neighbours and their son is a good boy.",
+        "es": "Son buenos vecinos y su hijo es un buen chico. (bueno)"
+      },
+      "why": {
+        "en": "In the plural the short form disappears and the adjective agrees: buenos vecinos, buen chico.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: buenos vecinos, buen chico."
+      }
+    },
+    {
+      "id": "pa-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El ___ día fue horrible, pero los ___ meses fueron buenos. (primero)",
+      "answers": [
+        "primer",
+        "primeros"
+      ],
+      "tr": {
+        "en": "The first day was awful, but the first months were good.",
+        "es": "El primer día fue horrible, pero los primeros meses fueron buenos. (primero)"
+      },
+      "why": {
+        "en": "In the plural the short form disappears and the adjective agrees: primer día, primeros meses.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: primer día, primeros meses."
+      }
+    },
+    {
+      "id": "pa-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ Luis: ha perdido el trabajo, aunque no es un hombre ___. (pobre)",
+      "answers": [
+        "Pobre",
+        "pobre"
+      ],
+      "tr": {
+        "en": "Poor Luis: he has lost his job, although he isn't a poor man.",
+        "es": "Pobre Luis: ha perdido el trabajo, aunque no es un hombre pobre. (pobre)"
+      },
+      "why": {
+        "en": "The position changes the meaning: pobre Luis, you feel sorry for him.",
+        "es": "El sitio cambia el significado: pobre Luis, da pena."
+      }
+    },
+    {
+      "id": "pa-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ día iré a ___ ciudad. (alguno; otro)",
+      "answers": [
+        "Algún",
+        "otra"
+      ],
+      "tr": {
+        "en": "Some day I'll go to another city.",
+        "es": "Algún día iré a otra ciudad. (alguno; otro)"
+      },
+      "why": {
+        "en": "Ordinals, medio, otro and mucho go before: algún día, otra ciudad.",
+        "es": "Los ordinales, medio, otro y mucho van delante: algún día, otra ciudad."
+      }
+    },
+    {
+      "id": "pa-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En el ___ intento abrió la ___ puerta. (tercero)",
+      "answers": [
+        "tercer",
+        "tercera"
+      ],
+      "tr": {
+        "en": "On the third attempt he opened the third door.",
+        "es": "En el tercer intento abrió la tercera puerta. (tercero)"
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: tercer intento, tercera puerta.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: tercer intento, tercera puerta."
+      }
+    },
+    {
+      "id": "pa-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy hace ___ tiempo, pero es una ___ noticia para el campo. (malo; bueno)",
+      "answers": [
+        "mal",
+        "buena"
+      ],
+      "tr": {
+        "en": "The weather is bad today, but it is good news for the fields.",
+        "es": "Hoy hace mal tiempo, pero es una buena noticia para el campo. (malo; bueno)"
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: mal tiempo, buena noticia.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: mal tiempo, buena noticia."
+      }
+    },
+    {
+      "id": "pa-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es un bueno restaurante.",
+      "wrongIndex": 2,
+      "answer": "buen",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: buen restaurante.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: buen restaurante."
+      },
+      "tr": {
+        "en": "It is a good restaurant.",
+        "es": "Es un buen restaurante."
+      }
+    },
+    {
+      "id": "pa-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi abuelo fue un grande escritor.",
+      "wrongIndex": 4,
+      "answer": "gran",
+      "explain": {
+        "en": "Grande becomes gran before any singular noun, and there it means \"great\": gran escritor.",
+        "es": "Grande pasa a gran delante de cualquier sustantivo en singular, y ahí quiere decir \"excelente\": gran escritor."
+      },
+      "tr": {
+        "en": "My grandfather was a great writer.",
+        "es": "Mi abuelo fue un gran escritor."
+      }
+    },
+    {
+      "id": "pa-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mañana es mi primero día de trabajo.",
+      "wrongIndex": 3,
+      "answer": "primer",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: primer día.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: primer día."
+      },
+      "tr": {
+        "en": "Tomorrow is my first day at work.",
+        "es": "Mañana es mi primer día de trabajo."
+      }
+    },
+    {
+      "id": "pa-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "No hay ninguno problema.",
+      "wrongIndex": 2,
+      "answer": "ningún",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: ningún problema.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: ningún problema."
+      },
+      "tr": {
+        "en": "There is no problem.",
+        "es": "No hay ningún problema."
+      }
+    },
+    {
+      "id": "pa-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tuvimos una buen idea.",
+      "wrongIndex": 2,
+      "answer": "buena",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: only in the masculine: buen plan, but buena idea.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: solo en masculino: buen plan, pero buena idea."
+      },
+      "tr": {
+        "en": "We had a good idea.",
+        "es": "Tuvimos una buena idea."
+      }
+    },
+    {
+      "id": "pa-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es la tercer vez que llamo.",
+      "wrongIndex": 2,
+      "answer": "tercera",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: tercer día, but tercera vez.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: tercer día, pero tercera vez."
+      },
+      "tr": {
+        "en": "It is the third time I've called.",
+        "es": "Es la tercera vez que llamo."
+      }
+    },
+    {
+      "id": "pa-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Son unos gran músicos.",
+      "wrongIndex": 2,
+      "answer": "grandes",
+      "explain": {
+        "en": "In the plural the short form disappears and the adjective agrees: grandes músicos.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: grandes músicos."
+      },
+      "tr": {
+        "en": "They are great musicians.",
+        "es": "Son unos grandes músicos."
+      }
+    },
+    {
+      "id": "pa-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Hay alguno médico en el avión?",
+      "wrongIndex": 1,
+      "answer": "algún",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: algún médico.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: algún médico."
+      },
+      "tr": {
+        "en": "Is there a doctor on the plane?",
+        "es": "¿Hay algún médico en el avión?"
+      }
+    },
+    {
+      "id": "pa-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hoy he tenido un malo sueño.",
+      "wrongIndex": 4,
+      "answer": "mal",
+      "explain": {
+        "en": "Before a masculine singular noun the final -o is dropped: mal sueño.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: mal sueño."
+      },
+      "tr": {
+        "en": "I had a bad dream today.",
+        "es": "Hoy he tenido un mal sueño."
+      }
+    },
+    {
+      "id": "pa-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los primer capítulos son aburridos.",
+      "wrongIndex": 1,
+      "answer": "primeros",
+      "explain": {
+        "en": "In the plural the short form disappears and the adjective agrees: primeros capítulos.",
+        "es": "En plural la forma corta desaparece y el adjetivo concuerda: primeros capítulos."
+      },
+      "tr": {
+        "en": "The first chapters are boring.",
+        "es": "Los primeros capítulos son aburridos."
+      }
+    },
+    {
+      "id": "pa-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bueno",
+        "malo",
+        "grande"
+      ],
+      "es": "¡___ viaje y hasta pronto!",
+      "word": "bueno",
+      "answer": "Buen",
+      "tr": {
+        "en": "Have a good trip and see you soon!",
+        "es": "¡Buen viaje y hasta pronto!"
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: buen viaje.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: buen viaje."
+      }
+    },
+    {
+      "id": "pa-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bueno",
+        "malo",
+        "grande"
+      ],
+      "es": "Llegas en ___ momento.",
+      "word": "malo",
+      "answer": "mal",
+      "accept": [
+        "buen"
+      ],
+      "tr": {
+        "en": "You have come at a bad moment.",
+        "es": "Llegas en mal momento."
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: mal momento.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: mal momento."
+      }
+    },
+    {
+      "id": "pa-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "bueno",
+        "malo",
+        "grande"
+      ],
+      "es": "Tu visita fue una ___ sorpresa.",
+      "word": "grande",
+      "answer": "gran",
+      "accept": [
+        "buena",
+        "mala"
+      ],
+      "tr": {
+        "en": "Your visit was a great surprise.",
+        "es": "Tu visita fue una gran sorpresa."
+      },
+      "why": {
+        "en": "Grande becomes gran before any singular noun, and there it means \"great\": gran sorpresa.",
+        "es": "Grande pasa a gran delante de cualquier sustantivo en singular, y ahí quiere decir \"excelente\": gran sorpresa."
+      }
+    },
+    {
+      "id": "pa-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "primero",
+        "tercero",
+        "ninguno"
+      ],
+      "es": "Ella fue mi ___ amor.",
+      "word": "primero",
+      "answer": "primer",
+      "accept": [
+        "tercer"
+      ],
+      "tr": {
+        "en": "She was my first love.",
+        "es": "Ella fue mi primer amor."
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: primer amor.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: primer amor."
+      }
+    },
+    {
+      "id": "pa-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "primero",
+        "tercero",
+        "ninguno"
+      ],
+      "es": "Su ___ hijo nació ayer.",
+      "word": "tercero",
+      "answer": "tercer",
+      "accept": [
+        "primer"
+      ],
+      "tr": {
+        "en": "Their third child was born yesterday.",
+        "es": "Su tercer hijo nació ayer."
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: tercer hijo.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: tercer hijo."
+      }
+    },
+    {
+      "id": "pa-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "primero",
+        "tercero",
+        "ninguno"
+      ],
+      "es": "No veo ___ solución.",
+      "word": "ninguno",
+      "answer": "ninguna",
+      "tr": {
+        "en": "I don't see any solution.",
+        "es": "No veo ninguna solución."
+      },
+      "why": {
+        "en": "Before a masculine singular noun the final -o is dropped: ningún plan, but ninguna solución.",
+        "es": "Delante de un sustantivo masculino singular se pierde la -o final: ningún plan, pero ninguna solución."
+      }
+    },
+    {
+      "id": "pa-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pobre",
+        "viejo",
+        "cierto"
+      ],
+      "es": "Prefiero un coche nuevo a un coche ___.",
+      "word": "viejo",
+      "answer": "viejo",
+      "tr": {
+        "en": "I prefer a new car to an old car.",
+        "es": "Prefiero un coche nuevo a un coche viejo."
+      },
+      "why": {
+        "en": "The position changes the meaning: coche viejo: many years old.",
+        "es": "El sitio cambia el significado: coche viejo: con muchos años."
+      }
+    },
+    {
+      "id": "pa-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pobre",
+        "viejo",
+        "cierto"
+      ],
+      "es": "Hay ___ cosas que no entiendo.",
+      "word": "cierto",
+      "answer": "ciertas",
+      "tr": {
+        "en": "There are certain things I don't understand.",
+        "es": "Hay ciertas cosas que no entiendo."
+      },
+      "why": {
+        "en": "The position changes the meaning: ciertas cosas: some.",
+        "es": "El sitio cambia el significado: ciertas cosas: algunas."
+      }
+    },
+    {
+      "id": "pa-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pobre",
+        "viejo",
+        "cierto"
+      ],
+      "es": "El gobierno ayuda a las familias ___.",
+      "word": "pobre",
+      "answer": "pobres",
+      "tr": {
+        "en": "The government helps poor families.",
+        "es": "El gobierno ayuda a las familias pobres."
+      },
+      "why": {
+        "en": "The position changes the meaning: familias pobres: without money.",
+        "es": "El sitio cambia el significado: familias pobres: sin dinero."
+      }
+    },
+    {
+      "id": "pa-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alguno",
+        "medio",
+        "otro"
+      ],
+      "es": "Quiero ___ kilo de tomates.",
+      "word": "medio",
+      "answer": "medio",
+      "accept": [
+        "otro"
+      ],
+      "tr": {
+        "en": "I want half a kilo of tomatoes.",
+        "es": "Quiero medio kilo de tomates."
+      },
+      "why": {
+        "en": "Ordinals, medio, otro and mucho go before: medio kilo.",
+        "es": "Los ordinales, medio, otro y mucho van delante: medio kilo."
+      }
+    },
+    {
+      "id": "pa-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My new boss is a tall man.",
+        "es": "Mi nuevo jefe es un hombre alto."
+      },
+      "es": "Mi nuevo jefe es un hombre alto.",
+      "accept": [
+        "Mi jefe nuevo es un hombre alto"
+      ]
+    },
+    {
+      "id": "pa-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I bought a long green skirt.",
+        "es": "Compré una falda verde y larga."
+      },
+      "es": "Compré una falda verde y larga.",
+      "accept": [
+        "Compré una falda larga y verde"
+      ]
+    },
+    {
+      "id": "pa-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I like white wine a lot.",
+        "es": "Me gusta mucho el vino blanco."
+      },
+      "es": "Me gusta mucho el vino blanco.",
+      "accept": [
+        "El vino blanco me gusta mucho",
+        "Me gusta el vino blanco mucho"
+      ]
+    },
+    {
+      "id": "pa-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have bad news for you.",
+        "es": "Tengo malas noticias para ustedes."
+      },
+      "es": "Tengo malas noticias para ustedes.",
+      "accept": [
+        "Para ustedes tengo malas noticias",
+        "Tengo para ustedes malas noticias",
+        "Tengo noticias malas para ustedes"
+      ]
+    },
+    {
+      "id": "pa-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He was the first man on the Moon.",
+        "es": "Fue el primer hombre en la Luna."
+      },
+      "es": "Fue el primer hombre en la Luna."
+    },
+    {
+      "id": "pa-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't want any other present.",
+        "es": "No quiero ningún otro regalo."
+      },
+      "es": "No quiero ningún otro regalo."
+    },
+    {
+      "id": "pa-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She lives in a small Italian village.",
+        "es": "Vive en un pequeño pueblo italiano."
+      },
+      "es": "Vive en un pequeño pueblo italiano.",
+      "accept": [
+        "Vive en un pueblo italiano pequeño",
+        "Vive en un pueblo pequeño italiano"
+      ]
+    },
+    {
+      "id": "pa-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This soup needs another half hour.",
+        "es": "Esta sopa necesita media hora más."
+      },
+      "es": "Esta sopa necesita media hora más."
+    },
+    {
+      "id": "pa-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He is a great person and a good friend.",
+        "es": "Es una gran persona y buen amigo."
+      },
+      "es": "Es una gran persona y buen amigo.",
+      "accept": [
+        "Es buen amigo y una gran persona"
+      ]
+    },
+    {
+      "id": "pa-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The red car belongs to my former teacher.",
+        "es": "El coche rojo es de mi viejo profesor."
+      },
+      "es": "El coche rojo es de mi viejo profesor."
     }
   ]
 }

@@ -5,7 +5,7 @@
 import { render, screen } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
-import { KText, Text } from '@/components/KText';
+import { KText, Text, withEndRoom } from '@/components/KText';
 import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -142,5 +142,39 @@ describe('KText: the theme font on texts', () => {
     expect(inner.letterSpacing).toBeUndefined();
     expect(inner.textTransform).toBeUndefined();
     expect(inner.fontWeight).toBeUndefined();
+  });
+});
+
+describe('withEndRoom: the last letter of a leaning font keeps its room on Android 15', () => {
+  const on = (OS: string, Version: number | string, run: () => void) => {
+    const os = jest.replaceProperty(RN.Platform, 'OS', OS as typeof RN.Platform.OS);
+    const version = jest.spyOn(RN.Platform, 'Version', 'get').mockReturnValue(Version as never);
+    try {
+      run();
+    } finally {
+      os.restore();
+      version.mockRestore();
+    }
+  };
+
+  it('a text of several words gets a no-break space at its end', () => {
+    on('android', 35, () => {
+      expect(withEndRoom('a víz', 'BarlowCondensed-ExtraBold')).toBe('a víz\u00A0');
+      expect(withEndRoom('a kávé', 'Pacifico')).toBe('a kávé\u00A0');
+      expect(withEndRoom([3, ' nap'], 'BarlowCondensed')).toBe('3 nap\u00A0');
+      expect(withEndRoom('der Brief', 'Jost')).toBe('der Brief\u00A0');
+    });
+  });
+
+  it('nothing changes where no line can be lost', () => {
+    const link = <KText>a</KText>;
+    on('android', 35, () => {
+      expect(withEndRoom('víz', 'Pacifico')).toBe('víz');
+      expect(withEndRoom('a víz', 'Jost')).toBe('a víz');
+      expect(withEndRoom('a víz', undefined)).toBe('a víz');
+      expect(withEndRoom(link, 'Pacifico')).toBe(link);
+    });
+    on('android', 34, () => expect(withEndRoom('a víz', 'Pacifico')).toBe('a víz'));
+    on('web', 0, () => expect(withEndRoom('a víz', 'Pacifico')).toBe('a víz'));
   });
 });

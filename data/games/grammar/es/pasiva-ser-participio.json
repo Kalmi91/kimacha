@@ -300,6 +300,71 @@
     "en": "The Spanish passive is ser plus the participle. Ser carries the tense, and the participle agrees with the subject, like an adjective. The doer of the action comes after por. If you look at the result rather than the action, you need estar: the shop is closed. The passive is rarer in Spanish than in English: in speech people prefer the se construction or a general third person plural. Finally, an indirect object can never be the subject of a passive, so a sentence like they gave me a book stays active.",
     "es": "La pasiva en español es ser más el participio. Ser lleva el tiempo, y el participio concuerda con el sujeto, como un adjetivo. Quien hace la acción va después de por. Si miras el resultado y no la acción, hace falta estar: la tienda está cerrada. La pasiva es menos frecuente en español que en inglés: al hablar se prefiere la construcción con se o la tercera persona del plural general. Por último, el complemento indirecto nunca puede ser el sujeto de una pasiva, y por eso una frase como me dieron un libro se queda activa."
   },
+  "glossary": [
+    {
+      "word": "cubano",
+      "gloss": {
+        "en": "Cuban",
+        "es": "de Cuba"
+      }
+    },
+    {
+      "word": "aún",
+      "gloss": {
+        "en": "still, yet",
+        "es": "todavía"
+      }
+    },
+    {
+      "word": "detective",
+      "gloss": {
+        "en": "detective",
+        "es": "persona que investiga un crimen"
+      }
+    },
+    {
+      "word": "destruyó",
+      "gloss": {
+        "en": "destroyed",
+        "es": "él o ella, pasado de destruir"
+      }
+    },
+    {
+      "word": "monjes",
+      "gloss": {
+        "en": "monks",
+        "es": "hombres religiosos que viven en un convento"
+      }
+    },
+    {
+      "word": "ópera",
+      "gloss": {
+        "en": "opera",
+        "es": "obra de teatro cantada"
+      }
+    },
+    {
+      "word": "piscinas",
+      "gloss": {
+        "en": "swimming pools",
+        "es": "lugares con agua para nadar"
+      }
+    },
+    {
+      "word": "presidenta",
+      "gloss": {
+        "en": "president (woman)",
+        "es": "mujer que dirige un país"
+      }
+    },
+    {
+      "word": "tradujo",
+      "gloss": {
+        "en": "translated",
+        "es": "él o ella, pasado de traducir"
+      }
+    }
+  ],
   "items": [
     {
       "id": "pas-ch-01",
@@ -1155,6 +1220,895 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "pas-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "activa",
+        "to": "pasiva"
+      },
+      "prompt": {
+        "en": "A German architect designed the museum.",
+        "es": "Un arquitecto alemán diseñó el museo."
+      },
+      "answer": "El museo fue diseñado por un arquitecto alemán.",
+      "wordIds": [
+        "2410",
+        "11"
+      ],
+      "why": {
+        "en": "Ser takes the tense of the active verb: diseñó → fue diseñado.",
+        "es": "Ser lleva el tiempo del verbo activo: diseñó → fue diseñado."
+      }
+    },
+    {
+      "id": "pas-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "activa",
+        "to": "pasiva"
+      },
+      "prompt": {
+        "en": "The firefighters rescued the girl.",
+        "es": "Los bomberos rescataron a la niña."
+      },
+      "answer": "La niña fue rescatada por los bomberos.",
+      "wordIds": [
+        "1137",
+        "1842",
+        "11"
+      ],
+      "why": {
+        "en": "The participle agrees with the subject: la niña → rescatada.",
+        "es": "El participio concuerda con el sujeto: la niña → rescatada."
+      }
+    },
+    {
+      "id": "pas-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "activa",
+        "to": "pasiva"
+      },
+      "prompt": {
+        "en": "The mayor will open the swimming pools.",
+        "es": "El alcalde inaugurará las piscinas."
+      },
+      "answer": "Las piscinas serán inauguradas por el alcalde.",
+      "wordIds": [
+        "3162",
+        "11"
+      ],
+      "why": {
+        "en": "Ser takes the tense of the active verb: inaugurará → serán inauguradas.",
+        "es": "Ser lleva el tiempo del verbo activo: inaugurará → serán inauguradas."
+      }
+    },
+    {
+      "id": "pas-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "activa",
+        "to": "pasiva"
+      },
+      "prompt": {
+        "en": "The police have arrested two men.",
+        "es": "La policía ha detenido a dos hombres."
+      },
+      "answer": "Dos hombres han sido detenidos por la policía.",
+      "wordIds": [
+        "105",
+        "1639",
+        "106",
+        "43"
+      ],
+      "why": {
+        "en": "Ser takes the tense of the active verb: ha detenido → han sido detenidos.",
+        "es": "Ser lleva el tiempo del verbo activo: ha detenido → han sido detenidos."
+      }
+    },
+    {
+      "id": "pas-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "activa",
+        "to": "pasiva"
+      },
+      "prompt": {
+        "en": "My great-grandfather founded this company.",
+        "es": "Mi bisabuelo fundó esta empresa."
+      },
+      "answer": "Esta empresa fue fundada por mi bisabuelo.",
+      "wordIds": [
+        "3783",
+        "2",
+        "11"
+      ],
+      "why": {
+        "en": "The participle agrees with the subject: esta empresa → fundada.",
+        "es": "El participio concuerda con el sujeto: esta empresa → fundada."
+      }
+    },
+    {
+      "id": "pas-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "pasiva",
+        "to": "activa"
+      },
+      "prompt": {
+        "en": "The novel was translated by my teacher.",
+        "es": "La novela fue traducida por mi profesora."
+      },
+      "answer": "Mi profesora tradujo la novela.",
+      "wordIds": [
+        "11",
+        "2994"
+      ],
+      "why": {
+        "en": "The doer of the action goes with por: por mi profesora → mi profesora tradujo.",
+        "es": "Quien hace la acción va con por: por mi profesora → mi profesora tradujo."
+      }
+    },
+    {
+      "id": "pas-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "pasiva",
+        "to": "activa"
+      },
+      "prompt": {
+        "en": "The thief was seen by several neighbours.",
+        "es": "El ladrón fue visto por varios vecinos."
+      },
+      "answer": "Varios vecinos vieron al ladrón.",
+      "wordIds": [
+        "11",
+        "78",
+        "1181",
+        "385"
+      ],
+      "why": {
+        "en": "The doer of the action goes with por: por varios vecinos → varios vecinos vieron.",
+        "es": "Quien hace la acción va con por: por varios vecinos → varios vecinos vieron."
+      }
+    },
+    {
+      "id": "pas-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "pasiva",
+        "to": "activa"
+      },
+      "prompt": {
+        "en": "The letters are opened by the secretary.",
+        "es": "Las cartas son abiertas por el secretario."
+      },
+      "answer": "El secretario abre las cartas.",
+      "wordIds": [
+        "274",
+        "11",
+        "147"
+      ],
+      "why": {
+        "en": "Ser takes the tense of the active verb: son abiertas → abre.",
+        "es": "Ser lleva el tiempo del verbo activo: son abiertas → abre."
+      }
+    },
+    {
+      "id": "pas-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "pasiva",
+        "to": "activa"
+      },
+      "prompt": {
+        "en": "The bridge was destroyed by the storm.",
+        "es": "El puente fue destruido por la tormenta."
+      },
+      "answer": "La tormenta destruyó el puente.",
+      "wordIds": [
+        "11",
+        "1202"
+      ],
+      "why": {
+        "en": "Ser takes the tense of the active verb: fue destruido → destruyó.",
+        "es": "Ser lleva el tiempo del verbo activo: fue destruido → destruyó."
+      }
+    },
+    {
+      "id": "pas-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "pasiva",
+        "to": "activa"
+      },
+      "prompt": {
+        "en": "The law will be voted on by parliament.",
+        "es": "La ley será votada por el parlamento."
+      },
+      "answer": "El parlamento votará la ley.",
+      "wordIds": [
+        "11",
+        "1656"
+      ],
+      "why": {
+        "en": "Ser takes the tense of the active verb: será votada → votará.",
+        "es": "Ser lleva el tiempo del verbo activo: será votada → votará."
+      }
+    },
+    {
+      "id": "pas-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La catedral ___ construida hace siglos ___ monjes. (ser)",
+      "answers": [
+        "fue",
+        "por"
+      ],
+      "tr": {
+        "en": "The cathedral was built centuries ago by monks.",
+        "es": "La catedral fue construida hace siglos por monjes. (ser)"
+      },
+      "why": {
+        "en": "The doer of the action goes with por: construida por monjes.",
+        "es": "Quien hace la acción va con por: construida por monjes."
+      }
+    },
+    {
+      "id": "pas-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los cuadros ___ ___ anoche. (ser; robar)",
+      "answers": [
+        "fueron",
+        "robados"
+      ],
+      "tr": {
+        "en": "The paintings were stolen last night.",
+        "es": "Los cuadros fueron robados anoche. (ser; robar)"
+      },
+      "why": {
+        "en": "The participle agrees with the subject: los cuadros → robados.",
+        "es": "El participio concuerda con el sujeto: los cuadros → robados."
+      }
+    },
+    {
+      "id": "pas-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La tienda ___ cerrada: ___ cerrada ayer por la policía. (estar; ser)",
+      "answers": [
+        "está",
+        "fue"
+      ],
+      "tr": {
+        "en": "The shop is closed: it was closed yesterday by the police.",
+        "es": "La tienda está cerrada: fue cerrada ayer por la policía. (estar; ser)"
+      },
+      "why": {
+        "en": "Ser + participle is the action; estar + participle is the result: está cerrada, fue cerrada.",
+        "es": "Ser + participio es la acción; estar + participio es el resultado: está cerrada, fue cerrada."
+      }
+    },
+    {
+      "id": "pas-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El próximo año las obras ___ ___. (ser; terminar)",
+      "answers": [
+        "serán",
+        "terminadas"
+      ],
+      "tr": {
+        "en": "Next year the works will be finished.",
+        "es": "El próximo año las obras serán terminadas. (ser; terminar)"
+      },
+      "why": {
+        "en": "The participle agrees with the subject: las obras → terminadas.",
+        "es": "El participio concuerda con el sujeto: las obras → terminadas."
+      }
+    },
+    {
+      "id": "pas-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El actor ___ ___ elegido por el público. (haber; ser)",
+      "answers": [
+        "ha",
+        "sido"
+      ],
+      "tr": {
+        "en": "The actor has been chosen by the public.",
+        "es": "El actor ha sido elegido por el público. (haber; ser)"
+      },
+      "why": {
+        "en": "Ser takes the tense of the active verb: ha sido elegido.",
+        "es": "Ser lleva el tiempo del verbo activo: ha sido elegido."
+      }
+    },
+    {
+      "id": "pas-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En esa época las mujeres no ___ ___ en la universidad. (ser; aceptar)",
+      "answers": [
+        "eran",
+        "aceptadas"
+      ],
+      "accept": [
+        [
+          "fueron"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "At that time women were not accepted at university.",
+        "es": "En esa época las mujeres no eran aceptadas en la universidad. (ser; aceptar)"
+      },
+      "why": {
+        "en": "Ser takes the tense of the active verb: a habit in the past → eran aceptadas.",
+        "es": "Ser lleva el tiempo del verbo activo: costumbre en el pasado → eran aceptadas."
+      }
+    },
+    {
+      "id": "pas-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La actriz debe ___ ___ por otra. (ser; sustituir)",
+      "answers": [
+        "ser",
+        "sustituida"
+      ],
+      "tr": {
+        "en": "The actress must be replaced by another one.",
+        "es": "La actriz debe ser sustituida por otra. (ser; sustituir)"
+      },
+      "why": {
+        "en": "The participle agrees with the subject: la actriz → sustituida.",
+        "es": "El participio concuerda con el sujeto: la actriz → sustituida."
+      }
+    },
+    {
+      "id": "pas-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los heridos ___ ___ al hospital en ambulancia. (ser; llevar)",
+      "answers": [
+        "fueron",
+        "llevados"
+      ],
+      "tr": {
+        "en": "The injured were taken to hospital by ambulance.",
+        "es": "Los heridos fueron llevados al hospital en ambulancia. (ser; llevar)"
+      },
+      "why": {
+        "en": "The participle agrees with the subject: los heridos → llevados.",
+        "es": "El participio concuerda con el sujeto: los heridos → llevados."
+      }
+    },
+    {
+      "id": "pas-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Esta canción ___ ___ por un músico cubano. (ser; escribir)",
+      "answers": [
+        "fue",
+        "escrita"
+      ],
+      "tr": {
+        "en": "This song was written by a Cuban musician.",
+        "es": "Esta canción fue escrita por un músico cubano. (ser; escribir)"
+      },
+      "why": {
+        "en": "The participle is irregular and agrees with the subject: escribir → escrita.",
+        "es": "El participio es irregular y concuerda con el sujeto: escribir → escrita."
+      }
+    },
+    {
+      "id": "pas-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las pruebas aún no han ___ ___ por el juez. (ser; ver)",
+      "answers": [
+        "sido",
+        "vistas"
+      ],
+      "tr": {
+        "en": "The evidence has not yet been seen by the judge.",
+        "es": "Las pruebas aún no han sido vistas por el juez. (ser; ver)"
+      },
+      "why": {
+        "en": "The participle is irregular and agrees with the subject: ver → vistas.",
+        "es": "El participio es irregular y concuerda con el sujeto: ver → vistas."
+      }
+    },
+    {
+      "id": "pas-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "La reina fue recibido por el presidente.",
+      "wrongIndex": 3,
+      "answer": "recibida",
+      "explain": {
+        "en": "The participle agrees with the subject: la reina → recibida.",
+        "es": "El participio concuerda con el sujeto: la reina → recibida."
+      },
+      "tr": {
+        "en": "The queen was received by the president.",
+        "es": "La reina fue recibida por el presidente."
+      }
+    },
+    {
+      "id": "pas-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "El libro fue escrito de dos hermanos.",
+      "wrongIndex": 4,
+      "answer": "por",
+      "explain": {
+        "en": "The doer of the action goes with por: por dos hermanos.",
+        "es": "Quien hace la acción va con por: por dos hermanos."
+      },
+      "tr": {
+        "en": "The book was written by two brothers.",
+        "es": "El libro fue escrito por dos hermanos."
+      }
+    },
+    {
+      "id": "pas-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los resultados fue publicados ayer.",
+      "wrongIndex": 2,
+      "answer": "fueron",
+      "explain": {
+        "en": "The participle agrees with the subject: los resultados fueron.",
+        "es": "El participio concuerda con el sujeto: los resultados fueron."
+      },
+      "tr": {
+        "en": "The results were published yesterday.",
+        "es": "Los resultados fueron publicados ayer."
+      }
+    },
+    {
+      "id": "pas-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "El perro estuvo encontrado por un niño.",
+      "wrongIndex": 2,
+      "answer": "fue",
+      "explain": {
+        "en": "Ser + participle is the action; estar + participle is the result: fue encontrado, it is the action.",
+        "es": "Ser + participio es la acción; estar + participio es el resultado: fue encontrado, es la acción."
+      },
+      "tr": {
+        "en": "The dog was found by a boy.",
+        "es": "El perro fue encontrado por un niño."
+      }
+    },
+    {
+      "id": "pas-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las puertas fueron abridas por el guardia.",
+      "wrongIndex": 3,
+      "answer": "abiertas",
+      "explain": {
+        "en": "The participle is irregular and agrees with the subject: abrir → abiertas.",
+        "es": "El participio es irregular y concuerda con el sujeto: abrir → abiertas."
+      },
+      "tr": {
+        "en": "The doors were opened by the guard.",
+        "es": "Las puertas fueron abiertas por el guardia."
+      }
+    },
+    {
+      "id": "pas-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "El acuerdo será firmada mañana.",
+      "wrongIndex": 3,
+      "answer": "firmado",
+      "explain": {
+        "en": "The participle agrees with the subject: el acuerdo → firmado.",
+        "es": "El participio concuerda con el sujeto: el acuerdo → firmado."
+      },
+      "tr": {
+        "en": "The agreement will be signed tomorrow.",
+        "es": "El acuerdo será firmado mañana."
+      }
+    },
+    {
+      "id": "pas-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "La casa ha estado vendida por mis tíos.",
+      "wrongIndex": 3,
+      "answer": "sido",
+      "explain": {
+        "en": "Ser + participle is the action; estar + participle is the result: ha sido vendida, it is the action.",
+        "es": "Ser + participio es la acción; estar + participio es el resultado: ha sido vendida, es la acción."
+      },
+      "tr": {
+        "en": "The house has been sold by my aunt and uncle.",
+        "es": "La casa ha sido vendida por mis tíos."
+      }
+    },
+    {
+      "id": "pas-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "La ventana fue rompida por el viento.",
+      "wrongIndex": 3,
+      "answer": "rota",
+      "explain": {
+        "en": "The participle is irregular and agrees with the subject: romper → rota.",
+        "es": "El participio es irregular y concuerda con el sujeto: romper → rota."
+      },
+      "tr": {
+        "en": "The window was broken by the wind.",
+        "es": "La ventana fue rota por el viento."
+      }
+    },
+    {
+      "id": "pas-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los alumnos fueron invitado por el director.",
+      "wrongIndex": 3,
+      "answer": "invitados",
+      "explain": {
+        "en": "The participle agrees with the subject: los alumnos → invitados.",
+        "es": "El participio concuerda con el sujeto: los alumnos → invitados."
+      },
+      "tr": {
+        "en": "The students were invited by the head teacher.",
+        "es": "Los alumnos fueron invitados por el director."
+      }
+    },
+    {
+      "id": "pas-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "La isla fue descubierta para los europeos en 1492.",
+      "wrongIndex": 4,
+      "answer": "por",
+      "explain": {
+        "en": "The doer of the action goes with por: descubierta por los europeos.",
+        "es": "Quien hace la acción va con por: descubierta por los europeos."
+      },
+      "tr": {
+        "en": "The island was discovered by the Europeans in 1492.",
+        "es": "La isla fue descubierta por los europeos en 1492."
+      }
+    },
+    {
+      "id": "pas-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "elegir",
+        "herir",
+        "componer"
+      ],
+      "es": "La presidenta fue ___ por el pueblo.",
+      "word": "elegir",
+      "answer": "elegida",
+      "tr": {
+        "en": "The president was elected by the people.",
+        "es": "La presidenta fue elegida por el pueblo."
+      },
+      "why": {
+        "en": "The participle agrees with the subject: la presidenta → elegida.",
+        "es": "El participio concuerda con el sujeto: la presidenta → elegida."
+      }
+    },
+    {
+      "id": "pas-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "elegir",
+        "herir",
+        "componer"
+      ],
+      "es": "Tres soldados fueron ___ en la batalla.",
+      "word": "herir",
+      "answer": "heridos",
+      "tr": {
+        "en": "Three soldiers were wounded in the battle.",
+        "es": "Tres soldados fueron heridos en la batalla."
+      },
+      "why": {
+        "en": "The participle agrees with the subject: tres soldados → heridos.",
+        "es": "El participio concuerda con el sujeto: tres soldados → heridos."
+      }
+    },
+    {
+      "id": "pas-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "elegir",
+        "herir",
+        "componer"
+      ],
+      "es": "Esta ópera fue ___ por un músico joven.",
+      "word": "componer",
+      "answer": "compuesta",
+      "tr": {
+        "en": "This opera was composed by a young musician.",
+        "es": "Esta ópera fue compuesta por un músico joven."
+      },
+      "why": {
+        "en": "The participle is irregular and agrees with the subject: componer → compuesta.",
+        "es": "El participio es irregular y concuerda con el sujeto: componer → compuesta."
+      }
+    },
+    {
+      "id": "pas-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "haber"
+      ],
+      "es": "Mi abuela ___ operada ayer por la mañana.",
+      "word": "ser",
+      "answer": "fue",
+      "tr": {
+        "en": "My grandmother was operated on yesterday morning.",
+        "es": "Mi abuela fue operada ayer por la mañana."
+      },
+      "why": {
+        "en": "Ser + participle is the action; estar + participle is the result: fue operada, it is the action.",
+        "es": "Ser + participio es la acción; estar + participio es el resultado: fue operada, es la acción."
+      }
+    },
+    {
+      "id": "pas-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "haber"
+      ],
+      "es": "Ayer la calle ya ___ cortada cuando llegamos.",
+      "word": "estar",
+      "answer": "estaba",
+      "tr": {
+        "en": "Yesterday the street was already closed off when we arrived.",
+        "es": "Ayer la calle ya estaba cortada cuando llegamos."
+      },
+      "why": {
+        "en": "Ser + participle is the action; estar + participle is the result: estaba cortada, it is the result.",
+        "es": "Ser + participio es la acción; estar + participio es el resultado: estaba cortada, es el resultado."
+      }
+    },
+    {
+      "id": "pas-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "estar",
+        "haber"
+      ],
+      "es": "Los premios ya ___ sido entregados.",
+      "word": "haber",
+      "answer": "han",
+      "accept": [
+        "habían"
+      ],
+      "tr": {
+        "en": "The prizes have already been awarded.",
+        "es": "Los premios ya han sido entregados."
+      },
+      "why": {
+        "en": "Ser takes the tense of the active verb: han sido entregados.",
+        "es": "Ser lleva el tiempo del verbo activo: han sido entregados."
+      }
+    },
+    {
+      "id": "pas-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pintar",
+        "cubrir",
+        "juzgar"
+      ],
+      "es": "El retrato fue ___ por una artista joven.",
+      "word": "pintar",
+      "answer": "pintado",
+      "tr": {
+        "en": "The portrait was painted by a young artist.",
+        "es": "El retrato fue pintado por una artista joven."
+      },
+      "why": {
+        "en": "The participle agrees with the subject: el retrato → pintado.",
+        "es": "El participio concuerda con el sujeto: el retrato → pintado."
+      }
+    },
+    {
+      "id": "pas-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pintar",
+        "cubrir",
+        "juzgar"
+      ],
+      "es": "Las montañas fueron ___ por la nieve.",
+      "word": "cubrir",
+      "answer": "cubiertas",
+      "tr": {
+        "en": "The mountains were covered by the snow.",
+        "es": "Las montañas fueron cubiertas por la nieve."
+      },
+      "why": {
+        "en": "The participle is irregular and agrees with the subject: cubrir → cubiertas.",
+        "es": "El participio es irregular y concuerda con el sujeto: cubrir → cubiertas."
+      }
+    },
+    {
+      "id": "pas-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "pintar",
+        "cubrir",
+        "juzgar"
+      ],
+      "es": "El acusado será ___ en marzo.",
+      "word": "juzgar",
+      "answer": "juzgado",
+      "tr": {
+        "en": "The accused will be tried in March.",
+        "es": "El acusado será juzgado en marzo."
+      },
+      "why": {
+        "en": "The participle agrees with the subject: el acusado → juzgado.",
+        "es": "El participio concuerda con el sujeto: el acusado → juzgado."
+      }
+    },
+    {
+      "id": "pas-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "traducir",
+        "resolver",
+        "atacar"
+      ],
+      "es": "El caso fue ___ por una detective.",
+      "word": "resolver",
+      "answer": "resuelto",
+      "tr": {
+        "en": "The case was solved by a detective.",
+        "es": "El caso fue resuelto por una detective."
+      },
+      "why": {
+        "en": "The participle is irregular and agrees with the subject: resolver → resuelto.",
+        "es": "El participio es irregular y concuerda con el sujeto: resolver → resuelto."
+      }
+    },
+    {
+      "id": "pas-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The fire was put out by the neighbours.",
+        "es": "El incendio fue apagado por los vecinos."
+      },
+      "es": "El incendio fue apagado por los vecinos."
+    },
+    {
+      "id": "pas-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The tickets were sold in an hour.",
+        "es": "Las entradas fueron vendidas en una hora."
+      },
+      "es": "Las entradas fueron vendidas en una hora.",
+      "accept": [
+        "En una hora fueron vendidas las entradas"
+      ]
+    },
+    {
+      "id": "pas-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He was sentenced to ten years in prison.",
+        "es": "Fue condenado a diez años de cárcel."
+      },
+      "es": "Fue condenado a diez años de cárcel."
+    },
+    {
+      "id": "pas-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The news has been confirmed by the government.",
+        "es": "La noticia ha sido confirmada por el gobierno."
+      },
+      "es": "La noticia ha sido confirmada por el gobierno."
+    },
+    {
+      "id": "pas-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My neighbour was bitten by a dog.",
+        "es": "Mi vecina fue mordida por un perro."
+      },
+      "es": "Mi vecina fue mordida por un perro."
+    },
+    {
+      "id": "pas-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Who was this picture painted by?",
+        "es": "¿Por quién fue pintado este cuadro?"
+      },
+      "es": "¿Por quién fue pintado este cuadro?",
+      "accept": [
+        "¿Por quién este cuadro fue pintado?",
+        "¿Este cuadro por quién fue pintado?"
+      ]
+    },
+    {
+      "id": "pas-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The match will be broadcast live.",
+        "es": "El partido será transmitido en directo."
+      },
+      "es": "El partido será transmitido en directo."
+    },
+    {
+      "id": "pas-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "All the passengers were saved.",
+        "es": "Todos los pasajeros fueron salvados."
+      },
+      "es": "Todos los pasajeros fueron salvados.",
+      "accept": [
+        "Fueron salvados todos los pasajeros"
+      ]
+    },
+    {
+      "id": "pas-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The road was blocked by the snow.",
+        "es": "La carretera fue cortada por la nieve."
+      },
+      "es": "La carretera fue cortada por la nieve."
+    },
+    {
+      "id": "pas-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "His books have been translated into twenty languages.",
+        "es": "Sus libros han sido traducidos a veinte idiomas."
+      },
+      "es": "Sus libros han sido traducidos a veinte idiomas.",
+      "accept": [
+        "A veinte idiomas han sido traducidos sus libros"
+      ]
     }
   ]
 }

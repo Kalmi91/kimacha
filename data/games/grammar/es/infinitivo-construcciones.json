@@ -340,6 +340,13 @@
         "en": "they fined",
         "es": "pusieron una multa"
       }
+    },
+    {
+      "word": "oímos",
+      "gloss": {
+        "en": "we hear, we heard",
+        "es": "nosotros, del verbo oír"
+      }
     }
   ],
   "items": [
@@ -1264,6 +1271,955 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "ic-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "When he got home, he switched on the light. (al)",
+        "es": "Cuando llegó a casa, encendió la luz."
+      },
+      "answer": "Al llegar a casa, encendió la luz.",
+      "accept": [
+        "Encendió la luz al llegar a casa."
+      ],
+      "wordIds": [
+        "166",
+        "149",
+        "1194",
+        "682"
+      ],
+      "why": {
+        "en": "Al + infinitive means \"when, on doing\": cuando llegó → al llegar.",
+        "es": "Al + infinitivo quiere decir \"cuando\": cuando llegó → al llegar."
+      }
+    },
+    {
+      "id": "ic-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "When she saw the spider, the girl screamed. (al)",
+        "es": "Cuando vio la araña, la niña gritó."
+      },
+      "answer": "Al ver la araña, la niña gritó.",
+      "accept": [
+        "La niña gritó al ver la araña."
+      ],
+      "wordIds": [
+        "166",
+        "78",
+        "1027"
+      ],
+      "why": {
+        "en": "Al + infinitive means \"when, on doing\": cuando vio → al ver.",
+        "es": "Al + infinitivo quiere decir \"cuando\": cuando vio → al ver."
+      }
+    },
+    {
+      "id": "ic-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "He was fined because he was driving without lights. (por)",
+        "es": "Lo multaron porque conducía sin luces."
+      },
+      "answer": "Lo multaron por conducir sin luces.",
+      "wordIds": [
+        "72",
+        "680",
+        "96",
+        "272"
+      ],
+      "why": {
+        "en": "Por + infinitive gives the cause: porque conducía → por conducir.",
+        "es": "Por + infinitivo da la causa: porque conducía → por conducir."
+      }
+    },
+    {
+      "id": "ic-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I missed the train because I talked so much. (por)",
+        "es": "Perdí el tren porque hablé tanto."
+      },
+      "answer": "Perdí el tren por hablar tanto.",
+      "accept": [
+        "Yo perdí el tren por hablar tanto."
+      ],
+      "wordIds": [
+        "233",
+        "72",
+        "47",
+        "700"
+      ],
+      "why": {
+        "en": "Por + infinitive gives the cause: porque hablé → por hablar.",
+        "es": "Por + infinitivo da la causa: porque hablé → por hablar."
+      }
+    },
+    {
+      "id": "ic-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "If you study like that, you won't pass. (de)",
+        "es": "Si estudias así, no aprobarás."
+      },
+      "answer": "De estudiar así, no aprobarás.",
+      "accept": [
+        "No aprobarás de estudiar así."
+      ],
+      "wordIds": [
+        "451",
+        "212",
+        "598",
+        "781"
+      ],
+      "why": {
+        "en": "Con + infinitive says that this is enough or is the means; de + infinitive is a condition: si estudias → de estudiar.",
+        "es": "Con + infinitivo dice que eso basta o es el medio; de + infinitivo es una condición: si estudias → de estudiar."
+      }
+    },
+    {
+      "id": "ic-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I saw that Ana was coming out of the cinema. (ver a… + infinitive)",
+        "es": "Vi que Ana salía del cine."
+      },
+      "answer": "Vi a Ana salir del cine.",
+      "accept": [
+        "Vi salir a Ana del cine.",
+        "Vi salir del cine a Ana."
+      ],
+      "wordIds": [
+        "78",
+        "199",
+        "877"
+      ],
+      "why": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: vi a Ana salir.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: vi a Ana salir."
+      }
+    },
+    {
+      "id": "ic-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "My grandfather had dinner and then went to bed. (después de + infinitive)",
+        "es": "Mi abuelo cenó y luego se acostó."
+      },
+      "answer": "Mi abuelo se acostó después de cenar.",
+      "accept": [
+        "Después de cenar, mi abuelo se acostó.",
+        "Después de cenar mi abuelo se acostó."
+      ],
+      "wordIds": [
+        "2533",
+        "877",
+        "169",
+        "1017",
+        "170"
+      ],
+      "why": {
+        "en": "After a preposition the verb is always an infinitive: después de cenar.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: después de cenar."
+      }
+    },
+    {
+      "id": "ic-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "I believe that I am right. (creer + infinitive)",
+        "es": "Creo que tengo razón."
+      },
+      "answer": "Creo tener razón.",
+      "accept": [
+        "Yo creo tener razón."
+      ],
+      "wordIds": [
+        "215",
+        "16"
+      ],
+      "why": {
+        "en": "If both actions belong to the same person, use the infinitive: creo que tengo → creo tener.",
+        "es": "Si las dos acciones son de la misma persona, va infinitivo: creo que tengo → creo tener."
+      }
+    },
+    {
+      "id": "ic-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "infinitivo",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "On leaving the metro, I got lost. (cuando)",
+        "es": "Al salir del metro, me perdí."
+      },
+      "answer": "Cuando salí del metro, me perdí.",
+      "accept": [
+        "Me perdí cuando salí del metro.",
+        "Cuando salía del metro, me perdí."
+      ],
+      "wordIds": [
+        "199",
+        "233",
+        "166"
+      ],
+      "why": {
+        "en": "Al + infinitive means \"when, on doing\": al salir → cuando salí.",
+        "es": "Al + infinitivo quiere decir \"cuando\": al salir → cuando salí."
+      }
+    },
+    {
+      "id": "ic-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "infinitivo",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "They punished him for lying. (porque)",
+        "es": "Lo castigaron por mentir."
+      },
+      "answer": "Lo castigaron porque mintió.",
+      "accept": [
+        "Lo castigaron porque había mentido.",
+        "Lo castigaron porque mentía."
+      ],
+      "wordIds": [
+        "1797",
+        "1220",
+        "72"
+      ],
+      "why": {
+        "en": "Por + infinitive gives the cause: por mentir → porque mintió.",
+        "es": "Por + infinitivo da la causa: por mentir → porque mintió."
+      }
+    },
+    {
+      "id": "ic-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ ___ la puerta, vi un gato negro. (abrir)",
+      "answers": [
+        "Al",
+        "abrir"
+      ],
+      "tr": {
+        "en": "On opening the door, I saw a black cat.",
+        "es": "Al abrir la puerta, vi un gato negro. (abrir)"
+      },
+      "why": {
+        "en": "Al + infinitive means \"when, on doing\": al abrir.",
+        "es": "Al + infinitivo quiere decir \"cuando\": al abrir."
+      }
+    },
+    {
+      "id": "ic-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero ___ al cine y quiero que tú ___ conmigo. (ir; venir)",
+      "answers": [
+        "ir",
+        "vengas"
+      ],
+      "tr": {
+        "en": "I want to go to the cinema and I want you to come with me.",
+        "es": "Quiero ir al cine y quiero que tú vengas conmigo. (ir; venir)"
+      },
+      "why": {
+        "en": "If each action belongs to a different person, use que + subjunctive: quiero ir.",
+        "es": "Si cada acción es de una persona distinta, va que + subjuntivo: quiero ir."
+      }
+    },
+    {
+      "id": "ic-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Oí a los vecinos ___ y luego los vi ___ corriendo. (discutir; salir)",
+      "answers": [
+        "discutir",
+        "salir"
+      ],
+      "accept": [
+        [
+          "discutiendo"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "I heard the neighbours arguing and then I saw them run out.",
+        "es": "Oí a los vecinos discutir y luego los vi salir corriendo. (discutir; salir)"
+      },
+      "why": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: oí discutir, los vi salir.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: oí discutir, los vi salir."
+      }
+    },
+    {
+      "id": "ic-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Se fue ___ ___ adiós. (decir)",
+      "answers": [
+        "sin",
+        "decir"
+      ],
+      "tr": {
+        "en": "He left without saying goodbye.",
+        "es": "Se fue sin decir adiós. (decir)"
+      },
+      "why": {
+        "en": "After a preposition the verb is always an infinitive: sin decir.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: sin decir."
+      }
+    },
+    {
+      "id": "ic-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi padre no me dejó ___, pero me dejó que ___ a un amigo. (salir; invitar, yo)",
+      "answers": [
+        "salir",
+        "invitara"
+      ],
+      "accept": [
+        [],
+        [
+          "invitase"
+        ]
+      ],
+      "tr": {
+        "en": "My father didn't let me go out, but he let me invite a friend.",
+        "es": "Mi padre no me dejó salir, pero me dejó que invitara a un amigo. (salir; invitar, yo)"
+      },
+      "why": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: me dejó salir.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: me dejó salir."
+      }
+    },
+    {
+      "id": "ic-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Lávate los dientes antes de ___ y después de ___. (acostarse; comer)",
+      "answers": [
+        "acostarte",
+        "comer"
+      ],
+      "tr": {
+        "en": "Brush your teeth before going to bed and after eating.",
+        "es": "Lávate los dientes antes de acostarte y después de comer. (acostarse; comer)"
+      },
+      "why": {
+        "en": "After a preposition the verb is always an infinitive: antes de acostarte, después de comer.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: antes de acostarte, después de comer."
+      }
+    },
+    {
+      "id": "ic-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ haberlo ___, no habría venido. (saber)",
+      "answers": [
+        "De",
+        "sabido"
+      ],
+      "tr": {
+        "en": "Had I known, I wouldn't have come.",
+        "es": "De haberlo sabido, no habría venido. (saber)"
+      },
+      "why": {
+        "en": "Con + infinitive says that this is enough or is the means; de + infinitive is a condition: de haberlo sabido = si lo hubiera sabido.",
+        "es": "Con + infinitivo dice que eso basta o es el medio; de + infinitivo es una condición: de haberlo sabido = si lo hubiera sabido."
+      }
+    },
+    {
+      "id": "ic-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Con ___ no arreglas nada; es mejor ___. (gritar; hablar)",
+      "answers": [
+        "gritar",
+        "hablar"
+      ],
+      "tr": {
+        "en": "Shouting won't fix anything; it's better to talk.",
+        "es": "Con gritar no arreglas nada; es mejor hablar. (gritar; hablar)"
+      },
+      "why": {
+        "en": "Con + infinitive says that this is enough or is the means; de + infinitive is a condition: con gritar no basta.",
+        "es": "Con + infinitivo dice que eso basta o es el medio; de + infinitivo es una condición: con gritar no basta."
+      }
+    },
+    {
+      "id": "ic-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Lo echaron ___ ___ en la tienda. (robar)",
+      "answers": [
+        "por",
+        "robar"
+      ],
+      "accept": [
+        [],
+        [
+          "haber robado"
+        ]
+      ],
+      "tr": {
+        "en": "They fired him for stealing in the shop.",
+        "es": "Lo echaron por robar en la tienda. (robar)"
+      },
+      "why": {
+        "en": "Por + infinitive gives the cause: por robar.",
+        "es": "Por + infinitivo da la causa: por robar."
+      }
+    },
+    {
+      "id": "ic-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es necesario ___, y es importante que tu hijo también ___. (descansar)",
+      "answers": [
+        "descansar",
+        "descanse"
+      ],
+      "tr": {
+        "en": "It is necessary to rest, and it is important that your son rests too.",
+        "es": "Es necesario descansar, y es importante que tu hijo también descanse. (descansar)"
+      },
+      "why": {
+        "en": "If each action belongs to a different person, use que + subjunctive: es necesario descansar.",
+        "es": "Si cada acción es de una persona distinta, va que + subjuntivo: es necesario descansar."
+      }
+    },
+    {
+      "id": "ic-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Antes de salgo, cierra las ventanas.",
+      "wrongIndex": 2,
+      "answer": "salir",
+      "explain": {
+        "en": "After a preposition the verb is always an infinitive: antes de salir.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: antes de salir."
+      },
+      "tr": {
+        "en": "Before leaving, close the windows.",
+        "es": "Antes de salir, cierra las ventanas."
+      }
+    },
+    {
+      "id": "ic-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi jefa me hizo repitiendo todo el trabajo.",
+      "wrongIndex": 4,
+      "answer": "repetir",
+      "explain": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: me hizo repetir.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: me hizo repetir."
+      },
+      "tr": {
+        "en": "My boss made me repeat all the work.",
+        "es": "Mi jefa me hizo repetir todo el trabajo."
+      }
+    },
+    {
+      "id": "ic-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "En entrar en la sala, el juez se sentó.",
+      "wrongIndex": 0,
+      "answer": "Al",
+      "explain": {
+        "en": "Al + infinitive means \"when, on doing\": al entrar.",
+        "es": "Al + infinitivo quiere decir \"cuando\": al entrar."
+      },
+      "tr": {
+        "en": "On entering the room, the judge sat down.",
+        "es": "Al entrar en la sala, el juez se sentó."
+      }
+    },
+    {
+      "id": "ic-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Quiero que tú hacer la cena hoy.",
+      "wrongIndex": 3,
+      "answer": "hagas",
+      "explain": {
+        "en": "If each action belongs to a different person, use que + subjunctive: quiero que hagas.",
+        "es": "Si cada acción es de una persona distinta, va que + subjuntivo: quiero que hagas."
+      },
+      "tr": {
+        "en": "I want you to make dinner today.",
+        "es": "Quiero que tú hagas la cena hoy."
+      }
+    },
+    {
+      "id": "ic-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se enfermó por comiendo pescado malo.",
+      "wrongIndex": 3,
+      "answer": "comer",
+      "explain": {
+        "en": "Por + infinitive gives the cause: por comer.",
+        "es": "Por + infinitivo da la causa: por comer."
+      },
+      "tr": {
+        "en": "She fell ill from eating bad fish.",
+        "es": "Se enfermó por comer pescado malo."
+      }
+    },
+    {
+      "id": "ic-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Oí a mi hijo llorado en su cama.",
+      "wrongIndex": 4,
+      "answer": "llorar",
+      "accept": [
+        "llorando"
+      ],
+      "explain": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: oí llorar.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: oí llorar."
+      },
+      "tr": {
+        "en": "I heard my son crying in his bed.",
+        "es": "Oí a mi hijo llorar en su cama."
+      }
+    },
+    {
+      "id": "ic-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Espero veo pronto a mis padres.",
+      "wrongIndex": 1,
+      "answer": "ver",
+      "explain": {
+        "en": "If both actions belong to the same person, use the infinitive: espero ver.",
+        "es": "Si las dos acciones son de la misma persona, va infinitivo: espero ver."
+      },
+      "tr": {
+        "en": "I hope to see my parents soon.",
+        "es": "Espero ver pronto a mis padres."
+      }
+    },
+    {
+      "id": "ic-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nadie puede vivir sin bebiendo agua.",
+      "wrongIndex": 4,
+      "answer": "beber",
+      "explain": {
+        "en": "After a preposition the verb is always an infinitive: sin beber.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: sin beber."
+      },
+      "tr": {
+        "en": "Nobody can live without drinking water.",
+        "es": "Nadie puede vivir sin beber agua."
+      }
+    },
+    {
+      "id": "ic-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "A tener dinero, compraría un barco.",
+      "wrongIndex": 0,
+      "answer": "De",
+      "explain": {
+        "en": "Con + infinitive says that this is enough or is the means; de + infinitive is a condition: de tener = si tuviera.",
+        "es": "Con + infinitivo dice que eso basta o es el medio; de + infinitivo es una condición: de tener = si tuviera."
+      },
+      "tr": {
+        "en": "If I had money, I would buy a boat.",
+        "es": "De tener dinero, compraría un barco."
+      }
+    },
+    {
+      "id": "ic-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Después de cenamos, dimos un paseo.",
+      "wrongIndex": 2,
+      "answer": "cenar",
+      "explain": {
+        "en": "After a preposition the verb is always an infinitive: después de cenar.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: después de cenar."
+      },
+      "tr": {
+        "en": "After having dinner, we went for a walk.",
+        "es": "Después de cenar, dimos un paseo."
+      }
+    },
+    {
+      "id": "ic-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "al",
+        "por",
+        "sin"
+      ],
+      "es": "La castigaron ___ copiar en el examen.",
+      "word": "por",
+      "answer": "por",
+      "tr": {
+        "en": "She was punished for copying in the exam.",
+        "es": "La castigaron por copiar en el examen."
+      },
+      "why": {
+        "en": "Por + infinitive gives the cause: por copiar.",
+        "es": "Por + infinitivo da la causa: por copiar."
+      }
+    },
+    {
+      "id": "ic-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "al",
+        "por",
+        "sin"
+      ],
+      "es": "___ volver del trabajo, compré pan.",
+      "word": "al",
+      "answer": "Al",
+      "tr": {
+        "en": "On coming back from work, I bought bread.",
+        "es": "Al volver del trabajo, compré pan."
+      },
+      "why": {
+        "en": "Al + infinitive means \"when, on doing\": al volver.",
+        "es": "Al + infinitivo quiere decir \"cuando\": al volver."
+      }
+    },
+    {
+      "id": "ic-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "al",
+        "por",
+        "sin"
+      ],
+      "es": "Llevo dos noches ___ dormir.",
+      "word": "sin",
+      "answer": "sin",
+      "tr": {
+        "en": "I haven't slept for two nights.",
+        "es": "Llevo dos noches sin dormir."
+      },
+      "why": {
+        "en": "After a preposition the verb is always an infinitive: sin dormir.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: sin dormir."
+      }
+    },
+    {
+      "id": "ic-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "con",
+        "de",
+        "para"
+      ],
+      "es": "___ llamar una vez es suficiente.",
+      "word": "con",
+      "answer": "Con",
+      "tr": {
+        "en": "Calling once is enough.",
+        "es": "Con llamar una vez es suficiente."
+      },
+      "why": {
+        "en": "Con + infinitive says that this is enough or is the means; de + infinitive is a condition: con llamar basta.",
+        "es": "Con + infinitivo dice que eso basta o es el medio; de + infinitivo es una condición: con llamar basta."
+      }
+    },
+    {
+      "id": "ic-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "con",
+        "de",
+        "para"
+      ],
+      "es": "___ seguir así, perderemos la casa.",
+      "word": "de",
+      "answer": "De",
+      "tr": {
+        "en": "If things go on like this, we'll lose the house.",
+        "es": "De seguir así, perderemos la casa."
+      },
+      "why": {
+        "en": "Con + infinitive says that this is enough or is the means; de + infinitive is a condition: de seguir así = si seguimos así.",
+        "es": "Con + infinitivo dice que eso basta o es el medio; de + infinitivo es una condición: de seguir así = si seguimos así."
+      }
+    },
+    {
+      "id": "ic-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "con",
+        "de",
+        "para"
+      ],
+      "es": "Es demasiado joven ___ conducir.",
+      "word": "para",
+      "answer": "para",
+      "tr": {
+        "en": "She is too young to drive.",
+        "es": "Es demasiado joven para conducir."
+      },
+      "why": {
+        "en": "After a preposition the verb is always an infinitive: para conducir.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: para conducir."
+      }
+    },
+    {
+      "id": "ic-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cantar",
+        "pagar",
+        "esperar"
+      ],
+      "es": "Me encanta oírte ___ en la ducha.",
+      "word": "cantar",
+      "answer": "cantar",
+      "accept": [
+        "cantando"
+      ],
+      "tr": {
+        "en": "I love hearing you sing in the shower.",
+        "es": "Me encanta oírte cantar en la ducha."
+      },
+      "why": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: oírte cantar.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: oírte cantar."
+      }
+    },
+    {
+      "id": "ic-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cantar",
+        "pagar",
+        "esperar"
+      ],
+      "es": "Se fueron del bar sin ___ la cuenta.",
+      "word": "pagar",
+      "answer": "pagar",
+      "tr": {
+        "en": "They left the bar without paying the bill.",
+        "es": "Se fueron del bar sin pagar la cuenta."
+      },
+      "why": {
+        "en": "After a preposition the verb is always an infinitive: sin pagar.",
+        "es": "Después de una preposición el verbo va siempre en infinitivo: sin pagar."
+      }
+    },
+    {
+      "id": "ic-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cantar",
+        "pagar",
+        "esperar"
+      ],
+      "es": "El médico nos hizo ___ toda la mañana.",
+      "word": "esperar",
+      "answer": "esperar",
+      "tr": {
+        "en": "The doctor made us wait all morning.",
+        "es": "El médico nos hizo esperar toda la mañana."
+      },
+      "why": {
+        "en": "With ver, oír, dejar and hacer the second action is an infinitive without a preposition: nos hizo esperar.",
+        "es": "Con ver, oír, dejar y hacer la segunda acción va en infinitivo, sin preposición: nos hizo esperar."
+      }
+    },
+    {
+      "id": "ic-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "conocer",
+        "ayudar"
+      ],
+      "es": "¡Hola, Ana! Me alegro de ___ por fin.",
+      "word": "conocer",
+      "answer": "conocerte",
+      "accept": [
+        "conocerla"
+      ],
+      "tr": {
+        "en": "Hi, Ana! I'm glad to meet you at last.",
+        "es": "¡Hola, Ana! Me alegro de conocerte por fin."
+      },
+      "why": {
+        "en": "If both actions belong to the same person, use the infinitive: me alegro de conocerte.",
+        "es": "Si las dos acciones son de la misma persona, va infinitivo: me alegro de conocerte."
+      }
+    },
+    {
+      "id": "ic-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "On hearing its name, the dog ran.",
+        "es": "Al oír su nombre, el perro corrió."
+      },
+      "es": "Al oír su nombre, el perro corrió.",
+      "accept": [
+        "El perro corrió al oír su nombre"
+      ]
+    },
+    {
+      "id": "ic-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Smoking is bad for your health.",
+        "es": "Fumar es malo para la salud."
+      },
+      "es": "Fumar es malo para la salud.",
+      "accept": [
+        "Es malo para la salud fumar"
+      ]
+    },
+    {
+      "id": "ic-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Let me help you with the suitcases.",
+        "es": "Déjame ayudarte con las maletas."
+      },
+      "es": "Déjame ayudarte con las maletas."
+    },
+    {
+      "id": "ic-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I can't stand seeing you suffer like this.",
+        "es": "No soporto verte sufrir así."
+      },
+      "es": "No soporto verte sufrir así."
+    },
+    {
+      "id": "ic-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He promised not to lie again.",
+        "es": "Prometió no volver a mentir."
+      },
+      "es": "Prometió no volver a mentir."
+    },
+    {
+      "id": "ic-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I saw the leaves fall from my window.",
+        "es": "Vi caer las hojas desde mi ventana."
+      },
+      "es": "Vi caer las hojas desde mi ventana.",
+      "accept": [
+        "Desde mi ventana vi caer las hojas",
+        "Vi las hojas caer desde mi ventana"
+      ]
+    },
+    {
+      "id": "ic-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "After talking to you, I feel better.",
+        "es": "Después de hablar contigo, me siento mejor."
+      },
+      "es": "Después de hablar contigo, me siento mejor.",
+      "accept": [
+        "Me siento mejor después de hablar contigo"
+      ]
+    },
+    {
+      "id": "ic-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I got tired of waiting for an answer.",
+        "es": "Me cansé de esperar una respuesta."
+      },
+      "es": "Me cansé de esperar una respuesta."
+    },
+    {
+      "id": "ic-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We heard him come in at midnight.",
+        "es": "Lo oímos entrar a medianoche."
+      },
+      "es": "Lo oímos entrar a medianoche.",
+      "accept": [
+        "A medianoche lo oímos entrar"
+      ]
+    },
+    {
+      "id": "ic-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Travelling alone teaches you many things.",
+        "es": "Viajar solo te enseña muchas cosas."
+      },
+      "es": "Viajar solo te enseña muchas cosas."
     }
   ]
 }

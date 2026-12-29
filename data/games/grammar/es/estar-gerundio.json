@@ -420,7 +420,14 @@
     { "word": "teléfono", "gloss": { "en": "telephone", "es": "el teléfono" } },
     { "word": "mediodía", "gloss": { "en": "noon, midday", "es": "el mediodía" } },
     { "word": "cuarto", "gloss": { "en": "room", "es": "el cuarto" } },
-    { "word": "libro", "gloss": { "en": "book", "es": "el libro" } }
+    { "word": "libro", "gloss": { "en": "book", "es": "el libro" } },
+    {
+      "word": "pizarra",
+      "gloss": {
+        "en": "board, blackboard",
+        "es": "el profesor escribe en ella"
+      }
+    }
   ],
   "items": [
     {
@@ -1190,8 +1197,8 @@
     },
     {"id":"eg-tr-01","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"I am working at the office. (yesterday at eight)","es":"Estoy trabajando en la oficina. (ayer a las ocho)"},"answer":"Ayer a las ocho estaba trabajando en la oficina.","accept":["Estaba trabajando en la oficina ayer a las ocho.","Yo estaba trabajando en la oficina ayer a las ocho.","Ayer a las ocho yo estaba trabajando en la oficina."],"wordIds":["49","258","172"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. estoy trabajando → estaba trabajando.","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. estoy trabajando → estaba trabajando."}},
     {"id":"eg-tr-02","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"My mother is cooking. (last night)","es":"Mi madre está cocinando. (anoche)"},"answer":"Anoche mi madre estaba cocinando.","accept":["Mi madre estaba cocinando anoche."],"wordIds":["226","38","707"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. está cocinando → estaba cocinando.","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. está cocinando → estaba cocinando."}},
-    {"id":"eg-tr-03","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"The children are sleeping. (at ten)","es":"Los niños están durmiendo. (a las diez)"},"answer":"A las diez los niños estaban durmiendo.","accept":["Los niños estaban durmiendo a las diez."],"wordIds":["213","45","109"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. están durmiendo → estaban durmiendo (dormir keeps its irregular gerund).,están durmiendo → estaban durmiendo (dormir conserva su gerundio irregular).,están durmiendo → estaban durmiendo (dormir behält sein unregelmäßiges Gerundium).,están durmiendo → estaban durmiendo (a dormir megtartja a rendhagyó gerundióját).","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. están durmiendo → estaban durmiendo (dormir keeps its irregular gerund).,están durmiendo → estaban durmiendo (dormir conserva su gerundio irregular).,están durmiendo → estaban durmiendo (dormir behält sein unregelmäßiges Gerundium).,están durmiendo → estaban durmiendo (a dormir megtartja a rendhagyó gerundióját)."}},
-    {"id":"eg-tr-04","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"We are reading a book. (yesterday)","es":"Estamos leyendo un libro. (ayer)"},"answer":"Ayer estábamos leyendo un libro.","accept":["Estábamos leyendo un libro ayer.","Ayer nosotros estábamos leyendo un libro.","Nosotros estábamos leyendo un libro ayer."],"wordIds":["145","124","172"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. estamos leyendo → estábamos leyendo (with an accent).,estamos leyendo → estábamos leyendo (con tilde).,estamos leyendo → estábamos leyendo (mit Akzent).,estamos leyendo → estábamos leyendo (ékezettel).","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. estamos leyendo → estábamos leyendo (with an accent).,estamos leyendo → estábamos leyendo (con tilde).,estamos leyendo → estábamos leyendo (mit Akzent).,estamos leyendo → estábamos leyendo (ékezettel)."}},
+    {"id":"eg-tr-03","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"The children are sleeping. (at ten)","es":"Los niños están durmiendo. (a las diez)"},"answer":"A las diez los niños estaban durmiendo.","accept":["Los niños estaban durmiendo a las diez."],"wordIds":["213","45","109"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. están durmiendo → estaban durmiendo (dormir keeps its irregular gerund).","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. están durmiendo → estaban durmiendo (dormir conserva su gerundio irregular)."}},
+    {"id":"eg-tr-04","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"We are reading a book. (yesterday)","es":"Estamos leyendo un libro. (ayer)"},"answer":"Ayer estábamos leyendo un libro.","accept":["Estábamos leyendo un libro ayer.","Ayer nosotros estábamos leyendo un libro.","Nosotros estábamos leyendo un libro ayer."],"wordIds":["145","124","172"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. estamos leyendo → estábamos leyendo (with an accent).","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. estamos leyendo → estábamos leyendo (con tilde)."}},
     {"id":"eg-tr-05","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"What are you doing? (yesterday at five)","es":"¿Qué estás haciendo? (ayer a las cinco)"},"answer":"¿Qué estabas haciendo ayer a las cinco?","accept":["Ayer a las cinco, ¿qué estabas haciendo?","¿Qué estabas haciendo a las cinco ayer?","¿Qué estabas haciendo tú ayer a las cinco?"],"wordIds":["76","172","108"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. estás haciendo → estabas haciendo.","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. estás haciendo → estabas haciendo."}},
     {"id":"eg-cloze-01","kind":"opencloze","trial":true,"text":"Ahora mi madre ___ (estar) ___ (cocinar) en la cocina y yo ___ (estar) ___ (leer) un libro.","answers":["está","cocinando","estoy","leyendo"],"tr":{"en":"Now my mother is cooking in the kitchen and I am reading a book.","es":"Ahora mi madre está (estar) cocinando (cocinar) en la cocina y yo estoy (estar) leyendo (leer) un libro."},"why":{"en":"Estar changes with the person (está, estoy); the gerund never changes: cocinando, leyendo (leer: -yendo).","es":"Estar cambia con la persona (está, estoy); el gerundio nunca cambia: cocinando, leyendo (leer: -yendo)."}},
     {"id":"eg-cloze-02","kind":"opencloze","trial":true,"text":"Ahora mis hermanos ___ (estar) ___ (jugar) en el parque y nosotros ___ (estar) ___ (comer) en casa.","answers":["están","jugando","estamos","comiendo"],"tr":{"en":"Now my brothers are playing in the park and we are eating at home.","es":"Ahora mis hermanos están (estar) jugando (jugar) en el parque y nosotros estamos (estar) comiendo (comer) en casa."},"why":{"en":"Estar agrees with the subject: ellos están, nosotros estamos. -AR verbs take -ando, -ER verbs take -iendo.","es":"Estar concuerda con el sujeto: ellos están, nosotros estamos. Los verbos -AR llevan -ando, los -ER llevan -iendo."}},
@@ -1202,6 +1209,282 @@
     {"id":"eg-order-02","kind":"order","trial":true,"prompt":{"en":"The children are playing.","es":"Los niños están jugando."},"es":"Los niños están jugando."},
     {"id":"eg-order-03","kind":"order","trial":true,"prompt":{"en":"What are you reading?","es":"¿Qué estás leyendo?"},"es":"¿Qué estás leyendo?"},
     {"id":"eg-order-04","kind":"order","trial":true,"prompt":{"en":"We are not eating.","es":"No estamos comiendo."},"es":"No estamos comiendo."},
-    {"id":"eg-order-05","kind":"order","trial":true,"prompt":{"en":"My brother is writing a message.","es":"Mi hermano está escribiendo un mensaje."},"es":"Mi hermano está escribiendo un mensaje."}
+    {"id":"eg-order-05","kind":"order","trial":true,"prompt":{"en":"My brother is writing a message.","es":"Mi hermano está escribiendo un mensaje."},"es":"Mi hermano está escribiendo un mensaje."},
+    {
+      "id": "eg-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "My dad reads the newspaper. (now: right now)",
+        "es": "Mi papá lee el periódico."
+      },
+      "answer": "Mi papá está leyendo el periódico.",
+      "accept": [
+        "Está leyendo el periódico mi papá."
+      ],
+      "wordIds": [
+        "145",
+        "2"
+      ],
+      "why": {
+        "en": "Some gerunds are irregular: leer → leyendo.",
+        "es": "Algunos gerundios son irregulares: leer → leyendo."
+      }
+    },
+    {
+      "id": "eg-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "I talk to my boss. (now: right now)",
+        "es": "Hablo con mi jefe."
+      },
+      "answer": "Estoy hablando con mi jefe.",
+      "accept": [
+        "Yo estoy hablando con mi jefe."
+      ],
+      "wordIds": [
+        "47",
+        "2"
+      ],
+      "why": {
+        "en": "The gerund ends in ando (ar) or iendo (er, ir): hablar → hablando.",
+        "es": "El gerundio termina en ando (ar) o en iendo (er, ir): hablar → hablando."
+      }
+    },
+    {
+      "id": "eg-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "The children sleep. (now: right now)",
+        "es": "Los niños duermen."
+      },
+      "answer": "Los niños están durmiendo.",
+      "accept": [
+        "Están durmiendo los niños."
+      ],
+      "wordIds": [
+        "45",
+        "213",
+        "2"
+      ],
+      "why": {
+        "en": "Some gerunds are irregular: dormir → durmiendo.",
+        "es": "Algunos gerundios son irregulares: dormir → durmiendo."
+      }
+    },
+    {
+      "id": "eg-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "We buy the tickets. (now: right now)",
+        "es": "Compramos los boletos."
+      },
+      "answer": "Estamos comprando los boletos.",
+      "accept": [
+        "Nosotros estamos comprando los boletos."
+      ],
+      "wordIds": [
+        "144",
+        "2"
+      ],
+      "why": {
+        "en": "The gerund ends in ando (ar) or iendo (er, ir): comprar → comprando.",
+        "es": "El gerundio termina en ando (ar) o en iendo (er, ir): comprar → comprando."
+      }
+    },
+    {
+      "id": "eg-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "What do you eat? (now: right now)",
+        "es": "¿Qué comes?"
+      },
+      "answer": "¿Qué estás comiendo?",
+      "accept": [
+        "¿Tú qué estás comiendo?",
+        "¿Qué estás comiendo tú?"
+      ],
+      "wordIds": [
+        "92",
+        "25",
+        "2"
+      ],
+      "why": {
+        "en": "The gerund ends in ando (ar) or iendo (er, ir): comer → comiendo.",
+        "es": "El gerundio termina en ando (ar) o en iendo (er, ir): comer → comiendo."
+      }
+    },
+    {
+      "id": "eg-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Silencio, el bebé ___ (estar) ___ (dormir) en mi cama.",
+      "answers": [
+        "está",
+        "durmiendo"
+      ],
+      "tr": {
+        "en": "Quiet, the baby is sleeping in my bed.",
+        "es": "Silencio, el bebé está (estar) durmiendo (dormir) en mi cama."
+      },
+      "why": {
+        "en": "Some gerunds are irregular: dormir → durmiendo.",
+        "es": "Algunos gerundios son irregulares: dormir → durmiendo."
+      }
+    },
+    {
+      "id": "eg-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No puedo hablar: ___ (estar) ___ (cenar) con mi familia.",
+      "answers": [
+        "estoy",
+        "cenando"
+      ],
+      "tr": {
+        "en": "I can't talk: I'm having dinner with my family.",
+        "es": "No puedo hablar: estoy (estar) cenando (cenar) con mi familia."
+      },
+      "why": {
+        "en": "What is happening right now goes with estar and a gerund: estoy cenando.",
+        "es": "Lo que pasa ahora mismo va con estar y gerundio: estoy cenando."
+      }
+    },
+    {
+      "id": "eg-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Por qué ___ (estar) ustedes ___ (correr)? El autobús todavía no sale.",
+      "answers": [
+        "están",
+        "corriendo"
+      ],
+      "tr": {
+        "en": "Why are you running? The bus isn't leaving yet.",
+        "es": "¿Por qué están (estar) ustedes corriendo (correr)? El autobús todavía no sale."
+      },
+      "why": {
+        "en": "The gerund ends in ando (ar) or iendo (er, ir): correr → corriendo.",
+        "es": "El gerundio termina en ando (ar) o en iendo (er, ir): correr → corriendo."
+      }
+    },
+    {
+      "id": "eg-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ahora mis tíos ___ (estar) ___ (vivir) en Madrid y buscan casa.",
+      "answers": [
+        "están",
+        "viviendo"
+      ],
+      "tr": {
+        "en": "My aunt and uncle are living in Madrid now and are looking for a house.",
+        "es": "Ahora mis tíos están (estar) viviendo (vivir) en Madrid y buscan casa."
+      },
+      "why": {
+        "en": "The gerund ends in ando (ar) or iendo (er, ir): vivir → viviendo.",
+        "es": "El gerundio termina en ando (ar) o en iendo (er, ir): vivir → viviendo."
+      }
+    },
+    {
+      "id": "eg-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mira, Ana ___ (estar) ___ (bailar) con tu hermano.",
+      "answers": [
+        "está",
+        "bailando"
+      ],
+      "tr": {
+        "en": "Look, Ana is dancing with your brother.",
+        "es": "Mira, Ana está (estar) bailando (bailar) con tu hermano."
+      },
+      "why": {
+        "en": "What is happening right now goes with estar and a gerund: está bailando.",
+        "es": "Lo que pasa ahora mismo va con estar y gerundio: está bailando."
+      }
+    },
+    {
+      "id": "eg-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm reading your message now.",
+        "es": "Ahora estoy leyendo tu mensaje."
+      },
+      "es": "Ahora estoy leyendo tu mensaje.",
+      "accept": [
+        "Estoy leyendo tu mensaje ahora",
+        "Estoy leyendo ahora tu mensaje"
+      ]
+    },
+    {
+      "id": "eg-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Where are your brothers living?",
+        "es": "¿Dónde están viviendo tus hermanos?"
+      },
+      "es": "¿Dónde están viviendo tus hermanos?",
+      "accept": [
+        "¿Tus hermanos dónde están viviendo?"
+      ]
+    },
+    {
+      "id": "eg-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother is making bread.",
+        "es": "Mi abuela está haciendo pan."
+      },
+      "es": "Mi abuela está haciendo pan.",
+      "accept": [
+        "Está haciendo pan mi abuela"
+      ]
+    },
+    {
+      "id": "eg-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are looking for a cheap hotel.",
+        "es": "Estamos buscando un hotel barato."
+      },
+      "es": "Estamos buscando un hotel barato."
+    },
+    {
+      "id": "eg-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The children are not sleeping.",
+        "es": "Los niños no están durmiendo."
+      },
+      "es": "Los niños no están durmiendo.",
+      "accept": [
+        "No están durmiendo los niños"
+      ]
+    }
   ]
 }

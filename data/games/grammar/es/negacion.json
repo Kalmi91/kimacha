@@ -271,6 +271,13 @@
     {
       "word": "carro",
       "gloss": { "en": "car", "es": "el carro (el coche)" }
+    },
+    {
+      "word": "inglés",
+      "gloss": {
+        "en": "English",
+        "es": "la lengua de Inglaterra"
+      }
     }
   ],
   "items": [
@@ -1588,6 +1595,489 @@
         "en": "Nadie is singular, so venir becomes viene.",
         "es": "Nadie es singular, así que venir pasa a viene."
       }
+    },
+    {
+      "id": "neg-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I work in a bank.",
+        "es": "Trabajo en un banco."
+      },
+      "answer": "No trabajo en un banco.",
+      "accept": [
+        "Yo no trabajo en un banco."
+      ],
+      "wordIds": [
+        "49"
+      ],
+      "why": {
+        "en": "If the negative word comes before the verb, you don't use no: no trabajo.",
+        "es": "Si la palabra negativa va delante del verbo, no se usa no: no trabajo."
+      }
+    },
+    {
+      "id": "neg-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I always eat bread.",
+        "es": "Siempre como pan."
+      },
+      "answer": "Nunca como pan.",
+      "accept": [
+        "No como pan nunca.",
+        "No como nunca pan.",
+        "Yo nunca como pan.",
+        "No siempre como pan."
+      ],
+      "wordIds": [
+        "102",
+        "25",
+        "103"
+      ],
+      "why": {
+        "en": "Nada is for things, nadie for people, nunca for time: siempre → nunca.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: siempre → nunca."
+      }
+    },
+    {
+      "id": "neg-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "My sister sings too.",
+        "es": "Mi hermana también canta."
+      },
+      "answer": "Mi hermana tampoco canta.",
+      "accept": [
+        "Tampoco canta mi hermana."
+      ],
+      "wordIds": [
+        "73",
+        "228",
+        "440"
+      ],
+      "why": {
+        "en": "También becomes tampoco in the negative: tampoco canta.",
+        "es": "También pasa a tampoco en negativo: tampoco canta."
+      }
+    },
+    {
+      "id": "neg-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I want to eat something.",
+        "es": "Quiero comer algo."
+      },
+      "answer": "No quiero comer nada.",
+      "accept": [
+        "Yo no quiero comer nada."
+      ],
+      "wordIds": [
+        "23",
+        "25",
+        "99",
+        "98"
+      ],
+      "why": {
+        "en": "Nada is for things, nadie for people, nunca for time: algo → nada.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: algo → nada."
+      }
+    },
+    {
+      "id": "neg-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I have milk and bread.",
+        "es": "Tengo leche y pan."
+      },
+      "answer": "No tengo leche ni pan.",
+      "accept": [
+        "No tengo ni leche ni pan.",
+        "Yo no tengo leche ni pan."
+      ],
+      "wordIds": [
+        "16"
+      ],
+      "why": {
+        "en": "In the negative, y becomes ni: ni leche ni pan.",
+        "es": "En negativo, y pasa a ni: ni leche ni pan."
+      }
+    },
+    {
+      "id": "neg-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi casa está sola: no hay ___. En la cocina no hay ___.",
+      "answers": [
+        "nadie",
+        "nada"
+      ],
+      "tr": {
+        "en": "My house is empty: there is nobody there. There is nothing in the kitchen.",
+        "es": "Mi casa está sola: no hay nadie. En la cocina no hay nada."
+      },
+      "why": {
+        "en": "Nada is for things, nadie for people, nunca for time: nadie = people, nada = things.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nadie = personas, nada = cosas."
+      }
+    },
+    {
+      "id": "neg-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Luis no come carne. Yo ___ como carne, y mi papá ___ bebe leche, solo agua.",
+      "answers": [
+        "tampoco",
+        "no"
+      ],
+      "accept": [
+        [
+          "no"
+        ],
+        [
+          "tampoco",
+          "nunca"
+        ]
+      ],
+      "tr": {
+        "en": "Luis doesn't eat meat. I don't eat meat either, and my dad doesn't drink milk, only water.",
+        "es": "Luis no come carne. Yo tampoco como carne, y mi papá no bebe leche, solo agua."
+      },
+      "why": {
+        "en": "También becomes tampoco in the negative: yo tampoco como.",
+        "es": "También pasa a tampoco en negativo: yo tampoco como."
+      }
+    },
+    {
+      "id": "neg-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No tengo ___ hermano y no tengo ___ hermana.",
+      "answers": [
+        "ningún",
+        "ninguna"
+      ],
+      "tr": {
+        "en": "I don't have any brothers and I don't have any sisters.",
+        "es": "No tengo ningún hermano y no tengo ninguna hermana."
+      },
+      "why": {
+        "en": "Ningún agrees with the thing: ningún hermano, ninguna hermana.",
+        "es": "Ningún concuerda con la cosa: ningún hermano, ninguna hermana."
+      }
+    },
+    {
+      "id": "neg-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ veo a ___ en la calle: estoy solo.",
+      "answers": [
+        "No",
+        "nadie"
+      ],
+      "tr": {
+        "en": "I don't see anybody in the street: I'm alone.",
+        "es": "No veo a nadie en la calle: estoy solo."
+      },
+      "why": {
+        "en": "If the negative word comes after the verb, you need no before it: no veo a nadie.",
+        "es": "Si la palabra negativa va después del verbo, hace falta no delante: no veo a nadie."
+      }
+    },
+    {
+      "id": "neg-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo no como ___ carne ni pescado. ___ como carne.",
+      "answers": [
+        "ni",
+        "Nunca"
+      ],
+      "accept": [
+        [],
+        [
+          "No",
+          "Jamás"
+        ]
+      ],
+      "tr": {
+        "en": "I eat neither meat nor fish. I never eat meat.",
+        "es": "Yo no como ni carne ni pescado. Nunca como carne."
+      },
+      "why": {
+        "en": "In the negative, y becomes ni: ni carne ni pescado.",
+        "es": "En negativo, y pasa a ni: ni carne ni pescado."
+      }
+    },
+    {
+      "id": "neg-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi mamá no come nada carne: no le gusta.",
+      "wrongIndex": 4,
+      "answer": "nunca",
+      "explain": {
+        "en": "Nada is for things, nadie for people, nunca for time: no come nunca.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: no come nunca."
+      },
+      "tr": {
+        "en": "My mom never eats meat: she doesn't like it.",
+        "es": "Mi mamá no come nunca carne: no le gusta."
+      }
+    },
+    {
+      "id": "neg-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "No veo a nada en la oficina.",
+      "wrongIndex": 3,
+      "answer": "nadie",
+      "explain": {
+        "en": "Nada is for things, nadie for people, nunca for time: nadie = people.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nadie = personas."
+      },
+      "tr": {
+        "en": "I don't see anybody in the office.",
+        "es": "No veo a nadie en la oficina."
+      }
+    },
+    {
+      "id": "neg-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tú no bailas y yo también bailo.",
+      "wrongIndex": 5,
+      "answer": "tampoco",
+      "explain": {
+        "en": "También becomes tampoco in the negative: yo tampoco bailo.",
+        "es": "También pasa a tampoco en negativo: yo tampoco bailo."
+      },
+      "tr": {
+        "en": "You don't dance and I don't dance either.",
+        "es": "Tú no bailas y yo tampoco bailo."
+      }
+    },
+    {
+      "id": "neg-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "No tengo ninguno amigo aquí.",
+      "wrongIndex": 2,
+      "answer": "ningún",
+      "explain": {
+        "en": "Ningún agrees with the thing: ningún amigo.",
+        "es": "Ningún concuerda con la cosa: ningún amigo."
+      },
+      "tr": {
+        "en": "I don't have any friends here.",
+        "es": "No tengo ningún amigo aquí."
+      }
+    },
+    {
+      "id": "neg-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "No bebo ni leche y café.",
+      "wrongIndex": 4,
+      "answer": "ni",
+      "explain": {
+        "en": "In the negative, y becomes ni: ni café.",
+        "es": "En negativo, y pasa a ni: ni café."
+      },
+      "tr": {
+        "en": "I don't drink milk or coffee.",
+        "es": "No bebo ni leche ni café."
+      }
+    },
+    {
+      "id": "neg-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "nada",
+        "nadie",
+        "nunca"
+      ],
+      "es": "Es muy tarde y no quiero hacer ___.",
+      "word": "nada",
+      "answer": "nada",
+      "tr": {
+        "en": "It's very late and I don't want to do anything.",
+        "es": "Es muy tarde y no quiero hacer nada."
+      },
+      "why": {
+        "en": "Nada is for things, nadie for people, nunca for time: nada = not a thing.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nada = ninguna cosa."
+      }
+    },
+    {
+      "id": "neg-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "nada",
+        "nadie",
+        "nunca"
+      ],
+      "es": "Mi papá ___ va al cine: no le gusta.",
+      "word": "nunca",
+      "answer": "nunca",
+      "tr": {
+        "en": "My dad never goes to the cinema: he doesn't like it.",
+        "es": "Mi papá nunca va al cine: no le gusta."
+      },
+      "why": {
+        "en": "Nada is for things, nadie for people, nunca for time: nunca = at no time.",
+        "es": "Nada es para cosas, nadie para personas, nunca para el tiempo: nunca = en ningún momento."
+      }
+    },
+    {
+      "id": "neg-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "también",
+        "tampoco",
+        "siempre"
+      ],
+      "es": "Mi hermana no tiene carro y yo ___ tengo carro.",
+      "word": "tampoco",
+      "answer": "tampoco",
+      "tr": {
+        "en": "My sister doesn't have a car and I don't have one either.",
+        "es": "Mi hermana no tiene carro y yo tampoco tengo carro."
+      },
+      "why": {
+        "en": "También becomes tampoco in the negative: yo tampoco tengo.",
+        "es": "También pasa a tampoco en negativo: yo tampoco tengo."
+      }
+    },
+    {
+      "id": "neg-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ningún",
+        "ninguna",
+        "nadie"
+      ],
+      "es": "En esta calle no hay ___ tienda.",
+      "word": "ninguna",
+      "answer": "ninguna",
+      "tr": {
+        "en": "There is no shop in this street.",
+        "es": "En esta calle no hay ninguna tienda."
+      },
+      "why": {
+        "en": "Ningún agrees with the thing: ninguna tienda.",
+        "es": "Ningún concuerda con la cosa: ninguna tienda."
+      }
+    },
+    {
+      "id": "neg-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ni",
+        "y",
+        "no"
+      ],
+      "es": "No hablo francés ___ inglés.",
+      "word": "ni",
+      "answer": "ni",
+      "tr": {
+        "en": "I speak neither French nor English.",
+        "es": "No hablo francés ni inglés."
+      },
+      "why": {
+        "en": "In the negative, y becomes ni: ni inglés.",
+        "es": "En negativo, y pasa a ni: ni inglés."
+      }
+    },
+    {
+      "id": "neg-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't want to eat now.",
+        "es": "No quiero comer ahora."
+      },
+      "es": "No quiero comer ahora.",
+      "accept": [
+        "Ahora no quiero comer"
+      ]
+    },
+    {
+      "id": "neg-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody lives in that house.",
+        "es": "Nadie vive en esa casa."
+      },
+      "es": "Nadie vive en esa casa.",
+      "accept": [
+        "En esa casa nadie vive"
+      ]
+    },
+    {
+      "id": "neg-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My brother never eats fruit.",
+        "es": "Mi hermano nunca come fruta."
+      },
+      "es": "Mi hermano nunca come fruta.",
+      "accept": [
+        "Nunca come fruta mi hermano"
+      ]
+    },
+    {
+      "id": "neg-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't have any money either.",
+        "es": "Yo tampoco tengo dinero."
+      },
+      "es": "Yo tampoco tengo dinero.",
+      "accept": [
+        "Tampoco yo tengo dinero",
+        "Tampoco tengo dinero yo"
+      ]
+    },
+    {
+      "id": "neg-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't know anybody here.",
+        "es": "No conozco a nadie aquí."
+      },
+      "es": "No conozco a nadie aquí.",
+      "accept": [
+        "Aquí no conozco a nadie"
+      ]
     }
   ]
 }

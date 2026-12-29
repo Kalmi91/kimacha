@@ -354,6 +354,29 @@
     "en": "This lesson teaches how to say in Spanish what the result of something was. There are three structures. The short word that means so goes in front of an adjective or an adverb, and it never changes. The full word that means so much or so many goes in front of a noun and agrees with it in gender and number. After a verb, the same word does not change at all. In all three, the little word for that introduces the result. You can also state the result in a clause of its own, with four connectors: a spoken one that means so, one that points back to a reason just given and means that is why, a formal one that means therefore, and a more polished one that also means so. When the result is a fact, the verb after all of them is in the indicative.",
     "es": "Esta lección enseña a decir el resultado de algo. Hay tres estructuras. Tan va delante de un adjetivo o un adverbio y nunca cambia. Tanto va delante de un sustantivo y concuerda con él en género y número. Después de un verbo, tanto no cambia. En las tres, que introduce el resultado. También puedes decir el resultado en una oración aparte, con cuatro conectores: así que, en la lengua hablada, por eso, cuando te refieres a la causa que acabas de decir, por lo tanto, en un texto formal, y de modo que. Si el resultado es un hecho, todos llevan indicativo."
   },
+  "glossary": [
+    {
+      "word": "cayeron",
+      "gloss": {
+        "en": "fell",
+        "es": "ellos, pasado de caer"
+      }
+    },
+    {
+      "word": "París",
+      "gloss": {
+        "en": "Paris",
+        "es": "capital de Francia"
+      }
+    },
+    {
+      "word": "siquiera",
+      "gloss": {
+        "en": "in ni siquiera: not even",
+        "es": "en ni siquiera: ni aun"
+      }
+    }
+  ],
   "items": [
     {
       "id": "oc-01",
@@ -1201,6 +1224,920 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "oc-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "The suitcase is very heavy. I can't lift it. (tan… que)",
+        "es": "La maleta es muy pesada. No puedo levantarla."
+      },
+      "answer": "La maleta es tan pesada que no puedo levantarla.",
+      "accept": [
+        "La maleta es tan pesada que no la puedo levantar."
+      ],
+      "wordIds": [
+        "1013",
+        "77",
+        "892"
+      ],
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan pesada que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan pesada que."
+      }
+    },
+    {
+      "id": "oc-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "It rained a lot. They cancelled the concert. (tanto que)",
+        "es": "Llovió mucho. Cancelaron el concierto."
+      },
+      "answer": "Llovió tanto que cancelaron el concierto.",
+      "wordIds": [
+        "670",
+        "66",
+        "1796",
+        "700"
+      ],
+      "why": {
+        "en": "With a verb on its own, tanto does not change: llovió tanto que.",
+        "es": "Con un verbo solo, tanto no cambia: llovió tanto que."
+      }
+    },
+    {
+      "id": "oc-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "There is a lot of noise. I can't hear anything. (tanto… que)",
+        "es": "Hay mucho ruido. No oigo nada."
+      },
+      "answer": "Hay tanto ruido que no oigo nada.",
+      "wordIds": [
+        "66",
+        "98",
+        "700"
+      ],
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tanto ruido que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tanto ruido que."
+      }
+    },
+    {
+      "id": "oc-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I bought a lot of things. I ran out of money. (tantas… que)",
+        "es": "Compré muchas cosas. Me quedé sin dinero."
+      },
+      "answer": "Compré tantas cosas que me quedé sin dinero.",
+      "accept": [
+        "Yo compré tantas cosas que me quedé sin dinero."
+      ],
+      "wordIds": [
+        "144",
+        "126",
+        "705",
+        "96",
+        "700"
+      ],
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tantas cosas que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tantas cosas que."
+      }
+    },
+    {
+      "id": "oc-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Ana speaks very fast. Nobody understands her. (tan… que)",
+        "es": "Ana habla muy rápido. Nadie la entiende."
+      },
+      "answer": "Ana habla tan rápido que nadie la entiende.",
+      "wordIds": [
+        "47",
+        "287",
+        "164",
+        "210",
+        "892"
+      ],
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan rápido que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan rápido que."
+      }
+    },
+    {
+      "id": "oc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I was very thirsty. I drank two litres of water. (tanta… que)",
+        "es": "Tenía mucha sed. Bebí dos litros de agua."
+      },
+      "answer": "Tenía tanta sed que bebí dos litros de agua.",
+      "accept": [
+        "Yo tenía tanta sed que bebí dos litros de agua."
+      ],
+      "wordIds": [
+        "16",
+        "29",
+        "106",
+        "4538",
+        "700"
+      ],
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tanta sed que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tanta sed que."
+      }
+    },
+    {
+      "id": "oc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "I missed the last bus. I walked back. (así que)",
+        "es": "Perdí el último autobús. Volví a pie."
+      },
+      "answer": "Perdí el último autobús, así que volví a pie.",
+      "accept": [
+        "Perdí el último autobús así que volví a pie."
+      ],
+      "wordIds": [
+        "233",
+        "746",
+        "201",
+        "598"
+      ],
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: así que volví.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: así que volví."
+      }
+    },
+    {
+      "id": "oc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "The boss is ill. There is no meeting. (por eso)",
+        "es": "El jefe está enfermo. No hay reunión."
+      },
+      "answer": "El jefe está enfermo, por eso no hay reunión.",
+      "accept": [
+        "El jefe está enfermo; por eso no hay reunión.",
+        "El jefe está enfermo y por eso no hay reunión."
+      ],
+      "wordIds": [
+        "2",
+        "142",
+        "158"
+      ],
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: por eso no hay.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: por eso no hay."
+      }
+    },
+    {
+      "id": "oc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "It was very cold. The lake froze. (tanto… que)",
+        "es": "Hacía mucho frío. El lago se congeló."
+      },
+      "answer": "Hacía tanto frío que el lago se congeló.",
+      "accept": [
+        "Hacía tanto frío que se congeló el lago."
+      ],
+      "wordIds": [
+        "76",
+        "66",
+        "138",
+        "2352",
+        "700"
+      ],
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tanto frío que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tanto frío que."
+      }
+    },
+    {
+      "id": "oc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "These shoes are very comfortable. I always wear them. (tan… que)",
+        "es": "Estos zapatos son muy cómodos. Los uso siempre."
+      },
+      "answer": "Estos zapatos son tan cómodos que los uso siempre.",
+      "accept": [
+        "Estos zapatos son tan cómodos que siempre los uso."
+      ],
+      "wordIds": [
+        "604",
+        "11",
+        "1160",
+        "231",
+        "102"
+      ],
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan cómodos que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan cómodos que."
+      }
+    },
+    {
+      "id": "oc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Estaba ___ cansada ___ me dormí en el sofá.",
+      "answers": [
+        "tan",
+        "que"
+      ],
+      "tr": {
+        "en": "I was so tired that I fell asleep on the sofa.",
+        "es": "Estaba tan cansada que me dormí en el sofá."
+      },
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan cansada que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan cansada que."
+      }
+    },
+    {
+      "id": "oc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Había ___ gente y ___ coches que no pudimos pasar.",
+      "answers": [
+        "tanta",
+        "tantos"
+      ],
+      "tr": {
+        "en": "There were so many people and so many cars that we couldn't get through.",
+        "es": "Había tanta gente y tantos coches que no pudimos pasar."
+      },
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tanta gente, tantos coches.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tanta gente, tantos coches."
+      }
+    },
+    {
+      "id": "oc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Te quiero ___ ___ no puedo vivir sin ti.",
+      "answers": [
+        "tanto",
+        "que"
+      ],
+      "tr": {
+        "en": "I love you so much that I can't live without you.",
+        "es": "Te quiero tanto que no puedo vivir sin ti."
+      },
+      "why": {
+        "en": "With a verb on its own, tanto does not change: te quiero tanto que.",
+        "es": "Con un verbo solo, tanto no cambia: te quiero tanto que."
+      }
+    },
+    {
+      "id": "oc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El museo cierra pronto, ___ ___ hay que darse prisa.",
+      "answers": [
+        "así",
+        "que"
+      ],
+      "tr": {
+        "en": "The museum closes soon, so we have to hurry.",
+        "es": "El museo cierra pronto, así que hay que darse prisa."
+      },
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: así que hay que.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: así que hay que."
+      }
+    },
+    {
+      "id": "oc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No había pan, ___ eso ___ arroz. (comer, nosotros)",
+      "answers": [
+        "por",
+        "comimos"
+      ],
+      "tr": {
+        "en": "There was no bread, that's why we ate rice.",
+        "es": "No había pan, por eso comimos arroz. (comer, nosotros)"
+      },
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: por eso comimos.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: por eso comimos."
+      }
+    },
+    {
+      "id": "oc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hacía ___ calor y el agua estaba ___ fría que nos bañamos.",
+      "answers": [
+        "tanto",
+        "tan"
+      ],
+      "tr": {
+        "en": "It was so hot and the water was so cold that we went for a swim.",
+        "es": "Hacía tanto calor y el agua estaba tan fría que nos bañamos."
+      },
+      "why": {
+        "en": "First the cause, then the result: tanto calor + tan fría → nos bañamos.",
+        "es": "Primero la causa, después la consecuencia: tanto calor + tan fría → nos bañamos."
+      }
+    },
+    {
+      "id": "oc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Le hice ___ preguntas que se ___. (enojarse, ella)",
+      "answers": [
+        "tantas",
+        "enojó"
+      ],
+      "tr": {
+        "en": "I asked her so many questions that she got angry.",
+        "es": "Le hice tantas preguntas que se enojó. (enojarse, ella)"
+      },
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tantas preguntas que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tantas preguntas que."
+      }
+    },
+    {
+      "id": "oc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es ___ tímido que nunca habla; por lo ___, nadie lo conoce.",
+      "answers": [
+        "tan",
+        "tanto"
+      ],
+      "tr": {
+        "en": "He is so shy that he never speaks; therefore nobody knows him.",
+        "es": "Es tan tímido que nunca habla; por lo tanto, nadie lo conoce."
+      },
+      "why": {
+        "en": "First the cause, then the result: tan tímido que, por lo tanto.",
+        "es": "Primero la causa, después la consecuencia: tan tímido que, por lo tanto."
+      }
+    },
+    {
+      "id": "oc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La carta llegó tarde, ___ modo ___ no pude ir a la boda.",
+      "answers": [
+        "de",
+        "que"
+      ],
+      "tr": {
+        "en": "The letter arrived late, so I couldn't go to the wedding.",
+        "es": "La carta llegó tarde, de modo que no pude ir a la boda."
+      },
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: de modo que no pude.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: de modo que no pude."
+      }
+    },
+    {
+      "id": "oc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Bailamos ___ que nos ___ los pies. (doler)",
+      "answers": [
+        "tanto",
+        "duelen"
+      ],
+      "accept": [
+        [],
+        [
+          "dolieron",
+          "dolían"
+        ]
+      ],
+      "tr": {
+        "en": "We danced so much that our feet hurt.",
+        "es": "Bailamos tanto que nos duelen los pies. (doler)"
+      },
+      "why": {
+        "en": "With a verb on its own, tanto does not change: bailamos tanto que.",
+        "es": "Con un verbo solo, tanto no cambia: bailamos tanto que."
+      }
+    },
+    {
+      "id": "oc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermano es tanto alto que no cabe en la cama.",
+      "wrongIndex": 3,
+      "answer": "tan",
+      "explain": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan alto que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan alto que."
+      },
+      "tr": {
+        "en": "My brother is so tall that he doesn't fit in the bed.",
+        "es": "Mi hermano es tan alto que no cabe en la cama."
+      }
+    },
+    {
+      "id": "oc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Comí tan que me duele el estómago.",
+      "wrongIndex": 1,
+      "answer": "tanto",
+      "explain": {
+        "en": "With a verb on its own, tanto does not change: comí tanto que.",
+        "es": "Con un verbo solo, tanto no cambia: comí tanto que."
+      },
+      "tr": {
+        "en": "I ate so much that my stomach hurts.",
+        "es": "Comí tanto que me duele el estómago."
+      }
+    },
+    {
+      "id": "oc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tiene tanto libros que no sabe dónde ponerlos.",
+      "wrongIndex": 1,
+      "answer": "tantos",
+      "explain": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tantos libros que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tantos libros que."
+      },
+      "tr": {
+        "en": "She has so many books that she doesn't know where to put them.",
+        "es": "Tiene tantos libros que no sabe dónde ponerlos."
+      }
+    },
+    {
+      "id": "oc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "El examen fue tan difícil como nadie aprobó.",
+      "wrongIndex": 5,
+      "answer": "que",
+      "explain": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan difícil que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan difícil que."
+      },
+      "tr": {
+        "en": "The exam was so difficult that nobody passed.",
+        "es": "El examen fue tan difícil que nadie aprobó."
+      }
+    },
+    {
+      "id": "oc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hay tan niebla que no se ve la calle.",
+      "wrongIndex": 1,
+      "answer": "tanta",
+      "explain": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tanta niebla que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tanta niebla que."
+      },
+      "tr": {
+        "en": "There is so much fog that you can't see the street.",
+        "es": "Hay tanta niebla que no se ve la calle."
+      }
+    },
+    {
+      "id": "oc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se rompió el coche, así como tomamos un taxi.",
+      "wrongIndex": 5,
+      "answer": "que",
+      "explain": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: así que tomamos.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: así que tomamos."
+      },
+      "tr": {
+        "en": "The car broke down, so we took a taxi.",
+        "es": "Se rompió el coche, así que tomamos un taxi."
+      }
+    },
+    {
+      "id": "oc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Canta tanto mal que los vecinos protestan.",
+      "wrongIndex": 1,
+      "answer": "tan",
+      "explain": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan mal que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan mal que."
+      },
+      "tr": {
+        "en": "He sings so badly that the neighbours complain.",
+        "es": "Canta tan mal que los vecinos protestan."
+      }
+    },
+    {
+      "id": "oc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "No tengo coche, para eso voy en metro.",
+      "wrongIndex": 3,
+      "answer": "por",
+      "explain": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: por eso voy.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: por eso voy."
+      },
+      "tr": {
+        "en": "I don't have a car, that's why I take the metro.",
+        "es": "No tengo coche, por eso voy en metro."
+      }
+    },
+    {
+      "id": "oc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Han pasado tantas años que no lo reconocí.",
+      "wrongIndex": 2,
+      "answer": "tantos",
+      "explain": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tantos años que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tantos años que."
+      },
+      "tr": {
+        "en": "So many years have passed that I didn't recognise him.",
+        "es": "Han pasado tantos años que no lo reconocí."
+      }
+    },
+    {
+      "id": "oc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las entradas eran tantas caras que no fuimos.",
+      "wrongIndex": 3,
+      "answer": "tan",
+      "explain": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan caras que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan caras que."
+      },
+      "tr": {
+        "en": "The tickets were so expensive that we didn't go.",
+        "es": "Las entradas eran tan caras que no fuimos."
+      }
+    },
+    {
+      "id": "oc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "así que"
+      ],
+      "es": "Vive ___ lejos que casi nunca nos vemos.",
+      "word": "tan",
+      "answer": "tan",
+      "tr": {
+        "en": "He lives so far away that we hardly ever see each other.",
+        "es": "Vive tan lejos que casi nunca nos vemos."
+      },
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan lejos que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan lejos que."
+      }
+    },
+    {
+      "id": "oc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "así que"
+      ],
+      "es": "Tengo ___ ganas de verte que no puedo dormir.",
+      "word": "tanto",
+      "answer": "tantas",
+      "tr": {
+        "en": "I want to see you so much that I can't sleep.",
+        "es": "Tengo tantas ganas de verte que no puedo dormir."
+      },
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tantas ganas que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tantas ganas que."
+      }
+    },
+    {
+      "id": "oc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "así que"
+      ],
+      "es": "No me gusta el pescado, ___ pedí pollo.",
+      "word": "así que",
+      "answer": "así que",
+      "tr": {
+        "en": "I don't like fish, so I ordered chicken.",
+        "es": "No me gusta el pescado, así que pedí pollo."
+      },
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: así que pedí.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: así que pedí."
+      }
+    },
+    {
+      "id": "oc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "por eso"
+      ],
+      "es": "El bebé lloró ___ que despertó a todos.",
+      "word": "tanto",
+      "answer": "tanto",
+      "tr": {
+        "en": "The baby cried so much that it woke everyone up.",
+        "es": "El bebé lloró tanto que despertó a todos."
+      },
+      "why": {
+        "en": "With a verb on its own, tanto does not change: lloró tanto que.",
+        "es": "Con un verbo solo, tanto no cambia: lloró tanto que."
+      }
+    },
+    {
+      "id": "oc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "por eso"
+      ],
+      "es": "La novela es ___ buena que la leí dos veces.",
+      "word": "tan",
+      "answer": "tan",
+      "tr": {
+        "en": "The novel is so good that I read it twice.",
+        "es": "La novela es tan buena que la leí dos veces."
+      },
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan buena que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan buena que."
+      }
+    },
+    {
+      "id": "oc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "por eso"
+      ],
+      "es": "Mi abuela vivió en París; ___ habla francés.",
+      "word": "por eso",
+      "answer": "por eso",
+      "tr": {
+        "en": "My grandmother lived in Paris; that's why she speaks French.",
+        "es": "Mi abuela vivió en París; por eso habla francés."
+      },
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: por eso habla.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: por eso habla."
+      }
+    },
+    {
+      "id": "oc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "así que"
+      ],
+      "es": "Tenía ___ nervios que olvidó su propio nombre.",
+      "word": "tanto",
+      "answer": "tantos",
+      "tr": {
+        "en": "He was so nervous that he forgot his own name.",
+        "es": "Tenía tantos nervios que olvidó su propio nombre."
+      },
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tantos nervios que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tantos nervios que."
+      }
+    },
+    {
+      "id": "oc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "así que"
+      ],
+      "es": "Es tu cumpleaños, ___ pago yo.",
+      "word": "así que",
+      "answer": "así que",
+      "tr": {
+        "en": "It's your birthday, so I'm paying.",
+        "es": "Es tu cumpleaños, así que pago yo."
+      },
+      "why": {
+        "en": "Así que, por eso, de modo que and por lo tanto introduce the result in the indicative: así que pago.",
+        "es": "Así que, por eso, de modo que y por lo tanto introducen la consecuencia en indicativo: así que pago."
+      }
+    },
+    {
+      "id": "oc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "por eso"
+      ],
+      "es": "Se levantó ___ temprano que todavía era de noche.",
+      "word": "tan",
+      "answer": "tan",
+      "tr": {
+        "en": "She got up so early that it was still dark.",
+        "es": "Se levantó tan temprano que todavía era de noche."
+      },
+      "why": {
+        "en": "Tan goes with an adjective or adverb, and the result with que: tan temprano que.",
+        "es": "Tan va con un adjetivo o un adverbio, y la consecuencia con que: tan temprano que."
+      }
+    },
+    {
+      "id": "oc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tan",
+        "tanto",
+        "por eso"
+      ],
+      "es": "Hizo ___ viento que cayeron dos árboles.",
+      "word": "tanto",
+      "answer": "tanto",
+      "tr": {
+        "en": "It was so windy that two trees fell.",
+        "es": "Hizo tanto viento que cayeron dos árboles."
+      },
+      "why": {
+        "en": "Tanto, tanta, tantos, tantas agree with the noun: tanto viento que.",
+        "es": "Tanto, tanta, tantos, tantas concuerdan con el sustantivo: tanto viento que."
+      }
+    },
+    {
+      "id": "oc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He is so busy that he doesn't even eat.",
+        "es": "Está tan ocupado que ni siquiera come."
+      },
+      "es": "Está tan ocupado que ni siquiera come."
+    },
+    {
+      "id": "oc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I liked it so much that I bought it.",
+        "es": "Me gustó tanto que lo compré."
+      },
+      "es": "Me gustó tanto que lo compré."
+    },
+    {
+      "id": "oc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm working tomorrow, so I'm going to bed now.",
+        "es": "Mañana trabajo, por eso me acuesto ya."
+      },
+      "es": "Mañana trabajo, por eso me acuesto ya.",
+      "accept": [
+        "Mañana trabajo, por eso ya me acuesto"
+      ]
+    },
+    {
+      "id": "oc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He earns so little that he lives with his parents.",
+        "es": "Gana tan poco que vive con sus padres."
+      },
+      "es": "Gana tan poco que vive con sus padres."
+    },
+    {
+      "id": "oc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There were so many options that I couldn't choose.",
+        "es": "Había tantas opciones que no pude elegir."
+      },
+      "es": "Había tantas opciones que no pude elegir."
+    },
+    {
+      "id": "oc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He lost his job, so he sold the house.",
+        "es": "Perdió su trabajo, así que vendió la casa."
+      },
+      "es": "Perdió su trabajo, así que vendió la casa."
+    },
+    {
+      "id": "oc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The soup was so salty that nobody ate.",
+        "es": "La sopa estaba tan salada que nadie comió."
+      },
+      "es": "La sopa estaba tan salada que nadie comió."
+    },
+    {
+      "id": "oc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She studied so much that she got the best mark.",
+        "es": "Estudió tanto que sacó la mejor nota."
+      },
+      "es": "Estudió tanto que sacó la mejor nota."
+    },
+    {
+      "id": "oc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You're not answering, so I'm leaving.",
+        "es": "No contestas, de modo que me voy."
+      },
+      "es": "No contestas, de modo que me voy."
+    },
+    {
+      "id": "oc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The road is so narrow that it is scary.",
+        "es": "El camino es tan estrecho que da miedo."
+      },
+      "es": "El camino es tan estrecho que da miedo."
     }
   ]
 }

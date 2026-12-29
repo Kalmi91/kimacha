@@ -1,5 +1,5 @@
-import { createContext, forwardRef, useContext, type ComponentRef } from 'react';
-import { StyleSheet, Text as RNText, type TextProps, type TextStyle } from 'react-native';
+import { createContext, forwardRef, useContext, type ComponentRef, type ReactNode } from 'react';
+import { Platform, StyleSheet, Text as RNText, type TextProps, type TextStyle } from 'react-native';
 
 import { useSkin } from '@/lib/useSkin';
 
@@ -18,6 +18,23 @@ export type KTextProps = TextProps & { variant?: KTextVariant };
 const ParentFont = createContext<string | null | undefined>(undefined);
 
 const DEFAULT_SIZE = 14;
+
+// Android 15 and later: a text view breaks its lines by the drawn width of the letters, but React Native measures by their
+// advance. Where the last letter leans out over its advance, a text in a box of its own width gets one line more than was
+// measured, and that line is not drawn: "a víz" showed only "a" (4.3.6, Race day and Sweet). A no-break space at the end is
+// measured too, and the leaning letter fits over it.
+const LEANING_FONTS = new Set(['Pacifico', 'BarlowCondensed', 'BarlowCondensed-Bold', 'BarlowCondensed-ExtraBold', 'Bangers', 'PermanentMarker', 'Cormorant-MediumItalic']);
+const LEANING_END = /[fqQTíÍ]$/;
+
+/** `children` with room for its last letter, when it is plain text of several words. */
+export function withEndRoom(children: ReactNode, family: string | null | undefined): ReactNode {
+  if (Platform.OS !== 'android' || Platform.Version < 35 || !family) return children;
+  const parts = Array.isArray(children) ? children : [children];
+  if (!parts.every((part) => typeof part === 'string' || typeof part === 'number')) return children;
+  const text = parts.join('');
+  if (!/\S\s+\S/.test(text) || !(LEANING_FONTS.has(family) || LEANING_END.test(text))) return children;
+  return `${text}\u00A0`;
+}
 
 const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText(
   { variant = 'body', style, children, ...rest },
@@ -107,7 +124,7 @@ const KText = forwardRef<ComponentRef<typeof RNText>, KTextProps>(function KText
   return (
     <ParentFont.Provider value={family ?? null}>
       <RNText ref={ref} {...rest} style={changed ? next : style}>
-        {children}
+        {nested ? children : withEndRoom(children, next.fontFamily)}
       </RNText>
     </ParentFont.Provider>
   );

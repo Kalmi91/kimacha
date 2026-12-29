@@ -54,16 +54,16 @@ describe('grammar lesson screen: per-kind drill buttons', () => {
     (db as any).__setLevelForTest('A1');
   });
 
-  it('schema-2 lesson with all 3 kinds (ser-estar) shows 3 buttons with their own counts', async () => {
+  it('schema-2 lesson with all 3 kinds (ser-estar) shows 3 buttons with the round and pool sizes', async () => {
     mockTopicId = 'ser-estar';
     const view = render(<GrammarLessonScreen />);
     await flush(4);
 
-    expect(within(screen.getByTestId('grammar-start-choice')).getByText(/\(12\)/)).toBeTruthy();
+    expect(within(screen.getByTestId('grammar-start-choice')).getByText(/\(6 \/ 12\)/)).toBeTruthy();
     expect(within(screen.getByTestId('grammar-start-match')).getByText(/\(1\)/)).toBeTruthy();
     // 12 authored form items, 2 are vosotros (se-form-09/10), filtered
     // out of the round the button promises.
-    expect(within(screen.getByTestId('grammar-start-form')).getByText(/\(10\)/)).toBeTruthy();
+    expect(within(screen.getByTestId('grammar-start-form')).getByText(/\(5 \/ 10\)/)).toBeTruthy();
 
     view.unmount();
   });

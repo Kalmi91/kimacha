@@ -372,7 +372,7 @@
       "options": [
         "must",
         "can't",
-        "will"
+        "mustn't"
       ],
       "correct": 0,
       "why": {
@@ -384,9 +384,9 @@
           "en": "Can’t have opened would mean nobody opened it; but the window is open.",
           "es": "Can’t have opened significaría que nadie la abrió; pero la ventana está abierta."
         },
-        "will": {
-          "en": "Will have does not deduce about the present situation; “will have opened” would mean a future finished event.",
-          "es": "Will have no deduce sobre la situación presente; «will have opened» significaría un hecho futuro terminado."
+        "mustn't": {
+          "en": "“Mustn’t” is a prohibition; a sure guess about the past is “must have”.",
+          "es": "«Mustn’t» es una prohibición; una deducción segura sobre el pasado es «must have»."
         }
       },
       "examples": [
@@ -690,7 +690,7 @@
       "sentence": "She ___ have left already. Her coat isn't here.",
       "options": [
         "can't",
-        "will",
+        "mustn't",
         "must"
       ],
       "correct": 2,
@@ -703,9 +703,9 @@
           "en": "Can’t have left would mean she surely did not leave; the missing coat shows otherwise.",
           "es": "Can’t have left significaría que seguro no se fue; el abrigo que falta muestra lo contrario."
         },
-        "will": {
-          "en": "Will have left would mean a future finished event; here you need a deduction about the past (must have).",
-          "es": "Will have left significaría un hecho futuro terminado; aquí hace falta una deducción sobre el pasado (must have)."
+        "mustn't": {
+          "en": "“Mustn’t” is a prohibition; a sure guess about the past is “must have”.",
+          "es": "«Mustn’t» es una prohibición; una deducción segura sobre el pasado es «must have»."
         }
       },
       "examples": [

@@ -4,29 +4,32 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
+import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
 // Look C (Folk night), the new-word card: the word large in cream on the dark green ground, no box, a garland of
-// embroidered flowers above it and the same one mirrored below. Short screen / large font: the garlands shrink and go
-// first. Wide window: only the one above. No word picture: every look has word pictures in its own style only, and this one has none yet.
+// embroidered flowers above it and the same one mirrored below. The word's own picture, when this look has one, stands in the
+// place of the garland above. Short screen / large font: garlands and picture shrink and go first. Nothing below in a wide
+// window, nor under a picture and an example sentence: together they would run under the buttons.
 
 const SPEAKER = 52;
 
-type Props = { sides: IntroSides; target: Lang; colors: ColorScheme; g: GrammarColors };
+type Props = { sides: IntroSides; itemId?: string; target: Lang; colors: ColorScheme; g: GrammarColors };
 
-export default function FolkWordCard({ sides, target, colors, g }: Props) {
+export default function FolkWordCard({ sides, itemId, target, colors, g }: Props) {
   const s = t();
   const { width, height, fontScale } = useWindowDimensions();
   const column = Math.min(width, NIGHT_MAX_WIDTH) - 40;
@@ -35,6 +38,7 @@ export default function FolkWordCard({ sides, target, colors, g }: Props) {
   const wide = useWideLayout();
   // a laptop window is wide but low: one smaller garland keeps the buttons in view
   const scale = wide ? 0.6 : artScale(height - TAB_HEADER_HEIGHT, fontScale);
+  const art = itemId && ownWordArtFor(itemId, 'folk') ? itemId : undefined;
   const tones = { bg: g.b, icon: g.onB };
   const garland = (id: string, below?: boolean) =>
     scale > 0 && (
@@ -45,7 +49,7 @@ export default function FolkWordCard({ sides, target, colors, g }: Props) {
     );
   return (
     <View testID="folk-word" style={[styles.wrap, wide && styles.wideWrap]}>
-      {!sides.image && garland('look-art')}
+      {!sides.image && (art ? scale > 0 && <PlainWordArt itemId={art} look="folk" width={`${scale * 100}%`} /> : garland('look-art'))}
       <View testID="learn-card" style={styles.card}>
         <Text style={[styles.badge, { backgroundColor: g.b, color: g.onB }]}>{s.pcic.newWord}</Text>
         <View style={styles.row}>
@@ -53,7 +57,7 @@ export default function FolkWordCard({ sides, target, colors, g }: Props) {
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={SPEAKER} round tones={tones} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <>
@@ -65,7 +69,7 @@ export default function FolkWordCard({ sides, target, colors, g }: Props) {
           </>
         )}
       </View>
-      {!wide && garland('look-art-below', true)}
+      {!wide && !(art && sides.example) && garland('look-art-below', true)}
     </View>
   );
 }
@@ -80,8 +84,8 @@ const styles = StyleSheet.create({
   card: { width: '100%', alignItems: 'center', gap: 6 },
   badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15, fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
-  word: { flexShrink: 1, textAlign: 'center' },
+  word: { ...rowText.centered, textAlign: 'center' },
   meaning: { fontSize: 20, textAlign: 'center' },
-  example: { fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  example: { ...rowText.centered, fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center' },
   exampleTr: { fontSize: 17, lineHeight: 23, textAlign: 'center' },
 });

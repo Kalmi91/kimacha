@@ -253,8 +253,8 @@
  "A testvérem Budapesten lakik.": [
   "Budapesten lakik a testvérem."
  ],
- "A feleségem magyarul beszél.": [
-  "Magyarul beszél a feleségem."
+ "A feleségem beszél magyarul.": [
+  "Beszél magyarul a feleségem."
  ],
  "A férj turista.": [],
  "A gyerek kenyeret eszik.": [
@@ -463,9 +463,7 @@
  "Az orvoshoz megyek.": [
   "Megyek az orvoshoz."
  ],
- "Haza megyek.": [
-  "Megyek haza."
- ],
+ "Megyek haza.": [],
  "Gyere ide.": [],
  "Oda megyünk.": [
   "Megyünk oda."
@@ -776,7 +774,7 @@
  "Honnan jössz?": [],
  "Mikor dolgozol?": [],
  "Miért vagy fáradt?": [],
- "Hogyan vagy?": [],
+ "Hogyan mész haza?": [],
  "Mennyi ez?": [],
  "Melyik a ház?": [],
  "Hány év?": [],
@@ -873,7 +871,7 @@
   "A levest nem szeretem."
  ],
  "Tizenegy könyvem van.": [],
- "Tizenkettő hónap.": [],
+ "Nem tizenegy, tizenkettő!": [],
  "Tizenöt perc.": [],
  "Harminc nap.": [],
  "Negyven euró.": [],
@@ -885,8 +883,8 @@
  "Az üzlet közel van.": [
   "Közel van az üzlet."
  ],
- "Az ár nagy.": [
-  "Nagy az ár."
+ "Az ár magas.": [
+  "Magas az ár."
  ],
  "A hús drága.": [
   "Drága a hús."
@@ -982,11 +980,11 @@
  "A munka fontos.": [
   "Fontos a munka."
  ],
- "Hívom az anyát.": [
-  "Az anyát hívom."
+ "Hívom az anyámat.": [
+  "Az anyámat hívom."
  ],
- "Üzenetet írok a barátnak.": [
-  "A barátnak írok üzenetet."
+ "Üzenetet írok a barátomnak.": [
+  "A barátomnak írok üzenetet."
  ],
  "A számítógép drága.": [
   "Drága a számítógép."
@@ -1021,8 +1019,8 @@
  "A barátom sokat dolgozik.": [
   "Sokat dolgozik a barátom."
  ],
- "A barátnő magyarul tanul.": [
-  "Magyarul tanul a barátnő."
+ "A barátnőm magyarul tanul.": [
+  "Magyarul tanul a barátnőm."
  ],
  "Egyedül lakom.": [],
  "A hűtő nagy.": [
@@ -1166,8 +1164,8 @@
  "A szerelem szép.": [
   "Szép a szerelem."
  ],
- "Sokat nevetek a baráttal.": [
-  "A baráttal sokat nevetek."
+ "Sokat nevetek a barátommal.": [
+  "A barátommal sokat nevetek."
  ],
  "A só az asztalon van.": [
   "Az asztalon van a só."
@@ -1323,7 +1321,9 @@
  "A szálloda közel van.": [
   "Közel van a szálloda."
  ],
- "A nap alatt dolgozom.": [],
+ "A nyár alatt sokat dolgozom.": [
+  "Sokat dolgozom a nyár alatt."
+ ],
  "Cukor nélkül iszom a kávét.": [
   "A kávét cukor nélkül iszom."
  ],
@@ -1335,8 +1335,8 @@
   "Tanulok minden nap."
  ],
  "Megint esik az eső.": [],
- "Hamarosan haza megyek.": [
-  "Haza megyek hamarosan."
+ "Hamarosan hazamegyek.": [
+  "Hazamegyek hamarosan."
  ],
  "Nyolc órakor érkezem.": [],
  "Még mindig otthon vagyok.": [],
@@ -1433,7 +1433,7 @@
  "Holnap tanulni fogok.": [
   "Tanulni fogok holnap."
  ],
- "Holnap az orvoshoz menni fogok.": [],
+ "Holnap menni fogok az orvoshoz.": [],
  "Holnap otthon leszek.": [
   "Otthon leszek holnap."
  ],
@@ -1573,9 +1573,7 @@
  "A hűtő működik.": [
   "Működik a hűtő."
  ],
- "Most javítok.": [
-  "Javítok most."
- ],
+ "Biciklit javítok.": [],
  "Nagy a hiba.": [
   "A hiba nagy."
  ],
@@ -1777,8 +1775,8 @@
  "A tűzoltóság gyors.": [
   "Gyors a tűzoltóság."
  ],
- "Ez a szám segélyhívó.": [
-  "Segélyhívó ez a szám."
+ "Ez a szám a segélyhívó.": [
+  "A segélyhívó ez a szám."
  ],
  "Baleset van az utcán.": [
   "Az utcán baleset van."
@@ -1971,7 +1969,7 @@
  ],
  "Húsz éves vagyok.": [],
  "A fiatalok itt vannak.": [],
- "Ez az ismerős.": [],
+ "Ez egy ismerős.": [],
  "A legjobb barát itt van.": [
   "Itt van a legjobb barát."
  ],
@@ -1987,8 +1985,9 @@
  "Ez a meghívó szép.": [
   "Szép ez a meghívó."
  ],
- "Ma találkozom.": [
-  "Találkozom ma."
+ "Ma találkozom valakivel.": [
+  "Találkozom ma valakivel.",
+  "Találkozom valakivel ma."
  ],
  "A család együtt van.": [
   "Együtt van a család."
@@ -2111,8 +2110,8 @@
  "Nem emlékszem.": [],
  "Tíz fok van.": [],
  "Nagy vihar van.": [],
- "Sok köd van most.": [
-  "Most sok köd van."
+ "Nagy köd van most.": [
+  "Most nagy köd van."
  ],
  "Sok felhő van ma.": [
   "Ma sok felhő van."
@@ -2249,14 +2248,14 @@
  "Az ujj kicsi.": [
   "Kicsi az ujj."
  ],
- "A nyak fáj.": [
-  "Fáj a nyak."
+ "Fáj a nyakam.": [
+  "A nyakam fáj."
  ],
  "A szív erős.": [
   "Erős a szív."
  ],
- "A gyomor fáj.": [
-  "Fáj a gyomor."
+ "Fáj a gyomrom.": [
+  "A gyomrom fáj."
  ],
  "Az arc szép.": [
   "Szép az arc."
@@ -2264,11 +2263,11 @@
  "A bőr tiszta.": [
   "Tiszta a bőr."
  ],
- "A váll fáj.": [
-  "Fáj a váll."
+ "Fáj a vállam.": [
+  "A vállam fáj."
  ],
- "A térd beteg.": [
-  "Beteg a térd."
+ "Fáj a térdem.": [
+  "A térdem fáj."
  ],
  "A fehér ing tiszta.": [
   "Tiszta a fehér ing."
@@ -2342,20 +2341,20 @@
  "A homlok meleg.": [
   "Meleg a homlok."
  ],
- "A torok fáj.": [
-  "Fáj a torok."
+ "Fáj a torkom.": [
+  "A torkom fáj."
  ],
  "A csont erős.": [
   "Erős a csont."
  ],
- "Az izom fáj.": [
-  "Fáj az izom."
+ "Fáj az izmom.": [
+  "Az izmom fáj."
  ],
- "A könyök fáj.": [
-  "Fáj a könyök."
+ "Fáj a könyököm.": [
+  "A könyököm fáj."
  ],
- "A boka beteg.": [
-  "Beteg a boka."
+ "Fáj a bokám.": [
+  "A bokám fáj."
  ],
  "A tüdő egészséges.": [
   "Egészséges a tüdő."
@@ -2411,7 +2410,9 @@
  "Az uszoda nyitva van.": [
   "Nyitva van az uszoda."
  ],
- "A pékség korán nyitva van.": [],
+ "A pékség korán nyit.": [
+  "Korán nyit a pékség."
+ ],
  "A könyvesbolt kicsi.": [
   "Kicsi a könyvesbolt."
  ],
@@ -2479,8 +2480,8 @@
   "Dolgozni kezdek."
  ],
  "Befejezek egy könyvet.": [],
- "Remélek jó időt.": [
-  "Jó időt remélek."
+ "Jó időt remélek.": [
+  "Remélek jó időt."
  ],
  "Próbálok magyarul beszélni.": [
   "Magyarul próbálok beszélni.",
@@ -2678,11 +2679,13 @@
  "A kutya az asztal alatt van.": [
   "Az asztal alatt van a kutya."
  ],
- "A ház messze a várostól van.": [
-  "Messze van a ház a várostól."
+ "A ház messze van a várostól.": [
+  "Messze van a ház a várostól.",
+  "A várostól messze van a ház."
  ],
- "A lakás közel a parkhoz van.": [
-  "Közel van a lakás a parkhoz."
+ "A lakás közel van a parkhoz.": [
+  "Közel van a lakás a parkhoz.",
+  "A parkhoz közel van a lakás."
  ],
  "A bolt a szállodától jobbra van.": [
   "A szállodától jobbra van a bolt."
@@ -2830,8 +2833,8 @@
  "A hajkefe a polcon van.": [
   "A polcon van a hajkefe."
  ],
- "A papír zsebkendő a táskában van.": [
-  "A táskában van a papír zsebkendő."
+ "A papírzsebkendő a táskában van.": [
+  "A táskában van a papírzsebkendő."
  ],
  "A nagy tükör a falon van.": [
   "A falon van a nagy tükör."
@@ -2981,10 +2984,12 @@
  "A lakodalom hosszú.": [
   "Hosszú a lakodalom."
  ],
- "A báty a városban dolgozik.": [
-  "A városban dolgozik a báty."
+ "A nagy fiú a báty.": [
+  "A báty a nagy fiú."
  ],
- "A húg diák.": [],
+ "A húgom diák.": [
+  "Diák a húgom."
+ ],
  "A nagy család boldog.": [
   "Boldog a nagy család."
  ],
@@ -3171,8 +3176,8 @@
  "A lány vizet iszik.": [
   "Vizet iszik a lány."
  ],
- "A tanár magyarul beszél.": [
-  "Magyarul beszél a tanár."
+ "A tanár beszél magyarul.": [
+  "Beszél magyarul a tanár."
  ],
  "A baba alszik.": [
   "Alszik a baba."

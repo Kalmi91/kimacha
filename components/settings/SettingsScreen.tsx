@@ -28,6 +28,7 @@ import { BIOLOGY_WORD_COUNT } from '@/lib/biology/count';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
+import MariaRows from '@/components/settings/MariaRows';
 import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
@@ -40,7 +41,6 @@ import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideGrid 
 import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = versionLabel();
-
 // The settings row: BrutalBox on the brutalist palette, today's card row on the classic palette.
 function Row({ onPress, children }: { onPress?: () => void; children: ReactNode }) {
   const g = useGrammarColors();
@@ -88,8 +88,8 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
   // The active theme in the Themes row (name + sample).
   const { id: skinId, skin: activeSkin, mode } = useSkin();
   // In the stepper rows the label cannot be squeezed narrower than this; the stepper wraps below the label first
-  // (112 on a theme with a custom body font / enlarged / letter-spaced text, 64 on today's Neo-brutal and Classic looks: there it does not wrap).
-  const wideText = !!activeSkin.fonts.body || activeSkin.fontScale > 1 || activeSkin.spacingScope === 'all';
+  // (112 on a look or a theme with a custom body font / enlarged / letter-spaced text, 64 on today's Neo-brutal and Classic looks: there it does not wrap).
+  const wideText = !!activeSkin.fonts.body || activeSkin.fontScale > 1 || activeSkin.spacingScope === 'all' || !!activeSkin.look;
   const stepLabel = { minWidth: wideText ? 112 : 64 };
   const colors = Colors[theme];
   const arrowColor = legibleOn(colors.tint, colors.card, 3);
@@ -308,7 +308,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       )}
 
       {reminderAvailable() && <Row><DailyReminderToggle /></Row>}
-
+      {direction[1] === 'es' && <MariaRows Row={Row} />}
       <Row>
         <View style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.tiredButton}</Text>

@@ -138,9 +138,9 @@ describe('theme engine through the context', () => {
 
     act(() => ctx.setSkin('loteria'));
     await flush();
-    expect(ctx.theme).toBe('loteria-light');
-    expect(sk.modeLocked).toBe(true);
-    expect(sk.mode).toBe('light');
+    expect(ctx.theme).toBe('loteria-dark');
+    expect(sk.modeLocked).toBe(false);
+    expect(sk.mode).toBe('dark');
 
     act(() => ctx.setSkin('graffiti'));
     await flush();

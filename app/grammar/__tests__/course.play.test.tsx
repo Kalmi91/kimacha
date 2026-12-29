@@ -39,10 +39,10 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { getDb } from '@/lib/database.web';
 import { setLanguage } from '@/lib/i18n';
 import { GRAMMAR_PROGRESS_KEY, lessonFor } from '@/lib/grammar/syllabus';
-import { buildGrammarRound, isChoiceRoundItem } from '@/lib/games/grammarChoice';
-import { hashString } from '@/lib/shuffle';
+import { isChoiceRoundItem } from '@/lib/games/grammarChoice';
 import GrammarLessonScreen from '../[topic]';
 import GrammarSyllabusScreen from '@/app/(tabs)/course';
+import { kindRound } from '@/test-utils/kindRound';
 import { makeFlush } from '@/test-utils/flush';
 import { resetGrammarTabLevel } from '@/test-utils/grammarTab';
 
@@ -92,11 +92,10 @@ describe('grammar course', () => {
     const lesson = lessonFor('es', 'legacy-fixture')!;
     // a lesson only writes a "done" row at >=80%, so the test always
     // presses the correct answer. GrammarDrill's seed comes from Date.now();
-    // with it mocked, it can be precomputed with the same `buildGrammarRound`.
+    // with it mocked, `kindRound` precomputes the same round.
     const now = 1700000000000;
     jest.spyOn(Date, 'now').mockReturnValue(now);
-    const seed = hashString(`${lesson.topic}:${now}`);
-    const round = buildGrammarRound(lesson, seed).filter(isChoiceRoundItem);
+    const round = kindRound(lesson, 'choice', now, isChoiceRoundItem);
 
     const view = render(<GrammarLessonScreen />);
     await flush(4);
@@ -126,7 +125,7 @@ describe('grammar course', () => {
     const rows = await getDb().getGameProgress(GRAMMAR_PROGRESS_KEY);
     const row = rows.find((r) => r.itemId === 'legacy-fixture:choice');
     expect(row?.state).toBe('done');
-    expect((row?.data as { total?: number })?.total).toBe(lesson.items.length);
+    expect((row?.data as { total?: number })?.total).toBe(round.length);
 
     (Date.now as jest.Mock).mockRestore();
     view.unmount();

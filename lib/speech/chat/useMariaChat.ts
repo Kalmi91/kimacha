@@ -11,7 +11,7 @@ import { loadTalkMemory } from '@/lib/speech/talk/store';
 import { sendTranscriptPart, talkLogOn } from '@/lib/speech/talk/transcript';
 
 import { tooHard } from './level';
-import { askNotify, cancelMaria, notifyAllowed, scheduleMaria } from './notify';
+import { askNotify, cancelMaria, scheduleMaria } from './notify';
 import { firstOpener, openerGroup } from './openers';
 import { buildChatMessages, buildChatSystem } from './prompt';
 import { CHAT_REPLY_SCHEMA, parseChatReply } from './reply';
@@ -35,7 +35,6 @@ export function useMariaChat(source: Lang) {
   const [state, setState] = useState<ChatState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TalkFail | null>(null);
-  const [bell, setBell] = useState(false);
   const [asking, setAsking] = useState(false);
 
   const st = useRef<ChatState | null>(null);
@@ -99,8 +98,6 @@ export function useMariaChat(source: Lang) {
     };
     if (!alive.current) return;
     plan(replan({ ...s, seenAt: now }, group, now));
-    const allowed = await notifyAllowed();
-    setBell(alert.current.on && allowed);
     void flush();
   }, [source, plan, flush]);
 
@@ -152,7 +149,6 @@ export function useMariaChat(source: Lang) {
     setAsking(false);
     alert.current = { asked: true, on: granted && alert.current.on };
     void saveAlert(getDb(), alert.current);
-    setBell(alert.current.on);
     if (st.current) plan(st.current);
   }, [plan]);
 
@@ -166,27 +162,6 @@ export function useMariaChat(source: Lang) {
     void ask();
     return true;
   }, [ask, busy, commit, permission]);
-
-  const toggleBell = useCallback(async () => {
-    const s = st.current;
-    const ctx = context.current;
-    if (!s || !ctx) return;
-    const on = bell ? false : await askNotify();
-    alert.current = { asked: true, on };
-    void saveAlert(getDb(), alert.current);
-    setBell(on);
-    plan(on ? replan(st.current ?? s, openerGroup(ctx.level), Date.now()) : s);
-  }, [bell, plan]);
-
-  // Her notes about the learner go, and the waiting messages that were written from them.
-  const forget = useCallback(() => {
-    const s = st.current;
-    const ctx = context.current;
-    if (!s || !ctx) return;
-    facts.current = [];
-    void saveFacts(getDb(), []);
-    plan(replan({ ...s, memo: '' }, openerGroup(ctx.level), Date.now(), []));
-  }, [plan]);
 
   const say = useCallback((text: string) => {
     stopSpeaking();
@@ -202,5 +177,5 @@ export function useMariaChat(source: Lang) {
     };
   }, []);
 
-  return { state, busy, error, bell, asking, open, send, retry: ask, toggleBell, forget, say };
+  return { state, busy, error, asking, open, send, retry: ask, say };
 }

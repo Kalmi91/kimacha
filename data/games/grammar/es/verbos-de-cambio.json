@@ -346,6 +346,76 @@
         "en": "turns into, becomes (convertirse, present)",
         "es": "convierte (presente de convertirse)"
       }
+    },
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "insoportables",
+      "gloss": {
+        "en": "unbearable",
+        "es": "que nadie puede soportar"
+      }
+    },
+    {
+      "word": "gran",
+      "gloss": {
+        "en": "great, big (before a singular noun)",
+        "es": "grande, delante de un nombre singular"
+      }
+    },
+    {
+      "word": "vegetariano",
+      "gloss": {
+        "en": "vegetarian",
+        "es": "persona que no come carne"
+      }
+    },
+    {
+      "word": "separación",
+      "gloss": {
+        "en": "separation",
+        "es": "cuando una pareja se separa"
+      }
+    },
+    {
+      "word": "desconfiado",
+      "gloss": {
+        "en": "distrustful",
+        "es": "que no confía en nadie"
+      }
+    },
+    {
+      "word": "médicas",
+      "gloss": {
+        "en": "doctors (women)",
+        "es": "mujeres que curan a los enfermos"
+      }
+    },
+    {
+      "word": "presidenta",
+      "gloss": {
+        "en": "president (woman)",
+        "es": "mujer que dirige un país"
+      }
+    },
+    {
+      "word": "príncipe",
+      "gloss": {
+        "en": "prince",
+        "es": "hijo de un rey"
+      }
+    },
+    {
+      "word": "tontería",
+      "gloss": {
+        "en": "silly thing",
+        "es": "cosa sin importancia"
+      }
     }
   ],
   "items": [
@@ -1185,6 +1255,902 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "vc-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "My boss gets nervous.",
+        "es": "Mi jefe se pone nervioso."
+      },
+      "answer": "Mi jefe se puso nervioso.",
+      "wordIds": [
+        "198",
+        "422"
+      ],
+      "why": {
+        "en": "Ponerse: a short change of mood, health or colour (se pone → se puso).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se pone → se puso)."
+      }
+    },
+    {
+      "id": "vc-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "The water turns into ice.",
+        "es": "El agua se convierte en hielo."
+      },
+      "answer": "El agua se convirtió en hielo.",
+      "wordIds": [
+        "844"
+      ],
+      "why": {
+        "en": "Convertirse en + noun: a complete transformation (se convierte → se convirtió).",
+        "es": "Convertirse en + sustantivo: una transformación completa (se convierte → se convirtió)."
+      }
+    },
+    {
+      "id": "vc-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "His daughters become famous.",
+        "es": "Sus hijas se hacen famosas."
+      },
+      "answer": "Sus hijas se hicieron famosas.",
+      "wordIds": [
+        "4367",
+        "76",
+        "848"
+      ],
+      "why": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hacen → se hicieron).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hacen → se hicieron)."
+      }
+    },
+    {
+      "id": "vc-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "My uncle loses his job.",
+        "es": "Mi tío se queda sin trabajo."
+      },
+      "answer": "Mi tío se quedó sin trabajo.",
+      "wordIds": [
+        "705",
+        "96",
+        "49"
+      ],
+      "why": {
+        "en": "Quedarse: the state that results from something that happened (se queda → se quedó).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (se queda → se quedó)."
+      }
+    },
+    {
+      "id": "vc-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The boy went red.",
+        "es": "El niño se puso rojo."
+      },
+      "answer": "Los niños se pusieron rojos.",
+      "wordIds": [
+        "198",
+        "616",
+        "45"
+      ],
+      "why": {
+        "en": "Ponerse: a short change of mood, health or colour (rojo → rojos).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (rojo → rojos)."
+      }
+    },
+    {
+      "id": "vc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The actress went mad.",
+        "es": "La actriz se volvió loca."
+      },
+      "answer": "Las actrices se volvieron locas.",
+      "wordIds": [
+        "201",
+        "1596",
+        "4058"
+      ],
+      "why": {
+        "en": "Volverse: a change of character, usually lasting (loca → locas).",
+        "es": "Volverse: cambio de carácter, casi siempre duradero (loca → locas)."
+      }
+    },
+    {
+      "id": "vc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "My neighbour went deaf.",
+        "es": "Mi vecino se quedó sordo."
+      },
+      "answer": "Mis vecinos se quedaron sordos.",
+      "wordIds": [
+        "705",
+        "3752",
+        "385"
+      ],
+      "why": {
+        "en": "Quedarse: the state that results from something that happened (sordo → sordos).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (sordo → sordos)."
+      }
+    },
+    {
+      "id": "vc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Ana used to be shy. Now she is very open. (volverse)",
+        "es": "Antes Ana era tímida. Ahora es muy abierta."
+      },
+      "answer": "Ana se ha vuelto muy abierta.",
+      "accept": [
+        "Ana se volvió muy abierta."
+      ],
+      "wordIds": [
+        "171",
+        "11",
+        "1162",
+        "54",
+        "147"
+      ],
+      "why": {
+        "en": "Volverse: a change of character, usually lasting (se ha vuelto abierta).",
+        "es": "Volverse: cambio de carácter, casi siempre duradero (se ha vuelto abierta)."
+      }
+    },
+    {
+      "id": "vc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "My cousin studied a lot. Now he is a lawyer. (hacerse)",
+        "es": "Mi primo estudió mucho. Ahora es abogado."
+      },
+      "answer": "Mi primo se hizo abogado.",
+      "accept": [
+        "Mi primo se ha hecho abogado."
+      ],
+      "wordIds": [
+        "212",
+        "66",
+        "54",
+        "76"
+      ],
+      "why": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hizo abogado).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hizo abogado)."
+      }
+    },
+    {
+      "id": "vc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "The village was small. Now it is a big city. (convertirse en)",
+        "es": "El pueblo era pequeño. Ahora es una gran ciudad."
+      },
+      "answer": "El pueblo se convirtió en una gran ciudad.",
+      "accept": [
+        "El pueblo se ha convertido en una gran ciudad."
+      ],
+      "wordIds": [
+        "3787",
+        "11",
+        "61",
+        "54",
+        "844"
+      ],
+      "why": {
+        "en": "Convertirse en + noun: a complete transformation (se convirtió en una gran ciudad).",
+        "es": "Convertirse en + sustantivo: una transformación completa (se convirtió en una gran ciudad)."
+      }
+    },
+    {
+      "id": "vc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Al oír la noticia, mi madre se ___ pálida y se ___ callada. (ponerse; quedarse)",
+      "answers": [
+        "puso",
+        "quedó"
+      ],
+      "tr": {
+        "en": "On hearing the news, my mother went pale and fell silent.",
+        "es": "Al oír la noticia, mi madre se puso pálida y se quedó callada. (ponerse; quedarse)"
+      },
+      "why": {
+        "en": "Ponerse: a short change of mood, health or colour (se puso pálida, se quedó callada).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se puso pálida, se quedó callada)."
+      }
+    },
+    {
+      "id": "vc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Su abuelo ___ a ___ ministro después de muchos años. (llegar a ser)",
+      "answers": [
+        "llegó",
+        "ser"
+      ],
+      "tr": {
+        "en": "His grandfather became a minister after many years.",
+        "es": "Su abuelo llegó a ser ministro después de muchos años. (llegar a ser)"
+      },
+      "why": {
+        "en": "Llegar a ser: a long process with effort (llegó a ser ministro).",
+        "es": "Llegar a ser: un proceso largo con esfuerzo (llegó a ser ministro)."
+      }
+    },
+    {
+      "id": "vc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El príncipe se ___ ___ una rana. (convertirse)",
+      "answers": [
+        "convirtió",
+        "en"
+      ],
+      "tr": {
+        "en": "The prince turned into a frog.",
+        "es": "El príncipe se convirtió en una rana. (convertirse)"
+      },
+      "why": {
+        "en": "Convertirse en + noun: a complete transformation (se convirtió en una rana).",
+        "es": "Convertirse en + sustantivo: una transformación completa (se convirtió en una rana)."
+      }
+    },
+    {
+      "id": "vc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Con el dinero se ha ___ egoísta y se ha ___ sin amigos. (volverse; quedarse)",
+      "answers": [
+        "vuelto",
+        "quedado"
+      ],
+      "tr": {
+        "en": "With the money he has become selfish and has been left without friends.",
+        "es": "Con el dinero se ha vuelto egoísta y se ha quedado sin amigos. (volverse; quedarse)"
+      },
+      "why": {
+        "en": "Volverse: a change of character, usually lasting (se ha vuelto egoísta).",
+        "es": "Volverse: cambio de carácter, casi siempre duradero (se ha vuelto egoísta)."
+      }
+    },
+    {
+      "id": "vc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cada vez que ve sangre, se ___ malo y se ___ blanco. (ponerse; quedarse)",
+      "answers": [
+        "pone",
+        "queda"
+      ],
+      "tr": {
+        "en": "Every time he sees blood, he feels sick and goes white.",
+        "es": "Cada vez que ve sangre, se pone malo y se queda blanco. (ponerse; quedarse)"
+      },
+      "why": {
+        "en": "Ponerse: a short change of mood, health or colour (se pone malo).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se pone malo)."
+      }
+    },
+    {
+      "id": "vc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis tíos se ___ ricos vendiendo pisos y se ___ insoportables. (hacerse; volverse)",
+      "answers": [
+        "hicieron",
+        "volvieron"
+      ],
+      "tr": {
+        "en": "My aunt and uncle got rich selling flats and became unbearable.",
+        "es": "Mis tíos se hicieron ricos vendiendo pisos y se volvieron insoportables. (hacerse; volverse)"
+      },
+      "why": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hicieron ricos).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hicieron ricos)."
+      }
+    },
+    {
+      "id": "vc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Vamos ya: se está ___ tarde y me estoy ___ nerviosa. (hacerse; ponerse)",
+      "answers": [
+        "haciendo",
+        "poniendo"
+      ],
+      "tr": {
+        "en": "Let's go: it's getting late and I'm getting nervous.",
+        "es": "Vamos ya: se está haciendo tarde y me estoy poniendo nerviosa. (hacerse; ponerse)"
+      },
+      "why": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hace tarde).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hace tarde)."
+      }
+    },
+    {
+      "id": "vc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La fábrica vieja se ha ___ ___ un museo. (convertirse)",
+      "answers": [
+        "convertido",
+        "en"
+      ],
+      "tr": {
+        "en": "The old factory has turned into a museum.",
+        "es": "La fábrica vieja se ha convertido en un museo. (convertirse)"
+      },
+      "why": {
+        "en": "Convertirse en + noun: a complete transformation (se ha convertido en un museo).",
+        "es": "Convertirse en + sustantivo: una transformación completa (se ha convertido en un museo)."
+      }
+    },
+    {
+      "id": "vc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tras la muerte de su esposo, se ___ sola y se ___ muy callada. (quedarse; volverse)",
+      "answers": [
+        "quedó",
+        "volvió"
+      ],
+      "tr": {
+        "en": "After her husband's death she was left alone and became very quiet.",
+        "es": "Tras la muerte de su esposo, se quedó sola y se volvió muy callada. (quedarse; volverse)"
+      },
+      "why": {
+        "en": "Quedarse: the state that results from something that happened (se quedó sola).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (se quedó sola)."
+      }
+    },
+    {
+      "id": "vc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No te ___ triste; un día ___ a ser una gran cantante. (ponerse; llegar)",
+      "answers": [
+        "pongas",
+        "llegarás"
+      ],
+      "tr": {
+        "en": "Don't be sad; one day you'll become a great singer.",
+        "es": "No te pongas triste; un día llegarás a ser una gran cantante. (ponerse; llegar)"
+      },
+      "why": {
+        "en": "Llegar a ser: a long process with effort (llegarás a ser).",
+        "es": "Llegar a ser: un proceso largo con esfuerzo (llegarás a ser)."
+      }
+    },
+    {
+      "id": "vc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana se hizo enferma ayer.",
+      "wrongIndex": 3,
+      "answer": "puso",
+      "explain": {
+        "en": "Ponerse: a short change of mood, health or colour (se puso enferma).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se puso enferma)."
+      },
+      "tr": {
+        "en": "My sister fell ill yesterday.",
+        "es": "Mi hermana se puso enferma ayer."
+      }
+    },
+    {
+      "id": "vc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "El vino se convirtió a vinagre.",
+      "wrongIndex": 4,
+      "answer": "en",
+      "explain": {
+        "en": "Convertirse en + noun: a complete transformation (se convirtió en vinagre).",
+        "es": "Convertirse en + sustantivo: una transformación completa (se convirtió en vinagre)."
+      },
+      "tr": {
+        "en": "The wine turned into vinegar.",
+        "es": "El vino se convirtió en vinagre."
+      }
+    },
+    {
+      "id": "vc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Luis se puso vegetariano hace dos años.",
+      "wrongIndex": 2,
+      "answer": "hizo",
+      "explain": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hizo vegetariano).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hizo vegetariano)."
+      },
+      "tr": {
+        "en": "Luis became a vegetarian two years ago.",
+        "es": "Luis se hizo vegetariano hace dos años."
+      }
+    },
+    {
+      "id": "vc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Después del golpe se hizo ciego.",
+      "wrongIndex": 4,
+      "answer": "quedó",
+      "explain": {
+        "en": "Quedarse: the state that results from something that happened (se quedó ciego).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (se quedó ciego)."
+      },
+      "tr": {
+        "en": "After the blow he went blind.",
+        "es": "Después del golpe se quedó ciego."
+      }
+    },
+    {
+      "id": "vc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "El cielo se ha hecho gris.",
+      "wrongIndex": 4,
+      "answer": "puesto",
+      "explain": {
+        "en": "Ponerse: a short change of mood, health or colour (se ha puesto gris).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se ha puesto gris)."
+      },
+      "tr": {
+        "en": "The sky has turned grey.",
+        "es": "El cielo se ha puesto gris."
+      }
+    },
+    {
+      "id": "vc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llegó en ser presidenta del país.",
+      "wrongIndex": 1,
+      "answer": "a",
+      "explain": {
+        "en": "Llegar a ser: a long process with effort (llegó a ser presidenta).",
+        "es": "Llegar a ser: un proceso largo con esfuerzo (llegó a ser presidenta)."
+      },
+      "tr": {
+        "en": "She became president of the country.",
+        "es": "Llegó a ser presidenta del país."
+      }
+    },
+    {
+      "id": "vc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Desde que es famoso, se ha vuelta antipático.",
+      "wrongIndex": 6,
+      "answer": "vuelto",
+      "explain": {
+        "en": "Volverse: a change of character, usually lasting (se ha vuelto antipático).",
+        "es": "Volverse: cambio de carácter, casi siempre duradero (se ha vuelto antipático)."
+      },
+      "tr": {
+        "en": "Since he became famous, he has become unfriendly.",
+        "es": "Desde que es famoso, se ha vuelto antipático."
+      }
+    },
+    {
+      "id": "vc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me pongo embarazada en enero.",
+      "wrongIndex": 1,
+      "answer": "quedé",
+      "explain": {
+        "en": "Quedarse: the state that results from something that happened (me quedé embarazada).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (me quedé embarazada)."
+      },
+      "tr": {
+        "en": "I got pregnant in January.",
+        "es": "Me quedé embarazada en enero."
+      }
+    },
+    {
+      "id": "vc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres se hacen contentos cuando los llamo.",
+      "wrongIndex": 3,
+      "answer": "ponen",
+      "explain": {
+        "en": "Ponerse: a short change of mood, health or colour (se ponen contentos).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se ponen contentos)."
+      },
+      "tr": {
+        "en": "My parents are happy when I call them.",
+        "es": "Mis padres se ponen contentos cuando los llamo."
+      }
+    },
+    {
+      "id": "vc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Con los años nos ponemos viejos.",
+      "wrongIndex": 4,
+      "answer": "hacemos",
+      "explain": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (nos hacemos viejos).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (nos hacemos viejos)."
+      },
+      "tr": {
+        "en": "Over the years we get old.",
+        "es": "Con los años nos hacemos viejos."
+      }
+    },
+    {
+      "id": "vc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "quedarse"
+      ],
+      "es": "Cuando lo miré, él ___ rojo.",
+      "word": "ponerse",
+      "answer": "se puso",
+      "tr": {
+        "en": "When I looked at him, he blushed.",
+        "es": "Cuando lo miré, él se puso rojo."
+      },
+      "why": {
+        "en": "Ponerse: a short change of mood, health or colour (se puso rojo).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se puso rojo)."
+      }
+    },
+    {
+      "id": "vc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "quedarse"
+      ],
+      "es": "El año pasado mi hermano ___ policía.",
+      "word": "hacerse",
+      "answer": "se hizo",
+      "tr": {
+        "en": "Last year my brother became a police officer.",
+        "es": "El año pasado mi hermano se hizo policía."
+      },
+      "why": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hizo policía).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hizo policía)."
+      }
+    },
+    {
+      "id": "vc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "quedarse"
+      ],
+      "es": "Anoche mi abuelo ___ dormido en el sillón.",
+      "word": "quedarse",
+      "answer": "se quedó",
+      "tr": {
+        "en": "Last night my grandfather fell asleep in the armchair.",
+        "es": "Anoche mi abuelo se quedó dormido en el sillón."
+      },
+      "why": {
+        "en": "Quedarse: the state that results from something that happened (se quedó dormido).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (se quedó dormido)."
+      }
+    },
+    {
+      "id": "vc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volverse",
+        "convertirse",
+        "llegar"
+      ],
+      "es": "Con la edad, algunos ___ más pacientes.",
+      "word": "volverse",
+      "answer": "se vuelven",
+      "tr": {
+        "en": "With age, some people become more patient.",
+        "es": "Con la edad, algunos se vuelven más pacientes."
+      },
+      "why": {
+        "en": "Volverse: a change of character, usually lasting (se vuelven pacientes).",
+        "es": "Volverse: cambio de carácter, casi siempre duradero (se vuelven pacientes)."
+      }
+    },
+    {
+      "id": "vc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volverse",
+        "convertirse",
+        "llegar"
+      ],
+      "es": "Si calientas el hielo, ___ en agua.",
+      "word": "convertirse",
+      "answer": "se convierte",
+      "tr": {
+        "en": "If you heat ice, it turns into water.",
+        "es": "Si calientas el hielo, se convierte en agua."
+      },
+      "why": {
+        "en": "Convertirse en + noun: a complete transformation (se convierte en agua).",
+        "es": "Convertirse en + sustantivo: una transformación completa (se convierte en agua)."
+      }
+    },
+    {
+      "id": "vc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volverse",
+        "convertirse",
+        "llegar"
+      ],
+      "es": "Esa niña pobre ___ a ser reina.",
+      "word": "llegar",
+      "answer": "llegó",
+      "tr": {
+        "en": "That poor girl became a queen.",
+        "es": "Esa niña pobre llegó a ser reina."
+      },
+      "why": {
+        "en": "Llegar a ser: a long process with effort (llegó a ser reina).",
+        "es": "Llegar a ser: un proceso largo con esfuerzo (llegó a ser reina)."
+      }
+    },
+    {
+      "id": "vc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "quedarse"
+      ],
+      "es": "Tras el incendio, tres familias ___ sin casa.",
+      "word": "quedarse",
+      "answer": "se quedaron",
+      "tr": {
+        "en": "After the fire, three families were left homeless.",
+        "es": "Tras el incendio, tres familias se quedaron sin casa."
+      },
+      "why": {
+        "en": "Quedarse: the state that results from something that happened (se quedaron sin casa).",
+        "es": "Quedarse: el estado que resulta de algo que pasó (se quedaron sin casa)."
+      }
+    },
+    {
+      "id": "vc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "volverse"
+      ],
+      "es": "Desde la separación, Carlos ___ muy desconfiado.",
+      "word": "volverse",
+      "answer": "se ha vuelto",
+      "accept": [
+        "se volvió"
+      ],
+      "tr": {
+        "en": "Since the separation, Carlos has become very distrustful.",
+        "es": "Desde la separación, Carlos se ha vuelto muy desconfiado."
+      },
+      "why": {
+        "en": "Volverse: a change of character, usually lasting (se ha vuelto desconfiado).",
+        "es": "Volverse: cambio de carácter, casi siempre duradero (se ha vuelto desconfiado)."
+      }
+    },
+    {
+      "id": "vc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "volverse"
+      ],
+      "es": "Los perros ___ tristes cuando nos vamos.",
+      "word": "ponerse",
+      "answer": "se ponen",
+      "tr": {
+        "en": "The dogs get sad when we leave.",
+        "es": "Los perros se ponen tristes cuando nos vamos."
+      },
+      "why": {
+        "en": "Ponerse: a short change of mood, health or colour (se ponen tristes).",
+        "es": "Ponerse: cambio de ánimo, salud o color que dura poco (se ponen tristes)."
+      }
+    },
+    {
+      "id": "vc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ponerse",
+        "hacerse",
+        "volverse"
+      ],
+      "es": "Mis amigas ___ médicas hace años.",
+      "word": "hacerse",
+      "answer": "se hicieron",
+      "tr": {
+        "en": "My friends became doctors years ago.",
+        "es": "Mis amigas se hicieron médicas hace años."
+      },
+      "why": {
+        "en": "Hacerse: a chosen or natural change, such as job, beliefs, age or money (se hicieron médicas).",
+        "es": "Hacerse: cambio buscado o natural, como profesión, ideas, edad o dinero (se hicieron médicas)."
+      }
+    },
+    {
+      "id": "vc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother got furious with me.",
+        "es": "Mi madre se puso furiosa conmigo."
+      },
+      "es": "Mi madre se puso furiosa conmigo."
+    },
+    {
+      "id": "vc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The bread has gone hard.",
+        "es": "El pan se ha quedado duro."
+      },
+      "es": "El pan se ha quedado duro."
+    },
+    {
+      "id": "vc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He wants to get rich without working.",
+        "es": "Quiere hacerse rico sin trabajar."
+      },
+      "es": "Quiere hacerse rico sin trabajar.",
+      "accept": [
+        "Sin trabajar quiere hacerse rico"
+      ]
+    },
+    {
+      "id": "vc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My dream came true.",
+        "es": "Mi sueño se convirtió en realidad."
+      },
+      "es": "Mi sueño se convirtió en realidad."
+    },
+    {
+      "id": "vc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We ran out of milk this morning.",
+        "es": "Nos quedamos sin leche esta mañana."
+      },
+      "es": "Nos quedamos sin leche esta mañana.",
+      "accept": [
+        "Esta mañana nos quedamos sin leche"
+      ]
+    },
+    {
+      "id": "vc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Don't get like that over something silly.",
+        "es": "No te pongas así por una tontería."
+      },
+      "es": "No te pongas así por una tontería.",
+      "accept": [
+        "Por una tontería no te pongas así"
+      ]
+    },
+    {
+      "id": "vc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He went mad with love for her.",
+        "es": "Se volvió loco de amor por ella."
+      },
+      "es": "Se volvió loco de amor por ella."
+    },
+    {
+      "id": "vc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The sky is turning black.",
+        "es": "El cielo se está poniendo negro."
+      },
+      "es": "El cielo se está poniendo negro.",
+      "accept": [
+        "Se está poniendo negro el cielo"
+      ]
+    },
+    {
+      "id": "vc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "He never became a good actor.",
+        "es": "Nunca llegó a ser un buen actor."
+      },
+      "es": "Nunca llegó a ser un buen actor."
+    },
+    {
+      "id": "vc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Sales have become very difficult.",
+        "es": "Las ventas se han vuelto muy difíciles."
+      },
+      "es": "Las ventas se han vuelto muy difíciles."
     }
   ]
 }

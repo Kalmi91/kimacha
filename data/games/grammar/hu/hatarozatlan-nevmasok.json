@@ -849,6 +849,7 @@
       "verb": "hol?",
       "person": "minden-",
       "answer": "mindenhol",
+      "accept": ["mindenütt"],
       "table": "nevmas-rendszer"
     },
     {
@@ -961,6 +962,7 @@
       "verb": "mikor?",
       "person": "se-",
       "answer": "soha",
+      "accept": ["sose", "sosem"],
       "table": "nevmas-rendszer"
     },
     {

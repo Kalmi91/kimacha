@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
@@ -11,6 +12,7 @@ import { t } from '@/lib/i18n';
 import type { GrammarTopicData } from '@/lib/games/content';
 import {
   LESSON_TEST_PASS_PCT,
+  askedAfterTest,
   buildLessonTest,
   mergeLessonTestResult,
   type LessonTestQuestion,
@@ -97,7 +99,11 @@ export default function LessonTest({
   // the question view waits for the accent setting to be read (a failed read keeps the stored value).
   const [strictReady, setStrictReady] = useState(false);
   const [phase, setPhase] = useState<Phase>('running');
-  const [dealt, setDealt] = useState(() => deal(new Set(previous?.missed ?? []), new Set()));
+  const [dealt, setDealt] = useState(() => {
+    // the questions of the earlier tests are avoided until every one was asked; the missed ones still come first
+    const missed = new Set(previous?.missed ?? []);
+    return deal(missed, new Set((previous?.asked ?? []).filter((id) => !missed.has(id))));
+  });
   const questions = dealt.questions;
   const [index, setIndex] = useState(0);
   // the XP the last right answer gave (FB591); the chip fades it
@@ -126,9 +132,10 @@ export default function LessonTest({
     const correct = all.filter((a) => a.correct).length;
     const total = all.length;
     const missedQs = all.filter((a) => !a.correct).map((a) => a.q);
-    setDealt((d) => ({ ...d, missed: new Set(missedQs.map((q) => q.id)) }));
+    const asked = askedAfterTest(lesson, [...(previous?.asked ?? []), ...dealt.used], questions.map((q) => q.id), learnedLang, contentLang);
+    setDealt((d) => ({ ...d, missed: new Set(missedQs.map((q) => q.id)), used: new Set(asked) }));
     const merged = mergeLessonTestResult(previous, correct, total, localDateString(), missedQs.map((q) => q.id));
-    onSave(merged);
+    onSave({ ...merged, asked });
     setSummary({
       correct,
       total,

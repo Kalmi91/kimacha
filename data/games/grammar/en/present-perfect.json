@@ -565,7 +565,7 @@
       "sentence": "Have you ___ been to Mexico?",
       "options": [
         "ever",
-        "never",
+        "yesterday",
         "since"
       ],
       "correct": 0,
@@ -574,9 +574,9 @@
         "es": "En una pregunta sobre experiencia se usa «ever»: Have you ever been to Mexico?"
       },
       "wrong": {
-        "never": {
-          "en": "“Never” is a negative by itself (I have never been); in a question use “ever”.",
-          "es": "«Never» ya es negativo por sí solo (I have never been); en una pregunta se usa «ever»."
+        "yesterday": {
+          "en": "Yesterday is a finished time, and it goes at the end with the past simple.",
+          "es": "Yesterday es un tiempo terminado y va al final, con el pasado simple."
         },
         "since": {
           "en": "“Since” is followed by a starting point (since 2020); the word for “ever” is “ever”.",

@@ -332,6 +332,29 @@
     "en": "Estar and a participle together tell you what state something or someone is in after an action. If someone opened the door, the door is open. If someone closed the shop, the shop is closed. What matters here is not the action but its result, which you can see now. The participle then behaves like an adjective, so it agrees with the subject in gender and number. The tense is carried by estar. To say the action itself in the passive, someone closed it, you use ser and a participle, but that is the topic of the passive lesson. A few participles are irregular, and it is worth learning them separately.",
     "es": "Estar y un participio juntos dicen en qué estado está algo o alguien después de una acción. Si alguien abrió la puerta, la puerta está abierta. Si alguien cerró la tienda, la tienda está cerrada. Lo importante no es la acción, sino su resultado, que se ve ahora. El participio se comporta entonces como un adjetivo, por eso concuerda con el sujeto en género y número. El tiempo lo lleva estar. Para decir la acción misma en pasiva, alguien la cerró, se usa ser y un participio, pero ese es el tema de la lección de la pasiva. Algunos participios son irregulares y conviene aprenderlos aparte."
   },
+  "glossary": [
+    {
+      "word": "basada",
+      "gloss": {
+        "en": "based",
+        "es": "que viene de otra cosa"
+      }
+    },
+    {
+      "word": "cansar",
+      "gloss": {
+        "en": "to tire",
+        "es": "hacer que alguien esté cansado"
+      }
+    },
+    {
+      "word": "enamorar",
+      "gloss": {
+        "en": "to make fall in love",
+        "es": "despertar amor en alguien"
+      }
+    }
+  ],
   "items": [
     {
       "id": "ep-01",
@@ -1187,6 +1210,923 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "ep-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "They have already closed the shop.",
+        "es": "Ya cerraron la tienda."
+      },
+      "answer": "La tienda ya está cerrada.",
+      "accept": [
+        "La tienda está cerrada ya.",
+        "Ya está cerrada la tienda.",
+        "La tienda está cerrada."
+      ],
+      "wordIds": [
+        "235",
+        "2"
+      ],
+      "why": {
+        "en": "With estar the participle agrees like an adjective: la tienda → cerrada.",
+        "es": "Con estar el participio concuerda como un adjetivo: la tienda → cerrada."
+      }
+    },
+    {
+      "id": "ep-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "I have already written the letters.",
+        "es": "Ya escribí las cartas."
+      },
+      "answer": "Las cartas ya están escritas.",
+      "accept": [
+        "Las cartas están escritas.",
+        "Ya están escritas las cartas."
+      ],
+      "wordIds": [
+        "146",
+        "274",
+        "2"
+      ],
+      "why": {
+        "en": "The participle is irregular and also agrees: escribir → escritas.",
+        "es": "El participio es irregular y además concuerda: escribir → escritas."
+      }
+    },
+    {
+      "id": "ep-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "My son broke the toy.",
+        "es": "Mi hijo rompió el juguete."
+      },
+      "answer": "El juguete está roto.",
+      "wordIds": [
+        "329",
+        "2"
+      ],
+      "why": {
+        "en": "The participle is irregular and also agrees: romper → roto.",
+        "es": "El participio es irregular y además concuerda: romper → roto."
+      }
+    },
+    {
+      "id": "ep-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "I have already prepared the food.",
+        "es": "Ya preparé la comida."
+      },
+      "answer": "La comida ya está preparada.",
+      "accept": [
+        "La comida está preparada.",
+        "Ya está preparada la comida."
+      ],
+      "wordIds": [
+        "333",
+        "25",
+        "2"
+      ],
+      "why": {
+        "en": "With estar the participle agrees like an adjective: la comida → preparada.",
+        "es": "Con estar el participio concuerda como un adjetivo: la comida → preparada."
+      }
+    },
+    {
+      "id": "ep-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "The children fell asleep.",
+        "es": "Los niños se durmieron."
+      },
+      "answer": "Los niños están dormidos.",
+      "wordIds": [
+        "45",
+        "213",
+        "2"
+      ],
+      "why": {
+        "en": "Estar + participle shows the result of an action: se durmieron → están dormidos.",
+        "es": "Estar + participio muestra el resultado de una acción: se durmieron → están dormidos."
+      }
+    },
+    {
+      "id": "ep-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "participio"
+      },
+      "prompt": {
+        "en": "Ana sat down on the chair.",
+        "es": "Ana se sentó en la silla."
+      },
+      "answer": "Ana está sentada en la silla.",
+      "wordIds": [
+        "1016",
+        "4450",
+        "2"
+      ],
+      "why": {
+        "en": "Estar + participle shows the result of an action: se sentó → está sentada.",
+        "es": "Estar + participio muestra el resultado de una acción: se sentó → está sentada."
+      }
+    },
+    {
+      "id": "ep-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The book is open.",
+        "es": "El libro está abierto."
+      },
+      "answer": "Los libros están abiertos.",
+      "wordIds": [
+        "2",
+        "147",
+        "124"
+      ],
+      "why": {
+        "en": "With estar the participle agrees like an adjective: los libros → abiertos.",
+        "es": "Con estar el participio concuerda como un adjetivo: los libros → abiertos."
+      }
+    },
+    {
+      "id": "ep-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The chair is broken.",
+        "es": "La silla está rota."
+      },
+      "answer": "Las sillas están rotas.",
+      "wordIds": [
+        "4450",
+        "2",
+        "329",
+        "612"
+      ],
+      "why": {
+        "en": "The participle is irregular and also agrees: las sillas → rotas.",
+        "es": "El participio es irregular y además concuerda: las sillas → rotas."
+      }
+    },
+    {
+      "id": "ep-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "The table is set.",
+        "es": "La mesa está puesta."
+      },
+      "answer": "La mesa estaba puesta.",
+      "wordIds": [
+        "2",
+        "198"
+      ],
+      "why": {
+        "en": "The participle is irregular and also agrees: poner → puesta.",
+        "es": "El participio es irregular y además concuerda: poner → puesta."
+      }
+    },
+    {
+      "id": "ep-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "My grandparents are very worried.",
+        "es": "Mis abuelos están muy preocupados."
+      },
+      "answer": "Mis abuelos estaban muy preocupados.",
+      "wordIds": [
+        "619",
+        "2",
+        "774"
+      ],
+      "why": {
+        "en": "With estar the participle agrees like an adjective: mis abuelos → preocupados.",
+        "es": "Con estar el participio concuerda como un adjetivo: mis abuelos → preocupados."
+      }
+    },
+    {
+      "id": "ep-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La puerta está ___, pero los balcones están ___. (cerrar; abrir)",
+      "answers": [
+        "cerrada",
+        "abiertos"
+      ],
+      "tr": {
+        "en": "The door is closed, but the balconies are open.",
+        "es": "La puerta está cerrada, pero los balcones están abiertos. (cerrar; abrir)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: puerta cerrada, balcones abiertos.",
+        "es": "Cada participio concuerda con su sustantivo: puerta cerrada, balcones abiertos."
+      }
+    },
+    {
+      "id": "ep-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las camas ya están ___ y el suelo está ___. (hacer; lavar)",
+      "answers": [
+        "hechas",
+        "lavado"
+      ],
+      "tr": {
+        "en": "The beds are already made and the floor is washed.",
+        "es": "Las camas ya están hechas y el suelo está lavado. (hacer; lavar)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: camas hechas, suelo lavado.",
+        "es": "Cada participio concuerda con su sustantivo: camas hechas, suelo lavado."
+      }
+    },
+    {
+      "id": "ep-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi madre está ___ porque los platos están ___. (enojar; romper)",
+      "answers": [
+        "enojada",
+        "rotos"
+      ],
+      "tr": {
+        "en": "My mother is angry because the plates are broken.",
+        "es": "Mi madre está enojada porque los platos están rotos. (enojar; romper)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: madre enojada, platos rotos.",
+        "es": "Cada participio concuerda con su sustantivo: madre enojada, platos rotos."
+      }
+    },
+    {
+      "id": "ep-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El hotel está ___ y las entradas están ___. (pagar; comprar)",
+      "answers": [
+        "pagado",
+        "compradas"
+      ],
+      "tr": {
+        "en": "The hotel is paid for and the tickets are bought.",
+        "es": "El hotel está pagado y las entradas están compradas. (pagar; comprar)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: hotel pagado, entradas compradas.",
+        "es": "Cada participio concuerda con su sustantivo: hotel pagado, entradas compradas."
+      }
+    },
+    {
+      "id": "ep-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El coche está ___ y las luces están ___. (estacionar; apagar)",
+      "answers": [
+        "estacionado",
+        "apagadas"
+      ],
+      "accept": [
+        [
+          "aparcado"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "The car is parked and the lights are off.",
+        "es": "El coche está estacionado y las luces están apagadas. (estacionar; apagar)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: coche estacionado, luces apagadas.",
+        "es": "Cada participio concuerda con su sustantivo: coche estacionado, luces apagadas."
+      }
+    },
+    {
+      "id": "ep-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La carta está ___ en inglés y ___ por el jefe. (escribir; firmar)",
+      "answers": [
+        "escrita",
+        "firmada"
+      ],
+      "tr": {
+        "en": "The letter is written in English and signed by the boss.",
+        "es": "La carta está escrita en inglés y firmada por el jefe. (escribir; firmar)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: carta escrita y firmada.",
+        "es": "Cada participio concuerda con su sustantivo: carta escrita y firmada."
+      }
+    },
+    {
+      "id": "ep-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los abuelos están ___ y el perro está ___. (sentar; dormir)",
+      "answers": [
+        "sentados",
+        "dormido"
+      ],
+      "tr": {
+        "en": "The grandparents are sitting and the dog is asleep.",
+        "es": "Los abuelos están sentados y el perro está dormido. (sentar; dormir)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: abuelos sentados, perro dormido.",
+        "es": "Cada participio concuerda con su sustantivo: abuelos sentados, perro dormido."
+      }
+    },
+    {
+      "id": "ep-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La cena ___ hecha y la mesa está ___. (estar; poner)",
+      "answers": [
+        "está",
+        "puesta"
+      ],
+      "tr": {
+        "en": "Dinner is made and the table is set.",
+        "es": "La cena está hecha y la mesa está puesta. (estar; poner)"
+      },
+      "why": {
+        "en": "The participle is irregular and also agrees: poner → puesta.",
+        "es": "El participio es irregular y además concuerda: poner → puesta."
+      }
+    },
+    {
+      "id": "ep-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis zapatos están ___ y mi camisa está ___. (mojar; manchar)",
+      "answers": [
+        "mojados",
+        "manchada"
+      ],
+      "tr": {
+        "en": "My shoes are wet and my shirt is stained.",
+        "es": "Mis zapatos están mojados y mi camisa está manchada. (mojar; manchar)"
+      },
+      "why": {
+        "en": "Each participle agrees with its own noun: zapatos mojados, camisa manchada.",
+        "es": "Cada participio concuerda con su sustantivo: zapatos mojados, camisa manchada."
+      }
+    },
+    {
+      "id": "ep-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las calles están ___ de nieve y el puente está ___. (cubrir; cortar)",
+      "answers": [
+        "cubiertas",
+        "cortado"
+      ],
+      "tr": {
+        "en": "The streets are covered in snow and the bridge is closed off.",
+        "es": "Las calles están cubiertas de nieve y el puente está cortado. (cubrir; cortar)"
+      },
+      "why": {
+        "en": "The participle is irregular and also agrees: cubrir → cubiertas.",
+        "es": "El participio es irregular y además concuerda: cubrir → cubiertas."
+      }
+    },
+    {
+      "id": "ep-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las ventanas están abierto.",
+      "wrongIndex": 3,
+      "answer": "abiertas",
+      "explain": {
+        "en": "With estar the participle agrees like an adjective: ventanas → abiertas.",
+        "es": "Con estar el participio concuerda como un adjetivo: ventanas → abiertas."
+      },
+      "tr": {
+        "en": "The windows are open.",
+        "es": "Las ventanas están abiertas."
+      }
+    },
+    {
+      "id": "ep-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "El trabajo ya está hacido.",
+      "wrongIndex": 4,
+      "answer": "hecho",
+      "explain": {
+        "en": "The participle is irregular and also agrees: hacer → hecho.",
+        "es": "El participio es irregular y además concuerda: hacer → hecho."
+      },
+      "tr": {
+        "en": "The work is already done.",
+        "es": "El trabajo ya está hecho."
+      }
+    },
+    {
+      "id": "ep-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "La tienda es cerrada por vacaciones.",
+      "wrongIndex": 2,
+      "answer": "está",
+      "explain": {
+        "en": "Estar + participle shows the result of an action: la tienda está cerrada.",
+        "es": "Estar + participio muestra el resultado de una acción: la tienda está cerrada."
+      },
+      "tr": {
+        "en": "The shop is closed for the holidays.",
+        "es": "La tienda está cerrada por vacaciones."
+      }
+    },
+    {
+      "id": "ep-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana está cansado.",
+      "wrongIndex": 3,
+      "answer": "cansada",
+      "explain": {
+        "en": "With estar the participle agrees like an adjective: hermana → cansada.",
+        "es": "Con estar el participio concuerda como un adjetivo: hermana → cansada."
+      },
+      "tr": {
+        "en": "My sister is tired.",
+        "es": "Mi hermana está cansada."
+      }
+    },
+    {
+      "id": "ep-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "El vaso está rompido.",
+      "wrongIndex": 3,
+      "answer": "roto",
+      "explain": {
+        "en": "The participle is irregular and also agrees: romper → roto.",
+        "es": "El participio es irregular y además concuerda: romper → roto."
+      },
+      "tr": {
+        "en": "The glass is broken.",
+        "es": "El vaso está roto."
+      }
+    },
+    {
+      "id": "ep-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los ejercicios están escribidos en el cuaderno.",
+      "wrongIndex": 3,
+      "answer": "escritos",
+      "explain": {
+        "en": "The participle is irregular and also agrees: escribir → escritos.",
+        "es": "El participio es irregular y además concuerda: escribir → escritos."
+      },
+      "tr": {
+        "en": "The exercises are written in the notebook.",
+        "es": "Los ejercicios están escritos en el cuaderno."
+      }
+    },
+    {
+      "id": "ep-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "La luz está encendido.",
+      "wrongIndex": 3,
+      "answer": "encendida",
+      "explain": {
+        "en": "With estar the participle agrees like an adjective: luz → encendida.",
+        "es": "Con estar el participio concuerda como un adjetivo: luz → encendida."
+      },
+      "tr": {
+        "en": "The light is on.",
+        "es": "La luz está encendida."
+      }
+    },
+    {
+      "id": "ep-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis padres están casado.",
+      "wrongIndex": 3,
+      "answer": "casados",
+      "explain": {
+        "en": "With estar the participle agrees like an adjective: padres → casados.",
+        "es": "Con estar el participio concuerda como un adjetivo: padres → casados."
+      },
+      "tr": {
+        "en": "My parents are married.",
+        "es": "Mis padres están casados."
+      }
+    },
+    {
+      "id": "ep-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las papas están frita.",
+      "wrongIndex": 3,
+      "answer": "fritas",
+      "explain": {
+        "en": "With estar the participle agrees like an adjective: papas → fritas.",
+        "es": "Con estar el participio concuerda como un adjetivo: papas → fritas."
+      },
+      "tr": {
+        "en": "The potatoes are fried.",
+        "es": "Las papas están fritas."
+      }
+    },
+    {
+      "id": "ep-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "El restaurante es lleno de gente.",
+      "wrongIndex": 2,
+      "answer": "está",
+      "explain": {
+        "en": "Estar + participle shows the result of an action: el restaurante está lleno.",
+        "es": "Estar + participio muestra el resultado de una acción: el restaurante está lleno."
+      },
+      "tr": {
+        "en": "The restaurant is full of people.",
+        "es": "El restaurante está lleno de gente."
+      }
+    },
+    {
+      "id": "ep-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "vender",
+        "morir"
+      ],
+      "es": "La farmacia está ___ toda la noche.",
+      "word": "abrir",
+      "answer": "abierta",
+      "tr": {
+        "en": "The pharmacy is open all night.",
+        "es": "La farmacia está abierta toda la noche."
+      },
+      "why": {
+        "en": "The participle is irregular and also agrees: abrir → abierta.",
+        "es": "El participio es irregular y además concuerda: abrir → abierta."
+      }
+    },
+    {
+      "id": "ep-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "vender",
+        "morir"
+      ],
+      "es": "Lo siento, esa casa ya está ___.",
+      "word": "vender",
+      "answer": "vendida",
+      "tr": {
+        "en": "Sorry, that house is already sold.",
+        "es": "Lo siento, esa casa ya está vendida."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: casa → vendida.",
+        "es": "Con estar el participio concuerda como un adjetivo: casa → vendida."
+      }
+    },
+    {
+      "id": "ep-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "vender",
+        "morir"
+      ],
+      "es": "Las plantas están ___ porque nadie las regó.",
+      "word": "morir",
+      "answer": "muertas",
+      "tr": {
+        "en": "The plants are dead because nobody watered them.",
+        "es": "Las plantas están muertas porque nadie las regó."
+      },
+      "why": {
+        "en": "The participle is irregular and also agrees: morir → muertas.",
+        "es": "El participio es irregular y además concuerda: morir → muertas."
+      }
+    },
+    {
+      "id": "ep-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lavar",
+        "perder",
+        "pintar"
+      ],
+      "es": "Puedes ponerte esta falda, está ___.",
+      "word": "lavar",
+      "answer": "lavada",
+      "tr": {
+        "en": "You can wear this skirt, it is washed.",
+        "es": "Puedes ponerte esta falda, está lavada."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: falda → lavada.",
+        "es": "Con estar el participio concuerda como un adjetivo: falda → lavada."
+      }
+    },
+    {
+      "id": "ep-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lavar",
+        "perder",
+        "pintar"
+      ],
+      "es": "Creo que estamos ___ en el bosque.",
+      "word": "perder",
+      "answer": "perdidos",
+      "accept": [
+        "perdidas"
+      ],
+      "tr": {
+        "en": "I think we are lost in the forest.",
+        "es": "Creo que estamos perdidos en el bosque."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: nosotros → perdidos.",
+        "es": "Con estar el participio concuerda como un adjetivo: nosotros → perdidos."
+      }
+    },
+    {
+      "id": "ep-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lavar",
+        "perder",
+        "pintar"
+      ],
+      "es": "Las paredes están ___ de azul.",
+      "word": "pintar",
+      "answer": "pintadas",
+      "tr": {
+        "en": "The walls are painted blue.",
+        "es": "Las paredes están pintadas de azul."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: paredes → pintadas.",
+        "es": "Con estar el participio concuerda como un adjetivo: paredes → pintadas."
+      }
+    },
+    {
+      "id": "ep-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "vestir",
+        "enamorar",
+        "prohibir"
+      ],
+      "es": "El novio está ___ de negro.",
+      "word": "vestir",
+      "answer": "vestido",
+      "tr": {
+        "en": "The groom is dressed in black.",
+        "es": "El novio está vestido de negro."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: novio → vestido.",
+        "es": "Con estar el participio concuerda como un adjetivo: novio → vestido."
+      }
+    },
+    {
+      "id": "ep-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "vestir",
+        "enamorar",
+        "prohibir"
+      ],
+      "es": "Marta está ___ de su vecino.",
+      "word": "enamorar",
+      "answer": "enamorada",
+      "tr": {
+        "en": "Marta is in love with her neighbour.",
+        "es": "Marta está enamorada de su vecino."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: Marta → enamorada.",
+        "es": "Con estar el participio concuerda como un adjetivo: Marta → enamorada."
+      }
+    },
+    {
+      "id": "ep-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "vestir",
+        "enamorar",
+        "prohibir"
+      ],
+      "es": "Aquí las fotos están ___.",
+      "word": "prohibir",
+      "answer": "prohibidas",
+      "tr": {
+        "en": "Photos are forbidden here.",
+        "es": "Aquí las fotos están prohibidas."
+      },
+      "why": {
+        "en": "With estar the participle agrees like an adjective: fotos → prohibidas.",
+        "es": "Con estar el participio concuerda como un adjetivo: fotos → prohibidas."
+      }
+    },
+    {
+      "id": "ep-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decidir",
+        "cocinar",
+        "cansar"
+      ],
+      "es": "Ya está ___: nos vamos en junio.",
+      "word": "decidir",
+      "answer": "decidido",
+      "tr": {
+        "en": "It is decided: we are leaving in June.",
+        "es": "Ya está decidido: nos vamos en junio."
+      },
+      "why": {
+        "en": "Estar + participle shows the result of an action: está decidido.",
+        "es": "Estar + participio muestra el resultado de una acción: está decidido."
+      }
+    },
+    {
+      "id": "ep-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "All the shops are closed today.",
+        "es": "Todas las tiendas están cerradas hoy."
+      },
+      "es": "Todas las tiendas están cerradas hoy.",
+      "accept": [
+        "Hoy todas las tiendas están cerradas",
+        "Hoy están cerradas todas las tiendas",
+        "Todas las tiendas hoy están cerradas",
+        "Hoy están todas las tiendas cerradas",
+        "Están cerradas todas las tiendas hoy"
+      ]
+    },
+    {
+      "id": "ep-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The soup is made with vegetables.",
+        "es": "La sopa está hecha con verduras."
+      },
+      "es": "La sopa está hecha con verduras."
+    },
+    {
+      "id": "ep-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My phone is broken again.",
+        "es": "Mi teléfono está roto otra vez."
+      },
+      "es": "Mi teléfono está roto otra vez.",
+      "accept": [
+        "Otra vez está roto mi teléfono",
+        "Mi teléfono otra vez está roto",
+        "Otra vez mi teléfono está roto",
+        "Mi teléfono está otra vez roto"
+      ]
+    },
+    {
+      "id": "ep-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The baby is asleep in its bed.",
+        "es": "El bebé está dormido en su cama."
+      },
+      "es": "El bebé está dormido en su cama.",
+      "accept": [
+        "El bebé está en su cama dormido"
+      ]
+    },
+    {
+      "id": "ep-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The tickets are already paid for.",
+        "es": "Los billetes ya están pagados."
+      },
+      "es": "Los billetes ya están pagados.",
+      "accept": [
+        "Ya están pagados los billetes",
+        "Los billetes están ya pagados"
+      ]
+    },
+    {
+      "id": "ep-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm not used to this cold.",
+        "es": "No estoy acostumbrado a este frío."
+      },
+      "es": "No estoy acostumbrado a este frío."
+    },
+    {
+      "id": "ep-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The film is based on a book.",
+        "es": "La película está basada en un libro."
+      },
+      "es": "La película está basada en un libro."
+    },
+    {
+      "id": "ep-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The suitcases were full of clothes.",
+        "es": "Las maletas estaban llenas de ropa."
+      },
+      "es": "Las maletas estaban llenas de ropa."
+    },
+    {
+      "id": "ep-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Why is the television off?",
+        "es": "¿Por qué está apagado el televisor?"
+      },
+      "es": "¿Por qué está apagado el televisor?",
+      "accept": [
+        "¿Por qué el televisor está apagado?",
+        "¿El televisor por qué está apagado?"
+      ]
+    },
+    {
+      "id": "ep-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are very worried about you.",
+        "es": "Estamos muy preocupados por ti."
+      },
+      "es": "Estamos muy preocupados por ti.",
+      "accept": [
+        "Por ti estamos muy preocupados"
+      ]
     }
   ]
 }

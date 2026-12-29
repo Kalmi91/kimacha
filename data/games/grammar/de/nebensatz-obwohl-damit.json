@@ -345,6 +345,7 @@
       "verb": "Konjunktion",
       "person": "Grund",
       "answer": "weil",
+      "accept": ["da"],
       "table": "konjunktionen-uebersicht"
     },
     {
@@ -425,6 +426,7 @@
       "verb": "Konjunktion",
       "person": "aber doch",
       "answer": "obwohl",
+      "accept": ["obgleich", "obschon"],
       "table": "konjunktionen-uebersicht"
     },
     {
@@ -663,6 +665,7 @@
       "verb": "Konjunktion",
       "person": "Folge",
       "answer": "sodass",
+      "accept": ["so dass"],
       "table": "konjunktionen-uebersicht"
     },
     {
@@ -862,6 +865,7 @@
       "verb": "Konjunktion",
       "person": "Zeit, vorher",
       "answer": "bevor",
+      "accept": ["ehe"],
       "table": "konjunktionen-uebersicht"
     },
     {

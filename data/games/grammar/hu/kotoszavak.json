@@ -202,7 +202,7 @@
     },
     {
       "id": "kotoszavak-c02",
-      "sentence": "Kávét ___ teát kérsz?",
+      "sentence": "Csak egyet kaphatsz: kávét ___ teát kérsz?",
       "options": ["vagy", "és", "hogy"],
       "correct": 0,
       "why": {
@@ -220,7 +220,7 @@
         }
       },
       "examples": ["Sört vagy bort iszol?", "Hideg vagy meleg vizet kérsz?"],
-      "tr": { "en": "Do you want coffee or tea?", "es": "¿Quieres café o té?" }
+      "tr": { "en": "You can only have one: do you want coffee or tea?", "es": "Solo puedes tener uno: ¿quieres café o té?" }
     },
     {
       "id": "kotoszavak-f02",
@@ -233,20 +233,20 @@
     {
       "id": "kotoszavak-c03",
       "sentence": "Fáradt vagyok, ___ dolgozom.",
-      "options": ["de", "mert", "és"],
+      "options": ["de", "hogy", "vagy"],
       "correct": 0,
       "why": {
         "en": "Being tired and working do not fit together, so de (but) marks the contrast, after a comma.",
         "es": "Estar cansado y trabajar no van juntos, así que de (pero) marca el contraste, después de una coma."
       },
       "wrong": {
-        "mert": {
-          "en": "With mert the sentence would mean 'I am tired because I am working': a reason, not a contrast.",
-          "es": "Con mert la frase significaría «estoy cansado porque trabajo»: una razón, no un contraste."
+        "hogy": {
+          "en": "hogy is \"that\" and introduces what someone knows, sees or hopes; working is not such a thing here.",
+          "es": "hogy es «que» e introduce lo que alguien sabe, ve o espera; trabajar no es algo así aquí."
         },
-        "és": {
-          "en": "With és the sentence would only list two facts, 'I am tired and I am working', with no contrast.",
-          "es": "Con és la frase solo enumeraría dos hechos, «estoy cansado y trabajo», sin contraste."
+        "vagy": {
+          "en": "vagy is \"or\" and offers a choice; here two facts stand against each other.",
+          "es": "vagy es «o» y ofrece elegir; aquí hay dos hechos que se oponen."
         }
       },
       "examples": ["Meleg van, de nem úszom.", "Szeretem a kávét, de a teát nem szeretem."],
@@ -359,20 +359,20 @@
     {
       "id": "kotoszavak-c06",
       "sentence": "Tudom, ___ Anna otthon van.",
-      "options": ["hogy", "mert", "ha"],
+      "options": ["hogy", "vagy", "ezért"],
       "correct": 0,
       "why": {
         "en": "After tudom (I know) comes what you know, and hogy (that) introduces it, with a comma.",
         "es": "Después de tudom (sé) viene lo que sabes, y hogy (que) lo introduce, con una coma."
       },
       "wrong": {
-        "mert": {
-          "en": "With mert the sentence would mean 'I know, because Anna is at home': a reason for knowing, not what you know.",
-          "es": "Con mert la frase significaría «lo sé porque Anna está en casa»: una razón para saberlo, no lo que sabes."
+        "vagy": {
+          "en": "vagy is \"or\": it offers a choice, it cannot introduce what you know.",
+          "es": "vagy es «o»: ofrece elegir, no puede introducir lo que sabes."
         },
-        "ha": {
-          "en": "With ha the sentence would mean 'I know, if Anna is at home': a condition.",
-          "es": "Con ha la frase significaría «lo sé, si Anna está en casa»: una condición."
+        "ezért": {
+          "en": "ezért is \"so\" and brings a result; that Anna is at home is not the result of my knowing it.",
+          "es": "ezért es «por eso» y trae un resultado; que Anna esté en casa no es el resultado de que yo lo sepa."
         }
       },
       "examples": ["Látom, hogy fáradt vagy.", "Örülök, hogy itt vagy."],

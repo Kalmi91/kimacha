@@ -20,7 +20,9 @@ jest.mock('../packAudio', () => ({ playPackFile: jest.fn(), stopPack: jest.fn() 
 
 import * as Speech from 'expo-speech';
 import { setSpeakerChoice } from '@/lib/voicePreference';
-import { loadVoices, noteSpeechTouch, resetVoiceCache, speak, stop, watchAppStateForSpeech } from '@/lib/speech';
+import { loadVoices, noteSpeechTouch, resetVoiceCache, speak, speakSequence, stop, watchAppStateForSpeech } from '@/lib/speech';
+import { neuralPackFile } from '../neuralModels';
+import { playPackFile } from '../packAudio';
 
 const speech = Speech as jest.Mocked<typeof Speech>;
 const VOICES = [
@@ -88,5 +90,26 @@ describe('one phone voice per language', () => {
     expect(voiceOfCall(0)).toBe('es-MX-enhanced');
     expect(voiceOfCall(1)).toBe('es-MX-enhanced');
     off();
+  });
+});
+
+describe('one person reads a whole Hungarian lesson', () => {
+  const packFile = neuralPackFile as jest.Mock;
+  const lesson = [
+    { text: 'Listen:', locale: 'en-US', recordedWith: 'hu' as const },
+    { text: 'alma', locale: 'hu-HU', recordedWith: 'hu' as const },
+  ];
+  afterEach(() => packFile.mockReset());
+
+  it('the English explanation plays from the Hungarian recordings', () => {
+    packFile.mockImplementation((lang: string, text: string) => `${lang}:${text}`);
+    speakSequence(lesson);
+    expect((playPackFile as jest.Mock).mock.calls[0][0]).toBe('hu:Listen:');
+  });
+
+  it('without such a recording its own language\'s recording plays', () => {
+    packFile.mockImplementation((lang: string, text: string) => (lang === 'en' ? `${lang}:${text}` : null));
+    speakSequence(lesson);
+    expect((playPackFile as jest.Mock).mock.calls[0][0]).toBe('en:Listen:');
   });
 });

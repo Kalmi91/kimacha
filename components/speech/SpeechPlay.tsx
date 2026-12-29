@@ -348,7 +348,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
       target={target}
       currentCard={`speech:${story.id}:${shown}`}
       hideLevelCounter
-      scrollKey={`${shown}:${run.answers.length}:${run.backs.length}:${heard ? 1 : 0}:${focusTick}`}
+      scrollKey={`${shown}:${run.answers.length}:${run.backs.length}:${heard ? 1 : 0}:${hintOn ? 1 : 0}:${voice ? 1 : 0}:${focusTick}`}
       onFrameLayout={setFrameH}
       top={
         <View style={styles.top} onLayout={(e) => setTopH(Math.round(e.nativeEvent.layout.height))}>

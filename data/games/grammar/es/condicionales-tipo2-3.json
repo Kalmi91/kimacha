@@ -927,7 +927,8 @@
         "Si yo tuviese tiempo, viajaría a Oaxaca.",
         "Viajaría a Oaxaca si tuviera tiempo.",
         "Viajaría a Oaxaca si tuviese tiempo.",
-        "Yo viajaría a Oaxaca si yo tuviera tiempo."
+        "Yo viajaría a Oaxaca si yo tuviera tiempo.",
+        "Yo viajaría a Oaxaca si yo tuviese tiempo."
       ],
       "wordIds": [
         "16",
@@ -1477,6 +1478,534 @@
         "es": "Nunca habríamos llegado."
       },
       "es": "Nunca habríamos llegado."
+    },
+    {
+      "id": "ct2-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "If I have money, I'll buy a house.",
+        "es": "Si tengo dinero, compraré una casa."
+      },
+      "answer": "Si tuviera dinero, compraría una casa.",
+      "accept": [
+        "Si tuviese dinero, compraría una casa.",
+        "Si yo tuviera dinero, compraría una casa.",
+        "Compraría una casa si tuviera dinero.",
+        "Si yo tuviese dinero, compraría una casa.",
+        "Compraría una casa si tuviese dinero."
+      ],
+      "wordIds": [
+        "451",
+        "16",
+        "144",
+        "1194"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si tuviera, compraría.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si tuviera, compraría."
+      }
+    },
+    {
+      "id": "ct2-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "If you can come, I'll show you the city.",
+        "es": "Si puedes venir, te mostraré la ciudad."
+      },
+      "answer": "Si pudieras venir, te mostraría la ciudad.",
+      "accept": [
+        "Si pudieses venir, te mostraría la ciudad.",
+        "Te mostraría la ciudad si pudieras venir.",
+        "Te mostraría la ciudad si pudieses venir."
+      ],
+      "wordIds": [
+        "451",
+        "77",
+        "80",
+        "1049"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si pudieras, mostraría.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si pudieras, mostraría."
+      }
+    },
+    {
+      "id": "ct2-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "If it's sunny, we'll eat in the garden.",
+        "es": "Si hace sol, comeremos en el jardín."
+      },
+      "answer": "Si hiciera sol, comeríamos en el jardín.",
+      "accept": [
+        "Si hiciese sol, comeríamos en el jardín.",
+        "Comeríamos en el jardín si hiciera sol.",
+        "Comeríamos en el jardín si hiciese sol."
+      ],
+      "wordIds": [
+        "451",
+        "76",
+        "25"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si hiciera, comeríamos.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si hiciera, comeríamos."
+      }
+    },
+    {
+      "id": "ct2-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "If you study medicine, you'll help many people.",
+        "es": "Si estudias medicina, ayudarás a mucha gente."
+      },
+      "answer": "Si estudiaras medicina, ayudarías a mucha gente.",
+      "accept": [
+        "Si estudiases medicina, ayudarías a mucha gente.",
+        "Ayudarías a mucha gente si estudiaras medicina.",
+        "Ayudarías a mucha gente si estudiases medicina."
+      ],
+      "wordIds": [
+        "451",
+        "212",
+        "148"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si estudiaras, ayudarías.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si estudiaras, ayudarías."
+      }
+    },
+    {
+      "id": "ct2-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "futuro-simple",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "If they know the answer, they'll tell you.",
+        "es": "Si ellos saben la respuesta, te la dirán."
+      },
+      "answer": "Si ellos supieran la respuesta, te la dirían.",
+      "accept": [
+        "Si ellos supiesen la respuesta, te la dirían.",
+        "Si supieran la respuesta, te la dirían.",
+        "Te la dirían si supieran la respuesta.",
+        "Si supiesen la respuesta, te la dirían.",
+        "Te la dirían si supiesen la respuesta."
+      ],
+      "wordIds": [
+        "451",
+        "36",
+        "74",
+        "79"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si supieran, dirían.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si supieran, dirían."
+      }
+    },
+    {
+      "id": "ct2-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si ___ (haber) menos ruido, el bebé ___ (dormir) mejor.",
+      "answers": [
+        "hubiera",
+        "dormiría"
+      ],
+      "accept": [
+        [
+          "hubiese"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If there were less noise, the baby would sleep better.",
+        "es": "Si hubiera (haber) menos ruido, el bebé dormiría (dormir) mejor."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si hubiera, dormiría.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si hubiera, dormiría."
+      }
+    },
+    {
+      "id": "ct2-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si mis padres ___ (vivir) aquí, los ___ (ver, yo) todos los días.",
+      "answers": [
+        "vivieran",
+        "vería"
+      ],
+      "accept": [
+        [
+          "viviesen"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If my parents lived here, I would see them every day.",
+        "es": "Si mis padres vivieran (vivir) aquí, los vería (ver, yo) todos los días."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si vivieran, vería.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si vivieran, vería."
+      }
+    },
+    {
+      "id": "ct2-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si tú ___ (aprender) inglés de niño, ahora ___ (tener) un trabajo mejor.",
+      "answers": [
+        "hubieras aprendido",
+        "tendrías"
+      ],
+      "accept": [
+        [
+          "hubieses aprendido"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If you had learned English as a child, you would have a better job now.",
+        "es": "Si tú hubieras aprendido (aprender) inglés de niño, ahora tendrías (tener) un trabajo mejor."
+      },
+      "why": {
+        "en": "The condition is in the past, but the result is seen now: si hubieras aprendido, ahora tendrías.",
+        "es": "La condición está en el pasado, pero el resultado se ve ahora: si hubieras aprendido, ahora tendrías."
+      }
+    },
+    {
+      "id": "ct2-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si ustedes ___ (estar) en mi lugar, ¿qué ___ (hacer)?",
+      "answers": [
+        "estuvieran",
+        "harían"
+      ],
+      "accept": [
+        [
+          "estuviesen"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If you were in my place, what would you do?",
+        "es": "Si ustedes estuvieran (estar) en mi lugar, ¿qué harían (hacer)?"
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si estuvieran, harían.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si estuvieran, harían."
+      }
+    },
+    {
+      "id": "ct2-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si yo no ___ (perder) el teléfono ayer, hoy ___ (poder) llamarte.",
+      "answers": [
+        "hubiera perdido",
+        "podría"
+      ],
+      "accept": [
+        [
+          "hubiese perdido"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If I hadn't lost my phone yesterday, I could call you today.",
+        "es": "Si yo no hubiera perdido (perder) el teléfono ayer, hoy podría (poder) llamarte."
+      },
+      "why": {
+        "en": "The condition is in the past, but the result is seen now: si no hubiera perdido, hoy podría.",
+        "es": "La condición está en el pasado, pero el resultado se ve ahora: si no hubiera perdido, hoy podría."
+      }
+    },
+    {
+      "id": "ct2-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si sería rico, no trabajaría.",
+      "wrongIndex": 1,
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "explain": {
+        "en": "The conditional never comes after si: si fuera.",
+        "es": "Después de si no va nunca el condicional: si fuera."
+      },
+      "tr": {
+        "en": "If I were rich, I wouldn't work.",
+        "es": "Si fuera rico, no trabajaría."
+      }
+    },
+    {
+      "id": "ct2-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si vivieras aquí, conozcas a todos.",
+      "wrongIndex": 3,
+      "answer": "conocerías",
+      "explain": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si vivieras, conocerías.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si vivieras, conocerías."
+      },
+      "tr": {
+        "en": "If you lived here, you would know everyone.",
+        "es": "Si vivieras aquí, conocerías a todos."
+      }
+    },
+    {
+      "id": "ct2-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si podría volar, iría a verte.",
+      "wrongIndex": 1,
+      "answer": "pudiera",
+      "accept": [
+        "pudiese"
+      ],
+      "explain": {
+        "en": "The conditional never comes after si: si pudiera.",
+        "es": "Después de si no va nunca el condicional: si pudiera."
+      },
+      "tr": {
+        "en": "If I could fly, I would go and see you.",
+        "es": "Si pudiera volar, iría a verte."
+      }
+    },
+    {
+      "id": "ct2-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si hubieras dormido más, ahora no estés cansado.",
+      "wrongIndex": 6,
+      "answer": "estarías",
+      "explain": {
+        "en": "The condition is in the past, but the result is seen now: ahora no estarías.",
+        "es": "La condición está en el pasado, pero el resultado se ve ahora: ahora no estarías."
+      },
+      "tr": {
+        "en": "If you had slept more, you wouldn't be tired now.",
+        "es": "Si hubieras dormido más, ahora no estarías cansado."
+      }
+    },
+    {
+      "id": "ct2-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si hubiera ponido la mesa antes, ya estaríamos comiendo.",
+      "wrongIndex": 2,
+      "answer": "puesto",
+      "explain": {
+        "en": "The condition is in the past, but the result is seen now: si hubiera puesto, ya estaríamos.",
+        "es": "La condición está en el pasado, pero el resultado se ve ahora: si hubiera puesto, ya estaríamos."
+      },
+      "tr": {
+        "en": "If I had set the table earlier, we would already be eating.",
+        "es": "Si hubiera puesto la mesa antes, ya estaríamos comiendo."
+      }
+    },
+    {
+      "id": "ct2-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ganar",
+        "ser",
+        "romper"
+      ],
+      "es": "Si yo ___ más, viajaría cada verano.",
+      "word": "ganar",
+      "answer": "ganara",
+      "accept": [
+        "ganase"
+      ],
+      "tr": {
+        "en": "If I earned more, I would travel every summer.",
+        "es": "Si yo ganara más, viajaría cada verano."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si ganara, viajaría.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si ganara, viajaría."
+      }
+    },
+    {
+      "id": "ct2-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "comer",
+        "abrir"
+      ],
+      "es": "Si me ___ la verdad, te ayudaría.",
+      "word": "decir",
+      "answer": "dijeras",
+      "accept": [
+        "dijeses"
+      ],
+      "tr": {
+        "en": "If you told me the truth, I would help you.",
+        "es": "Si me dijeras la verdad, te ayudaría."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si me dijeras, ayudaría.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si me dijeras, ayudaría."
+      }
+    },
+    {
+      "id": "ct2-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "comer",
+        "abrir"
+      ],
+      "es": "Si no lloviera, este ___ un día perfecto.",
+      "word": "ser",
+      "answer": "sería",
+      "tr": {
+        "en": "If it weren't raining, this would be a perfect day.",
+        "es": "Si no lloviera, este sería un día perfecto."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, result in the conditional: si no lloviera, sería.",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, resultado en condicional: si no lloviera, sería."
+      }
+    },
+    {
+      "id": "ct2-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "salir",
+        "ser",
+        "costar"
+      ],
+      "es": "Si nosotros ___ antes, ya estaríamos en casa.",
+      "word": "salir",
+      "answer": "hubiéramos salido",
+      "accept": [
+        "hubiésemos salido"
+      ],
+      "tr": {
+        "en": "If we had left earlier, we would already be home.",
+        "es": "Si nosotros hubiéramos salido antes, ya estaríamos en casa."
+      },
+      "why": {
+        "en": "The condition is in the past, but the result is seen now: si hubiéramos salido, ya estaríamos.",
+        "es": "La condición está en el pasado, pero el resultado se ve ahora: si hubiéramos salido, ya estaríamos."
+      }
+    },
+    {
+      "id": "ct2-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comprar",
+        "vivir",
+        "ser"
+      ],
+      "es": "Si ellos ___ esa casa, ahora no tendrían dinero.",
+      "word": "comprar",
+      "answer": "hubieran comprado",
+      "accept": [
+        "hubiesen comprado"
+      ],
+      "tr": {
+        "en": "If they had bought that house, they would have no money now.",
+        "es": "Si ellos hubieran comprado esa casa, ahora no tendrían dinero."
+      },
+      "why": {
+        "en": "The condition is in the past, but the result is seen now: si hubieran comprado, ahora no tendrían.",
+        "es": "La condición está en el pasado, pero el resultado se ve ahora: si hubieran comprado, ahora no tendrían."
+      }
+    },
+    {
+      "id": "ct2-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If it weren't so late, I would go out.",
+        "es": "Si no fuera tan tarde, saldría."
+      },
+      "es": "Si no fuera tan tarde, saldría.",
+      "accept": [
+        "Saldría si no fuera tan tarde"
+      ]
+    },
+    {
+      "id": "ct2-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What would you do if you won a million?",
+        "es": "¿Qué harías si ganaras un millón?"
+      },
+      "es": "¿Qué harías si ganaras un millón?",
+      "accept": [
+        "Si ganaras un millón, ¿qué harías?",
+        "Si ganaras un millón ¿qué harías?"
+      ]
+    },
+    {
+      "id": "ct2-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you asked me to, I would do it.",
+        "es": "Si me lo pidieras, lo haría."
+      },
+      "es": "Si me lo pidieras, lo haría.",
+      "accept": [
+        "Lo haría si me lo pidieras"
+      ]
+    },
+    {
+      "id": "ct2-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you had come, you would be happy.",
+        "es": "Si hubieras venido, estarías contento."
+      },
+      "es": "Si hubieras venido, estarías contento.",
+      "accept": [
+        "Estarías contento si hubieras venido"
+      ]
+    },
+    {
+      "id": "ct2-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish I hadn't said that.",
+        "es": "Ojalá no hubiera dicho eso."
+      },
+      "es": "Ojalá no hubiera dicho eso."
     }
   ]
 }

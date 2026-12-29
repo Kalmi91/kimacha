@@ -14,6 +14,7 @@ import { BrutalButton } from '@/components/grammar/Brutal';
 import BeginnerCard from '@/components/learn/BeginnerCard';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { Lang } from '@/lib/languagePair';
 import { speak } from '@/lib/speech';
 
@@ -21,18 +22,24 @@ const sides = { word: 'madre', translation: 'mother', example: { text: 'Es la ma
 const flat = (n: { props: { style?: unknown } }) => StyleSheet.flatten(n.props.style as TextStyle);
 const onLearned = jest.fn();
 const onNotYet = jest.fn();
-// h20011 has a word picture in the other looks
-const card = (target: Lang = 'es', word = 'madre') =>
-  render(<BeginnerCard sides={{ ...sides, word }} itemId="h20011" target={target} colors={Colors['verseny-light']} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} />);
+// h1 has no word picture, h20011 has one
+const card = (target: Lang = 'es', word = 'madre', itemId = 'h1') =>
+  render(<BeginnerCard sides={{ ...sides, word }} itemId={itemId} target={target} colors={Colors['verseny-light']} onLearned={onLearned} onNotYet={onNotYet} onDockHeight={() => {}} dockH={0} />);
 
 afterEach(() => { mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 }; });
 
-it('the car over the black panel, no picture of another look, the word in white capitals', () => {
+it('a word without a drawing: the car over the black panel, the word in white capitals', () => {
   const view = card();
   expect(view.getByTestId('look-art').findByType(Image).props.source).toBe(LOOK_ART.race.source);
   expect(view.queryByTestId('word-art')).toBeNull();
   expect(flat(view.getByTestId('learn-card')).backgroundColor).toBe('#0E1116');
   expect(flat(view.getByTestId('intro-word'))).toMatchObject({ color: '#FFFFFF', textTransform: 'uppercase' });
+});
+
+it("a word with a drawing shows this look's own picture instead of the car", () => {
+  const view = card('es', 'madre', 'h20011');
+  expect(view.getByTestId('word-art').findByType(Image).props.source).toBe(ownWordArtFor('h20011', 'race'));
+  expect(view.queryByTestId('look-art')).toBeNull();
 });
 
 it('a German word keeps its own capitals', () => {

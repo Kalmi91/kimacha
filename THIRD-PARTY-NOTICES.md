@@ -128,7 +128,7 @@ ones are by Joseph Sardin, [bigsoundbank.com](https://bigsoundbank.com), release
 
 The recordings in `assets/letter-sounds/` are machine-generated speech, made with the Supertonic 3 model of Supertone Inc.
 (github.com/supertone-inc/supertonic; code under the MIT License, model under OpenRAIL-M) by `scripts/letter-sounds.py`. The model
-itself is not part of the app.
+itself is not part of the app. The Hungarian recordings of the website are made with the same model by `scripts/web-audio.py`.
 
 ## Fonts
 

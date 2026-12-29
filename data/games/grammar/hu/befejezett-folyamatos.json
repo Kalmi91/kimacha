@@ -745,6 +745,7 @@
       "kind": "form",
       "verb": "olvasni",
       "person": "én",
+      "q": {"en": "Write the past form of \"olvasni\" for \"én\" that shows the action is finished: with its prefix.", "es": "Escribe la forma pasada de «olvasni» para «én» que muestra que la acción está terminada: con su prefijo."},
       "answer": "elolvastam",
       "table": "finished-forms"
     },
@@ -785,6 +786,7 @@
       "kind": "form",
       "verb": "enni",
       "person": "te",
+      "q": {"en": "Write the past form of \"enni\" for \"te\" that shows the action is finished: with its prefix.", "es": "Escribe la forma pasada de «enni» para «te» que muestra que la acción está terminada: con su prefijo."},
       "answer": "megetted",
       "table": "finished-forms"
     },
@@ -864,6 +866,7 @@
       "kind": "form",
       "verb": "írni",
       "person": "ő",
+      "q": {"en": "Write the past form of \"írni\" for \"ő\" that shows the action is finished: with its prefix.", "es": "Escribe la forma pasada de «írni» para «ő» que muestra que la acción está terminada: con su prefijo."},
       "answer": "megírta",
       "table": "finished-forms"
     },
@@ -904,6 +907,7 @@
       "kind": "form",
       "verb": "tanulni",
       "person": "mi",
+      "q": {"en": "Write the past form of \"tanulni\" for \"mi\" that shows the action is finished: with its prefix.", "es": "Escribe la forma pasada de «tanulni» para «mi» que muestra que la acción está terminada: con su prefijo."},
       "answer": "megtanultuk",
       "table": "finished-forms"
     },
@@ -983,6 +987,7 @@
       "kind": "form",
       "verb": "olvasni",
       "person": "ők",
+      "q": {"en": "Write the past form of \"olvasni\" for \"ők\" that shows the action is finished: with its prefix.", "es": "Escribe la forma pasada de «olvasni» para «ők» que muestra que la acción está terminada: con su prefijo."},
       "answer": "elolvasták",
       "table": "finished-forms"
     },
@@ -1023,6 +1028,7 @@
       "kind": "form",
       "verb": "enni",
       "person": "-ni",
+      "q": {"en": "Write the infinitive of \"enni\" with the prefix that shows a finished action (\"to eat something up\").", "es": "Escribe el infinitivo de «enni» con el prefijo que muestra una acción terminada («comérselo todo»)."},
       "answer": "megenni",
       "table": "finished-forms"
     },
@@ -1063,6 +1069,7 @@
       "kind": "form",
       "verb": "írni",
       "person": "ti",
+      "q": {"en": "Write the past form of \"írni\" for \"ti\" that shows the action is finished: with its prefix.", "es": "Escribe la forma pasada de «írni» para «ti» que muestra que la acción está terminada: con su prefijo."},
       "answer": "megírtátok",
       "table": "finished-forms"
     },

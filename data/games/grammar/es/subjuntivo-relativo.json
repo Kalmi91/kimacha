@@ -324,6 +324,69 @@
         "en": "I know (conocer, a person)",
         "es": "yo conozco"
       }
+    },
+    {
+      "word": "solución",
+      "gloss": {
+        "en": "solution",
+        "es": "respuesta a un problema"
+      }
+    },
+    {
+      "word": "vegetariana",
+      "gloss": {
+        "en": "vegetarian",
+        "es": "sin carne"
+      }
+    },
+    {
+      "word": "valga",
+      "gloss": {
+        "en": "(that) it is worth",
+        "es": "subjuntivo de valer: él, ella"
+      }
+    },
+    {
+      "word": "jueguen",
+      "gloss": {
+        "en": "(that) they play",
+        "es": "subjuntivo de jugar: ellos"
+      }
+    },
+    {
+      "word": "empiece",
+      "gloss": {
+        "en": "(that) it starts",
+        "es": "subjuntivo de empezar: él, ella"
+      }
+    },
+    {
+      "word": "oyes",
+      "gloss": {
+        "en": "you hear",
+        "es": "tú, del verbo oír"
+      }
+    },
+    {
+      "word": "traiga",
+      "gloss": {
+        "en": "(that) he or she brings",
+        "es": "subjuntivo de traer: él, ella"
+      }
+    },
+    {
+      "word": "Japón",
+      "gloss": {
+        "en": "Japan",
+        "es": "país de Asia"
+      }
+    },
+    {
+      "word": "secretaria",
+      "gloss": {
+        "en": "secretary",
+        "es": "mujer que trabaja en una oficina con cartas y citas"
+      }
     }
   ],
   "items": [
@@ -354,7 +417,7 @@
         "Busco un departamento que tenga balcón.",
         "Quiero una casa que tenga jardín."
       ],
-      "tr": { "en": "I'm looking for an apartment that has a balcony, but I haven't found anything yet.", "es": "Quiero un departamento que tenga balcón, pero todavía no encontré nada." }
+      "tr": { "en": "I want an apartment that has a balcony, but I haven't found anything yet.", "es": "Quiero un departamento que tenga balcón, pero todavía no encontré nada." }
     },
     {
       "id": "sr-02",
@@ -1145,6 +1208,915 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "sr-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "There is someone who can cook.",
+        "es": "Hay alguien que sabe cocinar."
+      },
+      "answer": "No hay nadie que sepa cocinar.",
+      "wordIds": [
+        "163",
+        "74",
+        "226",
+        "164"
+      ],
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (sepa).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (sepa)."
+      }
+    },
+    {
+      "id": "sr-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I have a friend who lives in Japan.",
+        "es": "Tengo un amigo que vive en Japón."
+      },
+      "answer": "No tengo ningún amigo que viva en Japón.",
+      "accept": [
+        "Yo no tengo ningún amigo que viva en Japón."
+      ],
+      "wordIds": [
+        "16",
+        "48",
+        "742"
+      ],
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (viva).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (viva)."
+      }
+    },
+    {
+      "id": "sr-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "There is a shop that opens on Sundays.",
+        "es": "Hay una tienda que abre los domingos."
+      },
+      "answer": "No hay ninguna tienda que abra los domingos.",
+      "wordIds": [
+        "147",
+        "636",
+        "742"
+      ],
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (abra).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (abra)."
+      }
+    },
+    {
+      "id": "sr-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I know someone who has a boat.",
+        "es": "Conozco a alguien que tiene un barco."
+      },
+      "answer": "No conozco a nadie que tenga un barco.",
+      "accept": [
+        "Yo no conozco a nadie que tenga un barco."
+      ],
+      "wordIds": [
+        "216",
+        "163",
+        "16",
+        "164"
+      ],
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (tenga).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (tenga)."
+      }
+    },
+    {
+      "id": "sr-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "There is something I like on the menu.",
+        "es": "Hay algo que me gusta en el menú."
+      },
+      "answer": "No hay nada que me guste en el menú.",
+      "accept": [
+        "No hay nada en el menú que me guste."
+      ],
+      "wordIds": [
+        "99",
+        "88",
+        "98"
+      ],
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (guste).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (guste)."
+      }
+    },
+    {
+      "id": "sr-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I have a car that uses little petrol. (Now you want one: quiero.)",
+        "es": "Tengo un coche que gasta poco."
+      },
+      "answer": "Quiero un coche que gaste poco.",
+      "accept": [
+        "Yo quiero un coche que gaste poco."
+      ],
+      "wordIds": [
+        "16",
+        "499",
+        "153",
+        "23"
+      ],
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (gaste).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (gaste)."
+      }
+    },
+    {
+      "id": "sr-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I work with a boy who speaks Chinese. (Now you are looking for one: busco.)",
+        "es": "Trabajo con un chico que habla chino."
+      },
+      "answer": "Busco un chico que hable chino.",
+      "accept": [
+        "Yo busco un chico que hable chino.",
+        "Busco a un chico que hable chino."
+      ],
+      "wordIds": [
+        "49",
+        "61",
+        "47",
+        "1602",
+        "206"
+      ],
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (hable).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (hable)."
+      }
+    },
+    {
+      "id": "sr-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "We live in a house that is near the sea. (Now you want one: queremos.)",
+        "es": "Vivimos en una casa que está cerca del mar."
+      },
+      "answer": "Queremos una casa que esté cerca del mar.",
+      "accept": [
+        "Nosotros queremos una casa que esté cerca del mar."
+      ],
+      "wordIds": [
+        "48",
+        "1194",
+        "2",
+        "180",
+        "23"
+      ],
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (esté).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (esté)."
+      }
+    },
+    {
+      "id": "sr-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I have a job that gives me free time. (Now you need one: necesito.)",
+        "es": "Tengo un trabajo que me da tiempo libre."
+      },
+      "answer": "Necesito un trabajo que me dé tiempo libre.",
+      "accept": [
+        "Yo necesito un trabajo que me dé tiempo libre."
+      ],
+      "wordIds": [
+        "16",
+        "49",
+        "81",
+        "411",
+        "143"
+      ],
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (dé).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (dé)."
+      }
+    },
+    {
+      "id": "sr-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I am buying some shoes that are comfortable. (Now you are looking for some: busco.)",
+        "es": "Compro unos zapatos que son cómodos."
+      },
+      "answer": "Busco unos zapatos que sean cómodos.",
+      "accept": [
+        "Yo busco unos zapatos que sean cómodos."
+      ],
+      "wordIds": [
+        "144",
+        "604",
+        "11",
+        "1160",
+        "206"
+      ],
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (sean).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (sean)."
+      }
+    },
+    {
+      "id": "sr-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tengo un perro que ___ mucho, pero quiero uno que ___ conmigo. (dormir; correr)",
+      "answers": [
+        "duerme",
+        "corra"
+      ],
+      "tr": {
+        "en": "I have a dog that sleeps a lot, but I want one that runs with me.",
+        "es": "Tengo un perro que duerme mucho, pero quiero uno que corra conmigo. (dormir; correr)"
+      },
+      "why": {
+        "en": "What is known takes the indicative, what is looked for takes the subjunctive: duerme, corra.",
+        "es": "Lo conocido va en indicativo y lo buscado, en subjuntivo: duerme, corra."
+      }
+    },
+    {
+      "id": "sr-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No hay nada que ___ hacer; es un problema que no ___ solución. (poder, yo; tener)",
+      "answers": [
+        "pueda",
+        "tiene"
+      ],
+      "tr": {
+        "en": "There is nothing I can do; it is a problem that has no solution.",
+        "es": "No hay nada que pueda hacer; es un problema que no tiene solución. (poder, yo; tener)"
+      },
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (pueda).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (pueda)."
+      }
+    },
+    {
+      "id": "sr-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Busco un regalo que le ___ a mi madre y que no ___ mucho. (gustar; costar)",
+      "answers": [
+        "guste",
+        "cueste"
+      ],
+      "tr": {
+        "en": "I am looking for a present that my mother will like and that doesn't cost much.",
+        "es": "Busco un regalo que le guste a mi madre y que no cueste mucho. (gustar; costar)"
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (guste, cueste).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (guste, cueste)."
+      }
+    },
+    {
+      "id": "sr-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Conoces a alguien que ___ su coche? Mi vecino ___ el suyo. (vender)",
+      "answers": [
+        "venda",
+        "vende"
+      ],
+      "tr": {
+        "en": "Do you know anyone who is selling their car? My neighbour is selling theirs.",
+        "es": "¿Conoces a alguien que venda su coche? Mi vecino vende el suyo. (vender)"
+      },
+      "why": {
+        "en": "What is known takes the indicative, what is looked for takes the subjunctive: venda, vende.",
+        "es": "Lo conocido va en indicativo y lo buscado, en subjuntivo: venda, vende."
+      }
+    },
+    {
+      "id": "sr-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La chica que ___ en la farmacia busca un piso que ___ dos habitaciones. (trabajar; tener)",
+      "answers": [
+        "trabaja",
+        "tenga"
+      ],
+      "tr": {
+        "en": "The girl who works at the pharmacy is looking for a flat with two bedrooms.",
+        "es": "La chica que trabaja en la farmacia busca un piso que tenga dos habitaciones. (trabajar; tener)"
+      },
+      "why": {
+        "en": "What is known takes the indicative, what is looked for takes the subjunctive: trabaja, tenga.",
+        "es": "Lo conocido va en indicativo y lo buscado, en subjuntivo: trabaja, tenga."
+      }
+    },
+    {
+      "id": "sr-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Aquí no hay nadie que me ___ ni que me ___. (entender; ayudar)",
+      "answers": [
+        "entienda",
+        "ayude"
+      ],
+      "tr": {
+        "en": "There is nobody here who understands me or helps me.",
+        "es": "Aquí no hay nadie que me entienda ni que me ayude. (entender; ayudar)"
+      },
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (entienda, ayude).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (entienda, ayude)."
+      }
+    },
+    {
+      "id": "sr-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quiero ir a un lugar donde no ___ frío y donde ___ playa. (hacer; haber)",
+      "answers": [
+        "haga",
+        "haya"
+      ],
+      "tr": {
+        "en": "I want to go to a place where it isn't cold and where there is a beach.",
+        "es": "Quiero ir a un lugar donde no haga frío y donde haya playa. (hacer; haber)"
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (haga, haya).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (haga, haya)."
+      }
+    },
+    {
+      "id": "sr-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El libro que ___ ahora es bueno, pero necesito uno que ___ más corto. (leer, yo; ser)",
+      "answers": [
+        "leo",
+        "sea"
+      ],
+      "tr": {
+        "en": "The book I am reading now is good, but I need one that is shorter.",
+        "es": "El libro que leo ahora es bueno, pero necesito uno que sea más corto. (leer, yo; ser)"
+      },
+      "why": {
+        "en": "What is known takes the indicative, what is looked for takes the subjunctive: leo, sea.",
+        "es": "Lo conocido va en indicativo y lo buscado, en subjuntivo: leo, sea."
+      }
+    },
+    {
+      "id": "sr-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Necesitamos una secretaria que ___ inglés y que ___ mucho. (saber; viajar)",
+      "answers": [
+        "sepa",
+        "viaje"
+      ],
+      "tr": {
+        "en": "We need a secretary who knows English and who travels a lot.",
+        "es": "Necesitamos una secretaria que sepa inglés y que viaje mucho. (saber; viajar)"
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (sepa, viaje).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (sepa, viaje)."
+      }
+    },
+    {
+      "id": "sr-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No tengo ninguna camisa que me ___ bien; la que ___ es de mi hermano. (quedar; llevar, yo)",
+      "answers": [
+        "quede",
+        "llevo"
+      ],
+      "tr": {
+        "en": "I have no shirt that fits me; the one I am wearing is my brother's.",
+        "es": "No tengo ninguna camisa que me quede bien; la que llevo es de mi hermano. (quedar; llevar, yo)"
+      },
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (quede).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (quede)."
+      }
+    },
+    {
+      "id": "sr-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Busco a alguien que arregla mi computadora.",
+      "wrongIndex": 4,
+      "answer": "arregle",
+      "explain": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (arregle).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (arregle)."
+      },
+      "tr": {
+        "en": "I am looking for someone to repair my computer.",
+        "es": "Busco a alguien que arregle mi computadora."
+      }
+    },
+    {
+      "id": "sr-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo una hermana que trabaje en Londres.",
+      "wrongIndex": 4,
+      "answer": "trabaja",
+      "explain": {
+        "en": "The antecedent exists and is known: indicative (trabaja).",
+        "es": "El antecedente existe y es conocido: indicativo (trabaja)."
+      },
+      "tr": {
+        "en": "I have a sister who works in London.",
+        "es": "Tengo una hermana que trabaja en Londres."
+      }
+    },
+    {
+      "id": "sr-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "No conozco a nadie que no quiere ser feliz.",
+      "wrongIndex": 6,
+      "answer": "quiera",
+      "explain": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (quiera).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (quiera)."
+      },
+      "tr": {
+        "en": "I don't know anyone who doesn't want to be happy.",
+        "es": "No conozco a nadie que no quiera ser feliz."
+      }
+    },
+    {
+      "id": "sr-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Hay algún restaurante que sirve comida vegetariana?",
+      "wrongIndex": 4,
+      "answer": "sirva",
+      "explain": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (sirva).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (sirva)."
+      },
+      "tr": {
+        "en": "Is there any restaurant that serves vegetarian food?",
+        "es": "¿Hay algún restaurante que sirva comida vegetariana?"
+      }
+    },
+    {
+      "id": "sr-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "El hombre que esté en la puerta es mi tío.",
+      "wrongIndex": 3,
+      "answer": "está",
+      "explain": {
+        "en": "The antecedent exists and is known: indicative (está).",
+        "es": "El antecedente existe y es conocido: indicativo (está)."
+      },
+      "tr": {
+        "en": "The man who is at the door is my uncle.",
+        "es": "El hombre que está en la puerta es mi tío."
+      }
+    },
+    {
+      "id": "sr-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Queremos un hotel que no es muy caro.",
+      "wrongIndex": 5,
+      "answer": "sea",
+      "explain": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (sea).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (sea)."
+      },
+      "tr": {
+        "en": "We want a hotel that isn't very expensive.",
+        "es": "Queremos un hotel que no sea muy caro."
+      }
+    },
+    {
+      "id": "sr-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "No hay ningún tren que sale antes de las seis.",
+      "wrongIndex": 5,
+      "answer": "salga",
+      "explain": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (salga).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (salga)."
+      },
+      "tr": {
+        "en": "There is no train that leaves before six.",
+        "es": "No hay ningún tren que salga antes de las seis."
+      }
+    },
+    {
+      "id": "sr-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este es el vestido que más me guste.",
+      "wrongIndex": 7,
+      "answer": "gusta",
+      "explain": {
+        "en": "The antecedent exists and is known: indicative (gusta).",
+        "es": "El antecedente existe y es conocido: indicativo (gusta)."
+      },
+      "tr": {
+        "en": "This is the dress I like most.",
+        "es": "Este es el vestido que más me gusta."
+      }
+    },
+    {
+      "id": "sr-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Necesito un médico que atiende por la tarde.",
+      "wrongIndex": 4,
+      "answer": "atienda",
+      "explain": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (atienda).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (atienda)."
+      },
+      "tr": {
+        "en": "I need a doctor who sees patients in the afternoon.",
+        "es": "Necesito un médico que atienda por la tarde."
+      }
+    },
+    {
+      "id": "sr-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "No tienen nada que vale la pena.",
+      "wrongIndex": 4,
+      "answer": "valga",
+      "explain": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (valga).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (valga)."
+      },
+      "tr": {
+        "en": "They have nothing that is worth it.",
+        "es": "No tienen nada que valga la pena."
+      }
+    },
+    {
+      "id": "sr-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "conocer",
+        "ir"
+      ],
+      "es": "Necesito un amigo que me ___ la verdad.",
+      "word": "decir",
+      "answer": "diga",
+      "tr": {
+        "en": "I need a friend who tells me the truth.",
+        "es": "Necesito un amigo que me diga la verdad."
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (diga).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (diga)."
+      }
+    },
+    {
+      "id": "sr-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "conocer",
+        "ir"
+      ],
+      "es": "No hay nadie que ___ mejor esta ciudad.",
+      "word": "conocer",
+      "answer": "conozca",
+      "tr": {
+        "en": "There is nobody who knows this city better.",
+        "es": "No hay nadie que conozca mejor esta ciudad."
+      },
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (conozca).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (conozca)."
+      }
+    },
+    {
+      "id": "sr-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "conocer",
+        "ir"
+      ],
+      "es": "El autobús que ___ al centro es el cinco.",
+      "word": "ir",
+      "answer": "va",
+      "tr": {
+        "en": "The bus that goes to the centre is number five.",
+        "es": "El autobús que va al centro es el cinco."
+      },
+      "why": {
+        "en": "The antecedent exists and is known: indicative (va).",
+        "es": "El antecedente existe y es conocido: indicativo (va)."
+      }
+    },
+    {
+      "id": "sr-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "jugar",
+        "oír",
+        "empezar"
+      ],
+      "es": "Buscamos chicas que ___ al fútbol.",
+      "word": "jugar",
+      "answer": "jueguen",
+      "tr": {
+        "en": "We are looking for girls who play football.",
+        "es": "Buscamos chicas que jueguen al fútbol."
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (jueguen).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (jueguen)."
+      }
+    },
+    {
+      "id": "sr-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "jugar",
+        "oír",
+        "empezar"
+      ],
+      "es": "Prefiero una clase que ___ más tarde.",
+      "word": "empezar",
+      "answer": "empiece",
+      "tr": {
+        "en": "I prefer a class that starts later.",
+        "es": "Prefiero una clase que empiece más tarde."
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (empiece).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (empiece)."
+      }
+    },
+    {
+      "id": "sr-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "jugar",
+        "oír",
+        "empezar"
+      ],
+      "es": "La música que tú ___ es de mis vecinos.",
+      "word": "oír",
+      "answer": "oyes",
+      "tr": {
+        "en": "The music you hear is from my neighbours.",
+        "es": "La música que tú oyes es de mis vecinos."
+      },
+      "why": {
+        "en": "The antecedent exists and is known: indicative (oyes).",
+        "es": "El antecedente existe y es conocido: indicativo (oyes)."
+      }
+    },
+    {
+      "id": "sr-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "contar",
+        "pedir",
+        "ser"
+      ],
+      "es": "No tengo a nadie que me ___ historias.",
+      "word": "contar",
+      "answer": "cuente",
+      "tr": {
+        "en": "I have nobody who tells me stories.",
+        "es": "No tengo a nadie que me cuente historias."
+      },
+      "why": {
+        "en": "Its existence is denied: after nadie, nada or ninguno the subjunctive follows (cuente).",
+        "es": "Se niega que exista: después de nadie, nada o ninguno va subjuntivo (cuente)."
+      }
+    },
+    {
+      "id": "sr-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "contar",
+        "pedir",
+        "ser"
+      ],
+      "es": "El cliente que ___ café todos los días es muy amable.",
+      "word": "pedir",
+      "answer": "pide",
+      "tr": {
+        "en": "The customer who orders coffee every day is very kind.",
+        "es": "El cliente que pide café todos los días es muy amable."
+      },
+      "why": {
+        "en": "The antecedent exists and is known: indicative (pide).",
+        "es": "El antecedente existe y es conocido: indicativo (pide)."
+      }
+    },
+    {
+      "id": "sr-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "contar",
+        "pedir",
+        "ser"
+      ],
+      "es": "¿Hay algo que ___ más barato?",
+      "word": "ser",
+      "answer": "sea",
+      "tr": {
+        "en": "Is there anything that is cheaper?",
+        "es": "¿Hay algo que sea más barato?"
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (sea).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (sea)."
+      }
+    },
+    {
+      "id": "sr-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "traer",
+        "seguir",
+        "caer"
+      ],
+      "es": "Quiero un mesero que me ___ la cuenta ya.",
+      "word": "traer",
+      "answer": "traiga",
+      "tr": {
+        "en": "I want a waiter who brings me the bill now.",
+        "es": "Quiero un mesero que me traiga la cuenta ya."
+      },
+      "why": {
+        "en": "The antecedent is not known, only looked for or wished for: subjunctive (traiga).",
+        "es": "El antecedente es desconocido, solo se busca o se desea: subjuntivo (traiga)."
+      }
+    },
+    {
+      "id": "sr-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are looking for a flat that has a lift.",
+        "es": "Buscamos un piso que tenga elevador."
+      },
+      "es": "Buscamos un piso que tenga elevador."
+    },
+    {
+      "id": "sr-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There is nobody who cooks like you.",
+        "es": "No hay nadie que cocine como tú."
+      },
+      "es": "No hay nadie que cocine como tú."
+    },
+    {
+      "id": "sr-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have a neighbour who plays the piano.",
+        "es": "Tengo un vecino que toca el piano."
+      },
+      "es": "Tengo un vecino que toca el piano."
+    },
+    {
+      "id": "sr-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you know any bar that is open?",
+        "es": "¿Conoces algún bar que esté abierto?"
+      },
+      "es": "¿Conoces algún bar que esté abierto?"
+    },
+    {
+      "id": "sr-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want a backpack that doesn't weigh much.",
+        "es": "Quiero una mochila que no pese mucho."
+      },
+      "es": "Quiero una mochila que no pese mucho."
+    },
+    {
+      "id": "sr-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I can't find anything that makes me laugh.",
+        "es": "No encuentro nada que me haga reír."
+      },
+      "es": "No encuentro nada que me haga reír."
+    },
+    {
+      "id": "sr-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The woman who is singing is my teacher.",
+        "es": "La mujer que canta es mi profesora."
+      },
+      "es": "La mujer que canta es mi profesora.",
+      "accept": [
+        "Mi profesora es la mujer que canta"
+      ]
+    },
+    {
+      "id": "sr-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They need someone to look after the child.",
+        "es": "Necesitan a alguien que cuide al niño."
+      },
+      "es": "Necesitan a alguien que cuide al niño."
+    },
+    {
+      "id": "sr-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't know any shop that sells that.",
+        "es": "No conozco ninguna tienda que venda eso."
+      },
+      "es": "No conozco ninguna tienda que venda eso."
+    },
+    {
+      "id": "sr-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want to live in a village where there is a river.",
+        "es": "Quiero vivir en un pueblo donde haya un río."
+      },
+      "es": "Quiero vivir en un pueblo donde haya un río."
     }
   ]
 }

@@ -15,7 +15,7 @@ import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
@@ -64,7 +64,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
             <SpeakButton testID="intro-speak-word" onPress={say.word} size={52} round tones={{ bg: g.bg, icon: g.a }} />
           </View>
           <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-          <WebSoundHint langs={[target]} color={colors.warning} />
+          <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
             <>
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15, fontWeight: '700' },
   meaning: { fontSize: 20, fontWeight: '600', textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  word: { flexShrink: 1, textAlign: 'center' },
-  example: { fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  word: { ...rowText.centered, textAlign: 'center' },
+  example: { ...rowText.centered, fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center' },
   exampleTr: { fontSize: 16, lineHeight: 22, textAlign: 'center' },
 });

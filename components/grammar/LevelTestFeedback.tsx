@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
@@ -232,7 +233,7 @@ export function TableView({
                 <Text
                   key={c}
                   testID={hl ? 'level-test-table-hl' : undefined}
-                  style={[styles.cell, compact && styles.cellCompact, { color: colors.text }, hl && { backgroundColor: colors.successFill, fontWeight: fontWeight.bold }]}
+                  style={[styles.cell, compact && styles.cellCompact, { color: colors.text }, hl && { backgroundColor: colors.successFill + '40', fontWeight: fontWeight.bold }]}
                 >
                   {cell}
                 </Text>

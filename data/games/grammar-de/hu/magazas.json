@@ -142,7 +142,7 @@
  "nevem is 'my name'; with this the sentence would ask for the speaker's own name.": "nevem ist „mein Name“; damit würde der Satz nach dem eigenen Namen des Sprechers fragen.",
  "Please tell me what your name is!": "Bitte sagen Sie mir, wie Ihr Name lautet!",
  "Tisztelt Hölgyem/Uram! is the standard opening of a formal letter to a person you do not know.": "Tisztelt Hölgyem/Uram! ist die übliche Anrede eines förmlichen Briefes an eine Person, die du nicht kennst.",
- "Kedves goes with a name you know (Kedves Anna!); a formal letter to an unknown person opens with Tisztelt.": "Kedves gehört zu einem Namen, den du kennst (Kedves Anna!); ein förmlicher Brief an eine unbekannte Person beginnt mit Tisztelt.",
+ "Helló is an informal hello between friends; it does not open a formal letter.": "Helló ist ein lockerer Gruß unter Freunden; er eröffnet keinen förmlichen Brief.",
  "Szia is a spoken, informal hello between friends; it does not open a formal letter.": "Szia ist ein gesprochenes, informelles Hallo zwischen Freunden; es eröffnet keinen förmlichen Brief.",
  "Dear Sir or Madam, I would like to ask whether the position is still available.": "Sehr geehrte Damen und Herren, ich möchte fragen, ob die Stelle noch frei ist.",
  "Excuse me, could you tell me where the post office is?": "Entschuldigung, könnten Sie mir sagen, wo die Post ist?",
@@ -181,5 +181,11 @@
  "to tell (someone something)": "sagen (jemandem etwas)",
  "you (plural, formal)": "Sie (Plural, förmlich)",
  "Love, kisses (informal closing)": "Liebe Grüße, Küsschen (informeller Schluss)",
- "Kind regards (closing of a letter)": "Mit freundlichen Grüßen (Schluss eines Briefes)"
+ "Kind regards (closing of a letter)": "Mit freundlichen Grüßen (Schluss eines Briefes)",
+  "Write the command form (polite request) of \"kér\" for \"Ön\".": "Schreibe die Befehlsform (höfliche Bitte) von „kér“ für „Ön“.",
+  "Write the command form (polite request) of \"ül\" for \"Önök\".": "Schreibe die Befehlsform (höfliche Bitte) von „ül“ für „Önök“.",
+  "Write the command form (polite request) of \"jön\" for \"Ön\".": "Schreibe die Befehlsform (höfliche Bitte) von „jön“ für „Ön“.",
+  "Write the polite conditional of \"segít\" for \"Ön\".": "Schreibe den höflichen Konditional von „segít“ für „Ön“.",
+  "Write the polite conditional of \"tud\" for \"Önök\".": "Schreibe den höflichen Konditional von „tud“ für „Önök“.",
+  "Write the polite conditional of \"megmond + a nevét\" for \"Ön\".": "Schreibe den höflichen Konditional von „megmond + a nevét“ für „Ön“."
 }

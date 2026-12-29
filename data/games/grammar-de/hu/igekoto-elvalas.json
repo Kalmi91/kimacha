@@ -80,7 +80,7 @@
  "ülnek is the plain present, \"they sit down\", a statement and not an order. A request needs the imperative.": "ülnek ist das einfache Präsens, „sie setzen sich“, eine Aussage und kein Befehl. Eine Bitte braucht den Imperativ.",
  "Good day! Please sit down, the doctor will be here in a moment. (formal)": "Guten Tag! Bitte setzen Sie sich, der Arzt kommt gleich.",
  "You ask for permission, so the verb needs -hat/-het. Nothing stands in front of the verb, so the prefix stays in front and the verb is one word: kinyithatom.": "Du bittest um Erlaubnis, also braucht das Verb -hat/-het. Vor dem Verb steht nichts, deshalb bleibt das Präfix davor und das Verb ist ein Wort: kinyithatom.",
- "kinyitom is \"I open it\", a statement about what you do. To ask whether you may, you need the -hat/-het form.": "kinyitom heißt „ich öffne es“, eine Aussage darüber, was du tust. Um zu fragen, ob du darfst, brauchst du die Form mit -hat/-het.",
+ "kinyithatok is the form without a definite object. Az ablakot is definite, so the ending is -om: kinyithatom.": "kinyithatok ist die Form ohne bestimmtes Objekt. Az ablakot ist bestimmt, also ist die Endung -om: kinyithatom.",
  "kinyitottam is the past, \"I opened it\". The question is about now, and about permission.": "kinyitottam ist die Vergangenheit, „ich habe es geöffnet“. Die Frage bezieht sich auf jetzt und auf Erlaubnis.",
  "Excuse me, may I open the window? It is very warm here.": "Entschuldigung, darf ich das Fenster öffnen? Es ist sehr warm hier.",
  "In an imperative the prefix drops behind the verb and is written apart.": "Im Imperativ rückt das Präfix hinter das Verb und wird getrennt geschrieben.",
@@ -141,5 +141,9 @@
  "Mikor stands right before kell, so the prefix cannot jump in front of kell. It sticks to the infinitive, written together, with the ending for I: elmennem.": "Mikor steht direkt vor kell, deshalb kann das Präfix nicht vor kell springen. Es bleibt am Infinitiv, zusammengeschrieben, mit der Endung für ich: elmennem.",
  "el mennem writes the prefix apart. After a question word it forms one word with the infinitive: elmennem.": "el mennem schreibt das Präfix getrennt. Nach einem Fragewort bildet es mit dem Infinitiv ein Wort: elmennem.",
  "mennem el puts the prefix behind the infinitive, which is never possible. It belongs in front of it.": "mennem el stellt das Präfix hinter den Infinitiv, was nie möglich ist. Es gehört davor.",
- "When do I have to go to the doctor?": "Wann muss ich zum Arzt gehen?"
+ "When do I have to go to the doctor?": "Wann muss ich zum Arzt gehen?",
+  "Say it with \"nem\" for \"én\" (I): \"felhív\" with -hat/-het. The object is definite (the ...).": "Sag es mit „nem“ für „én“ (ich): „felhív“ mit -hat/-het. Das Objekt ist bestimmt (der, die, das ...).",
+  "Say it with \"nem\" for \"én\" (I): \"kinyit\" with kell. The object is definite (the ...).": "Sag es mit „nem“ für „én“ (ich): „kinyit“ mit kell. Das Objekt ist bestimmt (der, die, das ...).",
+  "Say it with \"nem\" for \"én\" (I): \"felhív\" with akar. The object is definite (the ...).": "Sag es mit „nem“ für „én“ (ich): „felhív“ mit akar. Das Objekt ist bestimmt (der, die, das ...).",
+  "Say it with \"nem\" for \"én\" (I): \"megnéz\" with szeretne. The object is definite (the ...).": "Sag es mit „nem“ für „én“ (ich): „megnéz“ mit szeretne. Das Objekt ist bestimmt (der, die, das ...)."
 }

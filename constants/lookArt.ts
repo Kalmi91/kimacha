@@ -15,6 +15,9 @@ export const LOOK_ART: Record<NonNullable<Skin['look']>, { source: ImageSourcePr
   folk: { source: require('../assets/looks/folk-garland.webp'), ratio: 410 / 128 },
 };
 
+// Folk night's word pictures hold the subject only: the flowers beside it and the dotted ground are this one picture, behind all of them.
+export const FOLK_FRAME: ImageSourcePropType = require('../assets/word-art/folk-frame.webp');
+
 // The same figure, sad, on a wrong answer (components/SadVerdict.tsx).
 export const SAD_ART: typeof LOOK_ART = {
   night: { source: require('../assets/looks/sad-night.webp'), ratio: 96 / 88 },

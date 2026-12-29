@@ -813,6 +813,7 @@
       "verb": "Form",
       "person": "aufgrund + der Streik",
       "answer": "aufgrund des Streiks",
+      "accept": ["auf Grund des Streiks"],
       "table": "praep-genitiv-formen"
     },
     {
@@ -890,6 +891,7 @@
       "verb": "Form",
       "person": "mithilfe + ein Computer",
       "answer": "mithilfe eines Computers",
+      "accept": ["mit Hilfe eines Computers"],
       "table": "praep-genitiv-formen"
     },
     {
@@ -1019,6 +1021,7 @@
       "verb": "Form",
       "person": "aufgrund + Probleme",
       "answer": "aufgrund von Problemen",
+      "accept": ["auf Grund von Problemen"],
       "table": "praep-genitiv-formen"
     },
     {

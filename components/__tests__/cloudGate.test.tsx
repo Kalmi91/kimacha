@@ -131,6 +131,26 @@ describe('CloudGate: the lesson packs', () => {
     expect(screen.getByTestId('app')).toBeTruthy();
   });
 
+  it('one clock for the lessons and the saved progress: a slow first part does not start the wait again', async () => {
+    memoryStorage({ [SESSION_KEY]: JSON.stringify({ name: 'Anna', token: 'tok' }) });
+    let done: () => void = () => {};
+    mockPrefetch.mockReturnValue(new Promise<void>((resolve) => (done = resolve)));
+    mockGetProgress.mockReturnValue(new Promise(() => {}));
+    jest.useFakeTimers();
+    try {
+      gate();
+      await act(async () => jest.advanceTimersByTime(SLOW_LOAD_MS - 5000));
+      await act(async () => done());
+      await act(async () => jest.advanceTimersByTime(4000));
+      expect(mockGetProgress).toHaveBeenCalledWith('tok');
+      expect(screen.queryByTestId('cloud-retry')).toBeNull();
+      await act(async () => jest.advanceTimersByTime(1000));
+      expect(screen.getByTestId('cloud-retry')).toBeTruthy();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('a failed fetch shows the lesson error; Try again fetches again and goes on', async () => {
     memoryStorage();
     mockPrefetch.mockRejectedValueOnce(new Error('offline'));

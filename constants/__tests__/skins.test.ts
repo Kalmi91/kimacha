@@ -157,14 +157,15 @@ describe('theme list', () => {
     expect(SKINS.brutal.fonts).toEqual({ title: null, word: null, body: null });
   });
 
-  it('single-mode themes: loteria, retro95, y2k, kawaii, gamer, night, szocreal, plakat, csillampony, bauhaus, popart, szecesszio, kalocsai, memphis, kodex, graffiti, nepi', () => {
+  it('single-mode themes: gamer, night, graffiti, nepi', () => {
     const single = SKIN_IDS.filter((id) => SKINS[id].modes.length === 1).sort();
     expect(single).toEqual(
-      ['loteria', 'retro95', 'y2k', 'kawaii', 'gamer', 'night', 'szocreal', 'plakat', 'csillampony', 'bauhaus', 'popart', 'szecesszio', 'kalocsai', 'memphis', 'kodex', 'graffiti', 'nepi'].sort()
+      ['gamer', 'night', 'graffiti', 'nepi'].sort()
     );
     expect(SKINS.gamer.modes).toEqual(['dark']);
     expect(SKINS.graffiti.modes).toEqual(['dark']);
     expect(SKINS.deco.modes).toEqual(['dark', 'light']);
+    expect(SKINS.kalocsai.modes).toEqual(['light', 'dark']);
   });
 });
 

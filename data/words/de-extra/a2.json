@@ -57,11 +57,11 @@
     "de": "fressen",
     "es": "comer (un animal)",
     "en": "to eat (of animals)",
-    "hu": "zabálni",
+    "hu": "enni (állat)",
     "sentence_de": "Mein Hund frisst gern Fleisch.",
     "sentence_es": "A mi perro le gusta comer carne.",
     "sentence_en": "My dog likes to eat meat.",
-    "sentence_hu": "A kutyám szívesen zabál húst.",
+    "sentence_hu": "A kutyám szívesen eszik húst.",
     "pos": "verb"
   },
   {
@@ -138,7 +138,7 @@
     "hu": "súlyos",
     "sentence_de": "Das ist nicht schlimm.",
     "sentence_es": "Eso no es grave.",
-    "sentence_en": "That is not bad.",
+    "sentence_en": "That is not serious.",
     "sentence_hu": "Ez nem súlyos.",
     "pos": "adj"
   },
@@ -450,7 +450,7 @@
     "hu": "magam, maga",
     "sentence_de": "Ich koche selber.",
     "sentence_es": "Yo mismo cocino.",
-    "sentence_en": "I cook myself.",
+    "sentence_en": "I do the cooking myself.",
     "sentence_hu": "Magam főzök.",
     "pos": "adv"
   },

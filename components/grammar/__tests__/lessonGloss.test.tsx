@@ -1,6 +1,7 @@
 // Tap-to-translate in a grammar lesson: only the words of the lesson's level are tappable (plus the words the lesson glosses);
 // a lower-level word and a name render as plain text.
 import { fireEvent, render } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { Text } from '@/components/KText';
 import { getOpenWords } from '@/data/openWords';
 import type { Level } from '@/data/words';
@@ -44,6 +45,21 @@ describe('tap-to-translate at the lesson level', () => {
     fireEvent.press(de.getByText('ventana'));
     await flush();
     expect(de.getByText('das Fenster')).toBeTruthy();
+  });
+
+  it('a word on a coloured ground (keepColor) takes the colour of the text around it', () => {
+    const colorsOf = (keepColor: boolean) => {
+      const view = render(
+        <LessonGlossProvider lesson={{ level: 'A1', glossary: [{ word: 'ventana', gloss: { en: 'window' } }] }} learnedLang="es" contentLang="en">
+          <Text>
+            <GlossRuns keepColor={keepColor} text="la ventana" />
+          </Text>
+        </LessonGlossProvider>,
+      );
+      return view.getAllByTestId('gloss-word').map((n) => (StyleSheet.flatten(n.props.style) as { color?: string })?.color);
+    };
+    expect(colorsOf(false).some(Boolean)).toBe(true);
+    expect(colorsOf(true).every((c) => c === undefined)).toBe(true);
   });
 
   it('an A1 word in an A2 lesson has no tap target', () => {

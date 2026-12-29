@@ -296,6 +296,27 @@
         "en": "spare part; spare (tyre)",
         "es": "refacción (pieza de repuesto)"
       }
+    },
+    {
+      "word": "infeliz",
+      "gloss": {
+        "en": "unhappy",
+        "es": "que no es feliz"
+      }
+    },
+    {
+      "word": "empiecen",
+      "gloss": {
+        "en": "start (formal plural order)",
+        "es": "ustedes, orden del verbo empezar"
+      }
+    },
+    {
+      "word": "Francia",
+      "gloss": {
+        "en": "France",
+        "es": "país de Europa, capital París"
+      }
     }
   ],
   "items": [
@@ -1224,6 +1245,1020 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "cc-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "If I had known, I would have called you. (de + infinitive)",
+        "es": "Si lo hubiera sabido, te habría llamado."
+      },
+      "answer": "De haberlo sabido, te habría llamado.",
+      "accept": [
+        "Te habría llamado de haberlo sabido.",
+        "De haberlo sabido, te hubiera llamado.",
+        "De haberlo sabido, te hubiese llamado.",
+        "Te hubiera llamado de haberlo sabido.",
+        "Te hubiese llamado de haberlo sabido."
+      ],
+      "wordIds": [
+        "451",
+        "105",
+        "74",
+        "89"
+      ],
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: si lo hubiera sabido → de haberlo sabido.",
+        "es": "De + infinitivo equivale a una frase con si: si lo hubiera sabido → de haberlo sabido."
+      }
+    },
+    {
+      "id": "cc-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "If we had left earlier, there would be no traffic. (de + infinitive)",
+        "es": "Si hubiéramos salido antes, no habría tráfico."
+      },
+      "answer": "De haber salido antes, no habría tráfico.",
+      "accept": [
+        "No habría tráfico de haber salido antes."
+      ],
+      "wordIds": [
+        "451",
+        "105",
+        "199",
+        "171"
+      ],
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: si hubiéramos salido → de haber salido.",
+        "es": "De + infinitivo equivale a una frase con si: si hubiéramos salido → de haber salido."
+      }
+    },
+    {
+      "id": "cc-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "infinitivo"
+      },
+      "prompt": {
+        "en": "If it keeps raining, we won't play. (de + infinitive)",
+        "es": "Si sigue lloviendo, no jugaremos."
+      },
+      "answer": "De seguir lloviendo, no jugaremos.",
+      "accept": [
+        "No jugaremos de seguir lloviendo."
+      ],
+      "wordIds": [
+        "451",
+        "221",
+        "670",
+        "227"
+      ],
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: si sigue → de seguir.",
+        "es": "De + infinitivo equivale a una frase con si: si sigue → de seguir."
+      }
+    },
+    {
+      "id": "cc-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "infinitivo",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "If I had time, I would go with you. (si)",
+        "es": "De tener tiempo, iría contigo."
+      },
+      "answer": "Si tuviera tiempo, iría contigo.",
+      "accept": [
+        "Si tuviese tiempo, iría contigo.",
+        "Iría contigo si tuviera tiempo.",
+        "Si yo tuviera tiempo, iría contigo.",
+        "Iría contigo si tuviese tiempo.",
+        "Si yo tuviese tiempo, iría contigo."
+      ],
+      "wordIds": [
+        "16",
+        "33",
+        "1604",
+        "451"
+      ],
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: de tener → si tuviera.",
+        "es": "De + infinitivo equivale a una frase con si: de tener → si tuviera."
+      }
+    },
+    {
+      "id": "cc-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I won't go if you don't come. (a menos que)",
+        "es": "No iré si tú no vienes."
+      },
+      "answer": "No iré a menos que tú vengas.",
+      "accept": [
+        "No iré a menos que vengas.",
+        "No iré a no ser que vengas.",
+        "No iré a menos que vengas tú."
+      ],
+      "wordIds": [
+        "33",
+        "451",
+        "4",
+        "80",
+        "154"
+      ],
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: si no vienes → a menos que vengas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: si no vienes → a menos que vengas."
+      }
+    },
+    {
+      "id": "cc-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I'll lend you the book if you give it back to me. (con tal de que)",
+        "es": "Te presto el libro si me lo devuelves."
+      },
+      "answer": "Te presto el libro con tal de que me lo devuelvas.",
+      "accept": [
+        "Te presto el libro siempre que me lo devuelvas.",
+        "Te presto el libro siempre y cuando me lo devuelvas."
+      ],
+      "wordIds": [
+        "1046",
+        "451",
+        "1047",
+        "1180"
+      ],
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: si me lo devuelves → con tal de que me lo devuelvas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: si me lo devuelves → con tal de que me lo devuelvas."
+      }
+    },
+    {
+      "id": "cc-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "If there is a fire, call 112. (en caso de que)",
+        "es": "Si hay un incendio, llame al 112."
+      },
+      "answer": "En caso de que haya un incendio, llame al 112.",
+      "accept": [
+        "Llame al 112 en caso de que haya un incendio.",
+        "En caso de que haya un incendio llame al 112."
+      ],
+      "wordIds": [
+        "451",
+        "89",
+        "1194",
+        "105"
+      ],
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: si hay → en caso de que haya.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: si hay → en caso de que haya."
+      }
+    },
+    {
+      "id": "cc-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "If you lie again, I'm leaving. (como, as a warning)",
+        "es": "Si mientes otra vez, me voy."
+      },
+      "answer": "Como mientas otra vez, me voy.",
+      "accept": [
+        "Me voy como mientas otra vez.",
+        "Como mientas otra vez me voy."
+      ],
+      "wordIds": [
+        "451",
+        "1220",
+        "33",
+        "25"
+      ],
+      "why": {
+        "en": "Como + subjunctive is a threat or a warning: si mientes → como mientas.",
+        "es": "Como + subjuntivo es una amenaza o un aviso: si mientes → como mientas."
+      }
+    },
+    {
+      "id": "cc-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-imperfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "If you studied more, you would pass. (Now in the past)",
+        "es": "Si estudiaras más, aprobarías."
+      },
+      "answer": "Si hubieras estudiado más, habrías aprobado.",
+      "accept": [
+        "Si hubieses estudiado más, habrías aprobado.",
+        "Si hubieras estudiado más, hubieras aprobado.",
+        "Habrías aprobado si hubieras estudiado más.",
+        "Si hubieras estudiado más, hubieses aprobado.",
+        "Si hubieses estudiado más, hubieras aprobado.",
+        "Si hubieses estudiado más, hubieses aprobado.",
+        "Habrías aprobado si hubieses estudiado más.",
+        "Hubieras aprobado si hubieras estudiado más.",
+        "Hubieras aprobado si hubieses estudiado más.",
+        "Hubieses aprobado si hubieras estudiado más.",
+        "Hubieses aprobado si hubieses estudiado más."
+      ],
+      "wordIds": [
+        "451",
+        "212",
+        "781",
+        "105"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (now: si estudiaras).",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (ahora: si estudiaras)."
+      }
+    },
+    {
+      "id": "cc-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-imperfecto",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "If we had money, we would travel. (Now in the past)",
+        "es": "Si tuviéramos dinero, viajaríamos."
+      },
+      "answer": "Si hubiéramos tenido dinero, habríamos viajado.",
+      "accept": [
+        "Si hubiésemos tenido dinero, habríamos viajado.",
+        "Si hubiéramos tenido dinero, hubiéramos viajado.",
+        "Habríamos viajado si hubiéramos tenido dinero.",
+        "Si hubiéramos tenido dinero, hubiésemos viajado.",
+        "Si hubiésemos tenido dinero, hubiéramos viajado.",
+        "Si hubiésemos tenido dinero, hubiésemos viajado.",
+        "Habríamos viajado si hubiésemos tenido dinero.",
+        "Hubiéramos viajado si hubiéramos tenido dinero.",
+        "Hubiéramos viajado si hubiésemos tenido dinero.",
+        "Hubiésemos viajado si hubiéramos tenido dinero.",
+        "Hubiésemos viajado si hubiésemos tenido dinero."
+      ],
+      "wordIds": [
+        "451",
+        "16",
+        "230",
+        "105"
+      ],
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (now: si tuviéramos).",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (ahora: si tuviéramos)."
+      }
+    },
+    {
+      "id": "cc-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si ___ dormido anoche, ahora no ___ cansado. (haber; estar, tú)",
+      "answers": [
+        "hubieras",
+        "estarías"
+      ],
+      "accept": [
+        [
+          "hubieses"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If you had slept last night, you wouldn't be tired now.",
+        "es": "Si hubieras dormido anoche, ahora no estarías cansado. (haber; estar, tú)"
+      },
+      "why": {
+        "en": "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubieras dormido, no estarías).",
+        "es": "Condición irreal en el pasado con efecto en el presente: si + hubiera + participio, condicional simple (si hubieras dormido, no estarías)."
+      }
+    },
+    {
+      "id": "cc-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Lleva dinero ___ si ___ que pagar la entrada. (haber)",
+      "answers": [
+        "por",
+        "hay"
+      ],
+      "tr": {
+        "en": "Take some money in case we have to pay to get in.",
+        "es": "Lleva dinero por si hay que pagar la entrada. (haber)"
+      },
+      "why": {
+        "en": "Por si takes the indicative and means \"just in case\": por si hay.",
+        "es": "Por si lleva indicativo y quiere decir \"para el caso\": por si hay."
+      }
+    },
+    {
+      "id": "cc-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Puedes salir ___ que ___ antes de las once. (volver)",
+      "answers": [
+        "siempre",
+        "vuelvas"
+      ],
+      "tr": {
+        "en": "You can go out as long as you come back before eleven.",
+        "es": "Puedes salir siempre que vuelvas antes de las once. (volver)"
+      },
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: siempre que vuelvas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: siempre que vuelvas."
+      }
+    },
+    {
+      "id": "cc-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No te lo diré a ___ que ___ guardar el secreto. (prometer)",
+      "answers": [
+        "menos",
+        "prometas"
+      ],
+      "tr": {
+        "en": "I won't tell you unless you promise to keep the secret.",
+        "es": "No te lo diré a menos que prometas guardar el secreto. (prometer)"
+      },
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: a menos que prometas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: a menos que prometas."
+      }
+    },
+    {
+      "id": "cc-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ ___ estudiado medicina, hoy sería médico. (haber)",
+      "answers": [
+        "De",
+        "haber"
+      ],
+      "tr": {
+        "en": "Had I studied medicine, I would be a doctor today.",
+        "es": "De haber estudiado medicina, hoy sería médico. (haber)"
+      },
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: de haber estudiado = si hubiera estudiado.",
+        "es": "De + infinitivo equivale a una frase con si: de haber estudiado = si hubiera estudiado."
+      }
+    },
+    {
+      "id": "cc-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Como no ___ la sopa, no ___ postre. (comer, tú; haber)",
+      "answers": [
+        "comas",
+        "hay"
+      ],
+      "accept": [
+        [],
+        [
+          "habrá"
+        ]
+      ],
+      "tr": {
+        "en": "If you don't eat the soup, there's no dessert.",
+        "es": "Como no comas la sopa, no hay postre. (comer, tú; haber)"
+      },
+      "why": {
+        "en": "Como + subjunctive is a threat or a warning: como no comas.",
+        "es": "Como + subjuntivo es una amenaza o un aviso: como no comas."
+      }
+    },
+    {
+      "id": "cc-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo que ___, no ___ ese coche. (comprar)",
+      "answers": [
+        "tú",
+        "compraría"
+      ],
+      "tr": {
+        "en": "If I were you, I wouldn't buy that car.",
+        "es": "Yo que tú, no compraría ese coche. (comprar)"
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (yo que tú = si yo fuera tú).",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (yo que tú = si yo fuera tú)."
+      }
+    },
+    {
+      "id": "cc-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En ___ de que ___, la fiesta será dentro. (llover)",
+      "answers": [
+        "caso",
+        "llueva"
+      ],
+      "tr": {
+        "en": "In case it rains, the party will be inside.",
+        "es": "En caso de que llueva, la fiesta será dentro. (llover)"
+      },
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: en caso de que llueva.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: en caso de que llueva."
+      }
+    },
+    {
+      "id": "cc-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si no ___ sido por ti, yo no ___ aquí hoy. (haber; vivir)",
+      "answers": [
+        "hubiera",
+        "viviría"
+      ],
+      "accept": [
+        [
+          "hubiese"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "If it hadn't been for you, I wouldn't live here today.",
+        "es": "Si no hubiera sido por ti, yo no viviría aquí hoy. (haber; vivir)"
+      },
+      "why": {
+        "en": "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si no hubiera sido, no viviría).",
+        "es": "Condición irreal en el pasado con efecto en el presente: si + hubiera + participio, condicional simple (si no hubiera sido, no viviría)."
+      }
+    },
+    {
+      "id": "cc-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Haré lo que sea con ___ de ___ feliz. (ver)",
+      "answers": [
+        "tal",
+        "verte"
+      ],
+      "tr": {
+        "en": "I'll do anything to see you happy.",
+        "es": "Haré lo que sea con tal de verte feliz. (ver)"
+      },
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: same person: con tal de + infinitive.",
+        "es": "De + infinitivo equivale a una frase con si: misma persona: con tal de + infinitivo."
+      }
+    },
+    {
+      "id": "cc-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Te ayudaré a menos que tengo que trabajar.",
+      "wrongIndex": 5,
+      "answer": "tenga",
+      "explain": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: a menos que tenga.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: a menos que tenga."
+      },
+      "tr": {
+        "en": "I'll help you unless I have to work.",
+        "es": "Te ayudaré a menos que tenga que trabajar."
+      }
+    },
+    {
+      "id": "cc-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si habría comido antes, no tendría hambre.",
+      "wrongIndex": 1,
+      "answer": "hubiera",
+      "accept": [
+        "hubiese"
+      ],
+      "explain": {
+        "en": "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubiera comido, no tendría).",
+        "es": "Condición irreal en el pasado con efecto en el presente: si + hubiera + participio, condicional simple (si hubiera comido, no tendría)."
+      },
+      "tr": {
+        "en": "If I had eaten earlier, I wouldn't be hungry.",
+        "es": "Si hubiera comido antes, no tendría hambre."
+      }
+    },
+    {
+      "id": "cc-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llévate el abrigo por si haga frío.",
+      "wrongIndex": 5,
+      "answer": "hace",
+      "accept": [
+        "hiciera",
+        "hiciese"
+      ],
+      "explain": {
+        "en": "Por si takes the indicative and means \"just in case\": por si hace.",
+        "es": "Por si lleva indicativo y quiere decir \"para el caso\": por si hace."
+      },
+      "tr": {
+        "en": "Take your coat in case it's cold.",
+        "es": "Llévate el abrigo por si hace frío."
+      }
+    },
+    {
+      "id": "cc-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "De tengo dinero, compraría esa casa.",
+      "wrongIndex": 1,
+      "answer": "tener",
+      "explain": {
+        "en": "De + infinitive is the same as a clause with si: de tener = si tuviera.",
+        "es": "De + infinitivo equivale a una frase con si: de tener = si tuviera."
+      },
+      "tr": {
+        "en": "If I had money, I would buy that house.",
+        "es": "De tener dinero, compraría esa casa."
+      }
+    },
+    {
+      "id": "cc-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Iré contigo siempre que pagas tú.",
+      "wrongIndex": 4,
+      "answer": "pagues",
+      "explain": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: siempre que pagues.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: siempre que pagues."
+      },
+      "tr": {
+        "en": "I'll go with you as long as you pay.",
+        "es": "Iré contigo siempre que pagues tú."
+      }
+    },
+    {
+      "id": "cc-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Como rompes otro plato, lo pagarás.",
+      "wrongIndex": 1,
+      "answer": "rompas",
+      "explain": {
+        "en": "Como + subjunctive is a threat or a warning: como rompas.",
+        "es": "Como + subjuntivo es una amenaza o un aviso: como rompas."
+      },
+      "tr": {
+        "en": "If you break another plate, you'll pay for it.",
+        "es": "Como rompas otro plato, lo pagarás."
+      }
+    },
+    {
+      "id": "cc-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si yo soy rey, no habría impuestos.",
+      "wrongIndex": 2,
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "explain": {
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (si yo fuera, habría).",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (si yo fuera, habría)."
+      },
+      "tr": {
+        "en": "If I were king, there would be no taxes.",
+        "es": "Si yo fuera rey, no habría impuestos."
+      }
+    },
+    {
+      "id": "cc-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "En caso de que pierdes la llave, llámame.",
+      "wrongIndex": 4,
+      "answer": "pierdas",
+      "explain": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: en caso de que pierdas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: en caso de que pierdas."
+      },
+      "tr": {
+        "en": "If you lose the key, call me.",
+        "es": "En caso de que pierdas la llave, llámame."
+      }
+    },
+    {
+      "id": "cc-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si hubiera nacido en Francia, hablara francés.",
+      "wrongIndex": 5,
+      "answer": "hablaría",
+      "explain": {
+        "en": "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubiera nacido, hablaría).",
+        "es": "Condición irreal en el pasado con efecto en el presente: si + hubiera + participio, condicional simple (si hubiera nacido, hablaría)."
+      },
+      "tr": {
+        "en": "If I had been born in France, I would speak French.",
+        "es": "Si hubiera nacido en Francia, hablaría francés."
+      }
+    },
+    {
+      "id": "cc-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Te perdono con tal de que no lo haces más.",
+      "wrongIndex": 8,
+      "answer": "hagas",
+      "explain": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: con tal de que no lo hagas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: con tal de que no lo hagas."
+      },
+      "tr": {
+        "en": "I forgive you as long as you don't do it again.",
+        "es": "Te perdono con tal de que no lo hagas más."
+      }
+    },
+    {
+      "id": "cc-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a menos que",
+        "por si",
+        "siempre que"
+      ],
+      "es": "Escribe mi número ___ lo necesitas.",
+      "word": "por si",
+      "answer": "por si",
+      "tr": {
+        "en": "Write down my number in case you need it.",
+        "es": "Escribe mi número por si lo necesitas."
+      },
+      "why": {
+        "en": "Por si takes the indicative and means \"just in case\": por si lo necesitas.",
+        "es": "Por si lleva indicativo y quiere decir \"para el caso\": por si lo necesitas."
+      }
+    },
+    {
+      "id": "cc-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a menos que",
+        "por si",
+        "siempre que"
+      ],
+      "es": "El jefe no vendrá ___ haya un problema.",
+      "word": "a menos que",
+      "answer": "a menos que",
+      "tr": {
+        "en": "The boss won't come unless there is a problem.",
+        "es": "El jefe no vendrá a menos que haya un problema."
+      },
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: a menos que haya.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: a menos que haya."
+      }
+    },
+    {
+      "id": "cc-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a menos que",
+        "por si",
+        "siempre que"
+      ],
+      "es": "Puedes usar mi coche ___ tengas cuidado.",
+      "word": "siempre que",
+      "answer": "siempre que",
+      "tr": {
+        "en": "You can use my car as long as you are careful.",
+        "es": "Puedes usar mi coche siempre que tengas cuidado."
+      },
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: siempre que tengas.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: siempre que tengas."
+      }
+    },
+    {
+      "id": "cc-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "casarse",
+        "ganar",
+        "saber"
+      ],
+      "es": "Si ___ la lotería, ahora viviría en la playa.",
+      "word": "ganar",
+      "answer": "hubiera ganado",
+      "accept": [
+        "ganara",
+        "hubiese ganado",
+        "ganase"
+      ],
+      "tr": {
+        "en": "If I had won the lottery, I would live on the beach now.",
+        "es": "Si hubiera ganado la lotería, ahora viviría en la playa."
+      },
+      "why": {
+        "en": "Unreal past condition with a present result: si + hubiera + participle, simple conditional (si hubiera ganado, viviría).",
+        "es": "Condición irreal en el pasado con efecto en el presente: si + hubiera + participio, condicional simple (si hubiera ganado, viviría)."
+      }
+    },
+    {
+      "id": "cc-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "casarse",
+        "ganar",
+        "saber"
+      ],
+      "es": "Si yo ___ cocinar, no comería siempre fuera.",
+      "word": "saber",
+      "answer": "supiera",
+      "accept": [
+        "supiese"
+      ],
+      "tr": {
+        "en": "If I knew how to cook, I wouldn't always eat out.",
+        "es": "Si yo supiera cocinar, no comería siempre fuera."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (si supiera, no comería).",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (si supiera, no comería)."
+      }
+    },
+    {
+      "id": "cc-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "casarse",
+        "ganar",
+        "saber"
+      ],
+      "es": "De ___ con él, Ana sería muy infeliz.",
+      "word": "casarse",
+      "answer": "haberse casado",
+      "accept": [
+        "casarse"
+      ],
+      "tr": {
+        "en": "Had she married him, Ana would be very unhappy.",
+        "es": "De haberse casado con él, Ana sería muy infeliz."
+      },
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: de haberse casado = si se hubiera casado.",
+        "es": "De + infinitivo equivale a una frase con si: de haberse casado = si se hubiera casado."
+      }
+    },
+    {
+      "id": "cc-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "gritar",
+        "poder"
+      ],
+      "es": "Como ___ otra vez, llamo a la policía.",
+      "word": "gritar",
+      "answer": "grites",
+      "tr": {
+        "en": "If you shout again, I'll call the police.",
+        "es": "Como grites otra vez, llamo a la policía."
+      },
+      "why": {
+        "en": "Como + subjunctive is a threat or a warning: como grites.",
+        "es": "Como + subjuntivo es una amenaza o un aviso: como grites."
+      }
+    },
+    {
+      "id": "cc-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "gritar",
+        "poder"
+      ],
+      "es": "Lo haría yo misma si ___.",
+      "word": "poder",
+      "answer": "pudiera",
+      "accept": [
+        "pudiese"
+      ],
+      "tr": {
+        "en": "I would do it myself if I could.",
+        "es": "Lo haría yo misma si pudiera."
+      },
+      "why": {
+        "en": "Unreal condition now: si + imperfect subjunctive, conditional (lo haría si pudiera).",
+        "es": "Condición irreal ahora: si + imperfecto de subjuntivo, condicional (lo haría si pudiera)."
+      }
+    },
+    {
+      "id": "cc-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llegar",
+        "gritar",
+        "poder"
+      ],
+      "es": "En caso de que ___ tarde, empiecen sin nosotros.",
+      "word": "llegar",
+      "answer": "lleguemos",
+      "tr": {
+        "en": "If we arrive late, start without us.",
+        "es": "En caso de que lleguemos tarde, empiecen sin nosotros."
+      },
+      "why": {
+        "en": "A menos que, siempre que, con tal de que, en caso de que and a condición de que always take the subjunctive: en caso de que lleguemos.",
+        "es": "A menos que, siempre que, con tal de que, en caso de que y a condición de que llevan siempre subjuntivo: en caso de que lleguemos."
+      }
+    },
+    {
+      "id": "cc-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "si",
+        "como",
+        "de"
+      ],
+      "es": "___ ser verdad, sería terrible.",
+      "word": "de",
+      "answer": "De",
+      "tr": {
+        "en": "If it were true, it would be terrible.",
+        "es": "De ser verdad, sería terrible."
+      },
+      "why": {
+        "en": "De + infinitive is the same as a clause with si: de ser = si fuera.",
+        "es": "De + infinitivo equivale a una frase con si: de ser = si fuera."
+      }
+    },
+    {
+      "id": "cc-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'll wait here in case you come back.",
+        "es": "Te espero aquí por si vuelves."
+      },
+      "es": "Te espero aquí por si vuelves.",
+      "accept": [
+        "Por si vuelves te espero aquí"
+      ]
+    },
+    {
+      "id": "cc-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They will all come unless it snows.",
+        "es": "Vendrán todos a menos que nieve."
+      },
+      "es": "Vendrán todos a menos que nieve.",
+      "accept": [
+        "A menos que nieve vendrán todos"
+      ]
+    },
+    {
+      "id": "cc-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If it were cheaper, I would buy it.",
+        "es": "Si fuera más barato, lo compraría."
+      },
+      "es": "Si fuera más barato, lo compraría.",
+      "accept": [
+        "Lo compraría si fuera más barato"
+      ]
+    },
+    {
+      "id": "cc-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'll be quiet as long as you stop.",
+        "es": "Me callaré con tal de que pares."
+      },
+      "es": "Me callaré con tal de que pares.",
+      "accept": [
+        "Con tal de que pares me callaré"
+      ]
+    },
+    {
+      "id": "cc-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "In your place I would ask for help.",
+        "es": "Yo en tu lugar pediría ayuda."
+      },
+      "es": "Yo en tu lugar pediría ayuda.",
+      "accept": [
+        "En tu lugar yo pediría ayuda",
+        "Yo pediría ayuda en tu lugar"
+      ]
+    },
+    {
+      "id": "cc-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Without glasses I would see almost nothing.",
+        "es": "Sin lentes no vería casi nada."
+      },
+      "es": "Sin lentes no vería casi nada.",
+      "accept": [
+        "No vería casi nada sin lentes"
+      ]
+    },
+    {
+      "id": "cc-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If I could have, I would have gone with you.",
+        "es": "De haber podido, habría ido contigo."
+      },
+      "es": "De haber podido, habría ido contigo.",
+      "accept": [
+        "Habría ido contigo de haber podido"
+      ]
+    },
+    {
+      "id": "cc-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you don't shut up, I'll get angry.",
+        "es": "Como no te calles, me enojaré."
+      },
+      "es": "Como no te calles, me enojaré.",
+      "accept": [
+        "Me enojaré como no te calles"
+      ]
+    },
+    {
+      "id": "cc-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you had listened to me, you would be rich.",
+        "es": "Si me hubieras escuchado, serías rico."
+      },
+      "es": "Si me hubieras escuchado, serías rico.",
+      "accept": [
+        "Serías rico si me hubieras escuchado"
+      ]
+    },
+    {
+      "id": "cc-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I accept on condition that they pay me.",
+        "es": "Acepto a condición de que me paguen."
+      },
+      "es": "Acepto a condición de que me paguen."
     }
   ]
 }
