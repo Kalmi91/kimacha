@@ -1,4 +1,4 @@
-import { charDiff, stripTrailingPunct } from '../charDiff';
+import { charDiff, wordDiff, stripTrailingPunct } from '../charDiff';
 
 const render = (typed: string, correct: string, fold = true) =>
   charDiff(typed, correct, fold)
@@ -88,5 +88,27 @@ describe('charDiff with accents strict', () => {
 
   it('folds accents by default, as the beginner grader does', () => {
     expect(charDiff('estas', 'estás').every(c => !c.wrong)).toBe(true);
+  });
+});
+
+describe('wordDiff: a whole sentence', () => {
+  const wrong = (typed: string, correct: string) => wordDiff(typed, correct).filter((d) => d.wrong && !d.missing).map((d) => d.ch).join('');
+  const shown = (typed: string, correct: string) => wordDiff(typed, correct).map((d) => d.ch).join('');
+
+  it('marks another word as a whole, without the letters of the right one', () => {
+    expect(shown('Quiero gato', 'Quiero agua.')).toBe('Quiero gato');
+    expect(wrong('Quiero gato', 'Quiero agua.')).toBe('gato');
+    expect(wrong('Quiero agua', 'Quiero gato.')).toBe('agua');
+    expect(wrong('xyz', 'What do you want to eat?')).toBe('xyz');
+  });
+
+  it('keeps the letters of a mistyped word', () => {
+    expect(wrong('el libru y la silla', 'El libro y la mesa.')).toBe('usilla');
+    expect(shown('el libru y la silla', 'El libro y la mesa.')).toBe('el libruo y la silla');
+  });
+
+  it('shows a word that was left out in its place, and a few differing letters as letters', () => {
+    expect(shown('estoy bien', 'Yo no estoy bien.')).toBe('Yo no estoy bien');
+    expect(shown('porfavor', 'por favor')).toBe('por favor');
   });
 });

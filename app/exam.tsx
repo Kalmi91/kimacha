@@ -13,7 +13,7 @@ import { GRAMMAR_RANDOM_KEY, evidenceFromRows } from '@/lib/grammar/randomRound'
 import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress, syllabusTopic } from '@/lib/grammar/syllabus';
 import { resolvedTensesFromLessons, type ResolvedTense } from '@/lib/knownSentence';
 import { t } from '@/lib/i18n';
-import { pairOf, sourceFor } from '@/lib/languagePair';
+import { activeSourceFor, pairOf, sourceFor } from '@/lib/languagePair';
 import { recordWordAnswer } from '@/lib/missedWords';
 import { useTheme } from '@/lib/ThemeContext';
 import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
@@ -34,6 +34,7 @@ import ExamTypeCard from '@/components/exam/ExamTypeCard';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
+import { isRightTranslation } from '@/lib/learn/otherCardWord';
 import { buildExam } from '@/lib/exam/builder';
 import { gapSourcesForLevel, type GapSource } from '@/lib/exam/grammarItems';
 import { requeueWrongWords } from '@/lib/exam/requeue';
@@ -66,6 +67,10 @@ function ExamItemView({ item, source, onDone }: { item: ExamItem; source: Source
           prompt={item.prompt}
           hint={item.hint}
           answer={item.answer}
+          alsoRight={(typed) => {
+            const card = findPcicItem(item.itemId);
+            return !!card && isRightTranslation(typed, card, activeSourceFor(source.target), source.target, source.strictAccents);
+          }}
           sentence={false}
           targetLang={source.target}
           strictAccents={source.strictAccents}

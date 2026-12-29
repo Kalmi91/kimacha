@@ -3,7 +3,8 @@ import { Keyboard, TextInput } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { speak, speakAuto, speakerGenderFor, stopSpeaking } from '@/lib/speech';
 import { speakRevealed as speakRevealedShared } from '@/lib/learn/speakRevealed';
-import { otherCardWord } from '@/lib/learn/otherCardWord';
+import { rightButOther } from '@/lib/learn/otherCardWord';
+import { gradeCardAnswer } from '@/lib/learn/wordAnswer';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -214,8 +215,8 @@ export function usePcicSession() {
   // a fresh InputConnection, and the focus effect below opens the keyboard on every mount.
   // The counter also covers the case when the same card comes back (again).
   const [cardSeq, setCardSeq] = useState(0);
-  // The notice after another card's right word, keyed to the card it was typed on.
-  const [otherWordFor, setOtherWordFor] = useState<{ key: string; word: string } | null>(null);
+  // The notice after another right word (or another form of the asked one), keyed to the card it was typed on.
+  const [otherWordFor, setOtherWordFor] = useState<{ key: string; word: string; form: boolean } | null>(null);
   const [retrySeq, setRetrySeq] = useState(0); // asks for the focus again after the blur that follows Enter
   // Bumped by "Not yet" on the A1 intro card: the same card can be the next one again (a one-card queue), and its word is spoken again.
   const [introSeq, setIntroSeq] = useState(0);
@@ -784,11 +785,11 @@ export function usePcicSession() {
     // Hungarian sentences also accept the curated other word orders (this path has no dictation mode).
     const typedGrade = answer.trim().length === 0 ? null : currentItem.kind === 'sentence'
       ? gradeSentenceAnswer(answer, answerText, strictAccents, target, { altOrders: target === 'hu' })
-      : preferExampleForm(gradePcicAnswer(answer, answerText, strictAccents, target), answerText, exampleIn(currentItem, target));
-    // Another card's right word with the same translation: a free retry, nothing is graded, stored or timed.
-    const other = typedGrade && currentItem.kind !== 'sentence' && suggestedGrade(typedGrade) !== 'good'
-      ? otherCardWord(answer, currentItem, sourceLang, target, strictAccents) : null;
-    setOtherWordFor(other ? { key: `${current.itemId}-${cardSeq}`, word: other } : null);
+      : preferExampleForm(gradeCardAnswer(answer, currentItem, strictAccents, target), answerText, exampleIn(currentItem, target));
+    // Another right word with the same translation, or another form of this one: a free retry, nothing is graded, stored or timed.
+    const other = typedGrade && suggestedGrade(typedGrade) !== 'good'
+      ? rightButOther(answer, currentItem, sourceLang, target, strictAccents) : null;
+    setOtherWordFor(other ? { key: `${current.itemId}-${cardSeq}`, ...other } : null);
     if (other) {
       setTypedAnswer('');
       setArticlePick('');
@@ -1114,6 +1115,7 @@ export function usePcicSession() {
     noteOpenFor,
     setNoteOpenFor,
     otherWord: !grade && otherWordFor?.key === `${current?.itemId}-${cardSeq}` ? otherWordFor.word : null,
+    otherWordIsForm: !!otherWordFor?.form,
     grade,
     articlePick,
     setArticlePick,

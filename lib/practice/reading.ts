@@ -22,6 +22,7 @@ import { learnedEntries, learnedEntryOf, learnerLevel, sentenceLevel, sentencePa
 import type { DeLevel } from '@/lib/deForms';
 import { activeSourceFor } from '@/lib/languagePair';
 import { wordIn } from '@/lib/pcicItemText';
+import { shareMeaning } from '@/lib/wordMeanings';
 import { phraseDistractorsOf } from '@/lib/phraseDistractors';
 import type { Sm2Card } from '@/lib/sm2';
 import { gapTaskFor, practiceCandidates, type GapSourceInfo, type GapTask } from './gapFill';
@@ -189,7 +190,7 @@ function meaningOptions(word: ReadingWord, pool: PcicItem[], words: ReadingWord[
     .sort((a, b) => a.rank - b.rank);
   for (const { item } of ranked) {
     const meaning = meaningOf(item, deps.target);
-    if (!meaning || taken.some((m) => same(m, meaning))) continue;
+    if (!meaning || taken.some((m) => same(m, meaning)) || shareMeaning(own, item, [deps.target, activeSourceFor(deps.target)])) continue;
     taken.push(meaning);
     picks.push(item.id);
     if (picks.length >= MEANING_DISTRACTORS) break;

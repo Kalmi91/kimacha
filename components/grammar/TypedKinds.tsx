@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Platform, StyleSheet, TextInput, View, type DimensionValue, type TextStyle } from 'react-native';
 import { Text } from '@/components/KText';
 
 import AnswerCompare from '@/components/grammar/AnswerCompare';
@@ -259,6 +259,10 @@ type TypedProps<T> = {
 };
 
 // ---------------------------------------------------------------- open cloze
+/** A browser's text field is 20 letters wide by itself, so every gap took a whole line of a phone: there it grows with the typed text. */
+const webGapWidth = (typed: string): TextStyle | null =>
+  Platform.OS === 'web' ? { width: `${Math.max(7, typed.length + 2)}ch` as DimensionValue, maxWidth: '100%' } : null;
+
 export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, onDone, onShown, endOnMiss, lessonBody, lessonTopic }: TypedProps<ClozeItem>) {
   const g = useGrammarColors();
   const s = t();
@@ -327,7 +331,7 @@ export function ClozeDrillItem({ item, learnedLang, contentLang, strictAccents, 
                       if (i === 0) firstRef.current = el;
                     }}
                     testID={`cloze-input-${i}`}
-                    style={[styles.clozeInput, { color: g.ink }]}
+                    style={[styles.clozeInput, webGapWidth(typed[i]), { color: g.ink }]}
                     value={typed[i]}
                     onChangeText={(v) => setTyped((prev) => prev.map((x, k) => (k === i ? v : x)))}
                     editable={!result}
@@ -551,7 +555,7 @@ const styles = StyleSheet.create({
   input: { paddingVertical: 12, paddingHorizontal: 14, fontSize: 18 },
   promptBox: { padding: 16 },
   promptText: { fontSize: 22, lineHeight: 29, fontWeight: '600' },
-  clozeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6 },
+  clozeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 6 },
   clozeWord: { fontSize: 20, lineHeight: 30 },
   clozeBox: { paddingVertical: 2, paddingHorizontal: 6, minWidth: 84 },
   clozeInput: { fontSize: 18, paddingVertical: 4, minWidth: 72 },

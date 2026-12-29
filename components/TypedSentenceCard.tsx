@@ -14,7 +14,7 @@ import { dockScrollInsets } from '@/components/learn/dockScrollInsets';
 import SentenceGradeRow from '@/components/learn/SentenceGradeRow';
 import { t } from '@/lib/i18n';
 import { gradeSentenceAnswer, suggestedGrade, withoutLeadingSubjectPronoun } from '@/lib/pcicMatch';
-import { charDiff } from '@/lib/charDiff';
+import { charDiff, wordDiff } from '@/lib/charDiff';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import AnswerInput from '@/components/learn/AnswerInput';
 import { stripSentencePunct } from '@/lib/sentenceCards';
@@ -70,9 +70,12 @@ interface Props {
   hideSpeak?: boolean;
   // What the speaker button says before and after the check; absent = the prompt, then the right sentence.
   spoken?: { text: string; locale: string };
-  // A line under a wrong answer: what comes next.
-  wrongNote?: string;
+  // A line under a wrong answer: what comes next (from the answer as typed).
+  wrongNote?: (typed: string) => string;
 }
+
+// The size of the two compared sentences (the marks need the contrast of this size).
+const ANSWER_SIZE = 16;
 
 type Seg = { text: string; kind: 'ok' | 'wrong' | 'missing' };
 
@@ -100,8 +103,8 @@ function sentenceDiff(typed: string, target: string, strictAccents: boolean) {
   const full = target.trim();
   const head = ref === target ? '' : full.slice(0, full.length - ref.length);
   return {
-    typed: segments(charDiff(typed, ref, fold)),
-    correct: segments([...[...head].map((ch) => ({ ch, wrong: false })), ...charDiff(ref, typed, fold).filter((d) => !d.missing)]),
+    typed: segments(wordDiff(typed, ref, fold)),
+    correct: segments([...[...head].map((ch) => ({ ch, wrong: false })), ...wordDiff(ref, typed, fold).filter((d) => !d.missing)]),
   };
 }
 
@@ -133,7 +136,7 @@ export default function TypedSentenceCard({
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  const diff = useDiffStyles();
+  const diff = useDiffStyles(ANSWER_SIZE);
   const s = t();
 
   const [typed, setTyped] = useState('');
@@ -301,7 +304,7 @@ export default function TypedSentenceCard({
             <Text testID="sentence-same-words-hint" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
           )}
 
-          {result === 'wrong' && !!wrongNote && <Text testID="sentence-wrong-note" style={[styles.compareNote, { color: colors.tabIconDefault }]}>{wrongNote}</Text>}
+          {result === 'wrong' && !!wrongNote && <Text testID="sentence-wrong-note" style={[styles.compareNote, { color: colors.tabIconDefault }]}>{wrongNote(typed)}</Text>}
 
           {result && gradeButtons && <SentenceGradeRow colors={colors} result={result} onOverride={(ok) => setResult(ok ? 'correct' : 'wrong')} />}
         </Card>
@@ -333,7 +336,7 @@ const styles = StyleSheet.create({
   speakIcon: { fontSize: 22 },
   speakBrutal: { alignSelf: 'center' },
   listenHint: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
-  correctLine: { fontSize: 14, fontWeight: '600', textAlign: 'center' },
+  correctLine: { fontSize: ANSWER_SIZE, fontWeight: '600', textAlign: 'center' },
   note: { fontSize: 12, textAlign: 'center' },
   compare: { alignItems: 'center', gap: 2 },
   compareLabel: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', marginTop: 4 },

@@ -9,7 +9,7 @@ const mockItem = {
   image: { source: { uri: 'https://example.com/picture.png' }, width: 320, height: 240, sourceUrl: 'https://example.com', author: 'Test', license: 'CC0' },
 };
 jest.mock('@/data/pcic', () => ({
-  PCIC_LEVELS: ['B1'], PCIC_VIEW_LEVELS: ['B1'], pcicItemsForLevel: () => [mockItem],
+  PCIC_LEVELS: ['B1'], PCIC_VIEW_LEVELS: ['B1'], pcicItemsOfTarget: () => [], pcicItemsForLevel: () => [mockItem],
   findPcicItem: (id: string) => id === mockItem.id ? mockItem : undefined,
   setPcicTarget: () => {},
 }));

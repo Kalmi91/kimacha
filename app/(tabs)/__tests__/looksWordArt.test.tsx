@@ -19,7 +19,7 @@ let mockFirst: object | null = null;
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1'],
   PCIC_VIEW_LEVELS: ['A1'],
-  pcicItemsForLevel: () => [mockFirst ?? CAT, NO_ART],
+  pcicItemsOfTarget: () => [], pcicItemsForLevel: () => [mockFirst ?? CAT, NO_ART],
   findPcicItem: (id: string) => [mockFirst ?? CAT, NO_ART].find((i) => (i as { id: string }).id === id),
   levelOfItem: () => 'A1',
   setPcicTarget: () => {},

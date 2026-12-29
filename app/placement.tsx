@@ -7,7 +7,7 @@ import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { getDb } from '@/lib/database';
-import { pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
+import { findPcicItem, pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { useLearner } from '@/lib/learner';
 import { t } from '@/lib/i18n';
 import { activeSourceFor, pairOf } from '@/lib/languagePair';
@@ -28,6 +28,7 @@ import ExamButton from '@/components/exam/ExamButton';
 import ExamTypeCard from '@/components/exam/ExamTypeCard';
 import PlacementQuestionCard from '@/components/exam/PlacementQuestionCard';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
+import { isRightTranslation } from '@/lib/learn/otherCardWord';
 import { placementAnswer, placementAnyCorrect, placementBreakdown, placementFinish, placementStart, type PlacementState } from '@/lib/exam/placement';
 import { saveKnownWords } from '@/lib/exam/placementKnown';
 import { buildTypingQuestions, needsTypingRound, suggestedLevel, type PlacementTypingQuestion } from '@/lib/exam/placementTyping';
@@ -297,6 +298,10 @@ export default function PlacementScreen() {
             prompt={tq.prompt}
             hint={tq.hint}
             answer={tq.answer}
+            alsoRight={(text) => {
+              const card = findPcicItem(tq.itemId);
+              return !!card && isRightTranslation(text, card, activeSourceFor(run.target), run.target, learner.strictAccents);
+            }}
             sentence={false}
             targetLang={run.target}
             strictAccents={learner.strictAccents}

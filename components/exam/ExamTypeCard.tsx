@@ -31,6 +31,8 @@ type Props = {
   answer: string;
   /** Further accepted answers (e.g. for the sentence transformation of the grammar test); after a wrong answer `answer` is shown. */
   accept?: string[];
+  /** A word card: whether a typed word that is none of the accepted answers is a right translation of the prompt too. */
+  alsoRight?: (typed: string) => boolean;
   sentence: boolean;
   /** Code of the learned language, for the placeholder caption. */
   targetLang: string;
@@ -52,7 +54,7 @@ export function keyboardScrollY(cardBottom: number, viewportHeight: number, padB
   return Math.max(0, cardBottom - (viewportHeight - padBottom) + 8);
 }
 
-export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, sentence, targetLang, strictAccents, keepUmlauts = false, term, instant = false, showDiff = false, onDone }: Props) {
+export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, alsoRight, sentence, targetLang, strictAccents, keepUmlauts = false, term, instant = false, showDiff = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -85,7 +87,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
         ? gradeSentenceAnswer(stripSentencePunct(typed), stripSentencePunct(target), strictAccents, targetLang)
         : gradePcicAnswer(typed, target, strictAccents, targetLang);
       return suggestedGrade(grade) === 'good';
-    });
+    }) || !!alsoRight?.(typed);
     if (ok || instant) onDone(ok, typed);
     else setMissed(true);
   };

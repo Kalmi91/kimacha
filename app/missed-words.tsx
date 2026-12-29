@@ -28,7 +28,10 @@ import { speechLang } from '@/lib/languages';
 import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speakRevealed } from '@/lib/learn/speakRevealed';
-import { gradePcicAnswer, preferExampleForm, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
+import { gradeCardAnswer } from '@/lib/learn/wordAnswer';
+import { rightButOther, type RightButOther } from '@/lib/learn/otherCardWord';
+import OtherWordNote from '@/components/learn/OtherWordNote';
+import { preferExampleForm, suggestedGrade, type PcicGrade } from '@/lib/pcicMatch';
 import { articleOf, composeAnswer, type ArticlePick } from '@/lib/articlePicker';
 import { CLEAR_STREAK, applyAnswer, loadMissedWords, pickMissedRound, recordWordAnswer, type MissedWord } from '@/lib/missedWords';
 
@@ -52,6 +55,7 @@ export default function MissedWordsScreen() {
   const [round, setRound] = useState<MissedWord[]>([]);
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
+  const [other, setOther] = useState<RightButOther | null>(null);
   const [cardSeq, setCardSeq] = useState(0);
   const busyRef = useRef(false);
   const mountedRef = useRef(true);
@@ -72,6 +76,7 @@ export default function MissedWordsScreen() {
     setTyped('');
     setPick('');
     setResult(null);
+    setOther(null);
     setReady(true);
   }, [refresh]);
 
@@ -96,8 +101,16 @@ export default function MissedWordsScreen() {
     try {
       // The picked article and the typed word are graded together, as on the Learn card (lib/learn/usePcicSession.ts).
       const answer = composeAnswer(articlePicker ? pick : '', typed);
-      const grade = preferExampleForm(gradePcicAnswer(answer, answerText, strict, target), answerText, exampleIn(current.item, target));
+      const grade = preferExampleForm(gradeCardAnswer(answer, current.item, strict, target), answerText, exampleIn(current.item, target));
       const knew = suggestedGrade(grade) === 'good';
+      // Another right word or form: a free retry, as on the Learn card.
+      const right = knew ? null : rightButOther(answer, current.item, sourceLang, target, strict);
+      setOther(right);
+      if (right) {
+        setTyped('');
+        setPick('');
+        return;
+      }
       const prev = await recordWordAnswer(current.item.id, knew, pair);
       const next = applyAnswer(prev ?? { misses: current.misses, streak: current.streak }, knew);
       const cleared = next?.state === 'cleared';
@@ -119,6 +132,7 @@ export default function MissedWordsScreen() {
     setTyped('');
     setPick('');
     setResult(null);
+    setOther(null);
     setCardSeq((n) => n + 1);
   };
 
@@ -163,6 +177,7 @@ export default function MissedWordsScreen() {
               editable={!result}
               onSubmitEditing={() => { void handleCheck(); }}
             />
+            {other && !result ? <OtherWordNote word={other.word} form={other.form} style={[styles.counter, { color: colors.text }]} /> : null}
             {result ? (
               <>
                 <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame picture={picture} style={styles.resultBox}>
