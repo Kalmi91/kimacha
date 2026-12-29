@@ -7,6 +7,7 @@ import type { PcicItem } from '@/data/pcic';
 import type { Lang } from '@/lib/languagePair';
 import { introSides, type IntroSides } from '@/lib/learn/introCard';
 import { wordIn } from '@/lib/pcicItemText';
+import { shareMeaning } from '@/lib/wordMeanings';
 import { hashString, mulberry32 } from '@/lib/shuffle';
 import { addDays, type Sm2Card } from '@/lib/sm2';
 
@@ -162,12 +163,14 @@ export interface BuildWindowInput {
 }
 
 /**
- * The matching window for the oldest 'match' cards: up to 3 pairs (a card whose text repeats one already on the board
+ * The matching window for the oldest 'match' cards: up to 3 pairs (a card that shares a meaning with one already on the board
  * waits for the next window) and 1-2 tiles without a partner, 4 + 4 tiles with 3 pairs. One column is the source
  * language, the other the target language, each shuffled. A distractor comes from the words that are not learned yet
  * (no stage, card still new); only when there are too few does a learned word fill in, still without its partner.
  */
 export function buildMatchWindow({ rows, itemOf, deck, cards, source, target, rng, seed = 0 }: BuildWindowInput): MatchWindow | null {
+  const chosen: PcicItem[] = [];
+  const clashes = (item: PcicItem) => chosen.some((c) => shareMeaning(c, item, [source, target]));
   const pairs: { id: string; left: string; right: string }[] = [];
   const left = new Set<string>();
   const right = new Set<string>();
@@ -176,7 +179,8 @@ export function buildMatchWindow({ rows, itemOf, deck, cards, source, target, rn
     const item = itemOf(row.itemId);
     const l = item && wordIn(item, source)?.trim();
     const r = item && wordIn(item, target)?.trim();
-    if (!l || !r || left.has(norm(l)) || right.has(norm(r))) continue;
+    if (!l || !r || left.has(norm(l)) || right.has(norm(r)) || clashes(item)) continue;
+    chosen.push(item);
     left.add(norm(l));
     right.add(norm(r));
     pairs.push({ id: row.itemId, left: l, right: r });
@@ -190,7 +194,7 @@ export function buildMatchWindow({ rows, itemOf, deck, cards, source, target, rn
     const l = wordIn(item, source)?.trim();
     const r = wordIn(item, target)?.trim();
     // its own text, in both languages, must be new to the board, so neither tile can stand in for a real pair
-    return !!l && !!r && !left.has(norm(l)) && !right.has(norm(r)) && !left.has(norm(r)) && !right.has(norm(l));
+    return !!l && !!r && !left.has(norm(l)) && !right.has(norm(r)) && !left.has(norm(r)) && !right.has(norm(l)) && !clashes(item);
   };
   const fresh = deck.filter((item) => usable(item) && (cards.get(item.id)?.state ?? 'new') === 'new');
   const learned = deck.filter((item) => usable(item) && (cards.get(item.id)?.state ?? 'new') !== 'new');
@@ -203,6 +207,7 @@ export function buildMatchWindow({ rows, itemOf, deck, cards, source, target, rn
   for (const item of pool) {
     if (added >= 2) break;
     if (!usable(item)) continue; // re-checked: the first distractor's text is on the board now
+    chosen.push(item);
     const text = (added === 0 ? wordIn(item, source) : wordIn(item, target))!.trim();
     if (added === 0) {
       leftTiles.push({ key: `l-${item.id}`, itemId: item.id, text, hasPartner: false });

@@ -142,6 +142,15 @@ describe('the matching window', () => {
     expect(withTwin.pairIds).toEqual(['a1-w0', 'a1-w1', 'a1-w2']);
   });
 
+  it('a card that shares one of its meanings with a pair is neither a pair nor a tile without a partner', () => {
+    const near: PcicItem = { id: 'a1-near', en: 'apple / fruit', hu: 'gyümölcs', es: 'fruta', kind: 'word', section: 'T', order: 9 };
+    const itemOf = (id: string) => (id === 'a1-near' ? near : byId(id));
+    const paired = buildMatchWindow({ rows: match('a1-w0', 'a1-near', 'a1-w1', 'a1-w2'), itemOf, deck, cards: cardsOf(), source: 'en', target: 'hu' })!;
+    expect(paired.pairIds).toEqual(['a1-w0', 'a1-w1', 'a1-w2']);
+    const lone = buildMatchWindow({ rows: match('a1-w0'), itemOf, deck: [near], cards: cardsOf(), source: 'en', target: 'hu' })!;
+    expect([...lone.left, ...lone.right].filter((t) => !t.hasPartner)).toEqual([]);
+  });
+
   it('1-2 cards give a smaller window; no cards give none', () => {
     const one = build('en', 'hu', match('a1-w0'));
     expect(one.pairIds).toEqual(['a1-w0']);

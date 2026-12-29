@@ -25,7 +25,7 @@ const mockItems = WORDS.map(([en, hu, es], i) => ({
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1'],
   PCIC_VIEW_LEVELS: ['A1'],
-  pcicItemsForLevel: () => mockItems,
+  pcicItemsOfTarget: () => [], pcicItemsForLevel: () => mockItems,
   findPcicItem: (id: string) => mockItems.find((i) => i.id === id),
   levelOfItem: () => 'A1',
   setPcicTarget: () => {},

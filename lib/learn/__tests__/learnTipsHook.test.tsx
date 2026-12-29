@@ -26,7 +26,7 @@ const mockItems = Array.from({ length: 12 }, (_, i) => ({
 }));
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1'], PCIC_VIEW_LEVELS: ['A1'],
-  pcicItemsForLevel: () => mockItems,
+  pcicItemsOfTarget: () => [], pcicItemsForLevel: () => mockItems,
   findPcicItem: (id: string) => mockItems.find((item) => item.id === id),
   levelOfItem: (id: string) => (id.startsWith('a1-') ? 'A1' : undefined),
   setPcicTarget: () => {},

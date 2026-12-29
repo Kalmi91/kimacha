@@ -26,7 +26,7 @@ const TALL_ITEM = {
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['B1'],
   PCIC_VIEW_LEVELS: ['B1'],
-  pcicItemsForLevel: () => [TALL_ITEM],
+  pcicItemsOfTarget: () => [], pcicItemsForLevel: () => [TALL_ITEM],
   findPcicItem: (id: string) => (id === 'b1-x2' ? TALL_ITEM : undefined),
   setPcicTarget: () => {},
 }));

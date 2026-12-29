@@ -1,7 +1,7 @@
 // A typed word that is another card's right word (same translation) is found on the real Hungarian deck.
 import { PCIC_LEVELS, pcicItemsForLevel, setPcicTarget, type PcicItem } from '@/data/pcic';
-import { gradePcicAnswer, pcicAlternatives, suggestedGrade } from '@/lib/pcicMatch';
-import { otherCardWord } from '../otherCardWord';
+import { pcicAlternatives } from '@/lib/pcicMatch';
+import { isRightTranslation, otherCardWord } from '../otherCardWord';
 
 type Prompt = 'en' | 'es';
 const deck = (prompt: Prompt): PcicItem[] => {
@@ -45,11 +45,6 @@ it('follows strictAccents for a missing accent', () => {
   expect(find('en', 'elvetve', 'h9852', true)).toBeNull();
 });
 
-it('does nothing for another target language', () => {
-  const item = deck('en').find((i) => i.id === 'h21679')!;
-  expect(otherCardWord('megbízik', item, 'en', 'es', false)).toBeNull();
-});
-
 const meanings = (text: string) => text.split(/ \/ |[,;] (?![^(]*\))/)
   .map((a) => a.normalize('NFC').toLowerCase().replace(/[.,;:!?¡¿"'„“”‘’()]/g, (c) => (c === '(' || c === ')' ? c : '')).trim())
   .filter(Boolean);
@@ -65,8 +60,7 @@ it.each(['en', 'es'] as const)('deck-wide, prompt %s: the other card\'s word is 
       for (const other of group) {
         if (other.id === card.id) continue;
         const typed = pcicAlternatives(other.hu!)[0];
-        if (suggestedGrade(gradePcicAnswer(typed, card.hu!, false, 'hu')) === 'good') continue;
-        if (otherCardWord(typed, card, prompt, 'hu', false) === null) misses.push(`${meaning}: ${card.id} ${card.hu} <- ${other.id} ${typed}`);
+        if (!isRightTranslation(typed, card, prompt, 'hu', false)) misses.push(`${meaning}: ${card.id} ${card.hu} <- ${other.id} ${typed}`);
       }
     }
   }
