@@ -477,6 +477,27 @@
         "en": "he/she comes (venir, present subjunctive)",
         "es": "venga (subjuntivo presente de venir)"
       }
+    },
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "tráfico",
+      "gloss": {
+        "en": "traffic",
+        "es": "muchos coches en la calle"
+      }
+    },
+    {
+      "word": "nevera",
+      "gloss": {
+        "en": "fridge",
+        "es": "aparato que guarda la comida fría"
+      }
     }
   ],
   "items": [
@@ -1426,6 +1447,1068 @@
         "from": "presente",
         "to": "subjuntivo-presente"
       }
+    },
+    {
+      "id": "oq-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "It is sunny tomorrow. (Wish it with ojalá.)",
+        "es": "Mañana hace sol."
+      },
+      "answer": "Ojalá mañana haga sol.",
+      "accept": [
+        "Ojalá haga sol mañana.",
+        "Ojalá que haga sol mañana.",
+        "Ojalá que mañana haga sol."
+      ],
+      "wordIds": [
+        "173",
+        "76",
+        "789"
+      ],
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: haga.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: haga."
+      }
+    },
+    {
+      "id": "oq-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "My sister finds a job. (Wish it with ojalá.)",
+        "es": "Mi hermana encuentra trabajo."
+      },
+      "answer": "Ojalá mi hermana encuentre trabajo.",
+      "accept": [
+        "Ojalá que mi hermana encuentre trabajo.",
+        "Ojalá encuentre trabajo mi hermana."
+      ],
+      "wordIds": [
+        "207",
+        "49",
+        "789"
+      ],
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: encuentre.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: encuentre."
+      }
+    },
+    {
+      "id": "oq-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "The exam is easy. (Wish it with ojalá.)",
+        "es": "El examen es fácil."
+      },
+      "answer": "Ojalá el examen sea fácil.",
+      "accept": [
+        "Ojalá que el examen sea fácil.",
+        "Ojalá sea fácil el examen."
+      ],
+      "wordIds": [
+        "139",
+        "789",
+        "11"
+      ],
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: sea.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: sea."
+      }
+    },
+    {
+      "id": "oq-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "There are free tables. (Wish it with ojalá.)",
+        "es": "Hay mesas libres."
+      },
+      "answer": "Ojalá haya mesas libres.",
+      "accept": [
+        "Ojalá que haya mesas libres."
+      ],
+      "wordIds": [
+        "115",
+        "411",
+        "789",
+        "105"
+      ],
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: haya.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: haya."
+      }
+    },
+    {
+      "id": "oq-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "We arrive on time. (Wish it with ojalá.)",
+        "es": "Llegamos a tiempo."
+      },
+      "answer": "Ojalá lleguemos a tiempo.",
+      "accept": [
+        "Ojalá que lleguemos a tiempo.",
+        "Ojalá nosotros lleguemos a tiempo."
+      ],
+      "wordIds": [
+        "149",
+        "789"
+      ],
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: lleguemos.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: lleguemos."
+      }
+    },
+    {
+      "id": "oq-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Maybe Luis knows the answer. (Use quizás.)",
+        "es": "A lo mejor Luis sabe la respuesta."
+      },
+      "answer": "Quizás Luis sepa la respuesta.",
+      "accept": [
+        "Tal vez Luis sepa la respuesta.",
+        "Quizá Luis sepa la respuesta."
+      ],
+      "wordIds": [
+        "187",
+        "74",
+        "436"
+      ],
+      "why": {
+        "en": "Quizás and tal vez take the subjunctive when there is doubt: sepa.",
+        "es": "Quizás y tal vez con duda llevan subjuntivo: sepa."
+      }
+    },
+    {
+      "id": "oq-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Maybe they are in the park. (Use quizás.)",
+        "es": "A lo mejor están en el parque."
+      },
+      "answer": "Quizás estén en el parque.",
+      "accept": [
+        "Tal vez estén en el parque.",
+        "Quizá estén en el parque.",
+        "Quizás ellos estén en el parque."
+      ],
+      "wordIds": [
+        "187",
+        "2",
+        "436"
+      ],
+      "why": {
+        "en": "Quizás and tal vez take the subjunctive when there is doubt: estén.",
+        "es": "Quizás y tal vez con duda llevan subjuntivo: estén."
+      }
+    },
+    {
+      "id": "oq-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Maybe we go to the beach. (Use tal vez.)",
+        "es": "A lo mejor vamos a la playa."
+      },
+      "answer": "Tal vez vayamos a la playa.",
+      "accept": [
+        "Quizás vayamos a la playa.",
+        "Quizá vayamos a la playa.",
+        "Tal vez nosotros vayamos a la playa."
+      ],
+      "wordIds": [
+        "187",
+        "33",
+        "1180"
+      ],
+      "why": {
+        "en": "Quizás and tal vez take the subjunctive when there is doubt: vayamos.",
+        "es": "Quizás y tal vez con duda llevan subjuntivo: vayamos."
+      }
+    },
+    {
+      "id": "oq-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "Perhaps the shop is closed. (Use a lo mejor.)",
+        "es": "Quizás la tienda esté cerrada."
+      },
+      "answer": "A lo mejor la tienda está cerrada.",
+      "accept": [
+        "A lo mejor está cerrada la tienda."
+      ],
+      "wordIds": [
+        "436",
+        "2",
+        "235",
+        "187"
+      ],
+      "why": {
+        "en": "A lo mejor always takes the indicative: está.",
+        "es": "A lo mejor lleva siempre indicativo: está."
+      }
+    },
+    {
+      "id": "oq-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "subjuntivo-presente",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "Perhaps Ana is hungry. (Use a lo mejor.)",
+        "es": "Tal vez Ana tenga hambre."
+      },
+      "answer": "A lo mejor Ana tiene hambre.",
+      "wordIds": [
+        "1180",
+        "16",
+        "187"
+      ],
+      "why": {
+        "en": "A lo mejor always takes the indicative: tiene.",
+        "es": "A lo mejor lleva siempre indicativo: tiene."
+      }
+    },
+    {
+      "id": "oq-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ojalá ___ un buen piso y ojalá no ___ caro. (encontrar; ser)",
+      "answers": [
+        "encuentres",
+        "sea"
+      ],
+      "accept": [
+        [
+          "encontraras",
+          "encontrases"
+        ],
+        [
+          "fuera",
+          "fuese"
+        ]
+      ],
+      "tr": {
+        "en": "I hope you find a good flat and I hope it isn't expensive.",
+        "es": "Ojalá encuentres un buen piso y ojalá no sea caro. (encontrar; ser)"
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: encuentres, sea.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: encuentres, sea."
+      }
+    },
+    {
+      "id": "oq-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A lo mejor ___ tarde; ojalá me ___. (llegar, yo; esperar, ellos)",
+      "answers": [
+        "llego",
+        "esperen"
+      ],
+      "accept": [
+        [],
+        [
+          "esperaran",
+          "esperasen"
+        ]
+      ],
+      "tr": {
+        "en": "I may arrive late; I hope they wait for me.",
+        "es": "A lo mejor llego tarde; ojalá me esperen. (llegar, yo; esperar, ellos)"
+      },
+      "why": {
+        "en": "Ojalá needs the subjunctive; a lo mejor needs the indicative: llego, esperen.",
+        "es": "Ojalá pide subjuntivo; a lo mejor pide indicativo: llego, esperen."
+      }
+    },
+    {
+      "id": "oq-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Quizás Marta ___ enferma, porque no contesta. Ojalá ___ venir. (estar; poder)",
+      "answers": [
+        "esté",
+        "pueda"
+      ],
+      "accept": [
+        [
+          "está"
+        ],
+        [
+          "pudiera",
+          "pudiese"
+        ]
+      ],
+      "tr": {
+        "en": "Perhaps Marta is ill, because she doesn't answer. I hope she can come.",
+        "es": "Quizás Marta esté enferma, porque no contesta. Ojalá pueda venir. (estar; poder)"
+      },
+      "why": {
+        "en": "Quizás and tal vez take the subjunctive when there is doubt: esté.",
+        "es": "Quizás y tal vez con duda llevan subjuntivo: esté."
+      }
+    },
+    {
+      "id": "oq-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A lo mejor ___ entradas, pero tal vez ___ mucho. (haber; costar)",
+      "answers": [
+        "hay",
+        "cuesten"
+      ],
+      "accept": [
+        [],
+        [
+          "cuestan"
+        ]
+      ],
+      "tr": {
+        "en": "There may be tickets, but perhaps they cost a lot.",
+        "es": "A lo mejor hay entradas, pero tal vez cuesten mucho. (haber; costar)"
+      },
+      "why": {
+        "en": "Quizás and tal vez take the subjunctive when there is doubt: cuesten.",
+        "es": "Quizás y tal vez con duda llevan subjuntivo: cuesten."
+      }
+    },
+    {
+      "id": "oq-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ojalá mis padres me ___ permiso y ___ viajar juntos. (dar; poder, nosotros)",
+      "answers": [
+        "den",
+        "podamos"
+      ],
+      "accept": [
+        [
+          "dieran",
+          "diesen"
+        ],
+        [
+          "pudiéramos",
+          "pudiésemos"
+        ]
+      ],
+      "tr": {
+        "en": "I hope my parents give me permission and we can travel together.",
+        "es": "Ojalá mis padres me den permiso y podamos viajar juntos. (dar; poder, nosotros)"
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: den, podamos.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: den, podamos."
+      }
+    },
+    {
+      "id": "oq-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ojalá no ___ el domingo y ___ calor. (llover; hacer)",
+      "answers": [
+        "llueva",
+        "haga"
+      ],
+      "accept": [
+        [
+          "lloviera",
+          "lloviese"
+        ],
+        [
+          "hiciera",
+          "hiciese"
+        ]
+      ],
+      "tr": {
+        "en": "I hope it doesn't rain on Sunday and it is warm.",
+        "es": "Ojalá no llueva el domingo y haga calor. (llover; hacer)"
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: llueva, haga.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: llueva, haga."
+      }
+    },
+    {
+      "id": "oq-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A lo mejor Luis ___ en coche y nos ___ a casa. (venir; llevar)",
+      "answers": [
+        "viene",
+        "lleva"
+      ],
+      "tr": {
+        "en": "Maybe Luis comes by car and takes us home.",
+        "es": "A lo mejor Luis viene en coche y nos lleva a casa. (venir; llevar)"
+      },
+      "why": {
+        "en": "A lo mejor always takes the indicative: viene, lleva.",
+        "es": "A lo mejor lleva siempre indicativo: viene, lleva."
+      }
+    },
+    {
+      "id": "oq-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tal vez no ___ hablar; quizás ___ estar solos. (querer; preferir, ellos)",
+      "answers": [
+        "quieran",
+        "prefieran"
+      ],
+      "accept": [
+        [
+          "quieren"
+        ],
+        [
+          "prefieren"
+        ]
+      ],
+      "tr": {
+        "en": "Perhaps they don't want to talk; perhaps they prefer to be alone.",
+        "es": "Tal vez no quieran hablar; quizás prefieran estar solos. (querer; preferir, ellos)"
+      },
+      "why": {
+        "en": "Quizás and tal vez take the subjunctive when there is doubt: quieran, prefieran.",
+        "es": "Quizás y tal vez con duda llevan subjuntivo: quieran, prefieran."
+      }
+    },
+    {
+      "id": "oq-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ tengas suerte, aunque a lo ___ no la necesitas.",
+      "answers": [
+        "Ojalá",
+        "mejor"
+      ],
+      "tr": {
+        "en": "I hope you are lucky, although maybe you don't need it.",
+        "es": "Ojalá tengas suerte, aunque a lo mejor no la necesitas."
+      },
+      "why": {
+        "en": "Ojalá needs the subjunctive; a lo mejor needs the indicative: tengas, necesitas.",
+        "es": "Ojalá pide subjuntivo; a lo mejor pide indicativo: tengas, necesitas."
+      }
+    },
+    {
+      "id": "oq-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ojalá ___ bien y mañana te ___ mejor. (dormir; sentirse, tú)",
+      "answers": [
+        "duermas",
+        "sientas"
+      ],
+      "accept": [
+        [
+          "durmieras",
+          "durmieses"
+        ],
+        [
+          "sintieras",
+          "sintieses"
+        ]
+      ],
+      "tr": {
+        "en": "I hope you sleep well and feel better tomorrow.",
+        "es": "Ojalá duermas bien y mañana te sientas mejor. (dormir; sentirse, tú)"
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: duermas, te sientas.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: duermas, te sientas."
+      }
+    },
+    {
+      "id": "oq-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá vienes a mi fiesta.",
+      "wrongIndex": 1,
+      "answer": "vengas",
+      "accept": [
+        "vinieras",
+        "vinieses"
+      ],
+      "explain": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: vengas.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: vengas."
+      },
+      "tr": {
+        "en": "I hope you come to my party.",
+        "es": "Ojalá vengas a mi fiesta."
+      }
+    },
+    {
+      "id": "oq-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "A lo mejor sea tarde para llamar.",
+      "wrongIndex": 3,
+      "answer": "es",
+      "explain": {
+        "en": "A lo mejor always takes the indicative: es.",
+        "es": "A lo mejor lleva siempre indicativo: es."
+      },
+      "tr": {
+        "en": "Maybe it is too late to call.",
+        "es": "A lo mejor es tarde para llamar."
+      }
+    },
+    {
+      "id": "oq-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá el médico dice que estoy bien.",
+      "wrongIndex": 3,
+      "answer": "diga",
+      "accept": [
+        "dijera",
+        "dijese"
+      ],
+      "explain": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: diga.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: diga."
+      },
+      "tr": {
+        "en": "I hope the doctor says I'm fine.",
+        "es": "Ojalá el médico diga que estoy bien."
+      }
+    },
+    {
+      "id": "oq-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "A lo mejor mis primos vengan en Navidad.",
+      "wrongIndex": 5,
+      "answer": "vienen",
+      "explain": {
+        "en": "A lo mejor always takes the indicative: vienen.",
+        "es": "A lo mejor lleva siempre indicativo: vienen."
+      },
+      "tr": {
+        "en": "Maybe my cousins are coming at Christmas.",
+        "es": "A lo mejor mis primos vienen en Navidad."
+      }
+    },
+    {
+      "id": "oq-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá no hay mucho tráfico.",
+      "wrongIndex": 2,
+      "answer": "haya",
+      "accept": [
+        "hubiera",
+        "hubiese"
+      ],
+      "explain": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: haya.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: haya."
+      },
+      "tr": {
+        "en": "I hope there isn't much traffic.",
+        "es": "Ojalá no haya mucho tráfico."
+      }
+    },
+    {
+      "id": "oq-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "A lo mejor tengas razón.",
+      "wrongIndex": 3,
+      "answer": "tienes",
+      "explain": {
+        "en": "A lo mejor always takes the indicative: tienes.",
+        "es": "A lo mejor lleva siempre indicativo: tienes."
+      },
+      "tr": {
+        "en": "Maybe you are right.",
+        "es": "A lo mejor tienes razón."
+      }
+    },
+    {
+      "id": "oq-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá mi hijo duerme toda la noche.",
+      "wrongIndex": 3,
+      "answer": "duerma",
+      "accept": [
+        "durmiera",
+        "durmiese"
+      ],
+      "explain": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: duerma.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: duerma."
+      },
+      "tr": {
+        "en": "I hope my son sleeps all night.",
+        "es": "Ojalá mi hijo duerma toda la noche."
+      }
+    },
+    {
+      "id": "oq-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "A lo menos salimos esta noche.",
+      "wrongIndex": 2,
+      "answer": "mejor",
+      "explain": {
+        "en": "A lo mejor always takes the indicative: salimos.",
+        "es": "A lo mejor lleva siempre indicativo: salimos."
+      },
+      "tr": {
+        "en": "Maybe we'll go out tonight.",
+        "es": "A lo mejor salimos esta noche."
+      }
+    },
+    {
+      "id": "oq-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá podemos comprar la casa.",
+      "wrongIndex": 1,
+      "answer": "podamos",
+      "accept": [
+        "pudiéramos",
+        "pudiésemos"
+      ],
+      "explain": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: podamos.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: podamos."
+      },
+      "tr": {
+        "en": "I hope we can buy the house.",
+        "es": "Ojalá podamos comprar la casa."
+      }
+    },
+    {
+      "id": "oq-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá que todo sale bien.",
+      "wrongIndex": 3,
+      "answer": "salga",
+      "accept": [
+        "saliera",
+        "saliese"
+      ],
+      "explain": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: salga.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: salga."
+      },
+      "tr": {
+        "en": "I hope everything goes well.",
+        "es": "Ojalá que todo salga bien."
+      }
+    },
+    {
+      "id": "oq-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ojalá",
+        "quizás",
+        "a lo mejor"
+      ],
+      "es": "¡___ ganes el premio!",
+      "word": "ojalá",
+      "answer": "Ojalá",
+      "accept": [
+        "Quizás"
+      ],
+      "tr": {
+        "en": "I hope you win the prize!",
+        "es": "¡Ojalá ganes el premio!"
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: ganes.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: ganes."
+      }
+    },
+    {
+      "id": "oq-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ojalá",
+        "a lo mejor"
+      ],
+      "es": "___ mi jefe está de vacaciones.",
+      "word": "a lo mejor",
+      "answer": "A lo mejor",
+      "tr": {
+        "en": "Maybe my boss is on holiday.",
+        "es": "A lo mejor mi jefe está de vacaciones."
+      },
+      "why": {
+        "en": "A lo mejor always takes the indicative: está.",
+        "es": "A lo mejor lleva siempre indicativo: está."
+      }
+    },
+    {
+      "id": "oq-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "ser",
+        "ir"
+      ],
+      "es": "Ojalá Carlos ___ tiempo para ayudarnos.",
+      "word": "tener",
+      "answer": "tenga",
+      "accept": [
+        "tuviera",
+        "tuviese"
+      ],
+      "tr": {
+        "en": "I hope Carlos has time to help us.",
+        "es": "Ojalá Carlos tenga tiempo para ayudarnos."
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: tenga.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: tenga."
+      }
+    },
+    {
+      "id": "oq-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "ser",
+        "ir"
+      ],
+      "es": "A lo mejor esa mujer ___ su madre.",
+      "word": "ser",
+      "answer": "es",
+      "tr": {
+        "en": "Maybe that woman is her mother.",
+        "es": "A lo mejor esa mujer es su madre."
+      },
+      "why": {
+        "en": "A lo mejor always takes the indicative: es.",
+        "es": "A lo mejor lleva siempre indicativo: es."
+      }
+    },
+    {
+      "id": "oq-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tener",
+        "ser",
+        "ir"
+      ],
+      "es": "Ojalá mis hijos ___ a la universidad.",
+      "word": "ir",
+      "answer": "vayan",
+      "accept": [
+        "fueran",
+        "fuesen"
+      ],
+      "tr": {
+        "en": "I hope my children go to university.",
+        "es": "Ojalá mis hijos vayan a la universidad."
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: vayan.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: vayan."
+      }
+    },
+    {
+      "id": "oq-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "llegar",
+        "gustar"
+      ],
+      "es": "Ojalá te ___ el regalo.",
+      "word": "gustar",
+      "answer": "guste",
+      "accept": [
+        "gustara",
+        "gustase"
+      ],
+      "tr": {
+        "en": "I hope you like the present.",
+        "es": "Ojalá te guste el regalo."
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: guste.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: guste."
+      }
+    },
+    {
+      "id": "oq-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "llegar",
+        "gustar"
+      ],
+      "es": "Ojalá la carta ___ mañana.",
+      "word": "llegar",
+      "answer": "llegue",
+      "accept": [
+        "llegara",
+        "llegase"
+      ],
+      "tr": {
+        "en": "I hope the letter arrives tomorrow.",
+        "es": "Ojalá la carta llegue mañana."
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: llegue.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: llegue."
+      }
+    },
+    {
+      "id": "oq-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "llegar",
+        "gustar"
+      ],
+      "es": "A lo mejor tus amigos ___ el camino.",
+      "word": "saber",
+      "answer": "saben",
+      "tr": {
+        "en": "Maybe your friends know the way.",
+        "es": "A lo mejor tus amigos saben el camino."
+      },
+      "why": {
+        "en": "A lo mejor always takes the indicative: saben.",
+        "es": "A lo mejor lleva siempre indicativo: saben."
+      }
+    },
+    {
+      "id": "oq-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volver",
+        "estar",
+        "hacer"
+      ],
+      "es": "Ojalá mi gato ___ pronto.",
+      "word": "volver",
+      "answer": "vuelva",
+      "accept": [
+        "volviera",
+        "volviese"
+      ],
+      "tr": {
+        "en": "I hope my cat comes back soon.",
+        "es": "Ojalá mi gato vuelva pronto."
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: vuelva.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: vuelva."
+      }
+    },
+    {
+      "id": "oq-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volver",
+        "estar",
+        "hacer"
+      ],
+      "es": "Ojalá ustedes ___ cómodos aquí.",
+      "word": "estar",
+      "answer": "estén",
+      "accept": [
+        "estuvieran",
+        "estuviesen"
+      ],
+      "tr": {
+        "en": "I hope you are comfortable here.",
+        "es": "Ojalá ustedes estén cómodos aquí."
+      },
+      "why": {
+        "en": "Ojalá expresses a wish and always takes the subjunctive: estén.",
+        "es": "Ojalá expresa un deseo y siempre lleva subjuntivo: estén."
+      }
+    },
+    {
+      "id": "oq-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I hope you don't have to wait long.",
+        "es": "Ojalá no tengas que esperar mucho."
+      },
+      "es": "Ojalá no tengas que esperar mucho."
+    },
+    {
+      "id": "oq-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Maybe we'll see each other on Friday.",
+        "es": "A lo mejor nos vemos el viernes."
+      },
+      "es": "A lo mejor nos vemos el viernes.",
+      "accept": [
+        "El viernes a lo mejor nos vemos",
+        "A lo mejor el viernes nos vemos",
+        "Nos vemos el viernes a lo mejor"
+      ]
+    },
+    {
+      "id": "oq-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Perhaps the train will arrive late today.",
+        "es": "Quizás el tren llegue tarde hoy."
+      },
+      "es": "Quizás el tren llegue tarde hoy.",
+      "accept": [
+        "Quizás hoy el tren llegue tarde",
+        "Quizás hoy llegue tarde el tren",
+        "Quizás llegue tarde hoy el tren",
+        "Quizás el tren hoy llegue tarde",
+        "Hoy quizás el tren llegue tarde"
+      ]
+    },
+    {
+      "id": "oq-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I hope my team wins the match.",
+        "es": "Ojalá mi equipo gane el partido."
+      },
+      "es": "Ojalá mi equipo gane el partido.",
+      "accept": [
+        "Ojalá gane el partido mi equipo",
+        "Ojalá gane mi equipo el partido"
+      ]
+    },
+    {
+      "id": "oq-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Perhaps my grandmother knows that song.",
+        "es": "Tal vez mi abuela conozca esa canción."
+      },
+      "es": "Tal vez mi abuela conozca esa canción.",
+      "accept": [
+        "Tal vez conozca mi abuela esa canción",
+        "Tal vez conozca esa canción mi abuela"
+      ]
+    },
+    {
+      "id": "oq-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Maybe there is milk in the fridge.",
+        "es": "A lo mejor hay leche en la nevera."
+      },
+      "es": "A lo mejor hay leche en la nevera.",
+      "accept": [
+        "A lo mejor en la nevera hay leche",
+        "En la nevera a lo mejor hay leche"
+      ]
+    },
+    {
+      "id": "oq-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish every day were like today.",
+        "es": "Ojalá todos los días sean como hoy."
+      },
+      "es": "Ojalá todos los días sean como hoy.",
+      "accept": [
+        "Ojalá sean todos los días como hoy"
+      ]
+    },
+    {
+      "id": "oq-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Perhaps they don't want to come with us.",
+        "es": "Quizás no quieran venir con nosotros."
+      },
+      "es": "Quizás no quieran venir con nosotros.",
+      "accept": [
+        "Quizás con nosotros no quieran venir"
+      ]
+    },
+    {
+      "id": "oq-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I hope they call me from the hotel.",
+        "es": "Ojalá me llamen del hotel."
+      },
+      "es": "Ojalá me llamen del hotel."
+    },
+    {
+      "id": "oq-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Maybe my uncle is selling his car.",
+        "es": "A lo mejor mi tío vende su coche."
+      },
+      "es": "A lo mejor mi tío vende su coche.",
+      "accept": [
+        "A lo mejor vende su coche mi tío",
+        "A lo mejor vende mi tío su coche"
+      ]
     }
   ]
 }

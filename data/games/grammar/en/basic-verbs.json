@@ -951,6 +951,7 @@
         "have",
         "want"
       ],
+      "accept": [["need", "want"], ["need", "have", "like"]],
       "tr": {
         "en": "I have a new phone. I want to help my friend.",
         "es": "Tengo un teléfono nuevo. Quiero ayudar a mi amigo."
@@ -969,6 +970,7 @@
         "lives",
         "goes"
       ],
+      "accept": [["works"], ["walks", "drives", "comes", "runs"]],
       "tr": {
         "en": "She lives in a small city. He goes to the market.",
         "es": "Ella vive en una ciudad pequeña. Él va al mercado."
@@ -987,6 +989,7 @@
         "have",
         "need"
       ],
+      "accept": [["need", "want"], ["have", "want"]],
       "tr": {
         "en": "We have a map, but we need money.",
         "es": "Tenemos un mapa, pero necesitamos dinero."
@@ -1005,6 +1008,7 @@
         "am",
         "go"
       ],
+      "accept": [[], ["come", "walk"]],
       "tr": {
         "en": "I am tired. My friends go to the hotel now.",
         "es": "Estoy cansado. Mis amigos van al hotel ahora."
@@ -1023,6 +1027,7 @@
         "has",
         "lives"
       ],
+      "accept": [["wants", "needs"], ["works"]],
       "tr": {
         "en": "He has a job. He lives in a big city.",
         "es": "Él tiene un trabajo. Vive en una ciudad grande."
@@ -1166,6 +1171,7 @@
       "es": "My friend ___ a new phone.",
       "word": "have",
       "answer": "has",
+      "accept": ["needs"],
       "tr": {
         "en": "My friend has a new phone.",
         "es": "Mi amigo tiene un teléfono nuevo."
@@ -1187,6 +1193,7 @@
       "es": "They ___ help.",
       "word": "need",
       "answer": "need",
+      "accept": ["want"],
       "tr": {
         "en": "They need help.",
         "es": "Necesitan ayuda."
@@ -1208,6 +1215,7 @@
       "es": "He ___ water.",
       "word": "want",
       "answer": "wants",
+      "accept": ["has"],
       "tr": {
         "en": "He wants water.",
         "es": "Él quiere agua."

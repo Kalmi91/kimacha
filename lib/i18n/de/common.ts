@@ -47,22 +47,13 @@ const de: typeof en = {
     webNoEngine: 'Dieser Browser kann nicht vorlesen.',
   },
   onboarding: {
-    welcome: 'Willkommen bei Kimacha! Danke, dass du die App benutzt, das bedeutet mir viel.',
-    start: "Los geht's",
     speakTitle: 'Welche Sprache sprichst du?',
     learnTitle: 'Welche Sprache möchtest du lernen?',
-  },
-  intro: {
-    title: 'So funktioniert es',
-    start: "Los geht's",
-    first: 'Eine Sprache zu lernen ist ein langer, schwerer Weg. Es wird harte Tage geben, aber jeder kann es schaffen, und du auch.',
-    words: 'Wörter: auf Karten, jeden Tag ein kleiner Stapel.',
-    grammar: 'Grammatik: kurze Lektionen, in denen du Sätze baust.',
-    exam: 'Dann eine Prüfung: Zeig, was du kannst.',
-    repetition: 'Wiederholung ist der Schlüssel: Ein Wort kommt genau dann zurück, wenn du es fast vergessen hast.',
-    overdo:
-      'Übertreib es nicht: Was heute neu ist, wird morgen zur Wiederholung. Viele neue Wörter heute = viel Arbeit morgen, wenn du vielleicht weniger Lust hast.',
-    closing: 'Jeden Tag weißt du ein bisschen mehr als gestern.',
+    knowTitle: 'Wie viel kannst du schon?',
+    knowNew: 'Ich fange bei null an',
+    knowTest: 'Ich kann schon etwas: 3-Minuten-Test',
+    knowLevel: 'Ich kenne mein Niveau',
+    video: 'So funktioniert es (Video)',
   },
   onboardingTheme: {
     title: 'Such dir ein Aussehen aus',

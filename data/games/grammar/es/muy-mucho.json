@@ -272,6 +272,50 @@
     "en": "Two small Spanish words cause a lot of confusion: the short one that means very, and the longer one that means a lot. The short one always goes before an adjective or an adverb, and it never changes. The longer one goes with a noun, and then it changes to match the noun in gender and number. After a verb, the longer one stays the same and tells you how much someone does something. In a short answer, only the longer word can stand alone. A quick test: if you can say a lot or many, use the longer word. If the next word describes a quality or a manner, use the short one.",
     "es": "Dos palabras pequeñas causan mucha confusión: la corta, que significa muy, y la más larga, que significa una gran cantidad. La corta va siempre ante un adjetivo o un adverbio y nunca cambia. La larga acompaña a un sustantivo, y entonces concuerda con él en género y número. Detrás de un verbo, la larga no cambia y dice cuánto hace alguien algo. En una respuesta corta, solo la larga puede ir sola. Prueba rápida: si puedes decir una gran cantidad, usa la larga. Si lo que sigue describe una cualidad o una manera, usa la corta."
   },
+  "glossary": [
+    {
+      "word": "bar",
+      "gloss": {
+        "en": "bar",
+        "es": "lugar para beber algo"
+      }
+    },
+    {
+      "word": "bares",
+      "gloss": {
+        "en": "bars",
+        "es": "lugares para beber algo"
+      }
+    },
+    {
+      "word": "fotos",
+      "gloss": {
+        "en": "photos",
+        "es": "imágenes hechas con una cámara"
+      }
+    },
+    {
+      "word": "fiesta",
+      "gloss": {
+        "en": "party",
+        "es": "reunión para divertirse"
+      }
+    },
+    {
+      "word": "mejor",
+      "gloss": {
+        "en": "better",
+        "es": "más bueno"
+      }
+    },
+    {
+      "word": "sueño",
+      "gloss": {
+        "en": "sleepiness",
+        "es": "ganas de dormir"
+      }
+    }
+  ],
   "items": [
     {
       "id": "mm-01",
@@ -856,6 +900,904 @@
           "es": "Delante de un adjetivo o un adverbio la palabra es muy. Mucho va con verbos y sustantivos: muy."
         }
       }
+    },
+    {
+      "id": "mm-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The dog is very big.",
+        "es": "El perro es muy grande."
+      },
+      "answer": "Los perros son muy grandes.",
+      "wordIds": [
+        "60",
+        "112",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural mucho changes with the noun and muy does not change: muy grande → muy grandes.",
+        "es": "En plural, mucho cambia con el sustantivo y muy no cambia: muy grande → muy grandes."
+      }
+    },
+    {
+      "id": "mm-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The house is very old.",
+        "es": "La casa es muy vieja."
+      },
+      "answer": "Las casas son muy viejas.",
+      "wordIds": [
+        "68",
+        "19",
+        "11"
+      ],
+      "why": {
+        "en": "In the plural mucho changes with the noun and muy does not change: muy vieja → muy viejas.",
+        "es": "En plural, mucho cambia con el sustantivo y muy no cambia: muy vieja → muy viejas."
+      }
+    },
+    {
+      "id": "mm-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The child eats a lot.",
+        "es": "El niño come mucho."
+      },
+      "answer": "Los niños comen mucho.",
+      "wordIds": [
+        "25",
+        "66",
+        "45"
+      ],
+      "why": {
+        "en": "In the plural mucho changes with the noun and muy does not change: come mucho → comen mucho.",
+        "es": "En plural, mucho cambia con el sustantivo y muy no cambia: come mucho → comen mucho."
+      }
+    },
+    {
+      "id": "mm-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "The teacher speaks very well.",
+        "es": "La profesora habla muy bien."
+      },
+      "answer": "Las profesoras hablan muy bien.",
+      "wordIds": [
+        "47",
+        "3",
+        "4384"
+      ],
+      "why": {
+        "en": "In the plural mucho changes with the noun and muy does not change: muy bien → muy bien.",
+        "es": "En plural, mucho cambia con el sustantivo y muy no cambia: muy bien → muy bien."
+      }
+    },
+    {
+      "id": "mm-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "The cars are very expensive.",
+        "es": "Los coches son muy caros."
+      },
+      "answer": "El coche es muy caro.",
+      "wordIds": [
+        "114",
+        "11",
+        "135"
+      ],
+      "why": {
+        "en": "In the plural mucho changes with the noun and muy does not change: muy caros → muy caro.",
+        "es": "En plural, mucho cambia con el sustantivo y muy no cambia: muy caros → muy caro."
+      }
+    },
+    {
+      "id": "mm-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "My brothers read a lot.",
+        "es": "Mis hermanos leen mucho."
+      },
+      "answer": "Mi hermano lee mucho.",
+      "wordIds": [
+        "42",
+        "145",
+        "66"
+      ],
+      "why": {
+        "en": "In the plural mucho changes with the noun and muy does not change: leen mucho → lee mucho.",
+        "es": "En plural, mucho cambia con el sustantivo y muy no cambia: leen mucho → lee mucho."
+      }
+    },
+    {
+      "id": "mm-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "Today I am going to work a lot.",
+        "es": "Hoy voy a trabajar mucho."
+      },
+      "answer": "Hoy trabajo mucho.",
+      "accept": [
+        "Hoy yo trabajo mucho.",
+        "Yo hoy trabajo mucho."
+      ],
+      "wordIds": [
+        "52",
+        "33",
+        "49",
+        "66"
+      ],
+      "why": {
+        "en": "The verb goes into the present; muy and mucho stay the same: trabajo mucho.",
+        "es": "El verbo pasa al presente; muy y mucho no cambian: trabajo mucho."
+      }
+    },
+    {
+      "id": "mm-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "We are going to eat very late.",
+        "es": "Vamos a comer muy tarde."
+      },
+      "answer": "Comemos muy tarde.",
+      "accept": [
+        "Nosotros comemos muy tarde."
+      ],
+      "wordIds": [
+        "33",
+        "25",
+        "174"
+      ],
+      "why": {
+        "en": "The verb goes into the present; muy and mucho stay the same: comemos muy tarde.",
+        "es": "El verbo pasa al presente; muy y mucho no cambian: comemos muy tarde."
+      }
+    },
+    {
+      "id": "mm-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "I am going to buy a lot of fruit.",
+        "es": "Voy a comprar mucha fruta."
+      },
+      "answer": "Compro mucha fruta.",
+      "accept": [
+        "Yo compro mucha fruta."
+      ],
+      "wordIds": [
+        "33",
+        "144"
+      ],
+      "why": {
+        "en": "The verb goes into the present; muy and mucho stay the same: compro mucha fruta.",
+        "es": "El verbo pasa al presente; muy y mucho no cambian: compro mucha fruta."
+      }
+    },
+    {
+      "id": "mm-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "ir-a",
+        "to": "presente"
+      },
+      "prompt": {
+        "en": "They are going to be very cold.",
+        "es": "Van a tener mucho frío."
+      },
+      "answer": "Tienen mucho frío.",
+      "accept": [
+        "Ellos tienen mucho frío.",
+        "Ustedes tienen mucho frío."
+      ],
+      "wordIds": [
+        "33",
+        "16",
+        "66",
+        "138"
+      ],
+      "why": {
+        "en": "The verb goes into the present; muy and mucho stay the same: tienen mucho frío.",
+        "es": "El verbo pasa al presente; muy y mucho no cambian: tienen mucho frío."
+      }
+    },
+    {
+      "id": "mm-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hermana es ___ alta y come ___.",
+      "answers": [
+        "muy",
+        "mucho"
+      ],
+      "tr": {
+        "en": "My sister is very tall and eats a lot.",
+        "es": "Mi hermana es muy alta y come mucho."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: muy alta, come mucho.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: muy alta, come mucho."
+      }
+    },
+    {
+      "id": "mm-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tengo ___ hambre, pero el restaurante está ___ lejos.",
+      "answers": [
+        "mucha",
+        "muy"
+      ],
+      "tr": {
+        "en": "I am very hungry, but the restaurant is very far away.",
+        "es": "Tengo mucha hambre, pero el restaurante está muy lejos."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: mucha hambre, muy lejos.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: mucha hambre, muy lejos."
+      }
+    },
+    {
+      "id": "mm-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En la fiesta hay ___ chicos y ___ chicas.",
+      "answers": [
+        "muchos",
+        "muchas"
+      ],
+      "tr": {
+        "en": "There are a lot of boys and a lot of girls at the party.",
+        "es": "En la fiesta hay muchos chicos y muchas chicas."
+      },
+      "why": {
+        "en": "Mucho with a noun agrees with it: muchos chicos, muchas chicas.",
+        "es": "Mucho con un sustantivo concuerda con él: muchos chicos, muchas chicas."
+      }
+    },
+    {
+      "id": "mm-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La película es ___ buena y me gusta ___.",
+      "answers": [
+        "muy",
+        "mucho"
+      ],
+      "tr": {
+        "en": "The film is very good and I like it a lot.",
+        "es": "La película es muy buena y me gusta mucho."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: muy buena, me gusta mucho.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: muy buena, me gusta mucho."
+      }
+    },
+    {
+      "id": "mm-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy hace ___ frío y yo estoy ___ enfermo.",
+      "answers": [
+        "mucho",
+        "muy"
+      ],
+      "tr": {
+        "en": "It is very cold today and I am very ill.",
+        "es": "Hoy hace mucho frío y yo estoy muy enfermo."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: mucho frío, muy enfermo.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: mucho frío, muy enfermo."
+      }
+    },
+    {
+      "id": "mm-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi abuelo tiene ___ años, pero está ___ bien.",
+      "answers": [
+        "muchos",
+        "muy"
+      ],
+      "tr": {
+        "en": "My grandfather is very old, but he is very well.",
+        "es": "Mi abuelo tiene muchos años, pero está muy bien."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: muchos años, muy bien.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: muchos años, muy bien."
+      }
+    },
+    {
+      "id": "mm-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Estudio ___ porque el examen es ___ difícil.",
+      "answers": [
+        "mucho",
+        "muy"
+      ],
+      "tr": {
+        "en": "I study a lot because the exam is very difficult.",
+        "es": "Estudio mucho porque el examen es muy difícil."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: estudio mucho, muy difícil.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: estudio mucho, muy difícil."
+      }
+    },
+    {
+      "id": "mm-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En agosto hay ___ gente y los hoteles son ___ caros.",
+      "answers": [
+        "mucha",
+        "muy"
+      ],
+      "tr": {
+        "en": "In August there are a lot of people and the hotels are very expensive.",
+        "es": "En agosto hay mucha gente y los hoteles son muy caros."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: mucha gente, muy caros.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: mucha gente, muy caros."
+      }
+    },
+    {
+      "id": "mm-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Este coche es ___ mejor, pero es ___ caro.",
+      "answers": [
+        "mucho",
+        "muy"
+      ],
+      "accept": [
+        [],
+        [
+          "más"
+        ]
+      ],
+      "tr": {
+        "en": "This car is much better, but it is very expensive.",
+        "es": "Este coche es mucho mejor, pero es muy caro."
+      },
+      "why": {
+        "en": "Before más, menos, mejor and peor you use mucho, not muy: mucho mejor.",
+        "es": "Delante de más, menos, mejor y peor va mucho, no muy: mucho mejor."
+      }
+    },
+    {
+      "id": "mm-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hablas ___ rápido y dices ___ cosas.",
+      "answers": [
+        "muy",
+        "muchas"
+      ],
+      "tr": {
+        "en": "You speak very fast and say a lot of things.",
+        "es": "Hablas muy rápido y dices muchas cosas."
+      },
+      "why": {
+        "en": "Muy with adjectives and adverbs; mucho with nouns and verbs: muy rápido, muchas cosas.",
+        "es": "Muy con adjetivos y adverbios; mucho con sustantivos y verbos: muy rápido, muchas cosas."
+      }
+    },
+    {
+      "id": "mm-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi padre es mucho alto.",
+      "wrongIndex": 3,
+      "answer": "muy",
+      "explain": {
+        "en": "Muy goes before an adjective or an adverb: muy alto.",
+        "es": "Muy va delante de un adjetivo o de un adverbio: muy alto."
+      },
+      "tr": {
+        "en": "My father is very tall.",
+        "es": "Mi padre es muy alto."
+      }
+    },
+    {
+      "id": "mm-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tengo muy sueño.",
+      "wrongIndex": 1,
+      "answer": "mucho",
+      "explain": {
+        "en": "Mucho with a noun agrees with it: mucho sueño.",
+        "es": "Mucho con un sustantivo concuerda con él: mucho sueño."
+      },
+      "tr": {
+        "en": "I am very sleepy.",
+        "es": "Tengo mucho sueño."
+      }
+    },
+    {
+      "id": "mm-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los niños corren muchos.",
+      "wrongIndex": 3,
+      "answer": "mucho",
+      "explain": {
+        "en": "With a verb you use mucho, and it never changes: corren mucho.",
+        "es": "Con un verbo se usa mucho, siempre igual: corren mucho."
+      },
+      "tr": {
+        "en": "The children run a lot.",
+        "es": "Los niños corren mucho."
+      }
+    },
+    {
+      "id": "mm-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hay mucho mesas en el bar.",
+      "wrongIndex": 1,
+      "answer": "muchas",
+      "explain": {
+        "en": "Mucho with a noun agrees with it: muchas mesas.",
+        "es": "Mucho con un sustantivo concuerda con él: muchas mesas."
+      },
+      "tr": {
+        "en": "There are a lot of tables in the bar.",
+        "es": "Hay muchas mesas en el bar."
+      }
+    },
+    {
+      "id": "mm-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi casa es muy más grande.",
+      "wrongIndex": 3,
+      "answer": "mucho",
+      "explain": {
+        "en": "Before más, menos, mejor and peor you use mucho, not muy: mucho más grande.",
+        "es": "Delante de más, menos, mejor y peor va mucho, no muy: mucho más grande."
+      },
+      "tr": {
+        "en": "My house is much bigger.",
+        "es": "Mi casa es mucho más grande."
+      }
+    },
+    {
+      "id": "mm-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hablas español mucho bien.",
+      "wrongIndex": 2,
+      "answer": "muy",
+      "explain": {
+        "en": "Muy goes before an adjective or an adverb: muy bien.",
+        "es": "Muy va delante de un adjetivo o de un adverbio: muy bien."
+      },
+      "tr": {
+        "en": "You speak Spanish very well.",
+        "es": "Hablas español muy bien."
+      }
+    },
+    {
+      "id": "mm-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hoy tengo muchos sed.",
+      "wrongIndex": 2,
+      "answer": "mucha",
+      "explain": {
+        "en": "Mucho with a noun agrees with it: mucha sed.",
+        "es": "Mucho con un sustantivo concuerda con él: mucha sed."
+      },
+      "tr": {
+        "en": "I am very thirsty today.",
+        "es": "Hoy tengo mucha sed."
+      }
+    },
+    {
+      "id": "mm-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los zapatos son muchos caros.",
+      "wrongIndex": 3,
+      "answer": "muy",
+      "explain": {
+        "en": "Muy goes before an adjective or an adverb: muy caros.",
+        "es": "Muy va delante de un adjetivo o de un adverbio: muy caros."
+      },
+      "tr": {
+        "en": "The shoes are very expensive.",
+        "es": "Los zapatos son muy caros."
+      }
+    },
+    {
+      "id": "mm-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "En invierno llueve muy aquí.",
+      "wrongIndex": 3,
+      "answer": "mucho",
+      "explain": {
+        "en": "With a verb you use mucho, and it never changes: llueve mucho.",
+        "es": "Con un verbo se usa mucho, siempre igual: llueve mucho."
+      },
+      "tr": {
+        "en": "It rains a lot here in winter.",
+        "es": "En invierno llueve mucho aquí."
+      }
+    },
+    {
+      "id": "mm-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi abuela tiene mucho libros.",
+      "wrongIndex": 3,
+      "answer": "muchos",
+      "explain": {
+        "en": "Mucho with a noun agrees with it: muchos libros.",
+        "es": "Mucho con un sustantivo concuerda con él: muchos libros."
+      },
+      "tr": {
+        "en": "My grandmother has a lot of books.",
+        "es": "Mi abuela tiene muchos libros."
+      }
+    },
+    {
+      "id": "mm-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Bebo ___ agua cuando hace calor.",
+      "word": "mucho",
+      "answer": "mucha",
+      "tr": {
+        "en": "I drink a lot of water when it is hot.",
+        "es": "Bebo mucha agua cuando hace calor."
+      },
+      "why": {
+        "en": "Mucho with a noun agrees with it: mucha agua.",
+        "es": "Mucho con un sustantivo concuerda con él: mucha agua."
+      }
+    },
+    {
+      "id": "mm-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "La sopa está ___ caliente.",
+      "word": "muy",
+      "answer": "muy",
+      "tr": {
+        "en": "The soup is very hot.",
+        "es": "La sopa está muy caliente."
+      },
+      "why": {
+        "en": "Muy goes before an adjective or an adverb: muy caliente.",
+        "es": "Muy va delante de un adjetivo o de un adverbio: muy caliente."
+      }
+    },
+    {
+      "id": "mm-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Mis tíos viajan ___ en tren.",
+      "word": "mucho",
+      "answer": "mucho",
+      "tr": {
+        "en": "My aunt and uncle travel a lot by train.",
+        "es": "Mis tíos viajan mucho en tren."
+      },
+      "why": {
+        "en": "With a verb you use mucho, and it never changes: viajan mucho.",
+        "es": "Con un verbo se usa mucho, siempre igual: viajan mucho."
+      }
+    },
+    {
+      "id": "mm-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "En esta calle hay ___ bares.",
+      "word": "mucho",
+      "answer": "muchos",
+      "tr": {
+        "en": "There are a lot of bars on this street.",
+        "es": "En esta calle hay muchos bares."
+      },
+      "why": {
+        "en": "Mucho with a noun agrees with it: muchos bares.",
+        "es": "Mucho con un sustantivo concuerda con él: muchos bares."
+      }
+    },
+    {
+      "id": "mm-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "El tren sale ___ temprano.",
+      "word": "muy",
+      "answer": "muy",
+      "tr": {
+        "en": "The train leaves very early.",
+        "es": "El tren sale muy temprano."
+      },
+      "why": {
+        "en": "Muy goes before an adjective or an adverb: muy temprano.",
+        "es": "Muy va delante de un adjetivo o de un adverbio: muy temprano."
+      }
+    },
+    {
+      "id": "mm-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Esta tienda es ___ más barata.",
+      "word": "mucho",
+      "answer": "mucho",
+      "tr": {
+        "en": "This shop is much cheaper.",
+        "es": "Esta tienda es mucho más barata."
+      },
+      "why": {
+        "en": "Before más, menos, mejor and peor you use mucho, not muy: mucho más barata.",
+        "es": "Delante de más, menos, mejor y peor va mucho, no muy: mucho más barata."
+      }
+    },
+    {
+      "id": "mm-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Ana tiene ___ fotos de su familia.",
+      "word": "mucho",
+      "answer": "muchas",
+      "tr": {
+        "en": "Ana has a lot of photos of her family.",
+        "es": "Ana tiene muchas fotos de su familia."
+      },
+      "why": {
+        "en": "Mucho with a noun agrees with it: muchas fotos.",
+        "es": "Mucho con un sustantivo concuerda con él: muchas fotos."
+      }
+    },
+    {
+      "id": "mm-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Vivimos ___ cerca de la playa.",
+      "word": "muy",
+      "answer": "muy",
+      "tr": {
+        "en": "We live very near the beach.",
+        "es": "Vivimos muy cerca de la playa."
+      },
+      "why": {
+        "en": "Muy goes before an adjective or an adverb: muy cerca.",
+        "es": "Muy va delante de un adjetivo o de un adverbio: muy cerca."
+      }
+    },
+    {
+      "id": "mm-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Te quiero ___.",
+      "word": "mucho",
+      "answer": "mucho",
+      "tr": {
+        "en": "I love you very much.",
+        "es": "Te quiero mucho."
+      },
+      "why": {
+        "en": "With a verb you use mucho, and it never changes: te quiero mucho.",
+        "es": "Con un verbo se usa mucho, siempre igual: te quiero mucho."
+      }
+    },
+    {
+      "id": "mm-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "muy",
+        "mucho"
+      ],
+      "es": "Hoy hay ___ trabajo en la oficina.",
+      "word": "mucho",
+      "answer": "mucho",
+      "tr": {
+        "en": "There is a lot of work at the office today.",
+        "es": "Hoy hay mucho trabajo en la oficina."
+      },
+      "why": {
+        "en": "Mucho with a noun agrees with it: mucho trabajo.",
+        "es": "Mucho con un sustantivo concuerda con él: mucho trabajo."
+      }
+    },
+    {
+      "id": "mm-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My mother's soup is very good.",
+        "es": "La sopa de mi madre es muy buena."
+      },
+      "es": "La sopa de mi madre es muy buena."
+    },
+    {
+      "id": "mm-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My friends talk a lot in class.",
+        "es": "Mis amigos hablan mucho en clase."
+      },
+      "es": "Mis amigos hablan mucho en clase.",
+      "accept": [
+        "Mis amigos en clase hablan mucho",
+        "En clase mis amigos hablan mucho"
+      ]
+    },
+    {
+      "id": "mm-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't have much money.",
+        "es": "No tengo mucho dinero."
+      },
+      "es": "No tengo mucho dinero."
+    },
+    {
+      "id": "mm-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I am very tired today.",
+        "es": "Hoy estoy muy cansada."
+      },
+      "es": "Hoy estoy muy cansada.",
+      "accept": [
+        "Estoy muy cansada hoy"
+      ]
+    },
+    {
+      "id": "mm-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "There are a lot of cars in the street.",
+        "es": "Hay muchos coches en la calle."
+      },
+      "es": "Hay muchos coches en la calle.",
+      "accept": [
+        "En la calle hay muchos coches"
+      ]
+    },
+    {
+      "id": "mm-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I like this book a lot.",
+        "es": "Este libro me gusta mucho."
+      },
+      "es": "Este libro me gusta mucho.",
+      "accept": [
+        "Me gusta mucho este libro",
+        "Me gusta este libro mucho"
+      ]
+    },
+    {
+      "id": "mm-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Your city is very pretty.",
+        "es": "Tu ciudad es muy bonita."
+      },
+      "es": "Tu ciudad es muy bonita."
+    },
+    {
+      "id": "mm-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We have a lot of questions.",
+        "es": "Tenemos muchas preguntas."
+      },
+      "es": "Tenemos muchas preguntas."
+    },
+    {
+      "id": "mm-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My sister writes very well.",
+        "es": "Mi hermana escribe muy bien."
+      },
+      "es": "Mi hermana escribe muy bien."
+    },
+    {
+      "id": "mm-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is very hot in summer.",
+        "es": "En verano hace mucho calor."
+      },
+      "es": "En verano hace mucho calor.",
+      "accept": [
+        "Hace mucho calor en verano"
+      ]
     }
   ]
 }

@@ -175,6 +175,7 @@
     "lemma": "presentar",
     "es": "presentar",
     "en": "to introduce, to present",
+    "hint_en": "I want to *introduce* my friend.",
     "sentence_es": "Presento mi proyecto, presento la idea de un jardín para todos.",
     "sentence_en": "I present my project, present the idea of a garden for everyone.",
     "sentence_lemmas": ["presentar", "mi", "proyecto", "presentar", "el", "idea", "de", "un", "jardín", "para", "todo"]
@@ -288,6 +289,7 @@
     "lemma": "lavar",
     "es": "lavar",
     "en": "to wash",
+    "hint_en": "I *wash* my hands before dinner.",
     "sentence_es": "Lavo mis manos con agua, lavo mi cara también.",
     "sentence_en": "I wash my hands with water, wash my face too.",
     "sentence_lemmas": ["lavar", "mi", "mano", "con", "agua", "lavar", "mi", "caro", "también"]
@@ -2052,7 +2054,7 @@
     "en": "to run (a business), to lead",
     "hint_en": "My mother *runs* a small school",
     "sentence_es": "Dirijo el equipo sin prisa, dirijo sin dejar de escuchar.",
-    "sentence_en": "I lead the team without hurrying, lead without stopping listening.",
+    "sentence_en": "I lead the team without hurrying, lead while always listening.",
     "sentence_lemmas": ["dirigir", "el", "equipo", "sin", "prisa", "dirigir", "sin", "dejar", "de", "escuchar"]
   },
   {
@@ -2239,6 +2241,7 @@
     "lemma": "llenar",
     "es": "llenar",
     "en": "to fill",
+    "hint_en": "I *fill* the cup with coffee.",
     "sentence_es": "Lleno tu taza de café, lleno mi día de visitas.",
     "sentence_en": "I fill your cup with coffee, fill my day with visits.",
     "sentence_lemmas": ["llenar", "tu", "taza", "de", "café", "llenar", "mi", "día", "de", "visita"]
@@ -3918,7 +3921,7 @@
     "es": "cultivar",
     "en": "to cultivate, to farm",
     "sentence_es": "Cultivo flores en el patio, cultivo paciencia mientras espero.",
-    "sentence_en": "I cultivate flowers in the patio, cultivate patience while I wait.",
+    "sentence_en": "I cultivate flowers in the yard, cultivate patience while I wait.",
     "sentence_lemmas": ["cultivar", "flor", "en", "el", "patio", "cultivar", "paciencia", "mientras", "esperar"]
   },
   {
@@ -4228,9 +4231,9 @@
     "es": "presionar",
     "en": "to pressure; to press",
     "hint_en": "I do not want to *pressure* my son",
-    "sentence_es": "Presiona la puerta con fuerza; está difícil.",
-    "sentence_en": "Press the door hard; it is stuck.",
-    "sentence_lemmas": ["presionar", "el", "puerta", "con", "fuerza", "estar", "difícil"]
+    "sentence_es": "Hay que presionar la puerta con fuerza; está dura.",
+    "sentence_en": "You have to press the door hard; it is stuck.",
+    "sentence_lemmas": ["haber", "que", "presionar", "el", "puerta", "con", "fuerza", "estar", "duro"]
   },
   {
     "order": 1837,
@@ -4848,6 +4851,7 @@
     "lemma": "grado",
     "es": "el grado",
     "en": "degree; school year",
+    "hint_en": "Today it is thirty *degrees*.",
     "sentence_es": "Hoy hace treinta grados y no hay lluvia.",
     "sentence_en": "Today it is thirty degrees and there is no rain.",
     "sentence_lemmas": ["hoy", "hacer", "treinta", "grado", "y", "no", "haber", "lluvia"]
@@ -4905,7 +4909,7 @@
     "es": "absurdo",
     "en": "absurd",
     "sentence_es": "Es absurdo pagar tanto por un pan.",
-    "sentence_en": "It is absurd to pay so much for a bread.",
+    "sentence_en": "It is absurd to pay so much for a loaf of bread.",
     "sentence_lemmas": ["ser", "absurdo", "pagar", "tanto", "por", "un", "pan"]
   },
   {
@@ -5224,7 +5228,7 @@
     "es": "horrible",
     "en": "awful",
     "sentence_es": "Hace un clima horrible: llueve y hace mucho frío.",
-    "sentence_en": "The weather is awful: it rains and it is very cold.",
+    "sentence_en": "The weather is awful: it is raining and it is very cold.",
     "sentence_lemmas": ["hacer", "un", "clima", "horrible", "llover", "y", "hacer", "mucho", "frío"]
   },
   {
@@ -6335,6 +6339,7 @@
     "lemma": "almacén",
     "es": "el almacén",
     "en": "warehouse, storehouse",
+    "hint_en": "The factory keeps everything in a *warehouse*.",
     "sentence_es": "Guardo la ropa nueva en el almacén, detrás de la tienda.",
     "sentence_en": "I keep the new clothes in the warehouse behind the shop.",
     "sentence_lemmas": ["guardar", "el", "ropa", "nuevo", "en", "el", "almacén", "detrás", "de", "el", "tienda"]
@@ -7939,6 +7944,7 @@
     "lemma": "drenaje",
     "es": "el drenaje",
     "en": "drain, sewer (MX)",
+    "hint_en": "The *sewer* under the street is full.",
     "sentence_es": "Cuando llueve mucho, el drenaje de la calle se llena.",
     "sentence_en": "When it rains a lot, the street drain fills up.",
     "sentence_lemmas": ["cuando", "llover", "mucho", "el", "drenaje", "de", "el", "calle", "se", "llenar"]
@@ -8451,9 +8457,9 @@
     "lemma": "transportar",
     "es": "transportar",
     "en": "to transport",
-    "sentence_es": "Transportamos fruta de la fábrica al mercado.",
-    "sentence_en": "We transport fruit from the factory to the market.",
-    "sentence_lemmas": ["transportar", "fruta", "de", "el", "fábrica", "a", "mercado"]
+    "sentence_es": "Vamos a transportar fruta del campo al mercado.",
+    "sentence_en": "We are going to transport fruit from the countryside to the market.",
+    "sentence_lemmas": ["ir", "a", "transportar", "fruta", "de", "campo", "a", "mercado"]
   },
   {
     "order": 2998,
@@ -8925,7 +8931,7 @@
     "es": "el gobernador",
     "en": "governor",
     "sentence_es": "El gobernador visitó mi ciudad y habló con los vecinos.",
-    "sentence_en": "The governor visited my city and talked with the neighbors.",
+    "sentence_en": "The governor visited my city and talked with the residents.",
     "sentence_lemmas": ["el", "gobernador", "visitar", "mi", "ciudad", "y", "hablar", "con", "el", "vecino"]
   },
   {
@@ -9134,7 +9140,7 @@
     "es": "el currículum",
     "en": "CV, resume",
     "sentence_es": "Mándame tu currículum por correo y lo reviso.",
-    "sentence_en": "Send me your resume by mail and I will review it.",
+    "sentence_en": "Send me your resume by email and I will review it.",
     "sentence_lemmas": ["mandar", "tu", "currículum", "por", "correo", "y", "lo", "revisar"]
   },
   {
@@ -11164,7 +11170,7 @@
     "pos": "noun",
     "lemma": "simpatía",
     "es": "la simpatía",
-    "en": "sympathy, charm",
+    "en": "charm, friendliness",
     "sentence_es": "Ella no es bonita, pero tiene mucha simpatía.",
     "sentence_en": "She is not pretty, but she has a lot of charm.",
     "sentence_lemmas": ["ella", "no", "ser", "bonito", "pero", "tener", "mucho", "simpatía"]
@@ -11672,7 +11678,7 @@
     "es": "el embarazo",
     "en": "pregnancy",
     "sentence_es": "Su embarazo va muy bien; el bebé nace pronto.",
-    "sentence_en": "Her pregnancy is going very well; the baby is born soon.",
+    "sentence_en": "Her pregnancy is going very well; the baby will be born soon.",
     "sentence_lemmas": ["su", "embarazo", "ir", "muy", "bien", "el", "bebé", "nacer", "pronto"]
   },
   {
@@ -12891,9 +12897,10 @@
     "pos": "adj",
     "lemma": "numeroso",
     "es": "numeroso",
-    "en": "numerous",
+    "en": "numerous; large (family)",
+    "hint_en": "We are a *large* family.",
     "sentence_es": "Somos una familia numerosa y vivimos en una casa grande.",
-    "sentence_en": "Our family members are numerous and we live in a big house.",
+    "sentence_en": "We are a large family and we live in a big house.",
     "sentence_lemmas": ["ser", "un", "familia", "numeroso", "y", "vivir", "en", "un", "casa", "grande"]
   },
   {
@@ -13740,9 +13747,9 @@
     "lemma": "lima",
     "es": "la lima",
     "en": "sweet lime",
-    "sentence_es": "La lima es verde y ácida, como el limón.",
-    "sentence_en": "The lime is green and sour, like the lemon.",
-    "sentence_lemmas": ["el", "lima", "ser", "verde", "y", "ácido", "como", "el", "limón"]
+    "sentence_es": "La lima es verde y menos ácida que el limón.",
+    "sentence_en": "The sweet lime is green and less sour than the lemon.",
+    "sentence_lemmas": ["el", "lima", "ser", "verde", "y", "menos", "ácido", "que", "el", "limón"]
   },
   {
     "order": 3891,
@@ -14487,9 +14494,10 @@
     "pos": "noun",
     "lemma": "bodega",
     "es": "la bodega",
-    "en": "storage room",
+    "en": "warehouse, storage room",
+    "hint_en": "The boxes are in the *storage* room.",
     "sentence_es": "Trabajo en una bodega de ropa cerca del centro.",
-    "sentence_en": "I work in a clothing storage room near downtown.",
+    "sentence_en": "I work in a clothing warehouse near downtown.",
     "sentence_lemmas": ["trabajar", "en", "un", "bodega", "de", "ropa", "cerca", "de", "centro"]
   },
   {
@@ -14509,9 +14517,10 @@
     "pos": "noun",
     "lemma": "tapete",
     "es": "el tapete",
-    "en": "doormat, small mat",
+    "en": "rug, mat",
+    "hint_en": "Put the small *mat* by the door.",
     "sentence_es": "Compramos un tapete nuevo para la sala.",
-    "sentence_en": "We bought a new small mat for the living room.",
+    "sentence_en": "We bought a new rug for the living room.",
     "sentence_lemmas": ["comprar", "un", "tapete", "nuevo", "para", "el", "sala"]
   },
   {
@@ -14577,7 +14586,7 @@
     "es": "la vitrina",
     "en": "display cabinet",
     "sentence_es": "Los vasos de mi casa están en una vitrina de la sala.",
-    "sentence_en": "The glasses of my house are in a display cabinet in the living room.",
+    "sentence_en": "The glasses in my house are in a display cabinet in the living room.",
     "sentence_lemmas": ["el", "vaso", "de", "mi", "casa", "estar", "en", "un", "vitrina", "de", "el", "sala"]
   },
   {
@@ -14861,9 +14870,9 @@
     "pos": "noun",
     "lemma": "atletismo",
     "es": "el atletismo",
-    "en": "athletics",
+    "en": "track and field",
     "sentence_es": "Mi escuela tiene un equipo de atletismo.",
-    "sentence_en": "My school has an athletics team.",
+    "sentence_en": "My school has a track and field team.",
     "sentence_lemmas": ["mi", "escuela", "tener", "un", "equipo", "de", "atletismo"]
   },
   {
@@ -14940,7 +14949,7 @@
     "es": "el aplauso",
     "en": "applause",
     "sentence_es": "Después del espectáculo hubo un aplauso largo.",
-    "sentence_en": "After the show there was a long applause.",
+    "sentence_en": "After the show there was long applause.",
     "sentence_lemmas": ["después", "de", "espectáculo", "haber", "un", "aplauso", "largo"]
   },
   {
@@ -15015,10 +15024,10 @@
     "pos": "noun",
     "lemma": "abarrotes",
     "es": "los abarrotes",
-    "en": "grocery store",
-    "sentence_es": "Compro leche y pan en la tienda de abarrotes.",
-    "sentence_en": "I buy milk and bread at the grocery store.",
-    "sentence_lemmas": ["comprar", "leche", "y", "pan", "en", "el", "tienda", "de", "abarrotes"]
+    "en": "groceries",
+    "sentence_es": "Compro los abarrotes en la tienda de la esquina.",
+    "sentence_en": "I buy the groceries at the corner store.",
+    "sentence_lemmas": ["comprar", "el", "abarrotes", "en", "el", "tienda", "de", "el", "esquina"]
   },
   {
     "order": 4095,
@@ -15061,7 +15070,7 @@
     "es": "el monedero",
     "en": "coin purse",
     "sentence_es": "Perdí mi monedero con todas mis tarjetas.",
-    "sentence_en": "I lost my purse with all my cards.",
+    "sentence_en": "I lost my coin purse with all my cards.",
     "sentence_lemmas": ["perder", "mi", "monedero", "con", "todo", "mi", "tarjeta"]
   },
   {
@@ -15182,7 +15191,7 @@
     "es": "la ganga",
     "en": "bargain",
     "sentence_es": "¡Qué ganga! Este abrigo cuesta la mitad.",
-    "sentence_en": "What a bargain! This coat costs half.",
+    "sentence_en": "What a bargain! This coat is half price.",
     "sentence_lemmas": ["qué", "ganga", "este", "abrigo", "costar", "el", "mitad"]
   },
   {
@@ -15589,7 +15598,7 @@
     "es": "la encía",
     "en": "gums",
     "sentence_es": "Me duele la encía cuando como cosas frías.",
-    "sentence_en": "My gum hurts when I eat cold things.",
+    "sentence_en": "My gums hurt when I eat cold things.",
     "sentence_lemmas": ["me", "doler", "el", "encía", "cuando", "comer", "cosa", "frío"]
   },
   {
@@ -15974,7 +15983,7 @@
     "es": "escanear",
     "en": "to scan",
     "sentence_es": "Voy a escanear este papel para enviarlo por correo.",
-    "sentence_en": "I am going to scan this paper to send it by mail.",
+    "sentence_en": "I am going to scan this paper to send it by email.",
     "sentence_lemmas": ["ir", "a", "escanear", "este", "papel", "para", "enviar", "por", "correo"]
   },
   {
@@ -16711,7 +16720,7 @@
     "es": "la bahía",
     "en": "bay",
     "sentence_es": "En la bahía suena el mar, en mi casa suena tu risa.",
-    "sentence_en": "In the bay the sea sounds; in my house your laughter sounds.",
+    "sentence_en": "In the bay the sea echoes; in my house your laughter echoes.",
     "sentence_lemmas": ["en", "el", "bahía", "sonar", "el", "mar", "en", "mi", "casa", "sonar", "tu", "risa"]
   },
   {
@@ -16800,7 +16809,7 @@
     "es": "maquillarse",
     "en": "to put on makeup",
     "sentence_es": "Me maquillo poco: solo un poco de color en los ojos.",
-    "sentence_en": "I put on little makeup: just a little color on my eyes.",
+    "sentence_en": "I don't put on much makeup: just a little color on my eyes.",
     "sentence_lemmas": ["me", "maquillarse", "poco", "solo", "un", "poco", "de", "color", "en", "el", "ojo"]
   },
   {
@@ -16976,7 +16985,7 @@
     "es": "la gabardina",
     "en": "trench coat",
     "sentence_es": "Lleva tu gabardina; hoy va a llover.",
-    "sentence_en": "Bring your trench coat; it is going to rain today.",
+    "sentence_en": "Take your trench coat; it is going to rain today.",
     "sentence_lemmas": ["llevar", "tu", "gabardina", "hoy", "ir", "a", "llover"]
   },
   {
@@ -17250,9 +17259,9 @@
     "lemma": "morralla",
     "es": "la morralla",
     "en": "loose change, coins (MX)",
-    "sentence_es": "No tengo dinero grande, solo morralla en el monedero.",
-    "sentence_en": "I do not have big money, only loose change in my purse.",
-    "sentence_lemmas": ["no", "tener", "dinero", "grande", "solo", "morralla", "en", "el", "monedero"]
+    "sentence_es": "No tengo billetes grandes, solo morralla en el monedero.",
+    "sentence_en": "I don't have any big bills, only loose change in my coin purse.",
+    "sentence_lemmas": ["no", "tener", "billete", "grande", "solo", "morralla", "en", "el", "monedero"]
   },
   {
     "order": 4502,
@@ -17371,9 +17380,9 @@
     "lemma": "débito",
     "es": "el débito",
     "en": "debit",
-    "sentence_es": "Pago con tarjeta de débito porque no tengo dinero.",
+    "sentence_es": "Pago con tarjeta de débito porque no tengo efectivo.",
     "sentence_en": "I pay with a debit card because I have no cash.",
-    "sentence_lemmas": ["pagar", "con", "tarjeta", "de", "débito", "porque", "no", "tener", "dinero"]
+    "sentence_lemmas": ["pagar", "con", "tarjeta", "de", "débito", "porque", "no", "tener", "efectivo"]
   },
   {
     "order": 4526,
@@ -18504,7 +18513,7 @@
     "es": "el nip",
     "en": "PIN code",
     "sentence_es": "Metí mal el nip y el cajero se quedó con mi tarjeta.",
-    "sentence_en": "I entered the wrong PIN code and the cash machine kept my card.",
+    "sentence_en": "I entered the wrong PIN code and the ATM kept my card.",
     "sentence_lemmas": ["meter", "mal", "el", "nip", "y", "el", "cajero", "se", "quedar", "con", "mi", "tarjeta"]
   },
   {
@@ -18513,7 +18522,7 @@
     "pos": "noun",
     "lemma": "noticiero",
     "es": "el noticiero",
-    "en": "news programme, newscast",
+    "en": "news program, newscast",
     "sentence_es": "Mi papá le grita al noticiero cada noche y nadie le responde.",
     "sentence_en": "My dad shouts at the newscast every night and nobody answers him.",
     "sentence_lemmas": ["mi", "papá", "le", "gritar", "a", "noticiero", "cada", "noche", "y", "nadie", "le", "responder"]

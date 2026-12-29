@@ -19,6 +19,7 @@ import Colors from '@/constants/Colors';
 import BeginnerCard from '@/components/learn/BeginnerCard';
 import { loadVoices, noteSpeechTouch, resetVoiceCache } from '@/lib/speech';
 import { setLanguage } from '@/lib/i18n';
+import * as webVoices from '@/lib/webVoices';
 
 const speech = Speech as jest.Mocked<typeof Speech>;
 const originalOS = Platform.OS;
@@ -66,6 +67,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     act(() => noteSpeechTouch());
     const view = render(<Card />);
+    await act(async () => {});
     expect(view.queryByTestId('web-sound-hint')).toBeNull(); // the voice list is not known yet
     await act(async () => { await loadVoices(); });
     expect(view.getByText('This browser has no Hungarian voice.')).toBeTruthy();
@@ -75,14 +77,28 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     await act(async () => { await loadVoices(); });
     const view = render(<Card target="es" />);
+    await act(async () => {});
     expect(view.getByText('This browser has no Spanish voice.')).toBeTruthy();
     expect(view.queryByText('Tap 🔊 to turn on sound.')).toBeNull();
   });
 
-  it('(c) a browser without speechSynthesis says it cannot read aloud', () => {
+  it('a word the site has its own recording of needs no browser voice', async () => {
+    speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
+    const clip = jest.spyOn(webVoices, 'hasWebClip').mockResolvedValue(true);
+    act(() => noteSpeechTouch());
+    await act(async () => { await loadVoices(); });
+    const view = render(<Card />);
+    await act(async () => {});
+    expect(clip).toHaveBeenCalledWith('hu', 'alma');
+    expect(view.queryByTestId('web-sound-hint')).toBeNull();
+    clip.mockRestore();
+  });
+
+  it('(c) a browser without speechSynthesis says it cannot read aloud', async () => {
     Reflect.deleteProperty(globalThis, 'speechSynthesis');
     act(() => noteSpeechTouch());
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.getByText('This browser cannot read aloud.')).toBeTruthy();
   });
 
@@ -91,6 +107,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     await act(async () => { await loadVoices(); });
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.getByText('Ebben a böngészőben nincs magyar hang.')).toBeTruthy();
   });
 
@@ -98,6 +115,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     act(() => noteSpeechTouch());
     await act(async () => { await loadVoices(); });
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.queryByTestId('web-sound-hint')).toBeNull();
   });
 
@@ -107,6 +125,7 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     speech.getAvailableVoicesAsync.mockResolvedValue([{ language: 'en-US', identifier: 'en' }] as Speech.Voice[]);
     await act(async () => { await loadVoices(); });
     const view = render(<Card />);
+    await act(async () => {}); // the lookup of the site's recording
     expect(view.queryByTestId('web-sound-hint')).toBeNull();
   });
 });

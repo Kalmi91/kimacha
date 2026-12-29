@@ -652,7 +652,7 @@
       "id": "hivatalos-stilus-c01",
       "sentence": "___ Hölgyem/Uram! Ezúton szeretném jelezni, hogy a lakcímem megváltozott.",
       "options": [
-        "Kedves",
+        "Helló",
         "Tisztelt",
         "Szia"
       ],
@@ -662,9 +662,9 @@
         "es": "A un lector oficial desconocido el saludo es Tisztelt Hölgyem/Uram!"
       },
       "wrong": {
-        "Kedves": {
-          "en": "Kedves is for people you know (Kedves Kati!); official letters use Tisztelt.",
-          "es": "Kedves es para personas que conoces (Kedves Kati!); las cartas oficiales usan Tisztelt."
+        "Helló": {
+          "en": "Helló is an informal hello between friends; it does not fit a letter to an office.",
+          "es": "Helló es un saludo informal entre amigos; no encaja en una carta a una oficina."
         },
         "Szia": {
           "en": "Szia is the informal hello between friends; it does not fit a letter to an office.",
@@ -685,6 +685,7 @@
       "kind": "form",
       "verb": "kérelem",
       "person": "Ön",
+      "q": {"en": "Write \"kérelem\" with the possessive ending for \"Ön\" and the object ending -t.", "es": "Escribe «kérelem» con la terminación posesiva de «Ön» y la terminación de objeto -t."},
       "answer": "kérelmét",
       "table": "kerelem-t"
     },
@@ -725,6 +726,7 @@
       "kind": "form",
       "verb": "levél",
       "person": "én",
+      "q": {"en": "Write \"levél\" with the possessive ending for \"én\" and the object ending -t.", "es": "Escribe «levél» con la terminación posesiva de «én» y la terminación de objeto -t."},
       "answer": "levelemet",
       "table": "kerelem-t"
     },
@@ -765,6 +767,7 @@
       "kind": "form",
       "verb": "válasz",
       "person": "Ön",
+      "q": {"en": "Write \"válasz\" with the possessive ending for \"Ön\" and the object ending -t.", "es": "Escribe «válasz» con la terminación posesiva de «Ön» y la terminación de objeto -t."},
       "answer": "válaszát",
       "table": "kerelem-t"
     },
@@ -805,6 +808,7 @@
       "kind": "form",
       "verb": "levél",
       "person": "Ön",
+      "q": {"en": "Write \"levél\" with the possessive ending for \"Ön\" and the object ending -t.", "es": "Escribe «levél» con la terminación posesiva de «Ön» y la terminación de objeto -t."},
       "answer": "levelét",
       "table": "kerelem-t"
     },
@@ -845,6 +849,7 @@
       "kind": "form",
       "verb": "válasz",
       "person": "mi",
+      "q": {"en": "Write \"válasz\" with the possessive ending for \"mi\" and the object ending -t.", "es": "Escribe «válasz» con la terminación posesiva de «mi» y la terminación de objeto -t."},
       "answer": "válaszunkat",
       "table": "kerelem-t"
     },
@@ -924,6 +929,7 @@
       "kind": "form",
       "verb": "kérelem",
       "person": "Önök",
+      "q": {"en": "Write \"kérelem\" with the possessive ending for \"Önök\" and the object ending -t.", "es": "Escribe «kérelem» con la terminación posesiva de «Önök» y la terminación de objeto -t."},
       "answer": "kérelmüket",
       "table": "kerelem-t"
     },

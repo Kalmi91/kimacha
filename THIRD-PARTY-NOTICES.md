@@ -128,7 +128,7 @@ ones are by Joseph Sardin, [bigsoundbank.com](https://bigsoundbank.com), release
 
 The recordings in `assets/letter-sounds/` are machine-generated speech, made with the Supertonic 3 model of Supertone Inc.
 (github.com/supertone-inc/supertonic; code under the MIT License, model under OpenRAIL-M) by `scripts/letter-sounds.py`. The model
-itself is not part of the app.
+itself is not part of the app. The Hungarian recordings of the website are made with the same model by `scripts/web-audio.py`.
 
 ## Fonts
 
@@ -145,6 +145,7 @@ from there; OpenDyslexic comes from its own repository.
 - Atkinson Hyperlegible (`assets/fonts/AtkinsonHyperlegible-Regular.ttf`, https://fonts.google.com/specimen/Atkinson+Hyperlegible): Copyright 2020 Braille Institute of America, Inc.
 - Atkinson Hyperlegible (`assets/fonts/AtkinsonHyperlegible-Bold.ttf`, https://fonts.google.com/specimen/Atkinson+Hyperlegible): Copyright 2020 Braille Institute of America, Inc.
 - Lexend (`assets/fonts/Lexend-Regular.ttf`, https://fonts.google.com/specimen/Lexend): Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
+- Lexend (`assets/fonts/Lexend-SemiBold.ttf`, https://fonts.google.com/specimen/Lexend): Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
 - VT323 (`assets/fonts/VT323-Regular.ttf`, https://fonts.google.com/specimen/VT323): Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
 - Syne (`assets/fonts/Syne-ExtraBold.ttf`, https://fonts.google.com/specimen/Syne): Copyright 2019 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
 - Fredoka (`assets/fonts/Fredoka-Medium.ttf`, https://fonts.google.com/specimen/Fredoka): Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
@@ -168,6 +169,11 @@ from there; OpenDyslexic comes from its own repository.
 - OpenDyslexic (`assets/fonts/OpenDyslexic-Regular.otf`, https://github.com/antijingoist/opendyslexic): Copyright © 2019 by Abbie Gonzalez. All rights reserved.
 - Bitter (`assets/fonts/Bitter-Regular.ttf`, https://fonts.google.com/specimen/Bitter): Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro), with Reserved Font Name "Bitter Pro". Latin subset of the variable font, 400 weight.
 - Bitter (`assets/fonts/Bitter-Bold.ttf`, https://fonts.google.com/specimen/Bitter): Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro), with Reserved Font Name "Bitter Pro". Latin subset of the variable font, 700 weight.
+- Barlow Condensed (`assets/fonts/BarlowCondensed-MediumItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 500 weight, italic.
+- Barlow Condensed (`assets/fonts/BarlowCondensed-BoldItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 700 weight, italic.
+- Barlow Condensed (`assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf`, https://fonts.google.com/specimen/Barlow+Condensed): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Latin subset, 800 weight, italic.
+- Karla (`assets/fonts/Karla-Regular.ttf`, https://fonts.google.com/specimen/Karla): Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla). Latin subset of the variable font, 400 weight.
+- Karla (`assets/fonts/Karla-Bold.ttf`, https://fonts.google.com/specimen/Karla): Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla). Latin subset of the variable font, 700 weight.
 - Space Mono (`assets/fonts/SpaceMono-Regular.ttf`): Copyright 2016 Google Inc. All Rights Reserved.
 
 The full licence text is also embedded in the metadata of the font files and is reproduced below

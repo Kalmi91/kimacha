@@ -2,7 +2,7 @@
 // The speaker changes the pitch of the phone's voice (the device has one voice per language); the better
 // voice (lib/neuralVoices.ts) has a male and a female one per language and takes the sex from `gender`.
 
-import type { SpeechRunSegment } from '@/lib/speech';
+import type { SpeechRunSegment } from '@/lib/speechTypes';
 import type { MockAudioLine } from './types';
 
 /** Voice pitch per speaker: m = deep, f = high, n (and a line without a speaker) = neutral. */

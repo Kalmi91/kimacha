@@ -15,7 +15,8 @@ import { ES_A1_READING_SIGNS, ES_A1_READING_STORIES, ES_A1_TRUE_FALSE_TEXTS } fr
 import { ES_A1_LISTENING_DIALOGUES, ES_A1_LISTENING_PLACES, ES_A1_LISTENING_TEXTS, type A1ListeningText } from '@/data/exams/mock/es-a1-listening-texts';
 import { ES_A1_APPLICANTS } from '@/data/exams/mock/es-a1-writing-applicants';
 import type { PcicItem } from '@/data/pcic';
-import { wordIn } from '@/lib/pcicItemText';
+import { sourceFor } from '@/lib/languagePair';
+import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { esA1ApplicationForm, mockInstruction, MOCK_WRITING, type MockInstructionKind } from './author';
 import { authoredFormCount, authoredTasks } from './authored';
@@ -44,6 +45,8 @@ interface MockBuildInput {
   level: MockLevel;
   /** The level's cards (`pcicItemsForLevel`, those of the active direction). */
   items: PcicItem[];
+  /** The learner's language, in which the answers of the generated A1 / A2 tasks are written (default: the target's counterpart). */
+  source?: string | null;
   seed: number;
   /** The authored paper files of B1-C1 (default: the registry data/exams/mock; tests inject their own). */
   authored?: AuthoredPaperFile[];
@@ -129,6 +132,7 @@ export function buildMockExam(input: MockBuildInput): MockExam {
   // hu and de have only the authored plan (getMockBlueprint); the generator below builds the es / en A1 / A2 papers from the deck's sentences.
   if (target === 'hu' || target === 'de') return { target, level, seed, official: bp.official, papers: [], skillNames: bp.skillNames, rule: bp.rule };
   const c = bp.counts;
+  const source = sourceFor(target, input.source);
   const key = `${target}:${level}:${seed}`;
   const rank = (part: string) => hashString(`${key}:${part}`);
 
@@ -137,8 +141,8 @@ export function buildMockExam(input: MockBuildInput): MockExam {
   const seenSource = new Set<string>();
   const pool: Sentence[] = [];
   for (const it of shuffleArray(items, rank('pool'))) {
-    const tgt = (target === 'es' ? it.exampleEs : it.exampleEn)?.trim();
-    const src = (target === 'es' ? it.exampleEn : it.exampleEs)?.trim();
+    const tgt = exampleIn(it, target)?.trim();
+    const src = exampleIn(it, source)?.trim();
     if (!tgt || !src) continue;
     const n = sentenceWords(tgt).length;
     if (n < MIN_WORDS || n > c.maxWords) continue;

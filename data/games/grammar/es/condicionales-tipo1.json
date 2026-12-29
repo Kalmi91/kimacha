@@ -190,7 +190,14 @@
   },
   "glossary": [
     { "word": "cerrar", "gloss": { "en": "to close", "es": "cerrar" } },
-    { "word": "ventana", "gloss": { "en": "window", "es": "ventana" } }
+    { "word": "ventana", "gloss": { "en": "window", "es": "ventana" } },
+    {
+      "word": "dale",
+      "gloss": {
+        "en": "give him, give her",
+        "es": "da + le: orden para tú"
+      }
+    }
   ],
   "items": [
     {
@@ -1279,6 +1286,479 @@
         "es": "Solo si no llueve."
       },
       "es": "Solo si no llueve."
+    },
+    {
+      "id": "ct-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "There is no bus. I take a taxi. (if, present)",
+        "es": "No hay autobús. Tomo un taxi. (si, presente)"
+      },
+      "answer": "Si no hay autobús, tomo un taxi.",
+      "accept": [
+        "Tomo un taxi si no hay autobús.",
+        "Si no hay autobús, yo tomo un taxi."
+      ],
+      "wordIds": [
+        "204",
+        "318"
+      ],
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si no hay.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si no hay."
+      }
+    },
+    {
+      "id": "ct-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "You are hungry. We eat something. (if, present)",
+        "es": "Tienes hambre. Comemos algo. (si, presente)"
+      },
+      "answer": "Si tienes hambre, comemos algo.",
+      "accept": [
+        "Comemos algo si tienes hambre.",
+        "Si tú tienes hambre, comemos algo."
+      ],
+      "wordIds": [
+        "16",
+        "25",
+        "99",
+        "318"
+      ],
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si tienes hambre.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si tienes hambre."
+      }
+    },
+    {
+      "id": "ct-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "futuro-simple"
+      },
+      "prompt": {
+        "en": "If the train arrives late, we miss the plane. (future)",
+        "es": "Si el tren llega tarde, perdemos el avión. (futuro)"
+      },
+      "answer": "Si el tren llega tarde, perderemos el avión.",
+      "accept": [
+        "Perderemos el avión si el tren llega tarde.",
+        "Si el tren llega tarde, nosotros perderemos el avión."
+      ],
+      "wordIds": [
+        "149",
+        "174",
+        "233"
+      ],
+      "why": {
+        "en": "The result can be in the present, in the future or with ir a: perderemos.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: perderemos."
+      }
+    },
+    {
+      "id": "ct-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "futuro-simple"
+      },
+      "prompt": {
+        "en": "If you write to me, I answer you. (future)",
+        "es": "Si me escribes, te contesto. (futuro)"
+      },
+      "answer": "Si me escribes, te contestaré.",
+      "accept": [
+        "Te contestaré si me escribes.",
+        "Si tú me escribes, te contestaré.",
+        "Si me escribes, yo te contestaré."
+      ],
+      "wordIds": [
+        "146",
+        "225"
+      ],
+      "why": {
+        "en": "The result can be in the present, in the future or with ir a: te contestaré.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: te contestaré."
+      }
+    },
+    {
+      "id": "ct-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "ir-a"
+      },
+      "prompt": {
+        "en": "If you sleep little, you are tired tomorrow. (ir a)",
+        "es": "Si duermes poco, estás cansado mañana. (ir a)"
+      },
+      "answer": "Si duermes poco, vas a estar cansado mañana.",
+      "accept": [
+        "Vas a estar cansado mañana si duermes poco.",
+        "Si duermes poco, mañana vas a estar cansado.",
+        "Si duermes poco, tú vas a estar cansado mañana."
+      ],
+      "wordIds": [
+        "213",
+        "153",
+        "2",
+        "69",
+        "173"
+      ],
+      "why": {
+        "en": "The result can be in the present, in the future or with ir a: vas a estar cansado.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: vas a estar cansado."
+      }
+    },
+    {
+      "id": "ct-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si ___ (querer, tú) ir al concierto, ___ (comprar, ¡tú!) los boletos hoy.",
+      "answers": [
+        "quieres",
+        "compra"
+      ],
+      "tr": {
+        "en": "If you want to go to the concert, buy the tickets today.",
+        "es": "Si quieres (querer, tú) ir al concierto, compra (comprar, ¡tú!) los boletos hoy."
+      },
+      "why": {
+        "en": "The result can also be a command: si quieres, compra.",
+        "es": "El resultado también puede ser una orden: si quieres, compra."
+      }
+    },
+    {
+      "id": "ct-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si mañana no ___ (llover), mis hijos ___ (jugar, futuro) en el jardín.",
+      "answers": [
+        "llueve",
+        "jugarán"
+      ],
+      "tr": {
+        "en": "If it doesn't rain tomorrow, my children will play in the garden.",
+        "es": "Si mañana no llueve (llover), mis hijos jugarán (jugar, futuro) en el jardín."
+      },
+      "why": {
+        "en": "The result can be in the present, in the future or with ir a: si no llueve, jugarán.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: si no llueve, jugarán."
+      }
+    },
+    {
+      "id": "ct-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si ustedes no ___ (entender) algo, ___ (preguntar, ¡ustedes!) al profesor.",
+      "answers": [
+        "entienden",
+        "pregunten"
+      ],
+      "tr": {
+        "en": "If you don't understand something, ask the teacher.",
+        "es": "Si ustedes no entienden (entender) algo, pregunten (preguntar, ¡ustedes!) al profesor."
+      },
+      "why": {
+        "en": "The result can also be a command: si no entienden, pregunten.",
+        "es": "El resultado también puede ser una orden: si no entienden, pregunten."
+      }
+    },
+    {
+      "id": "ct-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si el jefe me ___ (pagar) hoy, te ___ (invitar, yo, futuro) a cenar.",
+      "answers": [
+        "paga",
+        "invitaré"
+      ],
+      "tr": {
+        "en": "If the boss pays me today, I'll invite you to dinner.",
+        "es": "Si el jefe me paga (pagar) hoy, te invitaré (invitar, yo, futuro) a cenar."
+      },
+      "why": {
+        "en": "The result can be in the present, in the future or with ir a: si me paga, te invitaré.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: si me paga, te invitaré."
+      }
+    },
+    {
+      "id": "ct-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Si no ___ (saber, nosotros) el camino, lo ___ (ir) a buscar en el mapa.",
+      "answers": [
+        "sabemos",
+        "vamos"
+      ],
+      "tr": {
+        "en": "If we don't know the way, we're going to look for it on the map.",
+        "es": "Si no sabemos (saber, nosotros) el camino, lo vamos (ir) a buscar en el mapa."
+      },
+      "why": {
+        "en": "The result can be in the present, in the future or with ir a: si no sabemos, lo vamos a buscar.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: si no sabemos, lo vamos a buscar."
+      }
+    },
+    {
+      "id": "ct-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si puedas, ven a mi casa el sábado.",
+      "wrongIndex": 1,
+      "answer": "puedes",
+      "explain": {
+        "en": "After si you use the present, not the future or the subjunctive: si puedes.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si puedes."
+      },
+      "tr": {
+        "en": "If you can, come to my house on Saturday.",
+        "es": "Si puedes, ven a mi casa el sábado."
+      }
+    },
+    {
+      "id": "ct-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si perderás las llaves, llámame.",
+      "wrongIndex": 1,
+      "answer": "pierdes",
+      "explain": {
+        "en": "After si you use the present, not the future or the subjunctive: si pierdes.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si pierdes."
+      },
+      "tr": {
+        "en": "If you lose the keys, call me.",
+        "es": "Si pierdes las llaves, llámame."
+      }
+    },
+    {
+      "id": "ct-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si no estudian, no aprobarían el examen.",
+      "wrongIndex": 4,
+      "answer": "aprobarán",
+      "explain": {
+        "en": "The result can be in the present, in the future or with ir a: no aprobarán.",
+        "es": "El resultado puede ir en presente, en futuro o con ir a: no aprobarán."
+      },
+      "tr": {
+        "en": "If they don't study, they won't pass the exam.",
+        "es": "Si no estudian, no aprobarán el examen."
+      }
+    },
+    {
+      "id": "ct-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si iremos en metro, llegaremos antes.",
+      "wrongIndex": 1,
+      "answer": "vamos",
+      "explain": {
+        "en": "After si you use the present, not the future or the subjunctive: si vamos.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si vamos."
+      },
+      "tr": {
+        "en": "If we go by metro, we'll arrive sooner.",
+        "es": "Si vamos en metro, llegaremos antes."
+      }
+    },
+    {
+      "id": "ct-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Si hace calor, abrir la ventana, por favor.",
+      "wrongIndex": 3,
+      "answer": "abre",
+      "explain": {
+        "en": "The result can also be a command: abre la ventana.",
+        "es": "El resultado también puede ser una orden: abre la ventana."
+      },
+      "tr": {
+        "en": "If it's hot, open the window, please.",
+        "es": "Si hace calor, abre la ventana, por favor."
+      }
+    },
+    {
+      "id": "ct-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "querer",
+        "vivir",
+        "ser"
+      ],
+      "es": "Si ustedes ___, podemos salir ahora.",
+      "word": "querer",
+      "answer": "quieren",
+      "tr": {
+        "en": "If you want, we can leave now.",
+        "es": "Si ustedes quieren, podemos salir ahora."
+      },
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si ustedes quieren.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si ustedes quieren."
+      }
+    },
+    {
+      "id": "ct-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hacer",
+        "ser",
+        "ir"
+      ],
+      "es": "Si mañana ___ viento, no iremos al mar.",
+      "word": "hacer",
+      "answer": "hace",
+      "tr": {
+        "en": "If it's windy tomorrow, we won't go to the sea.",
+        "es": "Si mañana hace viento, no iremos al mar."
+      },
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si hace viento.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si hace viento."
+      }
+    },
+    {
+      "id": "ct-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "estar",
+        "ser",
+        "tener"
+      ],
+      "es": "Si tú ___ enfermo, quédate en casa.",
+      "word": "estar",
+      "answer": "estás",
+      "tr": {
+        "en": "If you are ill, stay at home.",
+        "es": "Si tú estás enfermo, quédate en casa."
+      },
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si estás enfermo.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si estás enfermo."
+      }
+    },
+    {
+      "id": "ct-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "encontrar",
+        "vivir",
+        "comer"
+      ],
+      "es": "Si ella ___ trabajo, se queda en Madrid.",
+      "word": "encontrar",
+      "answer": "encuentra",
+      "tr": {
+        "en": "If she finds a job, she's staying in Madrid.",
+        "es": "Si ella encuentra trabajo, se queda en Madrid."
+      },
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si encuentra.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si encuentra."
+      }
+    },
+    {
+      "id": "ct-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "perder",
+        "salir",
+        "leer"
+      ],
+      "es": "Si nosotros ___ el partido, no pasa nada.",
+      "word": "perder",
+      "answer": "perdemos",
+      "tr": {
+        "en": "If we lose the match, it doesn't matter.",
+        "es": "Si nosotros perdemos el partido, no pasa nada."
+      },
+      "why": {
+        "en": "After si you use the present, not the future or the subjunctive: si perdemos.",
+        "es": "Después de si va el presente, no el futuro ni el subjuntivo: si perdemos."
+      }
+    },
+    {
+      "id": "ct-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you want, I'll go with you to the doctor.",
+        "es": "Si quieres, te acompaño al médico."
+      },
+      "es": "Si quieres, te acompaño al médico.",
+      "accept": [
+        "Te acompaño al médico si quieres"
+      ]
+    },
+    {
+      "id": "ct-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'll help you if you ask me.",
+        "es": "Te ayudaré si me lo pides."
+      },
+      "es": "Te ayudaré si me lo pides.",
+      "accept": [
+        "Si me lo pides te ayudaré"
+      ]
+    },
+    {
+      "id": "ct-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you don't eat anything, you'll be hungry.",
+        "es": "Si no comes nada, tendrás hambre."
+      },
+      "es": "Si no comes nada, tendrás hambre.",
+      "accept": [
+        "Tendrás hambre si no comes nada"
+      ]
+    },
+    {
+      "id": "ct-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What will you do if you miss the train?",
+        "es": "¿Qué harás si pierdes el tren?"
+      },
+      "es": "¿Qué harás si pierdes el tren?",
+      "accept": [
+        "¿Si pierdes el tren qué harás?"
+      ]
+    },
+    {
+      "id": "ct-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If you see Luis, thank him.",
+        "es": "Si ves a Luis, dale las gracias."
+      },
+      "es": "Si ves a Luis, dale las gracias.",
+      "accept": [
+        "Dale las gracias si ves a Luis"
+      ]
     }
   ]
 }

@@ -803,8 +803,8 @@
       "sentence": "Viszlát! Most ___.",
       "options": [
         "elmegyek",
-        "bemegyek",
-        "felmegyek"
+        "felkelek",
+        "megiszom"
       ],
       "correct": 0,
       "why": {
@@ -812,13 +812,13 @@
         "es": "Después de una despedida te vas: el- (lejos) + megyek = elmegyek."
       },
       "wrong": {
-        "bemegyek": {
-          "en": "With bemegyek the sentence would mean 'I go in'; a goodbye is about leaving, not entering.",
-          "es": "Con bemegyek la frase significaría «entro»; una despedida habla de irse, no de entrar."
+        "felkelek": {
+          "en": "felkelek means \"I get up\"; it has nothing to do with a goodbye.",
+          "es": "felkelek significa «me levanto»; no tiene nada que ver con una despedida."
         },
-        "felmegyek": {
-          "en": "With felmegyek the sentence would mean 'I go up'; a goodbye is about leaving.",
-          "es": "Con felmegyek la frase significaría «subo»; una despedida habla de irse."
+        "megiszom": {
+          "en": "megiszom means \"I drink it up\"; something to drink would have to be named.",
+          "es": "megiszom significa «me lo bebo»; habría que nombrar una bebida."
         }
       },
       "examples": [
@@ -961,7 +961,7 @@
     },
     {
       "id": "igekotok-c09",
-      "sentence": "Meleg van. ___ az ablakot.",
+      "sentence": "Meleg van a szobában. ___ az ablakot.",
       "options": [
         "Kinyitom",
         "Bezárom",
@@ -987,8 +987,8 @@
         "Anna kinyitja az ablakot."
       ],
       "tr": {
-        "en": "It is warm. I open the window.",
-        "es": "Hace calor. Abro la ventana."
+        "en": "It is warm in the room. I open the window.",
+        "es": "Hace calor en el cuarto. Abro la ventana."
       }
     },
     {

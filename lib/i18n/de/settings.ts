@@ -140,6 +140,8 @@ const de: typeof en = {
       vonal: 'Eine Linie',
       edes: 'Süß',
       radio: 'Küchenradio',
+      verseny: 'Renntag',
+      nepi: 'Volkskunst bei Nacht',
       botanikus: 'Botanisch',
       zen: 'Zen',
       diszlexia: 'Legasthenie-Schrift',

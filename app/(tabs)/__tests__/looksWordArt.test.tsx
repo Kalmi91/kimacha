@@ -1,4 +1,4 @@
-// The word pictures in the three light looks (vonal, edes, radio): on the new-word card and on the revealed answer, never on
+// The word pictures in the looks with own drawings (vonal, edes, radio, nepi): on the new-word card and on the revealed answer, never on
 // the question before it; a word without a picture keeps the look's own art, a card with a photo keeps the photo, and a
 // short screen or a large system font takes the picture away as in the night look. An A1 word shows the picture drawn in
 // the look's own style, an A2 word the plain one.
@@ -31,9 +31,8 @@ import { TextInput } from 'react-native';
 
 import { LOOK_ART } from '@/constants/lookArt';
 import type { SkinId } from '@/constants/Skins';
-import { lookWordArtFor, WORD_ART } from '@/data/wordArt';
+import { ownWordArtFor, WORD_ART } from '@/data/wordArt';
 import { WORD_ART_LOOKS } from '@/data/wordArtLooks';
-import { WORD_ART_PLAIN } from '@/data/wordArtPlain';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
@@ -71,18 +70,17 @@ async function reveal(skin: SkinId, typed = 'xyz') {
   return view;
 }
 
-const picture = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('word-art').findByType(RN.Image).props.source;
+const picture = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('word-art').findAllByType(RN.Image).at(-1)!.props.source;
 
-describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in the %s look', (skin) => {
-  const own = skin === 'vonal' ? LOOK_ART.line : skin === 'edes' ? LOOK_ART.sweet : LOOK_ART.radio;
-  const look = skin === 'vonal' ? 'line' : skin === 'edes' ? 'sweet' : 'radio';
+describe.each(['vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('Learn tab: word pictures in the %s look', (skin) => {
+  const look = ({ vonal: 'line', edes: 'sweet', radio: 'radio', verseny: 'race', nepi: 'folk' } as const)[skin];
+  const own = LOOK_ART[look];
   const background = (view: Awaited<ReturnType<typeof open>>) => RN.StyleSheet.flatten(view.getByTestId('word-art').props.style).backgroundColor;
-  let focusSpy: jest.SpyInstance;
   beforeEach(() => {
-    focusSpy = jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => {});
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => {});
   });
   afterEach(() => {
-    focusSpy.mockRestore();
+    jest.restoreAllMocks();
     mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
     mockFirst = null;
   });
@@ -90,24 +88,25 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
   it('the new-word card shows the picture of the word instead of the look art', async () => {
     const view = await open(skin, true);
     expect(view.getByTestId('intro-word')).toHaveTextContent('gato');
-    expect(picture(view)).toBe(lookWordArtFor(CAT.id, look));
+    expect(picture(view)).toBe(ownWordArtFor(CAT.id, look));
     expect(picture(view)).not.toBe(WORD_ART.cat.source);
     expect(view.queryByTestId('look-art')).toBeNull();
   });
 
-  it("an A1 word shows the picture drawn in this look's style, on One line without a box", async () => {
+  it("an A1 word shows the picture drawn in this look's style, on One line, Race day and Folk night without a box", async () => {
     const view = await open(skin, true);
     expect(picture(view)).toEqual(WORD_ART_LOOKS[look].cat.source);
-    for (const other of (['line', 'sweet', 'radio'] as const).filter((l) => l !== look)) expect(picture(view)).not.toEqual(WORD_ART_LOOKS[other].cat.source);
-    expect(!!background(view)).toBe(look !== 'line');
+    for (const other of (['line', 'sweet', 'radio', 'race', 'folk'] as const).filter((l) => l !== look)) expect(picture(view)).not.toEqual(WORD_ART_LOOKS[other].cat.source);
+    expect(!!background(view)).toBe(look === 'sweet' || look === 'radio');
   });
 
-  it('a word with only a plain picture shows that one, in a box', async () => {
-    const key = Object.keys(WORD_ART_PLAIN)[0];
-    mockFirst = { ...CAT, id: WORD_ART[key].ids[0] };
-    const view = await open(skin, true);
-    expect(picture(view)).toBe(WORD_ART_PLAIN[key].source);
-    expect(background(view)).toBeTruthy();
+  it("a word this look has no drawing of keeps the look art, never another look's picture", async () => {
+    jest.replaceProperty(WORD_ART_LOOKS, look, {});
+    const card = await open(skin, true);
+    expect(card.queryByTestId('word-art')).toBeNull();
+    expect(card.getByTestId('look-art').findByType(RN.Image).props.source).toBe(own.source);
+    card.unmount();
+    expect((await reveal(skin)).queryByTestId('answer-word-art')).toBeNull();
   });
 
   it('a word without a picture keeps the look art', async () => {
@@ -125,27 +124,25 @@ describe.each(['vonal', 'edes', 'radio'] as const)('Learn tab: word pictures in 
   });
 
   it.each(['xyz', 'gato'])('the revealed answer shows the own picture, never the question before it (typed %s)', async (typed) => {
-    expect(picture(await reveal(skin, typed))).toBe(lookWordArtFor(CAT.id, look));
+    expect(picture(await reveal(skin, typed))).toBe(ownWordArtFor(CAT.id, look));
   });
 
-  it('on a wrong answer the picture is smaller: the sad figure stands above it', async () => {
-    const width = (view: Awaited<ReturnType<typeof open>>) => parseFloat(RN.StyleSheet.flatten(view.getByTestId('answer-word-art').props.style).width);
+  it('on a wrong answer the picture is as wide as the box, with a small Not quite label on it', async () => {
     const right = await reveal(skin, 'gato');
-    const full = width(right);
     expect(right.queryByTestId('sad-figure')).toBeNull();
     right.unmount();
     const wrong = await reveal(skin, 'xyz');
-    expect(wrong.getByTestId('sad-figure')).toBeTruthy();
-    expect(width(wrong)).toBeLessThan(full * 0.7);
+    expect(RN.StyleSheet.flatten(wrong.getByTestId('word-art').props.style).width).toBe('100%');
+    expect(RN.StyleSheet.flatten(wrong.getByTestId('sad-figure').props.style).height).toBe(22);
   });
 
-  it('the revealed answer of a word without a picture or with a photo has none', async () => {
+  it('the revealed answer of a word without a picture has none, of a card with a photo the own drawing', async () => {
     mockFirst = { ...NO_ART, order: 0 };
     const view = await reveal(skin);
     expect(view.queryByTestId('word-art')).toBeNull();
     view.unmount();
     mockFirst = { ...CAT, image: mockPhoto };
-    expect((await reveal(skin)).queryByTestId('word-art')).toBeNull();
+    expect(picture(await reveal(skin))).toBe(ownWordArtFor(CAT.id, look));
   });
 
   it('on a short screen or with a huge font the picture goes, on the card and on the answer', async () => {

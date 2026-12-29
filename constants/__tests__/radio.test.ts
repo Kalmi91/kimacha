@@ -91,8 +91,8 @@ describe('the Kitchen radio look', () => {
   });
 
   it('is fourth in the picker and fourth in the group "New looks"', () => {
-    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio']);
-    expect(SKIN_GROUPS[0]).toEqual({ id: 'looks', skins: ['night', 'vonal', 'edes', 'radio'] });
+    expect(ONBOARDING_SKINS).toEqual(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi']);
+    expect(SKIN_GROUPS[0]).toEqual({ id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] });
   });
 
   it('has its picture and its name and "New word" in four languages', () => {

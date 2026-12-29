@@ -127,7 +127,7 @@
     "hu": "növekszik / növel",
     "en": "to increase",
     "sentence_es": "Para mañana, el precio habrá aumentado.",
-    "sentence_hu": "Holnapra az ár már megnövekedik.",
+    "sentence_hu": "Holnapra az ár már megnövekszik.",
     "sentence_en": "By tomorrow, the price will have risen.",
     "pos": "verb"
   },
@@ -519,9 +519,9 @@
     "es": "la duda",
     "hu": "kétség / bizonytalanság",
     "en": "doubt",
-    "sentence_es": "Tengo una duda sobre este texto.",
-    "sentence_hu": "Van egy kétségem ezzel a szöveggel kapcsolatban.",
-    "sentence_en": "I have a question about this text.",
+    "sentence_es": "Tengo dudas sobre este texto.",
+    "sentence_hu": "Kétségeim vannak ezzel a szöveggel kapcsolatban.",
+    "sentence_en": "I have doubts about this text.",
     "pos": "noun",
     "gender": "f"
   },
@@ -799,7 +799,7 @@
     "en": "to build",
     "sentence_es": "Mi tío construye una casa grande.",
     "sentence_hu": "A nagybátyám egy nagy házat épít.",
-    "sentence_en": "My uncle builds a big house.",
+    "sentence_en": "My uncle is building a big house.",
     "pos": "verb"
   },
   {
@@ -1084,7 +1084,7 @@
     "hu": "megad / engedélyez",
     "en": "to grant",
     "sentence_es": "El jefe me concede un día libre.",
-    "sentence_hu": "A főnököm megad egy szabadnapot.",
+    "sentence_hu": "A főnököm megadja nekem a szabadnapot.",
     "sentence_en": "My boss gives me a day off.",
     "pos": "verb"
   },
@@ -1260,7 +1260,7 @@
     "hu": "tárgyal",
     "en": "to negotiate",
     "sentence_es": "Mi jefe negocia el precio con el cliente.",
-    "sentence_hu": "A főnököm az ügyféllel tárgyalja az árat.",
+    "sentence_hu": "A főnököm az árról tárgyal az ügyféllel.",
     "sentence_en": "My boss negotiates the price with the customer.",
     "pos": "verb"
   },
@@ -1918,7 +1918,7 @@
     "en": "to purchase",
     "sentence_es": "Mi hermano quiere adquirir una casa nueva.",
     "sentence_hu": "A fivérem új házat akar megvásárolni.",
-    "sentence_en": "My brother wants to acquire a new house.",
+    "sentence_en": "My brother wants to purchase a new house.",
     "pos": "verb"
   },
   {
@@ -2275,7 +2275,7 @@
     "hu": "bizonyosság / biztos tudás",
     "en": "certainty",
     "sentence_es": "Tengo la certeza de que va a llegar.",
-    "sentence_hu": "Bizonyos vagyok benne, hogy megérkezik.",
+    "sentence_hu": "Teljes bizonyossággal tudom, hogy megérkezik.",
     "sentence_en": "I am certain that he is going to arrive.",
     "pos": "noun",
     "gender": "f"
@@ -2515,7 +2515,7 @@
     "hu": "fiatalság / ifjúság",
     "en": "youth",
     "sentence_es": "En mi juventud viajé mucho.",
-    "sentence_hu": "Fiatalkoromban sokat utaztam.",
+    "sentence_hu": "Fiatalságom idején sokat utaztam.",
     "sentence_en": "In my youth I traveled a lot.",
     "pos": "noun",
     "gender": "f"
@@ -2761,7 +2761,7 @@
     "hu": "kapcsolatba hoz (valamivel)",
     "en": "to relate (to link in thought)",
     "sentence_es": "Relaciono el nombre con la cara.",
-    "sentence_hu": "A nevet összekapcsolom az arccal.",
+    "sentence_hu": "A nevet kapcsolatba hozom az arccal.",
     "sentence_en": "I relate the name to the face.",
     "pos": "verb"
   },
@@ -2783,7 +2783,7 @@
     "hu": "hozzáad",
     "en": "to add on, to append",
     "sentence_es": "Agrego un poco de sal a la sopa.",
-    "sentence_hu": "Egy kis sót hozzáadok a leveshez.",
+    "sentence_hu": "Hozzáadok egy kis sót a leveshez.",
     "sentence_en": "I add a little salt to the soup.",
     "pos": "verb"
   },
@@ -2900,9 +2900,9 @@
   {
     "id": 23626,
     "level": "B2",
-    "es": "desplazar",
+    "es": "desplazarse / desplazar",
     "hu": "utazik / elmozdít",
-    "en": "to displace; to move (oneself)",
+    "en": "to travel; to displace",
     "sentence_es": "Muchas personas se desplazan en metro.",
     "sentence_hu": "Sokan metróval utaznak.",
     "sentence_en": "Many people travel by subway.",
@@ -3020,7 +3020,7 @@
     "hu": "csökkenés",
     "en": "decrease, drop",
     "sentence_es": "Hay una disminución de turistas este año.",
-    "sentence_hu": "Idén csökken a turisták száma.",
+    "sentence_hu": "Idén csökkenés látható a turisták számában.",
     "sentence_en": "There is a decrease in tourists this year.",
     "pos": "noun",
     "gender": "f"
@@ -3306,7 +3306,7 @@
     "hu": "elégtelen / nem elegendő",
     "en": "insufficient",
     "sentence_es": "El dinero es insuficiente para el viaje.",
-    "sentence_hu": "A pénz nem elég az utazásra.",
+    "sentence_hu": "A pénz nem elegendő az utazásra.",
     "sentence_en": "The money is insufficient for the trip.",
     "pos": "adj"
   },
@@ -4556,7 +4556,7 @@
     "level": "B2",
     "es": "la esfera",
     "hu": "gömb",
-    "en": "globe, ball shape",
+    "en": "sphere, ball shape",
     "sentence_es": "La Tierra es una esfera.",
     "sentence_hu": "A Föld egy gömb.",
     "sentence_en": "The Earth is a sphere.",
@@ -4690,7 +4690,7 @@
     "hu": "szenátus",
     "en": "senate",
     "sentence_es": "El senado vota la nueva ley.",
-    "sentence_hu": "A szenátus megszavazza az új törvényt.",
+    "sentence_hu": "A szenátus szavaz az új törvényről.",
     "sentence_en": "The senate votes on the new law.",
     "pos": "noun",
     "gender": "m"
@@ -4714,7 +4714,7 @@
     "hu": "mamey (mexikói gyümölcs)",
     "en": "mamey",
     "sentence_es": "Para el licuado de mamey necesito leche y hielo.",
-    "sentence_hu": "Mamey turmixhoz tejre és jégre van szükségem.",
+    "sentence_hu": "Mameyturmixhoz tejre és jégre van szükségem.",
     "sentence_en": "For the mamey smoothie I need milk and ice.",
     "pos": "noun",
     "gender": "m"
@@ -4819,10 +4819,10 @@
     "id": 23802,
     "level": "B2",
     "es": "el nabo",
-    "hu": "fehérrépa",
+    "hu": "tarlórépa / kerekrépa",
     "en": "turnip",
     "sentence_es": "Los nabos se cocinan en el caldo junto con las zanahorias.",
-    "sentence_hu": "A fehérrépát a levesben főzik a sárgarépával együtt.",
+    "sentence_hu": "A tarlórépát a levesben főzik a sárgarépával együtt.",
     "sentence_en": "Turnips are cooked in the broth together with the carrots.",
     "pos": "noun",
     "gender": "m"
@@ -5336,7 +5336,7 @@
     "hu": "csuklás",
     "en": "hiccups",
     "sentence_es": "Me dio hipo por comer tan rápido.",
-    "sentence_hu": "Csuklásom lett attól, hogy olyan gyorsan ettem.",
+    "sentence_hu": "Rám jött a csuklás attól, hogy olyan gyorsan ettem.",
     "sentence_en": "I got the hiccups from eating so fast.",
     "pos": "noun",
     "gender": "m"
@@ -5409,7 +5409,7 @@
     "en": "payroll",
     "sentence_es": "La nómina se paga cada quincena en la empresa.",
     "sentence_hu": "A cégnél a bérszámfejtés havonta kétszer történik.",
-    "sentence_en": "At the company, payroll is paid every two weeks.",
+    "sentence_en": "At the company, payroll is paid twice a month.",
     "pos": "noun",
     "gender": "f"
   },
@@ -5608,10 +5608,10 @@
     "id": 23868,
     "level": "B2",
     "es": "el zorrillo",
-    "hu": "skunk / bűzösborz",
+    "hu": "szkunk / bűzösborz",
     "en": "skunk",
     "sentence_es": "Cuando se asusta, el zorrillo suelta un olor horrible.",
-    "sentence_hu": "Amikor megijed, a skunk borzasztó szagot ereszt.",
+    "sentence_hu": "Amikor megijed, a szkunk borzasztó szagot ereszt.",
     "sentence_en": "When it gets scared, the skunk releases a horrible smell.",
     "pos": "noun",
     "gender": "m"
@@ -5717,7 +5717,7 @@
     "level": "B2",
     "es": "retroceder",
     "hu": "hátrál / visszamegy",
-    "en": "to step back",
+    "en": "to back up, to step back",
     "sentence_es": "El carro retrocede en la calle.",
     "sentence_hu": "Az autó hátrál az utcán.",
     "sentence_en": "The car backs up in the street.",
@@ -6073,7 +6073,7 @@
     "en": "installment payment",
     "sentence_es": "Cada quincena hago un abono a mi tarjeta.",
     "sentence_hu": "Havonta kétszer fizetek be egy részletet a kártyámra.",
-    "sentence_en": "Every two weeks I make a payment on my card.",
+    "sentence_en": "Twice a month I make a payment on my card.",
     "pos": "noun",
     "gender": "m"
   },
@@ -10115,7 +10115,7 @@
     "en": "conscientious",
     "sentence_es": "Es un mecánico concienzudo que no deja pasar ni la menor falla.",
     "sentence_hu": "Lelkiismeretes szerelő, a legkisebb hibát sem hagyja ott.",
-    "sentence_en": "He's a conscientious mechanic who doesn't leave even the smallest fault.",
+    "sentence_en": "He's a conscientious mechanic who doesn't leave even the smallest fault unfixed.",
     "pos": "adj"
   },
   {
@@ -11723,7 +11723,7 @@
     "en": "to bring up",
     "sentence_es": "Durante la cena nadie se atrevió a sacar a colación la boda cancelada.",
     "sentence_hu": "Vacsora közben senki sem merte szóba hozni az elmaradt esküvőt.",
-    "sentence_en": "Nobody dared to bring up the cancelled wedding during dinner.",
+    "sentence_en": "Nobody dared to bring up the canceled wedding during dinner.",
     "pos": "phrase"
   },
   {

@@ -248,7 +248,15 @@
     "en": "A story in Spanish mixes several past tenses. The events that push it forward take the preterite. The background, habits, age and clock time take the imperfect. An action that something else breaks into takes estaba with the gerund. What had already happened before takes the pluperfect. And a plan that never came true takes iba a with the infinitive.",
     "es": "Un relato en español mezcla varios pasados. Los hechos que lo hacen avanzar van en pretérito. El fondo, las costumbres, la edad y la hora van en imperfecto. Una acción que otra cosa interrumpe va con estaba y gerundio. Lo que ya había pasado antes va en pluscuamperfecto. Y un plan que nunca se cumplió va con iba a e infinitivo."
   },
-  "glossary": [],
+  "glossary": [
+    {
+      "word": "detective",
+      "gloss": {
+        "en": "detective",
+        "es": "persona que investiga un crimen"
+      }
+    }
+  ],
   "items": [
     {
       "id": "tn-ch-01",
@@ -1173,6 +1181,931 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "tn-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "I open the letter and sit down.",
+        "es": "Abro la carta y me siento."
+      },
+      "answer": "Abrí la carta y me senté.",
+      "accept": [
+        "Yo abrí la carta y me senté."
+      ],
+      "wordIds": [
+        "147",
+        "222",
+        "1016"
+      ],
+      "why": {
+        "en": "The preterite moves the story forward, event by event: abrí, me senté.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: abrí, me senté."
+      }
+    },
+    {
+      "id": "tn-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "The detective comes in, looks at the room and leaves.",
+        "es": "El detective entra, mira el cuarto y sale."
+      },
+      "answer": "El detective entró, miró el cuarto y salió.",
+      "wordIds": [
+        "200",
+        "208",
+        "199"
+      ],
+      "why": {
+        "en": "The preterite moves the story forward, event by event: entró, miró, salió.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: entró, miró, salió."
+      }
+    },
+    {
+      "id": "tn-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "It is night and there is nobody in the street.",
+        "es": "Es de noche y no hay nadie en la calle."
+      },
+      "answer": "Era de noche y no había nadie en la calle.",
+      "wordIds": [
+        "164",
+        "3376",
+        "11",
+        "105"
+      ],
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: era, había.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: era, había."
+      }
+    },
+    {
+      "id": "tn-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "My grandfather has a horse and lives alone.",
+        "es": "Mi abuelo tiene un caballo y vive solo."
+      },
+      "answer": "Mi abuelo tenía un caballo y vivía solo.",
+      "wordIds": [
+        "16",
+        "48",
+        "141"
+      ],
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: tenía, vivía.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: tenía, vivía."
+      }
+    },
+    {
+      "id": "tn-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "On Saturdays we go to the river and fish.",
+        "es": "Los sábados vamos al río y pescamos."
+      },
+      "answer": "Los sábados íbamos al río y pescábamos.",
+      "accept": [
+        "Los sábados nosotros íbamos al río y pescábamos.",
+        "Íbamos al río los sábados y pescábamos."
+      ],
+      "wordIds": [
+        "872",
+        "33",
+        "1582"
+      ],
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: íbamos, pescábamos.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: íbamos, pescábamos."
+      }
+    },
+    {
+      "id": "tn-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "Ana left the city.",
+        "es": "Ana se fue de la ciudad."
+      },
+      "answer": "Ana se había ido de la ciudad.",
+      "wordIds": [
+        "11",
+        "105"
+      ],
+      "why": {
+        "en": "The past perfect tells what had already happened before: se fue → se había ido.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: se fue → se había ido."
+      }
+    },
+    {
+      "id": "tn-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "The thieves broke the window.",
+        "es": "Los ladrones rompieron la ventana."
+      },
+      "answer": "Los ladrones habían roto la ventana.",
+      "wordIds": [
+        "1489",
+        "329",
+        "105"
+      ],
+      "why": {
+        "en": "The past perfect tells what had already happened before: rompieron → habían roto.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: rompieron → habían roto."
+      }
+    },
+    {
+      "id": "tn-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "indefinido"
+      },
+      "prompt": {
+        "en": "Suddenly a shot rings out and everyone runs.",
+        "es": "De repente suena un disparo y todos corren."
+      },
+      "answer": "De repente sonó un disparo y todos corrieron.",
+      "wordIds": [
+        "793",
+        "732",
+        "2412",
+        "681"
+      ],
+      "why": {
+        "en": "The preterite moves the story forward, event by event: sonó, corrieron.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: sonó, corrieron."
+      }
+    },
+    {
+      "id": "tn-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "imperfecto"
+      },
+      "prompt": {
+        "en": "It is snowing and I am cold.",
+        "es": "Está nevando y tengo frío."
+      },
+      "answer": "Estaba nevando y tenía frío.",
+      "accept": [
+        "Estaba nevando y yo tenía frío.",
+        "Nevaba y tenía frío."
+      ],
+      "wordIds": [
+        "2",
+        "1028",
+        "16",
+        "138"
+      ],
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: estaba nevando, tenía.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: estaba nevando, tenía."
+      }
+    },
+    {
+      "id": "tn-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "indefinido",
+        "to": "pluscuamperfecto"
+      },
+      "prompt": {
+        "en": "My mother hid the presents.",
+        "es": "Mi madre escondió los regalos."
+      },
+      "answer": "Mi madre había escondido los regalos.",
+      "wordIds": [
+        "1209",
+        "694",
+        "105"
+      ],
+      "why": {
+        "en": "The past perfect tells what had already happened before: escondió → había escondido.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: escondió → había escondido."
+      }
+    },
+    {
+      "id": "tn-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ una noche fría cuando alguien ___ a la puerta. (ser; llamar)",
+      "answers": [
+        "Era",
+        "llamó"
+      ],
+      "tr": {
+        "en": "It was a cold night when someone knocked at the door.",
+        "es": "Era una noche fría cuando alguien llamó a la puerta. (ser; llamar)"
+      },
+      "why": {
+        "en": "The background is imperfect and the new event is preterite: era is the background, llamó the sudden event.",
+        "es": "El fondo va en imperfecto y el hecho nuevo, en indefinido: era de fondo, llamó de repente."
+      }
+    },
+    {
+      "id": "tn-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mientras yo ___, el gato ___ a la mesa. (cocinar; saltar)",
+      "answers": [
+        "cocinaba",
+        "saltó"
+      ],
+      "tr": {
+        "en": "While I was cooking, the cat jumped onto the table.",
+        "es": "Mientras yo cocinaba, el gato saltó a la mesa. (cocinar; saltar)"
+      },
+      "why": {
+        "en": "The background is imperfect and the new event is preterite: cocinaba, saltó.",
+        "es": "El fondo va en imperfecto y el hecho nuevo, en indefinido: cocinaba, saltó."
+      }
+    },
+    {
+      "id": "tn-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando ___ a la estación, el tren ya ___. (llegar, nosotros; salir)",
+      "answers": [
+        "llegamos",
+        "había salido"
+      ],
+      "tr": {
+        "en": "When we got to the station, the train had already left.",
+        "es": "Cuando llegamos a la estación, el tren ya había salido. (llegar, nosotros; salir)"
+      },
+      "why": {
+        "en": "The past perfect tells what had already happened before: llegamos, había salido.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: llegamos, había salido."
+      }
+    },
+    {
+      "id": "tn-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "De niña, Marta ___ en el campo y ___ diez gallinas. (vivir; tener)",
+      "answers": [
+        "vivía",
+        "tenía"
+      ],
+      "tr": {
+        "en": "As a girl, Marta lived in the country and had ten hens.",
+        "es": "De niña, Marta vivía en el campo y tenía diez gallinas. (vivir; tener)"
+      },
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: vivía, tenía.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: vivía, tenía."
+      }
+    },
+    {
+      "id": "tn-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El hombre se ___, ___ su sombrero y salió. (levantarse; tomar)",
+      "answers": [
+        "levantó",
+        "tomó"
+      ],
+      "tr": {
+        "en": "The man got up, took his hat and left.",
+        "es": "El hombre se levantó, tomó su sombrero y salió. (levantarse; tomar)"
+      },
+      "why": {
+        "en": "The preterite moves the story forward, event by event: se levantó, tomó, salió.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: se levantó, tomó, salió."
+      }
+    },
+    {
+      "id": "tn-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo ___ a llamarte, pero me ___ sin batería. (ir; quedarse)",
+      "answers": [
+        "iba",
+        "quedé"
+      ],
+      "tr": {
+        "en": "I was going to call you, but I ran out of battery.",
+        "es": "Yo iba a llamarte, pero me quedé sin batería. (ir; quedarse)"
+      },
+      "why": {
+        "en": "Iba a + infinitive is a plan that did not happen: iba a llamarte, pero me quedé.",
+        "es": "Iba a + infinitivo es un plan que no se cumplió: iba a llamarte, pero me quedé."
+      }
+    },
+    {
+      "id": "tn-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los niños ___ durmiendo cuando ___ la tormenta. (estar; empezar)",
+      "answers": [
+        "estaban",
+        "empezó"
+      ],
+      "tr": {
+        "en": "The children were sleeping when the storm began.",
+        "es": "Los niños estaban durmiendo cuando empezó la tormenta. (estar; empezar)"
+      },
+      "why": {
+        "en": "Estaba + gerund shows an action in progress that another one interrupts: estaban durmiendo, empezó.",
+        "es": "Estaba + gerundio muestra una acción en marcha que otra interrumpe: estaban durmiendo, empezó."
+      }
+    },
+    {
+      "id": "tn-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No ___ a Luis porque se ___ el pelo. (reconocer, yo; cortarse)",
+      "answers": [
+        "reconocí",
+        "había cortado"
+      ],
+      "tr": {
+        "en": "I didn't recognise Luis because he had had his hair cut.",
+        "es": "No reconocí a Luis porque se había cortado el pelo. (reconocer, yo; cortarse)"
+      },
+      "why": {
+        "en": "The past perfect tells what had already happened before: reconocí, se había cortado.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: reconocí, se había cortado."
+      }
+    },
+    {
+      "id": "tn-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La casa ___ vacía y ___ a humo. (estar; oler)",
+      "answers": [
+        "estaba",
+        "olía"
+      ],
+      "tr": {
+        "en": "The house was empty and smelled of smoke.",
+        "es": "La casa estaba vacía y olía a humo. (estar; oler)"
+      },
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: estaba, olía.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: estaba, olía."
+      }
+    },
+    {
+      "id": "tn-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Todos ___ felices hasta que se ___ la luz. (bailar; irse)",
+      "answers": [
+        "bailaban",
+        "fue"
+      ],
+      "tr": {
+        "en": "Everyone was dancing happily until the lights went out.",
+        "es": "Todos bailaban felices hasta que se fue la luz. (bailar; irse)"
+      },
+      "why": {
+        "en": "The background is imperfect and the new event is preterite: bailaban, se fue.",
+        "es": "El fondo va en imperfecto y el hecho nuevo, en indefinido: bailaban, se fue."
+      }
+    },
+    {
+      "id": "tn-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "De repente el perro corría hacia mí.",
+      "wrongIndex": 4,
+      "answer": "corrió",
+      "explain": {
+        "en": "The preterite moves the story forward, event by event: de repente corrió.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: de repente corrió."
+      },
+      "tr": {
+        "en": "Suddenly the dog ran towards me.",
+        "es": "De repente el perro corrió hacia mí."
+      }
+    },
+    {
+      "id": "tn-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando era pequeño, siempre jugué en la calle.",
+      "wrongIndex": 4,
+      "answer": "jugaba",
+      "explain": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: siempre jugaba.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: siempre jugaba."
+      },
+      "tr": {
+        "en": "When I was little, I always played in the street.",
+        "es": "Cuando era pequeño, siempre jugaba en la calle."
+      }
+    },
+    {
+      "id": "tn-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer compraba un sofá y lo pagué con tarjeta.",
+      "wrongIndex": 1,
+      "answer": "compré",
+      "explain": {
+        "en": "The preterite moves the story forward, event by event: compré, pagué.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: compré, pagué."
+      },
+      "tr": {
+        "en": "Yesterday I bought a sofa and paid for it by card.",
+        "es": "Ayer compré un sofá y lo pagué con tarjeta."
+      }
+    },
+    {
+      "id": "tn-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando llegué al cine, la película ya empezó empezado.",
+      "wrongIndex": 7,
+      "answer": "había",
+      "explain": {
+        "en": "The past perfect tells what had already happened before: ya había empezado.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: ya había empezado."
+      },
+      "tr": {
+        "en": "When I got to the cinema, the film had already started.",
+        "es": "Cuando llegué al cine, la película ya había empezado."
+      }
+    },
+    {
+      "id": "tn-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "La mujer llevó un vestido rojo y cantaba.",
+      "wrongIndex": 2,
+      "answer": "llevaba",
+      "explain": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: llevaba, cantaba.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: llevaba, cantaba."
+      },
+      "tr": {
+        "en": "The woman was wearing a red dress and singing.",
+        "es": "La mujer llevaba un vestido rojo y cantaba."
+      }
+    },
+    {
+      "id": "tn-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Estuve leyendo cuando sonó el teléfono.",
+      "wrongIndex": 0,
+      "answer": "Estaba",
+      "explain": {
+        "en": "Estaba + gerund shows an action in progress that another one interrupts: estaba leyendo cuando sonó.",
+        "es": "Estaba + gerundio muestra una acción en marcha que otra interrumpe: estaba leyendo cuando sonó."
+      },
+      "tr": {
+        "en": "I was reading when the phone rang.",
+        "es": "Estaba leyendo cuando sonó el teléfono."
+      }
+    },
+    {
+      "id": "tn-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Íbamos a salir, pero empezaba a llover.",
+      "wrongIndex": 4,
+      "answer": "empezó",
+      "explain": {
+        "en": "Iba a + infinitive is a plan that did not happen: íbamos a salir, pero empezó.",
+        "es": "Iba a + infinitivo es un plan que no se cumplió: íbamos a salir, pero empezó."
+      },
+      "tr": {
+        "en": "We were going to go out, but it started to rain.",
+        "es": "Íbamos a salir, pero empezó a llover."
+      }
+    },
+    {
+      "id": "tn-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "El año pasado viajaba tres veces a Chile.",
+      "wrongIndex": 3,
+      "answer": "viajé",
+      "explain": {
+        "en": "The preterite moves the story forward, event by event: three times, already finished.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: tres veces, ya terminado."
+      },
+      "tr": {
+        "en": "Last year I travelled to Chile three times.",
+        "es": "El año pasado viajé tres veces a Chile."
+      }
+    },
+    {
+      "id": "tn-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "En aquella época no hubo teléfonos móviles.",
+      "wrongIndex": 4,
+      "answer": "había",
+      "explain": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: en aquella época había.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: en aquella época había."
+      },
+      "tr": {
+        "en": "At that time there were no mobile phones.",
+        "es": "En aquella época no había teléfonos móviles."
+      }
+    },
+    {
+      "id": "tn-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tenía hambre porque no he desayunado.",
+      "wrongIndex": 4,
+      "answer": "había",
+      "explain": {
+        "en": "The past perfect tells what had already happened before: no había desayunado.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: no había desayunado."
+      },
+      "tr": {
+        "en": "I was hungry because I hadn't had breakfast.",
+        "es": "Tenía hambre porque no había desayunado."
+      }
+    },
+    {
+      "id": "tn-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "caer",
+        "brillar",
+        "esconder"
+      ],
+      "es": "El niño corría por el patio y de pronto se ___.",
+      "word": "caer",
+      "answer": "cayó",
+      "tr": {
+        "en": "The boy was running in the yard and suddenly fell.",
+        "es": "El niño corría por el patio y de pronto se cayó."
+      },
+      "why": {
+        "en": "The background is imperfect and the new event is preterite: corría, se cayó.",
+        "es": "El fondo va en imperfecto y el hecho nuevo, en indefinido: corría, se cayó."
+      }
+    },
+    {
+      "id": "tn-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "caer",
+        "brillar",
+        "esconder"
+      ],
+      "es": "El sol ___ y los pájaros cantaban.",
+      "word": "brillar",
+      "answer": "brillaba",
+      "tr": {
+        "en": "The sun was shining and the birds were singing.",
+        "es": "El sol brillaba y los pájaros cantaban."
+      },
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: brillaba, cantaban.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: brillaba, cantaban."
+      }
+    },
+    {
+      "id": "tn-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "caer",
+        "brillar",
+        "esconder"
+      ],
+      "es": "Nadie encontró el dinero que el ladrón ___.",
+      "word": "esconder",
+      "answer": "había escondido",
+      "accept": [
+        "escondió"
+      ],
+      "tr": {
+        "en": "Nobody found the money the thief had hidden.",
+        "es": "Nadie encontró el dinero que el ladrón había escondido."
+      },
+      "why": {
+        "en": "The past perfect tells what had already happened before: encontró, había escondido.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: encontró, había escondido."
+      }
+    },
+    {
+      "id": "tn-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "saber",
+        "perder"
+      ],
+      "es": "Nosotros no ___ nada del plan.",
+      "word": "saber",
+      "answer": "sabíamos",
+      "accept": [
+        "supimos"
+      ],
+      "tr": {
+        "en": "We knew nothing about the plan.",
+        "es": "Nosotros no sabíamos nada del plan."
+      },
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: no sabíamos.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: no sabíamos."
+      }
+    },
+    {
+      "id": "tn-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "saber",
+        "perder"
+      ],
+      "es": "El rey ___ la caja y gritó.",
+      "word": "abrir",
+      "answer": "abrió",
+      "accept": [
+        "perdió"
+      ],
+      "tr": {
+        "en": "The king opened the box and shouted.",
+        "es": "El rey abrió la caja y gritó."
+      },
+      "why": {
+        "en": "The preterite moves the story forward, event by event: abrió, gritó.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: abrió, gritó."
+      }
+    },
+    {
+      "id": "tn-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "saber",
+        "perder"
+      ],
+      "es": "Estaba triste porque ___ su anillo.",
+      "word": "perder",
+      "answer": "había perdido",
+      "accept": [
+        "perdió"
+      ],
+      "tr": {
+        "en": "She was sad because she had lost her ring.",
+        "es": "Estaba triste porque había perdido su anillo."
+      },
+      "why": {
+        "en": "The past perfect tells what had already happened before: había perdido.",
+        "es": "El pluscuamperfecto cuenta lo que ya había pasado antes: había perdido."
+      }
+    },
+    {
+      "id": "tn-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "visitar",
+        "ir"
+      ],
+      "es": "Cada verano nosotros ___ a los abuelos.",
+      "word": "visitar",
+      "answer": "visitábamos",
+      "tr": {
+        "en": "Every summer we visited our grandparents.",
+        "es": "Cada verano nosotros visitábamos a los abuelos."
+      },
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: cada verano, visitábamos.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: cada verano, visitábamos."
+      }
+    },
+    {
+      "id": "tn-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "visitar",
+        "ir"
+      ],
+      "es": "Me miró a los ojos y me ___ la verdad.",
+      "word": "decir",
+      "answer": "dijo",
+      "tr": {
+        "en": "He looked me in the eye and told me the truth.",
+        "es": "Me miró a los ojos y me dijo la verdad."
+      },
+      "why": {
+        "en": "The preterite moves the story forward, event by event: miró, dijo.",
+        "es": "El indefinido hace avanzar la historia, hecho tras hecho: miró, dijo."
+      }
+    },
+    {
+      "id": "tn-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "visitar",
+        "ir"
+      ],
+      "es": "Ellos ___ a casarse, pero cambiaron de idea.",
+      "word": "ir",
+      "answer": "iban",
+      "tr": {
+        "en": "They were going to get married, but they changed their minds.",
+        "es": "Ellos iban a casarse, pero cambiaron de idea."
+      },
+      "why": {
+        "en": "Iba a + infinitive is a plan that did not happen: iban a casarse, pero cambiaron.",
+        "es": "Iba a + infinitivo es un plan que no se cumplió: iban a casarse, pero cambiaron."
+      }
+    },
+    {
+      "id": "tn-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hacer",
+        "morir",
+        "vivir"
+      ],
+      "es": "En ese castillo ___ una reina muy triste.",
+      "word": "vivir",
+      "answer": "vivía",
+      "accept": [
+        "vivió",
+        "murió",
+        "vive"
+      ],
+      "tr": {
+        "en": "A very sad queen lived in that castle.",
+        "es": "En ese castillo vivía una reina muy triste."
+      },
+      "why": {
+        "en": "The imperfect paints the background: what it was like, what used to happen: vivía.",
+        "es": "El imperfecto pinta el fondo: cómo era, qué se hacía siempre: vivía."
+      }
+    },
+    {
+      "id": "tn-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Once upon a time there was a king without children.",
+        "es": "Había una vez un rey sin hijos."
+      },
+      "es": "Había una vez un rey sin hijos.",
+      "accept": [
+        "Una vez había un rey sin hijos"
+      ]
+    },
+    {
+      "id": "tn-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When I woke up, everyone had left.",
+        "es": "Cuando desperté, todos se habían ido."
+      },
+      "es": "Cuando desperté, todos se habían ido.",
+      "accept": [
+        "Todos se habían ido cuando desperté"
+      ]
+    },
+    {
+      "id": "tn-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "While we were having dinner, an alarm went off.",
+        "es": "Mientras cenábamos, sonó una alarma."
+      },
+      "es": "Mientras cenábamos, sonó una alarma.",
+      "accept": [
+        "Sonó una alarma mientras cenábamos"
+      ]
+    },
+    {
+      "id": "tn-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "In the end they found the lost child.",
+        "es": "Al final encontraron al niño perdido."
+      },
+      "es": "Al final encontraron al niño perdido.",
+      "accept": [
+        "Encontraron al niño perdido al final",
+        "Encontraron al final al niño perdido"
+      ]
+    },
+    {
+      "id": "tn-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It was raining when we left the theatre.",
+        "es": "Estaba lloviendo cuando salimos del teatro."
+      },
+      "es": "Estaba lloviendo cuando salimos del teatro.",
+      "accept": [
+        "Cuando salimos del teatro estaba lloviendo"
+      ]
+    },
+    {
+      "id": "tn-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We were going to buy that red car.",
+        "es": "Íbamos a comprar ese coche rojo."
+      },
+      "es": "Íbamos a comprar ese coche rojo.",
+      "accept": [
+        "Ese coche rojo íbamos a comprar"
+      ]
+    },
+    {
+      "id": "tn-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I had never seen so many stars together.",
+        "es": "Nunca había visto tantas estrellas juntas."
+      },
+      "es": "Nunca había visto tantas estrellas juntas."
+    },
+    {
+      "id": "tn-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother always told the same story.",
+        "es": "Mi abuela siempre contaba la misma historia."
+      },
+      "es": "Mi abuela siempre contaba la misma historia.",
+      "accept": [
+        "Siempre contaba mi abuela la misma historia"
+      ]
+    },
+    {
+      "id": "tn-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The thief left the way he had come in.",
+        "es": "El ladrón salió por donde había entrado."
+      },
+      "es": "El ladrón salió por donde había entrado."
+    },
+    {
+      "id": "tn-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It was three o'clock when the police arrived.",
+        "es": "Eran las tres cuando llegó la policía."
+      },
+      "es": "Eran las tres cuando llegó la policía.",
+      "accept": [
+        "Cuando llegó la policía eran las tres"
+      ]
     }
   ]
 }

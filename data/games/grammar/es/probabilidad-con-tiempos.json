@@ -384,6 +384,34 @@
         "en": "conditional of salir, they (saldrían: they would leave)",
         "es": "saldrían (condicional de salir, ellos)"
       }
+    },
+    {
+      "word": "supongo",
+      "gloss": {
+        "en": "I suppose",
+        "es": "creo, pero no estoy seguro"
+      }
+    },
+    {
+      "word": "valdrá",
+      "gloss": {
+        "en": "will be worth",
+        "es": "él o ella, futuro de valer"
+      }
+    },
+    {
+      "word": "oigo",
+      "gloss": {
+        "en": "I hear",
+        "es": "yo, del verbo oír"
+      }
+    },
+    {
+      "word": "reiría",
+      "gloss": {
+        "en": "would laugh",
+        "es": "él o ella, condicional de reír"
+      }
     }
   ],
   "items": [
@@ -1217,6 +1245,985 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "pt-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "futuro-simple"
+      },
+      "prompt": {
+        "en": "Ana is probably at home.",
+        "es": "Probablemente Ana está en casa."
+      },
+      "answer": "Ana estará en casa.",
+      "accept": [
+        "Estará Ana en casa."
+      ],
+      "wordIds": [
+        "1930",
+        "2",
+        "1194"
+      ],
+      "why": {
+        "en": "A guess about now goes in the simple future: está → estará.",
+        "es": "Una suposición sobre ahora va en futuro simple: está → estará."
+      }
+    },
+    {
+      "id": "pt-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "futuro-simple"
+      },
+      "prompt": {
+        "en": "It is probably five o'clock.",
+        "es": "Probablemente son las cinco."
+      },
+      "answer": "Serán las cinco.",
+      "wordIds": [
+        "1930",
+        "11",
+        "108"
+      ],
+      "why": {
+        "en": "A guess about now goes in the simple future: son → serán.",
+        "es": "Una suposición sobre ahora va en futuro simple: son → serán."
+      }
+    },
+    {
+      "id": "pt-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "futuro-simple"
+      },
+      "prompt": {
+        "en": "That watch probably costs a lot.",
+        "es": "Probablemente ese reloj cuesta mucho."
+      },
+      "answer": "Ese reloj costará mucho.",
+      "wordIds": [
+        "1930",
+        "156",
+        "672",
+        "66"
+      ],
+      "why": {
+        "en": "A guess about now goes in the simple future: cuesta → costará.",
+        "es": "Una suposición sobre ahora va en futuro simple: cuesta → costará."
+      }
+    },
+    {
+      "id": "pt-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "futuro-simple"
+      },
+      "prompt": {
+        "en": "The children are probably hungry.",
+        "es": "Probablemente los niños tienen hambre."
+      },
+      "answer": "Los niños tendrán hambre.",
+      "accept": [
+        "Tendrán hambre los niños."
+      ],
+      "wordIds": [
+        "1930",
+        "45",
+        "16"
+      ],
+      "why": {
+        "en": "A guess about now goes in the simple future: tienen → tendrán.",
+        "es": "Una suposición sobre ahora va en futuro simple: tienen → tendrán."
+      }
+    },
+    {
+      "id": "pt-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "Luis has probably missed the train.",
+        "es": "Probablemente Luis ha perdido el tren."
+      },
+      "answer": "Luis habrá perdido el tren.",
+      "wordIds": [
+        "1930",
+        "105",
+        "233"
+      ],
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: ha perdido → habrá perdido.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: ha perdido → habrá perdido."
+      }
+    },
+    {
+      "id": "pt-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "perfecto",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "They have probably fallen asleep.",
+        "es": "Probablemente se han dormido."
+      },
+      "answer": "Se habrán dormido.",
+      "accept": [
+        "Ellos se habrán dormido.",
+        "Ellas se habrán dormido."
+      ],
+      "wordIds": [
+        "1930",
+        "105",
+        "213"
+      ],
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: se han dormido → se habrán dormido.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: se han dormido → se habrán dormido."
+      }
+    },
+    {
+      "id": "pt-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "imperfecto",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "It was probably late.",
+        "es": "Probablemente era tarde."
+      },
+      "answer": "Sería tarde.",
+      "wordIds": [
+        "1930",
+        "11",
+        "174"
+      ],
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: era → sería.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: era → sería."
+      }
+    },
+    {
+      "id": "pt-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "imperfecto",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "They were probably afraid.",
+        "es": "Probablemente tenían miedo."
+      },
+      "answer": "Tendrían miedo.",
+      "accept": [
+        "Ellos tendrían miedo.",
+        "Ustedes tendrían miedo."
+      ],
+      "wordIds": [
+        "1930",
+        "16",
+        "1828"
+      ],
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: tenían → tendrían.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: tenían → tendrían."
+      }
+    },
+    {
+      "id": "pt-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "imperfecto",
+        "to": "condicional"
+      },
+      "prompt": {
+        "en": "There were probably a hundred people in the room.",
+        "es": "Probablemente había cien personas en la sala."
+      },
+      "answer": "Habría cien personas en la sala.",
+      "accept": [
+        "En la sala habría cien personas."
+      ],
+      "wordIds": [
+        "1930",
+        "105",
+        "196",
+        "46",
+        "199"
+      ],
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: había → habría.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: había → habría."
+      }
+    },
+    {
+      "id": "pt-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "pluscuamperfecto",
+        "to": "futuro-condicional-perfecto"
+      },
+      "prompt": {
+        "en": "Marta had probably already left.",
+        "es": "Probablemente Marta ya había salido."
+      },
+      "answer": "Marta ya habría salido.",
+      "accept": [
+        "Marta habría salido ya.",
+        "Ya habría salido Marta."
+      ],
+      "wordIds": [
+        "1930",
+        "105",
+        "199"
+      ],
+      "why": {
+        "en": "A guess about something before another past goes in the conditional perfect: había salido → habría salido.",
+        "es": "Una suposición sobre algo anterior a otro pasado va en condicional compuesto: había salido → habría salido."
+      }
+    },
+    {
+      "id": "pt-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No contesta. ___ ocupada o se ___ dejado el teléfono en casa. (estar; haber: lo supones)",
+      "answers": [
+        "Estará",
+        "habrá"
+      ],
+      "tr": {
+        "en": "She isn't answering. She must be busy or have left her phone at home.",
+        "es": "No contesta. Estará ocupada o se habrá dejado el teléfono en casa. (estar; haber: lo supones)"
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: estará.",
+        "es": "Una suposición sobre ahora va en futuro simple: estará."
+      }
+    },
+    {
+      "id": "pt-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando la conocí, ella ___ unos veinte años y ___ sola. (tener; vivir: lo supones)",
+      "answers": [
+        "tendría",
+        "viviría"
+      ],
+      "tr": {
+        "en": "When I met her, she must have been about twenty and probably lived alone.",
+        "es": "Cuando la conocí, ella tendría unos veinte años y viviría sola. (tener; vivir: lo supones)"
+      },
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: tendría, viviría.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: tendría, viviría."
+      }
+    },
+    {
+      "id": "pt-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Qué hora ___? ___ las siete, ya es de noche. (ser: lo supones)",
+      "answers": [
+        "será",
+        "Serán"
+      ],
+      "tr": {
+        "en": "What time can it be? It must be seven, it's already dark.",
+        "es": "¿Qué hora será? Serán las siete, ya es de noche. (ser: lo supones)"
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: será, serán.",
+        "es": "Una suposición sobre ahora va en futuro simple: será, serán."
+      }
+    },
+    {
+      "id": "pt-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Está mojado: ___ ___ esta noche. (haber; llover: lo supones)",
+      "answers": [
+        "habrá",
+        "llovido"
+      ],
+      "tr": {
+        "en": "It's wet: it must have rained last night.",
+        "es": "Está mojado: habrá llovido esta noche. (haber; llover: lo supones)"
+      },
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: habrá llovido.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: habrá llovido."
+      }
+    },
+    {
+      "id": "pt-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Anoche no vinieron; ___ cansados o ___ trabajo. (estar; tener: lo supones)",
+      "answers": [
+        "estarían",
+        "tendrían"
+      ],
+      "tr": {
+        "en": "They didn't come last night; they were probably tired or had work.",
+        "es": "Anoche no vinieron; estarían cansados o tendrían trabajo. (estar; tener: lo supones)"
+      },
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: estarían, tendrían.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: estarían, tendrían."
+      }
+    },
+    {
+      "id": "pt-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando llegamos, la fiesta ya se ___ ___, porque no había nadie. (haber; acabar: lo supones)",
+      "answers": [
+        "habría",
+        "acabado"
+      ],
+      "tr": {
+        "en": "When we arrived, the party must have already ended, because there was nobody there.",
+        "es": "Cuando llegamos, la fiesta ya se habría acabado, porque no había nadie. (haber; acabar: lo supones)"
+      },
+      "why": {
+        "en": "A guess about something before another past goes in the conditional perfect: se habría acabado.",
+        "es": "Una suposición sobre algo anterior a otro pasado va en condicional compuesto: se habría acabado."
+      }
+    },
+    {
+      "id": "pt-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Sé que ___ médico, pero no sé dónde trabaja; ___ en el centro. (ser; trabajar)",
+      "answers": [
+        "es",
+        "trabajará"
+      ],
+      "tr": {
+        "en": "I know he is a doctor, but I don't know where he works; probably in the centre.",
+        "es": "Sé que es médico, pero no sé dónde trabaja; trabajará en el centro. (ser; trabajar)"
+      },
+      "why": {
+        "en": "A certain fact needs no guessing tense: es médico, I know it.",
+        "es": "Con un hecho seguro no hace falta suponer: es médico, lo sé."
+      }
+    },
+    {
+      "id": "pt-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Quién ___ a estas horas? ___ tu madre. (llamar; ser: lo supones)",
+      "answers": [
+        "llamará",
+        "Será"
+      ],
+      "tr": {
+        "en": "Who can be calling at this hour? It must be your mother.",
+        "es": "¿Quién llamará a estas horas? Será tu madre. (llamar; ser: lo supones)"
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: llamará, será.",
+        "es": "Una suposición sobre ahora va en futuro simple: llamará, será."
+      }
+    },
+    {
+      "id": "pt-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El coche no está; mis padres ___ ___ al mercado. (haber; ir: lo supones)",
+      "answers": [
+        "habrán",
+        "ido"
+      ],
+      "tr": {
+        "en": "The car isn't here; my parents must have gone to the market.",
+        "es": "El coche no está; mis padres habrán ido al mercado. (haber; ir: lo supones)"
+      },
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: habrán ido.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: habrán ido."
+      }
+    },
+    {
+      "id": "pt-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ayer Ana me miró mal; ___ que yo ___ culpable. (pensar: lo supones; ser)",
+      "answers": [
+        "pensaría",
+        "era"
+      ],
+      "tr": {
+        "en": "Yesterday Ana gave me a dirty look; she probably thought I was guilty.",
+        "es": "Ayer Ana me miró mal; pensaría que yo era culpable. (pensar: lo supones; ser)"
+      },
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: pensaría.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: pensaría."
+      }
+    },
+    {
+      "id": "pt-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "No veo a Marta; estaría en la cocina, supongo.",
+      "wrongIndex": 4,
+      "answer": "estará",
+      "accept": [
+        "está"
+      ],
+      "explain": {
+        "en": "A guess about now goes in the simple future: estará, supongo.",
+        "es": "Una suposición sobre ahora va en futuro simple: estará, supongo."
+      },
+      "tr": {
+        "en": "I don't see Marta; she must be in the kitchen, I suppose.",
+        "es": "No veo a Marta; estará en la cocina, supongo."
+      }
+    },
+    {
+      "id": "pt-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer a esa hora serán las tres.",
+      "wrongIndex": 4,
+      "answer": "serían",
+      "accept": [
+        "eran"
+      ],
+      "explain": {
+        "en": "A guess about a moment in the past goes in the conditional: serían las tres.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: serían las tres."
+      },
+      "tr": {
+        "en": "Yesterday at that time it must have been three o'clock.",
+        "es": "Ayer a esa hora serían las tres."
+      }
+    },
+    {
+      "id": "pt-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tiene los ojos rojos: habrá llorando.",
+      "wrongIndex": 5,
+      "answer": "llorado",
+      "explain": {
+        "en": "A guess about the recent past goes in the future perfect: habrá llorado.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: habrá llorado."
+      },
+      "tr": {
+        "en": "Her eyes are red: she must have been crying.",
+        "es": "Tiene los ojos rojos: habrá llorado."
+      }
+    },
+    {
+      "id": "pt-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los vecinos no abren; habrá salido.",
+      "wrongIndex": 4,
+      "answer": "habrán",
+      "accept": [
+        "han"
+      ],
+      "explain": {
+        "en": "A guess about the recent past goes in the future perfect: habrán salido.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: habrán salido."
+      },
+      "tr": {
+        "en": "The neighbours aren't answering the door; they must have gone out.",
+        "es": "Los vecinos no abren; habrán salido."
+      }
+    },
+    {
+      "id": "pt-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi abuelo tendrá diez años cuando empezó la guerra.",
+      "wrongIndex": 2,
+      "answer": "tendría",
+      "accept": [
+        "tenía"
+      ],
+      "explain": {
+        "en": "A guess about a moment in the past goes in the conditional: tendría diez años.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: tendría diez años."
+      },
+      "tr": {
+        "en": "My grandfather must have been ten when the war began.",
+        "es": "Mi abuelo tendría diez años cuando empezó la guerra."
+      }
+    },
+    {
+      "id": "pt-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Dónde habré puesto ellos las llaves?",
+      "wrongIndex": 1,
+      "answer": "habrán",
+      "accept": [
+        "han"
+      ],
+      "explain": {
+        "en": "A guess about the recent past goes in the future perfect: ellos habrán puesto.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: ellos habrán puesto."
+      },
+      "tr": {
+        "en": "Where can they have put the keys?",
+        "es": "¿Dónde habrán puesto ellos las llaves?"
+      }
+    },
+    {
+      "id": "pt-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Lo he visto yo: la tienda estará cerrada.",
+      "wrongIndex": 6,
+      "answer": "está",
+      "explain": {
+        "en": "A certain fact needs no guessing tense: lo he visto: está cerrada.",
+        "es": "Con un hecho seguro no hace falta suponer: lo he visto: está cerrada."
+      },
+      "tr": {
+        "en": "I have seen it myself: the shop is closed.",
+        "es": "Lo he visto yo: la tienda está cerrada."
+      }
+    },
+    {
+      "id": "pt-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Esta casa valerá un millón.",
+      "wrongIndex": 2,
+      "answer": "valdrá",
+      "accept": [
+        "vale"
+      ],
+      "explain": {
+        "en": "A guess about now goes in the simple future: valer → valdrá.",
+        "es": "Una suposición sobre ahora va en futuro simple: valer → valdrá."
+      },
+      "tr": {
+        "en": "This house must be worth a million.",
+        "es": "Esta casa valdrá un millón."
+      }
+    },
+    {
+      "id": "pt-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los ladrones entrarán anoche por la ventana.",
+      "wrongIndex": 2,
+      "answer": "entrarían",
+      "accept": [
+        "entraron"
+      ],
+      "explain": {
+        "en": "A guess about a moment in the past goes in the conditional: anoche → entrarían.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: anoche → entrarían."
+      },
+      "tr": {
+        "en": "The thieves probably got in through the window last night.",
+        "es": "Los ladrones entrarían anoche por la ventana."
+      }
+    },
+    {
+      "id": "pt-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando volví, ella ya se habrá acostado.",
+      "wrongIndex": 5,
+      "answer": "habría",
+      "accept": [
+        "había"
+      ],
+      "explain": {
+        "en": "A guess about something before another past goes in the conditional perfect: ya se habría acostado.",
+        "es": "Una suposición sobre algo anterior a otro pasado va en condicional compuesto: ya se habría acostado."
+      },
+      "tr": {
+        "en": "When I came back, she had probably already gone to bed.",
+        "es": "Cuando volví, ella ya se habría acostado."
+      }
+    },
+    {
+      "id": "pt-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "haber",
+        "querer"
+      ],
+      "es": "Tu perro ladra mucho; ___ salir.",
+      "word": "querer",
+      "answer": "querrá",
+      "accept": [
+        "quiere"
+      ],
+      "tr": {
+        "en": "Your dog is barking a lot; it probably wants to go out.",
+        "es": "Tu perro ladra mucho; querrá salir."
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: querrá.",
+        "es": "Una suposición sobre ahora va en futuro simple: querrá."
+      }
+    },
+    {
+      "id": "pt-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "haber",
+        "querer"
+      ],
+      "es": "No oigo nada; no ___ nadie en casa.",
+      "word": "haber",
+      "answer": "habrá",
+      "accept": [
+        "hay"
+      ],
+      "tr": {
+        "en": "I can't hear anything; there is probably nobody at home.",
+        "es": "No oigo nada; no habrá nadie en casa."
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: no habrá nadie.",
+        "es": "Una suposición sobre ahora va en futuro simple: no habrá nadie."
+      }
+    },
+    {
+      "id": "pt-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ser",
+        "haber",
+        "querer"
+      ],
+      "es": "El hombre que llamó ayer ___ tu profesor.",
+      "word": "ser",
+      "answer": "sería",
+      "accept": [
+        "era",
+        "fue"
+      ],
+      "tr": {
+        "en": "The man who called yesterday was probably your teacher.",
+        "es": "El hombre que llamó ayer sería tu profesor."
+      },
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: sería.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: sería."
+      }
+    },
+    {
+      "id": "pt-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comer",
+        "olvidar",
+        "romper"
+      ],
+      "es": "Carlos no vino a clase hoy; se le ___.",
+      "word": "olvidar",
+      "answer": "habrá olvidado",
+      "accept": [
+        "olvidó",
+        "ha olvidado"
+      ],
+      "tr": {
+        "en": "Carlos didn't come to class today; he must have forgotten.",
+        "es": "Carlos no vino a clase hoy; se le habrá olvidado."
+      },
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: se le habrá olvidado.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: se le habrá olvidado."
+      }
+    },
+    {
+      "id": "pt-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comer",
+        "olvidar",
+        "romper"
+      ],
+      "es": "El plato está vacío; el gato se lo ___.",
+      "word": "comer",
+      "answer": "habrá comido",
+      "accept": [
+        "comió",
+        "ha comido"
+      ],
+      "tr": {
+        "en": "The plate is empty; the cat must have eaten it.",
+        "es": "El plato está vacío; el gato se lo habrá comido."
+      },
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: se lo habrá comido.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: se lo habrá comido."
+      }
+    },
+    {
+      "id": "pt-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comer",
+        "olvidar",
+        "romper"
+      ],
+      "es": "La ventana ya está rota; la ___ los niños.",
+      "word": "romper",
+      "answer": "habrán roto",
+      "accept": [
+        "rompieron",
+        "han roto"
+      ],
+      "tr": {
+        "en": "The window is already broken; the children must have broken it.",
+        "es": "La ventana ya está rota; la habrán roto los niños."
+      },
+      "why": {
+        "en": "A guess about the recent past goes in the future perfect: la habrán roto.",
+        "es": "Una suposición sobre algo recién pasado va en futuro compuesto: la habrán roto."
+      }
+    },
+    {
+      "id": "pt-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "poder",
+        "hacer"
+      ],
+      "es": "Fuera ___ mucho frío, todos llevan abrigo.",
+      "word": "hacer",
+      "answer": "hará",
+      "accept": [
+        "hace"
+      ],
+      "tr": {
+        "en": "It must be very cold outside, everyone is wearing a coat.",
+        "es": "Fuera hará mucho frío, todos llevan abrigo."
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: hará frío.",
+        "es": "Una suposición sobre ahora va en futuro simple: hará frío."
+      }
+    },
+    {
+      "id": "pt-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "poder",
+        "hacer"
+      ],
+      "es": "Pregúntale a Ana, ella ___ la respuesta.",
+      "word": "saber",
+      "answer": "sabrá",
+      "accept": [
+        "sabe"
+      ],
+      "tr": {
+        "en": "Ask Ana, she probably knows the answer.",
+        "es": "Pregúntale a Ana, ella sabrá la respuesta."
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: sabrá.",
+        "es": "Una suposición sobre ahora va en futuro simple: sabrá."
+      }
+    },
+    {
+      "id": "pt-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "poder",
+        "hacer"
+      ],
+      "es": "Luis no vino ayer; no ___ salir del trabajo.",
+      "word": "poder",
+      "answer": "podría",
+      "accept": [
+        "podía",
+        "pudo"
+      ],
+      "tr": {
+        "en": "Luis didn't come yesterday; he probably couldn't get away from work.",
+        "es": "Luis no vino ayer; no podría salir del trabajo."
+      },
+      "why": {
+        "en": "A guess about a moment in the past goes in the conditional: podría.",
+        "es": "Una suposición sobre un momento del pasado va en condicional: podría."
+      }
+    },
+    {
+      "id": "pt-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "estar",
+        "costar",
+        "pesar"
+      ],
+      "es": "Esa maleta ___ treinta kilos.",
+      "word": "pesar",
+      "answer": "pesará",
+      "accept": [
+        "pesa"
+      ],
+      "tr": {
+        "en": "That suitcase must weigh thirty kilos.",
+        "es": "Esa maleta pesará treinta kilos."
+      },
+      "why": {
+        "en": "A guess about now goes in the simple future: pesará.",
+        "es": "Una suposición sobre ahora va en futuro simple: pesará."
+      }
+    },
+    {
+      "id": "pt-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Where can my glasses be now?",
+        "es": "¿Dónde estarán mis lentes ahora?"
+      },
+      "es": "¿Dónde estarán mis lentes ahora?",
+      "accept": [
+        "¿Dónde estarán ahora mis lentes?",
+        "¿Mis lentes dónde estarán ahora?"
+      ]
+    },
+    {
+      "id": "pt-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It must have been two when we went to bed.",
+        "es": "Serían las dos cuando nos acostamos."
+      },
+      "es": "Serían las dos cuando nos acostamos.",
+      "accept": [
+        "Cuando nos acostamos serían las dos"
+      ]
+    },
+    {
+      "id": "pt-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Someone must have locked the door.",
+        "es": "Alguien habrá cerrado la puerta con llave."
+      },
+      "es": "Alguien habrá cerrado la puerta con llave.",
+      "accept": [
+        "Alguien habrá cerrado con llave la puerta"
+      ]
+    },
+    {
+      "id": "pt-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Your sister is probably angry with me.",
+        "es": "Tu hermana estará enojada conmigo."
+      },
+      "es": "Tu hermana estará enojada conmigo.",
+      "accept": [
+        "Estará enojada conmigo tu hermana"
+      ]
+    },
+    {
+      "id": "pt-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They must have got lost on the way.",
+        "es": "Se habrán perdido por el camino."
+      },
+      "es": "Se habrán perdido por el camino.",
+      "accept": [
+        "Por el camino se habrán perdido"
+      ]
+    },
+    {
+      "id": "pt-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They must be about fifty.",
+        "es": "Tendrán unos cincuenta años."
+      },
+      "es": "Tendrán unos cincuenta años."
+    },
+    {
+      "id": "pt-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They probably haven't received our letter.",
+        "es": "No habrán recibido nuestra carta."
+      },
+      "es": "No habrán recibido nuestra carta."
+    },
+    {
+      "id": "pt-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Why was he laughing so much yesterday, I wonder?",
+        "es": "¿Por qué se reiría tanto ayer?"
+      },
+      "es": "¿Por qué se reiría tanto ayer?",
+      "accept": [
+        "¿Por qué ayer se reiría tanto?",
+        "¿Por qué se reiría ayer tanto?"
+      ]
+    },
+    {
+      "id": "pt-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The exam is probably not that difficult.",
+        "es": "El examen no será tan difícil."
+      },
+      "es": "El examen no será tan difícil.",
+      "accept": [
+        "No será tan difícil el examen"
+      ]
+    },
+    {
+      "id": "pt-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They had probably already closed when you arrived.",
+        "es": "Ya habrían cerrado cuando llegaste."
+      },
+      "es": "Ya habrían cerrado cuando llegaste.",
+      "accept": [
+        "Cuando llegaste ya habrían cerrado"
+      ]
     }
   ]
 }

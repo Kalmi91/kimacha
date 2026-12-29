@@ -782,7 +782,7 @@
       "sentence": "Tegnap láttam a sorozatot, és nagyon ___ nekem.",
       "options": [
         "tetszett",
-        "tetszik",
+        "tetszenek",
         "tetszettek"
       ],
       "correct": 0,
@@ -791,9 +791,9 @@
         "es": "Tegnap pone la frase en pasado, y a sorozat es una sola cosa: tetszett."
       },
       "wrong": {
-        "tetszik": {
-          "en": "tetszik is the present, \"I like it\". Tegnap points to yesterday.",
-          "es": "tetszik es el presente, «me gusta». Tegnap apunta a ayer."
+        "tetszenek": {
+          "en": "tetszenek is the present for several things. A sorozat is one series, and tegnap points to yesterday.",
+          "es": "tetszenek es el presente para varias cosas. A sorozat es una sola serie, y tegnap apunta a ayer."
         },
         "tetszettek": {
           "en": "tetszettek is the past for several things. A sorozat is one series.",
@@ -1260,7 +1260,7 @@
       "options": [
         "jólesik",
         "jólesnek",
-        "jólesett"
+        "jólesel"
       ],
       "correct": 0,
       "why": {
@@ -1272,9 +1272,9 @@
           "en": "jólesnek is the plural, for several things. Egy forró tea is one tea.",
           "es": "jólesnek es el plural, para varias cosas. Egy forró tea es un solo té."
         },
-        "jólesett": {
-          "en": "jólesett is the past, \"it felt good\". Most points to now.",
-          "es": "jólesett es el pasado, «sentó bien». Most apunta a ahora."
+        "jólesel": {
+          "en": "jólesel is the form for te (you). What feels good here is the tea.",
+          "es": "jólesel es la forma para te (tú). Lo que sienta bien aquí es el té."
         }
       },
       "examples": [

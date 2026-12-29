@@ -891,7 +891,7 @@
       "id": "modalverben-praesens-c11",
       "sentence": "Paul ist Sänger. Er ___ sehr gut singen.",
       "options": [
-        "muss",
+        "können",
         "kann",
         "darf"
       ],
@@ -901,9 +901,9 @@
         "es": "La oración dice que Paul es cantante, así que habla de capacidad: Er kann sehr gut singen."
       },
       "wrong": {
-        "muss": {
-          "en": "muss expresses necessity. Being a singer does not make singing well a necessity here, the sentence is about ability.",
-          "es": "muss expresa necesidad. Ser cantante no hace del cantar bien una necesidad aquí, la oración habla de capacidad."
+        "können": {
+          "en": "können is the form for wir and sie (they). With er the form is kann.",
+          "es": "können es la forma de wir y sie (ellos). Con er la forma es kann."
         },
         "darf": {
           "en": "darf expresses permission. The sentence does not talk about permission but about ability.",
@@ -929,7 +929,7 @@
     },
     {
       "id": "modalverben-praesens-c12",
-      "sentence": "Wir ___ nicht kommen. Wir sind krank.",
+      "sentence": "Es tut uns leid, wir ___ nicht kommen. Wir sind krank.",
       "options": [
         "müssen",
         "sollen",
@@ -955,8 +955,8 @@
         "Ich kann nicht kommen."
       ],
       "tr": {
-        "en": "We cannot come. We are sick.",
-        "es": "No podemos venir. Estamos enfermos."
+        "en": "We are sorry, we cannot come. We are sick.",
+        "es": "Lo sentimos, no podemos venir. Estamos enfermos."
       }
     },
     {

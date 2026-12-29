@@ -97,6 +97,18 @@ describe('decor of the 4 starter themes', () => {
     view.unmount();
   });
 
+  it('szocreal at night: a crescent moon and stars instead of the sun, the frame in the night gold', async () => {
+    scheme.mockReturnValue('dark');
+    const view = await mountSkin('szocreal');
+    const night = SKINS.szocreal.colors.dark;
+    expect(night).toBeDefined();
+    expect(view.queryByTestId('decor-szocreal-sun')).toBeNull();
+    expect(view.getByTestId('decor-szocreal-moon')).toBeTruthy();
+    expect(view.getAllByTestId('decor-szocreal-stars-ray')).toHaveLength(7);
+    expect(flat(view.getByTestId('decor-szocreal-inner').props.style).borderColor).toBe(night?.b);
+    view.unmount();
+  });
+
   it("szocreal: the Daily plan computes from today's minutes, the label goes above 100% too, the bar stops at 100%", async () => {
     await getDb().setWeeklyGoalMinutes(60);
     for (let i = 0; i < 9; i++) await getDb().addUsageMinute();
@@ -117,6 +129,21 @@ describe('decor of the 4 starter themes', () => {
     expect(view.getByTestId('decor-csillampony-sparkles')).toBeTruthy();
     expect(view.getByText('🐴')).toBeTruthy();
     view.unmount();
+  });
+
+  it('csillampony at night: the moon, more stars and the glow; none of them by day', async () => {
+    const day = await mountSkin('csillampony');
+    expect(day.queryByTestId('decor-csillampony-moon')).toBeNull();
+    expect(day.queryByTestId('decor-csillampony-glow')).toBeNull();
+    const dayStars = day.getAllByText('✦').length;
+    day.unmount();
+    scheme.mockReturnValue('dark');
+    const night = await mountSkin('csillampony');
+    expect(night.getByTestId('decor-csillampony-moon')).toBeTruthy();
+    expect(night.getAllByTestId('decor-csillampony-glow').length).toBeGreaterThan(0);
+    expect(night.getAllByText('✦').length).toBeGreaterThan(dayStars);
+    expect(night.getAllByTestId('decor-csillampony-band').map((b) => flat(b.props.style).borderColor)).toEqual(RAINBOW);
+    night.unmount();
   });
 
   it('ukiyoe: two rows of semicircle waves at the card bottom, red seal (語) top right', async () => {

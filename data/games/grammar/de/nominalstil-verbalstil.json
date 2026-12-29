@@ -864,7 +864,7 @@
       "id": "nominalstil-verbalstil-c12",
       "sentence": "Er hat Erfolg ___ seiner Hilfe.",
       "options": [
-        "trotz",
+        "weil",
         "ohne",
         "dank"
       ],
@@ -874,9 +874,9 @@
         "es": "Su ayuda es una razón positiva para el éxito. dank nombra una razón positiva: dank seiner Hilfe."
       },
       "wrong": {
-        "trotz": {
-          "en": "trotz would say that he is successful in spite of the help. That is not the intended meaning.",
-          "es": "trotz diría que tiene éxito a pesar de la ayuda. Ese no es el sentido que se quiere."
+        "weil": {
+          "en": "weil is a conjunction and needs a whole clause with a verb. Before a noun you need a preposition.",
+          "es": "weil es una conjunción y necesita una oración entera con verbo. Delante de un sustantivo necesitas una preposición."
         },
         "ohne": {
           "en": "ohne takes the accusative (ohne seine Hilfe). With seiner Hilfe it does not fit, and it would mean without.",

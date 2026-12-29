@@ -564,7 +564,7 @@
   "items": [
     {
       "id": "nevutok-c01",
-      "sentence": "A könyv az asztal ___ van.",
+      "sentence": "A könyv leesett: az asztal ___ van.",
       "options": [
         "fölött",
         "alatt",
@@ -590,8 +590,8 @@
         "A táska az ágy alatt van."
       ],
       "tr": {
-        "en": "The book is under the table.",
-        "es": "El libro está debajo de la mesa."
+        "en": "The book fell down: it is under the table.",
+        "es": "El libro se cayó: está debajo de la mesa."
       }
     },
     {
@@ -604,7 +604,7 @@
     },
     {
       "id": "nevutok-c02",
-      "sentence": "Munka ___ pihenek.",
+      "sentence": "Négyig dolgozom. Munka ___ pihenek.",
       "options": [
         "előtt",
         "után",
@@ -630,8 +630,8 @@
         "Iskola után játszom."
       ],
       "tr": {
-        "en": "I rest after work.",
-        "es": "Descanso después del trabajo."
+        "en": "I work until four. I rest after work.",
+        "es": "Trabajo hasta las cuatro. Descanso después del trabajo."
       }
     },
     {
@@ -644,7 +644,7 @@
     },
     {
       "id": "nevutok-c03",
-      "sentence": "A kutya a ház ___ van.",
+      "sentence": "Nem látom a kutyát, mert a ház ___ van.",
       "options": [
         "mögött",
         "előtt",
@@ -670,8 +670,8 @@
         "Az autó a bolt mögött van."
       ],
       "tr": {
-        "en": "The dog is behind the house.",
-        "es": "El perro está detrás de la casa."
+        "en": "I cannot see the dog because it is behind the house.",
+        "es": "No veo al perro porque está detrás de la casa."
       }
     },
     {
@@ -805,9 +805,9 @@
       "id": "nevutok-c06",
       "sentence": "Anna a bolt ___ sétál.",
       "options": [
-        "mellett",
+        "között",
         "felé",
-        "mögött"
+        "nélkül"
       ],
       "correct": 1,
       "why": {
@@ -815,13 +815,13 @@
         "es": "felé significa «hacia»: Anna camina en dirección a la tienda."
       },
       "wrong": {
-        "mellett": {
-          "en": "With mellett the sentence would mean Anna is walking next to (past) the shop.",
-          "es": "Con mellett la frase diría que Anna camina junto a la tienda."
+        "között": {
+          "en": "között is 'between' and needs two or more things; there is only one shop.",
+          "es": "között es «entre» y necesita dos o más cosas; solo hay una tienda."
         },
-        "mögött": {
-          "en": "With mögött the sentence would mean Anna is walking behind the shop.",
-          "es": "Con mögött la frase diría que Anna camina detrás de la tienda."
+        "nélkül": {
+          "en": "nélkül is 'without': it does not give a direction.",
+          "es": "nélkül es «sin»: no indica una dirección."
         }
       },
       "examples": [
@@ -1240,7 +1240,7 @@
       "id": "nevutok-c14",
       "sentence": "Az iskola ___ várok.",
       "options": [
-        "után",
+        "között",
         "előtt",
         "nélkül"
       ],
@@ -1250,9 +1250,9 @@
         "es": "előtt significa «delante de»: espero delante de la escuela."
       },
       "wrong": {
-        "után": {
-          "en": "With után the sentence would mean 'I wait after school'.",
-          "es": "Con után la frase diría «espero después de la escuela»."
+        "között": {
+          "en": "között is 'between' and needs two or more things; there is only one school.",
+          "es": "között es «entre» y necesita dos o más cosas; solo hay una escuela."
         },
         "nélkül": {
           "en": "With nélkül the sentence would mean 'I wait without school'.",

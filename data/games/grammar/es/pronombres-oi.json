@@ -615,6 +615,34 @@
         "en": "gift / I gift",
         "es": "regalo"
       }
+    },
+    {
+      "word": "botella",
+      "gloss": {
+        "en": "bottle",
+        "es": "recipiente para líquidos"
+      }
+    },
+    {
+      "word": "señora",
+      "gloss": {
+        "en": "madam, lady",
+        "es": "palabra amable para una mujer"
+      }
+    },
+    {
+      "word": "número",
+      "gloss": {
+        "en": "number",
+        "es": "uno, dos, tres..."
+      }
+    },
+    {
+      "word": "foto",
+      "gloss": {
+        "en": "photo",
+        "es": "imagen de una cámara"
+      }
     }
   ],
   "items": [
@@ -1397,7 +1425,7 @@
       "trial": true,
       "text": "Mi amigo tiene una hermana. A ella ___ compra un libro y ___ da un beso.",
       "answers": [
-        "Le",
+        "le",
         "le"
       ],
       "tr": {
@@ -1715,6 +1743,463 @@
         "es": "Ella le escribe un correo."
       },
       "es": "Ella le escribe un correo."
+    },
+    {
+      "id": "oi-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I write to my friend. (now: friends)",
+        "es": "Le escribo a mi amigo."
+      },
+      "answer": "Les escribo a mis amigos.",
+      "accept": [
+        "Yo les escribo a mis amigos."
+      ],
+      "wordIds": [
+        "146",
+        "40"
+      ],
+      "why": {
+        "en": "Several people take les: a mis amigos → les.",
+        "es": "Varias personas piden les: a mis amigos → les."
+      }
+    },
+    {
+      "id": "oi-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "I read a book to the child. (now: children)",
+        "es": "Le leo un libro al niño."
+      },
+      "answer": "Les leo un libro a los niños.",
+      "accept": [
+        "Yo les leo un libro a los niños.",
+        "Les leo libros a los niños."
+      ],
+      "wordIds": [
+        "145",
+        "45"
+      ],
+      "why": {
+        "en": "Several people take les: a los niños → les.",
+        "es": "Varias personas piden les: a los niños → les."
+      }
+    },
+    {
+      "id": "oi-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "I give water to the cats. (now: one cat)",
+        "es": "Les doy agua a los gatos."
+      },
+      "answer": "Le doy agua al gato.",
+      "accept": [
+        "Yo le doy agua al gato."
+      ],
+      "wordIds": [
+        "81",
+        "113"
+      ],
+      "why": {
+        "en": "One person takes le: al gato → le.",
+        "es": "Una sola persona pide le: al gato → le."
+      }
+    },
+    {
+      "id": "oi-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "I buy bread for my sisters. (now: one sister)",
+        "es": "Les compro pan a mis hermanas."
+      },
+      "answer": "Le compro pan a mi hermana.",
+      "accept": [
+        "Yo le compro pan a mi hermana."
+      ],
+      "wordIds": [
+        "144",
+        "4368"
+      ],
+      "why": {
+        "en": "One person takes le: a mi hermana → le.",
+        "es": "Una sola persona pide le: a mi hermana → le."
+      }
+    },
+    {
+      "id": "oi-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "I give you my phone.",
+        "es": "Te doy mi teléfono."
+      },
+      "answer": "No te doy mi teléfono.",
+      "accept": [
+        "Yo no te doy mi teléfono."
+      ],
+      "wordIds": [
+        "81"
+      ],
+      "why": {
+        "en": "The pronoun says who the action goes to: a ti → no te doy.",
+        "es": "El pronombre dice a quién va la acción: a ti → no te doy."
+      }
+    },
+    {
+      "id": "oi-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hija quiere un perro. Yo ___ compro un perro y ella ___ da un beso.",
+      "answers": [
+        "le",
+        "me"
+      ],
+      "tr": {
+        "en": "My daughter wants a dog. I buy her a dog and she gives me a kiss.",
+        "es": "Mi hija quiere un perro. Yo le compro un perro y ella me da un beso."
+      },
+      "why": {
+        "en": "The pronoun says who the action goes to: a ella → le, a mí → me.",
+        "es": "El pronombre dice a quién va la acción: a ella → le, a mí → me."
+      }
+    },
+    {
+      "id": "oi-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy es el cumpleaños de mis papás. Yo ___ doy flores y mi hermana ___ canta una canción.",
+      "answers": [
+        "les",
+        "les"
+      ],
+      "tr": {
+        "en": "Today is my parents' birthday. I give them flowers and my sister sings them a song.",
+        "es": "Hoy es el cumpleaños de mis papás. Yo les doy flores y mi hermana les canta una canción."
+      },
+      "why": {
+        "en": "Several people take les: a mis papás → les.",
+        "es": "Varias personas piden les: a mis papás → les."
+      }
+    },
+    {
+      "id": "oi-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mí mi abuela ___ cuenta historias. A ustedes su abuela también ___ cuenta historias.",
+      "answers": [
+        "me",
+        "les"
+      ],
+      "tr": {
+        "en": "My grandmother tells me stories. Your grandmother tells you stories too.",
+        "es": "A mí mi abuela me cuenta historias. A ustedes su abuela también les cuenta historias."
+      },
+      "why": {
+        "en": "The pronoun says who the action goes to: a mí → me, a ustedes → les.",
+        "es": "El pronombre dice a quién va la acción: a mí → me, a ustedes → les."
+      }
+    },
+    {
+      "id": "oi-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Señora, ¿___ traigo un té? Y a ti, Luis, ¿___ traigo un café?",
+      "answers": [
+        "le",
+        "te"
+      ],
+      "tr": {
+        "en": "Madam, shall I bring you a tea? And you, Luis, shall I bring you a coffee?",
+        "es": "Señora, ¿le traigo un té? Y a ti, Luis, ¿te traigo un café?"
+      },
+      "why": {
+        "en": "The pronoun says who the action goes to: a usted → le, a ti → te.",
+        "es": "El pronombre dice a quién va la acción: a usted → le, a ti → te."
+      }
+    },
+    {
+      "id": "oi-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A nosotros el profesor ___ da libros. A Juan ___ da un lápiz.",
+      "answers": [
+        "nos",
+        "le"
+      ],
+      "tr": {
+        "en": "The teacher gives us books. He gives Juan a pencil.",
+        "es": "A nosotros el profesor nos da libros. A Juan le da un lápiz."
+      },
+      "why": {
+        "en": "The pronoun says who the action goes to: a nosotros → nos, a Juan → le.",
+        "es": "El pronombre dice a quién va la acción: a nosotros → nos, a Juan → le."
+      }
+    },
+    {
+      "id": "oi-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mis hermanos le compro pan.",
+      "wrongIndex": 3,
+      "answer": "les",
+      "explain": {
+        "en": "Several people take les: a mis hermanos → les.",
+        "es": "Varias personas piden les: a mis hermanos → les."
+      },
+      "tr": {
+        "en": "I buy bread for my brothers.",
+        "es": "A mis hermanos les compro pan."
+      }
+    },
+    {
+      "id": "oi-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "A Luis lo mando un mensaje.",
+      "wrongIndex": 2,
+      "answer": "le",
+      "explain": {
+        "en": "One person takes le: a Luis → le.",
+        "es": "Una sola persona pide le: a Luis → le."
+      },
+      "tr": {
+        "en": "I send Luis a message.",
+        "es": "A Luis le mando un mensaje."
+      }
+    },
+    {
+      "id": "oi-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "A nosotros ellos les dan la llave.",
+      "wrongIndex": 3,
+      "answer": "nos",
+      "explain": {
+        "en": "The pronoun says who the action goes to: a nosotros → nos.",
+        "es": "El pronombre dice a quién va la acción: a nosotros → nos."
+      },
+      "tr": {
+        "en": "They give us the key.",
+        "es": "A nosotros ellos nos dan la llave."
+      }
+    },
+    {
+      "id": "oi-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mí ella te lee un libro.",
+      "wrongIndex": 3,
+      "answer": "me",
+      "explain": {
+        "en": "The pronoun says who the action goes to: a mí → me.",
+        "es": "El pronombre dice a quién va la acción: a mí → me."
+      },
+      "tr": {
+        "en": "She reads a book to me.",
+        "es": "A mí ella me lee un libro."
+      }
+    },
+    {
+      "id": "oi-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo le das un café a mi papá.",
+      "wrongIndex": 2,
+      "answer": "doy",
+      "explain": {
+        "en": "The verb goes with the person who does the action, not with the pronoun: yo doy.",
+        "es": "El verbo va con la persona que hace la acción, no con el pronombre: yo doy."
+      },
+      "tr": {
+        "en": "I give my dad a coffee.",
+        "es": "Yo le doy un café a mi papá."
+      }
+    },
+    {
+      "id": "oi-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "nos",
+        "te"
+      ],
+      "es": "A ti ___ compro un helado.",
+      "word": "te",
+      "answer": "te",
+      "tr": {
+        "en": "I buy you an ice cream.",
+        "es": "A ti te compro un helado."
+      },
+      "why": {
+        "en": "The pronoun says who the action goes to: a ti → te.",
+        "es": "El pronombre dice a quién va la acción: a ti → te."
+      }
+    },
+    {
+      "id": "oi-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "le",
+        "les",
+        "nos"
+      ],
+      "es": "A la profesora ___ damos las flores.",
+      "word": "le",
+      "answer": "le",
+      "tr": {
+        "en": "We give the flowers to the teacher.",
+        "es": "A la profesora le damos las flores."
+      },
+      "why": {
+        "en": "One person takes le: a la profesora → le.",
+        "es": "Una sola persona pide le: a la profesora → le."
+      }
+    },
+    {
+      "id": "oi-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "me",
+        "les",
+        "nos"
+      ],
+      "es": "A mis tíos ___ llevo una botella de vino.",
+      "word": "les",
+      "answer": "les",
+      "tr": {
+        "en": "I take a bottle of wine to my aunt and uncle.",
+        "es": "A mis tíos les llevo una botella de vino."
+      },
+      "why": {
+        "en": "Several people take les: a mis tíos → les.",
+        "es": "Varias personas piden les: a mis tíos → les."
+      }
+    },
+    {
+      "id": "oi-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "dar",
+        "vivir",
+        "correr"
+      ],
+      "es": "Mi papá nos ___ dinero a mi hermana y a mí.",
+      "word": "dar",
+      "answer": "da",
+      "tr": {
+        "en": "My dad gives my sister and me money.",
+        "es": "Mi papá nos da dinero a mi hermana y a mí."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action, not with the pronoun: mi papá da.",
+        "es": "El verbo va con la persona que hace la acción, no con el pronombre: mi papá da."
+      }
+    },
+    {
+      "id": "oi-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comprar",
+        "dormir",
+        "vivir"
+      ],
+      "es": "Tus papás te ___ zapatos nuevos.",
+      "word": "comprar",
+      "answer": "compran",
+      "tr": {
+        "en": "Your parents buy you new shoes.",
+        "es": "Tus papás te compran zapatos nuevos."
+      },
+      "why": {
+        "en": "The verb goes with the person who does the action, not with the pronoun: tus papás compran.",
+        "es": "El verbo va con la persona que hace la acción, no con el pronombre: tus papás compran."
+      }
+    },
+    {
+      "id": "oi-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandmother tells us stories.",
+        "es": "Mi abuela nos cuenta historias."
+      },
+      "es": "Mi abuela nos cuenta historias.",
+      "accept": [
+        "Nos cuenta historias mi abuela"
+      ]
+    },
+    {
+      "id": "oi-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Shall I give you my number?",
+        "es": "¿Te doy mi número?"
+      },
+      "es": "¿Te doy mi número?"
+    },
+    {
+      "id": "oi-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I buy bread for my children.",
+        "es": "Les compro pan a mis hijos."
+      },
+      "es": "Les compro pan a mis hijos.",
+      "accept": [
+        "A mis hijos les compro pan"
+      ]
+    },
+    {
+      "id": "oi-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I don't write to Juan.",
+        "es": "No le escribo a Juan."
+      },
+      "es": "No le escribo a Juan.",
+      "accept": [
+        "A Juan no le escribo"
+      ]
+    },
+    {
+      "id": "oi-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My friend sends me a photo.",
+        "es": "Mi amiga me manda una foto."
+      },
+      "es": "Mi amiga me manda una foto.",
+      "accept": [
+        "Me manda una foto mi amiga"
+      ]
     }
   ]
 }

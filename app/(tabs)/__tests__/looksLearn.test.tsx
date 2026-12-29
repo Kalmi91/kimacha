@@ -10,7 +10,7 @@ jest.mock('react-native-safe-area-context', () => ({
 let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 
-const MOTHER = { id: 'h20011', es: 'madre', en: 'mother', exampleEs: 'Es la madre.', exampleEn: 'This is the mother.', kind: 'word' as const, section: 'Test', order: 0 };
+const MOTHER = { id: 'h1', es: 'madre', en: 'mother', exampleEs: 'Es la madre.', exampleEn: 'This is the mother.', kind: 'word' as const, section: 'Test', order: 0 };
 const LONG = { id: 'zz-long', es: 'electroencefalografista', en: 'EEG technician', exampleEs: 'Es electroencefalografista.', exampleEn: 'She is an EEG technician.', kind: 'word' as const, section: 'Test', order: 1 };
 let mockItems: object[] = [MOTHER, LONG];
 jest.mock('@/data/pcic', () => ({
@@ -27,7 +27,7 @@ import * as RN from 'react-native';
 import { TextInput } from 'react-native';
 
 import BeginnerCard from '@/components/learn/BeginnerCard';
-import LookHeader, { rowScale } from '@/components/learn/LookHeader';
+import LookHeader, { lineScale } from '@/components/learn/LookHeader';
 import en from '@/lib/i18n/en';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
@@ -35,6 +35,7 @@ import type { SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { FLOW_GAME_ID } from '@/lib/learn/a1Flow';
 import { RESUME_GAME_ID } from '@/lib/resumeRoute';
+import { FeedbackHeaderProvider } from '@/lib/feedbackHeader';
 import { speak } from '@/lib/speech';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
@@ -88,22 +89,68 @@ describe('Learn tab in the three looks', () => {
     expect(view.getByTestId('learn-progress-fill')).toBeTruthy();
   });
 
-  it.each(LOOKS)('%s: the level and the four numbers share one row', async (skin) => {
+  it.each(LOOKS)('%s: the level and the four numbers are in one block', async (skin) => {
     const view = await open(skin);
     const row = view.getByTestId('learn-look-row');
-    expect(flat(row).flexDirection).toBe('row');
     for (const id of ['learn-level-chip', 'learn-count-due-value', 'learn-count-new-value', 'learn-count-done-value', 'learn-count-xp-value']) {
       expect(within(row).getByTestId(id)).toBeTruthy();
     }
   });
 
-  it('a long row shrinks to fit a narrow phone, a short one keeps its size, a large system font grows it a little', () => {
-    const short = [{ value: '23', label: 'due' }, { value: '5', label: 'new' }, { value: '12', label: 'done' }, { value: '30', small: '/50', label: 'XP' }];
-    const long = [{ value: '128', label: 'pendientes' }, { value: '15', label: 'nuevas' }, { value: '104', label: 'hechas' }, { value: '130 ✓', label: 'XP' }];
-    expect(rowScale(390, 1, 'A2', short)).toBe(1);
-    expect(rowScale(360, 1, 'B1+', long)).toBeLessThan(1);
-    expect(rowScale(320, 1, 'B1+', long)).toBeLessThan(rowScale(360, 1, 'B1+', long));
-    expect(rowScale(700, 2, 'A2', short)).toBe(1.15);
+  it('a long line shrinks to fit a narrow phone, a short one keeps its size, a large system font grows it a little', () => {
+    const short = [{ value: '23', small: '', label: 'due' }, { value: '5', small: '', label: 'new' }, { value: '12', small: '', label: 'done' }, { value: '30', small: '/50', label: 'XP' }];
+    const long = [{ value: '128', small: '', label: 'pendientes' }, { value: '15', small: '', label: 'nuevas' }, { value: '104', small: '', label: 'hechas' }, { value: '130 ✓', small: '', label: 'XP' }];
+    expect(lineScale(268, 1, short)).toBe(1);
+    expect(lineScale(268, 1, long)).toBeLessThan(1);
+    expect(lineScale(240, 1, long)).toBeLessThan(lineScale(268, 1, long));
+    expect(lineScale(600, 2, short)).toBe(1.15);
+  });
+
+  it.each(LOOKS)('%s: in the tabs the row goes into the header, around the title, and only the progress stays on the page', async (skin) => {
+    (await open(skin)).unmount();
+    const setOptions = jest.fn();
+    const navigation = { setOptions };
+    const title: React.ComponentProps<typeof FeedbackHeaderProvider>['title'] = (_props, row) => (row ? row(<RN.Text>Words</RN.Text>) : <RN.Text>plain</RN.Text>);
+    const onLevel = jest.fn();
+    const tab = (props: Partial<React.ComponentProps<typeof LookHeader>> = {}) => (
+      <ThemeProvider>
+        <FeedbackHeaderProvider navigation={navigation} title={title}>
+          <LookHeader level="A1" onLevel={() => onLevel()} showTired={false} tired={false} onTired={() => {}} counts={{ due: 3, fresh: 2, done: 9, xp: 20 }} showCounts pct={40} {...props} />
+        </FeedbackHeaderProvider>
+      </ThemeProvider>
+    );
+    const page = render(tab());
+    await flush();
+    expect(page.queryByTestId('learn-level-chip')).toBeNull();
+    expect(page.queryByTestId('learn-count-due')).toBeNull();
+    // the thin line runs from edge to edge, right under the header
+    expect(flat(page.getByTestId('learn-progress'))).toMatchObject({ height: 3, marginTop: -20, marginHorizontal: -20 });
+
+    const calls = setOptions.mock.calls.length;
+    page.rerender(tab());
+    await flush();
+    expect(setOptions).toHaveBeenCalledTimes(calls); // new callbacks alone do not touch the header
+
+    const last = () => setOptions.mock.calls[setOptions.mock.calls.length - 1][0].headerTitle({ children: 'Words' });
+    const header = render(<ThemeProvider>{last()}</ThemeProvider>);
+    await flush();
+    expect(header.getByText('Words')).toBeTruthy();
+    expect(header.getByTestId('learn-count-due-value')).toHaveTextContent('3');
+    expect(header.getByTestId('learn-count-xp-value')).toHaveTextContent('20/50');
+    expect(header.queryByLabelText(en.pcic.undo)).toBeNull();
+    fireEvent.press(header.getByTestId('learn-level-chip'));
+    expect(onLevel).toHaveBeenCalledTimes(1);
+
+    const onUndo = jest.fn();
+    page.rerender(tab({ onUndo }));
+    await flush();
+    header.rerender(<ThemeProvider>{last()}</ThemeProvider>);
+    fireEvent.press(header.getByLabelText(en.pcic.undo));
+    expect(onUndo).toHaveBeenCalledTimes(1);
+    header.unmount();
+
+    page.unmount();
+    expect(render(last()).getByText('plain')).toBeTruthy();
   });
 
   it('after the goal the XP shows a check mark in place of the goal', async () => {

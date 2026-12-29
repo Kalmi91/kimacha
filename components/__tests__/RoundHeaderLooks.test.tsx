@@ -17,6 +17,8 @@ it.each<[SkinId, string]>([
   ['vonal', 'chat_bubble'],
   ['edes', 'favorite'],
   ['radio', 'chat_bubble'],
+  ['verseny', 'chat_bubble'],
+  ['nepi', 'chat_bubble'],
 ])('%s: line icon %s in the drill header', async (skin, icon) => {
   await getDb().setSkin(skin);
   const view = render(

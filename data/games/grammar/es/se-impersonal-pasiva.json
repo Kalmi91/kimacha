@@ -13,6 +13,69 @@
         "en": "celular: cell phone (the usual word in Mexico)",
         "es": "celular: teléfono móvil (la palabra habitual en México)"
       }
+    },
+    {
+      "word": "aceptan",
+      "gloss": {
+        "en": "they accept",
+        "es": "dicen que sí a algo"
+      }
+    },
+    {
+      "word": "aceptar",
+      "gloss": {
+        "en": "to accept",
+        "es": "decir que sí a algo"
+      }
+    },
+    {
+      "word": "añade",
+      "gloss": {
+        "en": "adds",
+        "es": "pone una cosa más"
+      }
+    },
+    {
+      "word": "añadir",
+      "gloss": {
+        "en": "to add",
+        "es": "poner una cosa más"
+      }
+    },
+    {
+      "word": "cocinero",
+      "gloss": {
+        "en": "cook",
+        "es": "persona que cocina en un restaurante"
+      }
+    },
+    {
+      "word": "alquilar",
+      "gloss": {
+        "en": "to rent",
+        "es": "usar o dar una casa por dinero"
+      }
+    },
+    {
+      "word": "alquilan",
+      "gloss": {
+        "en": "they rent",
+        "es": "usan o dan una casa por dinero"
+      }
+    },
+    {
+      "word": "oye",
+      "gloss": {
+        "en": "hears",
+        "es": "él o ella, del verbo oír"
+      }
+    },
+    {
+      "word": "caja",
+      "gloss": {
+        "en": "till, checkout",
+        "es": "lugar donde se paga en una tienda"
+      }
     }
   ],
   "body": [
@@ -1074,6 +1137,933 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "sip-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "People speak Spanish in Chile.",
+        "es": "La gente habla español en Chile."
+      },
+      "answer": "En Chile se habla español.",
+      "accept": [
+        "Se habla español en Chile."
+      ],
+      "wordIds": [
+        "47"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; español is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; español es singular, así que el verbo va en singular."
+      }
+    },
+    {
+      "id": "sip-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "They sell flats on this street.",
+        "es": "Venden pisos en esta calle."
+      },
+      "answer": "En esta calle se venden pisos.",
+      "accept": [
+        "Se venden pisos en esta calle."
+      ],
+      "wordIds": [
+        "238",
+        "750",
+        "2",
+        "3376"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; pisos is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; pisos es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "People eat very well here.",
+        "es": "Aquí la gente come muy bien."
+      },
+      "answer": "Aquí se come muy bien.",
+      "accept": [
+        "Se come muy bien aquí.",
+        "Se come aquí muy bien."
+      ],
+      "wordIds": [
+        "9",
+        "25",
+        "3"
+      ],
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": se come bien.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": se come bien."
+      }
+    },
+    {
+      "id": "sip-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "We need two cooks.",
+        "es": "Necesitamos dos cocineros."
+      },
+      "answer": "Se necesitan dos cocineros.",
+      "wordIds": [
+        "143",
+        "106"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; dos cocineros is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; dos cocineros es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "They close the museum at six.",
+        "es": "Cierran el museo a las seis."
+      },
+      "answer": "Se cierra el museo a las seis.",
+      "accept": [
+        "El museo se cierra a las seis.",
+        "A las seis se cierra el museo."
+      ],
+      "wordIds": [
+        "235",
+        "191"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; el museo is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; el museo es singular, así que el verbo va en singular."
+      }
+    },
+    {
+      "id": "sip-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "We can't use the phone in class.",
+        "es": "No podemos usar el teléfono en clase."
+      },
+      "answer": "No se puede usar el teléfono en clase.",
+      "accept": [
+        "En clase no se puede usar el teléfono."
+      ],
+      "wordIds": [
+        "77",
+        "231"
+      ],
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": no se puede usar.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": no se puede usar."
+      }
+    },
+    {
+      "id": "sip-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "They make good shoes in León.",
+        "es": "Hacen buenos zapatos en León."
+      },
+      "answer": "En León se hacen buenos zapatos.",
+      "accept": [
+        "Se hacen buenos zapatos en León."
+      ],
+      "wordIds": [
+        "76",
+        "62",
+        "604"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; buenos zapatos is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; buenos zapatos es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "They bought the table in Mexico.",
+        "es": "Compraron la mesa en México."
+      },
+      "answer": "Se compró la mesa en México.",
+      "accept": [
+        "La mesa se compró en México.",
+        "En México se compró la mesa."
+      ],
+      "wordIds": [
+        "144"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; la mesa is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; la mesa es singular, así que el verbo va en singular."
+      }
+    },
+    {
+      "id": "sip-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "People live peacefully in this village.",
+        "es": "La gente vive tranquila en este pueblo."
+      },
+      "answer": "En este pueblo se vive tranquilo.",
+      "accept": [
+        "Se vive tranquilo en este pueblo.",
+        "En este pueblo se vive tranquilamente."
+      ],
+      "wordIds": [
+        "48",
+        "421",
+        "2"
+      ],
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": se vive tranquilo.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": se vive tranquilo."
+      }
+    },
+    {
+      "id": "sip-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "se"
+      },
+      "prompt": {
+        "en": "They make the tacos with corn.",
+        "es": "Preparan los tacos con maíz."
+      },
+      "answer": "Se preparan los tacos con maíz.",
+      "accept": [
+        "Los tacos se preparan con maíz."
+      ],
+      "wordIds": [
+        "333",
+        "939"
+      ],
+      "why": {
+        "en": "With se the verb agrees with the thing; los tacos is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; los tacos es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En este hotel se ___ inglés y se ___ tarjetas. (hablar; aceptar)",
+      "answers": [
+        "habla",
+        "aceptan"
+      ],
+      "tr": {
+        "en": "English is spoken and cards are accepted in this hotel.",
+        "es": "En este hotel se habla inglés y se aceptan tarjetas. (hablar; aceptar)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: inglés → habla, tarjetas → aceptan.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: inglés → habla, tarjetas → aceptan."
+      }
+    },
+    {
+      "id": "sip-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Para la salsa se ___ los tomates y se ___ sal. (cortar; añadir)",
+      "answers": [
+        "cortan",
+        "añade"
+      ],
+      "tr": {
+        "en": "For the sauce you cut the tomatoes and add salt.",
+        "es": "Para la salsa se cortan los tomates y se añade sal. (cortar; añadir)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: los tomates → cortan, sal → añade.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: los tomates → cortan, sal → añade."
+      }
+    },
+    {
+      "id": "sip-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En España se ___ tarde y se ___ poco. (cenar; dormir)",
+      "answers": [
+        "cena",
+        "duerme"
+      ],
+      "tr": {
+        "en": "In Spain people have dinner late and sleep little.",
+        "es": "En España se cena tarde y se duerme poco. (cenar; dormir)"
+      },
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": se cena, se duerme.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": se cena, se duerme."
+      }
+    },
+    {
+      "id": "sip-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Aquí no se ___ fumar; se ___ en todo el edificio. (poder; prohibir)",
+      "answers": [
+        "puede",
+        "prohíbe"
+      ],
+      "tr": {
+        "en": "You can't smoke here; it is forbidden in the whole building.",
+        "es": "Aquí no se puede fumar; se prohíbe en todo el edificio. (poder; prohibir)"
+      },
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": no se puede fumar.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": no se puede fumar."
+      }
+    },
+    {
+      "id": "sip-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las entradas se ___ por internet, pero el programa se ___ en la puerta. (comprar; vender)",
+      "answers": [
+        "compran",
+        "vende"
+      ],
+      "tr": {
+        "en": "Tickets are bought online, but the programme is sold at the door.",
+        "es": "Las entradas se compran por internet, pero el programa se vende en la puerta. (comprar; vender)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: las entradas → compran, el programa → vende.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: las entradas → compran, el programa → vende."
+      }
+    },
+    {
+      "id": "sip-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En la fiesta se ___ mucho y se ___ cien cervezas. (bailar; beber, ayer)",
+      "answers": [
+        "bailó",
+        "bebieron"
+      ],
+      "tr": {
+        "en": "At the party people danced a lot and a hundred beers were drunk.",
+        "es": "En la fiesta se bailó mucho y se bebieron cien cervezas. (bailar; beber, ayer)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: bailó without a thing, cien cervezas → bebieron.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: bailó sin cosa, cien cervezas → bebieron."
+      }
+    },
+    {
+      "id": "sip-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "En este país se ___ la Navidad, pero no se ___ ese día. (celebrar; trabajar)",
+      "answers": [
+        "celebra",
+        "trabaja"
+      ],
+      "tr": {
+        "en": "In this country Christmas is celebrated, but people don't work that day.",
+        "es": "En este país se celebra la Navidad, pero no se trabaja ese día. (celebrar; trabajar)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: la Navidad → celebra, trabaja without a thing.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: la Navidad → celebra, trabaja sin cosa."
+      }
+    },
+    {
+      "id": "sip-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Se ___ a un hombre alto y se ___ mil euros. (buscar; ofrecer)",
+      "answers": [
+        "busca",
+        "ofrecen"
+      ],
+      "tr": {
+        "en": "A tall man is wanted and a thousand euros are offered.",
+        "es": "Se busca a un hombre alto y se ofrecen mil euros. (buscar; ofrecer)"
+      },
+      "why": {
+        "en": "With a + person the verb is always singular: se busca a un hombre.",
+        "es": "Con a + persona el verbo va siempre en singular: se busca a un hombre."
+      }
+    },
+    {
+      "id": "sip-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Cómo se ___ \"libro\" en inglés y cómo se ___ estas palabras? (decir; escribir)",
+      "answers": [
+        "dice",
+        "escriben"
+      ],
+      "tr": {
+        "en": "How do you say \"libro\" in English and how are these words written?",
+        "es": "¿Cómo se dice \"libro\" en inglés y cómo se escriben estas palabras? (decir; escribir)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: se dice, estas palabras → escriben.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: se dice, estas palabras → escriben."
+      }
+    },
+    {
+      "id": "sip-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Con este frío no se ___ a la calle y se ___ las ventanas. (salir; cerrar)",
+      "answers": [
+        "sale",
+        "cierran"
+      ],
+      "tr": {
+        "en": "In this cold people don't go out and the windows are kept shut.",
+        "es": "Con este frío no se sale a la calle y se cierran las ventanas. (salir; cerrar)"
+      },
+      "why": {
+        "en": "The verb agrees with what follows; with no thing it is singular: sale without a thing, las ventanas → cierran.",
+        "es": "El verbo concuerda con lo que sigue; sin una cosa va en singular: sale sin cosa, las ventanas → cierran."
+      }
+    },
+    {
+      "id": "sip-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "En el mercado se vende flores.",
+      "wrongIndex": 4,
+      "answer": "venden",
+      "explain": {
+        "en": "With se the verb agrees with the thing; flores is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; flores es plural, así que el verbo va en plural."
+      },
+      "tr": {
+        "en": "Flowers are sold at the market.",
+        "es": "En el mercado se venden flores."
+      }
+    },
+    {
+      "id": "sip-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Se necesitan un cocinero.",
+      "wrongIndex": 1,
+      "answer": "necesita",
+      "explain": {
+        "en": "With se the verb agrees with the thing; un cocinero is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; un cocinero es singular, así que el verbo va en singular."
+      },
+      "tr": {
+        "en": "A cook is needed.",
+        "es": "Se necesita un cocinero."
+      }
+    },
+    {
+      "id": "sip-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Aquí se viven muy bien.",
+      "wrongIndex": 2,
+      "answer": "vive",
+      "explain": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": aquí se vive bien.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": aquí se vive bien."
+      },
+      "tr": {
+        "en": "Life is very good here.",
+        "es": "Aquí se vive muy bien."
+      }
+    },
+    {
+      "id": "sip-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "En esta tienda se arregla bicicletas.",
+      "wrongIndex": 4,
+      "answer": "arreglan",
+      "explain": {
+        "en": "With se the verb agrees with the thing; bicicletas is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; bicicletas es plural, así que el verbo va en plural."
+      },
+      "tr": {
+        "en": "Bicycles are repaired in this shop.",
+        "es": "En esta tienda se arreglan bicicletas."
+      }
+    },
+    {
+      "id": "sip-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "En el hospital se atienden a los enfermos.",
+      "wrongIndex": 4,
+      "answer": "atiende",
+      "explain": {
+        "en": "With a + person the verb is always singular: se atiende a los enfermos.",
+        "es": "Con a + persona el verbo va siempre en singular: se atiende a los enfermos."
+      },
+      "tr": {
+        "en": "The sick are looked after in the hospital.",
+        "es": "En el hospital se atiende a los enfermos."
+      }
+    },
+    {
+      "id": "sip-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "El pan se hacen con harina.",
+      "wrongIndex": 3,
+      "answer": "hace",
+      "explain": {
+        "en": "With se the verb agrees with the thing; el pan is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; el pan es singular, así que el verbo va en singular."
+      },
+      "tr": {
+        "en": "Bread is made with flour.",
+        "es": "El pan se hace con harina."
+      }
+    },
+    {
+      "id": "sip-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Las luces se apaga a las once.",
+      "wrongIndex": 3,
+      "answer": "apagan",
+      "explain": {
+        "en": "With se the verb agrees with the thing; las luces is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; las luces es plural, así que el verbo va en plural."
+      },
+      "tr": {
+        "en": "The lights are switched off at eleven.",
+        "es": "Las luces se apagan a las once."
+      }
+    },
+    {
+      "id": "sip-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "No te puede entrar sin zapatos.",
+      "wrongIndex": 1,
+      "answer": "se",
+      "explain": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": no se puede entrar.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": no se puede entrar."
+      },
+      "tr": {
+        "en": "You can't go in without shoes.",
+        "es": "No se puede entrar sin zapatos."
+      }
+    },
+    {
+      "id": "sip-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ayer se perdió dos maletas en el aeropuerto.",
+      "wrongIndex": 2,
+      "answer": "perdieron",
+      "explain": {
+        "en": "With se the verb agrees with the thing; dos maletas is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; dos maletas es plural, así que el verbo va en plural."
+      },
+      "tr": {
+        "en": "Two suitcases were lost at the airport yesterday.",
+        "es": "Ayer se perdieron dos maletas en el aeropuerto."
+      }
+    },
+    {
+      "id": "sip-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "En agosto se trabajan poco.",
+      "wrongIndex": 3,
+      "answer": "trabaja",
+      "explain": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": se trabaja poco.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": se trabaja poco."
+      },
+      "tr": {
+        "en": "People work little in August.",
+        "es": "En agosto se trabaja poco."
+      }
+    },
+    {
+      "id": "sip-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alquilar",
+        "lavar",
+        "servir"
+      ],
+      "es": "En la costa se ___ casas en verano.",
+      "word": "alquilar",
+      "answer": "alquilan",
+      "tr": {
+        "en": "Houses are rented on the coast in summer.",
+        "es": "En la costa se alquilan casas en verano."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; casas is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; casas es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alquilar",
+        "lavar",
+        "servir"
+      ],
+      "es": "Esta camisa se ___ con agua fría.",
+      "word": "lavar",
+      "answer": "lava",
+      "tr": {
+        "en": "This shirt is washed in cold water.",
+        "es": "Esta camisa se lava con agua fría."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; esta camisa is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; esta camisa es singular, así que el verbo va en singular."
+      }
+    },
+    {
+      "id": "sip-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "alquilar",
+        "lavar",
+        "servir"
+      ],
+      "es": "El desayuno se ___ de siete a diez.",
+      "word": "servir",
+      "answer": "sirve",
+      "tr": {
+        "en": "Breakfast is served from seven to ten.",
+        "es": "El desayuno se sirve de siete a diez."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; el desayuno is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; el desayuno es singular, así que el verbo va en singular."
+      }
+    },
+    {
+      "id": "sip-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "oír",
+        "ver"
+      ],
+      "es": "Se ___ que va a nevar mañana.",
+      "word": "decir",
+      "answer": "dice",
+      "tr": {
+        "en": "They say it is going to snow tomorrow.",
+        "es": "Se dice que va a nevar mañana."
+      },
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": se dice que.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": se dice que."
+      }
+    },
+    {
+      "id": "sip-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "oír",
+        "ver"
+      ],
+      "es": "Desde mi ventana se ___ las montañas.",
+      "word": "ver",
+      "answer": "ven",
+      "tr": {
+        "en": "You can see the mountains from my window.",
+        "es": "Desde mi ventana se ven las montañas."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; las montañas is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; las montañas es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "decir",
+        "oír",
+        "ver"
+      ],
+      "es": "En el campo se ___ a los pájaros.",
+      "word": "oír",
+      "answer": "oye",
+      "accept": [
+        "ve"
+      ],
+      "tr": {
+        "en": "You can hear the birds in the countryside.",
+        "es": "En el campo se oye a los pájaros."
+      },
+      "why": {
+        "en": "With a + person the verb is always singular: se oye a los pájaros.",
+        "es": "Con a + persona el verbo va siempre en singular: se oye a los pájaros."
+      }
+    },
+    {
+      "id": "sip-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "viajar",
+        "pagar",
+        "usar"
+      ],
+      "es": "Hoy se ___ más que antes.",
+      "word": "viajar",
+      "answer": "viaja",
+      "accept": [
+        "paga"
+      ],
+      "tr": {
+        "en": "People travel more today than before.",
+        "es": "Hoy se viaja más que antes."
+      },
+      "why": {
+        "en": "With no thing to agree with, se + singular means \"people in general\": se viaja más.",
+        "es": "Sin cosa con la que concordar, se + singular quiere decir \"la gente\": se viaja más."
+      }
+    },
+    {
+      "id": "sip-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "viajar",
+        "pagar",
+        "usar"
+      ],
+      "es": "Los libros se ___ en la caja.",
+      "word": "pagar",
+      "answer": "pagan",
+      "tr": {
+        "en": "Books are paid for at the till.",
+        "es": "Los libros se pagan en la caja."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; los libros is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; los libros es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "viajar",
+        "pagar",
+        "usar"
+      ],
+      "es": "Esta palabra ya no se ___.",
+      "word": "usar",
+      "answer": "usa",
+      "tr": {
+        "en": "This word is no longer used.",
+        "es": "Esta palabra ya no se usa."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; esta palabra is singular, so the verb is singular.",
+        "es": "Con se, el verbo concuerda con la cosa; esta palabra es singular, así que el verbo va en singular."
+      }
+    },
+    {
+      "id": "sip-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cerrar",
+        "abrir",
+        "romper"
+      ],
+      "es": "Las puertas se ___ solas.",
+      "word": "abrir",
+      "answer": "abren",
+      "accept": [
+        "cierran"
+      ],
+      "tr": {
+        "en": "The doors open by themselves.",
+        "es": "Las puertas se abren solas."
+      },
+      "why": {
+        "en": "With se the verb agrees with the thing; las puertas is plural, so the verb is plural.",
+        "es": "Con se, el verbo concuerda con la cosa; las puertas es plural, así que el verbo va en plural."
+      }
+    },
+    {
+      "id": "sip-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "A black cat is wanted.",
+        "es": "Se busca un gato negro."
+      },
+      "es": "Se busca un gato negro."
+    },
+    {
+      "id": "sip-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We don't talk about politics at home.",
+        "es": "En casa no se habla de política."
+      },
+      "es": "En casa no se habla de política.",
+      "accept": [
+        "No se habla de política en casa",
+        "No se habla en casa de política"
+      ]
+    },
+    {
+      "id": "sip-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How do you get to the station?",
+        "es": "¿Cómo se llega a la estación?"
+      },
+      "es": "¿Cómo se llega a la estación?"
+    },
+    {
+      "id": "sip-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The best ice creams are sold here.",
+        "es": "Se venden los mejores helados aquí."
+      },
+      "es": "Se venden los mejores helados aquí.",
+      "accept": [
+        "Aquí se venden los mejores helados",
+        "Los mejores helados se venden aquí"
+      ]
+    },
+    {
+      "id": "sip-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You must not take photos in the church.",
+        "es": "No se deben tomar fotos en la iglesia."
+      },
+      "es": "No se deben tomar fotos en la iglesia.",
+      "accept": [
+        "En la iglesia no se deben tomar fotos"
+      ]
+    },
+    {
+      "id": "sip-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "This soup is eaten cold.",
+        "es": "Esta sopa se come fría."
+      },
+      "es": "Esta sopa se come fría.",
+      "accept": [
+        "Se come fría esta sopa"
+      ]
+    },
+    {
+      "id": "sip-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Many poor families were helped.",
+        "es": "Se ayudó a muchas familias pobres."
+      },
+      "es": "Se ayudó a muchas familias pobres."
+    },
+    {
+      "id": "sip-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "In summer people go out a lot at night.",
+        "es": "En verano se sale mucho de noche."
+      },
+      "es": "En verano se sale mucho de noche.",
+      "accept": [
+        "Se sale mucho de noche en verano"
+      ]
+    },
+    {
+      "id": "sip-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Dinner is made in twenty minutes.",
+        "es": "La cena se prepara en veinte minutos."
+      },
+      "es": "La cena se prepara en veinte minutos.",
+      "accept": [
+        "Se prepara la cena en veinte minutos",
+        "En veinte minutos se prepara la cena"
+      ]
+    },
+    {
+      "id": "sip-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Three matches were played on the beach.",
+        "es": "En la playa se jugaron tres partidos."
+      },
+      "es": "En la playa se jugaron tres partidos.",
+      "accept": [
+        "Se jugaron tres partidos en la playa"
+      ]
     }
   ]
 }

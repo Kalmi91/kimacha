@@ -1,6 +1,7 @@
 import en from '../en';
 import common from './common';
 import learn from './learn';
+import sentenceModes from './sentenceModes';
 import listening from './listening';
 import speechReview from './speechReview';
 import grammar from './grammar';
@@ -21,6 +22,7 @@ type Strings = typeof en;
 const hu: Strings = {
   ...common,
   ...learn,
+  ...sentenceModes,
   ...listening,
   ...speechReview,
   ...grammar,

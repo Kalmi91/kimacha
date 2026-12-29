@@ -11,6 +11,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { apkBytes, checkForUpdate, installApk, restartToUpdate, resumeInstall, useSelfUpdate, type UpdateState } from '@/lib/selfUpdate';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { useWideDialog } from '@/lib/useWideLayout';
 
 const megabytes = (bytes: number) => Math.round(bytes / 1e6);
@@ -49,6 +50,7 @@ export default function SelfUpdateSheet({ waiting }: { waiting: boolean }) {
   const colors = Colors[theme];
   const g = useGrammarColors();
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const [later, setLater] = useState<UpdateState['step'] | null>(null);
 
   useEffect(() => {
@@ -70,7 +72,7 @@ export default function SelfUpdateSheet({ waiting }: { waiting: boolean }) {
   return (
     <Modal transparent animationType="slide" onRequestClose={close}>
       <View style={[styles.overlay, dialog.overlay]}>
-        <View testID="self-update" style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]}>
+        <View testID="self-update" style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), modalInsets.sheet(spacing.xl), dialog.box]}>
           <Text variant="title" style={[styles.title, { color: colors.text }]}>{content.title}</Text>
           {content.trouble ? (
             <TroubleCat testID="self-update-trouble" detail={content.text} small />

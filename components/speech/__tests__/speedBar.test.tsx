@@ -154,7 +154,7 @@ it('screen reader steps and the arrow keys move it, and it says its value', asyn
   view.unmount();
 });
 
-it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: a bar instead of the buttons, 44 high, XP in the title row', async (skin) => {
+it.each(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('%s: a bar instead of the buttons, 44 high, XP in the title row', async (skin) => {
   const view = await open(skin);
   expect(view.queryByTestId('speech-listen-rate-1')).toBeNull();
   expect(StyleSheet.flatten(bar(view).props.style).minHeight).toBeGreaterThanOrEqual(44);
@@ -172,7 +172,7 @@ it('an old look keeps the nine buttons and the XP chip on its own line', async (
 
 const style = (view: View, id: string) => StyleSheet.flatten(view.getByTestId(id).props.style);
 
-it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: the empty time bar of the story is the pale track, the played part the progress colour', async (skin) => {
+it.each(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('%s: the empty time bar of the story is the pale track, the played part the progress colour', async (skin) => {
   const view = await open(skin);
   const colors = SKINS[skin].colors[SKINS[skin].modes[0]]!;
   expect(style(view, 'speech-listen-time-track').backgroundColor).toBe(colors.extra!.progressTrack);

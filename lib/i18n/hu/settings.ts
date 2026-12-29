@@ -145,6 +145,8 @@ const hu: typeof en = {
       vonal: 'Egyetlen vonal',
       edes: 'Édes',
       radio: 'Konyhai rádió',
+      verseny: 'Versenynap',
+      nepi: 'Népi éjszaka',
       botanikus: 'Botanikus',
       zen: 'Zen',
       diszlexia: 'Diszlexia-betűtípus',

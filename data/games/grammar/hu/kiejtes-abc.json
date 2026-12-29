@@ -175,7 +175,7 @@
           "examples": [
             { "es": "A folyó hosszú.", "tr": { "en": "The river is long.", "es": "El río es largo." } },
             { "es": "Jó napot!", "tr": { "en": "Good day!", "es": "¡Buenos días!" } },
-            { "es": "Január hideg.", "tr": { "en": "January is cold.", "es": "Enero es frío." } }
+            { "es": "A január hideg.", "tr": { "en": "January is cold.", "es": "Enero es frío." } }
           ]
         },
         {
@@ -326,8 +326,8 @@
     }
   ],
   "speak": {
-    "en": "Hungarian is written the way it is said. Vowels come in short and long pairs, for example «a» and «á», or «ö» and «ő». The accent only shows length, not stress. The stress is always on the first syllable: «Budapest», «Mexikó», «köszönöm». The letters «sz» and «s» are swapped compared with what you expect: «szia» starts with an s sound, and «sapka» starts with an sh sound. The pair «cs» sounds like ch, as in «csirke». A double consonant is held longer: «ott», «kedd», «mellett».",
-    "es": "El húngaro se escribe como se dice. Las vocales vienen en pares de corta y larga, por ejemplo «a» y «á», o «ö» y «ő». El acento solo marca la longitud, no la sílaba tónica. La sílaba tónica es siempre la primera: «Budapest», «Mexikó», «köszönöm». Las letras «sz» y «s» se leen al revés de lo que parece: «szia» empieza con sonido de s, y «sapka» empieza con sonido de sh. El par «cs» suena como ch, igual que en «csirke». Una consonante doble se sostiene más tiempo: «ott», «kedd», «mellett»."
+    "en": "Hungarian is written the way it is said. Vowels come in short and long pairs. The accent only shows length, not stress. Listen to the short one, then the long one: «a» «á» «ö» «ő» The stress is always on the first syllable: «Budapest» «Mexikó» «köszönöm» An s with a z sounds like the s in sun: «szia» A single s sounds like the sh in shoe: «sapka» A c with an s sounds like the ch in church: «csirke» A double consonant is held longer: «ott» «kedd» «mellett»",
+    "es": "El húngaro se escribe como se dice. Las vocales vienen en pares de corta y larga. El acento solo marca la longitud, no la sílaba tónica. Escucha primero la corta y luego la larga: «a» «á» «ö» «ő» La sílaba tónica es siempre la primera: «Budapest» «Mexikó» «köszönöm» Una ese con una zeta suena como la ese de sol: «szia» Una ese sola suena como cuando pides silencio, shhh: «sapka» Una ce con una ese suena como la che de chico: «csirke» Una consonante doble se sostiene más tiempo: «ott» «kedd» «mellett»"
   },
   "glossary": [
     { "word": "dzsem", "gloss": { "en": "jam", "es": "mermelada" } },
@@ -496,7 +496,7 @@
     },
     {
       "id": "kiejtes-abc-c05",
-      "sentence": "Kérek ___.",
+      "sentence": "Kérek ___ a levesbe.",
       "options": ["sót", "szót", "zsót"],
       "correct": 0,
       "why": {
@@ -514,7 +514,7 @@
         }
       },
       "examples": ["A só fehér.", "A sör hideg."],
-      "tr": { "en": "I'd like some salt.", "es": "Quisiera sal." }
+      "tr": { "en": "I'd like some salt in the soup.", "es": "Quisiera sal en la sopa." }
     },
     {
       "id": "kiejtes-abc-f05",

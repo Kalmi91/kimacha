@@ -10,10 +10,13 @@ import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardShell from '@/components/learn/CardShell';
 import CardNote from '@/components/learn/CardNote';
+import { rowText } from '@/components/learn/wordCardParts';
 import DockedAction from '@/components/learn/DockedAction';
 import NightWordCard from '@/components/learn/NightWordCard';
 import LineWordCard from '@/components/learn/LineWordCard';
 import SweetWordCard from '@/components/learn/SweetWordCard';
+import FolkWordCard from '@/components/learn/FolkWordCard';
+import RaceWordCard from '@/components/learn/RaceWordCard';
 import RadioWordCard from '@/components/learn/RadioWordCard';
 import { useSkin } from '@/lib/useSkin';
 import { useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
@@ -79,6 +82,10 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
           <SweetWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : look === 'radio' ? (
           <RadioWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
+        ) : look === 'race' ? (
+          <RaceWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
+        ) : look === 'folk' ? (
+          <FolkWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : g.soft ? (
           <NightWordCard sides={sides} itemId={itemId} target={target} colors={colors} g={g} />
         ) : (
@@ -92,7 +99,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
             </View>
           </View>
           <WordMeaning text={sides.translation} style={[styles.source, { color: colors.text }]} />
-          <WebSoundHint langs={[target]} color={colors.warning} />
+          <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
             <View style={styles.exampleBlock}>
@@ -121,7 +128,7 @@ export default function BeginnerCard({ sides, itemId, target, colors, onLearned,
 const styles = StyleSheet.create({
   bleed: { width: 'auto', marginHorizontal: -20 },
   source: { fontSize: 20, textAlign: 'center', marginTop: 8 },
-  word: { fontSize: 36, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  word: { ...rowText.centered, fontSize: 36, fontWeight: '700', textAlign: 'center' },
   exampleBlock: { marginTop: 12, alignItems: 'center' },
-  example: { fontSize: 18, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  example: { ...rowText.centered, fontSize: 18, lineHeight: 26, textAlign: 'center' },
 });

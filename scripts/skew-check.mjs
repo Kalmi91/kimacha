@@ -206,16 +206,22 @@ async function runWorker(pairs, ctx) {
 async function enterCourse(page, pair, ctx) {
   const [src, tgt] = pair.split('-');
   await page.open(`${ctx.url}/`);
-  // a first visit opens the how-to video before the onboarding (components/cloud/HowtoIntro.tsx, since #177); older
-  // bundles go straight to the onboarding, so wait for either, after the pack prefetch of the gate
+  // a deployed bundle may open the how-to video before the onboarding (#177 and on, until the three questions); others
+  // go straight to the onboarding, so wait for either, after the pack prefetch of the gate
   await page.poll(`!!document.querySelector('[data-testid="howto-skip"], [data-testid="onboarding-lang-${src}"]')`, 60000);
   const skip = await page.find({ testId: 'howto-skip' }, 0);
   if (skip) {
     await page.click(skip);
     await page.settle();
   }
-  const steps = [`onboarding-lang-${src}`, `onboarding-target-${tgt}`, 'onboarding-start', 'onboarding-intro-start', 'onboarding-theme-next', 'level-row-A1'];
-  for (const [i, testId] of steps.entries()) {
+  // the deployed bundle may be older than the three questions: it has a welcome and an intro step instead of "how much do you know"
+  const steps = [`onboarding-lang-${src}`, `onboarding-target-${tgt}`, 'onboarding-know-level', 'onboarding-theme-next', 'level-row-A1'];
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i] === 'onboarding-know-level') {
+      await page.poll(`!!document.querySelector('[data-testid="onboarding-know-level"], [data-testid="onboarding-start"]')`, 15000);
+      if (await page.find({ testId: 'onboarding-start' }, 0)) steps.splice(i, 1, 'onboarding-start', 'onboarding-intro-start');
+    }
+    const testId = steps[i];
     // the first step waits for the pack prefetch of the gate (components/cloud/CloudGate.tsx)
     const pos = await page.find({ testId }, i === 0 ? 60000 : 15000);
     if (!pos) {
@@ -260,9 +266,21 @@ async function showLevel(page, level) {
   await page.settle();
 }
 
+// The list can still move for a moment (seen about a minute after a load): the tap waits until the row stands at the same place twice.
+async function findStill(page, spec) {
+  let pos = await page.find(spec, 10000);
+  for (let i = 0; pos && i < 20; i++) {
+    await sleep(100);
+    const again = await page.find(spec, 1000);
+    if (again && again.x === pos.x && again.y === pos.y) return again;
+    pos = again ?? pos;
+  }
+  return pos;
+}
+
 async function runPair(page, pair, ctx) {
   const t0 = Date.now();
-  const res = { pair, lessons: 0, fails: [], note: null };
+  const res = { pair, lessons: 0, secondTaps: [], fails: [], note: null };
   const fail = (where, errs) => res.fails.push({ where, errs: [...new Set(errs)] });
   try {
     let mark = page.errors.length;
@@ -289,11 +307,23 @@ async function runPair(page, pair, ctx) {
         await showLevel(page, level);
         shown = level;
       }
-      const pos = await page.find({ testId: `grammar-topic-${id}` }, 10000);
+      const row = { testId: `grammar-topic-${id}` };
+      const pos = await findStill(page, row);
       if (!pos) throw new CheckError(`lesson row not found: ${level}/${id}`);
       mark = page.errors.length;
       await page.click(pos);
-      const opened = await page.poll(`location.pathname.startsWith('/grammar/')`, 10000);
+      const isOpen = `location.pathname.startsWith('/grammar/')`;
+      let opened = await page.poll(isOpen, 10000);
+      // A tap that hit the gap beside a moving row leaves the list as it was, without an error. One more tap, as a person would do;
+      // a lesson that stays shut then, or an error on the page, counts as broken.
+      if (!opened && page.errors.length === mark) {
+        const again = await findStill(page, row);
+        if (again) {
+          res.secondTaps.push(`${level}/${id}`);
+          await page.click(again);
+        }
+        opened = await page.poll(isOpen, 10000);
+      }
       await page.settle();
       res.lessons++;
       const errs = page.errors.slice(mark);
@@ -342,6 +372,7 @@ async function main() {
   for (const r of results.sort((a, b) => pairs.indexOf(a.pair) - pairs.indexOf(b.pair))) {
     const status = r.fails.length ? 'BROKEN' : r.checkError ? 'NOT CHECKED' : 'ok';
     console.log(`${r.pair}: ${status}, ${r.lessons} lessons, ${r.seconds} s${r.note ? `, ${r.note}` : ''}${r.checkError ? `, ${r.checkError}` : ''}`);
+    if (r.secondTaps?.length) console.log(`  opened or tried with a second tap: ${r.secondTaps.join(', ')}`);
     for (const f of r.fails) for (const e of f.errs) console.log(`  ${f.where}: ${e}`);
     if (r.fails.length) broken++;
     else if (r.checkError) unchecked++;

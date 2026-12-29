@@ -258,7 +258,43 @@
     "en": "Spanish often uses the subjunctive with no main verb in front of it. A sentence that opens with que can be a good wish for somebody else. A verb said twice means that it makes no difference what happens. Two short turns limit a statement to what you know or remember. Another turn protests, with some irony, at the way somebody acts. And a question word for a person opens a wish for yourself that will hardly come true.",
     "es": "El español usa a menudo el subjuntivo sin un verbo principal delante. Una frase que empieza con que puede ser un buen deseo para otra persona. Un verbo dicho dos veces significa que da igual lo que pase. Dos giros cortos limitan lo dicho a lo que uno sabe o recuerda. Otro giro protesta con ironía por la manera de actuar de alguien. Y la palabra quién abre un deseo propio que difícilmente se cumple."
   },
-  "glossary": [],
+  "glossary": [
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "bendiga",
+      "gloss": {
+        "en": "(may he) bless",
+        "es": "subjuntivo de bendecir: él, ella"
+      }
+    },
+    {
+      "word": "dile",
+      "gloss": {
+        "en": "tell him, tell her",
+        "es": "di + le: orden de decir algo a alguien"
+      }
+    },
+    {
+      "word": "traiga",
+      "gloss": {
+        "en": "(that) he or she brings",
+        "es": "subjuntivo de traer: él, ella"
+      }
+    },
+    {
+      "word": "millonario",
+      "gloss": {
+        "en": "millionaire",
+        "es": "persona con mucho dinero"
+      }
+    }
+  ],
   "items": [
     {
       "id": "si-ch-01",
@@ -1182,6 +1218,1007 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "si-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I hope you sleep well. (a wish with que)",
+        "es": "Espero que duermas bien."
+      },
+      "answer": "¡Que duermas bien!",
+      "accept": [
+        "Que duermas bien."
+      ],
+      "wordIds": [
+        "150",
+        "213",
+        "3"
+      ],
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que duermas bien!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que duermas bien!."
+      }
+    },
+    {
+      "id": "si-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I hope you have a good trip. (a wish with que)",
+        "es": "Espero que tengan un buen viaje."
+      },
+      "answer": "¡Que tengan un buen viaje!",
+      "accept": [
+        "Que tengan un buen viaje.",
+        "¡Que tengan buen viaje!"
+      ],
+      "wordIds": [
+        "150",
+        "16",
+        "230"
+      ],
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que tengan un buen viaje!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que tengan un buen viaje!."
+      }
+    },
+    {
+      "id": "si-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I want the next one to come in. (an order with que)",
+        "es": "Quiero que pase el siguiente."
+      },
+      "answer": "¡Que pase el siguiente!",
+      "accept": [
+        "Que pase el siguiente.",
+        "¡Que el siguiente pase!"
+      ],
+      "wordIds": [
+        "23",
+        "220",
+        "561"
+      ],
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que pase el siguiente!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que pase el siguiente!."
+      }
+    },
+    {
+      "id": "si-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "Let them say what they want, I don't care. (verb + lo que + same verb)",
+        "es": "Digan lo que quieran, no me importa."
+      },
+      "answer": "Digan lo que digan, no me importa.",
+      "accept": [
+        "No me importa, digan lo que digan.",
+        "Digan lo que digan no me importa."
+      ],
+      "wordIds": [
+        "79",
+        "23",
+        "771"
+      ],
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": digan lo que digan.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": digan lo que digan."
+      }
+    },
+    {
+      "id": "si-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "No matter where you go, I'll find you. (verb + donde + verb)",
+        "es": "No importa dónde vayas, te encontraré."
+      },
+      "answer": "Vayas donde vayas, te encontraré.",
+      "accept": [
+        "Te encontraré vayas donde vayas.",
+        "Vayas adonde vayas, te encontraré.",
+        "Vayas donde vayas te encontraré."
+      ],
+      "wordIds": [
+        "771",
+        "91",
+        "33",
+        "207",
+        "447"
+      ],
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": vayas donde vayas.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": vayas donde vayas."
+      }
+    },
+    {
+      "id": "si-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I would like to be young again. (quién)",
+        "es": "Me gustaría ser joven otra vez."
+      },
+      "answer": "¡Quién fuera joven otra vez!",
+      "accept": [
+        "Quién fuera joven otra vez.",
+        "¡Quién fuese joven otra vez!"
+      ],
+      "wordIds": [
+        "88",
+        "11",
+        "288",
+        "93"
+      ],
+      "why": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién fuera joven!.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién fuera joven!."
+      }
+    },
+    {
+      "id": "si-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I would like to have your luck. (quién)",
+        "es": "Me gustaría tener tu suerte."
+      },
+      "answer": "¡Quién tuviera tu suerte!",
+      "accept": [
+        "Quién tuviera tu suerte.",
+        "¡Quién tuviese tu suerte!"
+      ],
+      "wordIds": [
+        "88",
+        "16",
+        "5377",
+        "93"
+      ],
+      "why": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién tuviera tu suerte!.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién tuviera tu suerte!."
+      }
+    },
+    {
+      "id": "si-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "condicional",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I would like to live near the sea. (quién)",
+        "es": "Me gustaría vivir cerca del mar."
+      },
+      "answer": "¡Quién viviera cerca del mar!",
+      "accept": [
+        "Quién viviera cerca del mar.",
+        "¡Quién viviese cerca del mar!"
+      ],
+      "wordIds": [
+        "88",
+        "48",
+        "180",
+        "93"
+      ],
+      "why": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién viviera cerca del mar!.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién viviera cerca del mar!."
+      }
+    },
+    {
+      "id": "si-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "I'm not a millionaire. (ni que)",
+        "es": "No soy millonario."
+      },
+      "answer": "¡Ni que yo fuera millonario!",
+      "accept": [
+        "¡Ni que fuera millonario!",
+        "Ni que fuera millonario.",
+        "¡Ni que fuese millonario!",
+        "¡Ni que yo fuese millonario!"
+      ],
+      "wordIds": [
+        "11",
+        "446",
+        "1"
+      ],
+      "why": {
+        "en": "Ni que + imperfect subjunctive rejects something exaggerated: ¡ni que fuera millonario!.",
+        "es": "Ni que + imperfecto de subjuntivo rechaza algo exagerado: ¡ni que fuera millonario!."
+      }
+    },
+    {
+      "id": "si-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-imperfecto"
+      },
+      "prompt": {
+        "en": "He is not the king. (ni que)",
+        "es": "Él no es el rey."
+      },
+      "answer": "¡Ni que él fuera el rey!",
+      "accept": [
+        "¡Ni que fuera el rey!",
+        "Ni que fuera el rey.",
+        "¡Ni que fuese el rey!",
+        "¡Ni que él fuese el rey!"
+      ],
+      "wordIds": [
+        "12",
+        "446",
+        "11"
+      ],
+      "why": {
+        "en": "Ni que + imperfect subjunctive rejects something exaggerated: ¡ni que fuera el rey!.",
+        "es": "Ni que + imperfecto de subjuntivo rechaza algo exagerado: ¡ni que fuera el rey!."
+      }
+    },
+    {
+      "id": "si-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¡Que te ___ pronto y que ___ a clase! (mejorarse; volver, tú)",
+      "answers": [
+        "mejores",
+        "vuelvas"
+      ],
+      "tr": {
+        "en": "Get well soon and come back to class!",
+        "es": "¡Que te mejores pronto y que vuelvas a clase! (mejorarse; volver, tú)"
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: que te mejores, que vuelvas.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: que te mejores, que vuelvas."
+      }
+    },
+    {
+      "id": "si-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Pase lo que ___, tú siempre ___ mi hermano. (pasar; ser)",
+      "answers": [
+        "pase",
+        "serás"
+      ],
+      "accept": [
+        [],
+        [
+          "eres"
+        ]
+      ],
+      "tr": {
+        "en": "Whatever happens, you will always be my brother.",
+        "es": "Pase lo que pase, tú siempre serás mi hermano. (pasar; ser)"
+      },
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": pase lo que pase.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": pase lo que pase."
+      }
+    },
+    {
+      "id": "si-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Que yo ___, Luis no ___ hijos. (saber; tener)",
+      "answers": [
+        "sepa",
+        "tiene"
+      ],
+      "tr": {
+        "en": "As far as I know, Luis has no children.",
+        "es": "Que yo sepa, Luis no tiene hijos. (saber; tener)"
+      },
+      "why": {
+        "en": "Que yo sepa and que yo recuerde mean \"as far as I know / remember\": que yo sepa, + indicative: no tiene.",
+        "es": "Que yo sepa y que yo recuerde quieren decir \"según lo que sé\": que yo sepa, + indicativo: no tiene."
+      }
+    },
+    {
+      "id": "si-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¡___ ___ volar como un pájaro! (poder)",
+      "answers": [
+        "Quién",
+        "pudiera"
+      ],
+      "accept": [
+        [
+          "Ojalá"
+        ],
+        [
+          "pudiese"
+        ]
+      ],
+      "tr": {
+        "en": "If only I could fly like a bird!",
+        "es": "¡Quién pudiera volar como un pájaro! (poder)"
+      },
+      "why": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: quién pudiera.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: quién pudiera."
+      }
+    },
+    {
+      "id": "si-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Diez euros por un café? ¡Ni ___ ___ de oro! (ser)",
+      "answers": [
+        "que",
+        "fuera"
+      ],
+      "accept": [
+        [],
+        [
+          "fuese"
+        ]
+      ],
+      "tr": {
+        "en": "Ten euros for a coffee? You'd think it was made of gold!",
+        "es": "¿Diez euros por un café? ¡Ni que fuera de oro! (ser)"
+      },
+      "why": {
+        "en": "Ni que + imperfect subjunctive rejects something exaggerated: ni que fuera de oro.",
+        "es": "Ni que + imperfecto de subjuntivo rechaza algo exagerado: ni que fuera de oro."
+      }
+    },
+    {
+      "id": "si-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cueste lo que ___, ___ la casa. (costar; comprar, nosotros)",
+      "answers": [
+        "cueste",
+        "compraremos"
+      ],
+      "accept": [
+        [],
+        [
+          "compramos"
+        ]
+      ],
+      "tr": {
+        "en": "Whatever it costs, we will buy the house.",
+        "es": "Cueste lo que cueste, compraremos la casa. (costar; comprar, nosotros)"
+      },
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": cueste lo que cueste.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": cueste lo que cueste."
+      }
+    },
+    {
+      "id": "si-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Ojalá ___ alas y ___ volar. (tener; poder, yo)",
+      "answers": [
+        "tuviera",
+        "pudiera"
+      ],
+      "accept": [
+        [
+          "tuviese"
+        ],
+        [
+          "pudiese"
+        ]
+      ],
+      "tr": {
+        "en": "I wish I had wings and could fly.",
+        "es": "Ojalá tuviera alas y pudiera volar. (tener; poder, yo)"
+      },
+      "why": {
+        "en": "Ojalá + imperfect subjunctive is an unlikely wish; with the present, a possible one: ojalá tuviera, almost impossible.",
+        "es": "Ojalá + imperfecto de subjuntivo es un deseo difícil; con el presente, un deseo posible: ojalá tuviera, casi imposible."
+      }
+    },
+    {
+      "id": "si-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¡___ la novia y que ___ muy felices! (vivir; ser, ellos)",
+      "answers": [
+        "Viva",
+        "sean"
+      ],
+      "tr": {
+        "en": "Long live the bride, and may they be very happy!",
+        "es": "¡Viva la novia y que sean muy felices! (vivir; ser, ellos)"
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: viva la novia, que sean felices.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: viva la novia, que sean felices."
+      }
+    },
+    {
+      "id": "si-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Que nosotros ___, ella nunca ___ tarde. (recordar; llegar)",
+      "answers": [
+        "recordemos",
+        "llegó"
+      ],
+      "accept": [
+        [],
+        [
+          "llega",
+          "llegaba"
+        ]
+      ],
+      "tr": {
+        "en": "As far as we remember, she was never late.",
+        "es": "Que nosotros recordemos, ella nunca llegó tarde. (recordar; llegar)"
+      },
+      "why": {
+        "en": "Que yo sepa and que yo recuerde mean \"as far as I know / remember\": que nosotros recordemos.",
+        "es": "Que yo sepa y que yo recuerde quieren decir \"según lo que sé\": que nosotros recordemos."
+      }
+    },
+    {
+      "id": "si-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Seas quien ___, aquí todos ___. (ser, tú; pagar)",
+      "answers": [
+        "seas",
+        "pagan"
+      ],
+      "tr": {
+        "en": "Whoever you are, everyone pays here.",
+        "es": "Seas quien seas, aquí todos pagan. (ser, tú; pagar)"
+      },
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": seas quien seas.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": seas quien seas."
+      }
+    },
+    {
+      "id": "si-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Que tienes un buen día!",
+      "wrongIndex": 1,
+      "answer": "tengas",
+      "explain": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que tengas un buen día!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que tengas un buen día!."
+      },
+      "tr": {
+        "en": "Have a good day!",
+        "es": "¡Que tengas un buen día!"
+      }
+    },
+    {
+      "id": "si-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Quién es tan alto como tú!",
+      "wrongIndex": 1,
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "explain": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién fuera tan alto!.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién fuera tan alto!."
+      },
+      "tr": {
+        "en": "If only I were as tall as you!",
+        "es": "¡Quién fuera tan alto como tú!"
+      }
+    },
+    {
+      "id": "si-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Que yo sé, el museo está abierto.",
+      "wrongIndex": 2,
+      "answer": "sepa",
+      "explain": {
+        "en": "Que yo sepa and que yo recuerde mean \"as far as I know / remember\": que yo sepa.",
+        "es": "Que yo sepa y que yo recuerde quieren decir \"según lo que sé\": que yo sepa."
+      },
+      "tr": {
+        "en": "As far as I know, the museum is open.",
+        "es": "Que yo sepa, el museo está abierto."
+      }
+    },
+    {
+      "id": "si-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Ni que soy tu criado!",
+      "wrongIndex": 2,
+      "answer": "fuera",
+      "accept": [
+        "fuese"
+      ],
+      "explain": {
+        "en": "Ni que + imperfect subjunctive rejects something exaggerated: ¡ni que fuera tu criado!.",
+        "es": "Ni que + imperfecto de subjuntivo rechaza algo exagerado: ¡ni que fuera tu criado!."
+      },
+      "tr": {
+        "en": "I'm not your servant, you know!",
+        "es": "¡Ni que fuera tu criado!"
+      }
+    },
+    {
+      "id": "si-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Que nosotros sabemos, no hay ningún problema.",
+      "wrongIndex": 2,
+      "answer": "sepamos",
+      "explain": {
+        "en": "Que yo sepa and que yo recuerde mean \"as far as I know / remember\": que nosotros sepamos.",
+        "es": "Que yo sepa y que yo recuerde quieren decir \"según lo que sé\": que nosotros sepamos."
+      },
+      "tr": {
+        "en": "As far as we know, there is no problem.",
+        "es": "Que nosotros sepamos, no hay ningún problema."
+      }
+    },
+    {
+      "id": "si-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Que entran los niños!",
+      "wrongIndex": 1,
+      "answer": "entren",
+      "explain": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que entren!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que entren!."
+      },
+      "tr": {
+        "en": "Let the children come in!",
+        "es": "¡Que entren los niños!"
+      }
+    },
+    {
+      "id": "si-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ojalá es verano todo el año.",
+      "wrongIndex": 1,
+      "answer": "fuera",
+      "accept": [
+        "sea",
+        "fuese"
+      ],
+      "explain": {
+        "en": "Ojalá + imperfect subjunctive is an unlikely wish; with the present, a possible one: ojalá fuera, it is not possible.",
+        "es": "Ojalá + imperfecto de subjuntivo es un deseo difícil; con el presente, un deseo posible: ojalá fuera, no es posible."
+      },
+      "tr": {
+        "en": "I wish it were summer all year round.",
+        "es": "Ojalá fuera verano todo el año."
+      }
+    },
+    {
+      "id": "si-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Que Dios te bendice!",
+      "wrongIndex": 3,
+      "answer": "bendiga",
+      "explain": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: que Dios te bendiga.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: que Dios te bendiga."
+      },
+      "tr": {
+        "en": "God bless you!",
+        "es": "¡Que Dios te bendiga!"
+      }
+    },
+    {
+      "id": "si-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Que el nuevo año les trae mucha suerte!",
+      "wrongIndex": 5,
+      "answer": "traiga",
+      "explain": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: que les traiga suerte.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: que les traiga suerte."
+      },
+      "tr": {
+        "en": "May the new year bring you lots of luck!",
+        "es": "¡Que el nuevo año les traiga mucha suerte!"
+      }
+    },
+    {
+      "id": "si-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "¡Que te va bien en el examen!",
+      "wrongIndex": 2,
+      "answer": "vaya",
+      "explain": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: que te vaya bien.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: que te vaya bien."
+      },
+      "tr": {
+        "en": "Good luck in the exam!",
+        "es": "¡Que te vaya bien en el examen!"
+      }
+    },
+    {
+      "id": "si-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quién",
+        "ni que"
+      ],
+      "es": "¡___ supiera cantar como ella!",
+      "word": "quién",
+      "answer": "Quién",
+      "accept": [
+        "Ni que"
+      ],
+      "tr": {
+        "en": "If only I could sing like her!",
+        "es": "¡Quién supiera cantar como ella!"
+      },
+      "why": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién supiera!.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién supiera!."
+      }
+    },
+    {
+      "id": "si-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quién",
+        "ni que"
+      ],
+      "es": "Tanto lujo... ¡___ fuéramos reyes!",
+      "word": "ni que",
+      "answer": "ni que",
+      "tr": {
+        "en": "So much luxury... anyone would think we were kings!",
+        "es": "Tanto lujo... ¡ni que fuéramos reyes!"
+      },
+      "why": {
+        "en": "Ni que + imperfect subjunctive rejects something exaggerated: ¡ni que fuéramos reyes!.",
+        "es": "Ni que + imperfecto de subjuntivo rechaza algo exagerado: ¡ni que fuéramos reyes!."
+      }
+    },
+    {
+      "id": "si-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "que",
+        "quién",
+        "ni que"
+      ],
+      "es": "¡___ aproveche!",
+      "word": "que",
+      "answer": "Que",
+      "tr": {
+        "en": "Enjoy your meal!",
+        "es": "¡Que aproveche!"
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que aproveche!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que aproveche!."
+      }
+    },
+    {
+      "id": "si-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ganar",
+        "descansar",
+        "cumplir"
+      ],
+      "es": "¡Que ___ el mejor!",
+      "word": "ganar",
+      "answer": "gane",
+      "tr": {
+        "en": "May the best one win!",
+        "es": "¡Que gane el mejor!"
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que gane el mejor!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que gane el mejor!."
+      }
+    },
+    {
+      "id": "si-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ganar",
+        "descansar",
+        "cumplir"
+      ],
+      "es": "Mi abuelo murió ayer; que en paz ___.",
+      "word": "descansar",
+      "answer": "descanse",
+      "tr": {
+        "en": "My grandfather died yesterday; may he rest in peace.",
+        "es": "Mi abuelo murió ayer; que en paz descanse."
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: que en paz descanse.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: que en paz descanse."
+      }
+    },
+    {
+      "id": "si-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ganar",
+        "descansar",
+        "cumplir"
+      ],
+      "es": "¡Que ___ muchos más!",
+      "word": "cumplir",
+      "answer": "cumplas",
+      "tr": {
+        "en": "Many happy returns!",
+        "es": "¡Que cumplas muchos más!"
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que cumplas muchos más!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que cumplas muchos más!."
+      }
+    },
+    {
+      "id": "si-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "venir",
+        "llover",
+        "pensar"
+      ],
+      "es": "Venga quien ___, no abras la puerta.",
+      "word": "venir",
+      "answer": "venga",
+      "tr": {
+        "en": "Whoever comes, don't open the door.",
+        "es": "Venga quien venga, no abras la puerta."
+      },
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": venga quien venga.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": venga quien venga."
+      }
+    },
+    {
+      "id": "si-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "venir",
+        "llover",
+        "pensar"
+      ],
+      "es": "Piensen lo que ___, yo dije la verdad.",
+      "word": "pensar",
+      "answer": "piensen",
+      "tr": {
+        "en": "Whatever they think, I told the truth.",
+        "es": "Piensen lo que piensen, yo dije la verdad."
+      },
+      "why": {
+        "en": "Verb + lo que + verb, both in the subjunctive, means \"no matter\": piensen lo que piensen.",
+        "es": "Verbo + lo que + verbo, los dos en subjuntivo, quiere decir \"no importa\": piensen lo que piensen."
+      }
+    },
+    {
+      "id": "si-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "venir",
+        "llover",
+        "pensar"
+      ],
+      "es": "Los campos están secos: ¡que ___ ya!",
+      "word": "llover",
+      "answer": "llueva",
+      "tr": {
+        "en": "The fields are dry: let it rain already!",
+        "es": "Los campos están secos: ¡que llueva ya!"
+      },
+      "why": {
+        "en": "Que + subjunctive on its own is a wish or an order for someone else: ¡que llueva ya!.",
+        "es": "Que + subjuntivo solo es un deseo o una orden para otra persona: ¡que llueva ya!."
+      }
+    },
+    {
+      "id": "si-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volver",
+        "estar",
+        "saber"
+      ],
+      "es": "¡Quién ___ ahora en la playa!",
+      "word": "estar",
+      "answer": "estuviera",
+      "accept": [
+        "estuviese"
+      ],
+      "tr": {
+        "en": "If only I were on the beach now!",
+        "es": "¡Quién estuviera ahora en la playa!"
+      },
+      "why": {
+        "en": "Quién + imperfect subjunctive is a nearly impossible wish: ¡quién estuviera en la playa!.",
+        "es": "Quién + imperfecto de subjuntivo es un deseo casi imposible: ¡quién estuviera en la playa!."
+      }
+    },
+    {
+      "id": "si-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Have a great time at the party!",
+        "es": "¡Que se diviertan mucho en la fiesta!"
+      },
+      "es": "¡Que se diviertan mucho en la fiesta!",
+      "accept": [
+        "¡Que en la fiesta se diviertan mucho!"
+      ]
+    },
+    {
+      "id": "si-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Whoever it is, tell them to wait.",
+        "es": "Sea quien sea, dile que espere."
+      },
+      "es": "Sea quien sea, dile que espere.",
+      "accept": [
+        "Dile que espere, sea quien sea"
+      ]
+    },
+    {
+      "id": "si-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "If only I were twenty again!",
+        "es": "¡Quién tuviera veinte años otra vez!"
+      },
+      "es": "¡Quién tuviera veinte años otra vez!",
+      "accept": [
+        "¡Quién otra vez tuviera veinte años!",
+        "¡Quién tuviera otra vez veinte años!"
+      ]
+    },
+    {
+      "id": "si-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "As far as I remember, he was never here.",
+        "es": "Que yo recuerde, nunca estuvo aquí."
+      },
+      "es": "Que yo recuerde, nunca estuvo aquí.",
+      "accept": [
+        "Nunca estuvo aquí, que yo recuerde"
+      ]
+    },
+    {
+      "id": "si-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wish everyone were like you!",
+        "es": "¡Ojalá todos fueran como tú!"
+      },
+      "es": "¡Ojalá todos fueran como tú!",
+      "accept": [
+        "¡Ojalá fueran todos como tú!"
+      ]
+    },
+    {
+      "id": "si-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Whatever you eat, you never put on weight.",
+        "es": "Comas lo que comas, no engordas nunca."
+      },
+      "es": "Comas lo que comas, no engordas nunca."
+    },
+    {
+      "id": "si-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It's not as if it were the first time!",
+        "es": "¡Ni que fuera la primera vez!"
+      },
+      "es": "¡Ni que fuera la primera vez!"
+    },
+    {
+      "id": "si-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody leave this room!",
+        "es": "¡Que nadie salga de esta sala!"
+      },
+      "es": "¡Que nadie salga de esta sala!",
+      "accept": [
+        "¡Que de esta sala nadie salga!"
+      ]
+    },
+    {
+      "id": "si-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Wherever I go, my dog follows me.",
+        "es": "Vaya donde vaya, mi perro me sigue."
+      },
+      "es": "Vaya donde vaya, mi perro me sigue.",
+      "accept": [
+        "Mi perro me sigue vaya donde vaya"
+      ]
+    },
+    {
+      "id": "si-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Good luck in your new job!",
+        "es": "¡Que tengas suerte en tu nuevo trabajo!"
+      },
+      "es": "¡Que tengas suerte en tu nuevo trabajo!",
+      "accept": [
+        "¡Que en tu nuevo trabajo tengas suerte!"
+      ]
     }
   ]
 }

@@ -4,12 +4,14 @@ import { Text } from '@/components/KText';
 
 import { InnerFrame } from '@/components/skins/parts';
 import type { SkinDecor } from '@/components/skins/types';
+import { legibleOn } from '@/constants/Skins';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 
 // Codex: a double thin frame (the theme's frame plus an inner 1 px one, with a 3 px gap) and a
-// drop cap: the word's first letter in a gold (b) box with red (a) fraktur (the theme's title font), the
-// other letters in the word's own element (FitText), so a long word still fits.
+// drop cap: the word's first letter in a gold (b) box with red (a; darkened at night to
+// read on the gold) fraktur (the theme's title font), the other letters in the word's own element (FitText), so a
+// long word still fits.
 
 const FRAME_GAP = 3;
 
@@ -32,7 +34,7 @@ function KodexWord({ children }: { word: string; children: ReactNode }) {
   return (
     <View style={styles.word}>
       <View testID="skin-kodex-initial" style={[styles.initial, { backgroundColor: g.b, borderColor: g.border }]}>
-        <Text variant="title" style={[styles.initialText, { color: g.a }]}>
+        <Text variant="title" style={[styles.initialText, { color: legibleOn(g.a, g.b) }]}>
           {first.toUpperCase()}
         </Text>
       </View>

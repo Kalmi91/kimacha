@@ -317,6 +317,22 @@
     "en": "This lesson teaches how to say in Spanish how long something has been going on. If the situation is still going, the verb stays in the present tense. You can say it in four ways: a sentence that begins with the length of time, a sentence that gives the length of time at the end, a sentence that names the starting point, and a sentence with the verb that means to carry together with a gerund. If instead you count back from today to a finished event, the verb is in the past tense, and the length of time comes after the verb, meaning ago. English has two words for this, for and ago, and in Spanish the tense of the verb decides.",
     "es": "Esta lección enseña a decir cuánto tiempo lleva pasando algo. Si la situación sigue, el verbo se queda en presente. Hay cuatro maneras: una frase que empieza con hace y el tiempo, una frase que da el tiempo al final con desde hace, una frase que nombra el momento en que empezó con desde, y una frase con el verbo llevar y un gerundio. Si en cambio cuentas hacia atrás desde hoy hasta un hecho terminado, el verbo va en pasado y hace con el tiempo va después del verbo, como en llegué hace dos años. Aquí decide el tiempo del verbo."
   },
+  "glossary": [
+    {
+      "word": "fumo",
+      "gloss": {
+        "en": "I smoke",
+        "es": "uso cigarros"
+      }
+    },
+    {
+      "word": "Barcelona",
+      "gloss": {
+        "en": "Barcelona (city in Spain)",
+        "es": "ciudad de España"
+      }
+    }
+  ],
   "items": [
     {
       "id": "hdh-01",
@@ -1152,6 +1168,971 @@
         }
       ],
       "correctIndex": 1
+    },
+    {
+      "id": "hdh-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "I have worked here for three years.",
+        "es": "Trabajo aquí desde hace tres años."
+      },
+      "answer": "Llevo tres años trabajando aquí.",
+      "accept": [
+        "Yo llevo tres años trabajando aquí.",
+        "Llevo trabajando aquí tres años."
+      ],
+      "wordIds": [
+        "49",
+        "9",
+        "184",
+        "76",
+        "107"
+      ],
+      "why": {
+        "en": "Llevar + time + gerund says the same as the present with desde hace: llevo tres años trabajando.",
+        "es": "Llevar + tiempo + gerundio dice lo mismo que el presente con desde hace: llevo tres años trabajando."
+      }
+    },
+    {
+      "id": "hdh-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "Ana has been studying English for a year.",
+        "es": "Ana estudia inglés desde hace un año."
+      },
+      "answer": "Ana lleva un año estudiando inglés.",
+      "accept": [
+        "Ana lleva estudiando inglés un año."
+      ],
+      "wordIds": [
+        "212",
+        "184",
+        "76",
+        "202"
+      ],
+      "why": {
+        "en": "Llevar + time + gerund says the same as the present with desde hace: lleva un año estudiando.",
+        "es": "Llevar + tiempo + gerundio dice lo mismo que el presente con desde hace: lleva un año estudiando."
+      }
+    },
+    {
+      "id": "hdh-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "We have lived in Mexico for six months.",
+        "es": "Vivimos en México desde hace seis meses."
+      },
+      "answer": "Llevamos seis meses viviendo en México.",
+      "accept": [
+        "Nosotros llevamos seis meses viviendo en México.",
+        "Llevamos viviendo en México seis meses."
+      ],
+      "wordIds": [
+        "48",
+        "184",
+        "76",
+        "191",
+        "282"
+      ],
+      "why": {
+        "en": "Llevar + time + gerund says the same as the present with desde hace: llevamos seis meses viviendo.",
+        "es": "Llevar + tiempo + gerundio dice lo mismo que el presente con desde hace: llevamos seis meses viviendo."
+      }
+    },
+    {
+      "id": "hdh-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "The children have been playing for two hours.",
+        "es": "Los niños juegan desde hace dos horas."
+      },
+      "answer": "Los niños llevan dos horas jugando.",
+      "accept": [
+        "Los niños llevan jugando dos horas."
+      ],
+      "wordIds": [
+        "45",
+        "227",
+        "184",
+        "76",
+        "106"
+      ],
+      "why": {
+        "en": "Llevar + time + gerund says the same as the present with desde hace: llevan dos horas jugando.",
+        "es": "Llevar + tiempo + gerundio dice lo mismo que el presente con desde hace: llevan dos horas jugando."
+      }
+    },
+    {
+      "id": "hdh-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "oracion",
+        "to": "gerundio"
+      },
+      "prompt": {
+        "en": "Have you been waiting for the bus for a long time?",
+        "es": "¿Esperas el autobús desde hace mucho tiempo?"
+      },
+      "answer": "¿Llevas mucho tiempo esperando el autobús?",
+      "accept": [
+        "¿Tú llevas mucho tiempo esperando el autobús?",
+        "¿Llevas esperando el autobús mucho tiempo?",
+        "¿Llevas esperando mucho tiempo el autobús?"
+      ],
+      "wordIds": [
+        "150",
+        "184",
+        "76",
+        "66",
+        "202"
+      ],
+      "why": {
+        "en": "Llevar + time + gerund says the same as the present with desde hace: llevas mucho tiempo esperando.",
+        "es": "Llevar + tiempo + gerundio dice lo mismo que el presente con desde hace: llevas mucho tiempo esperando."
+      }
+    },
+    {
+      "id": "hdh-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "gerundio",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "I have been looking for the keys for five minutes.",
+        "es": "Llevo cinco minutos buscando las llaves."
+      },
+      "answer": "Hace cinco minutos que busco las llaves.",
+      "accept": [
+        "Busco las llaves desde hace cinco minutos."
+      ],
+      "wordIds": [
+        "202",
+        "108",
+        "795",
+        "206",
+        "271"
+      ],
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace cinco minutos que busco.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace cinco minutos que busco."
+      }
+    },
+    {
+      "id": "hdh-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "gerundio",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "My grandfather has been reading the newspaper for an hour.",
+        "es": "Mi abuelo lleva una hora leyendo el periódico."
+      },
+      "answer": "Hace una hora que mi abuelo lee el periódico.",
+      "accept": [
+        "Mi abuelo lee el periódico desde hace una hora."
+      ],
+      "wordIds": [
+        "202",
+        "145",
+        "76"
+      ],
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace una hora que lee.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace una hora que lee."
+      }
+    },
+    {
+      "id": "hdh-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "gerundio",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "We have been painting the house for two weeks.",
+        "es": "Llevamos dos semanas pintando la casa."
+      },
+      "answer": "Hace dos semanas que pintamos la casa.",
+      "accept": [
+        "Pintamos la casa desde hace dos semanas."
+      ],
+      "wordIds": [
+        "202",
+        "106",
+        "133",
+        "1030",
+        "76"
+      ],
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace dos semanas que pintamos.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace dos semanas que pintamos."
+      }
+    },
+    {
+      "id": "hdh-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "gerundio",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "My aunt and uncle have lived in Madrid for ten years.",
+        "es": "Mis tíos llevan diez años viviendo en Madrid."
+      },
+      "answer": "Hace diez años que mis tíos viven en Madrid.",
+      "accept": [
+        "Mis tíos viven en Madrid desde hace diez años."
+      ],
+      "wordIds": [
+        "621",
+        "202",
+        "109",
+        "111",
+        "48"
+      ],
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace diez años que viven.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace diez años que viven."
+      }
+    },
+    {
+      "id": "hdh-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "gerundio",
+        "to": "oracion"
+      },
+      "prompt": {
+        "en": "Have you been working at the hotel for a month?",
+        "es": "¿Llevas un mes trabajando en el hotel?"
+      },
+      "answer": "¿Hace un mes que trabajas en el hotel?",
+      "accept": [
+        "¿Trabajas en el hotel desde hace un mes?"
+      ],
+      "wordIds": [
+        "202",
+        "49",
+        "76"
+      ],
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: ¿hace un mes que trabajas?.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: ¿hace un mes que trabajas?."
+      }
+    },
+    {
+      "id": "hdh-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Compré el coche ___ dos años y ___ entonces no tomo el metro.",
+      "answers": [
+        "hace",
+        "desde"
+      ],
+      "tr": {
+        "en": "I bought the car two years ago and since then I haven't taken the metro.",
+        "es": "Compré el coche hace dos años y desde entonces no tomo el metro."
+      },
+      "why": {
+        "en": "Desde goes with a point in time: desde entonces.",
+        "es": "Desde va con un momento concreto: desde entonces."
+      }
+    },
+    {
+      "id": "hdh-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ dos horas ___ en la estación. (llevar; esperar)",
+      "answers": [
+        "Llevo",
+        "esperando"
+      ],
+      "tr": {
+        "en": "I have been waiting at the station for two hours.",
+        "es": "Llevo dos horas esperando en la estación. (llevar; esperar)"
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: llevo dos horas esperando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: llevo dos horas esperando."
+      }
+    },
+    {
+      "id": "hdh-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No fumo ___ enero; ___ tres meses que no fumo.",
+      "answers": [
+        "desde",
+        "hace"
+      ],
+      "tr": {
+        "en": "I haven't smoked since January; I haven't smoked for three months.",
+        "es": "No fumo desde enero; hace tres meses que no fumo."
+      },
+      "why": {
+        "en": "Desde goes with a point in time: desde enero.",
+        "es": "Desde va con un momento concreto: desde enero."
+      }
+    },
+    {
+      "id": "hdh-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿___ cuándo ___ en esta ciudad? (vivir)",
+      "answers": [
+        "Desde",
+        "vives"
+      ],
+      "tr": {
+        "en": "How long have you been living in this city?",
+        "es": "¿Desde cuándo vives en esta ciudad? (vivir)"
+      },
+      "why": {
+        "en": "Desde goes with a point in time: desde cuándo + present.",
+        "es": "Desde va con un momento concreto: desde cuándo + presente."
+      }
+    },
+    {
+      "id": "hdh-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ cinco años ___ a mi novia. (conocer)",
+      "answers": [
+        "Hace",
+        "conocí"
+      ],
+      "accept": [
+        [],
+        [
+          "que conocí"
+        ]
+      ],
+      "tr": {
+        "en": "I met my girlfriend five years ago.",
+        "es": "Hace cinco años conocí a mi novia. (conocer)"
+      },
+      "why": {
+        "en": "Hace + time with the preterite says when a finished thing happened: conocí hace cinco años.",
+        "es": "Hace + tiempo con el indefinido dice cuándo pasó algo terminado: conocí hace cinco años."
+      }
+    },
+    {
+      "id": "hdh-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis padres ___ veinte años ___ en el mismo piso. (llevar; vivir)",
+      "answers": [
+        "llevan",
+        "viviendo"
+      ],
+      "tr": {
+        "en": "My parents have lived in the same flat for twenty years.",
+        "es": "Mis padres llevan veinte años viviendo en el mismo piso. (llevar; vivir)"
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: llevan veinte años viviendo.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: llevan veinte años viviendo."
+      }
+    },
+    {
+      "id": "hdh-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El tren ___ ___ diez minutos. (salir)",
+      "answers": [
+        "salió",
+        "hace"
+      ],
+      "tr": {
+        "en": "The train left ten minutes ago.",
+        "es": "El tren salió hace diez minutos. (salir)"
+      },
+      "why": {
+        "en": "Hace + time with the preterite says when a finished thing happened: salió hace diez minutos.",
+        "es": "Hace + tiempo con el indefinido dice cuándo pasó algo terminado: salió hace diez minutos."
+      }
+    },
+    {
+      "id": "hdh-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hace un mes ___ no ___ a mi hermana. (ver)",
+      "answers": [
+        "que",
+        "veo"
+      ],
+      "tr": {
+        "en": "I haven't seen my sister for a month.",
+        "es": "Hace un mes que no veo a mi hermana. (ver)"
+      },
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace un mes que no la veo.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace un mes que no la veo."
+      }
+    },
+    {
+      "id": "hdh-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi hijo ___ toda la mañana ___. (llevar; dormir)",
+      "answers": [
+        "lleva",
+        "durmiendo"
+      ],
+      "tr": {
+        "en": "My son has been sleeping all morning.",
+        "es": "Mi hijo lleva toda la mañana durmiendo. (llevar; dormir)"
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: lleva toda la mañana durmiendo.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: lleva toda la mañana durmiendo."
+      }
+    },
+    {
+      "id": "hdh-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tengo este teléfono ___ ___ una semana.",
+      "answers": [
+        "desde",
+        "hace"
+      ],
+      "tr": {
+        "en": "I have had this phone for a week.",
+        "es": "Tengo este teléfono desde hace una semana."
+      },
+      "why": {
+        "en": "Desde hace goes with a length of time, and the action still goes on: desde hace una semana.",
+        "es": "Desde hace va con una cantidad de tiempo, y la acción sigue ahora: desde hace una semana."
+      }
+    },
+    {
+      "id": "hdh-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llevo un año estudiar francés.",
+      "wrongIndex": 3,
+      "answer": "estudiando",
+      "explain": {
+        "en": "After llevar + time the verb is a gerund: estudiando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: estudiando."
+      },
+      "tr": {
+        "en": "I have been studying French for a year.",
+        "es": "Llevo un año estudiando francés."
+      }
+    },
+    {
+      "id": "hdh-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Vivo en esta calle hace 2020.",
+      "wrongIndex": 4,
+      "answer": "desde",
+      "explain": {
+        "en": "Desde goes with a point in time: desde 2020.",
+        "es": "Desde va con un momento concreto: desde 2020."
+      },
+      "tr": {
+        "en": "I have lived on this street since 2020.",
+        "es": "Vivo en esta calle desde 2020."
+      }
+    },
+    {
+      "id": "hdh-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Terminé la escuela desde tres años.",
+      "wrongIndex": 3,
+      "answer": "hace",
+      "explain": {
+        "en": "Hace + time with the preterite says when a finished thing happened: terminé hace tres años.",
+        "es": "Hace + tiempo con el indefinido dice cuándo pasó algo terminado: terminé hace tres años."
+      },
+      "tr": {
+        "en": "I finished school three years ago.",
+        "es": "Terminé la escuela hace tres años."
+      }
+    },
+    {
+      "id": "hdh-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hace una hora que llueves.",
+      "wrongIndex": 4,
+      "answer": "llueve",
+      "explain": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace una hora que llueve.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace una hora que llueve."
+      },
+      "tr": {
+        "en": "It has been raining for an hour.",
+        "es": "Hace una hora que llueve."
+      }
+    },
+    {
+      "id": "hdh-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Llevas media hora caminando, y nosotros estamos cansados.",
+      "wrongIndex": 0,
+      "answer": "Llevamos",
+      "explain": {
+        "en": "After llevar + time the verb is a gerund: llevamos media hora caminando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: llevamos media hora caminando."
+      },
+      "tr": {
+        "en": "We have been walking for half an hour and we are tired.",
+        "es": "Llevamos media hora caminando, y nosotros estamos cansados."
+      }
+    },
+    {
+      "id": "hdh-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi hermana trabaja en el hospital hace marzo.",
+      "wrongIndex": 6,
+      "answer": "desde",
+      "explain": {
+        "en": "Desde goes with a point in time: desde marzo.",
+        "es": "Desde va con un momento concreto: desde marzo."
+      },
+      "tr": {
+        "en": "My sister has worked at the hospital since March.",
+        "es": "Mi hermana trabaja en el hospital desde marzo."
+      }
+    },
+    {
+      "id": "hdh-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Los chicos llevan una hora bailan.",
+      "wrongIndex": 5,
+      "answer": "bailando",
+      "explain": {
+        "en": "After llevar + time the verb is a gerund: bailando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: bailando."
+      },
+      "tr": {
+        "en": "The kids have been dancing for an hour.",
+        "es": "Los chicos llevan una hora bailando."
+      }
+    },
+    {
+      "id": "hdh-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis abuelos se casaron desde cincuenta años.",
+      "wrongIndex": 4,
+      "answer": "hace",
+      "explain": {
+        "en": "Hace + time with the preterite says when a finished thing happened: se casaron hace cincuenta años.",
+        "es": "Hace + tiempo con el indefinido dice cuándo pasó algo terminado: se casaron hace cincuenta años."
+      },
+      "tr": {
+        "en": "My grandparents got married fifty years ago.",
+        "es": "Mis abuelos se casaron hace cincuenta años."
+      }
+    },
+    {
+      "id": "hdh-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "No como carne hace el verano.",
+      "wrongIndex": 3,
+      "answer": "desde",
+      "explain": {
+        "en": "Desde goes with a point in time: desde el verano.",
+        "es": "Desde va con un momento concreto: desde el verano."
+      },
+      "tr": {
+        "en": "I haven't eaten meat since the summer.",
+        "es": "No como carne desde el verano."
+      }
+    },
+    {
+      "id": "hdh-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Hace dos días de no duermo bien.",
+      "wrongIndex": 3,
+      "answer": "que",
+      "explain": {
+        "en": "Hace + time + que goes first and the verb stays in the present: hace dos días que no duermo.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: hace dos días que no duermo."
+      },
+      "tr": {
+        "en": "I haven't slept well for two days.",
+        "es": "Hace dos días que no duermo bien."
+      }
+    },
+    {
+      "id": "hdh-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "Mi vuelo salió ___ una hora.",
+      "word": "hace",
+      "answer": "hace",
+      "tr": {
+        "en": "My flight left an hour ago.",
+        "es": "Mi vuelo salió hace una hora."
+      },
+      "why": {
+        "en": "Hace + time with the preterite says when a finished thing happened: salió hace una hora.",
+        "es": "Hace + tiempo con el indefinido dice cuándo pasó algo terminado: salió hace una hora."
+      }
+    },
+    {
+      "id": "hdh-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "La tienda está abierta ___ las nueve.",
+      "word": "desde",
+      "answer": "desde",
+      "tr": {
+        "en": "The shop has been open since nine.",
+        "es": "La tienda está abierta desde las nueve."
+      },
+      "why": {
+        "en": "Desde goes with a point in time: desde las nueve.",
+        "es": "Desde va con un momento concreto: desde las nueve."
+      }
+    },
+    {
+      "id": "hdh-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "Nosotros ___ tres días buscando un hotel.",
+      "word": "llevar",
+      "answer": "llevamos",
+      "tr": {
+        "en": "We have been looking for a hotel for three days.",
+        "es": "Nosotros llevamos tres días buscando un hotel."
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: llevamos tres días buscando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: llevamos tres días buscando."
+      }
+    },
+    {
+      "id": "hdh-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "¿Cuánto tiempo ___ esperando, Ana?",
+      "word": "llevar",
+      "answer": "llevas",
+      "tr": {
+        "en": "How long have you been waiting, Ana?",
+        "es": "¿Cuánto tiempo llevas esperando, Ana?"
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: llevas esperando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: llevas esperando."
+      }
+    },
+    {
+      "id": "hdh-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "No veo a Luis ___ el sábado.",
+      "word": "desde",
+      "answer": "desde",
+      "tr": {
+        "en": "I haven't seen Luis since Saturday.",
+        "es": "No veo a Luis desde el sábado."
+      },
+      "why": {
+        "en": "Desde goes with a point in time: desde el sábado.",
+        "es": "Desde va con un momento concreto: desde el sábado."
+      }
+    },
+    {
+      "id": "hdh-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "___ muchos años aquí había un cine.",
+      "word": "hace",
+      "answer": "Hace",
+      "tr": {
+        "en": "Many years ago there was a cinema here.",
+        "es": "Hace muchos años aquí había un cine."
+      },
+      "why": {
+        "en": "Hace + time with the preterite says when a finished thing happened: hace muchos años.",
+        "es": "Hace + tiempo con el indefinido dice cuándo pasó algo terminado: hace muchos años."
+      }
+    },
+    {
+      "id": "hdh-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cocinar",
+        "tocar",
+        "llover"
+      ],
+      "es": "Mi madre lleva dos horas ___.",
+      "word": "cocinar",
+      "answer": "cocinando",
+      "accept": [
+        "tocando"
+      ],
+      "tr": {
+        "en": "My mother has been cooking for two hours.",
+        "es": "Mi madre lleva dos horas cocinando."
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: cocinando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: cocinando."
+      }
+    },
+    {
+      "id": "hdh-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cocinar",
+        "tocar",
+        "llover"
+      ],
+      "es": "Llevo diez años ___ la guitarra.",
+      "word": "tocar",
+      "answer": "tocando",
+      "tr": {
+        "en": "I have been playing the guitar for ten years.",
+        "es": "Llevo diez años tocando la guitarra."
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: tocando.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: tocando."
+      }
+    },
+    {
+      "id": "hdh-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cocinar",
+        "tocar",
+        "llover"
+      ],
+      "es": "Lleva toda la noche ___.",
+      "word": "llover",
+      "answer": "lloviendo",
+      "accept": [
+        "cocinando",
+        "tocando"
+      ],
+      "tr": {
+        "en": "It has been raining all night.",
+        "es": "Lleva toda la noche lloviendo."
+      },
+      "why": {
+        "en": "After llevar + time the verb is a gerund: lloviendo.",
+        "es": "Después de llevar + tiempo el verbo va en gerundio: lloviendo."
+      }
+    },
+    {
+      "id": "hdh-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hace",
+        "desde",
+        "llevar"
+      ],
+      "es": "¿___ mucho que esperas?",
+      "word": "hace",
+      "answer": "Hace",
+      "tr": {
+        "en": "Have you been waiting long?",
+        "es": "¿Hace mucho que esperas?"
+      },
+      "why": {
+        "en": "Hace + time + que goes first and the verb stays in the present: ¿hace mucho que esperas?.",
+        "es": "Hace + tiempo + que va al principio y el verbo sigue en presente: ¿hace mucho que esperas?."
+      }
+    },
+    {
+      "id": "hdh-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I got home twenty minutes ago.",
+        "es": "Llegué a casa hace veinte minutos."
+      },
+      "es": "Llegué a casa hace veinte minutos.",
+      "accept": [
+        "Hace veinte minutos llegué a casa"
+      ]
+    },
+    {
+      "id": "hdh-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We have been learning Spanish for two years.",
+        "es": "Llevamos dos años aprendiendo español."
+      },
+      "es": "Llevamos dos años aprendiendo español.",
+      "accept": [
+        "Llevamos aprendiendo español dos años"
+      ]
+    },
+    {
+      "id": "hdh-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have worked in this office since Monday.",
+        "es": "Trabajo en esta oficina desde el lunes."
+      },
+      "es": "Trabajo en esta oficina desde el lunes.",
+      "accept": [
+        "Desde el lunes trabajo en esta oficina",
+        "Trabajo desde el lunes en esta oficina"
+      ]
+    },
+    {
+      "id": "hdh-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I haven't eaten meat for three days.",
+        "es": "Hace tres días que no como carne."
+      },
+      "es": "Hace tres días que no como carne."
+    },
+    {
+      "id": "hdh-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "How long have you lived here?",
+        "es": "¿Cuánto tiempo hace que vives aquí?"
+      },
+      "es": "¿Cuánto tiempo hace que vives aquí?",
+      "accept": [
+        "¿Hace cuánto tiempo que vives aquí?"
+      ]
+    },
+    {
+      "id": "hdh-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My sister has been looking for a job for a month.",
+        "es": "Mi hermana lleva un mes buscando trabajo."
+      },
+      "es": "Mi hermana lleva un mes buscando trabajo.",
+      "accept": [
+        "Mi hermana lleva buscando trabajo un mes"
+      ]
+    },
+    {
+      "id": "hdh-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have known Carlos for a long time.",
+        "es": "Conozco a Carlos desde hace mucho tiempo."
+      },
+      "es": "Conozco a Carlos desde hace mucho tiempo.",
+      "accept": [
+        "Desde hace mucho tiempo conozco a Carlos",
+        "Conozco desde hace mucho tiempo a Carlos"
+      ]
+    },
+    {
+      "id": "hdh-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I was in Barcelona two summers ago.",
+        "es": "Estuve en Barcelona hace dos veranos."
+      },
+      "es": "Estuve en Barcelona hace dos veranos.",
+      "accept": [
+        "Hace dos veranos estuve en Barcelona"
+      ]
+    },
+    {
+      "id": "hdh-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The baby has been asleep since seven.",
+        "es": "El bebé duerme desde las siete."
+      },
+      "es": "El bebé duerme desde las siete.",
+      "accept": [
+        "Desde las siete duerme el bebé",
+        "Desde las siete el bebé duerme"
+      ]
+    },
+    {
+      "id": "hdh-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We met at a party a year ago.",
+        "es": "Nos conocimos en una fiesta hace un año."
+      },
+      "es": "Nos conocimos en una fiesta hace un año.",
+      "accept": [
+        "Hace un año nos conocimos en una fiesta",
+        "Nos conocimos hace un año en una fiesta",
+        "En una fiesta nos conocimos hace un año",
+        "Hace un año en una fiesta nos conocimos"
+      ]
     }
   ]
 }

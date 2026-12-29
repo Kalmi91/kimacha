@@ -8,6 +8,9 @@
 
 import { Platform } from 'react-native';
 
+import { freePlayer } from './freePlayer';
+import { makePackPlayer } from './packPlayer';
+
 export interface PackPlayOptions {
   rate?: number;
   onDone?: () => void;
@@ -36,12 +39,7 @@ function release(run: Current): void {
   } catch {
     // already removed
   }
-  try {
-    run.player?.pause();
-    run.player?.remove();
-  } catch {
-    // already released
-  }
+  freePlayer(run.player);
 }
 
 export function stopPack(): void {
@@ -70,8 +68,7 @@ export function playPackFile(path: string, options: PackPlayOptions = {}): void 
     options.onFail?.();
   };
   try {
-    const { createAudioPlayer } = require('expo-audio') as typeof import('expo-audio');
-    const player = createAudioPlayer({ uri: `file://${path}` });
+    const player = makePackPlayer(path);
     run.player = player;
     run.sub = player.addListener('playbackStatusUpdate', status => {
       if (run.finished) return;

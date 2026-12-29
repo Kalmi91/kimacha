@@ -7,31 +7,47 @@ import Colors from '@/constants/Colors';
 import { fontSize, spacing } from '@/constants/Theme';
 import { reminderAvailable, useDailyReminder } from '@/lib/dailyReminder';
 import { t } from '@/lib/i18n';
+import { recallDue, type FlowRow } from '@/lib/learn/a1Flow';
 import { addDays, type Sm2Card } from '@/lib/sm2';
 import { useTheme } from '@/lib/ThemeContext';
 import { styles as pcicStyles } from './pcicStyles';
 
-/** The words that come up on the next learning day: the reviews due by then, and the cards parked until tomorrow. */
-export function dueTomorrow(cards: Iterable<Sm2Card>, srsDay: string, parked: readonly Sm2Card[]): number {
-  if (!srsDay) return parked.length;
-  const day = addDays(srsDay, 1);
+/**
+ * The words that come up on the next learning day: the reviews due by then, the cards parked until tomorrow, and the A1 beginner
+ * words that come back as a recall card (still 'new' cards, so the reviews do not have them).
+ */
+export function dueTomorrow(cards: Iterable<Sm2Card>, srsDay: string, parked: readonly Sm2Card[], flowRows: readonly FlowRow[] = [], today = srsDay): number {
   const ids = new Set(parked.map((c) => c.itemId));
+  if (today) for (const r of recallDue(flowRows, addDays(today, 1))) ids.add(r.itemId);
+  if (!srsDay) return ids.size;
+  const day = addDays(srsDay, 1);
   for (const c of cards) if ((c.state === 'review' || c.state === 'learning') && c.due <= day) ids.add(c.itemId);
   return ids.size;
 }
 
 // On the "done for today" screen: what waits tomorrow, and on Android the offer of a reminder (while it is off).
-export default function TomorrowNote({ cards, srsDay, parked, color }: { cards: Map<string, Sm2Card>; srsDay: string; parked: readonly Sm2Card[]; color: string }) {
+type Props = {
+  cards: Map<string, Sm2Card>;
+  srsDay: string;
+  parked: readonly Sm2Card[];
+  flowRows?: readonly FlowRow[];
+  today?: string;
+  color: string;
+  /** Another text for the line, from the number of words. */
+  line?: (n: number) => string;
+};
+
+export default function TomorrowNote({ cards, srsDay, parked, flowRows, today, color, line }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t().pcic;
   const reminder = useDailyReminder();
   const [offered] = useState(() => reminderAvailable() && !reminder.on);
-  const n = dueTomorrow(cards.values(), srsDay, parked);
+  const n = dueTomorrow(cards.values(), srsDay, parked, flowRows, today);
   if (n === 0 && !offered) return null;
   return (
     <View style={styles.box}>
-      {n > 0 ? <Text testID="learn-tomorrow" style={[styles.text, { color }]}>{s.tomorrowNote(n)}</Text> : null}
+      {n > 0 ? <Text testID="learn-tomorrow" style={[styles.text, { color }]}>{(line ?? s.tomorrowNote)(n)}</Text> : null}
       {offered && (reminder.on || reminder.denied) ? <Text testID="learn-remind-note" style={[styles.text, { color }]}>{reminder.on ? s.remindOn : s.remindDenied}</Text> : null}
       {offered && !reminder.on && !reminder.denied ? (
         <ActionButton

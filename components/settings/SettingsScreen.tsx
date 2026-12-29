@@ -6,6 +6,7 @@ import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
@@ -27,6 +28,7 @@ import { BIOLOGY_WORD_COUNT } from '@/lib/biology/count';
 import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
+import MariaRows from '@/components/settings/MariaRows';
 import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
@@ -39,7 +41,6 @@ import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideGrid 
 import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = versionLabel();
-
 // The settings row: BrutalBox on the brutalist palette, today's card row on the classic palette.
 function Row({ onPress, children }: { onPress?: () => void; children: ReactNode }) {
   const g = useGrammarColors();
@@ -81,13 +82,14 @@ export type SettingsSection = 'home' | 'learning' | 'voice' | 'data';
 
 export default function SettingsScreen({ section = 'home' }: { section?: SettingsSection }) {
   const dialog = useWideDialog();
+  const modalInsets = useModalInsets();
   const grid = useWideGrid(300).box;
   const { theme } = useTheme();
   // The active theme in the Themes row (name + sample).
   const { id: skinId, skin: activeSkin, mode } = useSkin();
   // In the stepper rows the label cannot be squeezed narrower than this; the stepper wraps below the label first
-  // (112 on a theme with a custom body font / enlarged / letter-spaced text, 64 on today's Neo-brutal and Classic looks: there it does not wrap).
-  const wideText = !!activeSkin.fonts.body || activeSkin.fontScale > 1 || activeSkin.spacingScope === 'all';
+  // (112 on a look or a theme with a custom body font / enlarged / letter-spaced text, 64 on today's Neo-brutal and Classic looks: there it does not wrap).
+  const wideText = !!activeSkin.fonts.body || activeSkin.fontScale > 1 || activeSkin.spacingScope === 'all' || !!activeSkin.look;
   const stepLabel = { minWidth: wideText ? 112 : 64 };
   const colors = Colors[theme];
   const arrowColor = legibleOn(colors.tint, colors.card, 3);
@@ -306,7 +308,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
       )}
 
       {reminderAvailable() && <Row><DailyReminderToggle /></Row>}
-
+      {direction[1] === 'es' && <MariaRows Row={Row} />}
       <Row>
         <View style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.settings.tiredButton}</Text>
@@ -425,11 +427,10 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
 
       <ScreenFeedback placement="header" level={level} languagePair={direction.join('→')} currentCard={section === 'home' ? 'settings-tab' : `settings-${section}`} />
 
-      {/* small sheet with the two directions, the
-          current one ticked, modeled on LevelPickerSheet (components/LevelPickerSheet.tsx). */}
+      {/* the sheet of the directions, the current one ticked, modeled on components/LevelPickerSheet.tsx. */}
       <Modal visible={section === 'learning' && directionSheetOpen} transparent animationType="slide" onRequestClose={() => setDirectionSheetOpen(false)}>
         <Pressable style={[styles.sheetOverlay, dialog.overlay]} onPress={() => setDirectionSheetOpen(false)}>
-          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), dialog.box]} onPress={() => {}}>
+          <Pressable style={[styles.sheet, { backgroundColor: colors.card }, themedSheetStyle(g), modalInsets.sheet(32), dialog.box]} onPress={() => {}}>
             <TitleText style={[styles.sheetTitle, { color: colors.text }]}>{s.settings.chooseDirection}</TitleText>
             <ScrollView style={{ maxHeight: sheetListMax }}>
             {supportedPairs.map(([src, tgt]) => {
@@ -486,8 +487,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
   },
-  // The direction switch's small sheet, modeled on the
-  // overlay/sheet styles of components/LevelPickerSheet.tsx.
+  // The direction switch's small sheet, modeled on components/LevelPickerSheet.tsx.
   sheetOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

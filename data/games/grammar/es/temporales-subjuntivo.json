@@ -377,6 +377,15 @@
     "en": "The word for when alone decides nothing, what matters is whether you mean the future or a habit. If it's about the future, you need the subjunctive. If it's about something habitual, the indicative stays. The same goes for other time words meaning as soon as, until, after and while when they point to the future. After the word meaning before that the subjunctive always appears, no matter how certain the event is. If both verbs share the same subject, there's no subjunctive, just the infinitive. After the word meaning since the indicative always appears. And when the same word is a question word, it also takes the indicative.",
     "es": "La palabra cuando por sí sola no decide nada, lo que importa es si te refieres al futuro o a un hábito. Si se trata del futuro, necesitas el subjuntivo. Si se trata de algo habitual, se queda el indicativo. Lo mismo vale para otras palabras de tiempo que significan en cuanto, hasta que, después de que y mientras cuando apuntan al futuro. Después de la palabra que significa antes de que siempre aparece el subjuntivo, por muy seguro que sea el hecho. Si los dos verbos comparten el mismo sujeto, no hay subjuntivo, solo el infinitivo. Después de la palabra que significa desde que siempre aparece el indicativo. Y cuando la misma palabra es interrogativa, también lleva indicativo."
   },
+  "glossary": [
+    {
+      "word": "empiece",
+      "gloss": {
+        "en": "(that) it starts",
+        "es": "subjuntivo de empezar: él, ella"
+      }
+    }
+  ],
   "items": [
     {
       "id": "sp-ch-01",
@@ -1109,11 +1118,7 @@
         "es": "Tú comes. Yo hago la tarea. (Antes de que…)"
       },
       "answer": "Antes de que tú comas, hago la tarea.",
-      "accept": [
-        "Antes de que comas, hago la tarea.",
-        "Hago la tarea antes de que comas.",
-        "Hago la tarea antes de que tú comas."
-      ],
+      "accept": ["Antes de que comas, hago la tarea.", "Hago la tarea antes de que comas.", "Hago la tarea antes de que tú comas.", "Antes de que tú comas, yo hago la tarea.", "Antes de que comas, yo hago la tarea.", "Yo hago la tarea antes de que comas.", "Yo hago la tarea antes de que tú comas."],
       "wordIds": [
         "25",
         "76",
@@ -1218,6 +1223,7 @@
         "salga",
         "comamos"
       ],
+      "accept": [[], [], ["comemos"]],
       "tr": {
         "en": "I always call my mom when I leave work. Today I am going to call her when I leave at five. After we eat, we go to the park.",
         "es": "Siempre llamo a mi mamá cuando yo salgo (salir) del trabajo. Hoy la voy a llamar cuando yo salga (salir) a las cinco. Después de que nosotros comamos (comer), vamos al parque."
@@ -1537,6 +1543,487 @@
         "es": "Estudio hasta que entienda."
       },
       "es": "Estudio hasta que entienda."
+    },
+    {
+      "id": "sp-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "I have money. I buy a house. (when, in the future)",
+        "es": "Tengo dinero. Compro una casa. (Cuando…)"
+      },
+      "answer": "Cuando tenga dinero, compro una casa.",
+      "accept": [
+        "Compro una casa cuando tenga dinero.",
+        "Cuando tenga dinero, voy a comprar una casa.",
+        "Cuando tenga dinero, compraré una casa.",
+        "Cuando yo tenga dinero, compro una casa."
+      ],
+      "wordIds": [
+        "16",
+        "144",
+        "1194",
+        "166"
+      ],
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: cuando tenga.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: cuando tenga."
+      }
+    },
+    {
+      "id": "sp-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "The sun comes out. We go to the beach. (as soon as)",
+        "es": "Sale el sol. Vamos a la playa. (En cuanto…)"
+      },
+      "answer": "En cuanto salga el sol, vamos a la playa.",
+      "accept": [
+        "Vamos a la playa en cuanto salga el sol.",
+        "En cuanto salga el sol, iremos a la playa.",
+        "En cuanto el sol salga, vamos a la playa."
+      ],
+      "wordIds": [
+        "199",
+        "33",
+        "1328"
+      ],
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: en cuanto salga.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: en cuanto salga."
+      }
+    },
+    {
+      "id": "sp-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "It rains. We go back home. (before)",
+        "es": "Llueve. Volvemos a casa. (Antes de que…)"
+      },
+      "answer": "Antes de que llueva, volvemos a casa.",
+      "accept": [
+        "Volvemos a casa antes de que llueva.",
+        "Antes de que llueva, volveremos a casa.",
+        "Antes de que llueva, vamos a volver a casa."
+      ],
+      "wordIds": [
+        "670",
+        "201",
+        "1194",
+        "171"
+      ],
+      "why": {
+        "en": "Antes de que always takes the subjunctive: antes de que llueva.",
+        "es": "Antes de que lleva siempre subjuntivo: antes de que llueva."
+      }
+    },
+    {
+      "id": "sp-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "The doctor arrives. We wait here. (until)",
+        "es": "El médico llega. Esperamos aquí. (Hasta que…)"
+      },
+      "answer": "Esperamos aquí hasta que el médico llegue.",
+      "accept": [
+        "Esperamos aquí hasta que llegue el médico.",
+        "Hasta que el médico llegue, esperamos aquí.",
+        "Hasta que llegue el médico, esperamos aquí.",
+        "Esperaremos aquí hasta que llegue el médico."
+      ],
+      "wordIds": [
+        "149",
+        "150",
+        "9",
+        "183"
+      ],
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: hasta que llegue.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: hasta que llegue."
+      }
+    },
+    {
+      "id": "sp-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "presente",
+        "to": "subjuntivo-presente"
+      },
+      "prompt": {
+        "en": "We have dinner. I tell you everything. (after)",
+        "es": "Cenamos. Te cuento todo. (Después de que…)"
+      },
+      "answer": "Después de que cenemos, te cuento todo.",
+      "accept": [
+        "Te cuento todo después de que cenemos.",
+        "Después de que cenemos, te voy a contar todo.",
+        "Después de que cenemos, te contaré todo."
+      ],
+      "wordIds": [
+        "877",
+        "730",
+        "97",
+        "170"
+      ],
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: después de que cenemos.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: después de que cenemos."
+      }
+    },
+    {
+      "id": "sp-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando ___ (volver, yo) del trabajo, voy a cocinar. Siempre cocino cuando ___ (volver, yo) temprano.",
+      "answers": [
+        "vuelva",
+        "vuelvo"
+      ],
+      "tr": {
+        "en": "When I get back from work, I'm going to cook. I always cook when I get back early.",
+        "es": "Cuando vuelva (volver, yo) del trabajo, voy a cocinar. Siempre cocino cuando vuelvo (volver, yo) temprano."
+      },
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: a plan: cuando vuelva, a habit: cuando vuelvo.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: plan: cuando vuelva, costumbre: cuando vuelvo."
+      }
+    },
+    {
+      "id": "sp-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Antes de ___ (dormir), leo un poco. Antes de que los niños ___ (dormir), les cuento una historia.",
+      "answers": [
+        "dormir",
+        "duerman"
+      ],
+      "tr": {
+        "en": "Before sleeping, I read a little. Before the children sleep, I tell them a story.",
+        "es": "Antes de dormir (dormir), leo un poco. Antes de que los niños duerman (dormir), les cuento una historia."
+      },
+      "why": {
+        "en": "If the person is the same, antes de and después de take an infinitive: antes de dormir, another person: antes de que duerman.",
+        "es": "Si la persona es la misma, antes de y después de llevan infinitivo: antes de dormir, otra persona: antes de que duerman."
+      }
+    },
+    {
+      "id": "sp-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Voy a trabajar aquí hasta que ___ (encontrar, yo) algo mejor. En cuanto lo ___ (saber, yo), te lo digo.",
+      "answers": [
+        "encuentre",
+        "sepa"
+      ],
+      "tr": {
+        "en": "I'm going to work here until I find something better. As soon as I know, I'll tell you.",
+        "es": "Voy a trabajar aquí hasta que encuentre (encontrar, yo) algo mejor. En cuanto lo sepa (saber, yo), te lo digo."
+      },
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: hasta que encuentre, en cuanto lo sepa.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: hasta que encuentre, en cuanto lo sepa."
+      }
+    },
+    {
+      "id": "sp-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Cuando ___ (ser, tú) mayor, vas a entender esto. Cuando yo ___ (ser) vieja, voy a vivir en el campo.",
+      "answers": [
+        "seas",
+        "sea"
+      ],
+      "tr": {
+        "en": "When you are older, you are going to understand this. When I'm old, I'm going to live in the country.",
+        "es": "Cuando seas (ser, tú) mayor, vas a entender esto. Cuando yo sea (ser) vieja, voy a vivir en el campo."
+      },
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: cuando seas, cuando sea.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: cuando seas, cuando sea."
+      }
+    },
+    {
+      "id": "sp-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Los sábados, cuando mis amigos ___ (venir), jugamos cartas. El próximo sábado, cuando ___ (venir), vamos a ver una película.",
+      "answers": [
+        "vienen",
+        "vengan"
+      ],
+      "tr": {
+        "en": "On Saturdays, when my friends come, we play cards. Next Saturday, when they come, we are going to watch a film.",
+        "es": "Los sábados, cuando mis amigos vienen (venir), jugamos cartas. El próximo sábado, cuando vengan (venir), vamos a ver una película."
+      },
+      "why": {
+        "en": "If it is a habit, it takes the indicative: los sábados vienen, el próximo sábado vengan.",
+        "es": "Si es una costumbre, va indicativo: los sábados vienen, el próximo sábado vengan."
+      }
+    },
+    {
+      "id": "sp-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Cuando tendré vacaciones, voy a viajar.",
+      "wrongIndex": 1,
+      "answer": "tenga",
+      "explain": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: cuando tenga.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: cuando tenga."
+      },
+      "tr": {
+        "en": "When I have holidays, I'm going to travel.",
+        "es": "Cuando tenga vacaciones, voy a viajar."
+      }
+    },
+    {
+      "id": "sp-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Te llamo antes de que sales de casa.",
+      "wrongIndex": 5,
+      "answer": "salgas",
+      "explain": {
+        "en": "Antes de que always takes the subjunctive: antes de que salgas.",
+        "es": "Antes de que lleva siempre subjuntivo: antes de que salgas."
+      },
+      "tr": {
+        "en": "I'll call you before you leave home.",
+        "es": "Te llamo antes de que salgas de casa."
+      }
+    },
+    {
+      "id": "sp-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Siempre desayuno cuando me levante.",
+      "wrongIndex": 4,
+      "answer": "levanto",
+      "explain": {
+        "en": "If it is a habit, it takes the indicative: cuando me levanto.",
+        "es": "Si es una costumbre, va indicativo: cuando me levanto."
+      },
+      "tr": {
+        "en": "I always have breakfast when I get up.",
+        "es": "Siempre desayuno cuando me levanto."
+      }
+    },
+    {
+      "id": "sp-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Después de como, lavo los platos.",
+      "wrongIndex": 2,
+      "answer": "comer",
+      "explain": {
+        "en": "If the person is the same, antes de and después de take an infinitive: después de comer.",
+        "es": "Si la persona es la misma, antes de y después de llevan infinitivo: después de comer."
+      },
+      "tr": {
+        "en": "After eating, I wash the dishes.",
+        "es": "Después de comer, lavo los platos."
+      }
+    },
+    {
+      "id": "sp-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mañana, en cuanto deja de llover, salimos.",
+      "wrongIndex": 3,
+      "answer": "deje",
+      "explain": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: en cuanto deje.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: en cuanto deje."
+      },
+      "tr": {
+        "en": "Tomorrow, as soon as it stops raining, we'll go out.",
+        "es": "Mañana, en cuanto deje de llover, salimos."
+      }
+    },
+    {
+      "id": "sp-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "ser",
+        "ir"
+      ],
+      "es": "Cuando ___ (tú), llámame, por favor.",
+      "word": "poder",
+      "answer": "puedas",
+      "tr": {
+        "en": "When you can, call me, please.",
+        "es": "Cuando puedas (tú), llámame, por favor."
+      },
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: cuando puedas.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: cuando puedas."
+      }
+    },
+    {
+      "id": "sp-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "volver",
+        "comer",
+        "leer"
+      ],
+      "es": "Vamos a cuidar a tu perro hasta que tú ___ de Madrid.",
+      "word": "volver",
+      "answer": "vuelvas",
+      "tr": {
+        "en": "We are going to look after your dog until you come back from Madrid.",
+        "es": "Vamos a cuidar a tu perro hasta que tú vuelvas de Madrid."
+      },
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: hasta que vuelvas.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: hasta que vuelvas."
+      }
+    },
+    {
+      "id": "sp-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "empezar",
+        "tener",
+        "vivir"
+      ],
+      "es": "Tenemos que llegar antes de que ___ la película.",
+      "word": "empezar",
+      "answer": "empiece",
+      "tr": {
+        "en": "We have to arrive before the film starts.",
+        "es": "Tenemos que llegar antes de que empiece la película."
+      },
+      "why": {
+        "en": "Antes de que always takes the subjunctive: antes de que empiece.",
+        "es": "Antes de que lleva siempre subjuntivo: antes de que empiece."
+      }
+    },
+    {
+      "id": "sp-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "llover",
+        "comer",
+        "abrir"
+      ],
+      "es": "Cada vez que ___, mi perro tiene miedo.",
+      "word": "llover",
+      "answer": "llueve",
+      "tr": {
+        "en": "Every time it rains, my dog is afraid.",
+        "es": "Cada vez que llueve, mi perro tiene miedo."
+      },
+      "why": {
+        "en": "If it is a habit, it takes the indicative: cada vez que llueve.",
+        "es": "Si es una costumbre, va indicativo: cada vez que llueve."
+      }
+    },
+    {
+      "id": "sp-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "cumplir",
+        "ser",
+        "abrir"
+      ],
+      "es": "Cuando mi hijo ___ dieciocho años, le voy a dar mi carro.",
+      "word": "cumplir",
+      "answer": "cumpla",
+      "tr": {
+        "en": "When my son turns eighteen, I'm going to give him my car.",
+        "es": "Cuando mi hijo cumpla dieciocho años, le voy a dar mi carro."
+      },
+      "why": {
+        "en": "If the action has not happened yet, the time word takes the subjunctive: cuando cumpla.",
+        "es": "Si la acción todavía no pasó, después de la palabra de tiempo va subjuntivo: cuando cumpla."
+      }
+    },
+    {
+      "id": "sp-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Call me when you get to the hotel.",
+        "es": "Llámame cuando llegues al hotel."
+      },
+      "es": "Llámame cuando llegues al hotel.",
+      "accept": [
+        "Cuando llegues al hotel llámame"
+      ]
+    },
+    {
+      "id": "sp-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I want to eat something before leaving.",
+        "es": "Quiero comer algo antes de salir."
+      },
+      "es": "Quiero comer algo antes de salir.",
+      "accept": [
+        "Antes de salir quiero comer algo"
+      ]
+    },
+    {
+      "id": "sp-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We'll leave as soon as the rain ends.",
+        "es": "Salimos en cuanto termine la lluvia."
+      },
+      "es": "Salimos en cuanto termine la lluvia.",
+      "accept": [
+        "En cuanto termine la lluvia salimos"
+      ]
+    },
+    {
+      "id": "sp-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When I was a girl I lived in Puebla.",
+        "es": "Cuando era niña vivía en Puebla."
+      },
+      "es": "Cuando era niña vivía en Puebla.",
+      "accept": [
+        "Vivía en Puebla cuando era niña"
+      ]
+    },
+    {
+      "id": "sp-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Don't say anything until I come back.",
+        "es": "No digas nada hasta que vuelva."
+      },
+      "es": "No digas nada hasta que vuelva.",
+      "accept": [
+        "Hasta que vuelva no digas nada"
+      ]
     }
   ]
 }

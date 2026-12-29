@@ -3,6 +3,7 @@
 // table, except for adjustments made for the contrast rule. The font names are strings:
 // loading (useFonts) is done by constants/Fonts.ts under the same names.
 import { BASE, ON_FILL, PALETTE_FILLS, type FillPaletteId, type GrammarPaletteId } from './GrammarPalettes';
+import { FOLK_NIGHT } from './folkNight';
 
 export type SkinMode = 'light' | 'dark';
 
@@ -10,7 +11,7 @@ export type SkinId =
   | 'brutal' | 'deco' | 'loteria' | 'senior' | 'konnyu' | 'retro95' | 'y2k' | 'kawaii'
   | 'gamer' | 'botanikus' | 'zen' | 'diszlexia' | 'szocreal' | 'plakat' | 'csillampony'
   | 'bauhaus' | 'popart' | 'szecesszio' | 'kalocsai' | 'memphis' | 'kodex' | 'graffiti'
-  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'classic';
+  | 'ukiyoe' | 'night' | 'vonal' | 'edes' | 'radio' | 'verseny' | 'nepi' | 'classic';
 
 export type SkinGroupId = 'looks' | 'ajanlott' | 'muveszet' | 'kultura' | 'hangulat' | 'olvasas';
 
@@ -56,6 +57,8 @@ export type SkinShape = {
   // night: the continuous progress bar's height and corner (read with colors.extra.progressTrack / progressFill).
   barHeight?: number;
   barRadius?: number;
+  // verseny: the push buttons are parallelograms leaning right, this many px at each side (components/SlantFill.tsx).
+  slant?: number;
 };
 
 export type SkinFonts = { title: string | null; word: string | null; body: string | null };
@@ -87,12 +90,12 @@ export type Skin = {
   soft?: { radius: number };
   // Night: the alternative tab icon set + capsule (app/(tabs)/_layout.tsx).
   tabIcons?: 'alt';
-  // The four looks (E Rooftop night, H One line, D Sweet, A Kitchen radio): their own header, new-word card and tab bar.
+  // The six looks (E Rooftop night, H One line, D Sweet, A Kitchen radio, B Race day, C Folk night): their own header, new-word card and tab bar.
   // Everything new hangs on this field; a theme without it looks as before.
-  look?: 'night' | 'line' | 'sweet' | 'radio';
+  look?: 'night' | 'line' | 'sweet' | 'radio' | 'race' | 'folk';
   // A one-weight font: how a bold part stands out (a bold file of its own, or the accent colour). It goes with the font
   // into a mix.
-  boldAs?: 'jost' | 'accent' | 'bitter';
+  boldAs?: 'jost' | 'bitter' | 'barlow' | 'karla' | 'lexend';
 };
 
 // The ShipporiMincho TTF is too large (8.6 MB), so Spectral-Light is registered instead
@@ -109,6 +112,7 @@ export function brutalSkinColors(id: FillPaletteId): Record<SkinMode, SkinColors
 }
 
 const flowers = { flower1: '#E2231A', flower2: '#F28AB2', flower3: '#2B6CB0', flower4: '#2E8B3A', flower5: '#F2B705' };
+const nightFlowers = { flower1: '#FF4A3D', flower2: '#FF9CC2', flower3: '#6FAEF0', flower4: '#4FB85C', flower5: '#FFCB2E' };
 
 export const SKINS: Record<SkinId, Skin> = {
   brutal: {
@@ -138,11 +142,16 @@ export const SKINS: Record<SkinId, Skin> = {
   loteria: {
     id: 'loteria',
     group: 'kultura',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#F4E3C1', paper: '#FFFFFF', ink: '#111111', mu: '#5A4320', a: '#C8102E', onA: '#FFFFFF', b: '#0072CE',
         extra: { flag1: '#E4007C', flag2: '#FF8200', flag3: '#00A651', flag4: '#0072CE', flag5: '#FFD100' },
+      },
+      // The fiesta after dark: the card's cream becomes the ink, the flags glow and bulbs hang between them.
+      dark: {
+        bg: '#17112B', paper: '#251B42', ink: '#FFEFCF', mu: '#CDB68E', a: '#FF6159', onA: '#17112B', b: '#4DB5FF',
+        extra: { flag1: '#FF4FA3', flag2: '#FF9A2E', flag3: '#2FCB74', flag4: '#3FA9F5', flag5: '#FFD83D', bulb: '#FFE9A8' },
       },
     },
     shape: { borderWidth: 3, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },
@@ -182,11 +191,17 @@ export const SKINS: Record<SkinId, Skin> = {
   retro95: {
     id: 'retro95',
     group: 'hangulat',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#008383', paper: '#C0C0C0', ink: '#000000', mu: '#000000', a: '#000080', onA: '#FFFFFF',
         extra: { field: '#FFFFFF', bevelLight: '#FFFFFF', bevelDark: '#808080' },
+      },
+      // Night: charcoal windows on the teal desktop after dark. The navy is unreadable as text on them, so `a` is its
+      // light tint and only the title bar stays navy.
+      dark: {
+        bg: '#002B2B', paper: '#303030', ink: '#E6E6E6', mu: '#BDBDBD', a: '#7FA3E8', onA: '#00003C',
+        extra: { field: '#141414', bevelLight: '#8A8A8A', bevelDark: '#0A0A0A', titleBar: '#000080', onTitleBar: '#FFFFFF' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, bevel: true },
@@ -198,11 +213,16 @@ export const SKINS: Record<SkinId, Skin> = {
   y2k: {
     id: 'y2k',
     group: 'hangulat',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#E9E3FF', paper: '#FFFFFF', ink: '#111111', mu: '#4A4560', a: '#111111', onA: '#B8FF5C', b: '#B8FF5C',
         extra: { sticker: '#FF9BD2' },
+      },
+      // Night: deep violet; lime stays where it is by day, the sticker's pink replaces the black fill.
+      dark: {
+        bg: '#150F2E', paper: '#241B47', ink: '#F4F0FF', mu: '#B8AEDD', a: '#FF9BD2', onA: '#111111', b: '#B8FF5C', onB: '#111111',
+        extra: { sticker: '#FF9BD2', star: '#B8FF5C' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 22, buttonRadius: 999, shadowOffset: 0 },
@@ -213,11 +233,16 @@ export const SKINS: Record<SkinId, Skin> = {
   kawaii: {
     id: 'kawaii',
     group: 'hangulat',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFF1EC', paper: '#FFFFFF', ink: '#5A3E4B', mu: '#81606C', a: '#BFF0DC', onA: '#1E5E46', b: '#E5DBFF', onB: '#4B3A80',
         border: '#FFD1C1', extra: { icon: '#FF8FA3', tintText: '#1C7852' },
+      },
+      // Bedtime: a plum room, the same mint and lavender pastels, a dusty pink frame; the face sleeps (components/skins/kawaii.tsx).
+      dark: {
+        bg: '#2B1D31', paper: '#3A2943', ink: '#FFEAE4', mu: '#D6B4C6', a: '#BFF0DC', onA: '#1B523D', b: '#D3C4FF', onB: '#3B2B6E',
+        border: '#7A5470', extra: { icon: '#FF9DB0' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border' },
@@ -307,13 +332,13 @@ export const SKINS: Record<SkinId, Skin> = {
       },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 7 },
-    fonts: { title: 'Lexend', word: 'Pacifico', body: 'Lexend' },
+    fonts: { title: 'Lexend-SemiBold', word: 'Pacifico', body: 'Lexend' },
     fontScale: 1,
     letterSpacing: 0,
     soft: { radius: 16 },
     tabIcons: 'alt',
     look: 'sweet',
-    boldAs: 'accent',
+    boldAs: 'lexend',
   },
   // Kitchen radio (look A): sage ground, white cards with a green frame, a green tab bar, yellow for the active tab,
   // red for "New word". Bitter on the whole screen.
@@ -345,6 +370,41 @@ export const SKINS: Record<SkinId, Skin> = {
     look: 'radio',
     boldAs: 'bitter',
   },
+  // Race day (look B): steel ground, black bar and word panel, orange for the main button, slanted buttons, Barlow
+  // Condensed italic on the whole screen. Orange does not read as text on white or steel: there the ink is used.
+  verseny: {
+    id: 'verseny',
+    group: 'looks',
+    modes: ['light', 'dark'],
+    colors: {
+      light: {
+        bg: '#C9CED6', paper: '#FFFFFF', ink: '#0E1116', mu: '#454C57', a: '#FF5A1F', onA: '#0E1116', b: '#0E1116', onB: '#FFFFFF', border: '#0E1116',
+        extra: {
+          progressTrack: '#FFFFFF', progressFill: '#FF5A1F', wrong: '#A02A08', danger: '#F0443A', statusBar: '#C9CED6', tabBar: '#0E1116', onTabBar: '#C9CED6', feedbackPaper: '#EEF0F3',
+          plainBlank: '1', barEdge: '#0E1116', panel: '#0E1116', onPanel: '#FFFFFF', panelMu: '#C9CED6',
+        },
+      },
+      // The night race: the track in the dark, the same orange.
+      dark: {
+        bg: '#14181F', paper: '#1F252E', ink: '#F4F6F9', mu: '#A9B1BD', a: '#FF5A1F', onA: '#0E1116', b: '#C9CED6', onB: '#0E1116', border: '#6E7888',
+        extra: {
+          progressTrack: '#0B0E13', progressFill: '#FF5A1F', wrong: '#FF8A5C', success: '#4ADE80', danger: '#FF8A7A', warning: '#FBBF24', statusBar: '#14181F', tabBar: '#07090C', onTabBar: '#C9CED6',
+          feedbackPaper: '#333B48', plainBlank: '1', barEdge: '#6E7888', panel: '#262D38', onPanel: '#FFFFFF', panelMu: '#C9CED6',
+        },
+      },
+    },
+    shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, borderColor: 'border', barHeight: 14, barRadius: 0, slant: 12 },
+    fonts: { title: 'BarlowCondensed-ExtraBold', word: 'BarlowCondensed-ExtraBold', body: 'BarlowCondensed' },
+    // a condensed font looks smaller than the others at the same size; displayScale takes it back on the large title and word
+    fontScale: 1.12,
+    displayScale: 0.9,
+    letterSpacing: 0,
+    soft: { radius: 2 },
+    tabIcons: 'alt',
+    look: 'race',
+    boldAs: 'barlow',
+  },
+  nepi: FOLK_NIGHT,
   botanikus: {
     id: 'botanikus',
     group: 'hangulat',
@@ -391,9 +451,10 @@ export const SKINS: Record<SkinId, Skin> = {
   szocreal: {
     id: 'szocreal',
     group: 'ajanlott',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#E8D9B5', paper: '#F5E9C8', ink: '#3B2A1A', mu: '#6E5A40', a: '#A4161A', onA: '#F5E9C8', b: '#C98B2B' },
+      dark: { bg: '#1B1210', paper: '#2A1C17', ink: '#F5E9C8', mu: '#C2AE88', a: '#BF2A22', onA: '#F5E9C8', b: '#E0A33A' },
     },
     shape: { borderWidth: 4, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, doubleFrame: true },
     fonts: { title: 'Playfair-Black', word: 'Playfair-Black', body: null },
@@ -404,9 +465,15 @@ export const SKINS: Record<SkinId, Skin> = {
   plakat: {
     id: 'plakat',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#F2E8D5', paper: '#F2E8D5', ink: '#111111', mu: '#3A3A3A', a: '#CC241C', onA: '#F2E8D5', b: '#111111' },
+      // The same poster printed on black: cream ink (and disc), the red is brighter so it reads on black too.
+      // The background band is a deeper red: cream text can run over it.
+      dark: {
+        bg: '#141210', paper: '#141210', ink: '#F2E8D5', mu: '#C4B9A3', a: '#EE4A38', onA: '#141210', b: '#F2E8D5',
+        extra: { stripe: '#8C1B15' },
+      },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },
     fonts: { title: 'RussoOne', word: 'Oswald-Bold', body: null },
@@ -418,11 +485,15 @@ export const SKINS: Record<SkinId, Skin> = {
   csillampony: {
     id: 'csillampony',
     group: 'ajanlott',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFE6F7', paper: '#FFFFFF', ink: '#6B2D7B', mu: '#875795', a: '#E3008C', onA: '#FFFFFF', b: '#E3D4FF', onB: '#5B3A8C',
         border: '#F3B7E6',
+      },
+      dark: {
+        bg: '#1E1035', paper: '#2D1A4C', ink: '#FFE3F6', mu: '#CDB0E3', a: '#FF7AC8', onA: '#2A0A2E', b: '#4B3480', onB: '#EADCFF',
+        border: '#76489C',
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 24, buttonRadius: 999, shadowOffset: 0, borderColor: 'border' },
@@ -433,9 +504,10 @@ export const SKINS: Record<SkinId, Skin> = {
   bauhaus: {
     id: 'bauhaus',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#F1EDE4', paper: '#FFFFFF', ink: '#111111', mu: '#444444', a: '#E32D1D', onA: '#FFFFFF', b: '#1E4E9C', c: '#F2C12E' },
+      dark: { bg: '#141311', paper: '#23211D', ink: '#F1EDE4', mu: '#B9B3A6', a: '#F2503B', onA: '#141311', b: '#5C8FE6', onB: '#141311', c: '#F2C12E' },
     },
     shape: { borderWidth: 0, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0 },
     fonts: { title: 'Jost-Bold', word: 'Jost-Bold', body: 'Jost' },
@@ -446,21 +518,25 @@ export const SKINS: Record<SkinId, Skin> = {
   popart: {
     id: 'popart',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#FFE14D', paper: '#FFFFFF', ink: '#111111', mu: '#333333', a: '#E42B1B', onA: '#FFFFFF' },
+      // Night comic page: ink-blue ground, black bubbles, the light page's yellow as the line and the letters.
+      dark: { bg: '#15205E', paper: '#090C22', ink: '#FFEC8A', mu: '#C3C8E8', a: '#FF5240', onA: '#111111' },
     },
     shape: { borderWidth: 3, borderStyle: 'solid', radius: 40, buttonRadius: 0, shadowOffset: 0 },
     fonts: { title: 'Bangers', word: 'Bangers', body: null },
     fontScale: 1,
     letterSpacing: 0,
   },
+  // Night: a deep peacock green room, the frame and the buttons in lit verdigris, brighter gold and terracotta flowers.
   szecesszio: {
     id: 'szecesszio',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#F3EAD3', paper: '#FBF5E6', ink: '#1F3D3A', mu: '#4F6461', a: '#1F6F68', onA: '#F3EAD3', b: '#C8A24A', c: '#B5523B' },
+      dark: { bg: '#0D1F1E', paper: '#16302E', ink: '#F3EAD3', mu: '#B3BFB2', a: '#6DB8AC', onA: '#0D1F1E', b: '#D9B45C', c: '#DB7457' },
     },
     shape: {
       borderWidth: 2, borderStyle: 'solid', radius: [70, 70, 8, 8], buttonRadius: [14, 14, 4, 4], shadowOffset: 0,
@@ -473,9 +549,11 @@ export const SKINS: Record<SkinId, Skin> = {
   kalocsai: {
     id: 'kalocsai',
     group: 'kultura',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#FFFFFF', paper: '#FFFFFF', ink: '#1A1A1A', mu: '#555555', a: '#E2231A', onA: '#FFFFFF', b: '#2B6CB0', extra: flowers },
+      // Night: the same embroidery on black cloth, the thread colors lifted so they stay vivid on it.
+      dark: { bg: '#120F12', paper: '#1E191D', ink: '#FFF6EA', mu: '#C6BAB6', a: '#FF4A3D', onA: '#1A0A0A', b: '#6FAEF0', extra: nightFlowers },
     },
     shape: {
       borderWidth: 2, borderStyle: 'dashed', radius: 10, buttonRadius: 10, shadowOffset: 0, borderColor: 'a', secondaryBorderColor: 'b',
@@ -487,11 +565,17 @@ export const SKINS: Record<SkinId, Skin> = {
   memphis: {
     id: 'memphis',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: {
         bg: '#FFFFFF', paper: '#FFD23F', ink: '#111111', mu: '#333333', a: '#6C5CE7', onA: '#FFFFFF', b: '#FF5C8A', c: '#00B8A9',
         extra: { yellow: '#FFD23F' },
+      },
+      // At night the yellow and the purple swap places: purple card, yellow button. The background circle and triangle
+      // are deep, because light text can scroll over them.
+      dark: {
+        bg: '#14101F', paper: '#2E2459', ink: '#FFF8E7', mu: '#CDC4E6', a: '#FFD23F', onA: '#14101F', b: '#FF5C8A', c: '#00B8A9',
+        extra: { circle: '#4A3A8F', triangle: '#005F57' },
       },
     },
     shape: { borderWidth: 2, borderStyle: 'solid', radius: 0, buttonRadius: 999, shadowOffset: 6, shadowColor: 'b' },
@@ -503,9 +587,11 @@ export const SKINS: Record<SkinId, Skin> = {
   kodex: {
     id: 'kodex',
     group: 'muveszet',
-    modes: ['light'],
+    modes: ['light', 'dark'],
     colors: {
       light: { bg: '#EAD9B0', paper: '#F4E8C8', ink: '#2B1D0E', mu: '#5C4630', a: '#7A1F1F', onA: '#F4E8C8', b: '#D4AF37', border: '#8B6B3A' },
+      // Night: a leather binding by candlelight, cream letters, rubric red and gold.
+      dark: { bg: '#1B130B', paper: '#2A1E12', ink: '#F0E2BF', mu: '#BFAA82', a: '#E66A4E', onA: '#1B130B', b: '#D4AF37', border: '#9A7840' },
     },
     shape: { borderWidth: 1, borderStyle: 'solid', radius: 0, buttonRadius: 0, shadowOffset: 0, borderColor: 'border', doubleFrame: true },
     fonts: { title: 'UnifrakturMaguntia', word: 'IMFellEnglish', body: 'IMFellEnglish' },
@@ -559,7 +645,7 @@ export const SKIN_IDS = Object.keys(SKINS) as SkinId[];
 
 // Order in Settings (groups).
 export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
-  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio'] },
+  { id: 'looks', skins: ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] },
   { id: 'ajanlott', skins: ['brutal', 'deco', 'szocreal', 'csillampony', 'ukiyoe'] },
   { id: 'muveszet', skins: ['plakat', 'bauhaus', 'popart', 'szecesszio', 'memphis', 'kodex', 'graffiti'] },
   { id: 'kultura', skins: ['loteria', 'kalocsai'] },
@@ -567,8 +653,8 @@ export const SKIN_GROUPS: { id: SkinGroupId; skins: SkinId[] }[] = [
   { id: 'olvasas', skins: ['senior', 'konnyu', 'diszlexia'] },
 ];
 
-// The first-start picker: the three looks (the older themes are in Settings).
-export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio'];
+// The first-start picker: the six looks (the older themes are in Settings).
+export const ONBOARDING_SKINS: SkinId[] = ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'];
 
 // The fallback of a user who never chose a theme (and existed before the looks).
 export const DEFAULT_SKIN: SkinId = 'brutal';

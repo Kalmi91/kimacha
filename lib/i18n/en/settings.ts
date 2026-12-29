@@ -149,6 +149,8 @@ export default {
       vonal: 'One line',
       edes: 'Sweet',
       radio: 'Kitchen radio',
+      verseny: 'Race day',
+      nepi: 'Folk night',
       botanikus: 'Botanical',
       zen: 'Zen',
       diszlexia: 'Dyslexia font',

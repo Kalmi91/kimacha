@@ -4,6 +4,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { Text } from '@/components/KText';
 import type { Level } from '@/data/words';
 import { GlossRuns, LessonGlossProvider } from '@/components/grammar/LessonGloss';
+import { speak } from '@/lib/speech';
 import { makeFlush } from '@/test-utils/flush';
 
 jest.mock('@/lib/ThemeContext', () => ({ useTheme: () => ({ theme: 'light' }) }));
@@ -43,6 +44,16 @@ describe('tap-to-translate in a hu lesson', () => {
     fireEvent.press(de.getByText('tanár'));
     await flush();
     expect(de.getByText('der Lehrer')).toBeTruthy();
+  });
+
+  it.each([['alma', 'the apple'], ['ágy', 'the bed']])('the bubble shows and says "%s" without its article', async (word, meaning) => {
+    const view = show(word, 'A1');
+    fireEvent.press(view.getByTestId('gloss-word'));
+    await flush();
+    expect(view.getByText(meaning)).toBeTruthy();
+    expect(view.queryByText(`az ${word}`)).toBeNull();
+    fireEvent.press(view.getByTestId('gloss-speak'));
+    expect(speak).toHaveBeenCalledWith(word, expect.anything());
   });
 
   it('an A1 word in an A2 lesson has no tap target', () => {

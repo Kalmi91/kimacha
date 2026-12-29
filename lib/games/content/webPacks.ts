@@ -3,6 +3,10 @@
 // dist/content/<pack>.json (scripts/build-web-content.mjs), fetched by the web gate (components/cloud/CloudGate.tsx) before the app mounts.
 import { WEB_PACKS } from './webPacks.generated';
 
+// the list of the looks' word pictures (data/wordArtLooks.web.ts) comes the same way
+const WORD_ART = 'word-art';
+const NAMES = [...WEB_PACKS.map((p) => p.name), WORD_ART];
+
 const cache = new Map<string, Record<string, unknown>>();
 let inflight: Promise<void> | null = null;
 
@@ -14,16 +18,28 @@ export function packEntry<T>(pack: string, id: string): T {
   return entries[id] as T;
 }
 
+/** Puts the tasks that the packs hide from older bundles (`itemsNew`, scripts/lib/late-items.mjs) back in their places. */
+export function withLateItems(entry: unknown): unknown {
+  const { itemsNew, ...lesson } = entry as { items: unknown[]; itemsNew?: [number, unknown][] };
+  if (!itemsNew) return entry;
+  const items = [...lesson.items];
+  // ascending places, so each one is final when its task goes in
+  for (const [place, item] of itemsNew) items.splice(place, 0, item);
+  return { ...lesson, items };
+}
+
 /** Fetches every pack in parallel. Runs once (later calls get the same promise); after a failure the next call tries again. */
 export function prefetchContentPacks(): Promise<void> {
   if (!inflight) {
     const run = Promise.all(
-      WEB_PACKS.map(async ({ name }) => {
+      NAMES.map(async (name) => {
         // no-cache: the pack's URL stays the same across deploys, so the browser revalidates it (a 304 when unchanged) instead of
         // serving an old pack to a new bundle
         const res = await fetch(`/content/${name}.json`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`web content pack ${name}: HTTP ${res.status}`);
-        cache.set(name, (await res.json()) as Record<string, unknown>);
+        const entries = (await res.json()) as Record<string, unknown>;
+        if (name !== WORD_ART) for (const id of Object.keys(entries)) entries[id] = withLateItems(entries[id]);
+        cache.set(name, entries);
       }),
     ).then(() => undefined);
     inflight = run;

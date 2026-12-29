@@ -9,6 +9,7 @@ import { t } from '@/lib/i18n';
 import { learnTipBody } from '@/lib/learnTipText';
 import { closeLearnTip, turnOffLearnTips, useLearnTip } from '@/lib/learnTips';
 import { useTheme } from '@/lib/ThemeContext';
+import { useModalInsets } from '@/lib/useModalInsets';
 
 // The one-time tips of the Words screen for Hungarian learners (lib/learnTips.ts). The texts name the buttons
 // with the labels the learner really sees on the typing card.
@@ -16,6 +17,7 @@ export default function LearnTip() {
   const tip = useLearnTip();
   const accentIntroOpen = useHuAccentIntroOpen();
   const { theme } = useTheme();
+  const modalInsets = useModalInsets();
   const router = useRouter();
   const s = t();
   if (!tip || accentIntroOpen) return null;
@@ -24,7 +26,7 @@ export default function LearnTip() {
   const body = learnTipBody(tip);
   return (
     <Modal transparent animationType="fade" onRequestClose={closeLearnTip}>
-      <View style={styles.backdrop}>
+      <View style={[styles.backdrop, modalInsets.overlay(spacing.lg)]}>
         <View testID="learn-tip" style={[styles.card, { backgroundColor: colors.card }]}>
           <Text style={[styles.title, { color: colors.text }]}>{text.title}</Text>
           <Text style={[styles.body, { color: colors.text }]}>{body}</Text>

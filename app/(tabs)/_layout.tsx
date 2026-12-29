@@ -3,12 +3,13 @@ import { Platform, Pressable, StyleSheet, View, type ColorValue } from 'react-na
 import { Text } from '@/components/KText';
 import { Tabs } from 'expo-router';
 import { HeaderTitle, useRoute } from 'expo-router/react-navigation';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 
 import { BetaSticker } from '@/components/BetaSticker';
 import { WideColumn } from '@/components/WideColumn';
-import { lookTabIcon } from '@/components/lookTabIcon';
-import { RADIO_HOVER, sideLabelColor, sideMenuStyles } from '@/components/SideMenu';
+import { filledBar, lookTabIcon } from '@/components/lookTabIcon';
+import { BAR_HOVER, sideLabelColor, sideMenuStyles } from '@/components/SideMenu';
 import Colors from '@/constants/Colors';
 import { radius, spacing } from '@/constants/Theme';
 
@@ -21,7 +22,7 @@ import { useSkinDecor } from '@/components/skins';
 import { t } from '@/lib/i18n';
 import { useHasSession } from '@/lib/cloud/useHasSession';
 import { loadNews, useNewsUnseen } from '@/lib/cloud/news';
-import { FeedbackHeaderProvider } from '@/lib/feedbackHeader';
+import { FeedbackHeaderProvider, type HeaderRow, type HeaderTitleProps } from '@/lib/feedbackHeader';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
 import { useWebKeyboardOpen } from '@/lib/webKeyboard';
 import { SIDE_BAR, useWideLayout } from '@/lib/useWideLayout';
@@ -29,7 +30,8 @@ import { SIDE_BAR, useWideLayout } from '@/lib/useWideLayout';
 type TabOptions = Exclude<NonNullable<ComponentProps<typeof Tabs.Screen>['options']>, (...args: never[]) => unknown>;
 type TabButtonProps = Parameters<NonNullable<TabOptions['tabBarButton']>>[0];
 
-function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitle>) {
+// `row`: what the screen draws around its own title (the Learn tab of the looks), see lib/feedbackHeader.tsx.
+function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof HeaderTitle> & { row?: HeaderRow }) {
   const { name } = useRoute();
   const beta = name === 'sentences' || name === 'speak' || name === 'exam-tab' || name === 'practice';
   const { theme } = useTheme();
@@ -54,8 +56,10 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
       </Text>
     </HeaderOrnament>
   ) : (
-    <HeaderTitle {...props} style={[props.style, big]} onLayout={beta ? undefined : onLayout} />
+    // with a row under it the title grows only a little with a large system font: the header's height is fixed
+    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} style={[props.style, big]} onLayout={beta || row ? undefined : onLayout} />
   );
+  if (row) return <View onLayout={onLayout}>{row(title)}</View>;
   if (!beta) return title;
   return (
     <View onLayout={onLayout} style={styles.headerRow}>
@@ -64,6 +68,8 @@ function TabHeaderTitle({ onLayout, ...props }: ComponentProps<typeof HeaderTitl
     </View>
   );
 }
+
+const tabTitle = (props: HeaderTitleProps, row?: HeaderRow) => <TabHeaderTitle {...props} row={row} />;
 
 export default function TabLayout() {
   const { theme } = useTheme();
@@ -81,11 +87,15 @@ export default function TabLayout() {
   }, []);
   // A laptop browser: a side bar with labels instead of the bottom bar.
   const wide = useWideLayout();
+  // The bar pads its icons by this much (Android's three buttons: 48 dp). Its default height grows with it, a height set
+  // here does not: without the addition Sweet's and Kitchen radio's icons ran under the buttons.
+  const navigationBar = useSafeAreaInsets().bottom;
 
   // On the brutalist palette the active icon sits on a filled square with an ink border.
   // The three looks (skin.tabIcons 'alt'): Light-weight alternative icons. The active one: night in a pink-cyan capsule,
-  // One line in red, Sweet white in a filled circle, Kitchen radio ink on a yellow square (its bar is green, the rest white).
+  // One line in red, Sweet white in a filled circle, Kitchen radio, Race day and Folk night ink on their own colour (filledBar).
   const alt = skin.tabIcons === 'alt' && !!g.soft;
+  const bar = filledBar(skin.look, g);
   const tabIcon = (name: SymbolViewProps['name'], color: ColorValue, focused: boolean) => {
     if (alt) {
       return lookTabIcon(name, focused, skin.look, g);
@@ -111,9 +121,9 @@ export default function TabLayout() {
       const focused = rest['aria-selected'] === true;
       const name: SymbolViewProps['name'] = alt && altName && typeof baseName === 'object' ? { ...baseName, android: altName, web: altName } as SymbolViewProps['name'] : baseName;
       const icon = (
-        <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, (skin.look === 'sweet' || skin.look === 'radio') && styles.iconSlotSweet]}>
+        <View key={skin.look ?? 'plain'} collapsable={false} style={[styles.iconSlot, alt && styles.iconSlotAlt, (skin.look === 'sweet' || bar) && styles.iconSlotSweet, skin.look === 'sweet' && styles.iconSlotCircle]}>
           {tabIcon(name, focused ? colors.tint : colors.tabIconDefault, focused)}
-          {dotTestID ? <View testID={dotTestID} style={[styles.dot, (skin.look === 'sweet' || skin.look === 'radio') && styles.dotSweet, { backgroundColor: colors.danger }]} /> : null}
+          {dotTestID ? <View testID={dotTestID} style={[styles.dot, (skin.look === 'sweet' || bar) && styles.dotSweet, { backgroundColor: colors.danger }]} /> : null}
         </View>
       );
       if (!wide) {
@@ -124,13 +134,13 @@ export default function TabLayout() {
         );
       }
       // hovered: react-native-web. Keyboard focus is the browser's own ring (none after a mouse click).
-      // Kitchen radio: the whole active item is yellow with ink, on the green bar the others are white.
-      const radio = skin.look === 'radio';
+      // Kitchen radio, Race day: the whole active item is filled.
       const sideStyle = (state: { pressed: boolean; hovered?: boolean }) => [
         style,
         sideMenuStyles.sideItem,
-        state.hovered && { backgroundColor: radio ? RADIO_HOVER : g.extra.feedbackPaper ?? g.bg },
-        radio && focused && { backgroundColor: g.b },
+        state.hovered && { backgroundColor: bar ? BAR_HOVER : g.extra.feedbackPaper ?? g.bg },
+        bar && { borderRadius: bar.radius },
+        bar && focused && { backgroundColor: bar.active },
       ];
       const labelColor = sideLabelColor(focused, skin.look, g);
       return (
@@ -146,7 +156,7 @@ export default function TabLayout() {
       // every screen can put its 💬 button into its header (headerRight), see lib/feedbackHeader.tsx; the frame draws it
       // from the card the screen names (lib/screenFeedback.tsx)
       screenLayout={({ navigation, children }) => (
-        <FeedbackHeaderProvider navigation={navigation}>
+        <FeedbackHeaderProvider navigation={navigation} title={tabTitle}>
           <WideColumn>
             <ScreenFeedbackFrame>{children}</ScreenFeedbackFrame>
           </WideColumn>
@@ -155,7 +165,7 @@ export default function TabLayout() {
       screenOptions={{
         tabBarPosition: wide ? 'left' : 'bottom',
         // the app's name on top of the side bar (the bar's padding leaves room for it)
-        tabBarBackground: wide ? () => <Text variant="title" style={[sideMenuStyles.appName, { color: skin.look === 'radio' ? g.extra.onTabBar ?? g.onA : g.ink }]}>Kimacha</Text> : undefined,
+        tabBarBackground: wide ? () => <Text variant="title" style={[sideMenuStyles.appName, { color: bar?.rest ?? g.ink }]}>Kimacha</Text> : undefined,
         // The three looks on a phone: the header's feedback button keeps the margin of the Learn tab.
         ...(skin.look && !wide ? { headerRightContainerStyle: { paddingRight: 20 } } : null),
         ...(wide ? { headerTitleAlign: 'left' as const, headerTitleContainerStyle: { marginHorizontal: 28 }, tabBarActiveBackgroundColor: 'transparent', headerRightContainerStyle: { paddingRight: 16 } } : null),
@@ -169,8 +179,9 @@ export default function TabLayout() {
           // Night: its own bar colour, a 1 px border line and rounded top corners.
           ...(alt ? { backgroundColor: g.extra.tabBar ?? colors.background, borderTopColor: g.border, borderTopWidth: 1, borderTopLeftRadius: 20, borderTopRightRadius: 20 } : null),
           ...(skin.look === 'line' ? { backgroundColor: g.bg, borderTopLeftRadius: 0, borderTopRightRadius: 0 } : null),
-          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70, paddingTop: 8 } : null),
-          ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74, paddingTop: 10 } : null),
+          ...(skin.look === 'sweet' ? { backgroundColor: g.paper, borderTopWidth: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, height: 70 + navigationBar, paddingTop: 8, ...(wide ? null : { paddingHorizontal: 10 }) } : null),
+          ...(skin.look === 'radio' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
+          ...(skin.look === 'race' || skin.look === 'folk' ? { borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, height: 74 + navigationBar, paddingTop: 10 } : null),
           // tabBarHideOnKeyboard listens for Keyboard events, which the web build never gets.
           ...(wide ? { width: SIDE_BAR, minWidth: SIDE_BAR, height: '100%', paddingTop: 72, borderTopWidth: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0, borderRightWidth: 1, borderRightColor: g.border } : null),
           ...(webKeyboardOpen ? { display: 'none' } : null),
@@ -196,7 +207,7 @@ export default function TabLayout() {
         // On the brutalist palette an ink-lined, uppercase header (classic: empty).
         ...brutalHeaderOptions(g, skin),
         // One shared header on every tab, no tab draws its own (tabsUnified.test.tsx); its route decides whether the title needs a beta sticker.
-        headerTitle: (props) => <TabHeaderTitle {...props} />,
+        headerTitle: (props) => tabTitle(props),
       }}>
       <Tabs.Screen
         name="index"
@@ -298,6 +309,8 @@ const styles = StyleSheet.create({
   // from the middle of the slot, so it sits on the icon's corner in the wide Night slot too
   dot: { position: 'absolute', top: 0, left: '50%', marginLeft: spacing.sm, width: spacing.sm, height: spacing.sm, borderRadius: radius.full },
   iconSlotSweet: { width: 48, height: 48 },
+  // nine tabs on a 360 px phone are 37 px apart in Sweet's bar (10 px kept at both ends): the circle stays off its neighbours
+  iconSlotCircle: { width: 44 },
   // the 48 px slot is 14 px taller than Night's: half of it down, so the dot stays on the icon's corner
   dotSweet: { top: 7 },
 });

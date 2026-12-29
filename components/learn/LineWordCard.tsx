@@ -4,25 +4,24 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { LOOK_ART } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
-import { ownWordArtFor, wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import type { IntroSides } from '@/lib/learn/introCard';
 import SpeakButton from '@/components/SpeakButton';
 import CardNote from '@/components/learn/CardNote';
-import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useWideLayout } from '@/lib/useWideLayout';
 
 type ColorScheme = (typeof Colors)['light'];
 
 // Look H (One line), the new-word card: no frame, the one-line cat from edge to edge of the screen, the word very large
-// under it, one round black speaker beside the example. A word with its own picture shows that instead of the cat; one drawn
-// in this look's style stands like the cat, without a box.
+// under it, one round black speaker beside the example. A word drawn in this look's style shows that
+// instead of the cat, also without a box.
 // Short screen / large font: the picture goes first.
 
 // In the cat drawing (390 x 270) the line leaves both edges at y = 244, in a word's own drawing (348 x 180) at y = 156, with a
@@ -30,15 +29,11 @@ type ColorScheme = (typeof Colors)['light'];
 function LineArt({ g, itemId }: { g: GrammarColors; itemId?: string }) {
   const { width, height, fontScale } = useWindowDimensions();
   const wide = useWideLayout();
+  const own = itemId ? ownWordArtFor(itemId, 'line') : undefined;
   // on a phone this look has the largest word and an example speaker under the picture: 56 more keeps the example above the buttons
   // a laptop window is low: a slightly smaller picture keeps the word and the buttons on the screen
-  const scale = wide ? (height >= 800 ? 1 : height >= 560 ? 0.7 : 0) : artScale(itemId && wordArtFor(itemId) ? height : height - TAB_HEADER_HEIGHT - 56, fontScale);
+  const scale = wide ? (height >= 800 ? 1 : height >= 560 ? 0.7 : 0) : artScale(own ? height : height - TAB_HEADER_HEIGHT - 56, fontScale);
   if (scale === 0) return null;
-  const own = itemId ? ownWordArtFor(itemId, 'line') : undefined;
-  if (!own && itemId && wordArtFor(itemId)) {
-    // inside the text column's padding
-    return <PlainWordArt itemId={itemId} look="line" width={(Math.min(width, NIGHT_MAX_WIDTH) - 56) * scale} />;
-  }
   const art = own ? { source: own, w: 348, h: 180, ground: 156 } : { source: LOOK_ART.line.source, w: 390, h: 390 / LOOK_ART.line.ratio, ground: 244 };
   const w = Math.min(width, NIGHT_MAX_WIDTH) * scale;
   const h = (w * art.h) / art.w;
@@ -71,7 +66,7 @@ export default function LineWordCard({ sides, itemId, target, colors, g }: Props
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={44} round tones={{ bg: 'transparent', icon: g.ink }} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <View style={styles.exampleRow}>
@@ -93,7 +88,7 @@ const styles = StyleSheet.create({
   artRow: { flexDirection: 'row', alignSelf: 'stretch' },
   text: { width: '100%', maxWidth: NIGHT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 28, paddingTop: 18 },
   wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  word: { flexShrink: 1, letterSpacing: -1 },
+  word: { ...rowText.wide, letterSpacing: -1 },
   meaning: { fontSize: 23, lineHeight: 32 },
   exampleRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingTop: 22 },
   exampleText: { flex: 1 },

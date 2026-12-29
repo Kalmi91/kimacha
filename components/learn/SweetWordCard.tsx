@@ -4,7 +4,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { lookArtFor } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
-import { wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -15,7 +15,7 @@ import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
@@ -47,7 +47,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
   const cup = lookArtFor('sweet', useSkin().mode);
-  const art = itemId && wordArtFor(itemId) ? itemId : undefined;
+  const art = itemId && ownWordArtFor(itemId, 'sweet') ? itemId : undefined;
   // beside the card (wide window) the cup is bigger and does not take the card's height
   // a word picture takes more height than the cup: at most three quarters, so that all of it is above the buttons
   const scale = wide ? 1.5 : Math.min(artScale(height - TAB_HEADER_HEIGHT, fontScale), art ? 0.75 : 1);
@@ -64,7 +64,7 @@ export default function SweetWordCard({ sides, itemId, target, colors, g }: Prop
             <SpeakButton testID="intro-speak-word" onPress={say.word} size={52} round tones={{ bg: g.bg, icon: g.a }} />
           </View>
           <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.mu }]} />
-          <WebSoundHint langs={[target]} color={colors.warning} />
+          <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
           <CardNote image={sides.image} colors={colors} />
           {sides.example && (
             <>
@@ -105,10 +105,10 @@ const styles = StyleSheet.create({
   bumpTop: { borderTopLeftRadius: 999, borderTopRightRadius: 999 },
   bumpBottom: { borderBottomLeftRadius: 999, borderBottomRightRadius: 999 },
   card: { width: '100%', paddingVertical: 10, paddingHorizontal: 20, alignItems: 'center', gap: 6 },
-  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15 },
-  meaning: { fontSize: 20, textAlign: 'center' },
+  badge: { borderRadius: 14, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 4, fontSize: 15, fontWeight: '700' },
+  meaning: { fontSize: 20, fontWeight: '600', textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  word: { flexShrink: 1, textAlign: 'center' },
-  example: { fontSize: 20, lineHeight: 26, textAlign: 'center', flexShrink: 1 },
+  word: { ...rowText.centered, textAlign: 'center' },
+  example: { ...rowText.centered, fontSize: 20, lineHeight: 26, fontWeight: '700', textAlign: 'center' },
   exampleTr: { fontSize: 16, lineHeight: 22, textAlign: 'center' },
 });

@@ -815,6 +815,7 @@
       "kind": "form",
       "verb": "takarít",
       "person": "én (jelen)",
+      "q": {"en": "Write the causative of \"takarít\" (to have something cleaned) for \"én\", present, no definite object.", "es": "Escribe el causativo de «takarít» (mandar limpiar algo) para «én», presente, sin objeto definido."},
       "answer": "takaríttatok",
       "table": "muv-igek"
     },
@@ -894,6 +895,7 @@
       "kind": "form",
       "verb": "ír",
       "person": "ő (múlt)",
+      "q": {"en": "Write the causative of \"ír\" (to have something written) for \"ő\", past, no definite object.", "es": "Escribe el causativo de «ír» (mandar escribir algo) para «ő», pasado, sin objeto definido."},
       "answer": "íratott",
       "table": "muv-igek"
     },

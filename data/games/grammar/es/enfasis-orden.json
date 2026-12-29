@@ -269,6 +269,13 @@
         "en": "at least, even",
         "es": "ni siquiera: ni lo mínimo"
       }
+    },
+    {
+      "word": "Cuba",
+      "gloss": {
+        "en": "Cuba",
+        "es": "isla y país del Caribe"
+      }
     }
   ],
   "items": [
@@ -538,8 +545,8 @@
       ],
       "correct": 2,
       "why": {
-        "en": "Pero sets her against mi marido: sí.",
-        "es": "Pero la opone a mi marido: sí."
+        "en": "Pero sets her against mi esposo: sí.",
+        "es": "Pero la opone a mi esposo: sí."
       },
       "wrong": {
         "tampoco": {
@@ -937,6 +944,7 @@
       "verb": "forma",
       "person": "No me devolvió el dinero y ___ (hasta o ni siquiera) me contestó.",
       "answer": "ni siquiera",
+      "accept": ["ni"],
       "table": "enfasis-frases",
       "wrong": {
         "hasta": {
@@ -1206,6 +1214,980 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "eo-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "I have already done the homework. (Begin: La tarea…)",
+        "es": "Ya hice la tarea."
+      },
+      "answer": "La tarea ya la hice.",
+      "accept": [
+        "La tarea la hice ya.",
+        "La tarea yo ya la hice."
+      ],
+      "wordIds": [
+        "76"
+      ],
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: la tarea ya la hice.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: la tarea ya la hice."
+      }
+    },
+    {
+      "id": "eo-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "I bought these shoes in Rome. (Begin: Estos zapatos…)",
+        "es": "Compré estos zapatos en Roma."
+      },
+      "answer": "Estos zapatos los compré en Roma.",
+      "wordIds": [
+        "144",
+        "604"
+      ],
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: estos zapatos los compré.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: estos zapatos los compré."
+      }
+    },
+    {
+      "id": "eo-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "I know your parents. (Begin: A tus padres…)",
+        "es": "Conozco a tus padres."
+      },
+      "answer": "A tus padres los conozco.",
+      "accept": [
+        "A tus padres yo los conozco."
+      ],
+      "wordIds": [
+        "216",
+        "39"
+      ],
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: a tus padres los conozco.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: a tus padres los conozco."
+      }
+    },
+    {
+      "id": "eo-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "I gave the keys to Marta. (Begin: A Marta…)",
+        "es": "Di las llaves a Marta."
+      },
+      "answer": "A Marta le di las llaves.",
+      "accept": [
+        "A Marta yo le di las llaves."
+      ],
+      "wordIds": [
+        "81",
+        "271"
+      ],
+      "why": {
+        "en": "With le and les the person is announced too: a Marta le di.",
+        "es": "Con le y les se anuncia también a la persona: a Marta le di."
+      }
+    },
+    {
+      "id": "eo-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "Luis paid for dinner. (Stress Luis: fue… quien)",
+        "es": "Luis pagó la cena."
+      },
+      "answer": "Fue Luis quien pagó la cena.",
+      "accept": [
+        "Luis fue quien pagó la cena.",
+        "Fue Luis el que pagó la cena.",
+        "Quien pagó la cena fue Luis.",
+        "Luis fue el que pagó la cena.",
+        "El que pagó la cena fue Luis."
+      ],
+      "wordIds": [
+        "205",
+        "877",
+        "11",
+        "891"
+      ],
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue Luis quien pagó.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue Luis quien pagó."
+      }
+    },
+    {
+      "id": "eo-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "We met in Cuba. (Stress the place: fue… donde)",
+        "es": "Nos conocimos en Cuba."
+      },
+      "answer": "Fue en Cuba donde nos conocimos.",
+      "accept": [
+        "En Cuba fue donde nos conocimos.",
+        "Donde nos conocimos fue en Cuba."
+      ],
+      "wordIds": [
+        "216",
+        "11",
+        "447"
+      ],
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue en Cuba donde.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue en Cuba donde."
+      }
+    },
+    {
+      "id": "eo-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "The accident happened yesterday. (Stress the time: fue… cuando)",
+        "es": "El accidente ocurrió ayer."
+      },
+      "answer": "Fue ayer cuando ocurrió el accidente.",
+      "accept": [
+        "Ayer fue cuando ocurrió el accidente.",
+        "Fue ayer cuando el accidente ocurrió.",
+        "Cuando ocurrió el accidente fue ayer."
+      ],
+      "wordIds": [
+        "312",
+        "172",
+        "11",
+        "166"
+      ],
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue ayer cuando.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue ayer cuando."
+      }
+    },
+    {
+      "id": "eo-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "My brothers broke the window. (Stress who: fueron… quienes)",
+        "es": "Mis hermanos rompieron la ventana."
+      },
+      "answer": "Fueron mis hermanos quienes rompieron la ventana.",
+      "accept": [
+        "Fueron mis hermanos los que rompieron la ventana.",
+        "Mis hermanos fueron quienes rompieron la ventana.",
+        "Quienes rompieron la ventana fueron mis hermanos.",
+        "Mis hermanos fueron los que rompieron la ventana."
+      ],
+      "wordIds": [
+        "42",
+        "329",
+        "11"
+      ],
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fueron mis hermanos quienes.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fueron mis hermanos quienes."
+      }
+    },
+    {
+      "id": "eo-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "I like your idea. (Insist: sí)",
+        "es": "Me gusta tu idea."
+      },
+      "answer": "Tu idea sí me gusta.",
+      "accept": [
+        "Sí me gusta tu idea.",
+        "A mí sí me gusta tu idea."
+      ],
+      "wordIds": [
+        "88",
+        "6"
+      ],
+      "why": {
+        "en": "Sí before the verb insists against a doubt or a \"no\": sí me gusta.",
+        "es": "Sí delante del verbo insiste frente a una duda o a un \"no\": sí me gusta."
+      }
+    },
+    {
+      "id": "eo-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "He didn't greet me. (ni siquiera)",
+        "es": "No me saludó."
+      },
+      "answer": "Ni siquiera me saludó.",
+      "accept": [
+        "Ni me saludó siquiera.",
+        "Él ni siquiera me saludó.",
+        "Ella ni siquiera me saludó."
+      ],
+      "wordIds": [
+        "1057",
+        "446"
+      ],
+      "why": {
+        "en": "Hasta adds something surprising; ni siquiera is the same in the negative: ni siquiera me saludó.",
+        "es": "Hasta añade algo que sorprende; ni siquiera es lo mismo en negativo: ni siquiera me saludó."
+      }
+    },
+    {
+      "id": "eo-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El coche ___ lavé yo, pero las ventanas ___ limpió Ana.",
+      "answers": [
+        "lo",
+        "las"
+      ],
+      "tr": {
+        "en": "I washed the car, but Ana cleaned the windows.",
+        "es": "El coche lo lavé yo, pero las ventanas las limpió Ana."
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: el coche lo lavé, las ventanas las limpió.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: el coche lo lavé, las ventanas las limpió."
+      }
+    },
+    {
+      "id": "eo-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mis hijos ___ compré un juego y a mi esposa ___ compré flores.",
+      "answers": [
+        "les",
+        "le"
+      ],
+      "tr": {
+        "en": "I bought my children a game and my wife flowers.",
+        "es": "A mis hijos les compré un juego y a mi esposa le compré flores."
+      },
+      "why": {
+        "en": "With le and les the person is announced too: a mis hijos les, a mi esposa le.",
+        "es": "Con le y les se anuncia también a la persona: a mis hijos les, a mi esposa le."
+      }
+    },
+    {
+      "id": "eo-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ mi abuela ___ me enseñó a cocinar. (ser)",
+      "answers": [
+        "Fue",
+        "quien"
+      ],
+      "accept": [
+        [
+          "Es"
+        ],
+        [
+          "la que"
+        ]
+      ],
+      "tr": {
+        "en": "It was my grandmother who taught me to cook.",
+        "es": "Fue mi abuela quien me enseñó a cocinar. (ser)"
+      },
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue mi abuela quien.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue mi abuela quien."
+      }
+    },
+    {
+      "id": "eo-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ aquí ___ quiero vivir. (ser)",
+      "answers": [
+        "Es",
+        "donde"
+      ],
+      "tr": {
+        "en": "It is here that I want to live.",
+        "es": "Es aquí donde quiero vivir. (ser)"
+      },
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: es aquí donde.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: es aquí donde."
+      }
+    },
+    {
+      "id": "eo-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "No comió nada, ni ___ el postre; ___ el perro se preocupó.",
+      "answers": [
+        "siquiera",
+        "hasta"
+      ],
+      "accept": [
+        [],
+        [
+          "incluso"
+        ]
+      ],
+      "tr": {
+        "en": "She ate nothing, not even dessert; even the dog was worried.",
+        "es": "No comió nada, ni siquiera el postre; hasta el perro se preocupó."
+      },
+      "why": {
+        "en": "Hasta adds something surprising; ni siquiera is the same in the negative: ni siquiera el postre, hasta el perro.",
+        "es": "Hasta añade algo que sorprende; ni siquiera es lo mismo en negativo: ni siquiera el postre, hasta el perro."
+      }
+    },
+    {
+      "id": "eo-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tú no me crees, pero yo ___ vi al ladrón y ___ hablé con él.",
+      "answers": [
+        "sí",
+        "hasta"
+      ],
+      "accept": [
+        [],
+        [
+          "incluso"
+        ]
+      ],
+      "tr": {
+        "en": "You don't believe me, but I did see the thief and I even spoke to him.",
+        "es": "Tú no me crees, pero yo sí vi al ladrón y hasta hablé con él."
+      },
+      "why": {
+        "en": "Sí before the verb insists against a doubt or a \"no\": yo sí vi.",
+        "es": "Sí delante del verbo insiste frente a una duda o a un \"no\": yo sí vi."
+      }
+    },
+    {
+      "id": "eo-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Esa canción ___ cantaba mi madre; ___ ella quien me la enseñó. (ser)",
+      "answers": [
+        "la",
+        "fue"
+      ],
+      "tr": {
+        "en": "My mother used to sing that song; it was she who taught it to me.",
+        "es": "Esa canción la cantaba mi madre; fue ella quien me la enseñó. (ser)"
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: esa canción la cantaba.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: esa canción la cantaba."
+      }
+    },
+    {
+      "id": "eo-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Quién vino? ___ Carlos. Y después ___ los demás. (venir; llegar)",
+      "answers": [
+        "Vino",
+        "llegaron"
+      ],
+      "tr": {
+        "en": "Who came? Carlos came. And then the others arrived.",
+        "es": "¿Quién vino? Vino Carlos. Y después llegaron los demás. (venir; llegar)"
+      },
+      "why": {
+        "en": "A subject that is the news goes after the verb: vino Carlos, llegaron los demás.",
+        "es": "El sujeto que es la noticia va detrás del verbo: vino Carlos, llegaron los demás."
+      }
+    },
+    {
+      "id": "eo-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "___ ustedes ___ tienen que decidir. (ser)",
+      "answers": [
+        "Son",
+        "quienes"
+      ],
+      "accept": [
+        [],
+        [
+          "los que"
+        ]
+      ],
+      "tr": {
+        "en": "It is you who have to decide.",
+        "es": "Son ustedes quienes tienen que decidir. (ser)"
+      },
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: son ustedes quienes.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: son ustedes quienes."
+      }
+    },
+    {
+      "id": "eo-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mí el café ___ gusta solo; el té no ___ tomo nunca.",
+      "answers": [
+        "me",
+        "lo"
+      ],
+      "tr": {
+        "en": "I like my coffee black; tea I never drink.",
+        "es": "A mí el café me gusta solo; el té no lo tomo nunca."
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: el té no lo tomo.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: el té no lo tomo."
+      }
+    },
+    {
+      "id": "eo-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis platos las lavo yo.",
+      "wrongIndex": 2,
+      "answer": "los",
+      "explain": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: mis platos los lavo.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: mis platos los lavo."
+      },
+      "tr": {
+        "en": "I'll wash my own plates.",
+        "es": "Mis platos los lavo yo."
+      }
+    },
+    {
+      "id": "eo-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Fue Ana que llamó.",
+      "wrongIndex": 2,
+      "answer": "quien",
+      "accept": [
+        "la que"
+      ],
+      "explain": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue Ana quien llamó.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue Ana quien llamó."
+      },
+      "tr": {
+        "en": "It was Ana who called.",
+        "es": "Fue Ana quien llamó."
+      }
+    },
+    {
+      "id": "eo-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Fue en la playa que lo encontré.",
+      "wrongIndex": 4,
+      "answer": "donde",
+      "accept": [
+        "en donde"
+      ],
+      "explain": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue en la playa donde.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue en la playa donde."
+      },
+      "tr": {
+        "en": "It was on the beach that I found it.",
+        "es": "Fue en la playa donde lo encontré."
+      }
+    },
+    {
+      "id": "eo-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mi jefe no lo gustó la idea.",
+      "wrongIndex": 4,
+      "answer": "le",
+      "explain": {
+        "en": "With le and les the person is announced too: a mi jefe no le gustó.",
+        "es": "Con le y les se anuncia también a la persona: a mi jefe no le gustó."
+      },
+      "tr": {
+        "en": "My boss didn't like the idea.",
+        "es": "A mi jefe no le gustó la idea."
+      }
+    },
+    {
+      "id": "eo-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ni hasta su madre lo sabe.",
+      "wrongIndex": 1,
+      "answer": "siquiera",
+      "explain": {
+        "en": "Hasta adds something surprising; ni siquiera is the same in the negative: ni siquiera su madre.",
+        "es": "Hasta añade algo que sorprende; ni siquiera es lo mismo en negativo: ni siquiera su madre."
+      },
+      "tr": {
+        "en": "Not even his mother knows.",
+        "es": "Ni siquiera su madre lo sabe."
+      }
+    },
+    {
+      "id": "eo-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo si fui a la reunión.",
+      "wrongIndex": 1,
+      "answer": "sí",
+      "explain": {
+        "en": "Sí before the verb insists against a doubt or a \"no\": sí with an accent.",
+        "es": "Sí delante del verbo insiste frente a una duda o a un \"no\": sí con tilde."
+      },
+      "tr": {
+        "en": "I did go to the meeting.",
+        "es": "Yo sí fui a la reunión."
+      }
+    },
+    {
+      "id": "eo-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Fue mis vecinos quienes me ayudaron.",
+      "wrongIndex": 0,
+      "answer": "Fueron",
+      "explain": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fueron mis vecinos quienes.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fueron mis vecinos quienes."
+      },
+      "tr": {
+        "en": "It was my neighbours who helped me.",
+        "es": "Fueron mis vecinos quienes me ayudaron."
+      }
+    },
+    {
+      "id": "eo-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tu cuenta ya lo pagué.",
+      "wrongIndex": 3,
+      "answer": "la",
+      "explain": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: tu cuenta ya la pagué.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: tu cuenta ya la pagué."
+      },
+      "tr": {
+        "en": "I have already paid your bill.",
+        "es": "Tu cuenta ya la pagué."
+      }
+    },
+    {
+      "id": "eo-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es mañana donde empieza el curso.",
+      "wrongIndex": 2,
+      "answer": "cuando",
+      "explain": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: es mañana cuando.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: es mañana cuando."
+      },
+      "tr": {
+        "en": "It is tomorrow that the course starts.",
+        "es": "Es mañana cuando empieza el curso."
+      }
+    },
+    {
+      "id": "eo-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "A los niños le encanta el helado.",
+      "wrongIndex": 3,
+      "answer": "les",
+      "explain": {
+        "en": "With le and les the person is announced too: a los niños les encanta.",
+        "es": "Con le y les se anuncia también a la persona: a los niños les encanta."
+      },
+      "tr": {
+        "en": "Children love ice cream.",
+        "es": "A los niños les encanta el helado."
+      }
+    },
+    {
+      "id": "eo-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "Esta foto ___ tomó mi padre en 1980.",
+      "word": "la",
+      "answer": "la",
+      "tr": {
+        "en": "My father took this photo in 1980.",
+        "es": "Esta foto la tomó mi padre en 1980."
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: esta foto la tomó.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: esta foto la tomó."
+      }
+    },
+    {
+      "id": "eo-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "Los libros ___ dejé en la mesa.",
+      "word": "los",
+      "answer": "los",
+      "tr": {
+        "en": "I left the books on the table.",
+        "es": "Los libros los dejé en la mesa."
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: los libros los dejé.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: los libros los dejé."
+      }
+    },
+    {
+      "id": "eo-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "Eso ya ___ sabía yo.",
+      "word": "lo",
+      "answer": "lo",
+      "tr": {
+        "en": "I already knew that.",
+        "es": "Eso ya lo sabía yo."
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: eso ya lo sabía.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: eso ya lo sabía."
+      }
+    },
+    {
+      "id": "eo-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "los",
+        "las"
+      ],
+      "es": "Las cervezas ___ trae Luis.",
+      "word": "las",
+      "answer": "las",
+      "tr": {
+        "en": "Luis is bringing the beers.",
+        "es": "Las cervezas las trae Luis."
+      },
+      "why": {
+        "en": "When the object comes before the verb, it is repeated with a pronoun: las cervezas las trae.",
+        "es": "Si el objeto va delante del verbo, se repite con un pronombre: las cervezas las trae."
+      }
+    },
+    {
+      "id": "eo-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "quien",
+        "donde",
+        "cuando"
+      ],
+      "es": "Fue en verano ___ nos casamos.",
+      "word": "cuando",
+      "answer": "cuando",
+      "tr": {
+        "en": "It was in summer that we got married.",
+        "es": "Fue en verano cuando nos casamos."
+      },
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: fue en verano cuando.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: fue en verano cuando."
+      }
+    },
+    {
+      "id": "eo-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "quien",
+        "donde",
+        "cuando"
+      ],
+      "es": "Eres tú ___ me hace feliz.",
+      "word": "quien",
+      "answer": "quien",
+      "tr": {
+        "en": "It is you who makes me happy.",
+        "es": "Eres tú quien me hace feliz."
+      },
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: eres tú quien.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: eres tú quien."
+      }
+    },
+    {
+      "id": "eo-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "quien",
+        "donde",
+        "cuando"
+      ],
+      "es": "Es en esta calle ___ nació el pintor.",
+      "word": "donde",
+      "answer": "donde",
+      "tr": {
+        "en": "It was on this street that the painter was born.",
+        "es": "Es en esta calle donde nació el pintor."
+      },
+      "why": {
+        "en": "Ser + person, place or time + quien, donde or cuando puts the focus on that part: es en esta calle donde.",
+        "es": "Ser + persona, lugar o momento + quien, donde o cuando pone el foco en esa parte: es en esta calle donde."
+      }
+    },
+    {
+      "id": "eo-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hasta",
+        "ni siquiera",
+        "sí"
+      ],
+      "es": "Todos bailaron, ___ el profesor.",
+      "word": "hasta",
+      "answer": "hasta",
+      "tr": {
+        "en": "Everyone danced, even the teacher.",
+        "es": "Todos bailaron, hasta el profesor."
+      },
+      "why": {
+        "en": "Hasta adds something surprising; ni siquiera is the same in the negative: hasta el profesor.",
+        "es": "Hasta añade algo que sorprende; ni siquiera es lo mismo en negativo: hasta el profesor."
+      }
+    },
+    {
+      "id": "eo-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hasta",
+        "ni siquiera",
+        "sí"
+      ],
+      "es": "No sabe hacer nada, ___ un huevo.",
+      "word": "ni siquiera",
+      "answer": "ni siquiera",
+      "tr": {
+        "en": "He can't make anything, not even an egg.",
+        "es": "No sabe hacer nada, ni siquiera un huevo."
+      },
+      "why": {
+        "en": "Hasta adds something surprising; ni siquiera is the same in the negative: ni siquiera un huevo.",
+        "es": "Hasta añade algo que sorprende; ni siquiera es lo mismo en negativo: ni siquiera un huevo."
+      }
+    },
+    {
+      "id": "eo-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hasta",
+        "ni siquiera",
+        "sí"
+      ],
+      "es": "Tú no quieres ir, pero ella ___ quiere.",
+      "word": "sí",
+      "answer": "sí",
+      "tr": {
+        "en": "You don't want to go, but she does.",
+        "es": "Tú no quieres ir, pero ella sí quiere."
+      },
+      "why": {
+        "en": "Sí before the verb insists against a doubt or a \"no\": ella sí quiere.",
+        "es": "Sí delante del verbo insiste frente a una duda o a un \"no\": ella sí quiere."
+      }
+    },
+    {
+      "id": "eo-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They didn't invite my sister.",
+        "es": "A mi hermana no la invitaron."
+      },
+      "es": "A mi hermana no la invitaron.",
+      "accept": [
+        "No la invitaron a mi hermana"
+      ]
+    },
+    {
+      "id": "eo-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The neighbour's cat died yesterday.",
+        "es": "Ayer se murió el gato del vecino."
+      },
+      "es": "Ayer se murió el gato del vecino.",
+      "accept": [
+        "Se murió ayer el gato del vecino",
+        "Se murió el gato del vecino ayer",
+        "Ayer el gato del vecino se murió",
+        "El gato del vecino se murió ayer"
+      ]
+    },
+    {
+      "id": "eo-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It was she who lied to me.",
+        "es": "Fue ella quien me mintió."
+      },
+      "es": "Fue ella quien me mintió.",
+      "accept": [
+        "Ella fue quien me mintió",
+        "Quien me mintió fue ella"
+      ]
+    },
+    {
+      "id": "eo-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I saw that dress in another shop.",
+        "es": "Ese vestido lo vi en otra tienda."
+      },
+      "es": "Ese vestido lo vi en otra tienda.",
+      "accept": [
+        "Lo vi en otra tienda ese vestido"
+      ]
+    },
+    {
+      "id": "eo-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Even doctors get ill.",
+        "es": "Hasta los médicos se enferman."
+      },
+      "es": "Hasta los médicos se enferman.",
+      "accept": [
+        "Se enferman hasta los médicos"
+      ]
+    },
+    {
+      "id": "eo-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We do want to help you.",
+        "es": "Nosotros sí queremos ayudarte."
+      },
+      "es": "Nosotros sí queremos ayudarte."
+    },
+    {
+      "id": "eo-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The holidays are over for everyone.",
+        "es": "Se acabaron las vacaciones para todos."
+      },
+      "es": "Se acabaron las vacaciones para todos.",
+      "accept": [
+        "Para todos se acabaron las vacaciones",
+        "Las vacaciones se acabaron para todos"
+      ]
+    },
+    {
+      "id": "eo-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Nobody cares about my opinion.",
+        "es": "A nadie le importa mi opinión."
+      },
+      "es": "A nadie le importa mi opinión.",
+      "accept": [
+        "Mi opinión a nadie le importa"
+      ]
+    },
+    {
+      "id": "eo-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It is you I want to talk to.",
+        "es": "Es contigo con quien quiero hablar."
+      },
+      "es": "Es contigo con quien quiero hablar.",
+      "accept": [
+        "Con quien quiero hablar es contigo"
+      ]
+    },
+    {
+      "id": "eo-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My grandfather made the soup.",
+        "es": "La sopa la hizo mi abuelo."
+      },
+      "es": "La sopa la hizo mi abuelo.",
+      "accept": [
+        "La sopa mi abuelo la hizo"
+      ]
     }
   ]
 }

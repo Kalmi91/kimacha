@@ -512,16 +512,16 @@
     {
       "id": "hat-het-c06",
       "sentence": "Beteg vagy, ma nem ___ iskolába.",
-      "options": ["mehetsz", "mész", "mehetek"],
+      "options": ["mehetsz", "megyhetsz", "mehetek"],
       "correct": 0,
       "why": {
         "en": "The subject is te (beteg vagy) and the idea is 'can't': megy takes the short stem me- before -het, so mehetsz.",
         "es": "El sujeto es te (beteg vagy) y la idea es «no puedes»: megy toma la raíz corta me- antes de -het, por eso mehetsz."
       },
       "wrong": {
-        "mész": {
-          "en": "mész is plain 'you go': the sentence would only say you are not going to school today, with no idea of 'can' or 'may'.",
-          "es": "mész es simplemente «tú vas»: la frase solo diría que hoy no vas a la escuela, sin la idea de «poder»."
+        "megyhetsz": {
+          "en": "Not a real form: megy takes the short stem me- before -het: mehetsz.",
+          "es": "No es una forma real: megy toma la raíz corta me- antes de -het: mehetsz."
         },
         "mehetek": {
           "en": "mehetek is the I-form, 'I can't go', but the subject of this sentence is te (beteg vagy).",
@@ -578,16 +578,16 @@
     {
       "id": "hat-het-c07",
       "sentence": "Tudok úszni, de itt nem ___.",
-      "options": ["úszhatok", "úszom", "úszhatsz"],
+      "options": ["úszhatok", "úszikhatok", "úszhatsz"],
       "correct": 0,
       "why": {
         "en": "Tudok úszni says 'I know how to'. The 'but' part is about permission or the place: nem úszhatok, 'I may not (here)'.",
         "es": "Tudok úszni dice «sé hacerlo». La parte con «pero» habla del permiso o del lugar: nem úszhatok, «no puedo (aquí)»."
       },
       "wrong": {
-        "úszom": {
-          "en": "úszom is plain 'I swim': the sentence would say 'I can swim, but I don't swim here', a statement about habit, not about permission.",
-          "es": "úszom es simplemente «nado»: la frase diría «sé nadar, pero aquí no nado», una afirmación sobre un hábito, no sobre el permiso."
+        "úszikhatok": {
+          "en": "Not a real form: the -ik drops before -hat: úszhatok.",
+          "es": "No es una forma real: el -ik se pierde antes de -hat: úszhatok."
         },
         "úszhatsz": {
           "en": "úszhatsz is the te-form: 'you may not swim here', but the first half of the sentence is about I (tudok).",
@@ -608,16 +608,16 @@
     {
       "id": "hat-het-c08",
       "sentence": "Itt nem ___ parkolni.",
-      "options": ["lehet", "kell", "tud"],
+      "options": ["lehet", "lehetsz", "tud"],
       "correct": 0,
       "why": {
         "en": "Lehet + an infinitive says what is possible or allowed for anybody: Itt nem lehet parkolni = you can't park here.",
         "es": "Lehet + un infinitivo dice lo que es posible o permitido para cualquiera: Itt nem lehet parkolni = aquí no se puede estacionar."
       },
       "wrong": {
-        "kell": {
-          "en": "Itt nem kell parkolni would mean 'you don't have to park here': there is no need.",
-          "es": "Itt nem kell parkolni significaría «aquí no hace falta estacionar»: no es necesario."
+        "lehetsz": {
+          "en": "lehetsz means \"you may be\". With an infinitive it is always the 3rd person lehet.",
+          "es": "lehetsz significa «puedes ser». Con un infinitivo siempre es la 3.ª persona lehet."
         },
         "tud": {
           "en": "Itt nem tud parkolni would mean that he or she is unable to park here, a skill or ability of one person.",
@@ -630,20 +630,20 @@
     {
       "id": "hat-het-c09",
       "sentence": "___ itt kártyával fizetni?",
-      "options": ["Lehet", "Kell", "Akarsz"],
+      "options": ["Lehet", "Lehetsz", "Fizethet"],
       "correct": 0,
       "why": {
         "en": "A general question about what is possible: Lehet itt kártyával fizetni? = Can you pay by card here?",
         "es": "Una pregunta general sobre lo que es posible: Lehet itt kártyával fizetni? = ¿Se puede pagar con tarjeta aquí?"
       },
       "wrong": {
-        "Kell": {
-          "en": "Kell itt kártyával fizetni? would ask 'Do you have to pay by card here?'",
-          "es": "Kell itt kártyával fizetni? preguntaría «¿Hay que pagar con tarjeta aquí?»"
+        "Lehetsz": {
+          "en": "Lehetsz means \"you may be\". With an infinitive it is always the 3rd person lehet.",
+          "es": "Lehetsz significa «puedes ser». Con un infinitivo siempre es la 3.ª persona lehet."
         },
-        "Akarsz": {
-          "en": "Akarsz itt kártyával fizetni? would ask one person 'Do you want to pay by card here?'",
-          "es": "Akarsz itt kártyával fizetni? le preguntaría a una persona «¿Quieres pagar con tarjeta aquí?»"
+        "Fizethet": {
+          "en": "Fizethet already means \"can pay\". It cannot stand together with fizetni.",
+          "es": "Fizethet ya significa «puede pagar». No puede ir junto con fizetni."
         }
       },
       "examples": ["Lehet itt jegyet venni?", "Lehet itt enni?"],
@@ -659,25 +659,25 @@
     },
     {
       "id": "hat-het-c10",
-      "sentence": "___, hogy holnap esik az eső.",
-      "options": ["Lehet", "Jó", "Rossz"],
+      "sentence": "Nem biztos, de ___, hogy holnap esik az eső.",
+      "options": ["lehet", "jó", "rossz"],
       "correct": 0,
       "why": {
         "en": "Lehet, hogy... = maybe, it is possible that... The clause after hogy stays in the normal present (esik).",
         "es": "Lehet, hogy... = quizá, es posible que... La oración después de hogy queda en presente normal (esik)."
       },
       "wrong": {
-        "Jó": {
+        "jó": {
           "en": "Jó, hogy holnap esik az eső would mean 'It's good that it rains tomorrow'.",
           "es": "Jó, hogy holnap esik az eső significaría «Qué bueno que mañana llueve»."
         },
-        "Rossz": {
+        "rossz": {
           "en": "Rossz, hogy holnap esik az eső would mean 'It's bad that it rains tomorrow'.",
           "es": "Rossz, hogy holnap esik az eső significaría «Qué malo que mañana llueve»."
         }
       },
       "examples": ["Lehet, hogy Péter nem jön.", "Lehet, hogy Anna otthon van."],
-      "tr": { "en": "Maybe it will rain tomorrow.", "es": "Puede que mañana llueva." }
+      "tr": { "en": "It is not certain, but maybe it will rain tomorrow.", "es": "No es seguro, pero puede que mañana llueva." }
     },
     {
       "id": "hat-het-w03",
@@ -728,8 +728,8 @@
     },
     {
       "id": "hat-het-c11",
-      "sentence": "Itt ___?",
-      "options": ["dolgozhatok", "dolgozhatnak", "dolgozom"],
+      "sentence": "Elnézést, én is ___ itt?",
+      "options": ["dolgozhatok", "dolgozhatnak", "dolgozikhatok"],
       "correct": 0,
       "why": {
         "en": "Dolgozik loses its -ik before -hat and takes the normal I-form: Dolgozhatok. There is no object, so no definite -om.",
@@ -740,13 +740,13 @@
           "en": "Dolgozhatnak is for ők (they): the sentence would ask whether THEY may work here.",
           "es": "Dolgozhatnak es para ők (ellos): la frase preguntaría si ELLOS pueden trabajar aquí."
         },
-        "dolgozom": {
-          "en": "Dolgozom is plain 'I work': the sentence would be a question about whether you work here, not about permission.",
-          "es": "Dolgozom es simplemente «trabajo»: la frase preguntaría si trabajas aquí, no si tienes permiso."
+        "dolgozikhatok": {
+          "en": "Not a real form: the -ik drops before -hat: dolgozhatok.",
+          "es": "No es una forma real: el -ik se pierde antes de -hat: dolgozhatok."
         }
       },
       "examples": ["Itt lakhatsz.", "Ma nem dolgozhatok."],
-      "tr": { "en": "May I work here?", "es": "¿Puedo trabajar aquí?" }
+      "tr": { "en": "Excuse me, may I work here too?", "es": "Disculpe, ¿yo también puedo trabajar aquí?" }
     },
     {
       "id": "hat-het-f10",
@@ -759,16 +759,16 @@
     {
       "id": "hat-het-c12",
       "sentence": "Most nem ___, dolgozom.",
-      "options": ["beszélhetek", "beszélek", "beszélhetsz"],
+      "options": ["beszélhetek", "beszélhatok", "beszélhetsz"],
       "correct": 0,
       "why": {
         "en": "Dolgozom shows the speaker is I, and the idea is 'I can't talk now': nem beszélhetek.",
         "es": "Dolgozom muestra que quien habla es yo, y la idea es «ahora no puedo hablar»: nem beszélhetek."
       },
       "wrong": {
-        "beszélek": {
-          "en": "beszélek is plain 'I speak': Most nem beszélek would only say 'I am not speaking now', with no idea of 'can't'.",
-          "es": "beszélek es simplemente «hablo»: Most nem beszélek solo diría «ahora no hablo», sin la idea de «no puedo»."
+        "beszélhatok": {
+          "en": "Not a real form: beszél has front vowels, so the ending is -het: beszélhetek.",
+          "es": "No es una forma real: beszél tiene vocales anteriores, así que la terminación es -het: beszélhetek."
         },
         "beszélhetsz": {
           "en": "beszélhetsz is the te-form: 'you can't talk now', but dolgozom shows the speaker is I.",
@@ -789,20 +789,20 @@
     {
       "id": "hat-het-c13",
       "sentence": "Anna jól ___ főzni.",
-      "options": ["tud", "akar", "fog"],
+      "options": ["tud", "lehet", "szabad"],
       "correct": 0,
       "why": {
         "en": "Tud + infinitive is for a skill: Anna knows how to cook, and she does it well.",
         "es": "Tud + infinitivo es para una habilidad: Anna sabe cocinar, y lo hace bien."
       },
       "wrong": {
-        "akar": {
-          "en": "Anna jól akar főzni would mean 'Anna wants to cook well'.",
-          "es": "Anna jól akar főzni significaría «Anna quiere cocinar bien»."
+        "lehet": {
+          "en": "lehet with an infinitive has no person: it says what is possible for anybody, so Anna cannot be its subject.",
+          "es": "lehet con un infinitivo no tiene persona: dice lo que es posible para cualquiera, así que Anna no puede ser su sujeto."
         },
-        "fog": {
-          "en": "Anna jól fog főzni would mean 'Anna will cook well', a prediction about the future.",
-          "es": "Anna jól fog főzni significaría «Anna va a cocinar bien», una predicción sobre el futuro."
+        "szabad": {
+          "en": "szabad says that something is allowed, and it has no personal subject like Anna.",
+          "es": "szabad dice que algo está permitido, y no lleva un sujeto personal como Anna."
         }
       },
       "examples": ["Péter tud úszni.", "Kati tud magyarul."],
@@ -855,20 +855,20 @@
     {
       "id": "hat-het-c14",
       "sentence": "___ bejönni?",
-      "options": ["Szabad", "Kell", "Fog"],
+      "options": ["Szabad", "Jöhet", "Kérek"],
       "correct": 0,
       "why": {
         "en": "Szabad + infinitive asks whether something is allowed: Szabad bejönni? = May one come in?",
         "es": "Szabad + infinitivo pregunta si algo está permitido: Szabad bejönni? = ¿Se puede pasar?"
       },
       "wrong": {
-        "Kell": {
-          "en": "Kell bejönni? would ask 'Do you have to come in?'",
-          "es": "Kell bejönni? preguntaría «¿Hay que entrar?»"
+        "Jöhet": {
+          "en": "Jöhet already means \"may come\". It cannot stand together with bejönni.",
+          "es": "Jöhet ya significa «puede venir». No puede ir junto con bejönni."
         },
-        "Fog": {
-          "en": "Fog bejönni? would ask 'Is he or she going to come in?'",
-          "es": "Fog bejönni? preguntaría «¿Va a entrar él o ella?»"
+        "Kérek": {
+          "en": "Kérek means \"I would like\" and goes with a thing (Kérek egy kávét), not with an infinitive.",
+          "es": "Kérek significa «quisiera» y va con una cosa (Kérek egy kávét), no con un infinitivo."
         }
       },
       "examples": ["Szabad itt enni?", "Itt nem szabad enni."],

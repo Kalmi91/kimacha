@@ -65,7 +65,7 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const [footerH, setFooterH] = useState(DOCK_RESERVE);
   // Without a dock or a footer nothing sits at the bottom, so no room is kept for one there (the Speak tab's listening
-  // round showed a ~120 dp empty band above the tab bar: the dock reserve plus the navigation-bar inset).
+  // round showed a ~120 dp empty band above the tab bar: the dock reserve).
   // A laptop window: the footer stands right under the content, not at the bottom of a tall empty window; a long content
   // still scrolls above it.
   const below = useWideLayout() && Boolean(footer);
@@ -74,10 +74,12 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const scroll = useRef<ScrollView>(null);
   // A new dock action (e.g. Next after an answer) scrolls to the end, so the feedback under the options is not left
   // behind the dock (emulator 2026-10-22: "The opposite: …" half hidden under Next). So does a change of `scrollKey`.
+  // The footer is measured after that: when it grew (the Speak tab's Help list) the end has moved, so it scrolls again.
   const dockId = dock?.testID;
+  const footerRoom = footer && scrollKey !== undefined ? footerH : 0;
   useEffect(() => {
     if ((dockId && scrollToEndOnDock) || scrollKey !== undefined) scroll.current?.scrollToEnd({ animated: true });
-  }, [dockId, scrollKey, scrollToEndOnDock]);
+  }, [dockId, scrollKey, scrollToEndOnDock, footerRoom]);
   const keyboardOpen = kbHeight > 0;
   const firstKeyboard = useRef(true);
   useEffect(() => {

@@ -1130,9 +1130,9 @@
       "id": "cd-01",
       "sentence": "No es una orden, pero tú ___ descansar más.",
       "options": [
-        "Deberías",
-        "Debes",
-        "Debería"
+        "deberías",
+        "debes",
+        "debería"
       ],
       "correct": 0,
       "why": {
@@ -1140,11 +1140,11 @@
         "es": "Consejo suave para tú: deberías, no una obligación."
       },
       "wrong": {
-        "Debes": {
+        "debes": {
           "en": "\"Debes\" is present tense: with it the sentence would mean you MUST rest, as an obligation, not the soft advice that deberías expresses.",
           "es": "«Debes» es presente: con él la frase diría que TIENES QUE descansar, como obligación, no el consejo suave que expresa deberías."
         },
-        "Debería": {
+        "debería": {
           "en": "\"Debería\" is a correct conditional form, but for yo/he-she-usted: with it the sentence would mean I or he/she should rest, not that YOU should.",
           "es": "«Debería» es una forma correcta del condicional, pero para yo/él-ella-usted: con ella la frase diría que YO o ÉL/ELLA debería descansar, no que TÚ."
         }
@@ -1159,7 +1159,7 @@
       },
       "tr": {
         "en": "It's not an order, but you should rest more.",
-        "es": "No es una orden, pero tú Deberías descansar más."
+        "es": "No es una orden, pero tú deberías descansar más."
       }
     },
     {
@@ -1238,9 +1238,9 @@
       "id": "cd-04",
       "sentence": "En tu lugar, ___ buena idea invitar a Ana.",
       "options": [
-        "Sería",
-        "Es",
-        "Era"
+        "sería",
+        "es",
+        "era"
       ],
       "correct": 0,
       "why": {
@@ -1248,11 +1248,11 @@
         "es": "Algo hipotético, aún no real: sería buena idea."
       },
       "wrong": {
-        "Es": {
+        "es": {
           "en": "\"Es\" is present tense: with it the sentence would state as a fact that it is a good idea to invite Ana, not the cautious hypothesis that sería expresses.",
           "es": "«Es» es presente: con él la frase afirmaría como hecho que es buena idea invitar a Ana, no la hipótesis cautelosa que expresa sería."
         },
-        "Era": {
+        "era": {
           "en": "\"Era\" is past tense: with it the sentence would mean it used to be a good idea to invite Ana, not that it would be one now, hypothetically.",
           "es": "«Era» es pasado: con él la frase significaría que antes era buena idea invitar a Ana, no que ahora, hipotéticamente, lo sería."
         }
@@ -1267,7 +1267,7 @@
       },
       "tr": {
         "en": "In your place, it would be a good idea to invite Ana.",
-        "es": "En tu lugar, Sería buena idea invitar a Ana."
+        "es": "En tu lugar, sería buena idea invitar a Ana."
       }
     },
     {
@@ -3411,8 +3411,8 @@
         "es": "Si pudiera, yo viviría (vivir) en la playa, comería (comer) pescado todos los días y sería (ser) muy feliz."
       },
       "why": {
-        "en": "A wish that is not real (si pudiera): condicional, yo: viviría, comería, sería (ser is irregular: ser + -ía).",
-        "es": "Un deseo que no es real (si pudiera): condicional, yo: viviría, comería, sería (ser es irregular: ser + -ía)."
+        "en": "A wish that is not real (si pudiera): condicional, yo: viviría, comería, sería (ser is regular here: ser + -ía).",
+        "es": "Un deseo que no es real (si pudiera): condicional, yo: viviría, comería, sería (ser es regular aquí: ser + -ía)."
       }
     },
     {
@@ -3605,12 +3605,12 @@
         "venir",
         "vivir"
       ],
-      "es": "Si ella tuviera tiempo, ___ una torta para la fiesta.",
+      "es": "Si ella tuviera tiempo, ___ un pastel para la fiesta.",
       "word": "hacer",
       "answer": "haría",
       "tr": {
         "en": "If she had time, she would make a cake for the party.",
-        "es": "Si ella tuviera tiempo, haría una torta para la fiesta."
+        "es": "Si ella tuviera tiempo, haría un pastel para la fiesta."
       },
       "why": {
         "en": "An imagined situation takes the condicional; hacer, ella: haría (short stem har-).",
@@ -3687,6 +3687,391 @@
         "es": "Mi hermano vendría contigo."
       },
       "es": "Mi hermano vendría contigo."
+    },
+    {
+      "id": "cd-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Yo en tu lugar ___ (llamar) al médico y ___ (quedarse, yo) en casa.",
+      "answers": [
+        "llamaría",
+        "me quedaría"
+      ],
+      "tr": {
+        "en": "In your place I would call the doctor and stay at home.",
+        "es": "Yo en tu lugar llamaría (llamar) al médico y me quedaría (quedarse, yo) en casa."
+      },
+      "why": {
+        "en": "Advice or a wish also goes in the conditional: llamaría, me quedaría.",
+        "es": "Un consejo o un deseo también va en condicional: llamaría, me quedaría."
+      }
+    },
+    {
+      "id": "cd-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Te ___ (gustar) venir al concierto? ___ (ser) muy divertido.",
+      "answers": [
+        "gustaría",
+        "Sería"
+      ],
+      "accept": [
+        [],
+        [
+          "Será"
+        ]
+      ],
+      "tr": {
+        "en": "Would you like to come to the concert? It would be great fun.",
+        "es": "¿Te gustaría (gustar) venir al concierto? Sería (ser) muy divertido."
+      },
+      "why": {
+        "en": "Advice or a wish also goes in the conditional: te gustaría, sería.",
+        "es": "Un consejo o un deseo también va en condicional: te gustaría, sería."
+      }
+    },
+    {
+      "id": "cd-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Señor, ¿___ (poder, usted) ayudarme? ___ (necesitar, yo) cinco minutos.",
+      "answers": [
+        "podría",
+        "Necesitaría"
+      ],
+      "accept": [
+        [
+          "puede",
+          "podrá"
+        ],
+        [
+          "Necesito"
+        ]
+      ],
+      "tr": {
+        "en": "Sir, could you help me? I would need five minutes.",
+        "es": "Señor, ¿podría (poder, usted) ayudarme? Necesitaría (necesitar, yo) cinco minutos."
+      },
+      "why": {
+        "en": "The conditional makes a request more polite: podría, necesitaría.",
+        "es": "El condicional hace la petición más amable: podría, necesitaría."
+      }
+    },
+    {
+      "id": "cd-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Con un carro, nosotros ___ (salir) más y ___ (conocer) todo el país.",
+      "answers": [
+        "saldríamos",
+        "conoceríamos"
+      ],
+      "tr": {
+        "en": "With a car, we would go out more and get to know the whole country.",
+        "es": "Con un carro, nosotros saldríamos (salir) más y conoceríamos (conocer) todo el país."
+      },
+      "why": {
+        "en": "Some verbs change the stem, as in the future: salir → saldríamos, conocer → conoceríamos.",
+        "es": "Algunos verbos cambian la raíz, como en el futuro: salir → saldríamos, conocer → conoceríamos."
+      }
+    },
+    {
+      "id": "cd-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mis padres nunca ___ (vender) la casa. Mi hermano sí la ___ (vender).",
+      "answers": [
+        "venderían",
+        "vendería"
+      ],
+      "accept": [
+        [
+          "vendieron",
+          "venderán",
+          "vendían"
+        ],
+        [
+          "vendió",
+          "venderá",
+          "vendía"
+        ]
+      ],
+      "tr": {
+        "en": "My parents would never sell the house. My brother would.",
+        "es": "Mis padres nunca venderían (vender) la casa. Mi hermano sí la vendería (vender)."
+      },
+      "why": {
+        "en": "The endings ía, ías, ía, íamos, ían are added to the infinitive: venderían, vendería.",
+        "es": "Las terminaciones ía, ías, ía, íamos, ían se añaden al infinitivo: venderían, vendería."
+      }
+    },
+    {
+      "id": "cd-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo salería contigo, pero estoy enfermo.",
+      "wrongIndex": 1,
+      "answer": "saldría",
+      "explain": {
+        "en": "Some verbs change the stem, as in the future: salir → saldría.",
+        "es": "Algunos verbos cambian la raíz, como en el futuro: salir → saldría."
+      },
+      "tr": {
+        "en": "I would go out with you, but I'm ill.",
+        "es": "Yo saldría contigo, pero estoy enfermo."
+      }
+    },
+    {
+      "id": "cd-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Yo en tu lugar comprar la casa blanca.",
+      "wrongIndex": 4,
+      "answer": "compraría",
+      "explain": {
+        "en": "Advice or a wish also goes in the conditional: en tu lugar compraría.",
+        "es": "Un consejo o un deseo también va en condicional: en tu lugar compraría."
+      },
+      "tr": {
+        "en": "In your place I would buy the white house.",
+        "es": "Yo en tu lugar compraría la casa blanca."
+      }
+    },
+    {
+      "id": "cd-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me gustarían hablar con usted.",
+      "wrongIndex": 1,
+      "answer": "gustaría",
+      "explain": {
+        "en": "Advice or a wish also goes in the conditional: me gustaría hablar.",
+        "es": "Un consejo o un deseo también va en condicional: me gustaría hablar."
+      },
+      "tr": {
+        "en": "I would like to talk to you.",
+        "es": "Me gustaría hablar con usted."
+      }
+    },
+    {
+      "id": "cd-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Nosotros comerían en el jardín, pero llueve.",
+      "wrongIndex": 1,
+      "answer": "comeríamos",
+      "explain": {
+        "en": "The endings ía, ías, ía, íamos, ían are added to the infinitive: nosotros comeríamos.",
+        "es": "Las terminaciones ía, ías, ía, íamos, ían se añaden al infinitivo: nosotros comeríamos."
+      },
+      "tr": {
+        "en": "We would eat in the garden, but it's raining.",
+        "es": "Nosotros comeríamos en el jardín, pero llueve."
+      }
+    },
+    {
+      "id": "cd-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ellos decirían que no.",
+      "wrongIndex": 1,
+      "answer": "dirían",
+      "explain": {
+        "en": "Some verbs change the stem, as in the future: decir → dirían.",
+        "es": "Algunos verbos cambian la raíz, como en el futuro: decir → dirían."
+      },
+      "tr": {
+        "en": "They would say no.",
+        "es": "Ellos dirían que no."
+      }
+    },
+    {
+      "id": "cd-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "comprar",
+        "vivir",
+        "ser"
+      ],
+      "es": "Con ese dinero yo ___ una bicicleta.",
+      "word": "comprar",
+      "answer": "compraría",
+      "accept": [
+        "compro",
+        "compré",
+        "compraré"
+      ],
+      "tr": {
+        "en": "With that money I would buy a bicycle.",
+        "es": "Con ese dinero yo compraría una bicicleta."
+      },
+      "why": {
+        "en": "The endings ía, ías, ía, íamos, ían are added to the infinitive: compraría.",
+        "es": "Las terminaciones ía, ías, ía, íamos, ían se añaden al infinitivo: compraría."
+      }
+    },
+    {
+      "id": "cd-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poner",
+        "salir",
+        "ser"
+      ],
+      "es": "Yo ___ la mesa cerca de la ventana.",
+      "word": "poner",
+      "answer": "pondría",
+      "accept": [
+        "pongo",
+        "puse",
+        "pondré"
+      ],
+      "tr": {
+        "en": "I would put the table near the window.",
+        "es": "Yo pondría la mesa cerca de la ventana."
+      },
+      "why": {
+        "en": "Some verbs change the stem, as in the future: poner → pondría.",
+        "es": "Algunos verbos cambian la raíz, como en el futuro: poner → pondría."
+      }
+    },
+    {
+      "id": "cd-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "comer",
+        "vivir"
+      ],
+      "es": "¿___ cerrar la puerta, Ana?",
+      "word": "poder",
+      "answer": "Podrías",
+      "accept": [
+        "Puedes"
+      ],
+      "tr": {
+        "en": "Could you close the door, Ana?",
+        "es": "¿Podrías cerrar la puerta, Ana?"
+      },
+      "why": {
+        "en": "The conditional makes a request more polite: podrías.",
+        "es": "El condicional hace la petición más amable: podrías."
+      }
+    },
+    {
+      "id": "cd-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "saber",
+        "venir",
+        "ser"
+      ],
+      "es": "Mi abuela ___ qué hacer.",
+      "word": "saber",
+      "answer": "sabría",
+      "accept": [
+        "sabe",
+        "sabía",
+        "sabrá",
+        "supo"
+      ],
+      "tr": {
+        "en": "My grandmother would know what to do.",
+        "es": "Mi abuela sabría qué hacer."
+      },
+      "why": {
+        "en": "Some verbs change the stem, as in the future: saber → sabría.",
+        "es": "Algunos verbos cambian la raíz, como en el futuro: saber → sabría."
+      }
+    },
+    {
+      "id": "cd-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "querer",
+        "tener",
+        "decir"
+      ],
+      "es": "En otra ciudad mis hijos ___ menos amigos.",
+      "word": "tener",
+      "answer": "tendrían",
+      "accept": [
+        "tienen",
+        "tendrán",
+        "tenían"
+      ],
+      "tr": {
+        "en": "In another city my children would have fewer friends.",
+        "es": "En otra ciudad mis hijos tendrían menos amigos."
+      },
+      "why": {
+        "en": "Some verbs change the stem, as in the future: tener → tendrían.",
+        "es": "Algunos verbos cambian la raíz, como en el futuro: tener → tendrían."
+      }
+    },
+    {
+      "id": "cd-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I would love to travel to Peru with you.",
+        "es": "Me encantaría viajar contigo a Perú."
+      },
+      "es": "Me encantaría viajar contigo a Perú.",
+      "accept": [
+        "Me encantaría viajar a Perú contigo"
+      ]
+    },
+    {
+      "id": "cd-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I wouldn't buy that car.",
+        "es": "Yo no compraría ese carro."
+      },
+      "es": "Yo no compraría ese carro."
+    },
+    {
+      "id": "cd-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Could you bring us the bill, please?",
+        "es": "¿Podría traernos la cuenta, por favor?"
+      },
+      "es": "¿Podría traernos la cuenta, por favor?",
+      "accept": [
+        "¿Por favor podría traernos la cuenta?"
+      ]
+    },
+    {
+      "id": "cd-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "With more money we would live in the centre.",
+        "es": "Con más dinero viviríamos en el centro."
+      },
+      "es": "Con más dinero viviríamos en el centro.",
+      "accept": [
+        "Viviríamos en el centro con más dinero"
+      ]
+    },
+    {
+      "id": "cd-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You would have to talk to your boss.",
+        "es": "Tendrías que hablar con tu jefe."
+      },
+      "es": "Tendrías que hablar con tu jefe."
     }
   ]
 }

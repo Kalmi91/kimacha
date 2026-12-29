@@ -676,6 +676,223 @@
         "en": "not a Spanish word",
         "es": "esa palabra no existe"
       }
+    },
+    {
+      "word": "buen",
+      "gloss": {
+        "en": "good (before a masculine noun)",
+        "es": "bueno, delante de un nombre masculino"
+      }
+    },
+    {
+      "word": "amabilidad",
+      "gloss": {
+        "en": "kindness",
+        "es": "cualidad de ser amable"
+      }
+    },
+    {
+      "word": "recomendable",
+      "gloss": {
+        "en": "advisable",
+        "es": "que se puede recomendar"
+      }
+    },
+    {
+      "word": "rehacer",
+      "gloss": {
+        "en": "to redo",
+        "es": "hacer otra vez"
+      }
+    },
+    {
+      "word": "incompleto",
+      "gloss": {
+        "en": "incomplete",
+        "es": "que no está completo"
+      }
+    },
+    {
+      "word": "desorden",
+      "gloss": {
+        "en": "mess, disorder",
+        "es": "falta de orden"
+      }
+    },
+    {
+      "word": "desmontar",
+      "gloss": {
+        "en": "to take apart",
+        "es": "separar las partes de algo"
+      }
+    },
+    {
+      "word": "buenísimo",
+      "gloss": {
+        "en": "very good, wonderful",
+        "es": "muy bueno"
+      }
+    },
+    {
+      "word": "cocinita",
+      "gloss": {
+        "en": "little kitchen",
+        "es": "cocina pequeña"
+      }
+    },
+    {
+      "word": "enseñanza",
+      "gloss": {
+        "en": "teaching",
+        "es": "acción de enseñar"
+      }
+    },
+    {
+      "word": "pianista",
+      "gloss": {
+        "en": "pianist",
+        "es": "persona que toca el piano"
+      }
+    },
+    {
+      "word": "legible",
+      "gloss": {
+        "en": "legible, readable",
+        "es": "que se puede leer"
+      }
+    },
+    {
+      "word": "ilegible",
+      "gloss": {
+        "en": "illegible",
+        "es": "que no se puede leer"
+      }
+    },
+    {
+      "word": "lector",
+      "gloss": {
+        "en": "reader",
+        "es": "persona que lee"
+      }
+    },
+    {
+      "word": "amoroso",
+      "gloss": {
+        "en": "loving",
+        "es": "lleno de amor"
+      }
+    },
+    {
+      "word": "colorido",
+      "gloss": {
+        "en": "colourful",
+        "es": "con muchos colores"
+      }
+    },
+    {
+      "word": "descolorido",
+      "gloss": {
+        "en": "faded",
+        "es": "que ha perdido el color"
+      }
+    },
+    {
+      "word": "descolorida",
+      "gloss": {
+        "en": "faded (feminine)",
+        "es": "que ha perdido el color, en femenino"
+      }
+    },
+    {
+      "word": "añitos",
+      "gloss": {
+        "en": "years (fond, small)",
+        "es": "años, dicho con cariño"
+      }
+    },
+    {
+      "word": "malentendido",
+      "gloss": {
+        "en": "misunderstanding",
+        "es": "cuando alguien entiende mal"
+      }
+    },
+    {
+      "word": "desconfianza",
+      "gloss": {
+        "en": "distrust",
+        "es": "falta de confianza"
+      }
+    },
+    {
+      "word": "luminoso",
+      "gloss": {
+        "en": "bright, full of light",
+        "es": "con mucha luz"
+      }
+    },
+    {
+      "word": "besito",
+      "gloss": {
+        "en": "little kiss",
+        "es": "beso pequeño"
+      }
+    },
+    {
+      "word": "casita",
+      "gloss": {
+        "en": "little house",
+        "es": "casa pequeña"
+      }
+    },
+    {
+      "word": "florista",
+      "gloss": {
+        "en": "florist",
+        "es": "persona que vende flores"
+      }
+    },
+    {
+      "word": "golazo",
+      "gloss": {
+        "en": "great goal",
+        "es": "gol muy bonito"
+      }
+    },
+    {
+      "word": "impaciente",
+      "gloss": {
+        "en": "impatient",
+        "es": "que no sabe esperar"
+      }
+    },
+    {
+      "word": "infeliz",
+      "gloss": {
+        "en": "unhappy",
+        "es": "que no es feliz"
+      }
+    },
+    {
+      "word": "irresponsables",
+      "gloss": {
+        "en": "irresponsible",
+        "es": "que no son responsables"
+      }
+    },
+    {
+      "word": "jardinería",
+      "gloss": {
+        "en": "gardening",
+        "es": "trabajo de cuidar jardines"
+      }
+    },
+    {
+      "word": "perrazo",
+      "gloss": {
+        "en": "big dog",
+        "es": "perro muy grande"
+      }
     }
   ],
   "items": [
@@ -1642,6 +1859,917 @@
         }
       ],
       "correctIndex": 2
+    },
+    {
+      "id": "ps-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "negativa",
+        "to": "afirmativa"
+      },
+      "prompt": {
+        "en": "My neighbour is not happy. (one word with a prefix)",
+        "es": "Mi vecino no es feliz."
+      },
+      "answer": "Mi vecino es infeliz.",
+      "wordIds": [
+        "10"
+      ],
+      "why": {
+        "en": "In- at the front negates the adjective or verb: no feliz → infeliz.",
+        "es": "In- delante niega el adjetivo o el verbo: no feliz → infeliz."
+      }
+    },
+    {
+      "id": "ps-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "negativa",
+        "to": "afirmativa"
+      },
+      "prompt": {
+        "en": "This plan is not possible. (one word with a prefix)",
+        "es": "Este plan no es posible."
+      },
+      "answer": "Este plan es imposible.",
+      "wordIds": [
+        "2",
+        "409",
+        "410"
+      ],
+      "why": {
+        "en": "Im- at the front negates the adjective or verb: no posible → imposible.",
+        "es": "Im- delante niega el adjetivo o el verbo: no posible → imposible."
+      }
+    },
+    {
+      "id": "ps-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "negativa",
+        "to": "afirmativa"
+      },
+      "prompt": {
+        "en": "This chair is not comfortable. (one word with a prefix)",
+        "es": "Esta silla no es cómoda."
+      },
+      "answer": "Esta silla es incómoda.",
+      "wordIds": [
+        "2",
+        "4450",
+        "1160",
+        "4391"
+      ],
+      "why": {
+        "en": "In- at the front negates the adjective or verb: no cómoda → incómoda.",
+        "es": "In- delante niega el adjetivo o el verbo: no cómoda → incómoda."
+      }
+    },
+    {
+      "id": "ps-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "negativa",
+        "to": "afirmativa"
+      },
+      "prompt": {
+        "en": "These boys are not responsible. (one word with a prefix)",
+        "es": "Estos chicos no son responsables."
+      },
+      "answer": "Estos chicos son irresponsables.",
+      "wordIds": [
+        "61",
+        "11",
+        "588"
+      ],
+      "why": {
+        "en": "Ir- at the front negates the adjective or verb: no responsables → irresponsables.",
+        "es": "Ir- delante niega el adjetivo o el verbo: no responsables → irresponsables."
+      }
+    },
+    {
+      "id": "ps-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "negativa",
+        "to": "afirmativa"
+      },
+      "prompt": {
+        "en": "His father is not patient. (one word with a prefix)",
+        "es": "Su padre no es paciente."
+      },
+      "answer": "Su padre es impaciente.",
+      "wordIds": [
+        "716"
+      ],
+      "why": {
+        "en": "Im- at the front negates the adjective or verb: no paciente → impaciente.",
+        "es": "Im- delante niega el adjetivo o el verbo: no paciente → impaciente."
+      }
+    },
+    {
+      "id": "ps-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "They have an enormous dog. (one word: perro + -azo)",
+        "es": "Tienen un perro enorme."
+      },
+      "answer": "Tienen un perrazo.",
+      "accept": [
+        "Tienen un perrote.",
+        "Ellos tienen un perrazo.",
+        "Ustedes tienen un perrazo."
+      ],
+      "wordIds": [
+        "16",
+        "1592"
+      ],
+      "why": {
+        "en": "-ito, -ita makes something small or dear; -azo and -ote make it big: perro → perrazo.",
+        "es": "-ito, -ita hace algo pequeño o querido; -azo y -ote lo hacen grande: perro → perrazo."
+      }
+    },
+    {
+      "id": "ps-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "He scored a fantastic goal. (one word: gol + -azo)",
+        "es": "Metió un gol fantástico."
+      },
+      "answer": "Metió un golazo.",
+      "accept": [
+        "Él metió un golazo.",
+        "Ella metió un golazo."
+      ],
+      "wordIds": [
+        "1051",
+        "3367"
+      ],
+      "why": {
+        "en": "-ito, -ita makes something small or dear; -azo and -ote make it big: gol → golazo.",
+        "es": "-ito, -ita hace algo pequeño o querido; -azo y -ote lo hacen grande: gol → golazo."
+      }
+    },
+    {
+      "id": "ps-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "neutra",
+        "to": "enfasis"
+      },
+      "prompt": {
+        "en": "We live in a small house. (one word: casa + -ita)",
+        "es": "Vivimos en una casa pequeña."
+      },
+      "answer": "Vivimos en una casita.",
+      "accept": [
+        "Nosotros vivimos en una casita."
+      ],
+      "wordIds": [
+        "48",
+        "1194",
+        "61"
+      ],
+      "why": {
+        "en": "-ito, -ita makes something small or dear; -azo and -ote make it big: casa → casita.",
+        "es": "-ito, -ita hace algo pequeño o querido; -azo y -ote lo hacen grande: casa → casita."
+      }
+    },
+    {
+      "id": "ps-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "Marta sells flowers. It is her job. (one word: flor + -ista)",
+        "es": "Marta vende flores. Es su trabajo."
+      },
+      "answer": "Marta es florista.",
+      "accept": [
+        "Marta trabaja de florista."
+      ],
+      "wordIds": [
+        "238",
+        "608",
+        "49"
+      ],
+      "why": {
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: flor → florista.",
+        "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: flor → florista."
+      }
+    },
+    {
+      "id": "ps-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "dos-frases",
+        "to": "una-frase"
+      },
+      "prompt": {
+        "en": "This glass doesn't break. It is impossible to break it. (one word: ir- + romper + -ible)",
+        "es": "Este vaso no se rompe. Es imposible romperlo."
+      },
+      "answer": "Este vaso es irrompible.",
+      "wordIds": [
+        "2",
+        "329",
+        "410"
+      ],
+      "why": {
+        "en": "-ble means \"that can be done\": romper → irrompible.",
+        "es": "-ble quiere decir \"que se puede\": romper → irrompible."
+      }
+    },
+    {
+      "id": "ps-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La ___ de la ciudad y la ___ de la gente nos gustaron. (bello; amable)",
+      "answers": [
+        "belleza",
+        "amabilidad"
+      ],
+      "tr": {
+        "en": "We liked the beauty of the city and the kindness of the people.",
+        "es": "La belleza de la ciudad y la amabilidad de la gente nos gustaron. (bello; amable)"
+      },
+      "why": {
+        "en": "-eza, -idad makes a noun: bello → belleza, amable → amabilidad.",
+        "es": "-eza, -idad forma un sustantivo: bello → belleza, amable → amabilidad."
+      }
+    },
+    {
+      "id": "ps-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El ___ vende el pescado en la ___. (pescar; pescado)",
+      "answers": [
+        "pescador",
+        "pescadería"
+      ],
+      "tr": {
+        "en": "The fisherman sells the fish at the fishmonger's.",
+        "es": "El pescador vende el pescado en la pescadería. (pescar; pescado)"
+      },
+      "why": {
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: pescar → pescador, pescado → pescadería.",
+        "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: pescar → pescador, pescado → pescadería."
+      }
+    },
+    {
+      "id": "ps-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Es una idea ___ y muy poco ___. (peligro; recomendar)",
+      "answers": [
+        "peligrosa",
+        "recomendable"
+      ],
+      "tr": {
+        "en": "It is a dangerous idea and hardly advisable.",
+        "es": "Es una idea peligrosa y muy poco recomendable. (peligro; recomendar)"
+      },
+      "why": {
+        "en": "-oso, -able makes an adjective: peligro → peligrosa, recomendar → recomendable.",
+        "es": "-oso, -able forma un adjetivo: peligro → peligrosa, recomendar → recomendable."
+      }
+    },
+    {
+      "id": "ps-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Tuve que ___ el trabajo porque estaba ___. (hacer otra vez; no completo)",
+      "answers": [
+        "rehacer",
+        "incompleto"
+      ],
+      "tr": {
+        "en": "I had to redo the work because it was incomplete.",
+        "es": "Tuve que rehacer el trabajo porque estaba incompleto. (hacer otra vez; no completo)"
+      },
+      "why": {
+        "en": "Re- at the front adds the meaning of \"again\": hacer → rehacer.",
+        "es": "Re- delante quiere decir \"otra vez\": hacer → rehacer."
+      }
+    },
+    {
+      "id": "ps-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Su ___ vale más que toda su ___. (libre; rico)",
+      "answers": [
+        "libertad",
+        "riqueza"
+      ],
+      "tr": {
+        "en": "His freedom is worth more than all his wealth.",
+        "es": "Su libertad vale más que toda su riqueza. (libre; rico)"
+      },
+      "why": {
+        "en": "-tad, -eza makes a noun: libre → libertad, rico → riqueza.",
+        "es": "-tad, -eza forma un sustantivo: libre → libertad, rico → riqueza."
+      }
+    },
+    {
+      "id": "ps-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El ___ me dio una ___ muy larga. (vender; explicar)",
+      "answers": [
+        "vendedor",
+        "explicación"
+      ],
+      "tr": {
+        "en": "The salesman gave me a very long explanation.",
+        "es": "El vendedor me dio una explicación muy larga. (vender; explicar)"
+      },
+      "why": {
+        "en": "-dor, -ción makes a noun: vender → vendedor, explicar → explicación.",
+        "es": "-dor, -ción forma un sustantivo: vender → vendedor, explicar → explicación."
+      }
+    },
+    {
+      "id": "ps-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¡Qué ___! Hay que ___ esta mesa vieja. (orden; montar)",
+      "answers": [
+        "desorden",
+        "desmontar"
+      ],
+      "tr": {
+        "en": "What a mess! We have to take this old table apart.",
+        "es": "¡Qué desorden! Hay que desmontar esta mesa vieja. (orden; montar)"
+      },
+      "why": {
+        "en": "Des- at the front negates the adjective or verb: orden → desorden, montar → desmontar.",
+        "es": "Des- delante niega el adjetivo o el verbo: orden → desorden, montar → desmontar."
+      }
+    },
+    {
+      "id": "ps-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi ___ hace un café buenísimo en su ___. (abuela; cocina: con cariño)",
+      "answers": [
+        "abuelita",
+        "cocinita"
+      ],
+      "tr": {
+        "en": "My granny makes wonderful coffee in her little kitchen.",
+        "es": "Mi abuelita hace un café buenísimo en su cocinita. (abuela; cocina: con cariño)"
+      },
+      "why": {
+        "en": "-ito, -ita makes something small or dear; -azo and -ote make it big: abuela → abuelita, cocina → cocinita.",
+        "es": "-ito, -ita hace algo pequeño o querido; -azo y -ote lo hacen grande: abuela → abuelita, cocina → cocinita."
+      }
+    },
+    {
+      "id": "ps-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La ___ del puente causó el ___ de los vecinos. (construir; enojar)",
+      "answers": [
+        "construcción",
+        "enojo"
+      ],
+      "tr": {
+        "en": "The building of the bridge caused the neighbours' anger.",
+        "es": "La construcción del puente causó el enojo de los vecinos. (construir; enojar)"
+      },
+      "why": {
+        "en": "-ción, -o makes a noun: construir → construcción, enojar → enojo.",
+        "es": "-ción, -o forma un sustantivo: construir → construcción, enojar → enojo."
+      }
+    },
+    {
+      "id": "ps-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "La ___ es difícil si hay ___. (enseñar; no igualdad)",
+      "answers": [
+        "enseñanza",
+        "desigualdad"
+      ],
+      "tr": {
+        "en": "Teaching is difficult when there is inequality.",
+        "es": "La enseñanza es difícil si hay desigualdad. (enseñar; no igualdad)"
+      },
+      "why": {
+        "en": "-anza makes a noun: enseñar → enseñanza.",
+        "es": "-anza forma un sustantivo: enseñar → enseñanza."
+      }
+    },
+    {
+      "id": "ps-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Es posible terminar hoy: no hay tiempo.",
+      "wrongIndex": 1,
+      "answer": "imposible",
+      "explain": {
+        "en": "Im- before p at the front negates the adjective or verb: posible → imposible.",
+        "es": "Im- delante de p delante niega el adjetivo o el verbo: posible → imposible."
+      },
+      "tr": {
+        "en": "It is impossible to finish today: there is no time.",
+        "es": "Es imposible terminar hoy: no hay tiempo."
+      }
+    },
+    {
+      "id": "ps-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Le agradezco su amable.",
+      "wrongIndex": 3,
+      "answer": "amabilidad",
+      "explain": {
+        "en": "-idad makes a noun: amable → amabilidad.",
+        "es": "-idad forma un sustantivo: amable → amabilidad."
+      },
+      "tr": {
+        "en": "I thank you for your kindness.",
+        "es": "Le agradezco su amabilidad."
+      }
+    },
+    {
+      "id": "ps-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "Compro el pan en la panadero.",
+      "wrongIndex": 5,
+      "answer": "panadería",
+      "explain": {
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: panadero is the person, panadería is the shop.",
+        "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: panadero es la persona, panadería es la tienda."
+      },
+      "tr": {
+        "en": "I buy bread at the bakery.",
+        "es": "Compro el pan en la panadería."
+      }
+    },
+    {
+      "id": "ps-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi tío es piano.",
+      "wrongIndex": 3,
+      "answer": "pianista",
+      "explain": {
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: piano → pianista.",
+        "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: piano → pianista."
+      },
+      "tr": {
+        "en": "My uncle is a pianist.",
+        "es": "Mi tío es pianista."
+      }
+    },
+    {
+      "id": "ps-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "La triste no dura para siempre.",
+      "wrongIndex": 1,
+      "answer": "tristeza",
+      "explain": {
+        "en": "-eza makes a noun: triste → tristeza.",
+        "es": "-eza forma un sustantivo: triste → tristeza."
+      },
+      "tr": {
+        "en": "Sadness does not last for ever.",
+        "es": "La tristeza no dura para siempre."
+      }
+    },
+    {
+      "id": "ps-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este mes ha sido muy lluvia.",
+      "wrongIndex": 5,
+      "answer": "lluvioso",
+      "explain": {
+        "en": "-oso makes an adjective: lluvia → lluvioso.",
+        "es": "-oso forma un adjetivo: lluvia → lluvioso."
+      },
+      "tr": {
+        "en": "This month has been very rainy.",
+        "es": "Este mes ha sido muy lluvioso."
+      }
+    },
+    {
+      "id": "ps-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tu letra es legible: no entiendo nada.",
+      "wrongIndex": 3,
+      "answer": "ilegible",
+      "explain": {
+        "en": "I- before l at the front negates the adjective or verb: legible → ilegible.",
+        "es": "I- delante de l delante niega el adjetivo o el verbo: legible → ilegible."
+      },
+      "tr": {
+        "en": "Your handwriting is illegible: I can't make anything out.",
+        "es": "Tu letra es ilegible: no entiendo nada."
+      }
+    },
+    {
+      "id": "ps-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "La pobre es un problema mundial.",
+      "wrongIndex": 1,
+      "answer": "pobreza",
+      "explain": {
+        "en": "-eza makes a noun: pobre → pobreza.",
+        "es": "-eza forma un sustantivo: pobre → pobreza."
+      },
+      "tr": {
+        "en": "Poverty is a world problem.",
+        "es": "La pobreza es un problema mundial."
+      }
+    },
+    {
+      "id": "ps-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "Me duelen los pies: estos zapatos son cómodos.",
+      "wrongIndex": 7,
+      "answer": "incómodos",
+      "explain": {
+        "en": "In- at the front negates the adjective or verb: cómodo → incómodo.",
+        "es": "In- delante niega el adjetivo o el verbo: cómodo → incómodo."
+      },
+      "tr": {
+        "en": "My feet hurt: these shoes are uncomfortable.",
+        "es": "Me duelen los pies: estos zapatos son incómodos."
+      }
+    },
+    {
+      "id": "ps-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Esperamos la llegar del tren.",
+      "wrongIndex": 2,
+      "answer": "llegada",
+      "explain": {
+        "en": "-ada makes a noun: llegar → llegada.",
+        "es": "-ada forma un sustantivo: llegar → llegada."
+      },
+      "tr": {
+        "en": "We are waiting for the arrival of the train.",
+        "es": "Esperamos la llegada del tren."
+      }
+    },
+    {
+      "id": "ps-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "carne",
+        "carnicero",
+        "carnicería"
+      ],
+      "es": "Compré la carne en la ___.",
+      "word": "carnicería",
+      "answer": "carnicería",
+      "tr": {
+        "en": "I bought the meat at the butcher's.",
+        "es": "Compré la carne en la carnicería."
+      },
+      "why": {
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: carnicero is the person, carnicería is the shop.",
+        "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: carnicero es la persona, carnicería es la tienda."
+      }
+    },
+    {
+      "id": "ps-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "hacer",
+        "deshacer",
+        "rehacer"
+      ],
+      "es": "Al volver del viaje, tengo que ___ las maletas.",
+      "word": "deshacer",
+      "answer": "deshacer",
+      "tr": {
+        "en": "When I get back from the trip, I have to unpack.",
+        "es": "Al volver del viaje, tengo que deshacer las maletas."
+      },
+      "why": {
+        "en": "Des- at the front negates the adjective or verb: hacer → deshacer.",
+        "es": "Des- delante niega el adjetivo o el verbo: hacer → deshacer."
+      }
+    },
+    {
+      "id": "ps-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "leer",
+        "releer",
+        "lector"
+      ],
+      "es": "Me gusta ___ mis libros favoritos.",
+      "word": "releer",
+      "answer": "releer",
+      "accept": [
+        "leer"
+      ],
+      "tr": {
+        "en": "I like rereading my favourite books.",
+        "es": "Me gusta releer mis libros favoritos."
+      },
+      "why": {
+        "en": "Re- at the front adds the meaning of \"again\": leer → releer.",
+        "es": "Re- delante quiere decir \"otra vez\": leer → releer."
+      }
+    },
+    {
+      "id": "ps-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "leer",
+        "releer",
+        "lector"
+      ],
+      "es": "Un buen ___ lee un poco cada día.",
+      "word": "lector",
+      "answer": "lector",
+      "tr": {
+        "en": "A good reader reads a little every day.",
+        "es": "Un buen lector lee un poco cada día."
+      },
+      "why": {
+        "en": "-tor makes a noun: leer → lector.",
+        "es": "-tor forma un sustantivo: leer → lector."
+      }
+    },
+    {
+      "id": "ps-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "justo",
+        "injusto",
+        "justicia"
+      ],
+      "es": "Es ___ que ella pague todo y tú nada.",
+      "word": "injusto",
+      "answer": "injusto",
+      "tr": {
+        "en": "It is unfair that she pays for everything and you for nothing.",
+        "es": "Es injusto que ella pague todo y tú nada."
+      },
+      "why": {
+        "en": "In- at the front negates the adjective or verb: justo → injusto.",
+        "es": "In- delante niega el adjetivo o el verbo: justo → injusto."
+      }
+    },
+    {
+      "id": "ps-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "justo",
+        "injusto",
+        "justicia"
+      ],
+      "es": "La familia pide ___ para su hijo.",
+      "word": "justicia",
+      "answer": "justicia",
+      "tr": {
+        "en": "The family is asking for justice for their son.",
+        "es": "La familia pide justicia para su hijo."
+      },
+      "why": {
+        "en": "-icia makes a noun: justo → justicia.",
+        "es": "-icia forma un sustantivo: justo → justicia."
+      }
+    },
+    {
+      "id": "ps-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "jardín",
+        "jardinero",
+        "jardinería"
+      ],
+      "es": "El ___ corta las flores del parque.",
+      "word": "jardinero",
+      "answer": "jardinero",
+      "tr": {
+        "en": "The gardener cuts the flowers in the park.",
+        "es": "El jardinero corta las flores del parque."
+      },
+      "why": {
+        "en": "-ero, -ista and -dor name a person by their job, and -ería the shop: jardín → jardinero.",
+        "es": "-ero, -ista y -dor nombran a la persona por su oficio, y -ería, la tienda: jardín → jardinero."
+      }
+    },
+    {
+      "id": "ps-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "conocer",
+        "conocido",
+        "desconocido"
+      ],
+      "es": "No abras la puerta a un ___.",
+      "word": "desconocido",
+      "answer": "desconocido",
+      "tr": {
+        "en": "Don't open the door to a stranger.",
+        "es": "No abras la puerta a un desconocido."
+      },
+      "why": {
+        "en": "Des- at the front negates the adjective or verb: conocido → desconocido.",
+        "es": "Des- delante niega el adjetivo o el verbo: conocido → desconocido."
+      }
+    },
+    {
+      "id": "ps-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "amor",
+        "amoroso",
+        "enamorarse"
+      ],
+      "es": "Es fácil ___ en primavera.",
+      "word": "enamorarse",
+      "answer": "enamorarse",
+      "tr": {
+        "en": "It is easy to fall in love in spring.",
+        "es": "Es fácil enamorarse en primavera."
+      },
+      "why": {
+        "en": "En- at the front adds the meaning of \"to enter a state\": amor → enamorarse.",
+        "es": "En- delante quiere decir \"entrar en un estado\": amor → enamorarse."
+      }
+    },
+    {
+      "id": "ps-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "color",
+        "colorido",
+        "descolorido"
+      ],
+      "es": "Esta camisa vieja está ___.",
+      "word": "descolorido",
+      "answer": "descolorida",
+      "tr": {
+        "en": "This old shirt is faded.",
+        "es": "Esta camisa vieja está descolorida."
+      },
+      "why": {
+        "en": "Des- at the front negates the adjective or verb: color → descolorida.",
+        "es": "Des- delante niega el adjetivo o el verbo: color → descolorida."
+      }
+    },
+    {
+      "id": "ps-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Punctuality is very important here.",
+        "es": "La puntualidad es muy importante aquí."
+      },
+      "es": "La puntualidad es muy importante aquí.",
+      "accept": [
+        "Aquí la puntualidad es muy importante",
+        "Aquí es muy importante la puntualidad"
+      ]
+    },
+    {
+      "id": "ps-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My little sister is only two.",
+        "es": "Mi hermanita tiene solo dos añitos."
+      },
+      "es": "Mi hermanita tiene solo dos añitos.",
+      "accept": [
+        "Mi hermanita solo tiene dos añitos"
+      ]
+    },
+    {
+      "id": "ps-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I found his sincerity incredible.",
+        "es": "Su sinceridad me pareció increíble."
+      },
+      "es": "Su sinceridad me pareció increíble.",
+      "accept": [
+        "Me pareció increíble su sinceridad"
+      ]
+    },
+    {
+      "id": "ps-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The waiter served us quickly.",
+        "es": "El mesero nos sirvió rápidamente."
+      },
+      "es": "El mesero nos sirvió rápidamente.",
+      "accept": [
+        "Rápidamente nos sirvió el mesero",
+        "El mesero rápidamente nos sirvió",
+        "Nos sirvió rápidamente el mesero"
+      ]
+    },
+    {
+      "id": "ps-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Greatness does not lie in money.",
+        "es": "La grandeza no está en el dinero."
+      },
+      "es": "La grandeza no está en el dinero.",
+      "accept": [
+        "No está en el dinero la grandeza"
+      ]
+    },
+    {
+      "id": "ps-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "It was an unimportant misunderstanding.",
+        "es": "Fue un malentendido sin importancia."
+      },
+      "es": "Fue un malentendido sin importancia."
+    },
+    {
+      "id": "ps-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The baker gets up very early.",
+        "es": "El panadero se levanta muy temprano."
+      },
+      "es": "El panadero se levanta muy temprano.",
+      "accept": [
+        "Muy temprano se levanta el panadero",
+        "Se levanta muy temprano el panadero"
+      ]
+    },
+    {
+      "id": "ps-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Your distrust hurts me a lot.",
+        "es": "Tu desconfianza me duele mucho."
+      },
+      "es": "Tu desconfianza me duele mucho.",
+      "accept": [
+        "Me duele mucho tu desconfianza"
+      ]
+    },
+    {
+      "id": "ps-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "We are looking for a central, bright flat.",
+        "es": "Buscamos un piso céntrico y luminoso."
+      },
+      "es": "Buscamos un piso céntrico y luminoso.",
+      "accept": [
+        "Buscamos un piso luminoso y céntrico"
+      ]
+    },
+    {
+      "id": "ps-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "She gave me a little kiss and fell asleep.",
+        "es": "Me dio un besito y se durmió."
+      },
+      "es": "Me dio un besito y se durmió."
     }
   ]
 }

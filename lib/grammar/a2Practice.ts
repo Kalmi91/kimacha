@@ -74,7 +74,8 @@ interface Regional {
 }
 export type A2PickItem =
   | ({ id: string; cat: number; rule: PText; example: string } & Regional)
-  | ({ id: string; cat: number; sentence: string; tr: PText; why: PText } & Regional);
+  /** `options`: keys of the lesson's `reasons`, the first is the right one; without it the tiles are the lesson's categories. */
+  | ({ id: string; cat: number; sentence: string; tr: PText; why: PText; options?: string[] } & Regional);
 export type A2MatchItem = {
   id: string;
   cat: number;
@@ -108,6 +109,8 @@ export interface A2Lesson {
   sub: PText;
   color: Letter;
   cats: A2Cat[];
+  /** Finer reasons than the categories, for the pick items with `options` (por-para: the uses of one word against each other). */
+  reasons?: Record<string, PText>;
   ask: PText;
   askRule: PText;
   rules: A2Rule[];

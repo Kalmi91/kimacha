@@ -38,6 +38,68 @@
    "color": "c"
   }
  ],
+ "reasons": {
+  "goal": {
+   "en": "goal (what I do it for)",
+   "hu": "cél (amiért csinálom)",
+   "de": "Ziel (wozu ich es tue)"
+  },
+  "person": {
+   "en": "receiver (who gets it)",
+   "hu": "címzett (aki kapja)",
+   "de": "Empfänger (wer es bekommt)"
+  },
+  "use": {
+   "en": "use (what the thing is for)",
+   "hu": "rendeltetés (amire a dolog való)",
+   "de": "Zweck (wofür die Sache da ist)"
+  },
+  "deadline": {
+   "en": "deadline (by when)",
+   "hu": "határidő (mikorra)",
+   "de": "Frist (bis wann)"
+  },
+  "place": {
+   "en": "destination (where to)",
+   "hu": "úti cél (merre)",
+   "de": "Reiseziel (wohin)"
+  },
+  "opinion": {
+   "en": "opinion (who thinks so)",
+   "hu": "vélemény (ki szerint)",
+   "de": "Meinung (wer das so sieht)"
+  },
+  "cause": {
+   "en": "cause (because of what)",
+   "hu": "ok (mi miatt)",
+   "de": "Grund (weswegen)"
+  },
+  "through": {
+   "en": "way (through where)",
+   "hu": "útvonal (min át)",
+   "de": "Weg (wo durch)"
+  },
+  "means": {
+   "en": "means (how, with what)",
+   "hu": "eszköz (hogyan, mivel)",
+   "de": "Mittel (wie, womit)"
+  },
+  "price": {
+   "en": "price (in exchange for what)",
+   "hu": "ár (mennyiért, mi helyett)",
+   "de": "Preis (für wie viel, im Tausch wogegen)"
+  },
+  "time": {
+   "en": "length of time (how long)",
+   "hu": "időtartam (mennyi ideig)",
+   "de": "Dauer (wie lange)"
+  },
+  "agent": {
+   "en": "doer (who did it)",
+   "hu": "cselekvő (ki csinálta)",
+   "de": "Urheber (wer es getan hat)"
+  }
+ },
  "ask": {
   "en": "Why this word?",
   "hu": "Miért ez a szó?",
@@ -939,7 +1001,13 @@
       "en": "*hablar* is the goal of studying.",
       "hu": "A *hablar* a tanulás célja.",
       "de": "*hablar* ist das Ziel des Lernens."
-     }
+     },
+     "options": [
+      "goal",
+      "person",
+      "deadline",
+      "place"
+     ]
     },
     {
      "id": "pick-1",
@@ -954,7 +1022,13 @@
       "en": "*ti* is the person who gets it.",
       "hu": "A *ti* az, aki kapja.",
       "de": "*ti* ist die Person, die es bekommt."
-     }
+     },
+     "options": [
+      "person",
+      "goal",
+      "deadline",
+      "opinion"
+     ]
     },
     {
      "id": "pick-2",
@@ -969,7 +1043,13 @@
       "en": "*el lunes* is the deadline.",
       "hu": "Az *el lunes* a határidő.",
       "de": "*el lunes* ist die Frist."
-     }
+     },
+     "options": [
+      "deadline",
+      "goal",
+      "place",
+      "person"
+     ]
     },
     {
      "id": "pick-3",
@@ -984,7 +1064,13 @@
       "en": "*México* is where I am heading.",
       "hu": "A *México* az, amerre tartok.",
       "de": "*México* ist das, wohin ich fahre."
-     }
+     },
+     "options": [
+      "place",
+      "deadline",
+      "person",
+      "opinion"
+     ]
     },
     {
      "id": "pick-4",
@@ -999,7 +1085,13 @@
       "en": "*el café* is what the cup is for.",
       "hu": "Az *el café* az, amire a csésze való.",
       "de": "*el café* ist das, wofür die Tasse da ist."
-     }
+     },
+     "options": [
+      "use",
+      "person",
+      "deadline",
+      "place"
+     ]
     },
     {
      "id": "pick-5",
@@ -1014,7 +1106,13 @@
       "en": "*la lluvia* is the reason.",
       "hu": "A *la lluvia* az ok.",
       "de": "*la lluvia* ist der Grund."
-     }
+     },
+     "options": [
+      "cause",
+      "through",
+      "means",
+      "agent"
+     ]
     },
     {
      "id": "pick-6",
@@ -1029,7 +1127,13 @@
       "en": "*tu ayuda* is the reason for the thanks.",
       "hu": "A *tu ayuda* a köszönet oka.",
       "de": "*tu ayuda* ist der Grund für den Dank."
-     }
+     },
+     "options": [
+      "cause",
+      "through",
+      "means",
+      "time"
+     ]
     },
     {
      "id": "pick-7",
@@ -1044,7 +1148,13 @@
       "en": "*el tráfico* is the reason.",
       "hu": "Az *el tráfico* az ok.",
       "de": "*el tráfico* ist der Grund."
-     }
+     },
+     "options": [
+      "cause",
+      "agent",
+      "price",
+      "time"
+     ]
     },
     {
      "id": "pick-8",
@@ -1059,7 +1169,13 @@
       "en": "*la nieve* is the reason.",
       "hu": "A *la nieve* az ok.",
       "de": "*la nieve* ist der Grund."
-     }
+     },
+     "options": [
+      "cause",
+      "means",
+      "price",
+      "time"
+     ]
     },
     {
      "id": "pick-9",
@@ -1074,7 +1190,13 @@
       "en": "*el parque* is a place we pass through.",
       "hu": "Az *el parque* egy hely, amin átmegyünk.",
       "de": "*el parque* ist ein Ort, durch den wir gehen."
-     }
+     },
+     "options": [
+      "through",
+      "cause",
+      "means",
+      "price"
+     ]
     },
     {
      "id": "pick-10",
@@ -1089,7 +1211,13 @@
       "en": "*teléfono* is the means.",
       "hu": "A *teléfono* az eszköz.",
       "de": "*teléfono* ist das Mittel."
-     }
+     },
+     "options": [
+      "means",
+      "cause",
+      "through",
+      "time"
+     ]
     },
     {
      "id": "pick-11",
@@ -1104,7 +1232,13 @@
       "en": "*cien pesos* is the price.",
       "hu": "A *cien pesos* az ár.",
       "de": "*cien pesos* ist der Preis."
-     }
+     },
+     "options": [
+      "price",
+      "cause",
+      "time",
+      "agent"
+     ]
     },
     {
      "id": "pick-12",
@@ -1119,47 +1253,517 @@
       "en": "*dos semanas* is how long.",
       "hu": "A *dos semanas* a hossza.",
       "de": "*dos semanas* ist die Dauer."
-     }
+     },
+     "options": [
+      "time",
+      "cause",
+      "price",
+      "means"
+     ]
     },
     {
      "id": "pick-13",
-     "rule": {
-      "en": "What an action is done for",
-      "hu": "Amiért egy cselekvést végzel",
-      "de": "Wofür eine Handlung gemacht wird"
+     "sentence": "Ahorro dinero [para] *comprar una casa*.",
+     "tr": {
+      "en": "I am saving money to buy a house.",
+      "hu": "Pénzt gyűjtök, hogy házat vegyek.",
+      "de": "Ich spare Geld, um ein Haus zu kaufen."
      },
      "cat": 0,
-     "example": "Estudio para aprender."
+     "why": {
+      "en": "*comprar una casa* is what I save for.",
+      "hu": "A *comprar una casa* az, amiért gyűjtök.",
+      "de": "*comprar una casa* ist das, wozu ich spare."
+     },
+     "options": [
+      "goal",
+      "deadline",
+      "place",
+      "opinion"
+     ]
     },
     {
      "id": "pick-14",
-     "rule": {
-      "en": "The person who gets something",
-      "hu": "Aki valamit kap",
-      "de": "Die Person, die etwas bekommt"
+     "sentence": "Hacemos ejercicio [para] *estar sanos*.",
+     "tr": {
+      "en": "We exercise to be healthy.",
+      "hu": "Azért sportolunk, hogy egészségesek legyünk.",
+      "de": "Wir machen Sport, um gesund zu sein."
      },
      "cat": 0,
-     "example": "Es para mi hermana."
+     "why": {
+      "en": "*estar sanos* is what we want to reach.",
+      "hu": "Az *estar sanos* az, amit el akarunk érni.",
+      "de": "*estar sanos* ist das, was wir erreichen wollen."
+     },
+     "options": [
+      "goal",
+      "person",
+      "deadline",
+      "opinion"
+     ]
     },
     {
      "id": "pick-15",
-     "rule": {
-      "en": "Why something happens: what set it off",
-      "hu": "Ami miatt valami történik",
-      "de": "Weswegen etwas passiert"
+     "sentence": "Compré flores [para] *mi abuela*.",
+     "tr": {
+      "en": "I bought flowers for my grandmother.",
+      "hu": "Virágot vettem a nagymamámnak.",
+      "de": "Ich habe Blumen für meine Oma gekauft."
      },
-     "cat": 1,
-     "example": "No salgo por el frío."
+     "cat": 0,
+     "why": {
+      "en": "*mi abuela* gets the flowers.",
+      "hu": "A *mi abuela* kapja a virágot.",
+      "de": "*mi abuela* bekommt die Blumen."
+     },
+     "options": [
+      "person",
+      "goal",
+      "deadline",
+      "place"
+     ]
     },
     {
      "id": "pick-16",
-     "rule": {
-      "en": "Where you walk, what you pay, how you do it",
-      "hu": "Ahol elsétálsz, amit fizetsz, ahogyan csinálod",
-      "de": "Wo du entlanggehst, was du bezahlst, wie du es machst"
+     "sentence": "Hay una carta [para] *el director*.",
+     "tr": {
+      "en": "There is a letter for the director.",
+      "hu": "Van egy levél az igazgatónak.",
+      "de": "Es gibt einen Brief für den Direktor."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el director* gets the letter.",
+      "hu": "Az *el director* kapja a levelet.",
+      "de": "*el director* bekommt den Brief."
+     },
+     "options": [
+      "person",
+      "deadline",
+      "place",
+      "opinion"
+     ]
+    },
+    {
+     "id": "pick-17",
+     "sentence": "Esta crema es [para] *las manos*.",
+     "tr": {
+      "en": "This cream is for the hands.",
+      "hu": "Ez a krém kézre való.",
+      "de": "Diese Creme ist für die Hände."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*las manos* is what the cream is for.",
+      "hu": "A *las manos* az, amire a krém való.",
+      "de": "*las manos* ist das, wofür die Creme da ist."
+     },
+     "options": [
+      "use",
+      "deadline",
+      "place",
+      "opinion"
+     ]
+    },
+    {
+     "id": "pick-18",
+     "sentence": "Busco una lámpara [para] *la mesa*.",
+     "tr": {
+      "en": "I am looking for a lamp for the table.",
+      "hu": "Lámpát keresek az asztalra.",
+      "de": "Ich suche eine Lampe für den Tisch."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*la mesa* is what the lamp is for.",
+      "hu": "A *la mesa* az, amire a lámpa való.",
+      "de": "*la mesa* ist das, wofür die Lampe da ist."
+     },
+     "options": [
+      "use",
+      "person",
+      "deadline",
+      "opinion"
+     ]
+    },
+    {
+     "id": "pick-19",
+     "sentence": "Necesito el informe [para] *mañana*.",
+     "tr": {
+      "en": "I need the report by tomorrow.",
+      "hu": "Holnapra kell a jelentés.",
+      "de": "Ich brauche den Bericht bis morgen."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mañana* is by when it has to be ready.",
+      "hu": "A *mañana* az, amikorra kész kell lennie.",
+      "de": "*mañana* ist, bis wann er fertig sein muss."
+     },
+     "options": [
+      "deadline",
+      "person",
+      "place",
+      "opinion"
+     ]
+    },
+    {
+     "id": "pick-20",
+     "sentence": "La tarea es [para] *el viernes*.",
+     "tr": {
+      "en": "The homework is for Friday.",
+      "hu": "A házi feladat péntekre van.",
+      "de": "Die Hausaufgabe ist für Freitag."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*el viernes* is the last day for it.",
+      "hu": "Az *el viernes* az utolsó nap rá.",
+      "de": "*el viernes* ist der letzte Tag dafür."
+     },
+     "options": [
+      "deadline",
+      "goal",
+      "place",
+      "opinion"
+     ]
+    },
+    {
+     "id": "pick-21",
+     "sentence": "El tren sale [para] *Madrid* a las ocho.",
+     "tr": {
+      "en": "The train leaves for Madrid at eight.",
+      "hu": "A vonat nyolckor indul Madridba.",
+      "de": "Der Zug fährt um acht nach Madrid ab."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Madrid* is where the train is heading.",
+      "hu": "*Madrid* az, amerre a vonat tart.",
+      "de": "*Madrid* ist das, wohin der Zug fährt."
+     },
+     "options": [
+      "place",
+      "goal",
+      "person",
+      "deadline"
+     ]
+    },
+    {
+     "id": "pick-22",
+     "sentence": "Vamos [para] *la playa*.",
+     "tr": {
+      "en": "We are heading for the beach.",
+      "hu": "A part felé megyünk.",
+      "de": "Wir sind auf dem Weg zum Strand."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*la playa* is where we are heading.",
+      "hu": "A *la playa* az, amerre megyünk.",
+      "de": "*la playa* ist das, wohin wir gehen."
+     },
+     "options": [
+      "place",
+      "person",
+      "deadline",
+      "opinion"
+     ]
+    },
+    {
+     "id": "pick-23",
+     "sentence": "[Para] *mí*, esta película es muy buena.",
+     "tr": {
+      "en": "For me, this movie is very good.",
+      "hu": "Szerintem ez a film nagyon jó.",
+      "de": "Für mich ist dieser Film sehr gut."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mí*: it is me who thinks so.",
+      "hu": "*mí*: én gondolom így.",
+      "de": "*mí*: ich bin es, der das so sieht."
+     },
+     "options": [
+      "opinion",
+      "goal",
+      "deadline",
+      "place"
+     ]
+    },
+    {
+     "id": "pick-24",
+     "sentence": "[Para] *Ana*, el examen fue fácil.",
+     "tr": {
+      "en": "For Ana, the exam was easy.",
+      "hu": "Ana szerint a vizsga könnyű volt.",
+      "de": "Für Ana war die Prüfung einfach."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*Ana* is the one who sees it this way.",
+      "hu": "*Ana* az, aki így látja.",
+      "de": "*Ana* ist die Person, die das so sieht."
+     },
+     "options": [
+      "opinion",
+      "goal",
+      "deadline",
+      "place"
+     ]
+    },
+    {
+     "id": "pick-25",
+     "sentence": "[Para] *mis padres*, la familia es lo más importante.",
+     "tr": {
+      "en": "For my parents, family is the most important thing.",
+      "hu": "A szüleim szerint a család a legfontosabb.",
+      "de": "Für meine Eltern ist die Familie das Wichtigste."
+     },
+     "cat": 0,
+     "why": {
+      "en": "*mis padres* are the ones who think so.",
+      "hu": "A *mis padres* gondolják így.",
+      "de": "*mis padres* sind die, die das so sehen."
+     },
+     "options": [
+      "opinion",
+      "deadline",
+      "place",
+      "goal"
+     ]
+    },
+    {
+     "id": "pick-26",
+     "sentence": "El perro entra [por] *la ventana*.",
+     "tr": {
+      "en": "The dog comes in through the window.",
+      "hu": "A kutya az ablakon át jön be.",
+      "de": "Der Hund kommt durch das Fenster herein."
      },
      "cat": 2,
-     "example": "Pago por internet."
+     "why": {
+      "en": "*la ventana* is what it passes through.",
+      "hu": "A *la ventana* az, amin átjön.",
+      "de": "*la ventana* ist das, wo er durchkommt."
+     },
+     "options": [
+      "through",
+      "cause",
+      "price",
+      "time"
+     ]
+    },
+    {
+     "id": "pick-27",
+     "sentence": "El tren pasa [por] *Toledo*.",
+     "tr": {
+      "en": "The train passes through Toledo.",
+      "hu": "A vonat átmegy Toledón.",
+      "de": "Der Zug fährt durch Toledo."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*Toledo* is on the way, not the end of it.",
+      "hu": "*Toledo* útközben van, nem a végcél.",
+      "de": "*Toledo* liegt auf dem Weg und ist nicht das Ziel."
+     },
+     "options": [
+      "through",
+      "cause",
+      "means",
+      "agent"
+     ]
+    },
+    {
+     "id": "pick-28",
+     "sentence": "Te mando las fotos [por] *correo*.",
+     "tr": {
+      "en": "I am sending you the photos by mail.",
+      "hu": "Postán küldöm neked a fotókat.",
+      "de": "Ich schicke dir die Fotos per Post."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*correo* is how I send them.",
+      "hu": "A *correo* az, ahogyan küldöm.",
+      "de": "*correo* ist, wie ich sie schicke."
+     },
+     "options": [
+      "means",
+      "cause",
+      "price",
+      "time"
+     ]
+    },
+    {
+     "id": "pick-29",
+     "sentence": "Pago la luz [por] *internet*.",
+     "tr": {
+      "en": "I pay the electricity bill online.",
+      "hu": "Interneten fizetem a villanyszámlát.",
+      "de": "Ich bezahle den Strom über das Internet."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*internet* is how I pay.",
+      "hu": "Az *internet* az, ahogyan fizetek.",
+      "de": "*internet* ist, wie ich bezahle."
+     },
+     "options": [
+      "means",
+      "cause",
+      "time",
+      "agent"
+     ]
+    },
+    {
+     "id": "pick-30",
+     "sentence": "Vendo mi bicicleta [por] *mil pesos*.",
+     "tr": {
+      "en": "I am selling my bicycle for a thousand pesos.",
+      "hu": "Ezer pesóért eladom a biciklimet.",
+      "de": "Ich verkaufe mein Fahrrad für tausend Pesos."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*mil pesos* is what I get for it.",
+      "hu": "A *mil pesos* az, amit kapok érte.",
+      "de": "*mil pesos* ist das, was ich dafür bekomme."
+     },
+     "options": [
+      "price",
+      "through",
+      "means",
+      "time"
+     ]
+    },
+    {
+     "id": "pick-31",
+     "sentence": "Te doy mi manzana [por] *tu naranja*.",
+     "tr": {
+      "en": "I will give you my apple for your orange.",
+      "hu": "Odaadom az almámat a narancsodért.",
+      "de": "Ich gebe dir meinen Apfel für deine Orange."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*tu naranja* is what I get in exchange.",
+      "hu": "A *tu naranja* az, amit cserébe kapok.",
+      "de": "*tu naranja* ist das, was ich im Tausch bekomme."
+     },
+     "options": [
+      "price",
+      "through",
+      "means",
+      "time"
+     ]
+    },
+    {
+     "id": "pick-32",
+     "sentence": "Trabajé en Chile [por] *un año*.",
+     "tr": {
+      "en": "I worked in Chile for a year.",
+      "hu": "Egy évig dolgoztam Chilében.",
+      "de": "Ich habe ein Jahr lang in Chile gearbeitet."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*un año* is how long it lasted.",
+      "hu": "Az *un año* az, ameddig tartott.",
+      "de": "*un año* ist, wie lange es gedauert hat."
+     },
+     "options": [
+      "time",
+      "cause",
+      "price",
+      "through"
+     ]
+    },
+    {
+     "id": "pick-33",
+     "sentence": "Hablamos [por] *tres horas*.",
+     "tr": {
+      "en": "We talked for three hours.",
+      "hu": "Három órán át beszélgettünk.",
+      "de": "Wir haben drei Stunden lang geredet."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*tres horas* is how long we talked.",
+      "hu": "A *tres horas* az, ameddig beszélgettünk.",
+      "de": "*tres horas* ist, wie lange wir geredet haben."
+     },
+     "options": [
+      "time",
+      "means",
+      "through",
+      "agent"
+     ]
+    },
+    {
+     "id": "pick-34",
+     "sentence": "El libro fue escrito [por] *Cervantes*.",
+     "tr": {
+      "en": "The book was written by Cervantes.",
+      "hu": "A könyvet Cervantes írta.",
+      "de": "Das Buch wurde von Cervantes geschrieben."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*Cervantes* is the one who wrote it.",
+      "hu": "*Cervantes* az, aki írta.",
+      "de": "*Cervantes* ist der, der es geschrieben hat."
+     },
+     "options": [
+      "agent",
+      "through",
+      "means",
+      "time"
+     ]
+    },
+    {
+     "id": "pick-35",
+     "sentence": "La casa fue construida [por] *mi abuelo*.",
+     "tr": {
+      "en": "The house was built by my grandfather.",
+      "hu": "A házat a nagyapám építette.",
+      "de": "Das Haus wurde von meinem Opa gebaut."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*mi abuelo* is the one who built it.",
+      "hu": "A *mi abuelo* az, aki építette.",
+      "de": "*mi abuelo* ist der, der es gebaut hat."
+     },
+     "options": [
+      "agent",
+      "through",
+      "means",
+      "time"
+     ]
+    },
+    {
+     "id": "pick-36",
+     "sentence": "El cuadro fue pintado [por] *Frida Kahlo*.",
+     "tr": {
+      "en": "The picture was painted by Frida Kahlo.",
+      "hu": "A képet Frida Kahlo festette.",
+      "de": "Das Bild wurde von Frida Kahlo gemalt."
+     },
+     "cat": 2,
+     "why": {
+      "en": "*Frida Kahlo* is the one who painted it.",
+      "hu": "*Frida Kahlo* az, aki festette.",
+      "de": "*Frida Kahlo* ist die, die es gemalt hat."
+     },
+     "options": [
+      "agent",
+      "price",
+      "means",
+      "time"
+     ]
     }
    ]
   },
@@ -2524,7 +3128,11 @@
       "trabaja allá por un mes",
       "ella trabaja allí por un mes",
       "ella trabaja ahí por un mes",
-      "ella trabaja allá por un mes"
+      "ella trabaja allá por un mes",
+      "ella trabaja allí durante un mes",
+      "trabaja allí durante un mes",
+      "ella trabaja ahí durante un mes",
+      "trabaja ahí durante un mes"
      ],
      "cat": 2,
      "why": {

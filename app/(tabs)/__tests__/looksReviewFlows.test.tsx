@@ -103,7 +103,7 @@ describe('R9: 1440 -> 800 -> 1440 on the real Learn card', () => {
 });
 
 describe('R11: a new look as a part of My mix', () => {
-  const NEW = ['night', 'vonal', 'edes', 'radio'] as const;
+  const NEW = ['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as const;
   const cases = NEW.flatMap((look) =>
     (['font', 'colors', 'shape'] as const).flatMap((part) => (['light', 'dark'] as const).map((mode) => [look, part, mode] as const)),
   );

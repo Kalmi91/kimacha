@@ -206,7 +206,7 @@
     "es": "mejorar",
     "en": "to improve",
     "sentence_es": "Mejoro mi trabajo despacio, mejoro cada detalle sin perder la paciencia.",
-    "sentence_en": "I improve my work slowly, every detail without losing patience.",
+    "sentence_en": "I improve my work slowly, I improve every detail without losing patience.",
     "sentence_lemmas": ["mejorar", "mi", "trabajo", "despacio", "mejorar", "cada", "detalle", "sin", "perder", "el", "paciencia"]
   },
   {
@@ -239,7 +239,7 @@
     "es": "aprovechar",
     "en": "to take advantage of, to make the most of",
     "sentence_es": "Aprovecho el sol para secar mi ropa, aprovecho la sombra para descansar.",
-    "sentence_en": "I make the most of the sun to dry my clothes, the most of the shade to rest.",
+    "sentence_en": "I make the most of the sun to dry my clothes, I make the most of the shade to rest.",
     "sentence_lemmas": ["aprovechar", "el", "sol", "para", "secar", "mi", "ropa", "aprovechar", "el", "sombra", "para", "descansar"]
   },
   {
@@ -360,7 +360,7 @@
     "es": "comparar",
     "en": "to compare",
     "sentence_es": "Comparo dos caminos al mar, comparo sus vueltas antes de elegir.",
-    "sentence_en": "I compare two paths to the sea, their turns before choosing.",
+    "sentence_en": "I compare two paths to the sea, I compare their turns before choosing.",
     "sentence_lemmas": ["comparar", "dos", "camino", "a", "mar", "comparar", "su", "vuelta", "antes", "de", "elegir"]
   },
   {
@@ -371,7 +371,7 @@
     "es": "describir",
     "en": "to describe",
     "sentence_es": "Describo tu jardín con palabras, describo sus colores sin olvidar el olor.",
-    "sentence_en": "I describe your garden in words, its colors without forgetting the smell.",
+    "sentence_en": "I describe your garden in words, I describe its colors without forgetting the smell.",
     "sentence_lemmas": ["describir", "tu", "jardín", "con", "palabra", "describir", "su", "color", "sin", "olvidar", "el", "olor"]
   },
   {
@@ -1097,9 +1097,10 @@
     "pos": "noun",
     "lemma": "duda",
     "es": "la duda",
-    "en": "doubt",
+    "en": "doubt, question",
+    "hint_en": "If you have any *questions*, ask me.",
     "sentence_es": "Si tienes alguna duda, pregúntame cuando quieras.",
-    "sentence_en": "If you have any doubt, ask me whenever you want.",
+    "sentence_en": "If you have any questions, ask me whenever you want.",
     "sentence_lemmas": ["si", "tener", "alguno", "duda", "preguntar", "cuando", "querer"]
   },
   {
@@ -1321,9 +1322,9 @@
     "lemma": "total",
     "es": "total",
     "en": "overall",
-    "sentence_es": "El total de la compra es de cuatrocientos pesos.",
+    "sentence_es": "El costo total de la compra es de cuatrocientos pesos.",
     "sentence_en": "The overall cost of the purchase is four hundred pesos.",
-    "sentence_lemmas": ["el", "total", "de", "el", "compra", "ser", "de", "cuatrocientos", "peso"]
+    "sentence_lemmas": ["el", "costo", "total", "de", "el", "compra", "ser", "de", "cuatrocientos", "peso"]
   },
   {
     "order": 576,
@@ -1968,13 +1969,13 @@
   {
     "order": 856,
     "level": "B2",
-    "pos": "conj",
-    "lemma": "embargo",
-    "es": "embargo / sin embargo",
+    "pos": "phrase",
+    "lemma": "sin embargo",
+    "es": "sin embargo",
     "en": "however, nevertheless",
     "sentence_es": "Estaba muy cansado; sin embargo, fui a la fiesta.",
     "sentence_en": "I was very tired; nevertheless, I went to the party.",
-    "sentence_lemmas": ["estar", "muy", "cansado", "sin", "embargo", "ir", "a", "el", "fiesta"]
+    "sentence_lemmas": ["estar", "muy", "cansado", "sin embargo", "sin embargo", "ir", "a", "el", "fiesta"]
   },
   {
     "order": 857,
@@ -2070,9 +2071,10 @@
     "pos": "noun",
     "lemma": "forma",
     "es": "la forma",
-    "en": "form",
+    "en": "shape, form",
+    "hint_en": "Every window has a different *shape*.",
     "sentence_es": "Cada ventana de la casa tiene una forma diferente.",
-    "sentence_en": "Every window of the house has a different form.",
+    "sentence_en": "Every window of the house has a different shape.",
     "sentence_lemmas": ["cada", "ventana", "de", "el", "casa", "tener", "un", "forma", "diferente"]
   },
   {
@@ -2096,7 +2098,7 @@
     "en": "to adapt, to adjust",
     "hint_en": "I *adapt* the recipe for my family",
     "sentence_es": "Adapto mi paso a tu ritmo, adapto mis planes para ir contigo.",
-    "sentence_en": "I adjust my pace to your rhythm, my plans to go with you.",
+    "sentence_en": "I adjust my pace to your rhythm, I adjust my plans to go with you.",
     "sentence_lemmas": ["adaptar", "mi", "paso", "a", "tu", "ritmo", "adaptar", "mi", "plan", "para", "ir", "contigo"]
   },
   {
@@ -2336,9 +2338,10 @@
     "pos": "verb",
     "lemma": "exponer",
     "es": "exponer",
-    "en": "to exhibit; to expose; to set out",
+    "en": "to exhibit; to expose; to present",
+    "hint_en": "The museum will *exhibit* his paintings.",
     "sentence_es": "Esta semana vamos a exponer nuestro trabajo delante de toda la clase.",
-    "sentence_en": "This week we are going to set out our work in front of the whole class.",
+    "sentence_en": "This week we are going to present our work in front of the whole class.",
     "sentence_lemmas": ["este", "semana", "ir", "a", "exponer", "nuestro", "trabajo", "delante", "de", "todo", "el", "clase"]
   },
   {
@@ -2545,9 +2548,10 @@
     "pos": "verb",
     "lemma": "retirar",
     "es": "retirar",
-    "en": "to withdraw; to pull back",
+    "en": "to withdraw; to remove",
+    "hint_en": "*Withdraw* the money from the bank.",
     "sentence_es": "Retira tu mochila del pasillo, por favor.",
-    "sentence_en": "Please pull your backpack back out of the hallway.",
+    "sentence_en": "Please remove your backpack from the hallway.",
     "sentence_lemmas": ["retirar", "tu", "mochila", "de", "pasillo", "por", "favor"]
   },
   {
@@ -3385,7 +3389,7 @@
     "es": "urbano",
     "en": "urban",
     "sentence_es": "La vida urbana tiene ruido, pero también muchas cosas por hacer.",
-    "sentence_en": "Urban life has noise, but also many things to do.",
+    "sentence_en": "Urban life is noisy, but there are also many things to do.",
     "sentence_lemmas": ["el", "vida", "urbano", "tener", "ruido", "pero", "también", "mucho", "cosa", "por", "hacer"]
   },
   {
@@ -4006,7 +4010,7 @@
     "es": "preservar",
     "en": "to preserve",
     "sentence_es": "Preservo las semillas del patio, preservo las recetas que aprendí de mi abuela.",
-    "sentence_en": "I preserve seeds from the patio, recipes I learned from my grandmother.",
+    "sentence_en": "I preserve seeds from the yard, recipes I learned from my grandmother.",
     "sentence_lemmas": ["preservar", "el", "semilla", "de", "patio", "preservar", "el", "receta", "que", "aprender", "de", "mi", "abuela"]
   },
   {
@@ -4919,7 +4923,7 @@
     "es": "aspirar",
     "en": "to aspire; to inhale",
     "sentence_es": "Desde pequeña aspiro a ser maestra de música en una escuela.",
-    "sentence_en": "Since I was little I aspire to be a music teacher at a school.",
+    "sentence_en": "Since I was little I have aspired to be a music teacher at a school.",
     "sentence_lemmas": ["desde", "pequeño", "aspirar", "a", "ser", "maestra", "de", "música", "en", "un", "escuela"]
   },
   {
@@ -5095,9 +5099,9 @@
     "pos": "noun",
     "lemma": "coherencia",
     "es": "la coherencia",
-    "en": "coherence",
+    "en": "consistency, coherence",
     "sentence_es": "Falta coherencia: dices una cosa y haces otra.",
-    "sentence_en": "There is no coherence: you say one thing and do another.",
+    "sentence_en": "There is no consistency: you say one thing and do another.",
     "sentence_lemmas": ["faltar", "coherencia", "decir", "un", "cosa", "y", "hacer", "otro"]
   },
   {
@@ -5297,6 +5301,7 @@
     "lemma": "inmigración",
     "es": "la inmigración",
     "en": "immigration",
+    "hint_en": "*Immigration* brought many people here.",
     "sentence_es": "La inmigración trae gente de otros países a nuestra ciudad.",
     "sentence_en": "Immigration brings people from other countries to our city.",
     "sentence_lemmas": ["el", "inmigración", "traer", "gente", "de", "otro", "país", "a", "nuestro", "ciudad"]
@@ -5320,7 +5325,7 @@
     "es": "la intervención",
     "en": "intervention",
     "sentence_es": "La intervención de la maestra evitó un problema en la clase.",
-    "sentence_en": "The teacher's intervention avoided a problem in class.",
+    "sentence_en": "The teacher's intervention prevented a problem in class.",
     "sentence_lemmas": ["el", "intervención", "de", "el", "maestra", "evitar", "un", "problema", "en", "el", "clase"]
   },
   {
@@ -5395,9 +5400,10 @@
     "pos": "adj",
     "lemma": "coherente",
     "es": "coherente",
-    "en": "coherent",
+    "en": "consistent, coherent",
+    "hint_en": "A good teacher is *consistent*.",
     "sentence_es": "Una buena maestra es coherente: hace lo que enseña.",
-    "sentence_en": "A good teacher is coherent: she does what she teaches.",
+    "sentence_en": "A good teacher is consistent: she does what she teaches.",
     "sentence_lemmas": ["un", "bueno", "maestra", "ser", "coherente", "hacer", "lo", "que", "enseñar"]
   },
   {
@@ -5472,9 +5478,9 @@
     "pos": "adj",
     "lemma": "incoherente",
     "es": "incoherente",
-    "en": "incoherent",
+    "en": "inconsistent, incoherent",
     "sentence_es": "Es incoherente decir que quieres ahorrar y comprar todo.",
-    "sentence_en": "It is incoherent to say you want to save and buy everything.",
+    "sentence_en": "It is inconsistent to say you want to save and buy everything.",
     "sentence_lemmas": ["ser", "incoherente", "decir", "que", "querer", "ahorrar", "y", "comprar", "todo"]
   },
   {
@@ -5672,9 +5678,9 @@
     "lemma": "predecir",
     "es": "predecir",
     "en": "to predict",
-    "sentence_es": "¿Puedes predecir cuánto cuesta la gasolina el próximo mes?",
+    "sentence_es": "¿Puedes predecir cuánto va a costar la gasolina el próximo mes?",
     "sentence_en": "Can you predict how much gas will cost next month?",
-    "sentence_lemmas": ["poder", "predecir", "cuánto", "costar", "el", "gasolina", "el", "próximo", "mes"]
+    "sentence_lemmas": ["poder", "predecir", "cuánto", "ir", "a", "costar", "el", "gasolina", "el", "próximo", "mes"]
   },
   {
     "order": 3179,
@@ -5728,7 +5734,7 @@
     "es": "el cobro",
     "en": "collection of payment",
     "sentence_es": "El cobro de los boletos empieza a las seis de la mañana.",
-    "sentence_en": "Ticket collection starts at six in the morning.",
+    "sentence_en": "Collection of payment for the tickets starts at six in the morning.",
     "sentence_lemmas": ["el", "cobro", "de", "el", "boleto", "empezar", "a", "el", "seis", "de", "el", "mañana"]
   },
   {
@@ -6049,7 +6055,7 @@
     "en": "simultaneous",
     "hint_en": "They offer *simultaneous* translation.",
     "sentence_es": "Hablamos de forma simultánea y nadie entendió nada.",
-    "sentence_en": "Our speech was simultaneous and nobody understood anything.",
+    "sentence_en": "We spoke simultaneously and nobody understood anything.",
     "sentence_lemmas": ["hablar", "de", "formar", "simultáneo", "y", "nadie", "entender", "nada"]
   },
   {
@@ -6610,9 +6616,9 @@
     "pos": "adj",
     "lemma": "variable",
     "es": "variable",
-    "en": "changing",
+    "en": "variable",
     "sentence_es": "El horario de mi trabajo es variable, cambia cada semana.",
-    "sentence_en": "My work schedule is changing; it changes every week.",
+    "sentence_en": "My work schedule is variable; it changes every week.",
     "sentence_lemmas": ["el", "horario", "de", "mi", "trabajo", "ser", "variable", "cambiar", "cada", "semana"]
   },
   {
@@ -7007,9 +7013,10 @@
     "pos": "noun",
     "lemma": "labor",
     "es": "la labor",
-    "en": "task",
+    "en": "work, task",
+    "hint_en": "Her *work* as a teacher changed lives.",
     "sentence_es": "Su labor como maestra cambió la vida de muchos niños.",
-    "sentence_en": "Her task as a teacher changed many children's lives.",
+    "sentence_en": "Her work as a teacher changed many children's lives.",
     "sentence_lemmas": ["su", "labor", "comer", "maestra", "cambio", "el", "vida", "de", "mucho", "niño"]
   },
   {
@@ -7603,7 +7610,7 @@
     "es": "la cartelera",
     "en": "movie listings",
     "sentence_es": "¿Hay algo bueno en la cartelera de esta semana?",
-    "sentence_en": "Is there anything good on the movie listings this week?",
+    "sentence_en": "Is there anything good in the movie listings this week?",
     "sentence_lemmas": ["haber", "algo", "bueno", "en", "el", "cartelera", "de", "este", "semana"]
   },
   {
@@ -7658,7 +7665,7 @@
     "es": "la liquidación",
     "en": "clearance sale",
     "sentence_es": "Esta semana hay una liquidación y todo cuesta la mitad.",
-    "sentence_en": "This week there is a clearance sale and everything costs half.",
+    "sentence_en": "This week there is a clearance sale and everything is half price.",
     "sentence_lemmas": ["este", "semana", "haber", "un", "liquidación", "y", "todo", "costar", "el", "mitad"]
   },
   {
@@ -8602,9 +8609,10 @@
     "pos": "adj",
     "lemma": "migratorio",
     "es": "migratorio",
-    "en": "migration-related",
+    "en": "immigration, migration-related",
+    "hint_en": "I need the *immigration* office.",
     "sentence_es": "Pregunté en la oficina migratoria qué papeles necesito.",
-    "sentence_en": "I asked at the office handling migration-related matters which papers I need.",
+    "sentence_en": "I asked at the immigration office which papers I need.",
     "sentence_lemmas": ["preguntar", "en", "el", "oficina", "migratorio", "qué", "papel", "necesitar"]
   },
   {
@@ -9868,9 +9876,9 @@
     "pos": "adj",
     "lemma": "canoso",
     "es": "canoso",
-    "en": "grey-haired",
+    "en": "gray-haired",
     "sentence_es": "En la esquina un señor canoso vende tamales desde hace treinta años.",
-    "sentence_en": "On the corner a grey-haired man has been selling tamales for thirty years.",
+    "sentence_en": "On the corner a gray-haired man has been selling tamales for thirty years.",
     "sentence_lemmas": ["en", "el", "esquina", "un", "señor", "canoso", "vender", "tamal", "desde", "hacer", "treinta", "año"]
   },
   {
@@ -9925,7 +9933,7 @@
     "es": "grasoso",
     "en": "greasy",
     "sentence_es": "¿Pediste la pizza más grasosa que había en el menú?",
-    "sentence_en": "Did you order the most greasy pizza on the menu?",
+    "sentence_en": "Did you order the greasiest pizza on the menu?",
     "sentence_lemmas": ["pedir", "el", "pizza", "más", "grasoso", "que", "haber", "en", "el", "menú"]
   },
   {
@@ -9936,7 +9944,7 @@
     "es": "hipócrita",
     "en": "hypocritical; a hypocrite",
     "sentence_es": "Qué hipócrita: critica a quien fuma y fuma cuando nadie lo ve.",
-    "sentence_en": "What a hypocrite: he criticises people who smoke and smokes when nobody sees him.",
+    "sentence_en": "What a hypocrite: he criticizes people who smoke and smokes when nobody sees him.",
     "sentence_lemmas": ["qué", "hipócrita", "criticar", "a", "quien", "fumar", "y", "fumar", "cuando", "nadie", "lo", "ver"]
   },
   {
@@ -9980,7 +9988,7 @@
     "es": "sangrón",
     "en": "snooty, a pain in the neck",
     "sentence_es": "¿Por qué es tan sangrón el nuevo jefe en el elevador?",
-    "sentence_en": "Why is the new boss so snooty in the lift?",
+    "sentence_en": "Why is the new boss so snooty in the elevator?",
     "sentence_lemmas": ["por", "qué", "ser", "tanto", "sangrón", "el", "nuevo", "jefe", "en", "el", "elevador"]
   },
   {
@@ -9991,7 +9999,7 @@
     "es": "torcido",
     "en": "twisted, bent",
     "sentence_es": "Dejaste el tenedor tan torcido que ya no sirve para nada.",
-    "sentence_en": "You've left the fork so bent that it's no use any more.",
+    "sentence_en": "You've left the fork so bent that it's no use anymore.",
     "sentence_lemmas": ["dejar", "el", "tenedor", "tanto", "torcido", "que", "ya", "no", "servir", "para", "nada"]
   },
   {
@@ -10101,9 +10109,9 @@
     "pos": "noun",
     "lemma": "cana",
     "es": "la cana",
-    "en": "grey hair",
+    "en": "gray hair",
     "sentence_es": "Me salió la primera cana y le puse tu nombre.",
-    "sentence_en": "I got my first grey hair and I named it after you.",
+    "sentence_en": "I got my first gray hair and I named it after you.",
     "sentence_lemmas": ["me", "salir", "el", "primero", "cana", "y", "le", "poner", "tu", "nombre"]
   },
   {
@@ -10126,7 +10134,7 @@
     "en": "disability",
     "hint_en": "The law protects people with a *disability*.",
     "sentence_es": "¿Cómo suben aquí las personas con discapacidad si no hay elevador?",
-    "sentence_en": "How do people with a disability get up here if there's no lift?",
+    "sentence_en": "How do people with a disability get up here if there's no elevator?",
     "sentence_lemmas": ["cómo", "subir", "aquí", "el", "persona", "con", "discapacidad", "si", "no", "haber", "elevador"]
   },
   {
@@ -10146,9 +10154,9 @@
     "pos": "noun",
     "lemma": "pompa",
     "es": "la pompa",
-    "en": "buttock, bum",
+    "en": "buttock, butt",
     "sentence_es": "El médico me puso la inyección en la pompa.",
-    "sentence_en": "The doctor gave me the injection in my bum.",
+    "sentence_en": "The doctor gave me the injection in my butt.",
     "sentence_lemmas": ["el", "médico", "me", "poner", "el", "inyección", "en", "el", "pompa"]
   },
   {
@@ -10203,7 +10211,7 @@
     "es": "el diésel",
     "en": "diesel",
     "sentence_es": "Ojo, a esta camioneta le pones diésel, no gasolina.",
-    "sentence_en": "Watch out, you put diesel in this pickup, not petrol.",
+    "sentence_en": "Watch out, you put diesel in this pickup, not gasoline.",
     "sentence_lemmas": ["ojo", "a", "este", "camioneta", "le", "poner", "diésel", "no", "gasolina"]
   },
   {
@@ -10225,7 +10233,7 @@
     "es": "el tráiler",
     "en": "semi-trailer truck",
     "sentence_es": "Por culpa de un tráiler estuvimos dos horas parados en la autopista.",
-    "sentence_en": "Because of a truck we were stuck on the motorway for two hours.",
+    "sentence_en": "Because of a truck we were stuck on the highway for two hours.",
     "sentence_lemmas": ["por", "culpa", "de", "un", "tráiler", "estar", "dos", "hora", "parado", "en", "el", "autopista"]
   },
   {
@@ -10245,9 +10253,9 @@
     "pos": "noun",
     "lemma": "ponchadura",
     "es": "la ponchadura",
-    "en": "flat tyre, puncture",
+    "en": "flat tire, puncture",
     "sentence_es": "Llegué tarde por una ponchadura bajo la lluvia.",
-    "sentence_en": "I was late because of a flat tyre in the rain.",
+    "sentence_en": "I was late because of a flat tire in the rain.",
     "sentence_lemmas": ["llegar", "tarde", "por", "un", "ponchadura", "bajo", "el", "lluvia"]
   },
   {
@@ -10267,9 +10275,9 @@
     "pos": "noun",
     "lemma": "vulcanizadora",
     "es": "la vulcanizadora",
-    "en": "tyre repair shop",
+    "en": "tire repair shop",
     "sentence_es": "¿Sabes si la vulcanizadora de la esquina abre los domingos?",
-    "sentence_en": "Do you know whether the tyre shop on the corner opens on Sundays?",
+    "sentence_en": "Do you know whether the tire shop on the corner opens on Sundays?",
     "sentence_lemmas": ["saber", "si", "el", "vulcanizadora", "de", "el", "esquina", "abrir", "el", "domingo"]
   },
   {
@@ -10302,7 +10310,7 @@
     "es": "el periférico",
     "en": "ring road",
     "sentence_es": "A esta hora el periférico parece un estacionamiento enorme.",
-    "sentence_en": "At this hour the ring road looks like a huge car park.",
+    "sentence_en": "At this hour the ring road looks like a huge parking lot.",
     "sentence_lemmas": ["a", "este", "hora", "el", "periférico", "parecer", "un", "estacionamiento", "enorme"]
   },
   {
@@ -10355,9 +10363,9 @@
     "pos": "noun",
     "lemma": "aluminio",
     "es": "el aluminio",
-    "en": "aluminium",
+    "en": "aluminum",
     "sentence_es": "Envuelve los tacos en aluminio para que lleguen calientes.",
-    "sentence_en": "Wrap the tacos in aluminium foil so they arrive warm.",
+    "sentence_en": "Wrap the tacos in aluminum foil so they arrive warm.",
     "sentence_lemmas": ["envolver", "el", "taco", "en", "aluminio", "para", "que", "llegar", "caliente"]
   },
   {
@@ -10388,7 +10396,8 @@
     "pos": "noun",
     "lemma": "raya",
     "es": "la raya",
-    "en": "stripe; parting",
+    "en": "stripe; part (in the hair)",
+    "hint_en": "A shirt with a red *stripe*.",
     "sentence_es": "Lleva una camisa con rayas que marea a cualquiera.",
     "sentence_en": "He's wearing a striped shirt that would make anyone dizzy.",
     "sentence_lemmas": ["llevar", "un", "camisa", "con", "raya", "que", "marearse", "a", "cualquiera"]
@@ -10490,7 +10499,7 @@
     "es": "la pistola",
     "en": "gun, pistol",
     "sentence_es": "¡Cuidado, cartero, que el niño tiene una pistola de agua!",
-    "sentence_en": "Watch out, postman, the boy has a water pistol!",
+    "sentence_en": "Watch out, mailman, the boy has a water pistol!",
     "sentence_lemmas": ["cuidado", "cartero", "que", "el", "niño", "tener", "un", "pistola", "de", "agua"]
   },
   {
@@ -10544,9 +10553,9 @@
     "pos": "noun",
     "lemma": "ginecólogo",
     "es": "el ginecólogo",
-    "en": "gynaecologist",
+    "en": "gynecologist",
     "sentence_es": "Cambié de ginecólogo porque el anterior siempre llegaba tarde.",
-    "sentence_en": "I changed gynaecologist because the previous one was always late.",
+    "sentence_en": "I changed gynecologists because the previous one was always late.",
     "sentence_lemmas": ["cambiar", "de", "ginecólogo", "porque", "el", "anterior", "siempre", "llegar", "tarde"]
   },
   {
@@ -10566,9 +10575,9 @@
     "pos": "noun",
     "lemma": "pediatra",
     "es": "el pediatra",
-    "en": "paediatrician",
+    "en": "pediatrician",
     "sentence_es": "El pediatra le regaló un dulce y el niño dejó de llorar.",
-    "sentence_en": "The paediatrician gave him a sweet and the boy stopped crying.",
+    "sentence_en": "The pediatrician gave him a piece of candy and the boy stopped crying.",
     "sentence_lemmas": ["el", "pediatra", "le", "regalar", "un", "dulce", "y", "el", "niño", "dejar", "de", "llorar"]
   },
   {
@@ -10599,9 +10608,9 @@
     "pos": "noun",
     "lemma": "anestesia",
     "es": "la anestesia",
-    "en": "anaesthetic, anaesthesia",
+    "en": "anesthetic, anesthesia",
     "sentence_es": "Con la anestesia hablé de tacos, según mi esposa.",
-    "sentence_en": "Under the anaesthetic I talked about tacos, according to my wife.",
+    "sentence_en": "Under the anesthetic I talked about tacos, according to my wife.",
     "sentence_lemmas": ["con", "el", "anestesia", "hablar", "de", "taco", "según", "mi", "esposa"]
   },
   {
@@ -10679,7 +10688,7 @@
     "es": "la comadre",
     "en": "child's godmother; close female friend",
     "sentence_es": "Mi mamá y su comadre hablan tres horas y luego se despiden otra.",
-    "sentence_en": "My mum and her friend talk for three hours and then say goodbye for another one.",
+    "sentence_en": "My mom and her friend talk for three hours and then say goodbye for another one.",
     "sentence_lemmas": ["mi", "mamá", "y", "su", "comadre", "hablar", "tres", "hora", "y", "luego", "se", "despedir", "otro"]
   },
   {
@@ -10734,7 +10743,7 @@
     "es": "el genio",
     "en": "temper; genius",
     "sentence_es": "¿Has visto el genio que tiene mi vecina por las mañanas?",
-    "sentence_en": "Have you seen the temper my neighbour has in the mornings?",
+    "sentence_en": "Have you seen the temper my neighbor has in the mornings?",
     "sentence_lemmas": ["haber", "ver", "el", "genio", "que", "tener", "mi", "vecino", "por", "el", "mañana"]
   },
   {
@@ -10845,7 +10854,7 @@
     "es": "la colcha",
     "en": "bedspread",
     "sentence_es": "La colcha que tejió mi mamá pesa más que el perro.",
-    "sentence_en": "The bedspread my mum knitted weighs more than the dog.",
+    "sentence_en": "The bedspread my mom knitted weighs more than the dog.",
     "sentence_lemmas": ["el", "colcha", "que", "tejer", "mi", "mamá", "pesar", "más", "que", "el", "perro"]
   },
   {
@@ -10876,9 +10885,9 @@
     "pos": "noun",
     "lemma": "pinza",
     "es": "la pinza",
-    "en": "clothes peg; clip",
+    "en": "clothespin; clip",
     "sentence_es": "Con este viento, ponle dos pinzas a cada calcetín.",
-    "sentence_en": "With this wind, put two pegs on every sock.",
+    "sentence_en": "With this wind, put two clothespins on every sock.",
     "sentence_lemmas": ["con", "este", "viento", "poner", "dos", "pinza", "a", "cada", "calcetín"]
   },
   {
@@ -10889,7 +10898,7 @@
     "es": "el apuro",
     "en": "tight spot",
     "sentence_es": "Mi vecino me sacó de un apuro cuando se me acabó el gas.",
-    "sentence_en": "My neighbour got me out of a tight spot when I ran out of gas.",
+    "sentence_en": "My neighbor got me out of a tight spot when I ran out of gas.",
     "sentence_lemmas": ["mi", "vecino", "me", "sacar", "de", "un", "apuro", "cuando", "se", "me", "acabar", "el", "gas"]
   },
   {
@@ -10931,9 +10940,10 @@
     "pos": "noun",
     "lemma": "bronca",
     "es": "la bronca",
-    "en": "quarrel, row",
+    "en": "quarrel, fight",
+    "hint_en": "The neighbors had a loud *quarrel*.",
     "sentence_es": "Se armó una bronca en la junta por el lugar de estacionamiento.",
-    "sentence_en": "A row broke out at the meeting over the parking space.",
+    "sentence_en": "A fight broke out at the meeting over the parking space.",
     "sentence_lemmas": ["se", "armar", "un", "bronca", "en", "el", "junta", "por", "el", "lugar", "de", "estacionamiento"]
   },
   {
@@ -10944,7 +10954,7 @@
     "es": "la desventaja",
     "en": "disadvantage",
     "sentence_es": "La única desventaja del departamento son los cinco pisos sin elevador.",
-    "sentence_en": "The only disadvantage of the flat is the five floors without a lift.",
+    "sentence_en": "The only disadvantage of the apartment is the five floors without an elevator.",
     "sentence_lemmas": ["el", "único", "desventaja", "de", "departamento", "ser", "el", "cinco", "piso", "sin", "elevador"]
   },
   {
@@ -10964,9 +10974,10 @@
     "pos": "noun",
     "lemma": "desagüe",
     "es": "el desagüe",
-    "en": "drainpipe, plughole",
+    "en": "drain, drainpipe",
+    "hint_en": "The *drain* of the sink is blocked.",
     "sentence_es": "Con tanto pelo en el desagüe, el agua ya no baja.",
-    "sentence_en": "The water won't go down because the plughole is full of hair.",
+    "sentence_en": "The water won't go down because the drain is full of hair.",
     "sentence_lemmas": ["con", "tanto", "pelo", "en", "el", "desagüe", "el", "agua", "ya", "no", "bajar"]
   },
   {
@@ -10975,9 +10986,9 @@
     "pos": "noun",
     "lemma": "moho",
     "es": "el moho",
-    "en": "mould",
+    "en": "mold",
     "sentence_es": "En ese queso hay moho, y no del que se come.",
-    "sentence_en": "The cheese has mould on it, and not the edible kind.",
+    "sentence_en": "The cheese has mold on it, and not the edible kind.",
     "sentence_lemmas": ["en", "ese", "queso", "haber", "moho", "y", "no", "de", "que", "se", "comer"]
   },
   {
@@ -11077,7 +11088,7 @@
     "es": "el cultivo",
     "en": "cultivation",
     "sentence_es": "Con la sequía se arruinó el cultivo de maíz en todo el valle.",
-    "sentence_en": "The drought ruined maize cultivation across the whole valley.",
+    "sentence_en": "The drought ruined corn cultivation across the whole valley.",
     "sentence_lemmas": ["con", "el", "sequía", "se", "arruinar", "el", "cultivo", "de", "maíz", "en", "todo", "el", "valle"]
   },
   {
@@ -11110,7 +11121,7 @@
     "es": "la hierba",
     "en": "herb",
     "sentence_es": "Mi mamá cura todo con una hierba que solo ella conoce.",
-    "sentence_en": "My mum cures everything with a herb that only she knows.",
+    "sentence_en": "My mom cures everything with an herb that only she knows.",
     "sentence_lemmas": ["mi", "mamá", "curar", "todo", "con", "un", "hierba", "que", "solo", "él", "conocer"]
   },
   {
@@ -11154,7 +11165,7 @@
     "es": "el reportaje",
     "en": "news report",
     "sentence_es": "Veinte minutos dura el reportaje; los anuncios, cuarenta.",
-    "sentence_en": "The report lasts twenty minutes and the adverts, forty.",
+    "sentence_en": "The report lasts twenty minutes and the ads, forty.",
     "sentence_lemmas": ["veinte", "minuto", "durar", "el", "reportaje", "el", "anuncio", "cuarenta"]
   },
   {
@@ -11176,7 +11187,7 @@
     "es": "la pandemia",
     "en": "pandemic",
     "sentence_es": "Durante la pandemia aprendimos a trabajar en pijama.",
-    "sentence_en": "During the pandemic we learned to work in our pyjamas.",
+    "sentence_en": "During the pandemic we learned to work in our pajamas.",
     "sentence_lemmas": ["durante", "el", "pandemia", "aprender", "a", "trabajar", "en", "pijama"]
   },
   {
@@ -11220,7 +11231,7 @@
     "es": "el altar",
     "en": "altar",
     "sentence_es": "Pusimos en el altar la foto de mi abuelo y su pan favorito.",
-    "sentence_en": "We put my grandfather's photo and his favourite bread on the altar.",
+    "sentence_en": "We put my grandfather's photo and his favorite bread on the altar.",
     "sentence_lemmas": ["poner", "en", "el", "altar", "el", "foto", "de", "mi", "abuelo", "y", "su", "pan", "favorito"]
   },
   {
@@ -11352,7 +11363,7 @@
     "es": "la virgen",
     "en": "virgin; the Virgin",
     "sentence_es": "En diciembre todo el barrio camina a ver a la Virgen.",
-    "sentence_en": "In December the whole neighbourhood walks to see the Virgin.",
+    "sentence_en": "In December the whole neighborhood walks to see the Virgin.",
     "sentence_lemmas": ["en", "diciembre", "todo", "el", "barrio", "caminar", "a", "ver", "a", "el", "virgen"]
   },
   {
@@ -11383,9 +11394,10 @@
     "pos": "noun",
     "lemma": "ciclo",
     "es": "el ciclo",
-    "en": "cycle; school term",
+    "en": "cycle; school year",
+    "hint_en": "A new *cycle* begins every seven years.",
     "sentence_es": "En agosto empieza el nuevo ciclo, y la lista de útiles llega antes.",
-    "sentence_en": "The new school term starts in August and the supply list even earlier.",
+    "sentence_en": "The new school year starts in August and the supply list comes even earlier.",
     "sentence_lemmas": ["en", "agosto", "empezar", "el", "nuevo", "ciclo", "y", "el", "lista", "de", "útil", "llegar", "antes"]
   },
   {
@@ -11449,9 +11461,9 @@
     "pos": "noun",
     "lemma": "dependiente",
     "es": "el dependiente",
-    "en": "shop assistant",
+    "en": "sales clerk",
     "sentence_es": "El dependiente nos siguió por toda la tienda sin decir nada.",
-    "sentence_en": "The shop assistant followed us round the whole shop without a word.",
+    "sentence_en": "The sales clerk followed us around the whole store without a word.",
     "sentence_lemmas": ["el", "dependiente", "nos", "seguir", "por", "todo", "el", "tienda", "sin", "decir", "nada"]
   },
   {
@@ -11473,7 +11485,7 @@
     "es": "el récord",
     "en": "all-time best; world record",
     "sentence_es": "Rompimos el récord del barrio: cuatro horas sin luz.",
-    "sentence_en": "We broke the neighbourhood record: four hours without power.",
+    "sentence_en": "We broke the neighborhood record: four hours without power.",
     "sentence_lemmas": ["romper", "el", "récord", "de", "barrio", "cuatro", "hora", "sin", "luz"]
   },
   {
@@ -11561,9 +11573,9 @@
     "pos": "noun",
     "lemma": "despegue",
     "es": "el despegue",
-    "en": "take-off",
+    "en": "takeoff",
     "sentence_es": "Aprieta mi mano en cada despegue, aunque dice que no tiene miedo.",
-    "sentence_en": "She squeezes my hand at every take-off, although she says she isn't scared.",
+    "sentence_en": "She squeezes my hand at every takeoff, although she says she isn't scared.",
     "sentence_lemmas": ["apretar", "mi", "mano", "en", "cada", "despegue", "aunque", "decir", "que", "no", "tener", "miedo"]
   },
   {
@@ -11605,9 +11617,10 @@
     "pos": "verb",
     "lemma": "alzar",
     "es": "alzar",
-    "en": "to tidy away; to hoist",
+    "en": "to put away; to hoist",
+    "hint_en": "*Put* everything away before the visitors come.",
     "sentence_es": "Hay que alzar todo antes de que llegue la visita.",
-    "sentence_en": "We have to tidy everything away before the visitors arrive.",
+    "sentence_en": "We have to put everything away before the visitors arrive.",
     "sentence_lemmas": ["haber", "que", "alzar", "todo", "antes", "de", "que", "llegar", "el", "visita"]
   },
   {
@@ -11705,9 +11718,10 @@
     "pos": "verb",
     "lemma": "fregar",
     "es": "fregar",
-    "en": "to scrub, to wash up; to pester",
+    "en": "to scrub, to wash (dishes); to pester",
+    "hint_en": "I have to *scrub* the burned pot.",
     "sentence_es": "Hoy me toca fregar la olla que alguien quemó.",
-    "sentence_en": "Today it's my turn to scrub the pot somebody burnt.",
+    "sentence_en": "Today it's my turn to scrub the pot somebody burned.",
     "sentence_lemmas": ["hoy", "me", "tocar", "fregar", "el", "olla", "que", "alguien", "quemar"]
   },
   {
@@ -11740,7 +11754,7 @@
     "es": "rayar",
     "en": "to scratch up",
     "sentence_es": "Ten cuidado, que puedes rayar el carro del vecino.",
-    "sentence_en": "Careful, you could scratch up the neighbour's car.",
+    "sentence_en": "Careful, you could scratch up the neighbor's car.",
     "sentence_lemmas": ["tener", "cuidado", "que", "poder", "rayar", "el", "carro", "de", "vecino"]
   },
   {

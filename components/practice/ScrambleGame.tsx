@@ -19,6 +19,7 @@ import {
   cellsPerRow,
   currentWordId,
   nextScramble,
+  phraseWords,
   scrambleDone,
   scramblePosition,
   scrambleLogic,
@@ -109,12 +110,12 @@ export default function ScrambleGame() {
   const tiles = scrambleTiles(word.letters, seedOf(item.id));
   // Balanced rows over the whole tile list (a used tile leaves its gap), so a single tile is never left alone in the last row.
   const tileRows = splitRows(tiles.map((_, i) => i), cellsPerRow(screenWidth - SIDE_SPACE, tapTarget, spacing.sm));
-  // The same for the places of a single word (the article counts as one cell, -1); a phrase with spaces wraps as before.
+  // The same for the places of a single word (the article counts as one cell, -1).
+  const placesPerRow = cellsPerRow(screenWidth - SIDE_SPACE, tapTarget, spacing.xs);
   const wholeWord = word.chars.every((c) => c.slot !== null);
-  const placeRows = splitRows(
-    [...(word.article !== '' ? [-1] : []), ...word.chars.map((_, i) => i)],
-    cellsPerRow(screenWidth - SIDE_SPACE, tapTarget, spacing.xs),
-  );
+  const placeRows = splitRows([...(word.article !== '' ? [-1] : []), ...word.chars.map((_, i) => i)], placesPerRow);
+  // A phrase wraps between its words; only a word longer than a row is cut (balanced, as above).
+  const words = phraseWords(word.chars);
   const solved = state.finished === 'skipped';
   const say = () => {
     stopSpeaking();
@@ -154,7 +155,7 @@ export default function ScrambleGame() {
   const article = word.article !== '' && <Text testID="scramble-article" style={[styles.article, { color: colors.textMuted }]}>{word.article}</Text>;
   const place = (c: (typeof word.chars)[number], i: number) => {
     if (c.slot === null) {
-      return c.ch.trim() === '' ? <View key={i} style={styles.gap} /> : <Text key={i} style={[styles.article, { color: colors.textMuted }]}>{c.ch}</Text>;
+      return <Text key={i} style={[styles.article, { color: colors.textMuted }]}>{c.ch}</Text>;
     }
     const filled = c.slot < state.used.length || solved;
     return (
@@ -195,9 +196,15 @@ export default function ScrambleGame() {
               ))}
             </View>
           ) : (
-            <View testID="scramble-places" style={styles.places}>
+            <View testID="scramble-places" style={[styles.places, styles.phrase]}>
               {article}
-              {word.chars.map(place)}
+              {words.map((indexes, w) => (
+                <View key={w} testID={`scramble-word-${w}`} style={styles.placeRows}>
+                  {splitRows(indexes, placesPerRow).map((row, r) => (
+                    <View key={r} style={styles.places}>{row.map((i) => place(word.chars[i], i))}</View>
+                  ))}
+                </View>
+              ))}
             </View>
           )}
           {!state.finished && (
@@ -254,7 +261,7 @@ const styles = StyleSheet.create({
   placeRows: { alignItems: 'center', gap: spacing.xs },
   places: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
   article: { fontSize: fontSize.xl, fontWeight: fontWeight.semibold, marginRight: spacing.xs },
-  gap: { width: spacing.md },
+  phrase: { columnGap: spacing.lg },
   slot: { minWidth: tapTarget, height: tapTarget, borderRadius: radius.sm, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   slotText: { fontSize: fontSize.xl, fontWeight: fontWeight.bold },
   tileRows: { alignItems: 'center', gap: spacing.sm },

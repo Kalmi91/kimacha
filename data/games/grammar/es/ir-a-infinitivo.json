@@ -501,6 +501,27 @@
         "en": "future",
         "es": "el futuro"
       }
+    },
+    {
+      "word": "fiesta",
+      "gloss": {
+        "en": "party",
+        "es": "reunión para divertirse"
+      }
+    },
+    {
+      "word": "poner",
+      "gloss": {
+        "en": "to put",
+        "es": "dejar algo en un lugar"
+      }
+    },
+    {
+      "word": "salgo",
+      "gloss": {
+        "en": "I leave, I go out",
+        "es": "yo, del verbo salir"
+      }
     }
   ],
   "items": [
@@ -2253,6 +2274,347 @@
         "es": "¿Vas a comer pizza?"
       },
       "es": "¿Vas a comer pizza?"
+    },
+    {
+      "id": "ir-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "El sábado mis amigos ___ a venir a mi casa y nosotros vamos a ___ (bailar).",
+      "answers": [
+        "van",
+        "bailar"
+      ],
+      "tr": {
+        "en": "On Saturday my friends are going to come to my house and we are going to dance.",
+        "es": "El sábado mis amigos van a venir a mi casa y nosotros vamos a bailar (bailar)."
+      },
+      "why": {
+        "en": "Ir changes with the person: van a venir, vamos a bailar.",
+        "es": "Ir cambia con la persona: van a venir, vamos a bailar."
+      }
+    },
+    {
+      "id": "ir-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Qué ___ a hacer tú mañana? Voy ___ ver a mis abuelos.",
+      "answers": [
+        "vas",
+        "a"
+      ],
+      "tr": {
+        "en": "What are you going to do tomorrow? I'm going to see my grandparents.",
+        "es": "¿Qué vas a hacer tú mañana? Voy a ver a mis abuelos."
+      },
+      "why": {
+        "en": "Between ir and the verb there is always a: vas a hacer, voy a ver.",
+        "es": "Entre ir y el verbo va siempre a: vas a hacer, voy a ver."
+      }
+    },
+    {
+      "id": "ir-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Mi mamá ___ a hacer la cena y yo ___ a poner la mesa.",
+      "answers": [
+        "va",
+        "voy"
+      ],
+      "tr": {
+        "en": "My mom is going to make dinner and I'm going to set the table.",
+        "es": "Mi mamá va a hacer la cena y yo voy a poner la mesa."
+      },
+      "why": {
+        "en": "Ir changes with the person: ella va, yo voy.",
+        "es": "Ir cambia con la persona: ella va, yo voy."
+      }
+    },
+    {
+      "id": "ir-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hoy no voy a ___ (trabajar). Ana y yo ___ a ir al cine.",
+      "answers": [
+        "trabajar",
+        "vamos"
+      ],
+      "tr": {
+        "en": "I'm not going to work today. Ana and I are going to go to the cinema.",
+        "es": "Hoy no voy a trabajar (trabajar). Ana y yo vamos a ir al cine."
+      },
+      "why": {
+        "en": "After ir a, the verb is in the infinitive: voy a trabajar, vamos a ir.",
+        "es": "Después de ir a, el verbo va en infinitivo: voy a trabajar, vamos a ir."
+      }
+    },
+    {
+      "id": "ir-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Ustedes ___ a comprar la casa? Sí, y vamos a ___ (vender) el carro.",
+      "answers": [
+        "van",
+        "vender"
+      ],
+      "tr": {
+        "en": "Are you going to buy the house? Yes, and we are going to sell the car.",
+        "es": "¿Ustedes van a comprar la casa? Sí, y vamos a vender (vender) el carro."
+      },
+      "why": {
+        "en": "Ir changes with the person: ustedes van, vamos a vender.",
+        "es": "Ir cambia con la persona: ustedes van, vamos a vender."
+      }
+    },
+    {
+      "id": "ir-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mi papá voy a cocinar hoy.",
+      "wrongIndex": 2,
+      "answer": "va",
+      "explain": {
+        "en": "Ir changes with the person: mi papá va.",
+        "es": "Ir cambia con la persona: mi papá va."
+      },
+      "tr": {
+        "en": "My dad is going to cook today.",
+        "es": "Mi papá va a cocinar hoy."
+      }
+    },
+    {
+      "id": "ir-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "Vamos a bebemos un té.",
+      "wrongIndex": 2,
+      "answer": "beber",
+      "explain": {
+        "en": "After ir a, the verb is in the infinitive: vamos a beber.",
+        "es": "Después de ir a, el verbo va en infinitivo: vamos a beber."
+      },
+      "tr": {
+        "en": "We are going to drink a tea.",
+        "es": "Vamos a beber un té."
+      }
+    },
+    {
+      "id": "ir-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿Tú va a venir a la fiesta?",
+      "wrongIndex": 1,
+      "answer": "vas",
+      "explain": {
+        "en": "Ir changes with the person: tú vas.",
+        "es": "Ir cambia con la persona: tú vas."
+      },
+      "tr": {
+        "en": "Are you going to come to the party?",
+        "es": "¿Tú vas a venir a la fiesta?"
+      }
+    },
+    {
+      "id": "ir-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mis amigos van de llegar tarde.",
+      "wrongIndex": 3,
+      "answer": "a",
+      "explain": {
+        "en": "Between ir and the verb there is always a: van a llegar.",
+        "es": "Entre ir y el verbo va siempre a: van a llegar."
+      },
+      "tr": {
+        "en": "My friends are going to arrive late.",
+        "es": "Mis amigos van a llegar tarde."
+      }
+    },
+    {
+      "id": "ir-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "Mañana no voy a salgo.",
+      "wrongIndex": 4,
+      "answer": "salir",
+      "explain": {
+        "en": "After ir a, the verb is in the infinitive: voy a salir.",
+        "es": "Después de ir a, el verbo va en infinitivo: voy a salir."
+      },
+      "tr": {
+        "en": "I'm not going to go out tomorrow.",
+        "es": "Mañana no voy a salir."
+      }
+    },
+    {
+      "id": "ir-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ir",
+        "ser",
+        "tener"
+      ],
+      "es": "Mis hijos ___ a jugar en el parque.",
+      "word": "ir",
+      "answer": "van",
+      "tr": {
+        "en": "My children are going to play in the park.",
+        "es": "Mis hijos van a jugar en el parque."
+      },
+      "why": {
+        "en": "Ir changes with the person: mis hijos van.",
+        "es": "Ir cambia con la persona: mis hijos van."
+      }
+    },
+    {
+      "id": "ir-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ir",
+        "ser",
+        "hacer"
+      ],
+      "es": "¿Qué ___ a comer tú?",
+      "word": "ir",
+      "answer": "vas",
+      "tr": {
+        "en": "What are you going to eat?",
+        "es": "¿Qué vas a comer tú?"
+      },
+      "why": {
+        "en": "Ir changes with the person: tú vas.",
+        "es": "Ir cambia con la persona: tú vas."
+      }
+    },
+    {
+      "id": "ir-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "abrir",
+        "abre",
+        "abro"
+      ],
+      "es": "Mi hermano va a ___ una tienda.",
+      "word": "abrir",
+      "answer": "abrir",
+      "tr": {
+        "en": "My brother is going to open a shop.",
+        "es": "Mi hermano va a abrir una tienda."
+      },
+      "why": {
+        "en": "After ir a, the verb is in the infinitive: va a abrir.",
+        "es": "Después de ir a, el verbo va en infinitivo: va a abrir."
+      }
+    },
+    {
+      "id": "ir-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "a",
+        "de",
+        "que"
+      ],
+      "es": "Mis padres van ___ vender la casa.",
+      "word": "a",
+      "answer": "a",
+      "tr": {
+        "en": "My parents are going to sell the house.",
+        "es": "Mis padres van a vender la casa."
+      },
+      "why": {
+        "en": "Between ir and the verb there is always a: van a vender.",
+        "es": "Entre ir y el verbo va siempre a: van a vender."
+      }
+    },
+    {
+      "id": "ir-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ir",
+        "ser",
+        "tener"
+      ],
+      "es": "Ana y yo ___ a cantar una canción.",
+      "word": "ir",
+      "answer": "vamos",
+      "tr": {
+        "en": "Ana and I are going to sing a song.",
+        "es": "Ana y yo vamos a cantar una canción."
+      },
+      "why": {
+        "en": "Ir changes with the person: Ana y yo vamos.",
+        "es": "Ir cambia con la persona: Ana y yo vamos."
+      }
+    },
+    {
+      "id": "ir-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm not going to work today.",
+        "es": "Hoy no voy a trabajar."
+      },
+      "es": "Hoy no voy a trabajar.",
+      "accept": [
+        "No voy a trabajar hoy"
+      ]
+    },
+    {
+      "id": "ir-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What are we going to eat today?",
+        "es": "¿Qué vamos a comer hoy?"
+      },
+      "es": "¿Qué vamos a comer hoy?",
+      "accept": [
+        "¿Hoy qué vamos a comer?"
+      ]
+    },
+    {
+      "id": "ir-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "My sister is going to have a baby.",
+        "es": "Mi hermana va a tener un bebé."
+      },
+      "es": "Mi hermana va a tener un bebé.",
+      "accept": [
+        "Va a tener un bebé mi hermana"
+      ]
+    },
+    {
+      "id": "ir-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The children are going to sleep here.",
+        "es": "Los niños van a dormir aquí."
+      },
+      "es": "Los niños van a dormir aquí.",
+      "accept": [
+        "Aquí van a dormir los niños",
+        "Van a dormir aquí los niños"
+      ]
+    },
+    {
+      "id": "ir-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "When are you going to call Luis?",
+        "es": "¿Cuándo vas a llamar a Luis?"
+      },
+      "es": "¿Cuándo vas a llamar a Luis?",
+      "accept": [
+        "¿A Luis cuándo vas a llamar?"
+      ]
     }
   ]
 }

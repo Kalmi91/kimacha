@@ -1,10 +1,9 @@
-// The onboarding gets a level step after the welcome.
+// The onboarding: I speak -> I learn -> how much do you know, then the first word, the placement test or the level list.
 // This screen runs at all only on a fresh install
 // (app/_layout.tsx decides based on getOnboarding()), so the
 // "only a fresh install sees it" condition is the root layout's responsibility, not this
-// screen's; here we test the screen's OWN steps (language choice -> welcome ->
-// level choice). Mock pattern: app/(tabs)/__tests__/pcicSpeak.test.tsx.
-// The language choice step was added before "Get started".
+// screen's; here we test the screen's OWN steps (language choice -> how much
+// the learner knows -> level choice). Mock pattern: app/(tabs)/__tests__/pcicSpeak.test.tsx.
 
 
 const mockReplace = jest.fn();
@@ -15,8 +14,10 @@ jest.mock('expo-router', () => ({
 
 import { act, fireEvent, render } from '@testing-library/react-native';
 
+import { setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
+import { loadBand } from '@/lib/pcicBands';
 import OnboardingScreen from '../onboarding';
 
 describe('OnboardingScreen: language and level step', () => {
@@ -99,12 +100,9 @@ describe('OnboardingScreen: language and level step', () => {
       const view = render(<OnboardingScreen />);
       fireEvent.press(view.getByText(speak));
       fireEvent.press(view.getByText(learn));
-      // welcome -> intro -> theme -> level (A1 is always offered, even on an empty deck)
-      // the buttons are in the chosen native language: English, Spanish, Hungarian or German
-      const press = (...labels: string[]) => fireEvent.press(view.getByText(labels.find((l) => view.queryByText(l)) ?? labels[0]));
-      press('Get started', 'Empezar', 'Kezdjük', "Los geht's");
-      press("Let's start", 'Empecemos', 'Kezdjük', "Los geht's");
-      press('Continue', 'Continuar', 'Tovább', 'Weiter');
+      // A1 is always offered, even on an empty deck
+      fireEvent.press(view.getByTestId('onboarding-know-level'));
+      fireEvent.press(view.getByTestId('onboarding-theme-next'));
       await act(async () => {
         fireEvent.press(view.getByText('A1'));
         await Promise.resolve();
@@ -114,15 +112,13 @@ describe('OnboardingScreen: language and level step', () => {
     }
   });
 
-  it('"English" -> en→es: greeting, then the level picker after "Get started"', () => {
+  it('"English" -> en→es: the level picker after "I know my level"', () => {
     const { getByText, queryByText } = render(<OnboardingScreen />);
     fireEvent.press(getByText('English'));
     fireEvent.press(getByText('Español'));
 
     expect(queryByText('Choose level')).toBeNull();
-    fireEvent.press(getByText('Get started'));
-    // After "Get started" come the intro and the theme step, only then the level.
-    fireEvent.press(getByText("Let's start"));
+    fireEvent.press(getByText('I know my level'));
     fireEvent.press(getByText('Continue'));
 
     expect(getByText('Choose level')).toBeTruthy();
@@ -141,8 +137,7 @@ describe('OnboardingScreen: language and level step', () => {
     const { getByText } = render(<OnboardingScreen />);
     fireEvent.press(getByText('English'));
     fireEvent.press(getByText('Español'));
-    fireEvent.press(getByText('Get started'));
-    fireEvent.press(getByText("Let's start"));
+    fireEvent.press(getByText('I know my level'));
     fireEvent.press(getByText('Continue'));
 
     await act(async () => {
@@ -160,8 +155,7 @@ describe('OnboardingScreen: language and level step', () => {
     const { getByText, getByTestId } = render(<OnboardingScreen />);
     fireEvent.press(getByText('English'));
     fireEvent.press(getByText('Español'));
-    fireEvent.press(getByText('Get started'));
-    fireEvent.press(getByText("Let's start"));
+    fireEvent.press(getByText('I know my level'));
     fireEvent.press(getByText('Continue'));
 
     expect(getByText('Elementary')).toBeTruthy();
@@ -171,14 +165,12 @@ describe('OnboardingScreen: language and level step', () => {
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
-  it('"Español" -> es→en: Spanish greeting, the level picker offers A1, A2, B1, B2 and C1', () => {
+  it('"Español" -> es→en: the level picker offers A1, A2, B1, B2 and C1', () => {
     const { getByText, queryByText } = render(<OnboardingScreen />);
     fireEvent.press(getByText('Español'));
     fireEvent.press(getByText('English'));
 
-    expect(getByText('Empezar')).toBeTruthy();
-    fireEvent.press(getByText('Empezar'));
-    fireEvent.press(getByText('Empecemos'));
+    fireEvent.press(getByText('Ya sé mi nivel'));
     fireEvent.press(getByText('Continuar'));
 
     expect(getByText('Elige el nivel')).toBeTruthy();
@@ -200,8 +192,7 @@ describe('OnboardingScreen: language and level step', () => {
     const { getByText } = render(<OnboardingScreen />);
     fireEvent.press(getByText('Magyar'));
     fireEvent.press(getByText('English'));
-    fireEvent.press(getByText('Kezdjük'));
-    fireEvent.press(getByText('Kezdjük'));
+    fireEvent.press(getByText('Tudom a szintem'));
     fireEvent.press(getByText('Tovább'));
 
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) expect(getByText(level)).toBeTruthy();
@@ -211,8 +202,7 @@ describe('OnboardingScreen: language and level step', () => {
     const { getByText } = render(<OnboardingScreen />);
     fireEvent.press(getByText('Español'));
     fireEvent.press(getByText('English'));
-    fireEvent.press(getByText('Empezar'));
-    fireEvent.press(getByText('Empecemos'));
+    fireEvent.press(getByText('Ya sé mi nivel'));
     fireEvent.press(getByText('Continuar'));
 
     await act(async () => {
@@ -223,5 +213,44 @@ describe('OnboardingScreen: language and level step', () => {
     expect(await getDb().getOnboarding()).toEqual({ source: 'es', target: 'en' });
     expect(await getDb().getPcicLevel()).toBe('A1');
     expect(mockReplace).toHaveBeenCalledWith('/(tabs)');
+  });
+
+  it('"I\'m new to it" goes, after the look, straight to the first word: the easy half of Hungarian A1', async () => {
+    const { getByText, getByTestId } = render(<OnboardingScreen />);
+    fireEvent.press(getByText('English'));
+    fireEvent.press(getByText('Magyar'));
+    expect(getByText('How much do you know already?')).toBeTruthy();
+    fireEvent.press(getByTestId('onboarding-know-new'));
+    await act(async () => fireEvent.press(getByTestId('onboarding-theme-next')));
+    expect(await getDb().getOnboarding()).toEqual({ source: 'en', target: 'hu' });
+    expect(await getDb().getPcicLevel()).toBe('A1');
+    expect(await loadBand(getDb(), 'A1')).toBe('easy');
+    expect(mockReplace).toHaveBeenCalledWith('/(tabs)');
+  });
+
+  it('"I know some" opens the placement test', () => {
+    mockPush.mockClear();
+    const { getByText, getByTestId } = render(<OnboardingScreen />);
+    fireEvent.press(getByText('English'));
+    fireEvent.press(getByText('Magyar'));
+    fireEvent.press(getByTestId('onboarding-know-test'));
+    fireEvent.press(getByTestId('onboarding-theme-next'));
+    expect(mockPush).toHaveBeenCalledWith('/placement');
+  });
+
+  it('a web guest can open the video and the sign-in from the first question, the Android app has neither', () => {
+    const asked = jest.fn();
+    const off = subscribeGateRequests(asked);
+    const app = render(<OnboardingScreen />);
+    expect(app.queryByTestId('onboarding-video')).toBeNull();
+    expect(app.queryByTestId('onboarding-signin')).toBeNull();
+    app.unmount();
+    setCloudGuest(true);
+    const web = render(<OnboardingScreen />);
+    fireEvent.press(web.getByTestId('onboarding-video'));
+    fireEvent.press(web.getByTestId('onboarding-signin'));
+    expect(asked.mock.calls).toEqual([['howto'], ['choose']]);
+    setCloudGuest(false);
+    off();
   });
 });

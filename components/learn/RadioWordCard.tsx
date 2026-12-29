@@ -4,7 +4,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { lookArtFor } from '@/constants/lookArt';
 import { TAB_HEADER_HEIGHT } from '@/constants/Theme';
-import { wordArtFor } from '@/data/wordArt';
+import { ownWordArtFor } from '@/data/wordArt';
 import type { GrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
@@ -15,7 +15,7 @@ import PlainWordArt from '@/components/learn/PlainWordArt';
 import WebSoundHint from '@/components/learn/WebSoundHint';
 import WordMeaning from '@/components/learn/WordMeaning';
 import { artScale, NIGHT_MAX_WIDTH } from '@/components/learn/NightWordCard';
-import { fitLookWord, wordSpeakers } from '@/components/learn/wordCardParts';
+import { fitLookWord, rowText, wordSpeakers } from '@/components/learn/wordCardParts';
 import { useSkin } from '@/lib/useSkin';
 import { useWideLayout } from '@/lib/useWideLayout';
 
@@ -39,7 +39,7 @@ export default function RadioWordCard({ sides, itemId, target, colors, g }: Prop
   const size = fitLookWord(sides.word, 56, column - 40 - 70, 0.64, fontScale, 0.59);
   const say = wordSpeakers(sides, target);
   const wide = useWideLayout();
-  const picture = itemId && wordArtFor(itemId) ? itemId : undefined;
+  const picture = itemId && ownWordArtFor(itemId, 'radio') ? itemId : undefined;
   const scale = wide ? 1 : artScale(picture ? height : height - TAB_HEADER_HEIGHT, fontScale);
   const art = lookArtFor('radio', useSkin().mode);
   return (
@@ -52,7 +52,7 @@ export default function RadioWordCard({ sides, itemId, target, colors, g }: Prop
           <SpeakButton testID="intro-speak-word" onPress={say.word} size={60} round tones={{ bg: g.a, icon: g.onA }} />
         </View>
         <WordMeaning text={sides.translation} style={[styles.meaning, { color: g.ink }]} />
-        <WebSoundHint langs={[target]} color={colors.warning} />
+        <WebSoundHint texts={{ [target]: sides.word }} color={colors.warning} />
         <CardNote image={sides.image} colors={colors} />
         {sides.example && (
           <View>
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 2, borderRadius: 12, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 18, gap: 4 },
   badge: { fontSize: 16, fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  word: { flexShrink: 1 },
+  word: rowText.wide,
   meaning: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
   example: { flex: 1, fontSize: 20, lineHeight: 26, paddingTop: 6 },
   exampleTr: { fontSize: 18, lineHeight: 24 },

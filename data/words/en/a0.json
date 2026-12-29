@@ -63,8 +63,8 @@
     "en": "goodbye / bye",
     "topic": "greetings",
     "topicOrder": 7,
-    "sentence_es": "¡Adiós! Ahora me voy al aeropuerto.",
-    "sentence_en": "Bye! I go to the airport now.",
+    "sentence_es": "¡Adiós! Tengo que ir al aeropuerto ahora.",
+    "sentence_en": "Bye! I have to go to the airport now.",
     "pos": "adv"
   },
   {
@@ -449,8 +449,8 @@
     "en": "to go",
     "topic": "basic_verbs",
     "topicOrder": 3,
-    "sentence_es": "Voy al restaurante con mis amigos.",
-    "sentence_en": "I go to the restaurant with my friends.",
+    "sentence_es": "Quiero ir al restaurante con mis amigos.",
+    "sentence_en": "I want to go to the restaurant with my friends.",
     "pos": "verb"
   },
   {
@@ -892,8 +892,8 @@
     "hint_es": "Hoy trabajo y *mañana* descanso.",
     "topic": "time_basics",
     "topicOrder": 2,
-    "sentence_es": "Mañana voy al mercado.",
-    "sentence_en": "Tomorrow I go to the market.",
+    "sentence_es": "Mañana tengo que ir al mercado.",
+    "sentence_en": "Tomorrow I have to go to the market.",
     "pos": "adv"
   },
   {
@@ -926,8 +926,8 @@
     "hint_es": "Desayuno temprano por la *mañana*.",
     "topic": "time_basics",
     "topicOrder": 5,
-    "sentence_es": "Voy al hospital en la mañana.",
-    "sentence_en": "I go to the hospital in the morning.",
+    "sentence_es": "Tengo que ir al hospital por la mañana.",
+    "sentence_en": "I have to go to the hospital in the morning.",
     "pos": "noun",
     "gender": "f"
   },
@@ -1050,8 +1050,8 @@
     "en": "store / shop",
     "topic": "places_survival",
     "topicOrder": 5,
-    "sentence_es": "Voy a la tienda por agua.",
-    "sentence_en": "I go to the shop for water.",
+    "sentence_es": "Tengo que ir a la tienda por agua.",
+    "sentence_en": "I have to go to the store for water.",
     "pos": "noun",
     "gender": "f"
   },

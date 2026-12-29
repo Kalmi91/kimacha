@@ -51,14 +51,19 @@ export function useDockLift() {
       vv.addEventListener('scroll', update);
       return () => { vv.removeEventListener('resize', update); vv.removeEventListener('scroll', update); };
     }
+    // Android sends no event to a screen that appears while the keyboard is already up (it stays up from one typed screen to
+    // the next), so the bar stayed behind the keys: the first height is read here.
+    const read = () => setKbHeight(Keyboard.metrics()?.height ?? 0);
+    read();
     const show = Keyboard.addListener('keyboardDidShow', (e) => setKbHeight(e.endCoordinates.height));
     const hide = Keyboard.addListener('keyboardDidHide', () => setKbHeight(0));
     return () => { show.remove(); hide.remove(); };
   }, []);
 
-  // how far the docked bar has to sit above the bottom of this screen. With the
-  // keyboard closed that is just the navigation bar; with it open, the keys plus the bar.
-  const dockLift = kbHeight > 0 ? kbHeight + insets.bottom : insets.bottom;
+  // how far the docked bar has to sit above the bottom of this screen. With the keyboard closed: nothing, the screen
+  // itself already ends above the navigation bar (the tab bar or lib/bottomGutter.ts holds that room; adding it here
+  // too left an empty band as high as the three buttons under the docked bar). With it open, the keys plus the bar.
+  const dockLift = kbHeight > 0 ? kbHeight + insets.bottom : 0;
 
   return { dockLift, kbHeight };
 }

@@ -23,7 +23,7 @@ async function colors(skin: SkinId, value: boolean) {
   return pair;
 }
 
-it.each(['vonal', 'edes', 'radio'] as const)('%s: the knob is seen on and off', async (skin) => {
+it.each(['vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('%s: the knob is seen on and off', async (skin) => {
   for (const value of [true, false]) {
     const { track, knob } = await colors(skin, value);
     expect(contrastRatio(knob, track)).toBeGreaterThanOrEqual(4.5);

@@ -1541,9 +1541,9 @@
      "sentence": "A Ana ___ la historia.",
      "options": [
       "le interesa",
-      "Le interesan",
-      "Les interesa",
-      "Me interesa"
+      "le interesan",
+      "les interesa",
+      "me interesa"
      ],
      "cat": 0,
      "why": {
@@ -1579,9 +1579,9 @@
      "sentence": "A mis padres ___ el ruido.",
      "options": [
       "les molesta",
-      "Les molestan",
-      "Le molesta",
-      "Me molesta"
+      "les molestan",
+      "le molesta",
+      "me molesta"
      ],
      "cat": 0,
      "why": {
@@ -2744,10 +2744,10 @@
       ],
       "hu": [
        "A bátyámnak fáj a szeme",
-       "A öcsémnek fáj a szeme",
+       "Az öcsémnek fáj a szeme",
        "A testvéremnek fáj a szeme",
        "Fáj a bátyám szeme",
-       "Fáj a öcsém szeme",
+       "Fáj az öcsém szeme",
        "Fáj a testvérem szeme"
       ],
       "de": [

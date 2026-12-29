@@ -1,10 +1,15 @@
 // The gate of data/wordArt.ts (the Rooftop-night word pictures): every picture file exists, is a small webp and is used once,
-// every card id exists in its A1, A2, B1 or B2 list with an English meaning the generator saw for that picture; no card id has two pictures.
+// every card id exists in its level list with an English meaning the generator saw for that picture; no card id has two pictures;
+// and no card of the four languages is left without a picture (a card with a photo shows its drawing on the answer).
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_SCENE, WORD_ART, wordArtFor } from '../wordArt';
-import { findPcicItem, levelOfItem, setPcicTarget, type PcicTarget } from '../pcic';
+import { findPcicItem, pcicItemsForLevel, PCIC_LEVELS, setPcicTarget, type PcicTarget } from '../pcic';
 import meanings from './wordArtMeanings.json';
+import huSounds from '../grammar/sounds-hu.json';
+import esSounds from '../grammar/sounds-es.json';
+import enSounds from '../grammar/sounds-en.json';
+import deSounds from '../grammar/sounds-de.json';
 
 const DIR = path.resolve(__dirname, '..', '..', 'assets', 'word-art', 'rooftop');
 const MAX_BYTES = 14 * 1024;
@@ -13,15 +18,17 @@ const TARGET: Record<string, PcicTarget> = { h: 'hu', o: 'es', e: 'en', d: 'de' 
 // (the plural and the everyday synonym count: "the dogs", "mom", "cash", "cup").
 const MEANING: Record<string, RegExp> = {
   cat: /\bcats?\b/, dog: /\bdogs?\b/, mug: /\b(mug|cup)\b/, water: /\bwater\b/, coffee: /\bcoffee\b/, house: /\bhouses?\b/,
-  night: /\bnight\b/, mother: /\b(mother|mom)\b/, father: /\b(father|dad)\b/, friend: /\bfriends?\b/, family: /\bfamily\b/,
+  night: /\b(night|dark sky)\b/, mother: /\b(mother|mom|mama)\b/, father: /\b(father|dad)\b/, friend: /\bfriends?\b/, family: /\bfamily\b/,
   child: /\b(child|children)\b/, bread: /\bbread\b/, money: /\b(money|cash|banknote)\b/, beer: /\bbeer\b/, ticket: /\bticket\b/,
-  doctor: /\bdoctor\b/, street: /\bstreet\b/, bus: /\bbus\b/, train: /\btrain\b/, food: /\bfood\b/,
-  day: /\bdays?\b/, evening: /\bevening\b/, shop: /\b(shops?|store)\b/,
+  doctor: /\bdoctors?\b/, street: /\bstreets?\b/, bus: /\b(bus|buses)\b/, train: /\btrain\b/, food: /\b(food|meal)\b/,
+  day: /\bdays?\b/, evening: /\bevening\b/, shop: /\b(shops?|stores?)\b/,
 };
 const keys = Object.keys(WORD_ART);
 const MEANINGS = meanings as Record<string, string[]>;
 // What gen_map.py prints.
-const PICTURES = 5397;
+const PICTURES = 6852;
+// A word of the letter-sound lessons that is no card has its own picture: its id is the picture's key, s-...
+const SOUND_ART = new Set([huSounds, esSounds, enSounds, deSounds].flatMap((course) => Object.values(course.words as Record<string, { art?: string }>).map((w) => w.art)));
 
 describe('data/wordArt.ts word pictures', () => {
   afterEach(() => setPcicTarget('es'));
@@ -34,16 +41,19 @@ describe('data/wordArt.ts word pictures', () => {
 
   it('every picture file exists, is a webp under 14 KB, and the folder holds exactly the mapped files plus the default scene', () => {
     const bad: string[] = [];
+    // one numbered folder per map file (see data/wordArt.ts)
+    const files = (fs.readdirSync(DIR, { recursive: true }) as string[]).filter((f) => f.endsWith('.webp') && f !== 'default-scene.webp');
+    const fileOf = new Map(files.map((f) => [path.basename(f, '.webp'), path.join(DIR, f)]));
     for (const k of keys) {
-      const file = path.join(DIR, `${k}.webp`);
-      if (!fs.existsSync(file)) { bad.push(`${k}: no file`); continue; }
+      const file = fileOf.get(k);
+      if (!file) { bad.push(`${k}: no file`); continue; }
       const buf = fs.readFileSync(file);
       if (buf.length > MAX_BYTES) bad.push(`${k}: ${buf.length} bytes`);
       if (buf.subarray(0, 4).toString() !== 'RIFF' || buf.subarray(8, 12).toString() !== 'WEBP') bad.push(`${k}: not a webp`);
     }
     expect(bad).toEqual([]);
     expect(fs.statSync(path.join(DIR, 'default-scene.webp')).size).toBeLessThanOrEqual(MAX_BYTES);
-    expect(fs.readdirSync(DIR).filter((f) => f !== 'default-scene.webp').sort()).toEqual(keys.map((k) => `${k}.webp`).sort());
+    expect(files.map((f) => path.basename(f, '.webp')).sort()).toEqual([...keys].sort());
   });
 
   it('every picture is a separate source, none is the default scene', () => {
@@ -66,17 +76,19 @@ describe('data/wordArt.ts word pictures', () => {
     expect(wordArtFor('h1')).toBeUndefined();
   });
 
-  it('every id is a card of its A1, A2, B1 or B2 list, and its English meaning fits the picture', () => {
+  it('every id is a card of its language whose English meaning fits the picture, or a word of the sound lessons', () => {
     const bad: string[] = [];
     for (const k of keys) {
       for (const id of WORD_ART[k].ids) {
+        if (id === k && k.startsWith('s-')) {
+          if (!SOUND_ART.has(id)) bad.push(`${id}: no sound lesson shows it`);
+          continue;
+        }
         const target = TARGET[id[0]];
         if (!target) { bad.push(`${id}: unknown id space`); continue; }
         setPcicTarget(target);
         const item = findPcicItem(id);
         if (!item) bad.push(`${id}: no such card`);
-        else if (!['A1', 'A2', 'B1', 'B2'].includes(levelOfItem(id) ?? '')) bad.push(`${id}: not A1, A2, B1 or B2`);
-        else if (item.image) bad.push(`${id}: the card has a photo`);
         else if (!MEANINGS[k]?.includes(item.en)) bad.push(`${id}: "${item.en}" is not a meaning of ${k}`);
         else if (MEANING[k] && !MEANING[k].test(item.en.toLowerCase())) bad.push(`${id}: "${item.en}" does not fit ${k}`);
       }
@@ -84,8 +96,10 @@ describe('data/wordArt.ts word pictures', () => {
     expect(bad).toEqual([]);
   });
 
-  it('every picture has a Hungarian or a Spanish card', () => {
-    expect(keys.filter((k) => !WORD_ART[k].ids.some((id) => /^[ho]/.test(id)))).toEqual([]);
+  it.each(Object.values(TARGET))('every %s card has a picture, a card with a photo too, on every level', (target) => {
+    setPcicTarget(target);
+    const missing = PCIC_LEVELS.flatMap((level) => pcicItemsForLevel(level).filter((item) => !wordArtFor(item.id)).map((item) => `${level} ${item.id}: ${item.en}`));
+    expect(missing).toEqual([]);
   });
 
   it('every picture of the generated map is a getter, so none is required at startup', () => {

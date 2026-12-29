@@ -10,6 +10,7 @@ export const FONT_NAMES = [
   'Atkinson',
   'Atkinson-Bold',
   'Lexend',
+  'Lexend-SemiBold',
   'VT323',
   'Syne-ExtraBold',
   'Fredoka-Medium',
@@ -34,6 +35,11 @@ export const FONT_NAMES = [
   'OpenDyslexic',
   'Bitter',
   'Bitter-Bold',
+  'BarlowCondensed',
+  'BarlowCondensed-Bold',
+  'BarlowCondensed-ExtraBold',
+  'Karla',
+  'Karla-Bold',
 ] as const;
 
 type FontName = (typeof FONT_NAMES)[number];
@@ -45,6 +51,7 @@ export const FONT_FILES: Record<FontName, number> = {
   Atkinson: require('../assets/fonts/AtkinsonHyperlegible-Regular.ttf'),
   'Atkinson-Bold': require('../assets/fonts/AtkinsonHyperlegible-Bold.ttf'),
   Lexend: require('../assets/fonts/Lexend-Regular.ttf'),
+  'Lexend-SemiBold': require('../assets/fonts/Lexend-SemiBold.ttf'),
   VT323: require('../assets/fonts/VT323-Regular.ttf'),
   'Syne-ExtraBold': require('../assets/fonts/Syne-ExtraBold.ttf'),
   'Fredoka-Medium': require('../assets/fonts/Fredoka-Medium.ttf'),
@@ -69,6 +76,12 @@ export const FONT_FILES: Record<FontName, number> = {
   OpenDyslexic: require('../assets/fonts/OpenDyslexic-Regular.otf'),
   Bitter: require('../assets/fonts/Bitter-Regular.ttf'),
   'Bitter-Bold': require('../assets/fonts/Bitter-Bold.ttf'),
+  // the three weights of Race day, all italic
+  BarlowCondensed: require('../assets/fonts/BarlowCondensed-MediumItalic.ttf'),
+  'BarlowCondensed-Bold': require('../assets/fonts/BarlowCondensed-BoldItalic.ttf'),
+  'BarlowCondensed-ExtraBold': require('../assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf'),
+  Karla: require('../assets/fonts/Karla-Regular.ttf'),
+  'Karla-Bold': require('../assets/fonts/Karla-Bold.ttf'),
 };
 
 type FontLicense = { family: string; license: string; url: string };
@@ -87,6 +100,7 @@ export const FONT_LICENSES: Record<FontName, FontLicense> = {
   Atkinson: gf('Atkinson Hyperlegible'),
   'Atkinson-Bold': gf('Atkinson Hyperlegible'),
   Lexend: gf('Lexend'),
+  'Lexend-SemiBold': gf('Lexend'),
   VT323: gf('VT323'),
   'Syne-ExtraBold': gf('Syne'),
   'Fredoka-Medium': gf('Fredoka'),
@@ -115,4 +129,9 @@ export const FONT_LICENSES: Record<FontName, FontLicense> = {
   },
   Bitter: gf('Bitter'),
   'Bitter-Bold': gf('Bitter'),
+  BarlowCondensed: gf('Barlow Condensed'),
+  'BarlowCondensed-Bold': gf('Barlow Condensed'),
+  'BarlowCondensed-ExtraBold': gf('Barlow Condensed'),
+  Karla: gf('Karla'),
+  'Karla-Bold': gf('Karla'),
 };

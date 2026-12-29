@@ -69,7 +69,7 @@ describe('R7: a screen reader hears that the word is new', () => {
 
 // A bare "I" above "yo" looked like a text cursor: beginners thought they had to type there.
 describe('the meaning reads as a meaning, not as a place to type', () => {
-  it.each(['night', 'vonal', 'edes', 'radio'] as const)('%s: under the word, with an equals sign', async (skin) => {
+  it.each(['night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as const)('%s: under the word, with an equals sign', async (skin) => {
     const view = await show(skin, card);
     expect(view.getByText('= mother')).toBeTruthy();
     const order = view.UNSAFE_root.findAll((n) => typeof n.type === 'string' && ['intro-word', 'intro-translation'].includes(n.props.testID)).map((n) => n.props.testID);

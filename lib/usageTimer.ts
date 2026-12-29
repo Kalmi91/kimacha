@@ -91,15 +91,16 @@ function tick() {
     addSectionMinute(lastSection).catch(() => {
       // a failed write only loses this minute's section
     });
-    if (SESSION_MILESTONES.includes(sessionMinutes)) {
-      emitMilestone({ scope: 'session', minutes: sessionMinutes });
-    }
     for (const listener of listeners) {
       try {
         listener();
       } catch {
         // a failing listener must not stop the others or the tick
       }
+    }
+    // After the plain minute: both use the one toast and the later message stays, so the other order hid the milestone.
+    if (SESSION_MILESTONES.includes(sessionMinutes)) {
+      emitMilestone({ scope: 'session', minutes: sessionMinutes });
     }
   }
 }

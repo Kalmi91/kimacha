@@ -121,9 +121,9 @@ describe.each(COURSES)('the data of %s', (lang, count, sources) => {
 
   it('a picture is drawn in the own style of every look', () => {
     const arts = Object.values(words).flatMap((w) => w.art ?? []);
-    expect(arts.length).toBeGreaterThan(50);
+    expect(Object.keys(words).filter((w) => !words[w].art)).toEqual([]); // every word of the lessons has a picture
     expect(arts.filter((id) => !wordArtFor(id))).toEqual([]);
-    expect(arts.filter((id) => !(['line', 'sweet', 'radio'] as const).every((look) => ownWordArtFor(id, look)))).toEqual([]);
+    expect(arts.filter((id) => !(['line', 'sweet', 'radio', 'race', 'folk'] as const).every((look) => ownWordArtFor(id, look)))).toEqual([]);
   });
 });
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Keyboard, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { speak, speakAuto, stop as stopSpeech } from '@/lib/speech';
@@ -60,6 +60,18 @@ interface Props {
   // Audio round B: every sentence this card speaks (target and source side) is spoken by this speaker, the sex of the
   // card's word voice (lib/cardSpeaker.ts), so the sentence pack finds its recording.
   speakerGender?: VoiceGender;
+  // The two sentence modes (components/sentences/SentenceModes.tsx): what stands above the card, in the same scroller.
+  top?: ReactNode;
+  // Their own check (several good translations, lib/sentenceAnswers.ts); `best` is the right sentence that is shown.
+  check?: (typed: string) => { ok: boolean; best: string; sameWords?: boolean };
+  // The prompt already stands above the card (a speech bubble): it is not repeated in it.
+  hideSource?: boolean;
+  // The bubble has its own speaker button.
+  hideSpeak?: boolean;
+  // What the speaker button says before and after the check; absent = the prompt, then the right sentence.
+  spoken?: { text: string; locale: string };
+  // A line under a wrong answer: what comes next.
+  wrongNote?: string;
 }
 
 type Seg = { text: string; kind: 'ok' | 'wrong' | 'missing' };
@@ -111,6 +123,12 @@ export default function TypedSentenceCard({
   listening = false,
   speakOnPress = false,
   speakerGender,
+  top,
+  check,
+  hideSource = false,
+  hideSpeak = false,
+  spoken,
+  wrongNote,
 }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -122,6 +140,8 @@ export default function TypedSentenceCard({
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null);
   // Check judged the answer wrong; the correct sentence is also shown after an override ("Knew it").
   const [missed, setMissed] = useState(false);
+  // The right sentence on show: with a `check` the accepted one closest to the answer.
+  const [shown, setShown] = useState(targetSentence);
   // From the last Check (Hungarian): accepted as another correct word order / wrong but the same words. Reset on the
   // next Check; the notes below also follow `result`, so a manual override or an edit hides the one that no longer fits.
   const [altOrder, setAltOrder] = useState(false);
@@ -147,6 +167,14 @@ export default function TypedSentenceCard({
 
   const handleCheck = () => {
     Keyboard.dismiss();
+    if (check) {
+      const { ok, best, sameWords: moved } = check(typed);
+      setSameWords(!!moved);
+      setShown(best);
+      setResult(ok ? 'correct' : 'wrong');
+      setMissed(!ok);
+      return;
+    }
     // Graded like the word card, on the sentence without its punctuation (the
     // tile card drops it too).
     // An answer without the pronoun is also correct ("Como en casa." instead of "Yo como en casa.").
@@ -169,7 +197,8 @@ export default function TypedSentenceCard({
   // speakOnPress: the 🔊 button speaks what is in front of the learner: the prompt, and once checked the right sentence.
   const speakShown = () => {
     stopSpeech();
-    if (result || missed) {
+    if (spoken) say(spoken.text, spoken.locale);
+    else if (result || missed) {
       if (speechLocale) say(targetSentence, speechLocale);
     } else if (sourceSpeechLocale) say(sourceSentence, sourceSpeechLocale);
   };
@@ -180,7 +209,7 @@ export default function TypedSentenceCard({
   // The correct sentence is shown after a miss; with something typed, it comes with the answer
   // marked up so the learner sees WHERE the mistake is (an empty answer has nothing to compare).
   const showCorrect = !!result && (result === 'wrong' || missed);
-  const cmp = showCorrect && typed.trim().length > 0 ? sentenceDiff(typed, targetSentence, strictAccents) : null;
+  const cmp = showCorrect && typed.trim().length > 0 ? sentenceDiff(typed, shown, strictAccents) : null;
   // A listening step shows the prompt once the answer was checked (it stays after an edit that clears the verdict).
   const revealed = !listening || !!result || missed;
 
@@ -198,10 +227,12 @@ export default function TypedSentenceCard({
         // The answer field is the card's last row: with the keyboard open and a tall card above it, it sat behind the
         // docked bar and the learner typed blind. The bottom padding above keeps it just over the bar.
         onContentSizeChange={() => {
-          if (keyboardOpen) scroller.current?.scrollToEnd({ animated: true });
+          // With something above the card the verdict falls below the fold too.
+          if (keyboardOpen || (top && result)) scroller.current?.scrollToEnd({ animated: true });
         }}
       >
-        <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
+        {top}
+        <Card classicStyle={[styles.card, !!top && styles.low]} boxStyle={[styles.brutalCard, !!top && styles.low]}>
           {listening && (
             <>
               <SpeakButton
@@ -217,8 +248,8 @@ export default function TypedSentenceCard({
               {!result && <Text style={[styles.listenHint, { color: colors.tabIconDefault }]}>{s.sentenceTab.listenTypeHint}</Text>}
             </>
           )}
-          {revealed && <HintedSentence text={sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, { color: colors.text }]} />}
-          {speakOnPress && !listening && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />}
+          {revealed && !hideSource && <HintedSentence text={sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, { color: colors.text }]} />}
+          {speakOnPress && !listening && !hideSpeak && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />}
 
           <AnswerInput
             target={lang ?? ''}
@@ -243,7 +274,7 @@ export default function TypedSentenceCard({
             editable={result !== 'correct'}
           />
 
-          {showCorrect && !cmp && <Text style={[styles.correctLine, { color: colors.successText }]}>{targetSentence}</Text>}
+          {showCorrect && !cmp && <Text style={[styles.correctLine, { color: colors.successText }]}>{shown}</Text>}
           {cmp && (
             <View style={styles.compare}>
               <Text style={[styles.compareLabel, { color: colors.tabIconDefault }]}>{s.grammar.yourAnswer}</Text>
@@ -270,6 +301,8 @@ export default function TypedSentenceCard({
             <Text testID="sentence-same-words-hint" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
           )}
 
+          {result === 'wrong' && !!wrongNote && <Text testID="sentence-wrong-note" style={[styles.compareNote, { color: colors.tabIconDefault }]}>{wrongNote}</Text>}
+
           {result && gradeButtons && <SentenceGradeRow colors={colors} result={result} onOverride={(ok) => setResult(ok ? 'correct' : 'wrong')} />}
         </Card>
       </ScrollView>
@@ -289,6 +322,9 @@ export default function TypedSentenceCard({
 const styles = StyleSheet.create({
   card: { borderRadius: 20, padding: 24, alignItems: 'center', minHeight: 280, gap: 16 },
   brutalCard: { padding: 24, alignItems: 'center', minHeight: 280, gap: 16 },
+  // with something above it the card is only as tall as its content
+  low: { minHeight: 0 },
+  compareNote: { fontSize: 14, textAlign: 'center' },
   scroll: { flex: 1 },
   sourceText: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
   listenBtn: { width: 96, height: 96, borderRadius: 48, alignItems: 'center', justifyContent: 'center' },

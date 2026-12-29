@@ -7,6 +7,7 @@ import { ChangeSection, FormsSection, RulesSection, SectionTitle, WordsSection }
 import { usePracticeColors } from '@/components/grammar/practice/parts';
 import { styles as topicStyles } from '@/components/grammar/GrammarTopic.styles';
 import { accentColor } from '@/components/grammar/Themed';
+import BarNote from '@/components/BarNote';
 import { Text } from '@/components/KText';
 import SpeakButton from '@/components/SpeakButton';
 import XpChip from '@/components/XpChip';
@@ -53,18 +54,21 @@ export function LessonBar({ pct }: { pct: number }) {
   const { from, to, track } = useMeterColors();
   return (
     <View style={[styles.barRow, { backgroundColor: g.bg }]}>
-      <View
-        testID="practice-bar"
-        accessibilityRole="progressbar"
-        accessibilityLabel={t().grammar.practice.progressLabel}
-        accessibilityValue={{ min: 0, max: 100, now: pct }}
-        style={[styles.track, { backgroundColor: track }]}
-      >
-        <View testID="practice-bar-fill" style={[styles.fill, { width: `${pct}%` }]}>
-          <View style={styles.gradient}>
-            <GradientFill from={from} to={to} />
+      <View style={styles.barPlace}>
+        <View
+          testID="practice-bar"
+          accessibilityRole="progressbar"
+          accessibilityLabel={t().grammar.practice.progressLabel}
+          accessibilityValue={{ min: 0, max: 100, now: pct }}
+          style={[styles.track, { backgroundColor: track }]}
+        >
+          <View testID="practice-bar-fill" style={[styles.fill, { width: `${pct}%` }]}>
+            <View style={styles.gradient}>
+              <GradientFill from={from} to={to} />
+            </View>
           </View>
         </View>
+        <BarNote />
       </View>
       <Text testID="practice-percent" style={[styles.percent, { color: g.text }]}>{`${pct}%`}</Text>
     </View>
@@ -201,8 +205,9 @@ export default function PracticeLesson({
 
 const styles = StyleSheet.create({
   body: { paddingHorizontal: 16, paddingBottom: 56, gap: 10 },
+  barPlace: { flex: 1 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingBottom: 6 },
-  track: { flex: 1, height: 6, borderRadius: 3, overflow: 'hidden' },
+  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
   fill: { height: '100%', overflow: 'hidden' },
   gradient: { height: '100%', width: '100%' },
   percent: { fontSize: 14, fontWeight: '600', minWidth: 38, textAlign: 'right' },

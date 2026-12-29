@@ -344,6 +344,20 @@
         "en": "I know (conocer, a person)",
         "es": "yo conozco"
       }
+    },
+    {
+      "word": "detuvieron",
+      "gloss": {
+        "en": "they arrested, they stopped",
+        "es": "ellos, pasado de detener"
+      }
+    },
+    {
+      "word": "alumnas",
+      "gloss": {
+        "en": "students (girls)",
+        "es": "chicas que estudian en una clase"
+      }
     }
   ],
   "items": [
@@ -1193,6 +1207,955 @@
         }
       ],
       "correctIndex": 0
+    },
+    {
+      "id": "ll-tr-01",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I saw Carlos on the metro.",
+        "es": "Vi a Carlos en el metro."
+      },
+      "answer": "Lo vi en el metro.",
+      "accept": [
+        "Yo lo vi en el metro.",
+        "Le vi en el metro."
+      ],
+      "wordIds": [
+        "78"
+      ],
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: ver a Carlos → lo vi.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: ver a Carlos → lo vi."
+      }
+    },
+    {
+      "id": "ll-tr-02",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I called my grandmother yesterday.",
+        "es": "Llamé a mi abuela ayer."
+      },
+      "answer": "La llamé ayer.",
+      "accept": [
+        "Yo la llamé ayer.",
+        "Ayer la llamé."
+      ],
+      "wordIds": [
+        "89",
+        "2533",
+        "172"
+      ],
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: llamar a mi abuela → la llamé.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: llamar a mi abuela → la llamé."
+      }
+    },
+    {
+      "id": "ll-tr-03",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I bought flowers for Marta.",
+        "es": "Compré flores para Marta."
+      },
+      "answer": "Le compré flores.",
+      "accept": [
+        "Yo le compré flores.",
+        "Le compré flores a ella."
+      ],
+      "wordIds": [
+        "144",
+        "608"
+      ],
+      "why": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: comprar algo a Marta → le compré.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: comprar algo a Marta → le compré."
+      }
+    },
+    {
+      "id": "ll-tr-04",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "We write to our grandparents.",
+        "es": "Escribimos a los abuelos."
+      },
+      "answer": "Les escribimos.",
+      "accept": [
+        "Nosotros les escribimos.",
+        "Les escribimos a ellos."
+      ],
+      "wordIds": [
+        "146",
+        "619"
+      ],
+      "why": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: escribir a los abuelos → les escribimos.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: escribir a los abuelos → les escribimos."
+      }
+    },
+    {
+      "id": "ll-tr-05",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I am looking for my sisters.",
+        "es": "Busco a mis hermanas."
+      },
+      "answer": "Las busco.",
+      "accept": [
+        "Yo las busco."
+      ],
+      "wordIds": [
+        "206",
+        "4368"
+      ],
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: buscar a mis hermanas → las busco.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: buscar a mis hermanas → las busco."
+      }
+    },
+    {
+      "id": "ll-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I gave the book to Ana.",
+        "es": "Le di el libro a Ana."
+      },
+      "answer": "Se lo di.",
+      "accept": [
+        "Yo se lo di.",
+        "Se lo di a ella.",
+        "Se lo di a Ana."
+      ],
+      "wordIds": [
+        "81"
+      ],
+      "why": {
+        "en": "Before lo, la, los, las, le and les become se: le + lo → se lo.",
+        "es": "Delante de lo, la, los, las, le y les pasan a se: le + lo → se lo."
+      }
+    },
+    {
+      "id": "ll-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I told the story to the children.",
+        "es": "Les conté la historia a los niños."
+      },
+      "answer": "Se la conté.",
+      "accept": [
+        "Yo se la conté.",
+        "Se la conté a ellos.",
+        "Se la conté a los niños."
+      ],
+      "wordIds": [
+        "730",
+        "45"
+      ],
+      "why": {
+        "en": "Before lo, la, los, las, le and les become se: les + la → se la.",
+        "es": "Delante de lo, la, los, las, le y les pasan a se: les + la → se la."
+      }
+    },
+    {
+      "id": "ll-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I help the neighbours.",
+        "es": "Ayudo a los vecinos."
+      },
+      "answer": "Los ayudo.",
+      "accept": [
+        "Yo los ayudo."
+      ],
+      "wordIds": [
+        "148",
+        "385"
+      ],
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: ayudar a los vecinos → los ayudo.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: ayudar a los vecinos → los ayudo."
+      }
+    },
+    {
+      "id": "ll-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "I asked a lady the time.",
+        "es": "Pregunté la hora a una señora."
+      },
+      "answer": "Le pregunté la hora.",
+      "accept": [
+        "Yo le pregunté la hora.",
+        "Le pregunté la hora a ella."
+      ],
+      "wordIds": [
+        "224"
+      ],
+      "why": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: preguntar algo a una señora → le pregunté.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: preguntar algo a una señora → le pregunté."
+      }
+    },
+    {
+      "id": "ll-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "sustantivo",
+        "to": "pronombre"
+      },
+      "prompt": {
+        "en": "We invited your cousins to the wedding.",
+        "es": "Invitamos a tus primas a la boda."
+      },
+      "answer": "Las invitamos a la boda.",
+      "accept": [
+        "Nosotros las invitamos a la boda."
+      ],
+      "wordIds": [
+        "337",
+        "4373"
+      ],
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: invitar a tus primas → las invitamos.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: invitar a tus primas → las invitamos."
+      }
+    },
+    {
+      "id": "ll-cloze-01",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A Luis ___ vi ayer y ___ di tu carta.",
+      "answers": [
+        "lo",
+        "le"
+      ],
+      "accept": [
+        [
+          "le"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "I saw Luis yesterday and gave him your letter.",
+        "es": "A Luis lo vi ayer y le di tu carta."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: lo vi, le di.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: lo vi, le di."
+      }
+    },
+    {
+      "id": "ll-cloze-02",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mi madre ___ quiero mucho y ___ cuento todo.",
+      "answers": [
+        "la",
+        "le"
+      ],
+      "tr": {
+        "en": "I love my mother very much and tell her everything.",
+        "es": "A mi madre la quiero mucho y le cuento todo."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: la quiero, le cuento.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: la quiero, le cuento."
+      }
+    },
+    {
+      "id": "ll-cloze-03",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A tus padres ___ conozco, pero nunca ___ he hablado de ti.",
+      "answers": [
+        "los",
+        "les"
+      ],
+      "tr": {
+        "en": "I know your parents, but I have never talked to them about you.",
+        "es": "A tus padres los conozco, pero nunca les he hablado de ti."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: los conozco, les he hablado.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: los conozco, les he hablado."
+      }
+    },
+    {
+      "id": "ll-cloze-04",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A Ana ___ duele la cabeza; ___ llevo al médico.",
+      "answers": [
+        "le",
+        "la"
+      ],
+      "tr": {
+        "en": "Ana has a headache; I'm taking her to the doctor.",
+        "es": "A Ana le duele la cabeza; la llevo al médico."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: le duele, la llevo.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: le duele, la llevo."
+      }
+    },
+    {
+      "id": "ll-cloze-05",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿El informe? ___ ___ mandé a la jefa esta mañana.",
+      "answers": [
+        "Se",
+        "lo"
+      ],
+      "tr": {
+        "en": "The report? I sent it to the boss this morning.",
+        "es": "¿El informe? Se lo mandé a la jefa esta mañana."
+      },
+      "why": {
+        "en": "Before lo, la, los, las, le and les become se: le + lo → se lo.",
+        "es": "Delante de lo, la, los, las, le y les pasan a se: le + lo → se lo."
+      }
+    },
+    {
+      "id": "ll-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A mis hermanas ___ gusta bailar y siempre ___ invitan a las fiestas.",
+      "answers": [
+        "les",
+        "las"
+      ],
+      "tr": {
+        "en": "My sisters like dancing and they are always invited to parties.",
+        "es": "A mis hermanas les gusta bailar y siempre las invitan a las fiestas."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: les gusta, las invitan.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: les gusta, las invitan."
+      }
+    },
+    {
+      "id": "ll-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Al niño ___ peinó su tía y ___ puso una camisa blanca.",
+      "answers": [
+        "lo",
+        "le"
+      ],
+      "accept": [
+        [
+          "le"
+        ],
+        []
+      ],
+      "tr": {
+        "en": "His aunt combed the boy's hair and put a white shirt on him.",
+        "es": "Al niño lo peinó su tía y le puso una camisa blanca."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: lo peinó, le puso una camisa.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: lo peinó, le puso una camisa."
+      }
+    },
+    {
+      "id": "ll-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A la profesora ___ pedimos ayuda y ella nos escuchó; todos ___ respetan.",
+      "answers": [
+        "le",
+        "la"
+      ],
+      "tr": {
+        "en": "We asked the teacher for help and she listened to us; everyone respects her.",
+        "es": "A la profesora le pedimos ayuda y ella nos escuchó; todos la respetan."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: le pedimos ayuda, la respetan.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: le pedimos ayuda, la respetan."
+      }
+    },
+    {
+      "id": "ll-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Las llaves ___ tiene Carlos; ___ las di anoche.",
+      "answers": [
+        "las",
+        "se"
+      ],
+      "tr": {
+        "en": "Carlos has the keys; I gave them to him last night.",
+        "es": "Las llaves las tiene Carlos; se las di anoche."
+      },
+      "why": {
+        "en": "Before lo, la, los, las, le and les become se: le + las → se las.",
+        "es": "Delante de lo, la, los, las, le y les pasan a se: le + las → se las."
+      }
+    },
+    {
+      "id": "ll-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "A los clientes ___ mandamos un correo y después ___ llamamos.",
+      "answers": [
+        "les",
+        "los"
+      ],
+      "tr": {
+        "en": "We sent the customers an email and then called them.",
+        "es": "A los clientes les mandamos un correo y después los llamamos."
+      },
+      "why": {
+        "en": "Who undergoes the action: lo, la; who receives something: le: les mandamos un correo, los llamamos.",
+        "es": "Quién recibe la acción: lo, la; a quién le llega algo: le: les mandamos un correo, los llamamos."
+      }
+    },
+    {
+      "id": "ll-fix-01",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mi hermana la regalé un reloj.",
+      "wrongIndex": 3,
+      "answer": "le",
+      "explain": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: regalar algo a mi hermana → le.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: regalar algo a mi hermana → le."
+      },
+      "tr": {
+        "en": "I gave my sister a watch.",
+        "es": "A mi hermana le regalé un reloj."
+      }
+    },
+    {
+      "id": "ll-fix-02",
+      "kind": "fix",
+      "trial": true,
+      "es": "A tu madre le vi en el banco.",
+      "wrongIndex": 3,
+      "answer": "la",
+      "explain": {
+        "en": "It is a direct object, so it takes lo, la, los or las: ver a tu madre → la.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: ver a tu madre → la."
+      },
+      "tr": {
+        "en": "I saw your mother at the bank.",
+        "es": "A tu madre la vi en el banco."
+      }
+    },
+    {
+      "id": "ll-fix-03",
+      "kind": "fix",
+      "trial": true,
+      "es": "A Marta la dije que no.",
+      "wrongIndex": 2,
+      "answer": "le",
+      "explain": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: decir algo a Marta → le.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: decir algo a Marta → le."
+      },
+      "tr": {
+        "en": "I said no to Marta.",
+        "es": "A Marta le dije que no."
+      }
+    },
+    {
+      "id": "ll-fix-04",
+      "kind": "fix",
+      "trial": true,
+      "es": "Este libro le leí en una noche.",
+      "wrongIndex": 2,
+      "answer": "lo",
+      "explain": {
+        "en": "It is a direct object, so it takes lo, la, los or las: leer este libro → lo.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: leer este libro → lo."
+      },
+      "tr": {
+        "en": "I read this book in one night.",
+        "es": "Este libro lo leí en una noche."
+      }
+    },
+    {
+      "id": "ll-fix-05",
+      "kind": "fix",
+      "trial": true,
+      "es": "A las niñas las encanta el chocolate.",
+      "wrongIndex": 3,
+      "answer": "les",
+      "explain": {
+        "en": "Verbs like gustar, doler and parecer always take le or les: les encanta.",
+        "es": "Verbos como gustar, doler y parecer llevan siempre le o les: les encanta."
+      },
+      "tr": {
+        "en": "The girls love chocolate.",
+        "es": "A las niñas les encanta el chocolate."
+      }
+    },
+    {
+      "id": "ll-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mis tíos les visito en Navidad.",
+      "wrongIndex": 3,
+      "answer": "los",
+      "explain": {
+        "en": "It is a direct object, so it takes lo, la, los or las: visitar a mis tíos → los.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: visitar a mis tíos → los."
+      },
+      "tr": {
+        "en": "I visit my aunt and uncle at Christmas.",
+        "es": "A mis tíos los visito en Navidad."
+      }
+    },
+    {
+      "id": "ll-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ya le lo expliqué a tu jefe.",
+      "wrongIndex": 1,
+      "answer": "se",
+      "explain": {
+        "en": "Before lo, la, los, las, le and les become se: le + lo → se lo.",
+        "es": "Delante de lo, la, los, las, le y les pasan a se: le + lo → se lo."
+      },
+      "tr": {
+        "en": "I have already explained it to your boss.",
+        "es": "Ya se lo expliqué a tu jefe."
+      }
+    },
+    {
+      "id": "ll-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "A Laura la parece bien el plan.",
+      "wrongIndex": 2,
+      "answer": "le",
+      "explain": {
+        "en": "Verbs like gustar, doler and parecer always take le or les: le parece bien.",
+        "es": "Verbos como gustar, doler y parecer llevan siempre le o les: le parece bien."
+      },
+      "tr": {
+        "en": "The plan seems good to Laura.",
+        "es": "A Laura le parece bien el plan."
+      }
+    },
+    {
+      "id": "ll-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "A esos ladrones les detuvieron en la frontera.",
+      "wrongIndex": 3,
+      "answer": "los",
+      "explain": {
+        "en": "It is a direct object, so it takes lo, la, los or las: detener a esos ladrones → los.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: detener a esos ladrones → los."
+      },
+      "tr": {
+        "en": "They arrested those thieves at the border.",
+        "es": "A esos ladrones los detuvieron en la frontera."
+      }
+    },
+    {
+      "id": "ll-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "A mis alumnas las enseño español.",
+      "wrongIndex": 3,
+      "answer": "les",
+      "explain": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: enseñar algo a mis alumnas → les.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: enseñar algo a mis alumnas → les."
+      },
+      "tr": {
+        "en": "I teach my students Spanish.",
+        "es": "A mis alumnas les enseño español."
+      }
+    },
+    {
+      "id": "ll-bank-01",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "le"
+      ],
+      "es": "A mi vecina ___ robaron el coche.",
+      "word": "le",
+      "answer": "le",
+      "tr": {
+        "en": "They stole my neighbour's car.",
+        "es": "A mi vecina le robaron el coche."
+      },
+      "why": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: robar algo a mi vecina → le.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: robar algo a mi vecina → le."
+      }
+    },
+    {
+      "id": "ll-bank-02",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "le"
+      ],
+      "es": "A mi abuelo ___ operaron del corazón.",
+      "word": "lo",
+      "answer": "lo",
+      "accept": [
+        "le"
+      ],
+      "tr": {
+        "en": "My grandfather had a heart operation.",
+        "es": "A mi abuelo lo operaron del corazón."
+      },
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: operar a mi abuelo → lo.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: operar a mi abuelo → lo."
+      }
+    },
+    {
+      "id": "ll-bank-03",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "lo",
+        "la",
+        "le"
+      ],
+      "es": "A la actriz ___ conoce todo el mundo.",
+      "word": "la",
+      "answer": "la",
+      "tr": {
+        "en": "Everybody knows the actress.",
+        "es": "A la actriz la conoce todo el mundo."
+      },
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: conocer a la actriz → la.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: conocer a la actriz → la."
+      }
+    },
+    {
+      "id": "ll-bank-04",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "los",
+        "las",
+        "les"
+      ],
+      "es": "A mis amigas ___ presté dinero.",
+      "word": "les",
+      "answer": "les",
+      "tr": {
+        "en": "I lent my friends money.",
+        "es": "A mis amigas les presté dinero."
+      },
+      "why": {
+        "en": "It is an indirect object (to whom?), so it takes le or les, for women too: prestar algo a mis amigas → les.",
+        "es": "Es objeto indirecto (¿a quién le das o dices algo?), así que lleva le o les, también con mujeres: prestar algo a mis amigas → les."
+      }
+    },
+    {
+      "id": "ll-bank-05",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "los",
+        "las",
+        "les"
+      ],
+      "es": "A los heridos ___ llevaron al hospital.",
+      "word": "los",
+      "answer": "los",
+      "tr": {
+        "en": "They took the injured to hospital.",
+        "es": "A los heridos los llevaron al hospital."
+      },
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: llevar a los heridos → los.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: llevar a los heridos → los."
+      }
+    },
+    {
+      "id": "ll-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "los",
+        "las",
+        "les"
+      ],
+      "es": "A mis sobrinas ___ cuido los lunes.",
+      "word": "las",
+      "answer": "las",
+      "tr": {
+        "en": "I look after my nieces on Mondays.",
+        "es": "A mis sobrinas las cuido los lunes."
+      },
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: cuidar a mis sobrinas → las.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: cuidar a mis sobrinas → las."
+      }
+    },
+    {
+      "id": "ll-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "le",
+        "la",
+        "se"
+      ],
+      "es": "La receta ___ la pedí a mi suegra.",
+      "word": "se",
+      "answer": "se",
+      "tr": {
+        "en": "I asked my mother-in-law for the recipe.",
+        "es": "La receta se la pedí a mi suegra."
+      },
+      "why": {
+        "en": "Before lo, la, los, las, le and les become se: le + la → se la.",
+        "es": "Delante de lo, la, los, las, le y les pasan a se: le + la → se la."
+      }
+    },
+    {
+      "id": "ll-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "le",
+        "la",
+        "se"
+      ],
+      "es": "A tu hija ___ queda muy bien el rojo.",
+      "word": "le",
+      "answer": "le",
+      "tr": {
+        "en": "Red suits your daughter very well.",
+        "es": "A tu hija le queda muy bien el rojo."
+      },
+      "why": {
+        "en": "Verbs like gustar, doler and parecer always take le or les: le queda bien.",
+        "es": "Verbos como gustar, doler y parecer llevan siempre le o les: le queda bien."
+      }
+    },
+    {
+      "id": "ll-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "le",
+        "la",
+        "se"
+      ],
+      "es": "A Ana ___ echaron del trabajo.",
+      "word": "la",
+      "answer": "la",
+      "tr": {
+        "en": "They fired Ana.",
+        "es": "A Ana la echaron del trabajo."
+      },
+      "why": {
+        "en": "It is a direct object, so it takes lo, la, los or las: echar a Ana → la.",
+        "es": "Es objeto directo (¿a quién ves, esperas, conoces?), así que lleva lo, la, los o las: echar a Ana → la."
+      }
+    },
+    {
+      "id": "ll-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "los",
+        "las",
+        "les"
+      ],
+      "es": "A los gatos no ___ interesa la música.",
+      "word": "les",
+      "answer": "les",
+      "tr": {
+        "en": "Cats aren't interested in music.",
+        "es": "A los gatos no les interesa la música."
+      },
+      "why": {
+        "en": "Verbs like gustar, doler and parecer always take le or les: les interesa.",
+        "es": "Verbos como gustar, doler y parecer llevan siempre le o les: les interesa."
+      }
+    },
+    {
+      "id": "ll-order-01",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Marta doesn't like wine.",
+        "es": "A Marta no le gusta el vino."
+      },
+      "es": "A Marta no le gusta el vino.",
+      "accept": [
+        "No le gusta el vino a Marta",
+        "El vino no le gusta a Marta",
+        "A Marta el vino no le gusta",
+        "No le gusta a Marta el vino"
+      ]
+    },
+    {
+      "id": "ll-order-02",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I see my grandparents every Sunday.",
+        "es": "A mis abuelos los veo cada domingo."
+      },
+      "es": "A mis abuelos los veo cada domingo.",
+      "accept": [
+        "Cada domingo los veo a mis abuelos",
+        "A mis abuelos cada domingo los veo",
+        "Cada domingo a mis abuelos los veo"
+      ]
+    },
+    {
+      "id": "ll-order-03",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Have you told your girlfriend the truth?",
+        "es": "¿Le has dicho la verdad a tu novia?"
+      },
+      "es": "¿Le has dicho la verdad a tu novia?",
+      "accept": [
+        "¿Le has dicho a tu novia la verdad?",
+        "¿A tu novia le has dicho la verdad?"
+      ]
+    },
+    {
+      "id": "ll-order-04",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I'm going to tell my brother.",
+        "es": "Se lo voy a contar a mi hermano."
+      },
+      "es": "Se lo voy a contar a mi hermano.",
+      "accept": [
+        "A mi hermano se lo voy a contar"
+      ]
+    },
+    {
+      "id": "ll-order-05",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The noise woke the girl up.",
+        "es": "A la niña la despertó el ruido."
+      },
+      "es": "A la niña la despertó el ruido.",
+      "accept": [
+        "A la niña el ruido la despertó"
+      ]
+    },
+    {
+      "id": "ll-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Don't open the door to anyone.",
+        "es": "No le abras la puerta a nadie."
+      },
+      "es": "No le abras la puerta a nadie.",
+      "accept": [
+        "No le abras a nadie la puerta"
+      ]
+    },
+    {
+      "id": "ll-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "The dog took the shoes.",
+        "es": "Los zapatos se los llevó el perro."
+      },
+      "es": "Los zapatos se los llevó el perro.",
+      "accept": [
+        "Los zapatos el perro se los llevó"
+      ]
+    },
+    {
+      "id": "ll-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Laura had her hair cut.",
+        "es": "A Laura le cortaron el pelo."
+      },
+      "es": "A Laura le cortaron el pelo.",
+      "accept": [
+        "Le cortaron el pelo a Laura"
+      ]
+    },
+    {
+      "id": "ll-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "I have seen that film three times.",
+        "es": "Esa película la he visto tres veces."
+      },
+      "es": "Esa película la he visto tres veces.",
+      "accept": [
+        "Esa película tres veces la he visto",
+        "La he visto tres veces esa película"
+      ]
+    },
+    {
+      "id": "ll-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "They pay you very well.",
+        "es": "A ustedes les pagan muy bien."
+      },
+      "es": "A ustedes les pagan muy bien.",
+      "accept": [
+        "Les pagan muy bien a ustedes"
+      ]
     }
   ]
 }

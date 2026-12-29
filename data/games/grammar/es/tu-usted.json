@@ -634,6 +634,13 @@
         "en": "madam, Mrs.",
         "es": "la señora"
       }
+    },
+    {
+      "word": "inglés",
+      "gloss": {
+        "en": "English",
+        "es": "la lengua de Inglaterra"
+      }
     }
   ],
   "items": [
@@ -1786,6 +1793,479 @@
       "trial": true,
       "prompt": { "en": "Where are you all from?", "es": "¿De dónde son ustedes?" },
       "es": "¿De dónde son ustedes?"
+    },
+    {
+      "id": "tu-tr-06",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "Do you live here? (now: several people)",
+        "es": "¿Usted vive aquí?"
+      },
+      "answer": "¿Ustedes viven aquí?",
+      "accept": [
+        "¿Viven ustedes aquí?",
+        "¿Viven aquí ustedes?"
+      ],
+      "wordIds": [
+        "37",
+        "48",
+        "9"
+      ],
+      "why": {
+        "en": "Ustedes takes the verb of they: ustedes viven.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes viven."
+      }
+    },
+    {
+      "id": "tu-tr-07",
+      "kind": "transform",
+      "tense": {
+        "from": "singular",
+        "to": "plural"
+      },
+      "prompt": {
+        "en": "You sing very well. (now: several people)",
+        "es": "Tú cantas muy bien."
+      },
+      "answer": "Ustedes cantan muy bien.",
+      "wordIds": [
+        "4",
+        "228",
+        "3"
+      ],
+      "why": {
+        "en": "Ustedes takes the verb of they: ustedes cantan.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes cantan."
+      }
+    },
+    {
+      "id": "tu-tr-08",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Are you doctors? (now: one person)",
+        "es": "¿Ustedes son médicos?"
+      },
+      "answer": "¿Usted es médico?",
+      "accept": [
+        "¿Es usted médico?",
+        "¿Usted es médica?",
+        "¿Es usted médica?",
+        "¿Tú eres médico?",
+        "¿Eres médico?",
+        "¿Tú eres médica?",
+        "¿Eres médica?"
+      ],
+      "wordIds": [
+        "11",
+        "244",
+        "37"
+      ],
+      "why": {
+        "en": "Usted takes the verb of he or she: usted es médico.",
+        "es": "Usted lleva el verbo de él o ella: usted es médico."
+      }
+    },
+    {
+      "id": "tu-tr-09",
+      "kind": "transform",
+      "tense": {
+        "from": "afirmativa",
+        "to": "negativa"
+      },
+      "prompt": {
+        "en": "You eat meat. (formal)",
+        "es": "Usted come carne."
+      },
+      "answer": "Usted no come carne.",
+      "wordIds": [
+        "37",
+        "25"
+      ],
+      "why": {
+        "en": "Usted takes the verb of he or she: usted no come.",
+        "es": "Usted lleva el verbo de él o ella: usted no come."
+      }
+    },
+    {
+      "id": "tu-tr-10",
+      "kind": "transform",
+      "tense": {
+        "from": "plural",
+        "to": "singular"
+      },
+      "prompt": {
+        "en": "Do you write letters? (now: one person)",
+        "es": "¿Ustedes escriben cartas?"
+      },
+      "answer": "¿Usted escribe cartas?",
+      "accept": [
+        "¿Escribe usted cartas?",
+        "¿Tú escribes cartas?",
+        "¿Usted escribe una carta?"
+      ],
+      "wordIds": [
+        "146",
+        "274",
+        "37"
+      ],
+      "why": {
+        "en": "Usted takes the verb of he or she: usted escribe.",
+        "es": "Usted lleva el verbo de él o ella: usted escribe."
+      }
+    },
+    {
+      "id": "tu-cloze-06",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Señor, ¿___ (tener) usted hijos? Y tú, Ana, ¿___ (tener) hermanos?",
+      "answers": [
+        "tiene",
+        "tienes"
+      ],
+      "tr": {
+        "en": "Sir, do you have children? And you, Ana, do you have siblings?",
+        "es": "Señor, ¿tiene (tener) usted hijos? Y tú, Ana, ¿tienes (tener) hermanos?"
+      },
+      "why": {
+        "en": "Usted takes the verb of he or she: usted tiene, tú tienes.",
+        "es": "Usted lleva el verbo de él o ella: usted tiene, tú tienes."
+      }
+    },
+    {
+      "id": "tu-cloze-07",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Hola, Luis, ¿cómo ___ (estar)? Buenos días, señora, ¿cómo ___ (estar) usted?",
+      "answers": [
+        "estás",
+        "está"
+      ],
+      "tr": {
+        "en": "Hi Luis, how are you? Good morning, madam, how are you?",
+        "es": "Hola, Luis, ¿cómo estás (estar)? Buenos días, señora, ¿cómo está (estar) usted?"
+      },
+      "why": {
+        "en": "You say usted to an older person or a stranger: tú estás, usted está.",
+        "es": "A una persona mayor o desconocida se le dice usted: tú estás, usted está."
+      }
+    },
+    {
+      "id": "tu-cloze-08",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Niños, ¿___ (querer) agua? Abuela, ¿usted también ___ (querer) agua?",
+      "answers": [
+        "quieren",
+        "quiere"
+      ],
+      "tr": {
+        "en": "Children, do you want water? Grandma, do you want water too?",
+        "es": "Niños, ¿quieren (querer) agua? Abuela, ¿usted también quiere (querer) agua?"
+      },
+      "why": {
+        "en": "Ustedes takes the verb of they: ustedes quieren, usted quiere.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes quieren, usted quiere."
+      }
+    },
+    {
+      "id": "tu-cloze-09",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "¿Ustedes ___ (ir) a la playa hoy? ¿Y tú también ___ (ir)?",
+      "answers": [
+        "van",
+        "vas"
+      ],
+      "tr": {
+        "en": "Are you going to the beach today? And are you going too?",
+        "es": "¿Ustedes van (ir) a la playa hoy? ¿Y tú también vas (ir)?"
+      },
+      "why": {
+        "en": "Ustedes takes the verb of they: ustedes van, tú vas.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes van, tú vas."
+      }
+    },
+    {
+      "id": "tu-cloze-10",
+      "kind": "opencloze",
+      "trial": true,
+      "text": "Señora, ¿es este ___ libro? Luis, ¿es este ___ teléfono?",
+      "answers": [
+        "su",
+        "tu"
+      ],
+      "tr": {
+        "en": "Madam, is this your book? Luis, is this your phone?",
+        "es": "Señora, ¿es este su libro? Luis, ¿es este tu teléfono?"
+      },
+      "why": {
+        "en": "Su goes with usted, tu goes with tú: su libro, tu teléfono.",
+        "es": "Su es el posesivo de usted, tu es el de tú: su libro, tu teléfono."
+      }
+    },
+    {
+      "id": "tu-fix-06",
+      "kind": "fix",
+      "trial": true,
+      "es": "Señora, ¿usted quieres un té?",
+      "wrongIndex": 2,
+      "answer": "quiere",
+      "explain": {
+        "en": "Usted takes the verb of he or she: usted quiere.",
+        "es": "Usted lleva el verbo de él o ella: usted quiere."
+      },
+      "tr": {
+        "en": "Madam, would you like a tea?",
+        "es": "Señora, ¿usted quiere un té?"
+      }
+    },
+    {
+      "id": "tu-fix-07",
+      "kind": "fix",
+      "trial": true,
+      "es": "Tú tiene una casa bonita.",
+      "wrongIndex": 1,
+      "answer": "tienes",
+      "explain": {
+        "en": "You say tú to a friend or a child: tú tienes.",
+        "es": "A un amigo o a un niño se le dice tú: tú tienes."
+      },
+      "tr": {
+        "en": "You have a pretty house.",
+        "es": "Tú tienes una casa bonita."
+      }
+    },
+    {
+      "id": "tu-fix-08",
+      "kind": "fix",
+      "trial": true,
+      "es": "Ustedes trabajas aquí todos los días.",
+      "wrongIndex": 1,
+      "answer": "trabajan",
+      "explain": {
+        "en": "Ustedes takes the verb of they: ustedes trabajan.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes trabajan."
+      },
+      "tr": {
+        "en": "You work here every day.",
+        "es": "Ustedes trabajan aquí todos los días."
+      }
+    },
+    {
+      "id": "tu-fix-09",
+      "kind": "fix",
+      "trial": true,
+      "es": "¿De dónde eres usted?",
+      "wrongIndex": 2,
+      "answer": "es",
+      "explain": {
+        "en": "Usted takes the verb of he or she: usted es.",
+        "es": "Usted lleva el verbo de él o ella: usted es."
+      },
+      "tr": {
+        "en": "Where are you from?",
+        "es": "¿De dónde es usted?"
+      }
+    },
+    {
+      "id": "tu-fix-10",
+      "kind": "fix",
+      "trial": true,
+      "es": "Luis, ¿dónde está su mamá?",
+      "wrongIndex": 3,
+      "answer": "tu",
+      "explain": {
+        "en": "Su goes with usted, tu goes with tú: a Luis: tu mamá.",
+        "es": "Su es el posesivo de usted, tu es el de tú: a Luis: tu mamá."
+      },
+      "tr": {
+        "en": "Luis, where is your mom?",
+        "es": "Luis, ¿dónde está tu mamá?"
+      }
+    },
+    {
+      "id": "tu-bank-06",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tú",
+        "usted",
+        "ustedes"
+      ],
+      "es": "Ana y Luis, ¿___ van al cine?",
+      "word": "ustedes",
+      "answer": "ustedes",
+      "tr": {
+        "en": "Ana and Luis, are you going to the cinema?",
+        "es": "Ana y Luis, ¿ustedes van al cine?"
+      },
+      "why": {
+        "en": "Ustedes takes the verb of they: ustedes van.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes van."
+      }
+    },
+    {
+      "id": "tu-bank-07",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "tú",
+        "usted",
+        "ustedes"
+      ],
+      "es": "Señor, ¿habla ___ inglés?",
+      "word": "usted",
+      "answer": "usted",
+      "tr": {
+        "en": "Sir, do you speak English?",
+        "es": "Señor, ¿habla usted inglés?"
+      },
+      "why": {
+        "en": "You say usted to an older person or a stranger: habla usted.",
+        "es": "A una persona mayor o desconocida se le dice usted: habla usted."
+      }
+    },
+    {
+      "id": "tu-bank-08",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "leer",
+        "vivir",
+        "abrir"
+      ],
+      "es": "¿Qué ___ tú?",
+      "word": "leer",
+      "answer": "lees",
+      "tr": {
+        "en": "What are you reading?",
+        "es": "¿Qué lees tú?"
+      },
+      "why": {
+        "en": "You say tú to a friend or a child: tú lees.",
+        "es": "A un amigo o a un niño se le dice tú: tú lees."
+      }
+    },
+    {
+      "id": "tu-bank-09",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "ir",
+        "comer",
+        "vivir"
+      ],
+      "es": "Señores, ¿ustedes ___ al hotel?",
+      "word": "ir",
+      "answer": "van",
+      "tr": {
+        "en": "Gentlemen, are you going to the hotel?",
+        "es": "Señores, ¿ustedes van al hotel?"
+      },
+      "why": {
+        "en": "Ustedes takes the verb of they: ustedes van.",
+        "es": "Ustedes lleva el verbo de ellos: ustedes van."
+      }
+    },
+    {
+      "id": "tu-bank-10",
+      "kind": "bank",
+      "trial": true,
+      "bank": [
+        "poder",
+        "comer",
+        "leer"
+      ],
+      "es": "Señora, ¿usted ___ ayudar a mi hija?",
+      "word": "poder",
+      "answer": "puede",
+      "tr": {
+        "en": "Madam, can you help my daughter?",
+        "es": "Señora, ¿usted puede ayudar a mi hija?"
+      },
+      "why": {
+        "en": "Usted takes the verb of he or she: usted puede.",
+        "es": "Usted lleva el verbo de él o ella: usted puede."
+      }
+    },
+    {
+      "id": "tu-order-06",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you live with your parents?",
+        "es": "¿Tú vives con tus padres?"
+      },
+      "es": "¿Tú vives con tus padres?",
+      "accept": [
+        "¿Vives tú con tus padres?",
+        "¿Con tus padres vives tú?",
+        "¿Tú con tus padres vives?"
+      ]
+    },
+    {
+      "id": "tu-order-07",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "Do you have a table?",
+        "es": "¿Tienen ustedes una mesa?"
+      },
+      "es": "¿Tienen ustedes una mesa?",
+      "accept": [
+        "¿Ustedes tienen una mesa?",
+        "¿Tienen una mesa ustedes?"
+      ]
+    },
+    {
+      "id": "tu-order-08",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You speak Spanish very well.",
+        "es": "Usted habla muy bien español."
+      },
+      "es": "Usted habla muy bien español.",
+      "accept": [
+        "Usted habla español muy bien",
+        "Habla usted muy bien español",
+        "Habla usted español muy bien"
+      ]
+    },
+    {
+      "id": "tu-order-09",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "What is your name?",
+        "es": "¿Cómo se llama usted?"
+      },
+      "es": "¿Cómo se llama usted?",
+      "accept": [
+        "¿Usted cómo se llama?"
+      ]
+    },
+    {
+      "id": "tu-order-10",
+      "kind": "order",
+      "trial": true,
+      "prompt": {
+        "en": "You are my friends.",
+        "es": "Ustedes son mis amigos."
+      },
+      "es": "Ustedes son mis amigos.",
+      "accept": [
+        "Mis amigos son ustedes",
+        "Son ustedes mis amigos"
+      ]
     }
   ]
 }

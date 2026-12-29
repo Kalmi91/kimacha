@@ -64,7 +64,7 @@ describe('the thank-you popup and a new user', () => {
   it('the end of the onboarding (level chosen): not due afterwards', async () => {
     expect(thanksDue()).toBe(true);
     const view = render(<OnboardingScreen />);
-    for (const label of ['English', 'Magyar', 'Get started', "Let's start", 'Continue']) fireEvent.press(view.getByText(label));
+    for (const label of ['English', 'Magyar', 'I know my level', 'Continue']) fireEvent.press(view.getByText(label));
     await act(async () => { fireEvent.press(view.getByText('A1')); });
     await flush();
     expect(mockReplace).toHaveBeenCalledWith('/(tabs)');

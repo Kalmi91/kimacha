@@ -17,7 +17,7 @@ export default function NextLessonButton({ title, resume, onPress }: { title: st
   const label = resume ? s.resumeLesson(title) : s.nextLesson(title);
   if (g.brutal) {
     return (
-      <BrutalBox testID="grammar-next-lesson" fill="a" boxStyle={styles.box} accessibilityLabel={label} onPress={onPress}>
+      <BrutalBox testID="grammar-next-lesson" fill="a" slanted boxStyle={styles.box} accessibilityLabel={label} onPress={onPress}>
         <Text style={[styles.text, { color: g.onFill }, softTitleStyle(g)]}>{label}</Text>
       </BrutalBox>
     );

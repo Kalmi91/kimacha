@@ -8,7 +8,7 @@ import type { PcicGrade } from '@/lib/pcicMatch';
 import type { Lang } from '@/lib/languagePair';
 import { sm2PreviewDays, type Sm2Card, type Sm2Grade } from '@/lib/sm2';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
-import { useAnswerArt } from '@/components/learn/AnswerWordArt';
+import { useWrongAnswerPicture } from '@/components/learn/AnswerWordArt';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useSkin } from '@/lib/useSkin';
 import { BrutalBox, actionTextColor, useButtonVariant } from '@/components/grammar/Brutal';
@@ -40,6 +40,7 @@ export default function PcicRevealedAnswer({
   show,
   noArt,
   compact,
+  shrink = 0,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -57,8 +58,10 @@ export default function PcicRevealedAnswer({
   onGrade: (g: Sm2Grade) => void;
   /** Wide window: only the answer box, or only the grade buttons (they stand under the question there). */
   show?: 'answer' | 'grades';
-  /** The box has no room for the word's picture. */
+  /** The box has no room for the right answer's picture. */
   noArt?: boolean;
+  /** So many dp are missing: a wrong answer's picture gives them up. */
+  shrink?: number;
   /** Still no room without the picture: the lines of the box stand closer. */
   compact?: boolean;
 }) {
@@ -68,7 +71,7 @@ export default function PcicRevealedAnswer({
   const variant = useButtonVariant();
   const stacked = variant === 'stacked';
   const { look } = useSkin().skin;
-  const art = useAnswerArt(currentItem);
+  const picture = useWrongAnswerPicture(currentItem, shrink);
   const previewDays = sm2PreviewDays(current, today);
   const previews = Object.fromEntries(
     GRADES.map((g) => [g, previewDays[g] === 0 ? s.pcic.intervalToday : s.pcic.intervalDays(previewDays[g])])
@@ -76,7 +79,7 @@ export default function PcicRevealedAnswer({
   return (
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
-      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame beside={art || compact} style={[styles.resultSection, show === 'answer' && styles.beside, compact && styles.compactBox]}>
+      {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame picture={compact ? null : picture} style={[styles.resultSection, show === 'answer' && styles.beside, compact && styles.compactBox]}>
         <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} noArt={noArt} compact={compact} />
       </AnswerFeedbackBox>}
 
@@ -91,8 +94,8 @@ export default function PcicRevealedAnswer({
             // identical (same shadow offset, the row spans the card's full width).
             // The theme's button variant: senior = stacked + icon, zen = text only,
             // the "Knew it" underlined.
-            // One line and Sweet: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
-            const filled = look === 'line' || look === 'sweet' || look === 'radio';
+            // Every look but Night: "Knew it" is the filled button, the other one white with a frame (red reads as wrong).
+            const filled = !!look && look !== 'night';
             const fill = !filled ? (gr === 'good' ? 'b' : 'a') : gr === 'good' ? 'a' : 'paper';
             const labelColor = actionTextColor(g, fill, variant);
             return (

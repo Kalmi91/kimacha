@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useId, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 
 import FeedbackButton from '@/components/FeedbackModal';
+import { useScreenFocused } from '@/lib/useScreenFocused';
 
 // The 💬 button is mounted once per screen frame, not by every screen. A screen only says which card it is on
 // (<ScreenFeedback level languagePair currentCard />, plus placement where it sits in the screen's own row); the frame
@@ -19,25 +20,6 @@ interface Registry {
 }
 
 const ScreenFeedbackContext = createContext<Registry | null>(null);
-
-// A screen under another one stays mounted in the stack (on web it stays visible too), so its frame must not draw its
-// corner button then. No navigation context (jest renders bare, or a mock without the hook): counts as focused.
-// expo-router is read lazily: jest cannot load the real package, so tests that do not mock it fall back to "focused".
-let useIsFocused: (() => boolean) | undefined;
-try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  useIsFocused = require('expo-router').useIsFocused;
-} catch {
-  useIsFocused = undefined;
-}
-function useScreenFocused(): boolean {
-  if (typeof useIsFocused !== 'function') return true;
-  try {
-    return useIsFocused();
-  } catch {
-    return true;
-  }
-}
 
 export function ScreenFeedbackFrame({ children }: { children: ReactNode }) {
   const focused = useScreenFocused();

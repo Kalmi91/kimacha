@@ -294,6 +294,12 @@ function lookup(lang: string, text: string, gender?: VoiceGender): ClipRef | nul
   };
 }
 
+/** Whether the site has a recording of the text; answers when the language's index is loaded, false when it cannot be. */
+export async function hasWebClip(lang: string, text: string): Promise<boolean> {
+  await voiceSettled(lang);
+  return lookup(lang, text) !== null;
+}
+
 export function webClipRef(lang: NeuralLang, text: string, gender?: VoiceGender): string | null {
   remember(lang);
   if (!langReady(lang)) startLang(lang);

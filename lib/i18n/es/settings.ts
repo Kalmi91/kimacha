@@ -145,6 +145,8 @@ const es: typeof en = {
       vonal: 'Una línea',
       edes: 'Dulce',
       radio: 'Radio de cocina',
+      verseny: 'Día de carreras',
+      nepi: 'Noche folclórica',
       botanikus: 'Botánico',
       zen: 'Zen',
       diszlexia: 'Fuente para dislexia',

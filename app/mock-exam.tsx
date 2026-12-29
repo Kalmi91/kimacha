@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, AppState, BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
@@ -121,10 +122,10 @@ export default function MockExamScreen() {
       await loadVoices();
       if (!alive) return;
       const items = pcicItemsForLevel(lvl);
-      const fresh = () => buildMockExam({ target: tgt, level: lvl, items, seed: Date.now() });
+      const fresh = () => buildMockExam({ target: tgt, source: src, level: lvl, items, seed: Date.now() });
       // A saved exam can only be resumed if the same task set can be rebuilt from its seed.
       const session = overview[lvl]?.session ?? null;
-      const rebuilt = session ? buildMockExam({ target: tgt, level: lvl, items, seed: session.seed }) : null;
+      const rebuilt = session ? buildMockExam({ target: tgt, source: src, level: lvl, items, seed: session.seed }) : null;
       const resumable = session && rebuilt && mockExamSignature(rebuilt) === session.sig ? session : null;
       const built = resumable ? rebuilt! : fresh();
       setTarget(tgt);
@@ -302,7 +303,7 @@ export default function MockExamScreen() {
     setOpenPaper(null);
   };
 
-  const rebuild = () => buildMockExam({ target, level, items: pcicItemsForLevel(level), seed: Date.now() });
+  const rebuild = () => buildMockExam({ target, source, level, items: pcicItemsForLevel(level), seed: Date.now() });
 
   const begin = () => {
     resetRun(exam!);
