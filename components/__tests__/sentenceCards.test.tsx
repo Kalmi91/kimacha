@@ -1,5 +1,6 @@
 // behaviour of the assemble and the type-in sentence cards.
 import { fireEvent, render, within } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import EasySentenceCard from '../EasySentenceCard';
 import TypedSentenceCard from '../TypedSentenceCard';
 
@@ -150,18 +151,18 @@ describe('TypedSentenceCard (type-it)', () => {
     expect(onResult).toHaveBeenCalledWith(true, 'el libro y la mesa');
   });
 
-  // FB540: a right sentence turns the field green; a wrong one does not.
-  it('a right sentence turns the field green, a wrong one leaves it as it was', () => {
-    const bg = (style: unknown) =>
-      (([] as unknown[]).concat(style).flat(Infinity) as ({ backgroundColor?: string } | false | undefined)[]).reduce<string | undefined>((b, s) => (s && s.backgroundColor ? s.backgroundColor : b), undefined);
-    const right = render(<TypedSentenceCard {...props} onResult={jest.fn()} />);
-    fireEvent.changeText(right.getByPlaceholderText('Type the sentence'), 'el libro y la mesa');
-    fireEvent.press(right.getByText('✓ Check'));
-    expect(bg(right.getByPlaceholderText('Type the sentence').props.style)).toBe('#22C55E');
-    const wrong = render(<TypedSentenceCard {...props} onResult={jest.fn()} />);
-    fireEvent.changeText(wrong.getByPlaceholderText('Type the sentence'), 'el gato');
-    fireEvent.press(wrong.getByText('✓ Check'));
-    expect(bg(wrong.getByPlaceholderText('Type the sentence').props.style)).not.toBe('#22C55E');
+  // Kálmán, 2026-12-29 (instead of FB540's green field): a right sentence gets a green frame only; a wrong one does not.
+  it('a right sentence gets a green frame with no fill, a wrong one no green', () => {
+    const typed = (text: string) => {
+      const r = render(<TypedSentenceCard {...props} onResult={jest.fn()} />);
+      fireEvent.changeText(r.getByPlaceholderText('Type the sentence'), text);
+      fireEvent.press(r.getByText('✓ Check'));
+      return StyleSheet.flatten(r.getByPlaceholderText('Type the sentence').props.style);
+    };
+    const right = typed('el libro y la mesa');
+    expect(right).toMatchObject({ borderColor: '#22C55E', borderWidth: 2 });
+    expect(right.backgroundColor).not.toBe('#22C55E');
+    expect(typed('el gato').borderColor).not.toBe('#22C55E');
   });
 
   it('a wrong answer shows the correct sentence and can be retried by editing', () => {

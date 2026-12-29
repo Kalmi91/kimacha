@@ -75,6 +75,12 @@ describe('the word', () => {
   it('English direction: the English word is typed, the Spanish is the meaning', () => {
     expect(dictationWord(item('la camisa', 'shirt'), 'en')).toEqual({ answer: 'shirt', say: 'shirt', meaning: 'la camisa' });
   });
+
+  it('has the example sentence of the word with its translation, shown after the answer', () => {
+    const shirt = { ...item('la camisa', 'shirt'), exampleEs: 'La camisa es azul.', exampleEn: 'The shirt is blue.' };
+    expect(dictationWord(shirt, 'es')).toMatchObject({ example: 'La camisa es azul.', exampleMeaning: 'The shirt is blue.' });
+    expect(dictationWord(item('la camisa', 'shirt'), 'es').example).toBeUndefined();
+  });
 });
 
 describe('grading (the Words tab typing)', () => {

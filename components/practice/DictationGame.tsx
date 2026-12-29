@@ -156,6 +156,12 @@ export default function DictationGame() {
             <AnswerFeedbackBox correct={checked.right} testID="dictation-feedback" badgeTestID="dictation-result" badgeLabel={checked.right ? s.card.correct : s.card.wrong} style={styles.feedback}>
               <Text testID="dictation-answer" style={[styles.answer, { color: colors.text }]}>{word.answer}</Text>
               <Text testID="dictation-meaning" style={[styles.meaning, { color: colors.textMuted }]}>{s.practiceTab.dictation.means(word.meaning)}</Text>
+              {word.example && (
+                <View testID="dictation-example" style={styles.example}>
+                  <Text style={[styles.sentence, { color: colors.text }]}>{word.example}</Text>
+                  {word.exampleMeaning && <Text style={[styles.meaning, { color: colors.textMuted }]}>{word.exampleMeaning}</Text>}
+                </View>
+              )}
             </AnswerFeedbackBox>
           )}
         </Card>
@@ -177,5 +183,7 @@ const styles = StyleSheet.create({
   linkText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   feedback: { alignSelf: 'stretch', alignItems: 'center' },
   answer: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, textAlign: 'center' },
+  example: { marginTop: spacing.md, gap: spacing.xs },
+  sentence: { fontSize: fontSize.lg, textAlign: 'center' },
   meaning: { fontSize: fontSize.md, textAlign: 'center' },
 });

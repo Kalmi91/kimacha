@@ -8,7 +8,7 @@
 
 import type { PcicItem, PcicTarget } from '@/data/pcic';
 import { activeSourceFor } from '@/lib/languagePair';
-import { firstForm, wordIn } from '@/lib/pcicItemText';
+import { exampleIn, firstForm, wordIn } from '@/lib/pcicItemText';
 import { gradePcicAnswer, suggestedGrade } from '@/lib/pcicMatch';
 import type { GameLogic } from '@/lib/practice/gameRound';
 
@@ -75,10 +75,11 @@ export function nextDictation(state: DictationState): DictationState {
   };
 }
 
-/** The word in the learned language (with its article), what is read aloud, and what it means. */
-export function dictationWord(item: PcicItem, target: PcicTarget): { answer: string; say: string; meaning: string } {
+/** The word in the learned language (with its article), what is read aloud, what it means, and its example sentence with the translation. */
+export function dictationWord(item: PcicItem, target: PcicTarget): { answer: string; say: string; meaning: string; example?: string; exampleMeaning?: string } {
+  const source = activeSourceFor(target);
   const answer = wordIn(item, target) ?? '';
-  return { answer, say: firstForm(answer, target), meaning: wordIn(item, activeSourceFor(target)) ?? '' };
+  return { answer, say: firstForm(answer, target), meaning: wordIn(item, source) ?? '', example: exampleIn(item, target)?.trim() || undefined, exampleMeaning: exampleIn(item, source)?.trim() || undefined };
 }
 
 /**

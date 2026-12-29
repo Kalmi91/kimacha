@@ -467,6 +467,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "___, ¿me pasas la sal?",
+      "q": { "en": "Which expression with por or para means \"please\"?\n___, ¿me pasas la sal?", "es": "¿Qué expresión con por o para hace más amable un pedido?\n___, ¿me pasas la sal?" },
       "answer": "Por favor",
       "table": "por-para",
       "wrong": {
@@ -481,6 +482,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "¿Vienes a la fiesta? ¡___!",
+      "q": { "en": "Which expression with por or para means \"of course\"?\n¿Vienes a la fiesta? ¡___!", "es": "¿Qué expresión con por o para significa «claro que sí»?\n¿Vienes a la fiesta? ¡___!" },
       "answer": "Por supuesto",
       "table": "por-para",
       "wrong": {
@@ -495,6 +497,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "___ llegó el camión.",
+      "q": { "en": "Which expression with por or para means \"at last\"?\n___ llegó el camión.", "es": "¿Qué expresión con por o para significa «después de mucho esperar»?\n___ llegó el camión." },
       "answer": "Por fin",
       "table": "por-para",
       "wrong": {
@@ -504,12 +507,13 @@
         }
       }
     },
-    { "id": "pp-form-04", "kind": "form", "verb": "expresión", "person": "Te quiero ___.", "answer": "para siempre", "table": "por-para" },
+    { "id": "pp-form-04", "kind": "form", "verb": "expresión", "person": "Te quiero ___.", "q": { "en": "Which expression with por or para means \"forever\"?\nTe quiero ___.", "es": "¿Qué expresión con por o para significa «toda la vida»?\nTe quiero ___." }, "answer": "para siempre", "table": "por-para" },
     {
       "id": "pp-form-05",
       "kind": "form",
       "verb": "expresión",
       "person": "Tengo sueño, ___ me voy a dormir.",
+      "q": { "en": "Which expression with por or para means \"that's why\"?\nTengo sueño, ___ me voy a dormir.", "es": "¿Qué expresión con por o para significa «como consecuencia»?\nTengo sueño, ___ me voy a dormir." },
       "answer": "por eso",
       "table": "por-para",
       "wrong": {
@@ -524,6 +528,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "¿___ sirve esto?",
+      "q": { "en": "Which expression with por or para asks \"what for\"?\n¿___ sirve esto?", "es": "¿Cómo se pregunta la finalidad de una cosa?\n¿___ sirve esto?" },
       "answer": "Para qué",
       "table": "por-para",
       "wrong": {
@@ -538,6 +543,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "Te llamo ___, no te escribo.",
+      "q": { "en": "Which expression with por or para means \"by phone\"?\nTe llamo ___, no te escribo.", "es": "¿Qué expresión con por o para significa «con una llamada»?\nTe llamo ___, no te escribo." },
       "answer": "por teléfono",
       "table": "por-para",
       "wrong": {
@@ -552,6 +558,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "Trabajo ___; por la tarde estudio.",
+      "q": { "en": "Which expression with por or para means \"in the morning\"?\nTrabajo ___; por la tarde estudio.", "es": "¿Qué expresión con por o para significa «antes del mediodía»?\nTrabajo ___; por la tarde estudio." },
       "answer": "por la mañana",
       "table": "por-para",
       "wrong": {
@@ -561,7 +568,7 @@
         }
       }
     },
-    { "id": "pp-form-09", "kind": "form", "verb": "expresión", "person": "___, está bien, pero otros dicen que no.", "answer": "Para mí", "table": "por-para" },
+    { "id": "pp-form-09", "kind": "form", "verb": "expresión", "person": "___, está bien, pero otros dicen que no.", "q": { "en": "Which expression with por or para means \"in my opinion\"?\n___, está bien, pero otros dicen que no.", "es": "¿Qué expresión con por o para significa «en mi opinión»?\n___, está bien, pero otros dicen que no." }, "answer": "Para mí", "table": "por-para" },
     {
       "id": "pp-form-10",
       "kind": "form",
@@ -582,6 +589,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "___, ¿sabes que llueve mucho hoy?",
+      "q": { "en": "Which expression with por or para means \"by the way\"?\n___, ¿sabes que llueve mucho hoy?", "es": "¿Qué expresión con por o para significa «ahora que me acuerdo»?\n___, ¿sabes que llueve mucho hoy?" },
       "answer": "Por cierto",
       "table": "por-para",
       "wrong": {
@@ -596,6 +604,7 @@
       "kind": "form",
       "verb": "expresión",
       "person": "Me gustan los idiomas, ___ el francés.",
+      "q": { "en": "Which expression with por or para means \"for example\"?\nMe gustan los idiomas, ___ el francés.", "es": "¿Qué expresión con por o para presenta un caso concreto?\nMe gustan los idiomas, ___ el francés." },
       "answer": "Por ejemplo",
       "table": "por-para",
       "wrong": {

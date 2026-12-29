@@ -101,6 +101,8 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
   const runOnce = useSingleFlight();
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const { dockLift, kbHeight } = useDockLift();
+  // The level chip was tapped: the levels stand in the place of the modes until one is picked.
+  const [picking, setPicking] = useState(false);
 
   const newGrow = useCallback(async (who: Learner, state: Adapt) => {
     const db = getDb();
@@ -220,7 +222,8 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
       await countLearningToday();
     });
 
-  const glosses = pair && learner ? newWordsIn(pair[0], learner.vocab).filter((id) => mode === 'talk' || id !== word?.id) : [];
+  // A learned word is not explained again; the round's own word is, while it is still to come on the Words tab.
+  const glosses = pair && learner ? [...new Set([...(mode === 'grow' && word?.soon ? [word.id] : []), ...newWordsIn(pair[0], learner.vocab)])] : [];
   const meaning = (id: string): { word: string; means: string } => {
     const item = findPcicItem(id);
     return { word: firstForm((item && wordIn(item, target)) ?? '', target), means: (item && wordIn(item, source)) ?? '' };
@@ -241,10 +244,22 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
 
   const header = (
     <SkinHeader>
-      {/* While typing the keyboard leaves little room: both rows step aside. */}
-      {levels.length > 1 && kbHeight === 0 && <SentenceLevelPicker levels={levels} active={level} onSelect={onPickLevel} />}
-      {kbHeight === 0 && (
+      {/* One row, the same with the keyboard open or closed: nothing moves when it opens (Kálmán 2026-12-29). */}
+      {picking ? (
+        <SentenceLevelPicker levels={levels} active={level} onSelect={(next) => { setPicking(false); if (next !== level) onPickLevel(next); }} />
+      ) : (
         <View style={styles.modes} accessibilityLabel={s.modesLabel}>
+          {levels.length > 1 && (
+            <Pressable
+              testID="sentence-level-chip"
+              accessibilityRole="button"
+              accessibilityLabel={`${t().sentenceTab.levelPickerLabel}: ${level}`}
+              onPress={() => setPicking(true)}
+              style={[styles.mode, styles.levelChip, themedEdgeStyle(g), { backgroundColor: colors.card, borderColor: colors.border }]}
+            >
+              <Text style={[styles.modeText, ink]}>{`${level} ▾`}</Text>
+            </Pressable>
+          )}
           {MODES.map((m) => (
             <Pressable
               key={m}
@@ -306,35 +321,23 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
   const text = pair[0];
   const shown = acceptedAnswers(pair[1])[0];
   const item = word ? findPcicItem(word.id) : undefined;
-  const focal = word ? meaning(word.id) : null;
   const answering = mode === 'talk' && !alt;
   const write = { en: s.writeEn, es: s.writeEs, hu: s.writeHu, de: s.writeDe };
   const answer = { en: s.answerEn, es: s.answerEs, hu: s.answerHu, de: s.answerDe };
+  const field = { en: s.typeEn, es: s.typeEs, hu: s.typeHu, de: s.typeDe };
   const task = dir === 'en-es' ? (answering ? answer[target] : write[target]) : answering ? s.partnerSays(set.partner) : write[source];
 
   const top = (
     <View style={styles.top}>
-      {mode === 'grow' && grow && word && focal && (
-        <>
-          <View style={styles.row}>
-            <Text testID="grow-word" style={[styles.word, ink]}>
-              {focal.word} <Text style={[styles.meaning, muted]}>= {focal.means}</Text>
-            </Text>
-            <View style={[styles.badge, themedEdgeStyle(g), { backgroundColor: colors.tint, borderColor: colors.tint }]}>
-              <Text style={[styles.badgeText, { color: colors.onTint }]}>{word.soon ? s.soon : s.wordOf(grow.word + 1, grow.words.length)}</Text>
-            </View>
-          </View>
-          {grow.built.map((done) => (
-            <View key={done} style={styles.row}>
-              <Text testID="grow-built" style={[styles.built, ink]}>
-                <Text style={{ color: colors.successText }}>✓ </Text>
-                {done}
-              </Text>
-              <Text style={[styles.small, muted]}>{s.words(wordCount(done))}</Text>
-            </View>
-          ))}
-        </>
-      )}
+      {mode === 'grow' && grow?.built.map((done) => (
+        <View key={done} style={styles.row}>
+          <Text testID="grow-built" style={[styles.built, ink]}>
+            <Text style={{ color: colors.successText }}>✓ </Text>
+            {done}
+          </Text>
+          <Text style={[styles.small, muted]}>{s.words(wordCount(done))}</Text>
+        </View>
+      ))}
       {mode === 'talk' && talk && talkData && line && (
         <>
           <Text style={[styles.small, muted]}>{`${talkData.title} · ${talk.lines.length} / ${talkData.turns.length}`}</Text>
@@ -344,10 +347,13 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
           </View>
         </>
       )}
-      <View style={styles.row}>
-        <Text testID="sentence-mode-task" style={[styles.task, ink]}>{task}</Text>
-        <Text style={[styles.small, muted]}>{s.words(wordCount(text))}</Text>
-      </View>
+      {/* A growing sentence says in the field itself which language to write in. */}
+      {mode === 'talk' && (
+        <View style={styles.row}>
+          <Text testID="sentence-mode-task" style={[styles.task, ink]}>{task}</Text>
+          <Text style={[styles.small, muted]}>{s.words(wordCount(text))}</Text>
+        </View>
+      )}
       {glosses.map((id) => {
         const m = meaning(id);
         return (
@@ -370,6 +376,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
         sourceSentence={dir === 'en-es' ? shown : text}
         targetSentence={dir === 'en-es' ? text : shown}
         check={check}
+        placeholder={field[dir === 'en-es' ? target : source]}
         hideSource={mode === 'talk' && dir === 'es-en' && !alt}
         lang={dir === 'en-es' ? target : source}
         strictAccents={strictAccents}
@@ -397,14 +404,11 @@ const styles = StyleSheet.create({
   centered: { justifyContent: 'center' },
   fill: { flex: 1 },
   modes: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
-  mode: { flex: 1, minHeight: tapTarget, borderRadius: radius.full, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  mode: { flexGrow: 1, flexShrink: 1, minHeight: tapTarget, borderRadius: radius.full, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  levelChip: { flexGrow: 0, flexShrink: 0, paddingHorizontal: spacing.md },
   modeText: { fontSize: 14, fontWeight: fontWeight.semibold, textAlign: 'center' },
   top: { gap: spacing.sm, marginBottom: spacing.md },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
-  word: { flex: 1, fontSize: 22, fontWeight: '700' },
-  meaning: { fontSize: 16, fontWeight: '500' },
-  badge: { borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 4 },
-  badgeText: { fontSize: 13, fontWeight: '600' },
   built: { flex: 1, fontSize: 16 },
   small: { fontSize: 13 },
   task: { flex: 1, fontSize: 16, fontWeight: '600' },

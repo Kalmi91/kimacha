@@ -4,7 +4,6 @@ import { Text } from '@/components/KText';
 import { speak, speakAuto, stop as stopSpeech } from '@/lib/speech';
 import type { VoiceGender } from '@/lib/neuralVoices';
 import Colors from '@/constants/Colors';
-import { ON_FILL } from '@/constants/GrammarPalettes';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { Card } from '@/components/grammar/Brutal';
@@ -70,6 +69,8 @@ interface Props {
   hideSpeak?: boolean;
   // What the speaker button says before and after the check; absent = the prompt, then the right sentence.
   spoken?: { text: string; locale: string };
+  // The words in the empty field; absent = "Type the sentence".
+  placeholder?: string;
   // A line under a wrong answer: what comes next (from the answer as typed).
   wrongNote?: (typed: string) => string;
 }
@@ -131,6 +132,7 @@ export default function TypedSentenceCard({
   hideSource = false,
   hideSpeak = false,
   spoken,
+  placeholder,
   wrongNote,
 }: Props) {
   const { theme } = useTheme();
@@ -260,12 +262,14 @@ export default function TypedSentenceCard({
             style={[
               // main's field look: a centred 18 px line scrolled the start of a long answer out of view.
               { fontSize: 16, textAlign: 'left', paddingHorizontal: 12, paddingVertical: 10 },
+              // "Type the sentence here in Hungarian" fits a 360 dp phone.
+              !!placeholder && { fontSize: 15 },
               { borderColor: result === 'correct' ? colors.successFill : result === 'wrong' ? colors.danger : colors.tabIconDefault },
               g.brutal && result && { borderColor: result === 'correct' ? colors.successFill : colors.danger },
-              // FB540: a right sentence turns the field green (dark text on the fill, as on the result badge).
-              result === 'correct' && { backgroundColor: colors.successFill, color: ON_FILL },
+              // A right sentence gets a green frame only, no fill (Kálmán 2026-12-29).
+              result === 'correct' && { borderWidth: 2 },
             ]}
-            placeholder={s.card.typeSentence}
+            placeholder={placeholder ?? s.card.typeSentence}
             value={typed}
             onChangeText={(v) => {
               setTyped(v);
@@ -326,7 +330,7 @@ const styles = StyleSheet.create({
   card: { borderRadius: 20, padding: 24, alignItems: 'center', minHeight: 280, gap: 16 },
   brutalCard: { padding: 24, alignItems: 'center', minHeight: 280, gap: 16 },
   // with something above it the card is only as tall as its content
-  low: { minHeight: 0 },
+  low: { minHeight: 0, paddingHorizontal: 12 },
   compareNote: { fontSize: 14, textAlign: 'center' },
   scroll: { flex: 1 },
   sourceText: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
