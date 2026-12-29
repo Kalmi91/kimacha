@@ -3,8 +3,8 @@
 // the whole round. Pure round logic; the screen is components/practice/MatchGame.tsx.
 //
 // A pair found with no miss on either word is one half for that word; a pair found after a miss only counts the day. A miss
-// (a wrong pair tapped) marks both words, changes nothing else, and never sends a word back a step. Two words with the same
-// English text never share a table. The time left is part of the state, so a round that is left continues from there.
+// (a wrong pair tapped) marks both words, changes nothing else, and never sends a word back a step. Two words that share a
+// meaning never share a table. The time left is part of the state, so a round that is left continues from there.
 
 import type { PcicItem, PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
@@ -12,6 +12,7 @@ import { activeSourceFor, type Lang } from '@/lib/languagePair';
 import { firstForm, wordIn } from '@/lib/pcicItemText';
 import type { GameLogic } from '@/lib/practice/gameRound';
 import { scrambleTiles, seedOf } from '@/lib/practice/scramble';
+import { shareMeaning } from '@/lib/wordMeanings';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 
 export const MATCH_MODE = 'match';
@@ -66,21 +67,16 @@ export function isMatchUsable(item: PcicItem, target: PcicTarget = 'es'): boolea
   return card.es !== '' && card.en !== '';
 }
 
-/** The tables: the words in order into the first table that has room and no word with the same English text; others are passed over. */
+/** The tables: the words in order into the first table that has room and no word that shares a meaning with it; others are passed over. */
 export function buildBoards(items: PcicItem[], target: PcicTarget = 'es'): string[][] {
-  const boards: { ids: string[]; meanings: Set<string> }[] = [];
+  const langs = Object.values(columnLangs(target));
+  const boards: PcicItem[][] = [];
   for (const item of items) {
-    const meaning = matchCard(item, target).en.toLowerCase();
-    let board = boards.find((b) => b.ids.length < MATCH_BOARD_SIZE && !b.meanings.has(meaning));
-    if (!board && boards.length < MATCH_BOARDS) {
-      board = { ids: [], meanings: new Set() };
-      boards.push(board);
-    }
-    if (!board || board.ids.length >= MATCH_BOARD_SIZE || board.meanings.has(meaning)) continue;
-    board.ids.push(item.id);
-    board.meanings.add(meaning);
+    const board = boards.find((b) => b.length < MATCH_BOARD_SIZE && !b.some((other) => shareMeaning(other, item, langs)));
+    if (board) board.push(item);
+    else if (boards.length < MATCH_BOARDS) boards.push([item]);
   }
-  return boards.map((b) => b.ids);
+  return boards.map((b) => b.map((item) => item.id));
 }
 
 export function startMatch(ids: string[], ctx: { items: PcicItem[]; target?: PcicTarget }): MatchState {

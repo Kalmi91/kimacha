@@ -61,7 +61,7 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
   const colors = Colors[theme];
   const g = useGrammarColors();
   const right = useRightFill();
-  const diff = useDiffStyles();
+  const diff = useDiffStyles(16);
   const s = t();
 
   // Word bank shuffled once. Positions never change — clicking a word leaves a

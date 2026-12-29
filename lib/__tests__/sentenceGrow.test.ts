@@ -249,6 +249,16 @@ describe('the similar sentence after a mistake', () => {
     expect(similarTo({ pair: milk, typed: 'I drink water', best: 'I drink milk.', dir: 'es-en', vocab })![1]).toMatch(/milk/);
   });
 
+  it('never asks the same words with other punctuation', () => {
+    const pair: SentencePair = ['Felicidades, Ana.', 'Congratulations, Ana. / Happy birthday, Ana.'];
+    const vocab2 = vocabOf(all('A2'), pcicItemsForLevel('A2'));
+    for (const dir of ['en-es', 'es-en'] as const) {
+      const best = dir === 'en-es' ? pair[0] : 'Congratulations, Ana.';
+      const next = similarTo({ pair, typed: 'xyz', best, dir, vocab: vocab2 });
+      expect(next && [...sentenceTokens(next[0], 'es')].sort()).not.toEqual([...sentenceTokens(pair[0], 'es')].sort());
+    }
+  });
+
   it('uses only words the learner has or that come next', () => {
     const cards = a1.slice(0, 80).map((i) => learned(i.id));
     const early = vocabOf(cards);

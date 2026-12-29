@@ -5,7 +5,7 @@ jest.mock('expo-router', () => ({
 
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 
-import { pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
+import { PCIC_LEVELS, pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { MISSED_GAME_ID, resetMissedSeedCache } from '@/lib/missedWords';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -48,6 +48,20 @@ describe('missed-words screen', () => {
     await waitFor(() => expect(view.getByTestId('missed-words-counter').props.children.join('')).toContain('Missed 3× · Right in a row: 0/5'));
     const row = (await getDb().getGameProgress(MISSED_GAME_ID)).find((r) => r.itemId === word.id);
     expect(row).toMatchObject({ state: 'active', data: { misses: 3, streak: 0 } });
+  });
+
+  it('another right word is a free second try: nothing is counted', async () => {
+    const bird = PCIC_LEVELS.flatMap((l) => pcicItemsForLevel(l)).find((i) => i.es === 'el pájaro')!;
+    const db = getDb();
+    await db.resetGameProgress(MISSED_GAME_ID);
+    await db.setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
+    await db.setGameProgress(MISSED_GAME_ID, bird.id, 'active', { misses: 2, streak: 3 });
+    const view = open();
+    fireEvent.changeText(await view.findByTestId('missed-words-input'), 'el ave');
+    fireEvent.press(view.getByTestId('missed-words-check'));
+    expect(await view.findByTestId('learn-other-word')).toHaveTextContent(/el ave/);
+    expect(view.queryByTestId('missed-words-result')).toBeNull();
+    expect((await db.getGameProgress(MISSED_GAME_ID)).find((r) => r.itemId === bird.id)?.data).toEqual({ misses: 2, streak: 3 });
   });
 
   it('5 right answers in a row clear the word', async () => {

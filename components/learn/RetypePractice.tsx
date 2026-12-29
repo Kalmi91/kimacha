@@ -12,7 +12,10 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { useSkin } from '@/lib/useSkin';
 import { t } from '@/lib/i18n';
-import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
+import { gradeWordAnswer } from '@/lib/learn/wordAnswer';
+import { gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
+import type { PcicTarget } from '@/data/pcic';
+import type { Pos } from '@/lib/pcicPos';
 import { styles } from './pcicStyles';
 
 export { useRetypeRowScroll } from './useRetypeRowScroll';
@@ -25,12 +28,12 @@ export type RetypeHandle = { check: () => void };
  * verdict, so it never touches the card, XP, counters, progress, mistakes or logs. The parent keys it per card.
  */
 const RetypePractice = forwardRef<RetypeHandle, {
-  colors: (typeof Colors)['light']; answerText: string; target: string; strictAccents: boolean; sentence: boolean; rowScroll?: { rowRef: React.RefObject<View | null>; onRowLayout: () => void };
+  colors: (typeof Colors)['light']; answerText: string; target: PcicTarget; strictAccents: boolean; sentence: boolean; pos?: Pos; rowScroll?: { rowRef: React.RefObject<View | null>; onRowLayout: () => void };
   // The card scrolls the block up before the keyboard opens, so the window does not pan under the status bar.
   onOpen?: () => void; onFocusField?: (block: View) => void; onBlurField?: () => void;
   // True while the field is open and waits for a check: the docked bar then shows Check instead of Next.
   onPendingChange?: (pending: boolean) => void;
-}>(function RetypePractice({ colors, answerText, target, strictAccents, sentence, rowScroll, onOpen, onFocusField, onBlurField, onPendingChange }, ref) {
+}>(function RetypePractice({ colors, answerText, target, strictAccents, sentence, pos, rowScroll, onOpen, onFocusField, onBlurField, onPendingChange }, ref) {
   const blockRef = useRef<View>(null);
   const inputRef = useRef<TextInput>(null);
   const s = t().pcic.retype;
@@ -45,7 +48,7 @@ const RetypePractice = forwardRef<RetypeHandle, {
   useFocusOnNewCard(inputRef, open, `retype-${focusSeq}`);
   const check = () => {
     if (typed.trim().length === 0) return;
-    const grade = (sentence ? gradeSentenceAnswer : gradePcicAnswer)(typed, answerText, strictAccents, target);
+    const grade = sentence ? gradeSentenceAnswer(typed, answerText, strictAccents, target) : gradeWordAnswer(typed, answerText, strictAccents, target, pos);
     setResult({ right: suggestedGrade(grade) === 'good', best: grade.best });
     inputRef.current?.blur();
   };

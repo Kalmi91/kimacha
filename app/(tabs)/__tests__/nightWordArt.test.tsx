@@ -19,7 +19,7 @@ const NO_ART = { id: 'zz-no-art', es: 'vida', en: 'life', exampleEs: 'La vida es
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['A1', 'A2'],
   PCIC_VIEW_LEVELS: ['A1', 'A2'],
-  pcicItemsForLevel: () => [mockFirst ?? CAT, NO_ART],
+  pcicItemsOfTarget: () => [], pcicItemsForLevel: () => [mockFirst ?? CAT, NO_ART],
   findPcicItem: (id: string) => [mockFirst ?? CAT, NO_ART].find((i) => (i as { id: string }).id === id),
   levelOfItem: () => mockLevel,
   setPcicTarget: () => {},

@@ -12,6 +12,10 @@ jest.mock('expo-router', () => ({
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 0 }),
 }));
+jest.mock('@/lib/sentenceSimilar', () => {
+  const real = jest.requireActual('@/lib/sentenceSimilar');
+  return { ...real, similarTo: jest.fn(real.similarTo) };
+});
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 
 import { fireEvent, render } from '@testing-library/react-native';
@@ -22,6 +26,7 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { loadAdapt } from '@/lib/sentenceAdapt';
 import { currentGrowPair, wordCount, type GrowRound, type SentencePair } from '@/lib/sentenceGrow';
 import { loadSentenceLevel, saveSentenceLevel } from '@/lib/sentenceLevel';
+import { similarTo } from '@/lib/sentenceSimilar';
 import { currentLine, findTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { sm2NewCard } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
@@ -88,6 +93,19 @@ describe('the growing sentence', () => {
     expect(wordCount(currentGrowPair(after)![0])).toBeLessThanOrEqual(3);
     expect(after).toMatchObject({ tries: 1, right: 0 });
     expect(await loadAdapt(getDb(), 'en→es:A1')).toEqual({ len: 2, streak: -1 });
+  });
+
+  it('with no similar sentence the note says the same one comes again', async () => {
+    const real = jest.requireActual('@/lib/sentenceSimilar').similarTo;
+    jest.mocked(similarTo).mockReturnValue(null);
+    const r = render(<SentencesScreen />);
+    await flush();
+    const before = currentGrowPair(await grow());
+    await answer(r, 'zzz');
+    expect(r.getByTestId('sentence-wrong-note').props.children).toBe('Next comes the same sentence once more');
+    await goOn(r);
+    expect(currentGrowPair(await grow())).toEqual(before);
+    jest.mocked(similarTo).mockImplementation(real);
   });
 
   it('plays to the end and offers another round with other words', async () => {

@@ -15,7 +15,7 @@ const FIXTURE_ITEM = { id: 'b1-x1', es: 'está', en: 'is', kind: 'word' as const
 jest.mock('@/data/pcic', () => ({
   PCIC_LEVELS: ['B1'],
   PCIC_VIEW_LEVELS: ['B1'],
-  pcicItemsForLevel: () => [FIXTURE_ITEM],
+  pcicItemsOfTarget: () => [], pcicItemsForLevel: () => [FIXTURE_ITEM],
   findPcicItem: (id: string) => (id === 'b1-x1' ? FIXTURE_ITEM : undefined),
   setPcicTarget: () => {},
 }));

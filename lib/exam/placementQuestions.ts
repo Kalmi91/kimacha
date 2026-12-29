@@ -10,6 +10,7 @@ import { activeSourceFor, type Lang } from '@/lib/languagePair';
 import { levenshtein } from '@/lib/levenshtein';
 import { wordIn } from '@/lib/pcicItemText';
 import { phraseDistractorsOf } from '@/lib/phraseDistractors';
+import { shareMeaning } from '@/lib/wordMeanings';
 import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { gapSourcesForLevel, type GapSource } from './grammarItems';
 import { placementBankGaps } from './placementBank';
@@ -126,7 +127,7 @@ function wordQuestion(level: PcicLevel, item: PcicItem, items: PcicItem[], targe
   for (const other of [...samePos, ...rest]) {
     if (distractors.length >= WORD_OPTIONS - 1) break;
     const sides = sidesOf(other, target);
-    if (!sides || norm(sides.word) === norm(own.word) || taken.has(norm(sides.meaning))) continue;
+    if (!sides || norm(sides.word) === norm(own.word) || taken.has(norm(sides.meaning)) || shareMeaning(item, other, [target, activeSourceFor(target)])) continue;
     taken.add(norm(sides.meaning));
     distractors.push(sides.meaning);
   }

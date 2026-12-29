@@ -89,7 +89,8 @@ export default function RevealedAnswerBody({
     <>
         {!typedExact && (
         <Text testID="pcic-diff-line" style={[styles.diffLine, compact && styles.compactDiff]}>
-          {charDiff(typedAnswer, grade.best, { case: true, accents: false }).map((d, i) => (
+          {/* a right answer written another way (automobile for car) has no letters to correct */}
+          {grade.match === 'exact' && nextGrade === 'good' ? <Text style={{ color: colors.successText }}>{typedAnswer}</Text> : charDiff(typedAnswer, grade.best, { case: true, accents: false }).map((d, i) => (
             <Text
               key={i}
               style={
