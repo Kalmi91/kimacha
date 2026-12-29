@@ -29,7 +29,7 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { START, adapt, loadAdapt, maxWordsAt, saveAdapt, type Adapt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
-import { tensesAt, vocabularyWithBelow } from '@/lib/sentenceBelow';
+import { tensesAt, vocabularyWithBelow, withGrammarWords } from '@/lib/sentenceBelow';
 import { answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type Direction, type GrowRound, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import type { SentenceLevel } from '@/lib/sentenceLevel';
 import type { SentenceSet } from '@/lib/sentenceSet';
@@ -46,8 +46,8 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { awardXp, isHardSentence } from '@/lib/xpAward';
 
-// The Sentences tab at A1 and A2 (Spanish from English at B1 too) of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from
-// English or Spanish, German and English from the others; Kálmán 2026-12-27): two modes, both typed, both in the two
+// The Sentences tab at A1 and A2 (Spanish and Hungarian at B1 too) of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English,
+// Hungarian from English or Spanish, German and English from the others; Kálmán 2026-12-27): two modes, both typed, both in the two
 // directions. "Growing sentence" (lib/sentenceGrow.ts) builds up a sentence around a freshly learned word; "Conversation"
 // (lib/sentenceTalk.ts) is a short talk with Ana (Anna in Hungarian, Lena in German, Emma in English). The length of the sentences follows the answers (lib/sentenceAdapt.ts). Every
 // other level and language pair keeps the ladder of app/(tabs)/sentences.tsx.
@@ -133,7 +133,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
     const vocab = vocabularyWithBelow(
       cards,
       PCIC_LEVELS.slice(0, PCIC_LEVELS.indexOf(level)).flatMap((l) => pcicItemsForLevel(l)),
-      (known) => vocabularyOf(known, items, findPcicItem, lessons, target),
+      (known) => withGrammarWords(level, vocabularyOf(known, items, findPcicItem, lessons, target)),
       (words) => buildGrowRound({ cards, items, vocab: words, day, level, adapt: START, data: set.grow }),
     );
     const who: Learner = { cards, items, vocab, tenses: new Set<ResolvedTense>([...lessons, 'presente']), day, srsDay: await loadSrsDay(db, day) };

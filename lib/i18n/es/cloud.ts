@@ -26,7 +26,7 @@ const es: typeof en = {
     welcomeSkip: 'Omitir',
     welcomeCancel: 'Cancelar',
     saveWords: 'Guardar mis palabras',
-    saveNote: 'Sin guardar, tus palabras se pierden al cerrar la pestaña.',
+    saveNote: 'Con una cuenta puedes seguir en cualquier dispositivo. Sin ella, tus palabras se quedan solo en este navegador.',
     errorBadPin: 'PIN incorrecto. Inténtalo de nuevo.',
     errorLocked: (minutes: number) => `Demasiados PIN incorrectos. Inténtalo de nuevo en ${minutes} min.`,
     errorNetwork: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.',

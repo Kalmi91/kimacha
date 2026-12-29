@@ -14,8 +14,10 @@ jest.mock('expo-router', () => ({
 
 import { act, fireEvent, render } from '@testing-library/react-native';
 
+import { setLanguage } from '@/lib/i18n';
 import { setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
 import { getDb } from '@/lib/database';
+import { captureLearnLink } from '@/lib/learnLink';
 import { loadBand } from '@/lib/pcicBands';
 import OnboardingScreen from '../onboarding';
 
@@ -32,6 +34,13 @@ describe('OnboardingScreen: language and level step', () => {
     expect(getByText('Español')).toBeTruthy();
     expect(getByText('Magyar')).toBeTruthy();
     expect(getByText('Deutsch')).toBeTruthy();
+  });
+
+  it('the title is in the language the web start screens already use', () => {
+    setLanguage('hu');
+    const { getByText } = render(<OnboardingScreen />);
+    expect(getByText('Milyen nyelven beszélsz?')).toBeTruthy();
+    setLanguage('en');
   });
 
   it('after the "I speak" step comes "I learn", with the targets the supported pairs allow for that source', () => {
@@ -218,6 +227,26 @@ describe('OnboardingScreen: language and level step', () => {
     expect(await getDb().getPcicLevel()).toBe('A1');
     expect(await loadBand(getDb(), 'A1')).toBe('easy');
     expect(mockReplace).toHaveBeenCalledWith('/(tabs)');
+  });
+
+  it('a ?learn=hu link leaves out the two language questions', async () => {
+    captureLearnLink('?learn=hu&src=x');
+    try {
+      const { getByText, getByTestId } = render(<OnboardingScreen />);
+      expect(getByText('How much do you know already?')).toBeTruthy();
+      fireEvent.press(getByTestId('onboarding-know-new'));
+      await act(async () => fireEvent.press(getByTestId('onboarding-theme-next')));
+      expect(await getDb().getOnboarding()).toEqual({ source: 'en', target: 'hu' });
+      expect(await loadBand(getDb(), 'A1')).toBe('easy');
+    } finally {
+      captureLearnLink('');
+    }
+  });
+
+  it('a ?learn= link to the visitor\'s own language asks as usual', () => {
+    captureLearnLink('?learn=en');
+    expect(render(<OnboardingScreen />).getByText('Which language do you speak? / ¿Qué idioma hablas?')).toBeTruthy();
+    captureLearnLink('');
   });
 
   it('"I know some" opens the placement test', () => {

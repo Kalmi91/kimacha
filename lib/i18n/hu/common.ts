@@ -47,6 +47,7 @@ const hu: typeof en = {
     webNoEngine: 'Ez a böngésző nem tud felolvasni.',
   },
   onboarding: {
+    speakTitle: 'Milyen nyelven beszélsz?',
     learnTitle: 'Milyen nyelvet szeretnél tanulni?',
     knowTitle: 'Mennyit tudsz már?',
     knowNew: 'Teljesen kezdő vagyok',

@@ -2,11 +2,14 @@
 
 import { findPcicItem, levelOfItem, pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
 import growHu from '@/data/sentences/grow-hu.json';
+import growHuB1 from '@/data/sentences/grow-hu-b1.json';
 import talksHu from '@/data/sentences/talks-hu.json';
+import talksHuB1 from '@/data/sentences/talks-hu-b1.json';
 import { normOrderKey } from '@/lib/huWordOrder';
 import { unknownTokensIn } from '@/lib/knownSentence';
-import { MAX_WORDS, MIN_WORDS, START } from '@/lib/sentenceAdapt';
+import { MIN_WORDS, START, maxWordsAt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
+import { withGrammarWords } from '@/lib/sentenceBelow';
 import { buildGrowRound, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
@@ -15,7 +18,9 @@ import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 
 const DAY = '2026-12-28';
 const learned = (id: string): Sm2Card => ({ ...sm2NewCard(id), state: 'review', reps: 2, interval: 3, due: DAY, lastReview: DAY, introducedAt: DAY });
-const levelItems = (level: 'A1' | 'A2') => (level === 'A1' ? pcicItemsForLevel('A1') : [...pcicItemsForLevel('A1'), ...pcicItemsForLevel('A2')]);
+const LEVELS = ['A1', 'A2', 'B1'] as const;
+type Level = (typeof LEVELS)[number];
+const levelItems = (level: Level) => LEVELS.slice(0, LEVELS.indexOf(level) + 1).flatMap((l) => pcicItemsForLevel(l));
 const vocabOf = (cards: Sm2Card[], items = pcicItemsForLevel('A1')) => vocabularyOf(cards, items, findPcicItem, new Set(), 'hu');
 
 beforeAll(() => setPcicTarget('hu', 'en'));
@@ -41,22 +46,23 @@ describe('which pairs have sentences', () => {
 
 describe('the data', () => {
   type Row = [string, string, string];
-  const grow = growHu as unknown as Record<string, Row[]>;
+  const grow = { ...growHu, ...growHuB1 } as unknown as Record<string, Row[]>;
   const shown = (hu: string) => shownHungarian(acceptedAnswers(hu)[0]);
-  const talks = talksHu as unknown as { id: string; level: 'A1' | 'A2'; turns: { who: string; lines: Row[] }[] }[];
+  const talks = [...talksHu, ...talksHuB1] as unknown as { id: string; level: Level; turns: { who: string; lines: Row[] }[] }[];
 
-  it('every sentence has 2 to 5 words and only words of its level', () => {
-    const known = { A1: vocabOf(levelItems('A1').map((i) => learned(i.id))).known, A2: vocabOf(levelItems('A2').map((i) => learned(i.id))).known };
+  it('every sentence has 2 to 5 words, at B1 to 6, and only words of its level', () => {
+    const knownAt = (level: Level) => withGrammarWords(level, vocabOf(levelItems(level).map((i) => learned(i.id)))).known;
+    const known = { A1: knownAt('A1'), A2: knownAt('A2'), B1: knownAt('B1') };
     const bad: string[] = [];
-    const sentence = (where: string, [hu, en, es]: Row, level: 'A1' | 'A2') => {
+    const sentence = (where: string, [hu, en, es]: Row, level: Level) => {
       const text = shown(hu);
       const unknown = unknownTokensIn(text, 'hu', known[level]);
       if (unknown.length > 0) bad.push(`${where}: ${text} [${unknown}]`);
-      if (wordCount(text) < MIN_WORDS || wordCount(text) > MAX_WORDS || !en || !es) bad.push(`${where}: ${text} (${wordCount(text)} words)`);
+      if (wordCount(text) < MIN_WORDS || wordCount(text) > maxWordsAt(level) || !en || !es) bad.push(`${where}: ${text} (${wordCount(text)} words)`);
     };
     for (const [id, rows] of Object.entries(grow)) {
-      const level = levelOfItem(id) as 'A1' | 'A2';
-      if (level !== 'A1' && level !== 'A2') bad.push(`${id}: ${level}`);
+      const level = levelOfItem(id) as Level;
+      if (!LEVELS.includes(level)) bad.push(`${id}: ${level}`);
       if (rows.length < 2) bad.push(`${id}: too few`);
       for (const at of [1, 2]) if (new Set(rows.map((row) => acceptedAnswers(row[at])[0])).size !== rows.length) bad.push(`${id}: same translation twice`);
       const sizes = rows.map(([hu]) => wordCount(shown(hu)));
@@ -181,12 +187,12 @@ describe('the round', () => {
     expect(newWordsIn('Vizet iszom.', vocab)).toEqual(['h6160']);
   });
 
-  it.each(['A1', 'A2'] as const)('there is a round at every point of %s, all of it readable', (level) => {
-    const before = level === 'A2' ? pcicItemsForLevel('A1') : [];
+  it.each(LEVELS)('there is a round at every point of %s, all of it readable', (level) => {
+    const before = levelItems(level).filter((i) => levelOfItem(i.id) !== level);
     const items = pcicItemsForLevel(level);
     for (let n = 20; n <= items.length; n += 90) {
       const cards = [...before, ...items.slice(0, n)].map((i) => learned(i.id));
-      const vocab = vocabOf(cards);
+      const vocab = withGrammarWords(level, vocabOf(cards, items));
       const round = buildGrowRound({ cards, items, vocab, day: DAY, level, adapt: START, data: setOf('en').grow })!;
       expect([n, round?.words.length]).toEqual([n, 3]);
       for (const word of round.words) for (const [text] of word.steps) expect(unknownTokensIn(text, 'hu', vocab.wider)).toEqual([]);

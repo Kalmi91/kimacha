@@ -47,6 +47,7 @@ const es: typeof en = {
     webNoEngine: 'Este navegador no puede leer en voz alta.',
   },
   onboarding: {
+    speakTitle: '¿Qué idioma hablas?',
     learnTitle: '¿Qué idioma quieres aprender?',
     knowTitle: '¿Cuánto sabes ya?',
     knowNew: 'Empiezo de cero',

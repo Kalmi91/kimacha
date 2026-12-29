@@ -5,7 +5,7 @@ import { isSkinSelection, parseSkinMix, type SkinMix, type SkinMode, type SkinSe
 import { pcicItemsForLevel, setPcicTarget, type PcicTarget } from '@/data/pcic';
 import type { DB } from '@/lib/database';
 import { supportedPairs } from '@/lib/languages';
-import { localDateString } from '@/lib/usageStats';
+import { DEFAULT_DAILY_NEW_LIMIT, localDateString } from '@/lib/usageStats';
 
 // Web test hooks for the automated UI-overlap test (scripts/ui-overlap.mjs).
 // They only live under Platform.OS === 'web'; on native getWebTestParams() is null, nothing changes.
@@ -17,6 +17,7 @@ import { localDateString } from '@/lib/usageStats';
 //   pair=hu-es          with onboarded=1: another interface and learned language (a pair of lib/languages.ts supportedPairs)
 //   seed=practice       every A1 card learned and due today (so the Practice tab has a reading to show)
 //   seed=review         the same cards, last answered days ago (so the Learn tab opens on a typing card)
+//   seed=done           a later day that is finished: today's five new words are learned, the rest came earlier, all are due tomorrow
 type WebTestParams = {
   skin?: SkinSelection;
   mix?: SkinMix;
@@ -24,7 +25,7 @@ type WebTestParams = {
   pal?: GrammarPaletteId;
   onboarded?: boolean;
   pair?: [string, string];
-  seed?: 'practice' | 'review';
+  seed?: 'practice' | 'review' | 'done';
 };
 
 // An invalid / unknown parameter is left out; if none is valid, null.
@@ -47,7 +48,7 @@ export function parseWebTestParams(search: string): WebTestParams | null {
   const pair = supportedPairs.find((p) => p.join('-') === q.get('pair'));
   if (pair) out.pair = pair;
   const seed = q.get('seed');
-  if (seed === 'practice' || seed === 'review') out.seed = seed;
+  if (seed === 'practice' || seed === 'review' || seed === 'done') out.seed = seed;
   return Object.keys(out).length > 0 ? out : null;
 }
 
@@ -66,10 +67,14 @@ export async function applyWebTestParams(db: DB, p: WebTestParams): Promise<void
     await db.setPcicLevel('A1');
   }
   if (p.seed) {
+    const dayFromNow = (days: number) => localDateString(new Date(Date.now() + days * 86_400_000));
     const today = localDateString();
-    const seen = p.seed === 'review' ? localDateString(new Date(Date.now() - 3 * 86_400_000)) : today;
-    for (const item of pcicItemsForLevel('A1')) {
-      await db.upsertPcicCard({ itemId: item.id, state: 'review', step: 0, ease: 2.5, interval: 3, reps: 3, lapses: 0, due: today, lastReview: seen, introducedAt: seen });
+    const done = p.seed === 'done';
+    const seen = p.seed === 'review' ? dayFromNow(-3) : today;
+    const due = done ? dayFromNow(1) : today;
+    for (const [i, item] of pcicItemsForLevel('A1').entries()) {
+      const introducedAt = done && i >= DEFAULT_DAILY_NEW_LIMIT ? dayFromNow(-3) : seen;
+      await db.upsertPcicCard({ itemId: item.id, state: 'review', step: 0, ease: 2.5, interval: 3, reps: 3, lapses: 0, due, lastReview: seen, introducedAt });
     }
   }
   if (p.pal) await db.setGrammarPalette(p.pal);

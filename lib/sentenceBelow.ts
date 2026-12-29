@@ -11,6 +11,21 @@ import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 export const tensesAt = (level: string, lessons: ReadonlySet<ResolvedTense>): ReadonlySet<ResolvedTense> =>
   level === 'B1' ? new Set<ResolvedTense>([...lessons, 'indefinido', 'imperfecto']) : lessons;
 
+// The small grammar words of Hungarian that no card teaches: "ha", the pronouns with an ending, the forms of "kell". They are A1 and A2
+// grammar, so at B1 they count as known, like the Spanish past tenses above.
+const HU_GRAMMAR_WORDS = `
+  ha hogyha nemcsak ahogy amióta amely amennyit mennyibe kié kell kellett kellene többiek
+  nálam nálad nála nálunk nálatok náluk hozzám hozzád hozzá hozzánk hozzátok hozzájuk tőlem tőled tőle tőlünk tőletek tőlük
+  rólam rólad róla rólunk rólatok róluk rám rád ránk rátok rájuk bennem benned benne bennünk bennetek bennük
+  belőlem belőled belőle belém beléd bele belénk rajtam rajtad rajta rajtunk rajtatok rajtuk velem veled vele velünk veletek velük
+  köztünk köztük szerintem szerinted szerinte szerintünk miattam miattad miatta miattunk engem téged őt minket titeket őket
+  egymást egymásnak egymással egymásra
+`.split(/\s+/).filter(Boolean);
+
+/** The vocabulary with the grammar words that the chosen level takes for known. */
+export const withGrammarWords = (level: string, vocab: Vocabulary): Vocabulary =>
+  level === 'B1' && vocab.lang === 'hu' ? { ...vocab, known: new Set([...vocab.known, ...HU_GRAMMAR_WORDS]), wider: new Set([...vocab.wider, ...HU_GRAMMAR_WORDS]) } : vocab;
+
 /** The vocabulary for the learner's cards; with the words of the levels `below` when a round of their own words stays short. */
 export function vocabularyWithBelow(
   cards: readonly Sm2Card[],

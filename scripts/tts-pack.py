@@ -499,8 +499,8 @@ def collect_sentences():
         add_own("sentence-chunks", "es", es.split(" / ")[0])
         add_own("sentence-chunks", "en", en.split(" / ")[0])
     # the Hungarian ones (the app says Hungarian with its own voice, so only the translations are in this pack)
-    pairs = [x for steps in (read_json(DATA / "sentences" / "grow-hu.json") or {}).values() for x in steps]
-    pairs += [x for talk in read_json(DATA / "sentences" / "talks-hu.json") or [] for turn in talk["turns"] for x in turn["lines"]]
+    pairs = [x for name in ("grow-hu.json", "grow-hu-b1.json") for steps in (read_json(DATA / "sentences" / name) or {}).values() for x in steps]
+    pairs += [x for name in ("talks-hu.json", "talks-hu-b1.json") for talk in read_json(DATA / "sentences" / name) or [] for turn in talk["turns"] for x in turn["lines"]]
     for _, en, es in pairs:
         add_own("sentence-chunks", "en", en.split(" / ")[0])
         add_own("sentence-chunks", "es", es.split(" / ")[0])

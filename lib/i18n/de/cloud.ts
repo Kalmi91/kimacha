@@ -26,7 +26,7 @@ const de: typeof en = {
     welcomeSkip: 'Überspringen',
     welcomeCancel: 'Abbrechen',
     saveWords: 'Meine Wörter speichern',
-    saveNote: 'Ohne Speichern gehen deine Wörter verloren, wenn du den Tab schließt.',
+    saveNote: 'Mit einem Konto kannst du auf jedem Gerät weitermachen. Ohne Konto bleiben deine Wörter nur in diesem Browser.',
     errorBadPin: 'Falsche PIN. Versuche es noch einmal.',
     errorLocked: (minutes: number) => `Zu viele falsche PIN-Eingaben. Versuche es in ${minutes} Min. noch einmal.`,
     errorNetwork: 'Keine Verbindung. Prüfe dein Internet und versuche es noch einmal.',

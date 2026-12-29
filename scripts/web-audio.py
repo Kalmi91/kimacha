@@ -191,8 +191,8 @@ def collect():
         put(u, "en", en.split(" / ")[0], "sentence")
     # the same two modes in Hungarian, from English and from Spanish (lib/sentenceSet.ts): the first of the alternatives is shown and said
     u = unit("modes/hu", "sentence-modes-hu")
-    rows = [r for steps in (rj(DATA / "sentences" / "grow-hu.json") or {}).values() for r in steps]
-    rows += [r for talk in rj(DATA / "sentences" / "talks-hu.json") or [] for turn in talk["turns"] for r in turn["lines"]]
+    rows = [r for name in ("grow-hu.json", "grow-hu-b1.json") for steps in (rj(DATA / "sentences" / name) or {}).values() for r in steps]
+    rows += [r for name in ("talks-hu.json", "talks-hu-b1.json") for talk in rj(DATA / "sentences" / name) or [] for turn in talk["turns"] for r in turn["lines"]]
     # " ~ " stands between the Hungarian parts that may change places: it is not shown or said
     for row in rows:
         for lang, text in zip(("hu", "en", "es"), row):
@@ -810,8 +810,9 @@ def cmd_gen_supertonic(args):
         spoken = lang if key in own else kind.split("-")[1]
         text = supertonic_text(key) if spoken == lang else (key if key[-1] in ".?!" else key.rstrip(",:;") + ",")
         best = None
-        listen = args.listener and len(letters(key)) > 3  # Whisper does not know a word this short
-        for _ in range(3 if listen else 1):
+        # Whisper does not know a shorter word, and in a longer text its doubts were only numbers written in digits and its own repeats
+        listen = args.listener and 3 < len(letters(key)) < 20
+        for _ in range(3):  # until the listener and the hiss are right
             config = sherpa_onnx.GenerationConfig()
             config.sid, config.speed, config.num_steps, config.extra = 0, 0.85 if spoken == lang else 0.92, 16, {"lang": spoken}
             made = tts.generate(text, config)

@@ -9,6 +9,7 @@ import { VISITED_KEY, requestCloudSignIn, requestGate, resetGuestStateForTests, 
 import * as howto from '@/lib/cloud/howto';
 import { SESSION_KEY, loadSession } from '@/lib/cloud/session';
 import { makeFlush } from '@/test-utils/flush';
+import { GUEST_SAVE_INTERVAL_MS, GUEST_SAVE_KEY } from '@/lib/cloud/guestSave';
 import { UI_LANG_KEY, rememberedLanguage, setLanguage } from '@/lib/i18n';
 import en from '@/lib/i18n/en';
 import hu from '@/lib/i18n/hu';
@@ -365,6 +366,59 @@ describe('CloudGate: a returning visitor without a saved sign-in', () => {
     expect(mockRestore).toHaveBeenCalledWith(payloadOf({}));
     expect(mockStartSync).toHaveBeenCalledWith('tok', 'snap', expect.any(Function), 4);
     expect(screen.getByTestId('app')).toBeTruthy();
+  });
+});
+
+describe('CloudGate: a guest who comes back', () => {
+  const saved = payloadOf({ onboarding: { source: 'en', target: 'hu' } });
+
+  it('opens the app where the guest left it: no video, no welcome screen', async () => {
+    memoryStorage({ [VISITED_KEY]: '1', [GUEST_SAVE_KEY]: saved });
+    const guest = renderHook(useIsCloudGuest);
+    gate();
+    await flush();
+    expect(mockRestore).toHaveBeenCalledWith(saved);
+    expect(screen.getByTestId('app')).toBeTruthy();
+    expect(screen.queryByTestId('cloud-welcome')).toBeNull();
+    expect(guest.result.current).toBe(true);
+  });
+
+  it('an unreadable save is dropped, and the welcome screen comes as before', async () => {
+    const store = memoryStorage({ [VISITED_KEY]: '1', [GUEST_SAVE_KEY]: 'junk' });
+    mockRestore.mockRejectedValue(new Error('Not a Kimacha cloud payload'));
+    gate();
+    await flush();
+    expect(screen.getByTestId('cloud-welcome')).toBeTruthy();
+    expect(store.map.has(GUEST_SAVE_KEY)).toBe(false);
+  });
+
+  it('saves the guest while the app is open, but not before the onboarding is done', async () => {
+    const store = memoryStorage({ [VISITED_KEY]: '1' });
+    mockExportPayload.mockResolvedValue(payloadOf({ onboarding: null }));
+    gate();
+    await flush();
+    jest.useFakeTimers();
+    try {
+      fireEvent.press(screen.getByTestId('cloud-welcome-third'));
+      await act(async () => { await jest.advanceTimersByTimeAsync(GUEST_SAVE_INTERVAL_MS); });
+      expect(store.map.has(GUEST_SAVE_KEY)).toBe(false);
+      mockExportPayload.mockResolvedValue(saved);
+      await act(async () => { await jest.advanceTimersByTimeAsync(GUEST_SAVE_INTERVAL_MS); });
+      expect(store.map.get(GUEST_SAVE_KEY)).toBe(saved);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('creating an account clears the save on this browser', async () => {
+    const store = memoryStorage({ [VISITED_KEY]: '1', [GUEST_SAVE_KEY]: saved });
+    mockLogin.mockResolvedValue({ ok: true, data: { token: 'tok', displayName: 'Anna', created: true, payload: null, updatedAt: null, rev: 0 } });
+    gate();
+    await flush();
+    act(() => void requestGate('create'));
+    await signInAs('Anna', '1234');
+    expect(mockStartSync).toHaveBeenCalledWith('tok', null, expect.any(Function), 0);
+    expect(store.map.has(GUEST_SAVE_KEY)).toBe(false);
   });
 });
 

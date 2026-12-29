@@ -41,6 +41,7 @@ const hu: typeof en = {
     ],
   },
   stats: {
+    streakNote: (n: number) => `${n}. nap egymás után!`,
     today: 'Ma',
     thisWeek: 'Ezen a héten',
     allTime: 'Összesen',

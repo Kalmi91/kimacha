@@ -26,7 +26,7 @@ const hu: typeof en = {
     welcomeSkip: 'Kihagyás',
     welcomeCancel: 'Mégse',
     saveWords: 'Mentem a szavaimat',
-    saveNote: 'Mentés nélkül a szavaid a lap bezárásával elvesznek.',
+    saveNote: 'Fiókkal bármelyik eszközön folytathatod. Nélküle a szavaid csak ebben a böngészőben maradnak meg.',
     errorBadPin: 'Rossz PIN. Próbáld újra.',
     errorLocked: (minutes: number) => `Túl sok rossz PIN. Próbáld újra ${minutes} perc múlva.`,
     errorNetwork: 'Nincs kapcsolat. Nézd meg az internetet, és próbáld újra.',

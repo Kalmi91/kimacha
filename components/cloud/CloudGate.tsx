@@ -14,6 +14,7 @@ import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/
 import { getProgress, putProgress, type LoginData } from '@/lib/cloud/api';
 import { hasVisited, markVisited, setCloudGuest, subscribeGateRequests, type GateRequest } from '@/lib/cloud/guest';
 import { initFunnel, noteFunnel } from '@/lib/cloud/funnel';
+import { clearGuestSave, loadGuestSave, startGuestSave } from '@/lib/cloud/guestSave';
 import { browserLanguage } from '@/lib/cloud/howto';
 import { mergeCloudPayloads } from '@/lib/cloud/merge';
 import { clearSession, loadSession, saveSession } from '@/lib/cloud/session';
@@ -22,12 +23,14 @@ import { exportCloudPayload, restoreFromCloud, snapshotKey, startSync } from '@/
 import { prefetchContentPacks } from '@/lib/games/content/webPacks';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { chooseGateLanguage, currentLanguage, gateLanguage, setLanguage, t } from '@/lib/i18n';
+import { captureLearnLink } from '@/lib/learnLink';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
 
 // The web gate above the whole app (app/_layout.tsx, web only): with a session there is no app tree until the saved
 // progress is in the local DB, so the app's own DB start-up already sees it. Then the sync runs for as long as the page lives.
 // Without a session the visitor is a guest (lib/cloud/guest.ts): a first visit goes straight to the onboarding, a later one meets
-// the welcome screen first (Sign in / Create account / Skip). A guest has no restore and no sync; a modal over the app shows
+// the welcome screen first (Sign in / Create account / Skip), unless this browser holds a guest's progress (lib/cloud/guestSave.ts):
+// then the app opens where the guest left it. A guest has no sync; a modal over the app shows
 // what a screen asks for: the how-to video and the sign-in from the first question, the create-account form from the done screen.
 type Phase = 'boot' | 'contentError' | 'welcome' | 'guest' | 'loading' | 'error' | 'ready';
 // A request that never answers must not leave the visitor with a spinner: after this long the cat offers a page reload. The load
@@ -176,8 +179,22 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     // from now on this browser is a returning one, with or without a session (a dead token then lands on the welcome screen)
     markVisited();
     initFunnel();
-    if (token.current) void restore(token.current);
-    else setPhase(returning ? 'welcome' : 'guest');
+    captureLearnLink();
+    if (token.current) {
+      void restore(token.current);
+      return;
+    }
+    const saved = loadGuestSave();
+    if (saved !== null) {
+      try {
+        await restoreFromCloud(saved);
+        setPhase('guest');
+        return;
+      } catch {
+        clearGuestSave(); // not readable: a fresh start instead of the same error on every visit
+      }
+    }
+    setPhase(returning ? 'welcome' : 'guest');
   }, [restore]);
 
   useEffect(() => {
@@ -193,6 +210,18 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     setCloudGuest(phase === 'guest');
     return () => setCloudGuest(false);
   }, [phase]);
+
+  // a guest's progress is kept on this browser until an account takes it over
+  const stopGuestSave = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (phase !== 'guest') return;
+    stopGuestSave.current = startGuestSave();
+    return () => stopGuestSave.current?.();
+  }, [phase]);
+  const endGuestSave = () => {
+    stopGuestSave.current?.();
+    clearGuestSave();
+  };
 
   // the first time app content is visible, once per browser
   useEffect(() => {
@@ -217,6 +246,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
       saveSession({ name: data.displayName, token: data.token });
       token.current = data.token;
       stopSync.current = startSync(data.token, null, restartAtLogin, data.rev);
+      endGuestSave();
       setPhase('ready');
       return;
     }
@@ -226,6 +256,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
       // the export failed: the restart below still loads the account as it is
     }
     saveSession({ name: data.displayName, token: data.token });
+    endGuestSave();
     window.location.reload();
   };
 
