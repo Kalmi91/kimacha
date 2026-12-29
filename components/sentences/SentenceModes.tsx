@@ -380,7 +380,6 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
         keyboardOpen={kbHeight > 0}
         dockH={dockH}
         onDockHeight={setDockH}
-        compact={mode === 'talk'}
         gradeButtons
         wrongNote={tries === 0 ? (typed) => (similarFor(typed) ? s.again : s.sameAgain) : undefined}
         speakOnPress
@@ -392,7 +391,8 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: spacing.xl },
+  // a phone browser with the keyboard open leaves about 190 px to the scroller: no empty band above the docked button
+  container: { flex: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.md },
   centered: { justifyContent: 'center' },
   fill: { flex: 1 },
   modes: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
