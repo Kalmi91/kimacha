@@ -71,6 +71,9 @@ interface Props {
   spoken?: { text: string; locale: string };
   // The words in the empty field; absent = "Type the sentence".
   placeholder?: string;
+  // Little height: small padding and the speaker button beside the sentence, so that what stands above the card stays in
+  // view with the keyboard and the accent keys open (the conversation).
+  compact?: boolean;
   // A line under a wrong answer: what comes next (from the answer as typed).
   wrongNote?: (typed: string) => string;
 }
@@ -133,6 +136,7 @@ export default function TypedSentenceCard({
   hideSpeak = false,
   spoken,
   placeholder,
+  compact = false,
   wrongNote,
 }: Props) {
   const { theme } = useTheme();
@@ -218,6 +222,9 @@ export default function TypedSentenceCard({
   // A listening step shows the prompt once the answer was checked (it stays after an edit that clears the verdict).
   const revealed = !listening || !!result || missed;
 
+  const prompt = revealed && !hideSource && <HintedSentence text={sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, compact && styles.promptText, { color: colors.text }]} />;
+  const speaker = speakOnPress && !listening && !hideSpeak && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />;
+
   // The input and the feedback stay in the scrollable card; Check / Next is
   // a bar docked to the bottom of the screen (a direct child of the parent's KeyboardAvoidingView,
   // like on the PCIC word card), on the keyboard's top edge.
@@ -237,7 +244,7 @@ export default function TypedSentenceCard({
         }}
       >
         {top}
-        <Card classicStyle={[styles.card, !!top && styles.low]} boxStyle={[styles.brutalCard, !!top && styles.low]}>
+        <Card classicStyle={[styles.card, !!top && styles.low, compact && styles.compact]} boxStyle={[styles.brutalCard, !!top && styles.low, compact && styles.compact]}>
           {listening && (
             <>
               <SpeakButton
@@ -253,8 +260,7 @@ export default function TypedSentenceCard({
               {!result && <Text style={[styles.listenHint, { color: colors.tabIconDefault }]}>{s.sentenceTab.listenTypeHint}</Text>}
             </>
           )}
-          {revealed && !hideSource && <HintedSentence text={sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, { color: colors.text }]} />}
-          {speakOnPress && !listening && !hideSpeak && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />}
+          {compact && (prompt || speaker) ? <View style={styles.promptRow}>{prompt}{speaker}</View> : <>{prompt}{speaker}</>}
 
           <AnswerInput
             target={lang ?? ''}
@@ -330,6 +336,9 @@ const styles = StyleSheet.create({
   card: { borderRadius: 20, padding: 24, alignItems: 'center', minHeight: 280, gap: 16 },
   brutalCard: { padding: 24, alignItems: 'center', minHeight: 280, gap: 16 },
   // with something above it the card is only as tall as its content
+  compact: { paddingVertical: 12, gap: 10 },
+  promptRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, maxWidth: '100%' },
+  promptText: { flexShrink: 1, fontSize: 18 },
   low: { minHeight: 0, paddingHorizontal: 12 },
   compareNote: { fontSize: 14, textAlign: 'center' },
   scroll: { flex: 1 },
