@@ -561,6 +561,9 @@ export function checkTranslation(typed: string, accepted: string, side: AnswerSi
   }
   const plainTyped = stripSentencePunct(typed);
   const forms = side === 'hu' ? hungarianForms : spanishForms;
+  // Most right answers are written in the data word for word: the long way round is for the others.
+  const exact = answers.find((answer) => stripSentencePunct(answer) === plainTyped);
+  if (exact) return { ok: true, best: side === 'hu' ? answers[0] : exact };
   let sameWords = false;
   const right = answers.find((answer) =>
     [answer, ...forms(answer, prompt)].some((form) => {
