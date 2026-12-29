@@ -234,7 +234,6 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
 
   const bubble = (who: 'ana' | 'me', es: string, key: string, playable = false) => (
     <View key={key} testID={`talk-${who}`} style={[styles.bubble, themedEdgeStyle(g), who === 'ana' ? styles.left : styles.right, { backgroundColor: who === 'ana' ? colors.card : colors.tint, borderColor: who === 'ana' ? colors.border : colors.tint }]}>
-      {who === 'ana' && <Text style={[styles.small, muted]}>{set.partner}</Text>}
       <View style={styles.bubbleRow}>
         <Text style={[styles.said, { color: who === 'ana' ? colors.text : colors.onTint }]}>{es}</Text>
         {playable && <SpeakButton testID="talk-speak" onPress={() => { stopSpeech(); speak(es, speechLang(target), { gender: 'f' }); }} style={styles.speak} iconStyle={styles.speakIcon} />}
@@ -321,11 +320,10 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
   const text = pair[0];
   const shown = acceptedAnswers(pair[1])[0];
   const item = word ? findPcicItem(word.id) : undefined;
-  const answering = mode === 'talk' && !alt;
-  const write = { en: s.writeEn, es: s.writeEs, hu: s.writeHu, de: s.writeDe };
-  const answer = { en: s.answerEn, es: s.answerEs, hu: s.answerHu, de: s.answerDe };
+  // The empty field says what to do: "Answer in Spanish" in a talk, else "Type the sentence here in ...".
   const field = { en: s.typeEn, es: s.typeEs, hu: s.typeHu, de: s.typeDe };
-  const task = dir === 'en-es' ? (answering ? answer[target] : write[target]) : answering ? s.partnerSays(set.partner) : write[source];
+  const answer = { en: s.answerEn, es: s.answerEs, hu: s.answerHu, de: s.answerDe };
+  const task = dir === 'en-es' && mode === 'talk' && !alt ? answer[target] : field[dir === 'en-es' ? target : source];
 
   const top = (
     <View style={styles.top}>
@@ -340,19 +338,12 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
       ))}
       {mode === 'talk' && talk && talkData && line && (
         <>
-          <Text style={[styles.small, muted]}>{`${talkData.title} · ${talk.lines.length} / ${talkData.turns.length}`}</Text>
+          <Text style={[styles.small, muted]}>{`${set.partner} · ${talkData.title} · ${talk.lines.length} / ${talkData.turns.length}`}</Text>
           <View style={styles.lines}>
             {spokenLines(talk, talkData).slice(-2).map((l, i) => bubble(l.who, l.es, `${talk.lines.length}-${i}`))}
             {line.turn.who === 'ana' && !alt && bubble('ana', text, 'now', true)}
           </View>
         </>
-      )}
-      {/* A growing sentence says in the field itself which language to write in. */}
-      {mode === 'talk' && (
-        <View style={styles.row}>
-          <Text testID="sentence-mode-task" style={[styles.task, ink]}>{task}</Text>
-          <Text style={[styles.small, muted]}>{s.words(wordCount(text))}</Text>
-        </View>
       )}
       {glosses.map((id) => {
         const m = meaning(id);
@@ -376,7 +367,7 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
         sourceSentence={dir === 'en-es' ? shown : text}
         targetSentence={dir === 'en-es' ? text : shown}
         check={check}
-        placeholder={field[dir === 'en-es' ? target : source]}
+        placeholder={task}
         hideSource={mode === 'talk' && dir === 'es-en' && !alt}
         lang={dir === 'en-es' ? target : source}
         strictAccents={strictAccents}
@@ -400,7 +391,8 @@ export default function SentenceModes({ set, level, levels, onPickLevel }: { set
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: spacing.xl },
+  // a phone browser with the keyboard open leaves about 190 px to the scroller: no empty band above the docked button
+  container: { flex: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.md },
   centered: { justifyContent: 'center' },
   fill: { flex: 1 },
   modes: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
@@ -411,7 +403,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   built: { flex: 1, fontSize: 16 },
   small: { fontSize: 13 },
-  task: { flex: 1, fontSize: 16, fontWeight: '600' },
   gloss: { fontSize: 15 },
   lines: { gap: spacing.sm },
   bubble: { maxWidth: '82%', borderWidth: 1, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 8 },

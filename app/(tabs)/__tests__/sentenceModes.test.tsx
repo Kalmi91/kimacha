@@ -59,7 +59,7 @@ beforeEach(async () => {
 
 type Screen = ReturnType<typeof render>;
 const answer = async (r: Screen, text: string) => {
-  fireEvent.changeText(r.getByPlaceholderText(/^Type the sentence/), text);
+  fireEvent.changeText(r.getByPlaceholderText(/^(Type the sentence|Answer in)/), text);
   fireEvent.press(r.getByText('✓ Check'));
   await flush();
 };
@@ -187,15 +187,15 @@ describe('the conversation', () => {
     await flush();
     const start = await talk();
     const ana = currentLine(start, findTalk(start.talkId)!)!;
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe('What does Ana say?');
+    expect(r.getByPlaceholderText(/^Type the sentence here/)).toBeTruthy();
     await answer(r, ana.pair[1].split(' / ')[0]);
     await goOn(r);
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe('Answer in Spanish');
+    expect(r.getByPlaceholderText('Answer in Spanish')).toBeTruthy();
     r.unmount();
     const again = render(<SentencesScreen />);
     await flush();
     expect(again.getByTestId('sentence-mode-talk').props.accessibilityState.selected).toBe(true);
-    expect(again.getByTestId('sentence-mode-task').props.children).toBe('Answer in Spanish');
+    expect(again.getByPlaceholderText('Answer in Spanish')).toBeTruthy();
   });
 });
 
@@ -221,7 +221,7 @@ describe('Hungarian from Spanish', () => {
     expect(r.getByTestId('sentence-mode-done')).toBeTruthy();
     fireEvent.press(r.getByTestId('sentence-mode-talk'));
     await flush();
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe('What does Anna say?');
+    expect(r.getByPlaceholderText(/^Type the sentence here/)).toBeTruthy();
   });
 
   it('has a growing sentence at A2 with no word learned yet', async () => {
@@ -257,11 +257,11 @@ describe.each([
     expect(r.getByTestId('sentence-mode-done')).toBeTruthy();
     fireEvent.press(r.getByTestId('sentence-mode-talk'));
     await flush();
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe(`What does ${partner} say?`);
+    expect(r.getByPlaceholderText(/^Type the sentence here/)).toBeTruthy();
     const now = (await loadResumeValue(getDb(), `sentences-talk:${pair}:A1`)) as TalkRound;
     await answer(r, currentLine(now, findTalk(now.talkId, sentenceSetFor(target, source)!.talks)!)!.pair[1].split(' / ')[0]);
     await goOn(r);
-    expect(r.getByTestId('sentence-mode-task').props.children).toBe(reply);
+    expect(r.getByPlaceholderText(reply)).toBeTruthy();
   });
 });
 
