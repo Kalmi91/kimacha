@@ -14,9 +14,9 @@ jest.mock('expo-router', () => ({
 
 import { act, fireEvent, render } from '@testing-library/react-native';
 
+import { setLanguage } from '@/lib/i18n';
 import { setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
 import { getDb } from '@/lib/database';
-import { setLanguage } from '@/lib/i18n';
 import { loadBand } from '@/lib/pcicBands';
 import OnboardingScreen from '../onboarding';
 
