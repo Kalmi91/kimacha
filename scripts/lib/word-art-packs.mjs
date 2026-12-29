@@ -38,7 +38,10 @@ export function writeWordArtPacks(root, dist) {
   const looks = {};
   for (const look of readdirSync(art, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'rooftop').map((d) => d.name).sort()) {
     const files = readdirSync(join(art, look), { recursive: true }).filter((f) => f.endsWith('.webp'))
-      .map((f) => ({ key: basename(f, '.webp'), data: readFileSync(join(art, look, f)) }))
+      .map((f) => {
+        const newer = join(root, 'assets', 'word-art-newer', look, basename(f)); // data/wordArtNewer.ts
+        return { key: basename(f, '.webp'), data: readFileSync(existsSync(newer) ? newer : join(art, look, f)) };
+      })
       .sort((a, b) => (a.key < b.key ? -1 : 1));
     const packs = Array.from({ length: PACKS }, () => []);
     const hash = createHash('sha256');

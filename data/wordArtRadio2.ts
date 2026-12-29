@@ -109,7 +109,7 @@ export const WORD_ART_RADIO_2: Record<string, { source: ImageSourcePropType }> =
   purple: { get source() { return require('../assets/word-art/radio/purple.webp'); } },
   pyjamas: { get source() { return require('../assets/word-art/radio/pyjamas.webp'); } },
   'quick-answer': { get source() { return require('../assets/word-art/radio/quick-answer.webp'); } },
-  quiet: { get source() { return require('../assets/word-art/radio/quiet.webp'); } },
+  quiet: { get source() { return require('../assets/word-art-newer/radio/quiet.webp'); } },
   'quiet-sound': { get source() { return require('../assets/word-art/radio/quiet-sound.webp'); } },
   rabbit: { get source() { return require('../assets/word-art/radio/rabbit.webp'); } },
   radiator: { get source() { return require('../assets/word-art/radio/radiator.webp'); } },
