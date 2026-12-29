@@ -4,7 +4,8 @@
 // in the Words tab, may be in it.
 
 import { isKnownWord, sentenceTokens } from '@/lib/knownSentence';
-import { acceptedAnswers, canonicalEnglish, type AnswerSide } from '@/lib/sentenceAnswers';
+import { acceptedAnswers, type AnswerSide } from '@/lib/sentenceAnswers';
+import { canonicalEnglish } from '@/lib/sentenceEnglish';
 import { wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import { ALL_PAIRS } from '@/lib/sentenceTalk';
 
