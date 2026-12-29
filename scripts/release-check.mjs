@@ -233,7 +233,7 @@ async function firstVisit(page) {
 
 async function account(page) {
   const name = `proba${Date.now().toString(36)}`;
-  const pin = '482167';
+  const pin = '4821';
   const signIn = async (button) => {
     await page.reset(VISITED);
     await page.open();

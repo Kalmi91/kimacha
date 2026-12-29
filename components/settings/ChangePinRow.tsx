@@ -43,8 +43,8 @@ export default function ChangePinRow({ Row }: { Row: (props: { onPress?: () => v
     }
   };
 
-  const field = (testID: string, label: string, value: string, onChange: (v: string) => void) => (
-    <PinInput testID={testID} label={label} placeholder={label} value={value} onChange={(v) => { onChange(v); setNote(null); }} onSubmit={save} />
+  const field = (testID: string, label: string, value: string, onChange: (v: string) => void, isNew = false) => (
+    <PinInput testID={testID} label={label} placeholder={label} value={value} onChange={(v) => { onChange(v); setNote(null); }} onSubmit={save} isNew={isNew} />
   );
 
   return (
@@ -56,7 +56,7 @@ export default function ChangePinRow({ Row }: { Row: (props: { onPress?: () => v
         <View style={styles.form}>
           <Text style={[styles.text, { color: colors.textMuted }]}>{s.pinChangeHint}</Text>
           {field('change-pin-current', s.pinCurrent, pin, setPin)}
-          {field('change-pin-new', s.pinNew, newPin, setNewPin)}
+          {field('change-pin-new', s.pinNew, newPin, setNewPin, true)}
           {note ? <Text testID="change-pin-note" style={[styles.text, { color: note.bad ? colors.dangerText : colors.text }]}>{note.text}</Text> : null}
           <ActionButton
             testID="change-pin-save"

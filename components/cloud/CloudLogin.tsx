@@ -8,7 +8,7 @@ import { ActionButton, TitleText, themedInputStyle } from '@/components/grammar/
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { login, type CloudFailure, type LoginData } from '@/lib/cloud/api';
-import { NAME_MAX, PIN_MAX, isValidName, isValidNewPin, isValidPin } from '@/lib/cloud/validate';
+import { NAME_MAX, PIN_MAX, PIN_NEW_LEN, isValidName, isValidNewPin, isValidPin } from '@/lib/cloud/validate';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { pairOf } from '@/lib/languagePair';
@@ -16,7 +16,7 @@ import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
 import { useWideLayout } from '@/lib/useWideLayout';
 
-// The web sign-in screen: name + PIN (6-8 digits for a new account, an older one may have 4). A new name makes a new account, a known name with the right PIN
+// The web sign-in screen: name + PIN (4 digits for a new account, an older one may have up to 8). A new name makes a new account, a known name with the right PIN
 // brings the saved progress back. The caller (CloudGate) takes over once login() answered with a token.
 // `mode` only changes the texts (what to type where); the backend call is the same. `onBack` adds a Back button.
 export function errorText(failure: CloudFailure): string {
@@ -44,8 +44,8 @@ export function errorText(failure: CloudFailure): string {
 // What the visitor can correct; anything else is an outage.
 const LEARNER_ERRORS: CloudFailure['error'][] = ['bad_pin', 'locked', 'bad_input', 'name_taken', 'no_account', 'signup_limit'];
 
-// A PIN field: digits only, hidden. Also the two fields of the PIN change (components/settings/ChangePinRow.tsx).
-export function PinInput({ testID, label, placeholder, value, onChange, onSubmit }: { testID: string; label: string; placeholder: string; value: string; onChange: (v: string) => void; onSubmit: () => void }) {
+// A PIN field: digits only, hidden. `isNew`: it takes a new PIN, so no more digits than one may have. Also the two fields of the PIN change (components/settings/ChangePinRow.tsx).
+export function PinInput({ testID, label, placeholder, value, onChange, onSubmit, isNew }: { testID: string; label: string; placeholder: string; value: string; onChange: (v: string) => void; onSubmit: () => void; isNew?: boolean }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -58,7 +58,7 @@ export function PinInput({ testID, label, placeholder, value, onChange, onSubmit
       onChangeText={(v) => onChange(v.replace(/\D/g, ''))}
       placeholder={placeholder}
       placeholderTextColor={colors.tabIconDefault}
-      maxLength={PIN_MAX}
+      maxLength={isNew ? PIN_NEW_LEN : PIN_MAX}
       secureTextEntry
       keyboardType="number-pad"
       inputMode="numeric"
@@ -125,6 +125,7 @@ export default function CloudLogin({ mode, onLoggedIn, onBack }: { mode: 'signin
             value={pin}
             onChange={(v) => { setPin(v); setError(null); }}
             onSubmit={submit}
+            isNew={creating}
           />
           {error && LEARNER_ERRORS.includes(error.error) ? <Text testID="cloud-login-error" style={[styles.error, { color: colors.dangerText }]}>{errorText(error)}</Text> : null}
           {error && !LEARNER_ERRORS.includes(error.error) ? <TroubleCat testID="cloud-login-error" detail={errorText(error)} small /> : null}

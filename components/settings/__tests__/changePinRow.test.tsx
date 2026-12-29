@@ -31,17 +31,17 @@ it('sends only a valid new PIN, and says when it is done or why it failed', asyn
   show();
   fireEvent.press(screen.getByTestId('change-pin-row'));
   fireEvent.changeText(screen.getByTestId('change-pin-current'), '1234');
-  fireEvent.changeText(screen.getByTestId('change-pin-new'), '6543');
+  fireEvent.changeText(screen.getByTestId('change-pin-new'), '654');
   await act(async () => void fireEvent.press(screen.getByTestId('change-pin-save')));
   expect(mockChangePin).not.toHaveBeenCalled();
 
   mockChangePin.mockResolvedValueOnce({ ok: false, error: 'bad_pin' });
-  fireEvent.changeText(screen.getByTestId('change-pin-new'), '654321');
+  fireEvent.changeText(screen.getByTestId('change-pin-new'), '4321');
   await act(async () => void fireEvent.press(screen.getByTestId('change-pin-save')));
   expect(screen.getByText('Wrong PIN. Try again.')).toBeTruthy();
 
   mockChangePin.mockResolvedValueOnce({ ok: true, data: {} });
   await act(async () => void fireEvent.press(screen.getByTestId('change-pin-save')));
-  expect(mockChangePin).toHaveBeenLastCalledWith('tok', '1234', '654321');
+  expect(mockChangePin).toHaveBeenLastCalledWith('tok', '1234', '4321');
   expect(screen.getByText('Your PIN is changed. Other devices are signed out.')).toBeTruthy();
 });
