@@ -193,9 +193,10 @@ def collect():
     u = unit("modes/hu", "sentence-modes-hu")
     rows = [r for steps in (rj(DATA / "sentences" / "grow-hu.json") or {}).values() for r in steps]
     rows += [r for talk in rj(DATA / "sentences" / "talks-hu.json") or [] for turn in talk["turns"] for r in turn["lines"]]
+    # " ~ " stands between the Hungarian parts that may change places: it is not shown or said
     for row in rows:
         for lang, text in zip(("hu", "en", "es"), row):
-            put(u, lang, text.split(" / ")[0], "sentence")
+            put(u, lang, text.split(" / ")[0].replace(" ~ ", " "), "sentence")
     # and in German and English, from each of the other languages: one text in four languages; ' /+ ' starts more answers
     u = unit("modes/de-en", "sentence-modes-de-en")
     shared = rj(DATA / "sentences" / "modes-de-en.json") or {"grow": [], "talks": []}

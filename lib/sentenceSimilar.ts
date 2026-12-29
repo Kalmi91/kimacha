@@ -19,7 +19,7 @@ const SMALL = new Set(
 const SHORT = 3;
 
 // Every sentence is looked through after each mistake: its words are cut up once.
-const cut: Record<AnswerSide, Map<string, string[]>> = { en: new Map(), es: new Map(), hu: new Map() };
+const cut: Record<AnswerSide, Map<string, string[]>> = { en: new Map(), es: new Map(), hu: new Map(), de: new Map() };
 function wordsOf(text: string, side: AnswerSide): string[] {
   let words = cut[side].get(text);
   if (!words) {
