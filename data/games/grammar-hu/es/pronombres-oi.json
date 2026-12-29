@@ -260,5 +260,10 @@
  "bottle": "üveg, palack",
  "madam, lady": "asszony, hölgy",
  "number": "szám",
- "photo": "fotó"
+ "photo": "fotó",
+ "deck::pronombres-oi::yo::pronombre de objeto indirecto": "nekem (névmás az ige előtt)",
+ "deck::pronombres-oi::tú::pronombre de objeto indirecto": "neked (névmás az ige előtt)",
+ "deck::pronombres-oi::él/ella/usted::pronombre de objeto indirecto": "neki (névmás az ige előtt)",
+ "deck::pronombres-oi::nosotros::pronombre de objeto indirecto": "nekünk (névmás az ige előtt)",
+ "deck::pronombres-oi::ellos/ellas/ustedes::pronombre de objeto indirecto": "nekik (névmás az ige előtt)"
 }

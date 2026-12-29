@@ -447,4 +447,5 @@ export interface LessonV2 {
   items: (GrammarGapItem | GrammarMarkItem | MatchItem | FormItem | WhyItem | TransformItem | SpotItem | OrderItem | DictationItem | WriteItem | ClozeItem | FixItem | BankItem | NounItem)[];
   focusTopic?: string; // word topic whose cards belong to the lesson's word set alongside the transform words
   noWordDeck?: boolean; // this lesson has no "Practice the words" deck (switches off the automatic word deck)
+  deckPrompts?: { hu?: Record<string, string>; de?: Record<string, string> }; // table-deck prompts by cell id, never in the lesson JSON: laid over it from the sidecars (lib/grammar/overlay.ts)
 }

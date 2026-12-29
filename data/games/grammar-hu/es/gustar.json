@@ -256,5 +256,15 @@
  "I don't like fish.": "Nem szeretem a halat.",
  "What music do you like?": "Milyen zenét szeretsz?",
  "We like animals a lot.": "Nagyon szeretjük az állatokat.",
- "My parents like walking.": "A szüleim szeretnek sétálni."
+ "My parents like walking.": "A szüleim szeretnek sétálni.",
+ "deck::gustar-presente::yo::gustar + una cosa": "nekem tetszik (egy dolog)",
+ "deck::gustar-presente::yo::gustar + varias cosas": "nekem tetszenek (több dolog)",
+ "deck::gustar-presente::tú::gustar + una cosa": "neked tetszik (egy dolog)",
+ "deck::gustar-presente::tú::gustar + varias cosas": "neked tetszenek (több dolog)",
+ "deck::gustar-presente::él/ella/usted::gustar + una cosa": "neki tetszik (egy dolog)",
+ "deck::gustar-presente::él/ella/usted::gustar + varias cosas": "neki tetszenek (több dolog)",
+ "deck::gustar-presente::nosotros::gustar + una cosa": "nekünk tetszik (egy dolog)",
+ "deck::gustar-presente::nosotros::gustar + varias cosas": "nekünk tetszenek (több dolog)",
+ "deck::gustar-presente::ellos/ellas/ustedes::gustar + una cosa": "nekik tetszik (egy dolog)",
+ "deck::gustar-presente::ellos/ellas/ustedes::gustar + varias cosas": "nekik tetszenek (több dolog)"
 }

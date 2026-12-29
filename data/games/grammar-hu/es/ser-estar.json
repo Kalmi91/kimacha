@@ -265,5 +265,15 @@
  "Ana is not my sister.": "Ana nem a nővérem.",
  "We are very happy with the house.": "Nagyon elégedettek vagyunk a házzal.",
  "Ser says who or what someone is, where they are from and what they are always like: son de México.": "A ser azt mondja meg, ki vagy mi valaki, honnan való és milyen: son de México.",
- "My shoes are from Mexico.": "A cipőm Mexikóból való."
+ "My shoes are from Mexico.": "A cipőm Mexikóból való.",
+ "deck::ser-presente::yo::ser": "én vagyok (azonosság)",
+ "deck::ser-presente::tú::ser": "te vagy (azonosság)",
+ "deck::ser-presente::él/ella/usted::ser": "ő van (azonosság)",
+ "deck::ser-presente::nosotros::ser": "mi vagyunk (azonosság)",
+ "deck::ser-presente::ellos/ellas/ustedes::ser": "ők vannak (azonosság)",
+ "deck::estar-presente::yo::estar": "én vagyok (állapot, hely)",
+ "deck::estar-presente::tú::estar": "te vagy (állapot, hely)",
+ "deck::estar-presente::él/ella/usted::estar": "ő van (állapot, hely)",
+ "deck::estar-presente::nosotros::estar": "mi vagyunk (állapot, hely)",
+ "deck::estar-presente::ellos/ellas/ustedes::estar": "ők vannak (állapot, hely)"
 }

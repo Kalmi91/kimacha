@@ -253,5 +253,17 @@
  "Each word asks about something different: quién = the person, cómo = the condition.": "Minden kérdőszó mást kérdez: quién = személy, cómo = állapot.",
  "Each word asks about something different: por qué = the reason, adónde = the place.": "Minden kérdőszó mást kérdez: por qué = ok, adónde = hely.",
  "Each word asks about something different: cuándo = the day.": "Minden kérdőszó mást kérdez: cuándo = nap.",
- "Each word asks about something different: qué = the thing.": "Minden kérdőszó mást kérdez: qué = dolog."
+ "Each word asks about something different: qué = the thing.": "Minden kérdőszó mást kérdez: qué = dolog.",
+ "deck::interrogativos::what": "mi, mit",
+ "deck::interrogativos::who": "ki",
+ "deck::interrogativos::where": "hol",
+ "deck::interrogativos::where to": "hová",
+ "deck::interrogativos::when": "mikor",
+ "deck::interrogativos::how": "hogyan",
+ "deck::interrogativos::how much": "mennyi",
+ "deck::interrogativos::how much (fem.)": "mennyi (nőnemű szó előtt)",
+ "deck::interrogativos::how many": "hány (hímnemű szó előtt)",
+ "deck::interrogativos::which": "melyik",
+ "deck::interrogativos::why": "miért",
+ "deck::interrogativos::where from": "honnan"
 }
