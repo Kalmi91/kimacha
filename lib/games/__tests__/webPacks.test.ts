@@ -41,7 +41,7 @@ describe('web content packs', () => {
     expect(prefetchContentPacks()).toBe(first);
     await first;
     await prefetchContentPacks();
-    expect(mockFetch.mock.calls.map((c) => c[0]).sort()).toEqual(['/content/p1.json', '/content/p2.json', '/content/word-art.json']);
+    expect(mockFetch.mock.calls.map((c) => c[0]).sort()).toEqual(['/content/p1.json', '/content/p2.json', '/content/sentences-de-en.json', '/content/word-art.json']);
   });
 
   it('rejects on a bad status and on a network error, and each time the next call tries again', async () => {

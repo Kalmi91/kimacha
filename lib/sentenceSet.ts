@@ -8,8 +8,7 @@ import type { Lang } from '@/lib/languagePair';
 import { PCIC_LEVELS, getPcicTarget, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
 import growB1 from '@/data/sentences/grow-b1.json';
 import growHu from '@/data/sentences/grow-hu.json';
-import modesDeEn from '@/data/sentences/modes-de-en.json';
-import wordsDeEn from '@/data/sentences/modes-de-en-words.json';
+import { modesDeEn, type SharedRow } from '@/data/sentences/modesDeEn';
 import talksB1 from '@/data/sentences/talks-b1.json';
 import talksHu from '@/data/sentences/talks-hu.json';
 import { exampleIn } from '@/lib/pcicItemText';
@@ -101,12 +100,6 @@ function hungarianFrom(source: 'en' | 'es'): SentenceSet {
 // ---- German and English ----
 
 const COLUMNS: readonly Lang[] = ['de', 'en', 'hu', 'es'];
-type SharedRow = [de: string, en: string, hu: string, es: string];
-interface SharedData {
-  /** `de` and `en`: for each word card its sentences among `rows`, the shortest first. */
-  grow: { rows: SharedRow[]; de: Record<string, number[]>; en: Record<string, number[]> }[];
-  talks: { id: string; level: string; title: SharedRow; turns: SharedRow[][] }[];
-}
 
 /** What stands after ' /+ ' is right only between English and another language: "you" is du, Sie and ihr. */
 const columnOf = (text: string, withEnglish: boolean): string => (withEnglish ? text.replace(' /+ ', ' / ') : text.split(' /+ ')[0]);
@@ -138,13 +131,13 @@ const loving = (text: string, target: 'de' | 'en', source: Lang, shown: string):
   source === 'hu' && /\bszeret(em|i|ed)?\b/i.test(shown) ? LOVE[target].filter(([from]) => from.test(text)).slice(0, 1).map(([from, to]) => text.replace(from, to)) : [];
 
 function sharedFrom(target: 'de' | 'en', source: Lang): SentenceSet {
-  const data = modesDeEn as unknown as SharedData;
+  const data = modesDeEn();
   const [to, from] = [COLUMNS.indexOf(target), COLUMNS.indexOf(source)];
   const withEnglish = target === 'en' || source === 'en';
   const orders: Orders = new Map();
   const pairOfRow = (row: SharedRow): SentencePair => [firstOf(orders, columnOf(row[to], withEnglish)), columnOf(row[from], withEnglish), acceptedAnswers(row[1])[0]];
   const grow: Record<string, SentencePair[]> = {};
-  for (const group of [...data.grow, ...(wordsDeEn as unknown as Pick<SharedData, 'grow'>).grow]) {
+  for (const group of data.grow) {
     const rows = group.rows.map(pairOfRow);
     for (const [id, own] of Object.entries(group[target])) grow[id] = own.map((at) => rows[at]);
   }
