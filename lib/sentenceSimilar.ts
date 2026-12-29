@@ -17,11 +17,20 @@ const SMALL = new Set(
 /** A sentence of 2 words may be answered with one of 3; else a similar one is not longer (unless nothing else has the word). */
 const SHORT = 3;
 
-const wordsOf = (text: string, side: AnswerSide): string[] => (side !== 'en' ? sentenceTokens(text, side) : canonicalEnglish(text).split(' ').filter(Boolean));
+// Every sentence is looked through after each mistake: its words are cut up once.
+const cut: Record<AnswerSide, Map<string, string[]>> = { en: new Map(), es: new Map(), hu: new Map() };
+function wordsOf(text: string, side: AnswerSide): string[] {
+  let words = cut[side].get(text);
+  if (!words) {
+    words = side !== 'en' ? sentenceTokens(text, side) : canonicalEnglish(text).split(' ').filter(Boolean);
+    cut[side].set(text, words);
+  }
+  return words;
+}
 
 /** The words of the right answer that the typed one does not have. */
 export function missedWords(typed: string, best: string, side: AnswerSide): string[] {
-  const own = new Set(wordsOf(typed, side));
+  const own = new Set(side !== 'en' ? sentenceTokens(typed, side) : canonicalEnglish(typed).split(' '));
   const all = [...new Set(wordsOf(best, side))];
   const missed = all.filter((w) => !own.has(w));
   const main = (words: string[]) => words.filter((w) => !SMALL.has(w));
@@ -77,6 +86,8 @@ export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = A
     if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
     const fresh = words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
     const changed = Math.max(words.length, own.length) - shared(words, own);
+    // the same words with other punctuation ("¡Felicidades, Ana!" for "Felicidades, Ana.") are no other sentence
+    if (changed === 0) continue;
     const score = covers * 10 - changed * 4 - fresh * 5 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length);
     if (!found || score > found.score) found = { pair: one, score };
   }

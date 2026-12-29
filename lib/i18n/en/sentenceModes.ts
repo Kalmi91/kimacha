@@ -15,6 +15,7 @@ export default {
     soon: 'Coming up next',
     newWord: 'New word',
     again: 'Next comes a similar sentence with the word you missed',
+    sameAgain: 'Next comes the same sentence once more',
     score: (right: number, all: number) => `${right} of ${all} answers right`,
     length: (n: number) => `You are at sentences of ${n} words now`,
     growDone: 'Round done',

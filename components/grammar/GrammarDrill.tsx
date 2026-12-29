@@ -33,6 +33,7 @@ import type { KindRun } from '@/lib/grammar/lessonScore';
 import { useGrammarRoundProgress } from '@/lib/grammar/useGrammarRoundProgress';
 import { buildGlossMap } from '@/lib/games/gloss';
 import { hashString } from '@/lib/shuffle';
+import { useCheckedEnd } from '@/lib/useCheckedEnd';
 import GlossText from '@/components/games/GlossText';
 import { GlossRuns, useLessonGloss } from '@/components/grammar/LessonGloss';
 import RoundHeader from '@/components/RoundHeader';
@@ -217,6 +218,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     if (id) onItemChange?.(id);
   }, [round, index, onItemChange]);
 
+  const checkedEnd = useCheckedEnd();
   const lessonGloss = useLessonGloss();
   const roundItem = round[index];
   if (!roundItem) return null;
@@ -233,11 +235,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     // parent computes the `seen` map from them); the other branches get the earlier
     // 2-argument call, so the existing onFinish tests
     // (toHaveBeenCalledWith(correct, total)) don't break.
-    onRoundStats?.({
-      bestCombo: bestComboRef.current,
-      seconds: secondsSince(startedAt),
-      misses: missesRef.current,
-    });
+    onRoundStats?.({ bestCombo: bestComboRef.current, seconds: secondsSince(startedAt), misses: missesRef.current });
     if (useTransformRounds || kindSeen) onFinish(finalCorrectCount, totalUnits, round.map((r) => r.item.id));
     else onFinish(finalCorrectCount, totalUnits);
   };
@@ -290,7 +288,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
 
   if (!isChoiceRoundItem(roundItem)) {
     return (
-      <ScrollView testID="grammar-drill-scroll" style={{ backgroundColor: colors.background }} contentContainerStyle={[styles.body, themedDockPad(g)]} keyboardShouldPersistTaps="handled">
+      <ScrollView {...checkedEnd.scroll} testID="grammar-drill-scroll" style={{ backgroundColor: colors.background }} contentContainerStyle={[styles.body, themedDockPad(g)]} keyboardShouldPersistTaps="handled">
         {header}
         {isMatchItem(roundItem.item) ? (
           <MatchDrillItem key={roundItem.item.id} item={roundItem.item} lesson={topic} contentLang={contentLang} learnedLang={learnedLang} huText={contentLang === 'hu' ? huPairMap(learnedLang, topic.topic) : null} colors={colors} s={s} onDone={completeItem} />
@@ -337,6 +335,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
             lessonItems={topic.items}
             lessonBody={topic.body}
             lessonTopic={topic.topic}
+            onChecked={checkedEnd.mark}
             onDone={(ok, _mistyped, given) => completeItem(ok, undefined, given)}
           />
         )}

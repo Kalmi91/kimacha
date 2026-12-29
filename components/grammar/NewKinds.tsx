@@ -150,6 +150,7 @@ export function OrderDrillItem({
   item,
   contentLang,
   lessonItems = [],
+  onChecked,
   onDone,
 }: {
   item: OrderItem;
@@ -157,6 +158,7 @@ export function OrderDrillItem({
   contentLang: Lang;
   /** The items of the item's lesson: the unneeded tiles are words of their sentences. */
   lessonItems?: readonly unknown[];
+  onChecked?: () => void;
   onDone: (correct: boolean, mistyped?: boolean, given?: string) => void;
 }) {
   const s = t();
@@ -173,6 +175,7 @@ export function OrderDrillItem({
         onBuilt={(b) => {
           built.current = b;
         }}
+        onChecked={onChecked}
         onResult={(ok) => onDone(ok, undefined, built.current)}
       />
     </View>
@@ -407,6 +410,7 @@ export function NewKindDrillItem({
   lessonBody,
   lessonTopic,
   onDone,
+  onChecked,
   onShown,
   endOnMiss,
 }: {
@@ -420,6 +424,8 @@ export function NewKindDrillItem({
   lessonBody?: readonly LessonBlock[];
   lessonTopic?: string;
   onDone: (correct: boolean, mistyped?: boolean, given?: string) => void;
+  /** The word order task: Check was pressed (its result and Next stand below the tiles). */
+  onChecked?: () => void;
   /** The typed kinds: the answer is checked and its feedback is on screen, before Next. */
   onShown?: (correct: boolean) => void;
   /** The typed kinds: a wrong answer ends the task at once, without its own feedback card. */
@@ -429,7 +435,7 @@ export function NewKindDrillItem({
     case 'spot':
       return <SpotDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} onDone={onDone} />;
     case 'order':
-      return <OrderDrillItem item={item} contentLang={contentLang} lessonItems={lessonItems} onDone={onDone} />;
+      return <OrderDrillItem item={item} contentLang={contentLang} lessonItems={lessonItems} onChecked={onChecked} onDone={onDone} />;
     case 'dictation':
       return <DictationDrillItem item={item} learnedLang={learnedLang} contentLang={contentLang} strictAccents={strictAccents} onDone={onDone} />;
     case 'write':

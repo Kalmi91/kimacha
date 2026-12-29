@@ -1,5 +1,5 @@
 import { useImperativeHandle, useRef, useState, type Ref } from 'react';
-import { TextInput, type StyleProp, type TextInputProps, type TextStyle } from 'react-native';
+import { Platform, TextInput, type StyleProp, type TextInputProps, type TextStyle } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { useTheme } from '@/lib/ThemeContext';
@@ -30,6 +30,9 @@ type Props = Pick<TextInputProps, 'value' | 'onChangeText' | 'onSubmitEditing' |
   inputRef?: Ref<TextInput>;
 };
 
+// In a browser the focus ring of a field without its own frame follows the corners of the box around it.
+const webBoxCorners = Platform.OS === 'web' ? ({ borderRadius: 'inherit' } as unknown as TextStyle) : null;
+
 // `useAnswerInput`: the same field as `{ row, input }` elements, for callers whose layout or tests need the field as a direct child.
 export function useAnswerInput({ target, cardKey, ready = true, style, value, onChangeText, placeholder, onFocus, onBlur, bare, stockKeyboard, inputRef: outerRef, ...rest }: Props) {
   const { theme } = useTheme();
@@ -49,7 +52,7 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
     <TextInput
       key={cardKey}
       ref={inputRef}
-      style={bare ? style : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: focusColor, borderWidth: 2, ...noWebOutline() }, style]}
+      style={bare ? [webBoxCorners, style] : [styles.input, { color: colors.text, borderColor: colors.tabIconDefault }, themedInputStyle(g), g.soft && focused && { borderColor: focusColor, borderWidth: 2, ...noWebOutline() }, style]}
       value={value} onChangeText={onChangeText} onSelectionChange={accent.onSelectionChange} onPress={onPress}
       onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
       placeholder={bare ? placeholder : placeholder ?? t().card.typeIn(target)}
