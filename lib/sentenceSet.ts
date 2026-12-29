@@ -10,7 +10,7 @@ import talksB1 from '@/data/sentences/talks-b1.json';
 import talksHu from '@/data/sentences/talks-hu.json';
 import { exampleIn } from '@/lib/pcicItemText';
 import { MAX_WORDS, MIN_WORDS } from '@/lib/sentenceAdapt';
-import { acceptedAnswers } from '@/lib/sentenceAnswers';
+import { acceptedAnswers, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
 import { GROW, wordCount, type ModeLang, type SentencePair } from '@/lib/sentenceGrow';
 import { ALL_PAIRS, TALKS, sameMeaning, type Talk } from '@/lib/sentenceTalk';
 
@@ -60,8 +60,15 @@ interface HuTalk {
 }
 
 function hungarianFrom(source: 'en' | 'es'): SentenceSet {
+  // The other correct word orders of a sentence stand after it in the data, or its parts are marked; only the first one is shown.
   const orders: Orders = new Map();
-  const pairOfRow = ([hu, en, es]: HuRow): SentencePair => [firstOf(orders, hu), source === 'en' ? en : es, acceptedAnswers(en)[0]];
+  const pairOfRow = ([hu, en, es]: HuRow): SentencePair => {
+    const written = acceptedAnswers(hu);
+    const text = shownHungarian(written[0]);
+    const others = written[0] === text ? written.slice(1) : written;
+    orders.set(text, [...(orders.get(text) ?? []), ...others]);
+    return [text, source === 'en' ? en : es, acceptedAnswers(en)[0]];
+  };
   const grow = Object.fromEntries(Object.entries(growHu as unknown as Record<string, HuRow[]>).map(([id, rows]) => [id, rows.map(pairOfRow)]));
   const talks = (talksHu as unknown as HuTalk[]).map((talk) => ({
     ...talk,
@@ -78,7 +85,8 @@ function hungarianFrom(source: 'en' | 'es'): SentenceSet {
     written.add(text);
     pairs.push([text, shown, item.exampleEn]);
   }
-  return { target: 'hu', source, partner: 'Anna', grow, talks, pairs, accepted: acceptedIn(pairs, orders) };
+  const accepted = (text: string, shown: string) => [...new Set(acceptedAnswers(sameMeaning(text, shown, pairs)).flatMap((one) => [one, ...[one, ...(orders.get(one) ?? [])].flatMap((form) => withArticle(form, shown)).flatMap(hungarianOrders)]))].join(' / ');
+  return { target: 'hu', source, partner: 'Anna', grow, talks, pairs, accepted };
 }
 
 let spanishSet: SentenceSet | undefined;
