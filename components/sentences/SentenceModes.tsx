@@ -33,7 +33,7 @@ import { newWordsIn, vocabularyOf, wordCount, type Direction, type SentencePair,
 import { mixedUp } from '@/lib/sentenceGrammar';
 import { MODE_LEVELS, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
-import { MAX_MISSED, answerStream, cardsWithBelow, cardsWithMet, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps } from '@/lib/sentenceStream';
+import { MAX_MISSED, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps } from '@/lib/sentenceStream';
 import { buildSentenceQueue, recordTypedWords } from '@/lib/sentenceTab';
 import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { withoutSlips } from '@/lib/sentenceTypo';
@@ -289,8 +289,10 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
       await countLearningToday();
     });
 
+  // At A1 the small words that need no card are explained too, the first time.
+  const smallWords = running && level === 'A1' && pair && stream && learner ? firstSmallWords(pair[0], { lang: target, cards: learner.cards, items: pcicItemsForLevel('A1'), recent: stream.recent }) : [];
   // A learned word is not explained again; one that was met here is, the first time only.
-  const glosses = pair && known ? [...new Set([...(running && !alt && task?.kind === 'new' && task.wordId ? [task.wordId] : []), ...newWordsIn(pair[0], known)])] : [];
+  const glosses = pair && known ? [...new Set([...(running && !alt && task?.kind === 'new' && task.wordId ? [task.wordId] : []), ...newWordsIn(pair[0], known), ...smallWords])] : [];
   const meaning = (id: string): { word: string; means: string } => {
     const item = findPcicItem(id);
     return { word: firstForm((item && wordIn(item, target)) ?? '', target), means: (item && wordIn(item, source)) ?? '' };
