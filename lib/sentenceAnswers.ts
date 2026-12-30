@@ -401,6 +401,12 @@ const HU_SIBLINGS: readonly (readonly [RegExp, readonly (readonly string[])[]])[
   [/\bsisters?\b/, [['nővérem', 'húgom'], ['nővéred', 'húgod'], ['nővére', 'húga'], ['nővéremmel', 'húgommal'], ['nővéremnek', 'húgomnak'], ['nővéremet', 'húgomat']]],
   [/\bbrothers?\b/, [['bátyám', 'öcsém', 'fivérem'], ['bátyád', 'öcséd', 'fivéred'], ['bátyja', 'öccse', 'fivére'], ['bátyámmal', 'öcsémmel', 'fivéremmel'], ['bátyámnak', 'öcsémnek', 'fivéremnek'], ['bátyámat', 'öcsémet', 'fivéremet']]],
 ];
+// A "bag" is a táska, a zacskó or a szatyor unless the English says which one (a paper bag, a small bag).
+const HU_BAG: readonly (readonly string[])[] = [
+  ['táska', 'zacskó', 'szatyor'], ['táskát', 'zacskót', 'szatyrot'], ['táskában', 'zacskóban', 'szatyorban'], ['táskába', 'zacskóba', 'szatyorba'], ['táskából', 'zacskóból', 'szatyorból'],
+  ['táskák', 'zacskók', 'szatyrok'], ['táskákat', 'zacskókat', 'szatyrokat'], ['táskám', 'zacskóm', 'szatyrom'], ['táskámat', 'zacskómat', 'szatyromat'],
+  ['táskámban', 'zacskómban', 'szatyromban'], ['táskádban', 'zacskódban', 'szatyrodban'], ['táskádba', 'zacskódba', 'szatyrodba'], ['táskádat', 'zacskódat', 'szatyrodat'],
+];
 // "live" of where somebody lives
 const HU_LIVE: readonly (readonly string[])[] = [['lakom', 'élek', 'lakok'], ['laksz', 'élsz'], ['lakik', 'él'], ['lakunk', 'élünk'], ['laknak', 'élnek']];
 const HU_HOURS = /^(egy|kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|tizenegy|tizenkettő)kor$/;
@@ -419,6 +425,7 @@ function hungarianForms(sentence: string, english: string): string[] {
   const same = [...HU_SAME];
   if (!/\b(?:older|elder|big|younger|little|baby)\b/.test(prompt)) for (const [word, siblings] of HU_SIBLINGS) if (word.test(prompt)) same.push(...siblings);
   if (/\bliv(?:e|es|ed|ing)\b/.test(prompt)) same.push(...HU_LIVE);
+  if (/\bbags?\b/.test(prompt) && !/\b(?:small|little|paper|plastic|shopping|travel|sleeping) bags?\b/.test(prompt)) same.push(...HU_BAG);
   // "I'd like a coffee" is asked for with both verbs; "I'd like to sleep" only with szeretnék
   if (/\b(?:i'd like|we'd like|would you like|do you want)\b/.test(prompt) && !start.some((w) => /ni$/.test(w))) same.push(...HU_WISH);
   // The verb's ending says who it is: én, te, mi and ti may stay out ("Ő orvos." without its pronoun is no sentence).
