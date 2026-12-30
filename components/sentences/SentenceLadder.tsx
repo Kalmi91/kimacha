@@ -119,6 +119,7 @@ function BuildStep({ entry, target, step, hints, onHint, onChecked, onResult }: 
       sourceHints={hints}
       onSourceHint={onHint}
       speakOnPress
+      noFigure
     />
   );
 }
@@ -137,8 +138,7 @@ function stepName(step: RoundStep, entry: SentenceEntry, s: ReturnType<typeof t>
   return s.sentenceTab.stepBuildWhole;
 }
 
-// `onLevel`: told about a picked level first; true = the other screen takes it over (the default export below).
-export default function SentenceLadder({ onLevel }: { onLevel: (level: SentenceLevel) => boolean }) {
+export default function SentenceLadder() {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t();
@@ -350,7 +350,6 @@ export default function SentenceLadder({ onLevel }: { onLevel: (level: SentenceL
     setLoading(true);
     void (async () => {
       await saveSentenceLevel(getDb(), pairOf(target), picked);
-      if (onLevel(picked)) return;
       await clearSentenceRound(getDb());
       await load(true);
     })();

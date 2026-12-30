@@ -29,15 +29,15 @@ export function SadFigure({ size }: { size?: number }) {
   return <Image testID="sad-figure" source={art.source} style={{ width: tall * art.ratio, height: tall }} resizeMode="contain" accessible={false} />;
 }
 
-export default function SadVerdict({ text, testID, align = 'center', beside }: { text: string; testID?: string; align?: 'flex-start' | 'center'; beside?: boolean }) {
+export default function SadVerdict({ text, testID, align = 'center', beside, noFigure }: { text: string; testID?: string; align?: 'flex-start' | 'center'; beside?: boolean; noFigure?: boolean }) {
   const g = useGrammarColors();
   const sad = useSadLook();
   const { height } = useWindowDimensions();
   if (!sad) return null;
   // On a low screen, or above the word's own picture, the figure stands beside the words: the right word and the buttons stay in view under the box.
   return (
-    <View testID={testID} accessibilityRole="text" style={[styles.box, { alignSelf: align, borderRadius: g.soft?.radius, backgroundColor: g.paper }, (beside || height < LOW_SCREEN) && styles.beside]}>
-      <SadFigure />
+    <View testID={testID} accessibilityRole="text" style={[styles.box, { alignSelf: align, borderRadius: g.soft?.radius, backgroundColor: g.paper }, (beside || noFigure || height < LOW_SCREEN) && styles.beside]}>
+      {!noFigure && <SadFigure />}
       <Text style={[styles.text, { color: sad.tone }]}>{text}</Text>
     </View>
   );

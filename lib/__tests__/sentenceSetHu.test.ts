@@ -7,10 +7,10 @@ import talksHu from '@/data/sentences/talks-hu.json';
 import talksHuB1 from '@/data/sentences/talks-hu-b1.json';
 import { normOrderKey } from '@/lib/huWordOrder';
 import { unknownTokensIn } from '@/lib/knownSentence';
-import { MIN_WORDS, START, maxWordsAt } from '@/lib/sentenceAdapt';
+import { MIN_WORDS, maxWordsAt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
 import { withGrammarWords } from '@/lib/sentenceBelow';
-import { buildGrowRound, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
+import { newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { pickTalk } from '@/lib/sentenceTalk';
@@ -188,26 +188,12 @@ describe('the answers', () => {
   });
 });
 
-describe('the round', () => {
+describe('the learner', () => {
   it('a learner with no word yet gets the first words, with their meaning', () => {
     const vocab = vocabOf([]);
-    const round = buildGrowRound({ cards: [], items: pcicItemsForLevel('A1'), vocab, day: DAY, level: 'A1', adapt: START, data: setOf('en').grow })!;
-    expect(round.words).toHaveLength(3);
     expect(newWordsIn('A kutya jó.', vocab)).toEqual(['h6560', 'h6150']);
     // a suffixed form belongs to its word
     expect(newWordsIn('Vizet iszom.', vocab)).toEqual(['h6160']);
-  });
-
-  it.each(LEVELS)('there is a round at every point of %s, all of it readable', (level) => {
-    const before = levelItems(level).filter((i) => levelOfItem(i.id) !== level);
-    const items = pcicItemsForLevel(level);
-    for (let n = 20; n <= items.length; n += 90) {
-      const cards = [...before, ...items.slice(0, n)].map((i) => learned(i.id));
-      const vocab = withGrammarWords(level, vocabOf(cards, items));
-      const round = buildGrowRound({ cards, items, vocab, day: DAY, level, adapt: START, data: setOf('en').grow })!;
-      expect([n, round?.words.length]).toEqual([n, 3]);
-      for (const word of round.words) for (const [text] of word.steps) expect(unknownTokensIn(text, 'hu', vocab.wider)).toEqual([]);
-    }
   });
 
   it('after a mistake a similar sentence keeps the missed word', () => {

@@ -5,6 +5,7 @@ const mockUpdates = {
   createdAt: new Date(2026, 11, 25, 10, 30),
   checkForUpdateAsync: jest.fn(),
   fetchUpdateAsync: jest.fn(async () => ({})),
+  reloadAsync: jest.fn(async () => {}),
 };
 const mockInstaller = { canInstall: jest.fn(), openInstallSettings: jest.fn(), install: jest.fn() };
 const mockDisk = new Set<string>();
@@ -18,6 +19,12 @@ const mockFs = {
   moveFile: async (_from: string, to: string) => void mockDisk.add(to),
   downloadFile: jest.fn(),
 };
+const mockFlags = new Set<string>();
+jest.mock('@/lib/onceFlag', () => ({
+  isFlagSet: (k: string) => mockFlags.has(k),
+  setFlag: (k: string) => void mockFlags.add(k),
+  clearFlag: (k: string) => void mockFlags.delete(k),
+}));
 jest.mock('expo-updates', () => mockUpdates);
 jest.mock('@dr.pogodin/react-native-fs', () => mockFs);
 jest.mock('@/modules/app-installer', () => ({ appInstaller: () => mockInstaller }));
@@ -36,6 +43,7 @@ const state = () => lib.useSelfUpdate();
 beforeEach(() => {
   jest.clearAllMocks();
   mockDisk.clear();
+  mockFlags.clear();
   mockUpdates.checkForUpdateAsync.mockResolvedValue({ isAvailable: false });
   mockInstaller.canInstall.mockReturnValue(true);
   mockInstaller.install.mockResolvedValue(undefined);
@@ -77,7 +85,7 @@ it('a JS update is downloaded without a question and waits for the restart', asy
   mockUpdates.checkForUpdateAsync.mockResolvedValue({ isAvailable: true });
   await lib.checkForUpdate();
   expect(mockUpdates.fetchUpdateAsync).toHaveBeenCalled();
-  expect(state()).toEqual({ step: 'restart' });
+  expect(state()).toEqual({ step: 'restart', asked: false });
 });
 
 it('an update that was taken back is followed too', async () => {
@@ -102,6 +110,50 @@ it('offline: it says so, and the next check may come at once', async () => {
   server(200, { ...apk, versionCode: 165 }); // the one that runs
   await lib.checkForUpdate();
   expect(state().step).toBe('latest');
+});
+
+it('switched off, it looks only when asked, and says what it found; switched on, it looks at once', async () => {
+  mockUpdates.checkForUpdateAsync.mockResolvedValue({ isAvailable: true });
+  lib.setAutoUpdate(false);
+  await lib.checkForUpdate();
+  expect(fetch).not.toHaveBeenCalled();
+  lib.setAutoUpdate(true);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  jest.isolateModules(() => {
+    lib = require('../selfUpdate');
+  });
+  lib.setAutoUpdate(false);
+  await lib.checkForUpdate(true);
+  expect(state()).toEqual({ step: 'restart', asked: true });
+});
+
+describe('back in an app that stayed in memory', () => {
+  let now = 0;
+  const away = (minutes: number, busy = false) => {
+    lib.appLeft();
+    now += minutes * 60_000;
+    lib.appBack(() => busy);
+  };
+  beforeEach(async () => {
+    now = 1e12;
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    mockUpdates.checkForUpdateAsync.mockResolvedValue({ isAvailable: true });
+    await lib.checkForUpdate();
+  });
+  afterEach(() => jest.mocked(Date.now).mockRestore());
+
+  it('a downloaded update starts after a long time away', () => {
+    away(30);
+    expect(mockUpdates.reloadAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('but not after a short one, over a lesson or a recording, or when it is switched off', () => {
+    away(29);
+    away(60, true);
+    lib.setAutoUpdate(false);
+    away(60);
+    expect(mockUpdates.reloadAsync).not.toHaveBeenCalled();
+  });
 });
 
 describe('a newer APK', () => {

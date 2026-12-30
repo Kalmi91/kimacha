@@ -11,6 +11,8 @@ export default {
   },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
+    auto: 'Automatic updates',
+    autoHint: 'A new version downloads by itself and runs the next time you open the app.',
     readyTitle: 'The new version is here',
     readyText: 'It is downloaded. It starts the next time you open the app, or right now.',
     restart: 'Restart',

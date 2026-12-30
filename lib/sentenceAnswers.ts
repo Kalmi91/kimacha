@@ -167,6 +167,10 @@ function spanishForms(sentence: string, prompt: string): string[] {
       if (/([ae]n?|ó|ron)$/.test(verb ?? '') && more.length === 0 && ARTICLE.test(article)) add([...words.slice(0, from), verb, article, noun]);
     });
   }
+  // "Yo no estoy bien aquí" = "No estoy bien aquí", so that "Aquí no estoy bien" is found below
+  grow((words) => {
+    if (words.length > 3 && /^(yo|tú|nosotr[oa]s)$/.test(words[0]) && !/^(y|o|ni|también|tampoco|sí|solo)$/.test(words[1]) && !/^(gracias|pero)$/.test(words[2])) add(words.slice(1));
+  });
   // Words that are the same only for what the English says
   for (const [said, pairs] of ES_SAME_WHEN) {
     if (!said.test(english)) continue;

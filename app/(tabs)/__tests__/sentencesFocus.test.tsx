@@ -47,7 +47,8 @@ import { LADDER_KEY } from '@/lib/sentenceLadder';
 import { clearSentenceRound } from '@/lib/sentenceRound';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
-import SentencesScreen from '../sentences';
+// The ladder itself: the tab shows it for the pairs with no sentence set and for the Practice tab's words.
+import SentencesScreen from '@/components/sentences/SentenceLadder';
 import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(30000);
