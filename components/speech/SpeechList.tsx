@@ -4,6 +4,7 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
 import { accentColor, themedEdgeStyle } from '@/components/grammar/Themed';
+import MariaCard from '@/components/speech/MariaCard';
 import GameFrame from '@/components/practice/GameFrame';
 import { PCIC_LEVELS, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -83,17 +84,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
     </Pressable>
   );
   const tx = t().speechTalk;
-  const mx = t().mariaChat;
-  const mariaCard = target === 'es' && talkAvailable() && (
-    <Pressable testID="speech-maria-card" accessibilityRole="button" onPress={onMaria}>
-      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-        <View style={styles.cardText}>
-          <Text style={[styles.title, { color: colors.text }]}>{mx.cardTitle}</Text>
-          <Text testID="speech-maria-line" numberOfLines={2} style={[styles.teaser, { color: colors.textMuted }]}>{mariaLine ?? mx.cardTeaser}</Text>
-        </View>
-      </Card>
-    </Pressable>
-  );
+  const mariaCard = target === 'es' && talkAvailable() && <MariaCard line={mariaLine} onPress={onMaria} style={grid.wholeRow} />;
   const talkCard = target === 'es' && talkAvailable() && (
     <Pressable testID="speech-talk-card" accessibilityRole="button" onPress={onTalk}>
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>

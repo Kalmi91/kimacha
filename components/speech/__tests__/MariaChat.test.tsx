@@ -137,6 +137,7 @@ it('her card is the first on the list, above the levels and the stories', async 
   const order = JSON.stringify(view.toJSON());
   expect(order.indexOf('speech-maria-card')).toBeGreaterThan(-1);
   expect(order.indexOf('speech-maria-card')).toBeLessThan(order.indexOf('speech-levels'));
+  expect(view.getByTestId('speech-maria-icon')).toBeTruthy();
 });
 
 it('asks once more when the answer is too hard, and keeps the easier one', async () => {
