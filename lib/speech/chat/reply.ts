@@ -1,3 +1,4 @@
+import { sayLines } from './level';
 import type { ChatFix, ChatReply, ChatWord } from './types';
 
 const str = { type: 'string' } as const;
@@ -40,7 +41,7 @@ export function parseChatReply(raw: unknown): ChatReply | null {
     }
   }
   const reply: ChatReply = {
-    say: cut(o.say, CHAT_CAPS.say),
+    say: cut(sayLines(o.say).join('\n'), CHAT_CAPS.say),
     words: words.slice(0, CHAT_CAPS.words),
     facts: texts(o.facts, CHAT_CAPS.facts, CHAT_CAPS.field),
     memo: typeof o.memo === 'string' ? cut(o.memo, CHAT_CAPS.memo) : '',

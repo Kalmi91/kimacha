@@ -2,6 +2,7 @@ import type * as Notifications from 'expo-notifications';
 
 import { talkAvailable } from '@/lib/speech/talk/config';
 
+import { sayLines } from './level';
 import { AHEAD_DAYS } from './openers';
 import type { ChatAhead } from './types';
 
@@ -56,7 +57,7 @@ export const scheduleMaria = (items: ChatAhead[]): Promise<void> =>
     for (let i = 0; i < Math.min(items.length, IDS.length); i++) {
       await api().scheduleNotificationAsync({
         identifier: IDS[i],
-        content: { title: 'María', body: items[i].text },
+        content: { title: 'María', body: sayLines(items[i].text).join(' ') },
         trigger: { type, date: items[i].at, channelId: CHANNEL },
       });
     }

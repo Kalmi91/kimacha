@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
@@ -12,6 +12,7 @@ import { getDb } from '@/lib/database';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { pairOf, type Lang } from '@/lib/languagePair';
+import { sayLines } from '@/lib/speech/chat/level';
 import { unanswered } from '@/lib/speech/chat/session';
 import { loadChatConsent, saveChatConsent } from '@/lib/speech/chat/store';
 import type { ChatTurn } from '@/lib/speech/chat/types';
@@ -29,20 +30,24 @@ interface Props {
   onTalk: () => void;
 }
 
-// Her line with the fixed form in green and the words she explains underlined.
-function marked(turn: ChatTurn, green: string, onWord: (word: string) => void): ReactNode {
-  const low = turn.text.toLowerCase();
+/** The pause between two bubbles of a new answer. */
+export const REVEAL_MS = 1000;
+
+// One of her bubbles with the fixed form in green and the words she explains underlined, each in the first line that has it.
+function marked(turn: ChatTurn, lines: string[], k: number, green: string, onWord: (word: string) => void): ReactNode {
+  const text = lines[k];
+  const low = text.toLowerCase();
   const spans = [...(turn.words ?? []).map((w) => ({ text: w.word, word: true })), ...(turn.fix ? [{ text: turn.fix.right, word: false }] : [])]
     .map((s) => ({ ...s, at: low.indexOf(s.text.toLowerCase()) }))
-    .filter((s) => s.at >= 0)
+    .filter((s) => s.at >= 0 && lines.findIndex((l) => l.toLowerCase().includes(s.text.toLowerCase())) === k)
     .sort((a, b) => a.at - b.at);
   const out: ReactNode[] = [];
   let done = 0;
   for (const s of spans) {
     if (s.at < done) continue;
-    out.push(turn.text.slice(done, s.at));
+    out.push(text.slice(done, s.at));
     done = s.at + s.text.length;
-    const piece = turn.text.slice(s.at, done);
+    const piece = text.slice(s.at, done);
     out.push(
       s.word ? (
         <Text key={s.at} testID={`maria-word-${s.text}`} onPress={() => onWord(s.text)} style={styles.word}>{piece}</Text>
@@ -51,7 +56,7 @@ function marked(turn: ChatTurn, green: string, onWord: (word: string) => void): 
       ),
     );
   }
-  out.push(turn.text.slice(done));
+  out.push(text.slice(done));
   return out;
 }
 
@@ -73,6 +78,17 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
     if (ok) await open();
   }, [open]);
   useLoadOnMount(load);
+
+  // Only the answer that arrived now, while it is the last turn, comes bubble by bubble; the rest is there at once.
+  const lastTurn = state?.turns[state.turns.length - 1];
+  const coming = lastTurn && lastTurn.at === chat.fresh ? sayLines(lastTurn.text).length : 0;
+  const [reveal, setReveal] = useState({ at: 0, n: 1 });
+  const revealed = reveal.at === chat.fresh ? reveal.n : 1;
+  useEffect(() => {
+    if (revealed >= coming) return;
+    const timer = setTimeout(() => setReveal({ at: chat.fresh, n: revealed + 1 }), REVEAL_MS);
+    return () => clearTimeout(timer);
+  }, [chat.fresh, revealed, coming]);
 
   if (consent === false) {
     return (
@@ -137,19 +153,24 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
   );
 
   return (
-    <GameFrame testID="maria-screen" target="es" currentCard="speech-maria-chat" hideLevelCounter keepFieldAboveDock top={top} footer={footer} scrollKey={`${turns.length}-${busy}`}>
+    <GameFrame testID="maria-screen" target="es" currentCard="speech-maria-chat" hideLevelCounter keepFieldAboveDock top={top} footer={footer} scrollKey={`${turns.length}-${busy}-${revealed}`}>
       <View style={styles.box}>
         {turns.map((turn, i) => {
           const mine = turn.who === 'me';
+          const lines = mine ? [turn.text] : sayLines(turn.text);
+          const shownLines = coming && i === turns.length - 1 ? lines.slice(0, revealed) : lines;
+          const all = shownLines.length === lines.length;
           return (
             <View key={`${turn.at}-${i}`} style={mine ? styles.rowMe : styles.rowAi}>
-              <View testID={mine ? 'maria-bubble-me' : 'maria-bubble-ai'} style={[styles.bubble, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: mine ? colors.tint : colors.card }]}>
-                <Text style={[styles.bubbleText, { color: mine ? colors.onTint : colors.text }]}>
-                  {mine ? turn.text : marked(turn, colors.successText, (w) => toggle(`${turn.at}:${w}`))}
-                </Text>
-                {!mine && <SpeakButton testID={`maria-replay-${i}`} accessibilityLabel={sx.listenAgain} onPress={() => chat.say(turn.text)} style={styles.press} iconStyle={styles.toolIcon} />}
-              </View>
-              {!mine && turn.fix && !turn.text.toLowerCase().includes(turn.fix.right.toLowerCase()) && (
+              {shownLines.map((line, k) => (
+                <View key={k} testID={mine ? 'maria-bubble-me' : 'maria-bubble-ai'} style={[styles.bubble, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: mine ? colors.tint : colors.card }]}>
+                  <Text style={[styles.bubbleText, { color: mine ? colors.onTint : colors.text }]}>
+                    {mine ? line : marked(turn, lines, k, colors.successText, (w) => toggle(`${turn.at}:${w}`))}
+                  </Text>
+                  {!mine && <SpeakButton testID={k ? `maria-replay-${i}-${k}` : `maria-replay-${i}`} accessibilityLabel={sx.listenAgain} onPress={() => chat.say(line)} style={styles.press} iconStyle={styles.toolIcon} />}
+                </View>
+              ))}
+              {!mine && all && turn.fix && !lines.some((l) => l.toLowerCase().includes(turn.fix!.right.toLowerCase())) && (
                 <Text testID="maria-fix" style={[styles.note, { color: colors.successText }]}>{turn.fix.right}</Text>
               )}
               {!mine && turn.words?.filter((w) => shown.has(`${turn.at}:${w.word}`)).map((w) => (
@@ -158,7 +179,7 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
             </View>
           );
         })}
-        {busy && <Text testID="maria-writing" style={[styles.note, { color: colors.textMuted }]}>{mx.writing}</Text>}
+        {(busy || revealed < coming) && <Text testID="maria-writing" style={[styles.note, { color: colors.textMuted }]}>{mx.writing}</Text>}
       </View>
     </GameFrame>
   );

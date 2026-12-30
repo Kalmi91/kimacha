@@ -33,11 +33,11 @@ describe('the level check', () => {
       expect(tooHard(long(MAX_WORDS[level] + 1), level)).toHaveLength(1);
     }
   });
-  it('counts the sentences and the one question', () => {
+  it('counts the sentences and the questions, and needs none', () => {
     expect(tooHard('Uno. Dos. ¿Tres?', 'A1')).toEqual([]);
     expect(tooHard('Uno. Dos. Tres. ¿Cuatro?', 'A1')).toHaveLength(1);
     expect(tooHard('¿Uno? ¿Dos?', 'A1')).toHaveLength(1);
-    expect(tooHard('Uno.', 'A1')).toHaveLength(1);
+    expect(tooHard('Uno.', 'A1')).toEqual([]);
   });
 });
 
@@ -45,7 +45,7 @@ describe('the prompt', () => {
   const ctx: ChatContext = { level: 'A2', uiLang: 'hu', tenses: ['pretérito'], sure: ['gato = macska'], words: ['perro'], mistakes: [{ wrong: 'yo es', right: 'yo soy', why: '' }], facts: ['Tiene un gato'], memo: 'El gato.', talkMemo: 'Los tacos.' };
 
   it('carries every rule', () => {
-    for (const key of ['history teacher', 'taco stand', 'asked whether she is a real person', 'vosotros', 'writes in another language', 'asks to speak that language', 'exactly one question', 'React first', 'Never ask again', 'never ignored', 'One small story', 'not a drill', 'at most one mistake', 'accents', 'Never invent a memory', 'tired', 'politics', 'emergency number', 'passwords', 'never guilt']) {
+    for (const key of ['history teacher', 'taco stand', 'asked whether she is a real person', 'vosotros', 'writes in another language', 'asks to speak that language', 'never in two answers in a row', 'React first', 'Never ask again', 'never ignored', 'Do not turn the talk into a story', 'not a drill', 'at most one mistake', 'accents', 'Never invent a memory', 'tired', 'politics', 'emergency number', 'passwords', 'never guilt']) {
       expect(CHAT_RULES).toContain(key);
     }
   });
