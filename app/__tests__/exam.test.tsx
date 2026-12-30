@@ -8,8 +8,9 @@
 const mockBack = jest.fn();
 const mockPush = jest.fn();
 let mockLevel = 'A1';
+let mockWhole: string | undefined;
 jest.mock('expo-router', () => ({
-  useLocalSearchParams: () => ({ level: mockLevel }),
+  useLocalSearchParams: () => ({ level: mockLevel, whole: mockWhole }),
   useRouter: () => ({ back: mockBack, push: (...args: unknown[]) => mockPush(...args), replace: jest.fn() }),
 }));
 
@@ -117,6 +118,7 @@ describe('level exam screen (A1)', () => {
     mockPush.mockClear();
     mockBuildExam.mockClear();
     mockLevel = 'A1';
+    mockWhole = undefined;
     await getDb().resetPcicCards();
     await getDb().resetGameProgress(GRAMMAR_PROGRESS_KEY);
     await getDb().resetGameProgress(EXAM_PROGRESS_KEY);
@@ -130,6 +132,18 @@ describe('level exam screen (A1)', () => {
     expect(mockBuildExam).not.toHaveBeenCalled();
     await press(screen, 'exam-back');
     expect(mockBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('from the level button it is never locked and asks from the whole level', async () => {
+    mockWhole = '1';
+    const screen = render(<ExamScreen />);
+    await flush();
+    expect(screen.getByText('A1 level exam')).toBeTruthy();
+    const { cards } = (mockBuildExam.mock.calls as unknown as [{ cards: { itemId: string }[] }][])[0][0];
+    expect(cards).toHaveLength(pcicItemsForLevel('A1').length);
+    // the made-up cards are not saved
+    expect(await getDb().getPcicCards()).toHaveLength(0);
+    screen.unmount();
   });
 
   it('when open: the intro states the rule (no lives, 80%), and the UI has no DELE', async () => {

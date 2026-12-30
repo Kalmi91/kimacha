@@ -5,6 +5,8 @@ jest.mock('expo-router', () => {
   const React = require('react');
   return { useFocusEffect: (cb: () => void | (() => void)) => React.useEffect(() => cb(), []) };
 });
+jest.mock('@/lib/listening/audiobookConfig', () => ({ AUDIOBOOK_CATALOGUE_URL: '' }));
+jest.mock('@/lib/listening/audio', () => ({ makePlayer: jest.fn(), setBackgroundAudio: jest.fn() }));
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 
 const mockPlayer = {
@@ -25,7 +27,7 @@ jest.mock('@/lib/resumeStore', () => {
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
-import SpeechTab from '@/components/speech/SpeechTab';
+import ListeningScreen from '@/app/(tabs)/listening';
 import { SKINS, type SkinId } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
@@ -41,7 +43,7 @@ async function open(skin: SkinId) {
   await getDb().setSkin(skin);
   const view = render(
     <ThemeProvider>
-      <SpeechTab />
+      <ListeningScreen />
     </ThemeProvider>,
   );
   await flush();

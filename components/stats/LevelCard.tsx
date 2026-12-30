@@ -6,14 +6,18 @@ import { legibleOn } from '@/constants/Skins';
 import { fontSize, fontWeight, lineHeight, radius, spacing } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
 import { ProgressBar, Badge } from '@/components/grammar/Themed';
+import ExamButton from '@/components/exam/ExamButton';
+import type { PcicLevel } from '@/data/pcic';
 import { t } from '@/lib/i18n';
 import { LEVEL_WORDS_PCT, type ProgressLevel } from '@/lib/progressLevel';
 import { useTheme } from '@/lib/ThemeContext';
 
 // The Stats tab's level card (lib/progressLevel.ts): the learner's current level A1-C1 and, under it,
-// the progress toward the next one (words toward the 80% goal, grammar topics done / all).
+// the exam that gives the next one and the progress toward it (words toward the 80% goal, grammar topics done / all).
 type Props = {
   progress: ProgressLevel;
+  /** Opens the exam of the next level; passing it gives that level. */
+  onExam: (level: PcicLevel) => void;
 };
 
 type MeterProps = {
@@ -52,7 +56,7 @@ function Meter({ testID, label, now, max }: MeterProps) {
   );
 }
 
-export default function LevelCard({ progress }: Props) {
+export default function LevelCard({ progress, onExam }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t().levelCard;
@@ -78,6 +82,8 @@ export default function LevelCard({ progress }: Props) {
       </View>
       {next ? (
         <View style={styles.next}>
+          <ExamButton testID="level-card-exam" label={s.takeExam(next.level)} onPress={() => onExam(next.level)} />
+          <Text style={[styles.rule, { color: colors.textMuted }]}>{s.examGives(next.level)}</Text>
           <Text testID="level-card-goal" style={[styles.goal, { color: colors.textMuted }]}>
             {s.goal(next.level)}
           </Text>

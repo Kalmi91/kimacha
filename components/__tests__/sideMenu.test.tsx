@@ -3,8 +3,6 @@
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 0 }) }));
-let mockSession = true;
-jest.mock('@/lib/cloud/useHasSession', () => ({ useHasSession: () => mockSession }));
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
 jest.mock('expo-symbols/androidWeights/light', () => ({ __esModule: true, default: { name: 'light', font: 0 } }));
 
@@ -52,7 +50,6 @@ let os: { restore(): void };
 beforeEach(() => {
   os = jest.replaceProperty(Platform, 'OS', 'web');
   mockWindow = { width: 1366, height: 768, scale: 1, fontScale: 1 };
-  mockSession = true;
   mockDismissTo.mockClear();
 });
 afterEach(() => os.restore());
@@ -75,8 +72,7 @@ describe('the side menu beside a settings page', () => {
     expect(mockDismissTo).toHaveBeenCalledWith('/practice');
   });
 
-  it.each([true, false])('it lists the same tabs in the same order as the tab bar (signed in: %s)', async (session) => {
-    mockSession = session;
+  it('it lists the same tabs in the same order as the tab bar', async () => {
     const tabs = await open('night', <TabLayout />);
     const expected = captured.tabs.filter((tab) => !tab.hidden).map((tab) => tab.title);
     tabs.unmount();
@@ -84,10 +80,9 @@ describe('the side menu beside a settings page', () => {
     expect(view.getAllByRole('tab').map((n) => n.props.accessibilityLabel)).toEqual(expected);
   });
 
-  it('an older theme has it, and Listening belongs to Speaking and Listening', async () => {
-    const view = await open('brutal', page('listening'));
-    expect(view.getByTestId('side-menu-speak').props.accessibilityState.selected).toBe(true);
-    expect(view.getByTestId('side-menu-settings').props.accessibilityState.selected).toBe(false);
+  it('an older theme has it', async () => {
+    const view = await open('brutal', page('themes'));
+    expect(view.getByTestId('side-menu-settings').props.accessibilityState.selected).toBe(true);
   });
 
   it('is not there on a phone or beside a lesson', async () => {

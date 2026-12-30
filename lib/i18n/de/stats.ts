@@ -49,6 +49,9 @@ const de: typeof en = {
     daysActive: 'Aktive Tage',
     minutes: (n: number) => `${n} Min.`,
     last7Days: 'Letzte 7 Tage',
+    notDone: 'nicht gemacht',
+    otherMinutes: 'Sonstiges',
+    notYetThisWeek: 'Diese Woche noch nicht:',
     weeklyGoal: 'Wochenziel',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} Stunden`,
     goalBehind: (left: string) => `⚠️ Noch ${left} Stunden bis zu deinem Ziel`,
@@ -74,9 +77,11 @@ const de: typeof en = {
     scheduleNextDays: (days: number) => `in ${days} ${days === 1 ? 'Tag' : 'Tagen'}`,
     scheduleEmpty: 'Noch nichts weggelegt, lerne ein paar Wörter!',
   },
-  // The weekly leaderboard tab (components/board/BoardScreen.tsx).
+  // The weekly leaderboard on the Progress tab (components/board/BoardSection.tsx).
   board: {
     title: 'Wochenrangliste',
+    showAll: 'Die ganze Rangliste',
+    showLess: 'Weniger',
     rankLine: (rank: number, xp: number) => `Platz ${rank} · ${xp} XP`,
     joinPrompt: 'Wähle einen Namen und sieh, wo du unter den anderen Lernenden stehst.',
     joinWarning: 'Andere Lernende sehen deinen Namen, deine Wochen-XP und deine Lernzeit. Der Entwickler sieht auch, wie viele Minuten du in jedem Teil der App verbringst.',

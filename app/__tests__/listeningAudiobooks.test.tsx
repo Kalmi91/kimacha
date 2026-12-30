@@ -38,7 +38,7 @@ jest.mock('@/lib/listening/audiobookFiles', () => ({
 import { Alert, Linking } from 'react-native';
 import { act, fireEvent, waitFor } from '@testing-library/react-native';
 
-import ListeningScreen from '../listening';
+import ListeningScreen from '../(tabs)/listening';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
 import { audiobookState, deleteBook, download } from '@/lib/listening/audiobooks';

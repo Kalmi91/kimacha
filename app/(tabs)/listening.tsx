@@ -1,13 +1,13 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
 import { Text } from '@/components/KText';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { ProgressBar } from '@/components/grammar/Themed';
 import { AudiobooksHead, BookRow, PartRow, bookProgress, partProgress } from '@/components/listening/Audiobooks';
 import PlayerCard from '@/components/listening/PlayerCard';
+import ListenTasks, { useListenTasks } from '@/components/listening/ListenTasks';
 import TrackRow from '@/components/listening/TrackRow';
+import SpeechListen from '@/components/speech/SpeechListen';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
@@ -45,18 +45,18 @@ const RecordingRow = memo(function RecordingRow({ track, index, current, soundin
   );
 });
 
-// The Listening screen, opened from the Speak tab: the day's 60 minutes, the player, the audiobooks (closed at first) and the app's
-// own recordings, easy level first. The player itself is lib/listening/player.ts and the downloads are lib/listening/audiobooks.ts:
+// The Listening tab: the day's 60 minutes, the player, the recordings with questions of the chosen level (one opens over the list),
+// the audiobooks (closed at first) and the app's own recordings, easy level first. The player itself is lib/listening/player.ts and the downloads are lib/listening/audiobooks.ts:
 // leaving this screen stops neither.
 export default function ListeningScreen() {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const s = t();
-  const router = useRouter();
   const { refresh, target } = useLearner();
   const player = useListening();
   const audiobooks = useAudiobooks();
+  const tasks = useListenTasks();
   const [openBooks, setOpenBooks] = useState<ReadonlySet<string>>(new Set());
 
   const load = useCallback(async () => {
@@ -130,10 +130,11 @@ export default function ListeningScreen() {
   const reached = seconds >= DAILY_GOAL_SEC;
   const goalText = s.listening.goal(Math.floor(seconds / 60), DAILY_GOAL_SEC / 60);
 
+  if (tasks.open) return <SpeechListen key={tasks.open.id} item={tasks.open} onBack={tasks.close} onFinished={tasks.finish} />;
+
   return (
     <View testID="listening-screen" style={[styles.screen, { backgroundColor: colors.background }]}>
       <SkinBackdrop />
-      <ScreenHeader testID="listening-screen-back" onBack={() => router.back()} title={s.listening.title} titleVariant="title" />
       {player.ready && (
         <FlatList
           data={items}
@@ -156,6 +157,7 @@ export default function ListeningScreen() {
               ) : (
                 shown.length === 0 && <Text testID="listening-empty" style={[styles.empty, { color: colors.text }]}>{s.listening.empty}</Text>
               )}
+              <ListenTasks tasks={tasks} />
             </View>
           }
         />

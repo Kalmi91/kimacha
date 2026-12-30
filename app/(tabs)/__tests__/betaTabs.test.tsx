@@ -37,12 +37,11 @@ jest.mock('expo-file-system', () => ({ File: jest.fn(), Paths: { cache: '' } }))
 jest.mock('expo-sharing', () => ({}));
 jest.mock('expo-document-picker', () => ({}));
 
-import { act, render } from '@testing-library/react-native';
-import { Platform } from 'react-native';
+import { render } from '@testing-library/react-native';
 
-import { clearSession, saveSession } from '@/lib/cloud/session';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
+import { LearnerProvider, LearnerStore } from '@/lib/learner';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import TabLayout from '../_layout';
 import SettingsScreen from '../settings';
@@ -66,19 +65,19 @@ describe('tab bar: released features', () => {
     await flush();
     expect(tabLine(view, 'practice')).toBe('practice|Practice|shown');
     expect(tabLine(view, 'sentences')).toBe('sentences|Sentences|shown');
-    expect(tabLine(view, 'speak')).toBe('speak|Speaking & Listening|shown');
-    for (const name of ['index', 'course', 'board', 'stats', 'settings']) expect(tabLine(view, name)).toMatch(/\|shown$/);
+    expect(tabLine(view, 'speak')).toBe('speak|Speaking|shown');
+    for (const name of ['index', 'course', 'listening', 'stats', 'settings']) expect(tabLine(view, name)).toMatch(/\|shown$/);
     // the Exam tab is hidden from the tab bar (Kálmán, 2026-11-18)
     expect(tabLine(view, 'exam-tab')).toMatch(/\|hidden$/);
     const order = view.getAllByTestId(/^tab-/).map((n) => String(n.props.children).split('|')[0]);
-    expect(order.filter((n) => n !== 'practice' && n !== 'sentences' && n !== 'speak')).toEqual(['index', 'course', 'exam-tab', 'board', 'stats', 'community', 'settings']);
+    expect(order.filter((n) => n !== 'practice' && n !== 'sentences' && n !== 'listening' && n !== 'speak')).toEqual(['index', 'course', 'exam-tab', 'stats', 'community', 'settings']);
     // Grammar, Sentences, Speak, Exam, Practice, Stats: Practice comes after the tabs that teach (Kálmán, 2026-11-04)
     expect(order.indexOf('sentences')).toBe(order.indexOf('course') + 1);
-    expect(order.indexOf('speak')).toBe(order.indexOf('sentences') + 1);
+    expect(order.indexOf('listening')).toBe(order.indexOf('sentences') + 1);
+    expect(order.indexOf('speak')).toBe(order.indexOf('listening') + 1);
     expect(order.indexOf('practice')).toBe(order.indexOf('exam-tab') + 1);
-    // the weekly leaderboard tab sits right before Stats
-    expect(order.indexOf('board')).toBe(order.indexOf('practice') + 1);
-    expect(order.indexOf('stats')).toBe(order.indexOf('board') + 1);
+    // the weekly leaderboard is on the Stats tab
+    expect(order.indexOf('stats')).toBe(order.indexOf('practice') + 1);
     view.unmount();
   });
 
@@ -88,62 +87,22 @@ describe('tab bar: released features', () => {
     await flush();
     expect(tabLine(view, 'practice')).toBe('practice|Práctica|shown');
     expect(tabLine(view, 'sentences')).toBe('sentences|Frases|shown');
-    expect(tabLine(view, 'speak')).toBe('speak|Hablar y escuchar|shown');
+    expect(tabLine(view, 'speak')).toBe('speak|Hablar|shown');
     view.unmount();
   });
 });
 
-describe('tab bar: the weekly leaderboard tab', () => {
-  it('is shown on native with its title', async () => {
-    const view = render(<ThemeProvider><TabLayout /></ThemeProvider>);
-    await flush();
-    expect(tabLine(view, 'board')).toBe('board|Weekly leaderboard|shown');
-    view.unmount();
-  });
-
-  it('is hidden for a guest on web (no cloud session) and shown with one', async () => {
-    jest.replaceProperty(Platform, 'OS', 'web');
-    Object.defineProperty(globalThis, 'location', { configurable: true, value: { search: '' } });
-    const guest = render(<ThemeProvider><TabLayout /></ThemeProvider>);
-    await flush();
-    expect(tabLine(guest, 'board')).toBe('board|Weekly leaderboard|hidden');
-    guest.unmount();
-
-    const store = new Map([['kimacha.cloud.session', JSON.stringify({ name: 'Kálmán', token: 'web-tok' })]]);
-    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k: string) => store.get(k) ?? null, setItem: () => {}, removeItem: () => {} } });
-    const member = render(<ThemeProvider><TabLayout /></ThemeProvider>);
-    await flush();
-    expect(tabLine(member, 'board')).toBe('board|Weekly leaderboard|shown');
-    member.unmount();
-    delete (globalThis as { localStorage?: unknown }).localStorage;
-    delete (globalThis as { location?: unknown }).location;
-    jest.restoreAllMocks();
-  });
+it('the Speaking tab is hidden while the language has nothing to speak about', async () => {
+  await getDb().setOnboarding('en', 'de');
+  const store = new LearnerStore();
+  await store.actions.refresh(['direction']);
+  const view = render(<LearnerProvider store={store}><ThemeProvider><TabLayout /></ThemeProvider></LearnerProvider>);
+  await flush();
+  expect(tabLine(view, 'speak')).toMatch(/\|hidden$/);
+  expect(tabLine(view, 'listening')).toMatch(/\|shown$/);
+  view.unmount();
+  await getDb().setOnboarding('en', 'es');
 });
-
-describe('tab bar: the leaderboard tab follows login and logout on web', () => {
-  it('a guest who logs in gets the tab, a logout hides it again', async () => {
-    jest.replaceProperty(Platform, 'OS', 'web');
-    Object.defineProperty(globalThis, 'location', { configurable: true, value: { search: '' } });
-    const store = new Map<string, string>();
-    Object.defineProperty(globalThis, 'localStorage', {
-      configurable: true,
-      value: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) },
-    });
-    const view = render(<ThemeProvider><TabLayout /></ThemeProvider>);
-    await flush();
-    expect(tabLine(view, 'board')).toMatch(/\|hidden$/);
-    await act(async () => { saveSession({ name: 'Kálmán', token: 'web-tok' }); });
-    expect(tabLine(view, 'board')).toMatch(/\|shown$/);
-    await act(async () => { clearSession(); });
-    expect(tabLine(view, 'board')).toMatch(/\|hidden$/);
-    view.unmount();
-    delete (globalThis as { localStorage?: unknown }).localStorage;
-    delete (globalThis as { location?: unknown }).location;
-    jest.restoreAllMocks();
-  });
-});
-
 
 describe.each(['classic', 'brand'] as const)('Settings palette %s', (palette) => {
   it.each(['en', 'es', 'hu', 'de'] as const)('has no Beta section or switches in %s', async (language) => {

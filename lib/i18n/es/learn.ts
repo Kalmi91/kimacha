@@ -66,7 +66,9 @@ const es: typeof en = {
     heading: (level: string) => `Rumbo a ${level}`,
     top: 'Has superado el nivel más alto.',
     goal: (level: string) => `Para superar ${level}`,
-    rule: (pct: number) => `El ${pct}% de las palabras del nivel aprendidas y todos los temas de gramática hechos.`,
+    rule: (pct: number) => `El ${pct}% de las palabras del nivel aprendidas y todos los temas de gramática hechos. O bien: el examen del nivel aprobado.`,
+    takeExam: (level: string) => `Hacer el examen de ${level}`,
+    examGives: (level: string) => `Si lo apruebas, tienes el nivel ${level}.`,
     words: (known: number, needed: number, total: number, pct: number) => `Palabras aprendidas: ${known} / ${needed} (${pct}% de ${total})`,
     grammar: (done: number, total: number) => `Temas de gramática hechos: ${done} / ${total}`,
   },
@@ -383,10 +385,7 @@ const es: typeof en = {
   },
   // Pestaña Hablar (beta speechTab, PLAN-beszed): una historia en la que el alumno habla (components/speech/).
   speechTab: {
-    speakSection: 'Hablar',
     questionsSection: 'Escuchar con preguntas',
-    justListenTitle: 'Grabaciones y audiolibros',
-    justListenTeaser: 'Solo escuchar, sin preguntas.',
     levelPickerLabel: 'Nivel de las historias',
     levelOptionA11y: (level: string) => `Nivel ${level}`,
     emptyLevel: 'Todavía no hay historias en este nivel.',

@@ -15,7 +15,7 @@ import { cardsForLevel } from '@/lib/pcicLevels';
 import { countLearned } from '@/lib/pcicStats';
 import { computeProgressLevel, PROGRESS_LEVELS, type LevelCounts, type ProgressLevel } from '@/lib/progressLevel';
 
-type ProgressStore = Pick<DB, 'getPcicCards' | 'getGameProgress'>;
+type ProgressStore = Pick<DB, 'getPcicCards' | 'getGameProgress' | 'getExamResults'>;
 
 /**
  * The learner's level. Only the Spanish course (target 'es') has levels: the English
@@ -23,7 +23,7 @@ type ProgressStore = Pick<DB, 'getPcicCards' | 'getGameProgress'>;
  */
 export async function readProgressLevel(store: ProgressStore, target: PcicTarget): Promise<ProgressLevel | null> {
   if (target !== 'es') return null;
-  const [cards, rows] = await Promise.all([store.getPcicCards(), store.getGameProgress(GRAMMAR_PROGRESS_KEY)]);
+  const [cards, rows, exams] = await Promise.all([store.getPcicCards(), store.getGameProgress(GRAMMAR_PROGRESS_KEY), store.getExamResults()]);
   const doneTopics = doneGrammarTopicProgress('es', rows);
   const counts: LevelCounts[] = PROGRESS_LEVELS.map((level) => {
     const topics = syllabusForLevel(level, 'es');
@@ -33,6 +33,7 @@ export async function readProgressLevel(store: ProgressStore, target: PcicTarget
       wordsTotal: pcicItemsForLevel(level).length,
       grammarDone: topics.filter((topic) => doneTopics.has(topic.id)).length,
       grammarTotal: topics.length,
+      ...(exams[level]?.passed ? { examPassed: true } : null),
     };
   });
   return computeProgressLevel(counts);

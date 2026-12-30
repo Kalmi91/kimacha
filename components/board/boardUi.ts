@@ -6,6 +6,7 @@ import type { ThemeColors } from '@/constants/Theme';
 import type { BoardMetric } from '@/lib/cloud/board';
 import { formatMinutes } from '@/lib/cloud/boardStats';
 import { t } from '@/lib/i18n';
+import { legibleOn } from '@/constants/Skins';
 import { mixColor } from '@/lib/mixColor';
 
 export const MONO = Platform.select({
@@ -14,10 +15,10 @@ export const MONO = Platform.select({
   default: 'ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace',
 });
 
-// The monogram circle: the name's character-code sum picks the tint or the secondary color, mixed 42% toward the card.
+// The monogram circle: the name's character-code sum picks the tint or the secondary color, mixed 42% toward the card, the letter stays readable on it.
 export function avatarColor(name: string, colors: ThemeColors): string {
   const sum = [...name].reduce((s, c) => s + c.charCodeAt(0), 0);
-  return mixColor(sum % 2 ? colors.tint : colors.secondary, colors.card, 0.42);
+  return legibleOn(mixColor(sum % 2 ? colors.tint : colors.secondary, colors.card, 0.42), colors.text);
 }
 
 // True while the system asks for less motion: the screen then plays no animation.

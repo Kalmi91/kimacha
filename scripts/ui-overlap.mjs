@@ -115,6 +115,7 @@ const ROUTES = {
   'practice-answered': { path: '/practice', onboarded: true, seed: 'practice', docked: true, steps: [{ testId: 'practice-action' }, { testId: 'practice-option-0' }], ready: 'practice-explanation' },
   // Speak tab (beta speechTab, on by default): the story list with the level row.
   speak: { path: '/speak', onboarded: true, ready: 'speech-levels' },
+  listening: { path: '/listening', onboarded: true, ready: 'speech-levels' },
   // Texts in the state colours (known / mixed up, new, the correct answer): on the page, on a card and in a result box.
   // The two sheets on the bottom edge and a dialog, over a tab and over a stack screen.
   'level-sheet': { path: '/', onboarded: true, seed: 'review', steps: [{ testId: 'learn-level-chip' }], readyText: 'a2', checks: OVER_PAGE },

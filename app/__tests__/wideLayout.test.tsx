@@ -175,8 +175,8 @@ describe('the centered column', () => {
 });
 
 describe('the side bar', () => {
-  const TABS = ['index', 'course', 'sentences', 'speak', 'practice', 'board', 'stats', 'settings'];
-  const LABELS = [en.tabs.pcic, en.tabs.grammar, en.tabs.sentences, en.tabs.speak, en.tabs.practice, en.tabs.board, en.tabs.stats, en.tabs.settings];
+  const TABS = ['index', 'course', 'sentences', 'listening', 'speak', 'practice', 'stats', 'settings'];
+  const LABELS = [en.tabs.pcic, en.tabs.grammar, en.tabs.sentences, en.tabs.listening, en.tabs.speak, en.tabs.practice, en.tabs.stats, en.tabs.settings];
   const button = (name: string) => captured.screens.find((s) => s.name === name)!.options.tabBarButton as ((p: Record<string, unknown>) => React.ReactElement) | undefined;
 
   it.each(['night', 'vonal', 'edes'] as const)('%s: on the left, 220 px, the app name, every tab with its label, a press opens it', async (skin) => {

@@ -1,6 +1,6 @@
 // The tabs share one top: StatusBarStrip fills the status bar above the navigator, so the navigator header must not add
 // the status bar inset again (it showed as an empty band above the title of Sentences, Speak, Practice, Statistics and
-// Settings that the Leaderboard, which draws its own header, did not have). Jest has no layout engine, so this pins the
+// Settings that the old Leaderboard tab, which drew its own header, did not have). Jest has no layout engine, so this pins the
 // one shared option and forbids per-screen header overrides that would make a tab drift again.
 
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
@@ -48,7 +48,7 @@ describe('tab navigator header top', () => {
       </ThemeProvider>
     );
     await flush();
-    expect(captured.screens.map((s) => s.name)).toEqual(['index', 'course', 'sentences', 'speak', 'exam-tab', 'practice', 'board', 'stats', 'community', 'settings']);
+    expect(captured.screens.map((s) => s.name)).toEqual(['index', 'course', 'sentences', 'listening', 'speak', 'exam-tab', 'practice', 'stats', 'community', 'settings']);
     expect(captured.screenOptions?.headerStatusBarHeight).toBe(0);
     for (const s of captured.screens) {
       // a tab may only switch its header off (it draws its own); any other header option on a tab is a second top handling

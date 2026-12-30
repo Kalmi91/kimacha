@@ -7,7 +7,6 @@ import { awardXpThen } from '@/lib/xpAward';
 import SpeechIntro from '@/components/speech/SpeechIntro';
 import MariaChat from '@/components/speech/MariaChat';
 import MariaHome from '@/components/speech/MariaHome';
-import SpeechListen from '@/components/speech/SpeechListen';
 import SpeechList from '@/components/speech/SpeechList';
 import SpeechPlay from '@/components/speech/SpeechPlay';
 import SpeechPrep from '@/components/speech/SpeechPrep';
@@ -50,7 +49,6 @@ import {
   type StoryRun,
   type StoryWord,
 } from '@/lib/speech/stories';
-import { LISTENING_PROGRESS_KEY, listeningItems } from '@/lib/speech/listening';
 import { localDateString } from '@/lib/usageStats';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useScreenLoad } from '@/lib/useScreenLoad';
@@ -60,7 +58,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 // direction, the open run (kept in the resume store after every answer: the tab always opens on the list, where the story of an
 // open run says "Continue" and goes on where the learner was, also after the app was killed) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'maria' | 'mariaChat';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'drill' | 'talk' | 'maria' | 'mariaChat';
 
 // Left for another tab, these give way to the list: the open run is saved, so nothing is lost. The end screen and the review of
 // the mistakes stay, their run is not saved any more.
@@ -106,9 +104,6 @@ export default function SpeechTab() {
   const [micOk, setMicOk] = useState(true);
   const [strictAccents, setStrictAccents] = useState(false);
   const [progress, setProgress] = useState<ReadonlyMap<string, StoryProgress>>(new Map());
-  // the listening items that have been finished once (their progress rows) and the one that is open
-  const [listenDone, setListenDone] = useState<ReadonlySet<string>>(new Set());
-  const [listenId, setListenId] = useState<string | null>(null);
   const [introWords, setIntroWords] = useState<readonly StoryWord[]>([]);
   // a new run remounts the story screen; `fresh` = its first line is read aloud (a resumed run is silent)
   const [runKey, setRunKey] = useState(0);
@@ -147,8 +142,6 @@ export default function SpeechTab() {
     setProgress(progressById(await db.getGameProgress(SPEECH_PROGRESS_KEY)));
     const dir = learner.target;
     await readMariaLine();
-    const ids = listeningItems(dir).map((x) => x.id);
-    setListenDone(new Set((await db.getGameProgress(LISTENING_PROGRESS_KEY)).filter((r) => r.state === 'done' && ids.includes(r.itemId)).map((r) => r.itemId)));
     const pair = pairOf(dir);
     if (shownPair.current === pair) return;
     shownPair.current = pair;
@@ -190,7 +183,7 @@ export default function SpeechTab() {
         setScreen('maria');
         return true;
       }
-      if (screen === 'listen' || screen === 'drill' || screen === 'maria') {
+      if (screen === 'drill' || screen === 'maria') {
         setScreen('list');
         return true;
       }
@@ -280,10 +273,6 @@ export default function SpeechTab() {
     setScreen('done');
   };
 
-  const listenItem = listeningItems(target).find((x) => x.id === listenId);
-  if (screen === 'listen' && listenItem) {
-    return <SpeechListen key={listenItem.id} item={listenItem} onBack={toList} onFinished={() => setListenDone((s) => new Set(s).add(listenItem.id))} />;
-  }
   if (screen === 'drill') {
     return <SpeechDrill target={target} source={source} strictAccents={strictAccents} micOk={micOk} onBack={toList} />;
   }
@@ -307,11 +296,6 @@ export default function SpeechTab() {
         progress={progress}
         openId={openId}
         onOpen={(id) => void openStory(id)}
-        listenDone={listenDone}
-        onListen={(id) => {
-          setListenId(id);
-          setScreen('listen');
-        }}
         onDrill={() => setScreen('drill')}
         onMaria={() => setScreen('maria')}
         mariaLine={mariaLine}

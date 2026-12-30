@@ -3,7 +3,7 @@
 // Mock pattern: statsBrutal.test.tsx.
 
 
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
@@ -15,11 +15,12 @@ import { makeFlush } from '@/test-utils/flush';
 jest.setTimeout(30000);
 
 const flush = makeFlush(6);
+const onExam = jest.fn();
 
 const renderCard = async (progress: ProgressLevel) => {
   const view = render(
     <ThemeProvider>
-      <LevelCard progress={progress} />
+      <LevelCard progress={progress} onExam={onExam} />
     </ThemeProvider>,
   );
   await flush();
@@ -47,7 +48,9 @@ describe('LevelCard', () => {
     expect(view.getByText('To clear B1')).toBeTruthy();
     expect(view.getByText('Words learned: 120 / 240 (80% of 300)')).toBeTruthy();
     expect(view.getByText('Grammar topics done: 4 / 15')).toBeTruthy();
-    expect(view.getByText("80% of the level's words learned and every grammar topic done.")).toBeTruthy();
+    expect(view.getByText("80% of the level's words learned and every grammar topic done. Or: the level exam passed.")).toBeTruthy();
+    fireEvent.press(view.getByTestId('level-card-exam'));
+    expect(onExam).toHaveBeenCalledWith('B1');
     view.unmount();
   });
 
@@ -96,6 +99,7 @@ describe('LevelCard', () => {
     expect(view.getByText('Level C1')).toBeTruthy();
     expect(view.getByTestId('level-card-top')).toBeTruthy();
     expect(view.getByText('You have cleared the top level.')).toBeTruthy();
+    expect(view.queryByTestId('level-card-exam')).toBeNull();
     expect(view.queryByTestId('level-card-words')).toBeNull();
     expect(view.queryByTestId('level-card-grammar')).toBeNull();
     view.unmount();

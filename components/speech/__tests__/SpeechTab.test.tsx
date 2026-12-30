@@ -194,7 +194,7 @@ afterEach(() => {
 });
 
 describe('Speak tab: the list', () => {
-  it('the level row and the story of the level; a level without stories shows its recordings; the level is kept', async () => {
+  it('the level row and the story of the level; a level without stories says so; the level is kept', async () => {
     const view = await mount();
     expect(view.getByTestId('speech-screen')).toBeTruthy();
     expect(feedbackButton(view)).toBeTruthy();
@@ -203,15 +203,14 @@ describe('Speak tab: the list', () => {
     expect(view.getByText('The new neighbor')).toBeTruthy();
     expect(view.queryByTestId('speech-empty-level')).toBeNull();
     await press(view, 'speech-level-B1');
-    // B1 has recordings, so the list is not empty and does not say so
-    expect(view.queryByTestId('speech-empty-level')).toBeNull();
-    expect(view.getByTestId('speech-listen-card-es-lo')).toBeTruthy();
+    expect(view.getByTestId('speech-empty-level')).toBeTruthy();
+    expect(view.queryAllByTestId(/^speech-listen-card-/)).toHaveLength(0);
     expect(view.queryByTestId(`speech-story-${story.id}`)).toBeNull();
     expect(await loadResumeValue(getDb(), SPEECH_LEVEL_KEY)).toBe('B1');
     view.unmount();
     // the next visit opens on the chosen level
     const again = await mount();
-    expect(again.getByTestId('speech-listen-card-es-lo')).toBeTruthy();
+    expect(again.getByTestId('speech-empty-level')).toBeTruthy();
     expect(again.queryByTestId(`speech-story-${story.id}`)).toBeNull();
     again.unmount();
   });
@@ -222,17 +221,6 @@ describe('Speak tab: the list', () => {
     const view = await mount();
     expect(view.getByText('Bemutatkozás')).toBeTruthy();
     expect(view.getByText('Az új szomszéd')).toBeTruthy();
-    view.unmount();
-  });
-
-  it('three parts under their headings: speaking, listening with questions, plain listening, which opens its own screen', async () => {
-    const view = await mount();
-    const order = JSON.stringify(view.toJSON());
-    const places = [sx.speakSection, `speech-story-${story.id}`, sx.questionsSection, 'speech-listen-card-', 'speech-just-listen'].map((x) => order.indexOf(x));
-    expect(places).toEqual([...places].sort((a, b) => a - b));
-    expect(places[0]).toBeGreaterThan(-1);
-    fireEvent.press(view.getByTestId('speech-just-listen'));
-    expect((require('expo-router') as { router: { push: jest.Mock } }).router.push).toHaveBeenCalledWith('/listening');
     view.unmount();
   });
 

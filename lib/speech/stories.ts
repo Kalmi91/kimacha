@@ -107,6 +107,9 @@ function toldIn(s: SpeechStory, source: Lang): boolean {
 }
 
 /** The stories of a target language that can be told in the learner's language (none for a language without stories). */
+/** Whether the Speak tab has anything for a target language: a story, or María and the drill (Spanish). */
+export const hasSpeaking = (target: PcicTarget): boolean => target === 'es' || (BY_TARGET[target]?.length ?? 0) > 0;
+
 export function storiesFor(target: PcicTarget, source: Lang = activeSourceFor(target)): readonly SpeechStory[] {
   const all = BY_TARGET[target];
   if (!all) return [];

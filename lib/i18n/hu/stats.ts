@@ -49,6 +49,9 @@ const hu: typeof en = {
     daysActive: 'Aktív napok',
     minutes: (n: number) => `${n} perc`,
     last7Days: 'Elmúlt 7 nap',
+    notDone: 'kimaradt',
+    otherMinutes: 'Egyéb',
+    notYetThisWeek: 'Ezen a héten még nem volt:',
     weeklyGoal: 'Heti cél',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} óra`,
     goalBehind: (left: string) => `⚠️ Még ${left} óra a célodig`,
@@ -76,6 +79,8 @@ const hu: typeof en = {
   },
   board: {
     title: 'Heti rangsor',
+    showAll: 'A teljes rangsor',
+    showLess: 'Kevesebb',
     rankLine: (rank: number, xp: number) => `${rank}. hely · ${xp} XP`,
     joinPrompt: 'Adj meg egy nevet, és meglátod, hol állsz a többiekhez képest.',
     joinWarning: 'A nevedet, a heti XP-det és a tanulási idődet a többi tanuló is látja. A fejlesztő azt is látja, hány percet töltesz az app egyes részeiben.',

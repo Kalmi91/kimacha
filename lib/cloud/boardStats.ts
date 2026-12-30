@@ -61,6 +61,19 @@ export function gaps(rows: BoardRow[], me: { rank: number; xp: number }): Gaps {
   };
 }
 
+// The closed leaderboard shows this many players ahead of the learner and as many behind.
+const AROUND = 5;
+
+// The rows around the learner: AROUND ahead and AROUND behind, more on one side near the top or the bottom. The learner beyond the
+// cut list stands under its last players; without a place (left the board) it is the top of the list.
+export function rowsAround({ rows, me }: Pick<BoardData, 'rows' | 'me'>): BoardRow[] {
+  const size = 2 * AROUND + 1;
+  const at = rows.findIndex((r) => r.me);
+  if (at < 0) return me ? [...rows.slice(1 - size), { ...me, me: true }] : rows.slice(0, size);
+  const start = Math.max(0, Math.min(at - AROUND, rows.length - size));
+  return rows.slice(start, start + size);
+}
+
 export const daysLeft = (dayIndex: number): number => 7 - dayIndex;
 
 // A learning time as `3 h 25 min` (under an hour `25 min`), whole minutes.

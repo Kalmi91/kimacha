@@ -8,7 +8,7 @@ import {
   type UsageStats,
 } from '@/lib/usageStats';
 import { buildSchedulePreview, type SchedulePreview } from '@/lib/schedulePreview';
-import { PCIC_VIEW_LEVELS, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
+import { PCIC_VIEW_LEVELS, pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { cardsForLevel } from '@/lib/pcicLevels';
 import { countKnown, countGraduated, countLearned } from '@/lib/pcicStats';
 import { countDoneToday } from '@/lib/pcicSession';
@@ -17,6 +17,9 @@ import { readMockOverview, type MockOverview } from '@/lib/exam/mock/session';
 import type { MockLevel, MockTarget } from '@/lib/exam/mock/types';
 import type { ProgressLevel } from '@/lib/progressLevel';
 import { readProgressLevel } from '@/lib/progressLevelDb';
+import { chartDays } from '@/lib/stats/weekChart';
+import type { SectionDay } from '@/lib/usageSections';
+import { loadSectionDays } from '@/lib/usageSectionsDb';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 
 const EMPTY_SCHEDULE: SchedulePreview = { dueNow: 0, buckets: [], scheduled: 0, nextDue: null };
@@ -51,7 +54,7 @@ export function useStatsScreen() {
   const [levelKnown, setLevelKnown] = useState(0);
   const [levelTotal, setLevelTotal] = useState(0);
   const [otherLevels, setOtherLevels] = useState<{ level: PcicLevel; known: number }[]>([]);
-  const [targetLang, setTargetLang] = useState('es');
+  const [targetLang, setTargetLang] = useState<PcicTarget>('es');
   const [sourceLang, setSourceLang] = useState('en');
   // The mock exam card's levels (direction-dependent) and the saved results.
   const [mockLevels, setMockLevels] = useState<readonly MockLevel[]>(() => availableMockLevels('es'));
@@ -59,8 +62,7 @@ export function useStatsScreen() {
   const [mockOfficial, setMockOfficial] = useState(true);
   // The learner's level A1-C1 (lib/progressLevel.ts); read only while the card is shown.
   const [progressLevel, setProgressLevel] = useState<ProgressLevel | null>(null);
-  // The daily bar is shown in hours above 60 minutes, and switches to minutes on tap.
-  const [chartInMinutes, setChartInMinutes] = useState(false);
+  const [sectionDays, setSectionDays] = useState<SectionDay[]>([]);
 
   const { refresh } = useLearner();
 
@@ -69,6 +71,7 @@ export function useStatsScreen() {
     const db = getDb();
     return Promise.all([
       db.getUsageStats().then(setUsage),
+      loadSectionDays(7).then(setSectionDays),
       db.getWeeklyGoalMinutes().then(setWeeklyGoal),
       refresh(['direction']).then(ob => {
         setTargetLang(ob.target);
@@ -106,8 +109,7 @@ export function useStatsScreen() {
   }, [refresh]);
   useScreenLoad(load);
 
-  const maxMinutes = Math.max(1, ...usage.last7Days.map(d => d.minutes));
-  const hasChartData = usage.last7Days.some(d => d.minutes > 0);
+  const week = chartDays(usage.last7Days, sectionDays);
   const goal = weeklyGoalProgress(usage.thisWeek, weeklyGoal);
 
   return {
@@ -127,10 +129,7 @@ export function useStatsScreen() {
     mockOverview,
     mockOfficial,
     progressLevel,
-    chartInMinutes,
-    setChartInMinutes,
-    maxMinutes,
-    hasChartData,
+    week,
     goal,
   };
 }

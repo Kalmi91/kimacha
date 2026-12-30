@@ -76,7 +76,9 @@ export default {
     heading: (level: string) => `Heading for ${level}`,
     top: 'You have cleared the top level.',
     goal: (level: string) => `To clear ${level}`,
-    rule: (pct: number) => `${pct}% of the level's words learned and every grammar topic done.`,
+    rule: (pct: number) => `${pct}% of the level's words learned and every grammar topic done. Or: the level exam passed.`,
+    takeExam: (level: string) => `Take the ${level} exam`,
+    examGives: (level: string) => `Pass it and you have level ${level}.`,
     words: (known: number, needed: number, total: number, pct: number) => `Words learned: ${known} / ${needed} (${pct}% of ${total})`,
     grammar: (done: number, total: number) => `Grammar topics done: ${done} / ${total}`,
   },
@@ -412,10 +414,7 @@ export default {
   },
   // Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into (components/speech/).
   speechTab: {
-    speakSection: 'Speaking',
     questionsSection: 'Listening with questions',
-    justListenTitle: 'Recordings and audiobooks',
-    justListenTeaser: 'Just listening, no questions.',
     levelPickerLabel: 'Story level',
     levelOptionA11y: (level: string) => `Level ${level}`,
     emptyLevel: 'No stories at this level yet.',

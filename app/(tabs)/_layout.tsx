@@ -20,7 +20,8 @@ import { useSkin } from '@/lib/useSkin';
 import { brutalHeaderOptions } from '@/lib/brutalHeader';
 import { useSkinDecor } from '@/components/skins';
 import { t } from '@/lib/i18n';
-import { useHasSession } from '@/lib/cloud/useHasSession';
+import { useLearner } from '@/lib/learner';
+import { hasSpeaking } from '@/lib/speech/stories';
 import { loadNews, useNewsUnseen } from '@/lib/cloud/news';
 import { FeedbackHeaderProvider, type HeaderRow, type HeaderTitleProps } from '@/lib/feedbackHeader';
 import { ScreenFeedbackFrame } from '@/lib/screenFeedback';
@@ -41,21 +42,17 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
   const { width } = useWindowDimensions();
   const wide = useWideLayout();
   const big = wide && !HeaderOrnament && styles.wideTitle;
-  // the longest title: on a phone it breaks into two lines in the older skins, whose ornament under it needs the rest of the height
-  const twoLines = name === 'speak' && !wide && !g.soft && (HeaderOrnament ? styles.ornamentTitle : styles.twoLineTitle);
-  const lines = name === 'speak' ? 2 : 1;
   const title = HeaderOrnament ? (
     <HeaderOrnament>
       <Text
         variant="title"
-        numberOfLines={beta ? lines : undefined}
+        numberOfLines={beta ? 1 : undefined}
         style={[
           g.brutal
             ? { color: g.ink, fontSize: 17, fontWeight: '500', textTransform: 'uppercase' }
             : { color: Colors[theme].text, fontSize: 17, fontWeight: '600' },
           softTitleStyle(g),
           beta && styles.headerTitle,
-          twoLines,
         ]}
       >
         {props.children}
@@ -63,7 +60,7 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
     </HeaderOrnament>
   ) : (
     // with a row under it the title grows only a little with a large system font: the header's height is fixed
-    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} numberOfLines={lines} style={[props.style, big, twoLines]} onLayout={beta || row ? undefined : onLayout} />
+    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} numberOfLines={1} style={[props.style, big]} onLayout={beta || row ? undefined : onLayout} />
   );
   if (row) return <View onLayout={onLayout}>{row(title)}</View>;
   if (!beta) return title;
@@ -76,7 +73,7 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
 }
 
 // What a phone's header needs beside the title: the margins and the widest 💬 button (React Navigation counts on 52 for it, so a
-// long title pushed the button off the screen). The title breaks into two lines instead.
+// long title pushed the button off the screen). A longer title is cut instead.
 const HEADER_REST = 100;
 
 const tabTitle = (props: HeaderTitleProps, row?: HeaderRow) => <TabHeaderTitle {...props} row={row} />;
@@ -87,8 +84,7 @@ export default function TabLayout() {
   const g = useGrammarColors();
   const { skin } = useSkin();
   const s = t();
-  // the weekly leaderboard needs a cloud account on web; the tab follows login and logout
-  const hasSession = useHasSession();
+  const { target } = useLearner();
   const webKeyboardOpen = useWebKeyboardOpen();
   // the red dot of the Community tab: one request once the tab bar is there (web only, loadNews does nothing on native)
   const newsUnseen = useNewsUnseen();
@@ -244,11 +240,20 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="listening"
+        options={{
+          title: s.tabs.listening,
+          tabBarAccessibilityLabel: s.tabs.listening,
+          tabBarButton: tabButton({ ios: 'headphones', android: 'headphones', web: 'headphones' }, undefined, s.tabs.listening),
+        }}
+      />
+      <Tabs.Screen
         name="speak"
         options={{
           title: s.tabs.speak,
           tabBarAccessibilityLabel: s.tabs.speak,
-          tabBarButton: tabButton({ ios: 'mic.fill', android: 'mic', web: 'mic' }, 'record_voice_over', s.tabs.speak),
+          // a language without anything to speak about yet has no empty tab
+          ...(hasSpeaking(target) ? { tabBarButton: tabButton({ ios: 'mic.fill', android: 'mic', web: 'mic' }, 'record_voice_over', s.tabs.speak) } : { href: null }),
         }}
       />
       <Tabs.Screen
@@ -266,15 +271,6 @@ export default function TabLayout() {
           title: s.tabs.practice,
           tabBarAccessibilityLabel: s.tabs.practice,
           tabBarButton: tabButton({ ios: 'dumbbell.fill', android: 'fitness_center', web: 'fitness_center' }, 'exercise', s.tabs.practice),
-        }}
-      />
-      <Tabs.Screen
-        name="board"
-        options={{
-          title: s.tabs.board,
-          tabBarAccessibilityLabel: s.tabs.board,
-          // a guest on web has no cloud account, so no board (the same condition the old Stats card hid itself with)
-          ...(Platform.OS === 'web' && !hasSession ? { href: null } : { tabBarButton: tabButton({ ios: 'trophy.fill', android: 'emoji_events', web: 'emoji_events' }, 'trophy', s.tabs.board) }),
         }}
       />
       <Tabs.Screen
@@ -311,8 +307,6 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   wideTitle: { fontSize: 22 },
-  twoLineTitle: { fontSize: 14 },
-  ornamentTitle: { fontSize: 12 },
   headerTitle: { flexShrink: 1, minWidth: 0 },
   // the place React Navigation gives the icon (uikit variant, 31 x 28), so the icon sits where it did before
   iconSlot: { width: 31, height: 28, alignItems: 'center', justifyContent: 'center' },

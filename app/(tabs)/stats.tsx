@@ -1,7 +1,8 @@
-import { StyleSheet, View, Pressable, ScrollView, type ViewStyle } from 'react-native';
+import { useState } from 'react';
+import { Platform, StyleSheet, View, ScrollView, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
 import { ProgressBar, Badge } from '@/components/grammar/Themed';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { PAGE, useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
@@ -12,10 +13,14 @@ import { pairOf, type Lang } from '@/lib/languagePair';
 import { languages } from '@/lib/languages';
 import { daysUntil, type ScheduleBucketKey } from '@/lib/schedulePreview';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { Card, softCaseStyle, softEdgeStyle } from '@/components/grammar/Brutal';
+import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import MockExamCard from '@/components/exam/MockExamCard';
+import BoardSection from '@/components/board/BoardSection';
 import LevelCard from '@/components/stats/LevelCard';
+import WeekChart from '@/components/stats/WeekChart';
+import type { Source } from '@/lib/stats/weekChart';
+import { useHasSession } from '@/lib/cloud/useHasSession';
 import { useStatsScreen } from '@/lib/stats/useStatsScreen';
 
 export default function StatsScreen() {
@@ -26,7 +31,7 @@ export default function StatsScreen() {
   const {
     usage, known, graduated, reviewsToday, weeklyGoal, schedule, pcicLevel, levelKnown, levelTotal,
     otherLevels, targetLang, sourceLang, mockLevels, mockOverview, mockOfficial, progressLevel,
-    chartInMinutes, setChartInMinutes, maxMinutes, hasChartData, goal,
+    week, goal,
   } = useStatsScreen();
 
   const targetLangInfo = languages.find(l => l.code === targetLang);
@@ -42,9 +47,6 @@ export default function StatsScreen() {
     return Number.isInteger(value) ? String(value) : value.toFixed(1);
   };
 
-  // dateStr is local YYYY-MM-DD (see lib/usageStats.ts); a short weekday
-  // label for the bar chart, built from Date's own locale formatting so we
-  // don't need a new dependency for day names.
   const bucketLabel: Record<ScheduleBucketKey, string> = {
     today: s.stats.scheduleToday,
     tomorrow: s.stats.scheduleTomorrow,
@@ -64,10 +66,10 @@ export default function StatsScreen() {
     return s.stats.scheduleNextDays(days);
   };
 
-  const weekdayLabel = (dateStr: string) => {
-    const [y, m, d] = dateStr.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 2);
-  };
+  // on web the leaderboard needs a cloud account: it comes and goes with login and logout
+  const hasSession = useHasSession();
+  const hasBoard = Platform.OS !== 'web' || hasSession;
+  const [boardOpen, setBoardOpen] = useState(false);
 
   // A laptop window: the blocks flow in two columns.
   const wide = useWideLayout();
@@ -78,6 +80,23 @@ export default function StatsScreen() {
       <SkinBackdrop />
       <ScrollView style={styles.container} contentContainerStyle={[styles.content, g.brutal && styles.brutalContent]}>
       <View style={wide && WIDE_COLUMNS}>
+      <View style={wide && WIDE_BLOCK}>
+      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.stats.last7Days}</Text>
+      {week.some(day => day.total > 0) ? (
+        <WeekChart days={week} target={targetLang} onOpen={source => router.navigate(SOURCE_TABS[source])} />
+      ) : (
+        <Text style={[styles.noData, { color: colors.tabIconDefault }]}>{s.stats.noData}</Text>
+      )}
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
+      {progressLevel && <LevelCard progress={progressLevel} onExam={level => router.push({ pathname: '/exam', params: { level, whole: '1' } })} />}
+      </View>
+
+      <View style={wide && WIDE_BLOCK}>
+      {hasBoard && <BoardSection open={boardOpen} onToggle={() => setBoardOpen(v => !v)} />}
+      </View>
+
       <View style={wide && WIDE_BLOCK}>
       {/* badge of the PCIC level + known/total (interval
           >= 21 days), below it the known count of the other 3 PCIC levels. */}
@@ -106,10 +125,6 @@ export default function StatsScreen() {
         </Text>
       </Card>
 
-      </View>
-
-      <View style={wide && WIDE_BLOCK}>
-      {progressLevel && <LevelCard progress={progressLevel} />}
       </View>
 
       <View style={wide && WIDE_BLOCK}>
@@ -190,38 +205,6 @@ export default function StatsScreen() {
       </View>
 
       <View style={wide && WIDE_BLOCK}>
-      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.stats.last7Days}</Text>
-      {!hasChartData ? (
-        <Text style={[styles.noData, { color: colors.tabIconDefault }]}>{s.stats.noData}</Text>
-      ) : (
-        <Pressable style={styles.chart} onPress={() => setChartInMinutes(v => !v)}>
-          {usage.last7Days.map(day => (
-            <View key={day.date} style={styles.barColumn}>
-              <View style={styles.barTrack}>
-                <View
-                  style={[
-                    styles.bar,
-                    {
-                      backgroundColor: colors.tint,
-                      height: `${Math.max(4, Math.round((day.minutes / maxMinutes) * 100))}%`,
-                    },
-                    g.brutal && { backgroundColor: g.a, borderWidth: 2.5, borderColor: g.ink, borderRadius: 0 },
-                    softEdgeStyle(g, 6),
-                  ]}
-                />
-              </View>
-              <Text style={[styles.barValue, { color: colors.tabIconDefault }]}>
-                {!chartInMinutes && day.minutes >= 60 ? `${hours(day.minutes)}h` : day.minutes}
-              </Text>
-              <Text style={[styles.barLabel, { color: colors.tabIconDefault }]}>{weekdayLabel(day.date)}</Text>
-            </View>
-          ))}
-        </Pressable>
-      )}
-
-      </View>
-
-      <View style={wide && WIDE_BLOCK}>
       <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, !wide && styles.later, softCaseStyle(g)]}>
         {s.stats.learningProgress}
       </Text>
@@ -285,6 +268,10 @@ export default function StatsScreen() {
     </View>
   );
 }
+
+const SOURCE_TABS: Record<Source, Href> = {
+  words: '/(tabs)', grammar: '/course', sentences: '/sentences', listening: '/listening', speaking: '/speak',
+};
 
 // CSS columns are react-native-web's; RN's types do not have them. A block is never cut in two.
 const WIDE_COLUMNS = { display: 'block', columnCount: 2, columnGap: 24 } as unknown as ViewStyle;
@@ -436,35 +423,5 @@ const styles = StyleSheet.create({
   scheduleFooter: {
     fontSize: 12,
     marginTop: 4,
-  },
-  chart: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    height: 140,
-    marginBottom: 20,
-  },
-  barColumn: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  barTrack: {
-    width: 18,
-    height: 90,
-    justifyContent: 'flex-end',
-  },
-  bar: {
-    width: '100%',
-    borderRadius: 6,
-    minHeight: 4,
-  },
-  barValue: {
-    fontSize: 11,
-    fontWeight: '600',
-    marginTop: 4,
-  },
-  barLabel: {
-    fontSize: 11,
-    marginTop: 2,
   },
 });

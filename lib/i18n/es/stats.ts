@@ -54,6 +54,9 @@ const es: typeof en = {
     daysActive: 'Días activos',
     minutes: (n: number) => `${n} min`,
     last7Days: 'Últimos 7 días',
+    notDone: 'sin hacer',
+    otherMinutes: 'Otros',
+    notYetThisWeek: 'Esta semana todavía no:',
     weeklyGoal: 'Objetivo semanal',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} horas`,
     goalBehind: (left: string) => `⚠️ Te faltan ${left} horas para tu objetivo`,
@@ -81,6 +84,8 @@ const es: typeof en = {
   },
   board: {
     title: 'Ranking semanal',
+    showAll: 'Toda la clasificación',
+    showLess: 'Ver menos',
     rankLine: (rank: number, xp: number) => `Lugar ${rank} · ${xp} XP`,
     joinPrompt: 'Escribe un nombre y descubre en qué lugar estás frente a los demás estudiantes.',
     joinWarning: 'Los demás estudiantes pueden ver tu nombre, tus XP de la semana y tu tiempo de estudio. El desarrollador también ve cuántos minutos pasas en cada parte de la app.',

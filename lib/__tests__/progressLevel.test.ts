@@ -2,6 +2,7 @@
 // a level is cleared by 80% of its words learned + every grammar topic of the level done;
 // the levels build on each other, C1 is the ceiling.
 
+import type { ExamResults } from '@/lib/exam/types';
 import { pcicItemsForLevel, setPcicTarget, type PcicLevel } from '@/data/pcic';
 import { GRAMMAR_PROGRESS_KEY, syllabusForLevel } from '@/lib/grammar/syllabus';
 import {
@@ -145,7 +146,8 @@ describe('readProgressLevel (real corpus, fake store)', () => {
   const review = (itemId: string): Sm2Card => ({ ...sm2NewCard(itemId), state: 'review', interval: 3, due: '2026-10-20' });
   const doneRow = (topicId: string) => ({ itemId: topicId, state: 'done', data: { correct: 1, total: 1 } });
   const topicsOf = (level: PcicLevel) => syllabusForLevel(level, 'es').map((t) => t.id);
-  const store = (cards: Sm2Card[], rows: { itemId: string; state: string; data: unknown }[] = []) => ({
+  const store = (cards: Sm2Card[], rows: { itemId: string; state: string; data: unknown }[] = [], exams: ExamResults = {}) => ({
+    getExamResults: async () => exams,
     getPcicCards: async () => cards,
     getGameProgress: async (gameId: string) => (gameId === GRAMMAR_PROGRESS_KEY ? rows : []),
   });
@@ -224,6 +226,13 @@ describe('readProgressLevel (real corpus, fake store)', () => {
     const cards = LEVELS.flatMap((l) => learned(l, wordGoal(l)));
     const rows = LEVELS.flatMap((l) => topicsOf(l).map(doneRow));
     expect(await readProgressLevel(store(cards, rows), 'es')).toEqual({ level: 'C1', next: null });
+  });
+
+  it('a passed level exam clears the level without the words and the topics; a failed one does not, and no level is skipped', async () => {
+    const result = (passed: boolean) => ({ passed, best: 90, bestAt: '2026-12-30', last: 90, lastAt: '2026-12-30' });
+    expect((await readProgressLevel(store([], [], { A1: result(true) }), 'es'))?.level).toBe('A1');
+    expect((await readProgressLevel(store([], [], { A1: result(false) }), 'es'))?.level).toBeNull();
+    expect((await readProgressLevel(store([], [], { B1: result(true) }), 'es'))?.level).toBeNull();
   });
 
   it('no skipping on real data: B1 cleared without A2 stays at A1', async () => {

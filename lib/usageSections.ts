@@ -1,6 +1,6 @@
 // Which part of the app a learning minute belongs to. Pure: the timer's caller (app/_layout.tsx), the store
 // (lib/usageSectionsDb.ts) and the server (cloud/logic.ts) share the one list, so an unknown name never reaches the admin page.
-export const USAGE_SECTIONS = ['words', 'grammar', 'sentences', 'speaking', 'practice', 'exam', 'other'] as const;
+export const USAGE_SECTIONS = ['words', 'grammar', 'sentences', 'listening', 'speaking', 'practice', 'exam', 'other'] as const;
 export type UsageSection = (typeof USAGE_SECTIONS)[number];
 
 // Minutes per section; a section without any is left out.
@@ -16,6 +16,7 @@ const SECTION_OF_ROUTE = new Map<string, UsageSection>([
   ['course', 'grammar'],
   ['grammar', 'grammar'],
   ['sentences', 'sentences'],
+  ['listening', 'listening'],
   ['speak', 'speaking'],
   ['practice', 'practice'],
   ['mistakes', 'practice'],

@@ -66,7 +66,9 @@ const de: typeof en = {
     heading: (level: string) => `Auf dem Weg zu ${level}`,
     top: 'Du hast die oberste Stufe geschafft.',
     goal: (level: string) => `So schaffst du ${level}`,
-    rule: (pct: number) => `${pct}% der Wörter der Stufe gelernt und jedes Grammatikthema abgeschlossen.`,
+    rule: (pct: number) => `${pct}% der Wörter der Stufe gelernt und jedes Grammatikthema abgeschlossen. Oder: die Niveauprüfung bestanden.`,
+    takeExam: (level: string) => `${level}-Prüfung starten`,
+    examGives: (level: string) => `Bestehst du sie, hast du Niveau ${level}.`,
     words: (known: number, needed: number, total: number, pct: number) =>
       `Gelernte Wörter: ${known} / ${needed} (${pct}% von ${total})`,
     grammar: (done: number, total: number) => `Abgeschlossene Grammatikthemen: ${done} / ${total}`,
@@ -378,10 +380,7 @@ const de: typeof en = {
     cancel: 'Abbrechen',
   },
   speechTab: {
-    speakSection: 'Sprechen',
     questionsSection: 'Hören mit Fragen',
-    justListenTitle: 'Aufnahmen und Hörbücher',
-    justListenTeaser: 'Einfach zuhören, ohne Fragen.',
     levelPickerLabel: 'Niveau der Geschichten',
     levelOptionA11y: (level: string) => `Niveau ${level}`,
     emptyLevel: 'Auf diesem Niveau gibt es noch keine Geschichten.',

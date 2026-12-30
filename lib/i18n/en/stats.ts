@@ -45,6 +45,9 @@ export default {
     daysActive: 'Days active',
     minutes: (n: number) => `${n} min`,
     last7Days: 'Last 7 days',
+    notDone: 'not done',
+    otherMinutes: 'Other',
+    notYetThisWeek: 'Not yet this week:',
     weeklyGoal: 'Weekly goal',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} hours`,
     goalBehind: (left: string) => `⚠️ ${left} hours left to your goal`,
@@ -73,9 +76,11 @@ export default {
     scheduleNextDays: (days: number) => `in ${days} ${days === 1 ? 'day' : 'days'}`,
     scheduleEmpty: 'Nothing put away yet, learn a few words!',
   },
-  // The weekly leaderboard tab (components/board/BoardScreen.tsx).
+  // The weekly leaderboard on the Progress tab (components/board/BoardSection.tsx).
   board: {
     title: 'Weekly leaderboard',
+    showAll: 'The whole leaderboard',
+    showLess: 'Show less',
     rankLine: (rank: number, xp: number) => `Rank ${rank} · ${xp} XP`,
     joinPrompt: 'Pick a name and see where you stand among the other learners.',
     joinWarning: 'Other learners can see your name, your weekly XP and your learning time. The developer also sees how many minutes you spend in each part of the app.',
@@ -94,7 +99,7 @@ export default {
     leave: 'Leave the leaderboard',
     leaveConfirm: 'Leave? Your name and your weekly XP will be deleted from the leaderboard.',
     leaveYes: 'Leave',
-    // The weekly leaderboard tab (components/board/): the chip, the own-week panel, the bottom bar.
+    // The weekly leaderboard on the Progress tab (components/board/): the chip, the own-week panel, the bottom bar.
     chipLeft: (n: number) => `${n} ${n === 1 ? 'day' : 'days'} left · resets Monday`,
     place: 'Place',
     weekXp: 'Weekly XP',
