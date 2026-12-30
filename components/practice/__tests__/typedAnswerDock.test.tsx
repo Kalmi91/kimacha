@@ -6,7 +6,7 @@ jest.mock('expo-router', () => require('@/test-utils/mocks').focusEffectRouterMo
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 
 import { act, fireEvent, render } from '@testing-library/react-native';
-import { DeviceEventEmitter, ScrollView, Text } from 'react-native';
+import { DeviceEventEmitter, ScrollView, StyleSheet, Text } from 'react-native';
 
 import GameFrame from '@/components/practice/GameFrame';
 import SituationGame from '@/components/practice/SituationGame';
@@ -67,6 +67,47 @@ describe('GameFrame keepFieldAboveDock', () => {
     await kb(true);
     expect(scrollToEnd).not.toHaveBeenCalled();
     view.unmount();
+  });
+});
+
+// Speak tab, 2026-12-30: the third answer of a story pushed the field behind the keys, Android panned the window to it and the
+// footer stood mid-screen. The chat has to end above the footer, so the focused field can never lie behind the keys.
+describe('GameFrame with a footer and the keyboard open', () => {
+  const layout = (node: Parameters<typeof fireEvent>[0], y: number, height: number) =>
+    fireEvent(node, 'layout', { persist: () => {}, nativeEvent: { layout: { x: 0, y, width: 360, height } } });
+  const open = async (frameH: number) => {
+    const view = await mount(
+      <GameFrame testID="frame" target="es" currentCard="test" hideLevelCounter footer={<Text>Check</Text>} scrollKey={1}>
+        <Text>content</Text>
+      </GameFrame>,
+    );
+    act(() => {
+      layout(view.getByTestId('frame'), 0, frameH);
+      layout(view.UNSAFE_getByType(ScrollView), 60, frameH - 60);
+      layout(view.getByTestId('game-footer'), 0, 120);
+    });
+    scrollToEnd.mockClear();
+    await kb(true);
+    const { style, contentContainerStyle } = view.UNSAFE_getByType(ScrollView).props;
+    const lift = StyleSheet.flatten(view.getByTestId('game-footer').props.style).bottom as number;
+    const margin = StyleSheet.flatten(style).marginBottom;
+    const padding = StyleSheet.flatten(contentContainerStyle).paddingBottom;
+    view.unmount();
+    return { lift, margin, padding };
+  };
+
+  it('the chat ends at the top of the footer and goes to its end', async () => {
+    const { lift, margin, padding } = await open(700);
+    expect(lift).toBeGreaterThanOrEqual(300);
+    expect(margin).toBe(120 + lift);
+    expect(padding).toBe(0);
+    expect(scrollToEnd).toHaveBeenCalled();
+  });
+
+  it('a phone too small for the field above the footer keeps the full chat (Android pans to the field)', async () => {
+    const { lift, margin, padding } = await open(500);
+    expect(margin).toBe(0);
+    expect(padding).toBe(120 + lift);
   });
 });
 

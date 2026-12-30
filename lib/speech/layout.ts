@@ -8,6 +8,7 @@
 // bottom, so that difference is what is free for the back row, the chat and the footer, whether or not the window resizes for the
 // keyboard: the keyboard height is in `dockLift` once and never again.
 
+import { MIN_ANSWER_ROOM } from '@/components/learn/dockScrollInsets';
 import { spacing, tapTarget } from '@/constants/Theme';
 
 /** The footer's own padding (GameFrame): above and below its content. */
@@ -20,17 +21,19 @@ export const MIN_UPPER = tapTarget * 2;
 export const MIN_HELP = tapTarget * 3;
 /** By typing, the chat above keeps room for the answer field (its last row) with the keyboard closed: a long Help list must not push it out of sight. */
 export const TYPE_ROOM = tapTarget * 2;
+/** The same with the keyboard open: the field and a little air (GameFrame ends the chat above the footer from MIN_ANSWER_ROOM on). */
+export const KEYS_ROOM = MIN_ANSWER_ROOM + spacing.xs;
 
 /**
  * The tallest the scrollable upper part of the footer may be.
  * `room` = frame height minus `dockLift` (above), `kbHeight` = the keyboard height, `topH` = the back and progress row,
  * `fixedH` = the measured height of the fixed lower part, `voice` = by voice, where the chat keeps about a third of the window.
- * With the keyboard open only the fixed part has to be seen: the back row may be covered and the upper part may shrink to zero (Help
+ * With the keyboard open the fixed part, the back row and the answer field have to be seen: the upper part may shrink to zero (Help
  * and the hint after two wrong tries close the keyboard, so a list is never squeezed to zero). With `help` and the keyboard closed it
  * keeps MIN_HELP and scrolls.
  */
 export function upperFooterMax({ room, windowH, kbHeight, topH, fixedH, voice, help = false }: { room: number; windowH: number; kbHeight: number; topH: number; fixedH: number; voice: boolean; help?: boolean }): number {
   const left = room - FOOTER_PAD - fixedH;
-  if (kbHeight > 0) return Math.max(0, Math.floor(left));
+  if (kbHeight > 0) return Math.max(0, Math.floor(left - topH - KEYS_ROOM));
   return Math.max(help ? MIN_HELP : MIN_UPPER, Math.floor(left - topH - (voice ? windowH / 3 : TYPE_ROOM)));
 }
