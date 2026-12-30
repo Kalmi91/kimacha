@@ -83,13 +83,15 @@ export function shownArticle(pick: ArticlePick, typed: string, lang: string): Ar
 }
 
 /**
- * A press on an article button. User feedback: "if I write la champ and realise it is el, a press on el should
- * delete the la there and write el". Only an article typed at the start of the field is swapped (⊘ takes it out),
- * every other character stays; without one the press only sets the button, as before.
+ * A press on an article button, always seen in the field. User feedback: "if I write la champ and realise it is el, a
+ * press on el should delete the la there and write el", and "if there is no article there, write it in". So an article
+ * typed at the start of the field is swapped (⊘ takes it out), otherwise the pressed one goes in front (into an empty
+ * field too); every other character stays. Only a bare "la" waits, with its button lit (maybeArticle).
  */
 export function pressArticle(opt: ArticlePick, pick: ArticlePick, typed: string, lang: string): { pick: ArticlePick; typed: string } {
+  if (maybeArticle(typed, lang)) return { pick: pick === opt ? '' : opt, typed };
   const own = typedArticle(typed, lang);
-  if (!own) return { pick: pick === opt ? '' : opt, typed };
+  if (!own) return { pick: '', typed: opt ? `${opt} ${typed.trimStart()}` : typed };
   if (articleOf(own.word, lang) === opt) return { pick: '', typed };
   if (!opt) return { pick: '', typed: own.before + own.after.trimStart() };
   const capital = own.word[0] !== own.word[0].toLowerCase();
@@ -97,12 +99,12 @@ export function pressArticle(opt: ArticlePick, pick: ArticlePick, typed: string,
 }
 
 /**
- * True while the field holds nothing but an article without a space, other than the pressed one: "la" may be the article
- * or the start of "lado", so the press leaves it, and the swap comes with the space (components/learn/AnswerPrompt.tsx).
+ * True while the field holds nothing but an article without a space: "la" may be the article or the start of "lado". The
+ * next character tells: after a space it is swapped, after a letter the pressed article goes in front (AnswerPrompt.tsx).
  */
-export function maybeArticle(opt: ArticlePick, typed: string, lang: string): boolean {
+export function maybeArticle(typed: string, lang: string): boolean {
   const word = typed.trimStart();
-  return !!opt && !/\s/.test(word) && articleOf(word, lang) !== '' && articleOf(word, lang) !== opt;
+  return !/\s/.test(word) && articleOf(word, lang) !== '';
 }
 
 /** What the grader sees: the chosen article and the typed word in one string; an article typed in the field wins over the button. */

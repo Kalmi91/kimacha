@@ -81,7 +81,7 @@ function typeOnAtEnd(inputRef: RefObject<TextInput | null>, end: number) {
   setTimeout(() => { field.setSelection?.(end, end); field.setSelectionRange?.(end, end); }, 0);
 }
 
-// An article typed by hand lights its button, and another button swaps it in the field (pressArticle).
+// An article typed by hand lights its button; a press writes its article into the field or swaps the one there (pressArticle).
 export function ArticleRow({ item, target, answerText, pick, onPick, typed, onTyped, inputRef, disabled }: {
   item: PcicItem; target: PcicTarget; answerText: string | undefined; pick: ArticlePick; onPick: (pick: ArticlePick) => void;
   typed: string; onTyped: (typed: string) => void; inputRef: RefObject<TextInput | null>; disabled: boolean;
@@ -89,22 +89,22 @@ export function ArticleRow({ item, target, answerText, pick, onPick, typed, onTy
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
-  // `word`: the field at a press that came after "la" but before its space (maybeArticle). `written`: what the swap put there;
-  // a very fast next letter can still arrive on top of the old text, then the swap is done again.
+  // `word`: the field at a press on a bare "la" (maybeArticle); the next character decides what the press does. `written`:
+  // what was put there then; a very fast next letter can still arrive on top of the old text, and then it is done again.
   const waiting = useRef<{ word: string; written?: string } | null>(null);
   useEffect(() => {
     const w = waiting.current;
     if (!w || typed === w.word || typed === w.written) return;
     waiting.current = null;
-    if (disabled || !typed.startsWith(w.word) || !/^\s/.test(typed.slice(w.word.length))) return;
     const opt = w.written ? shownArticle('', w.written, target) : pick;
-    if (!opt) return;
+    if (disabled || !opt || !typed.startsWith(w.word)) return;
+    if (maybeArticle(typed, target)) { waiting.current = { word: typed }; return; } // "la" became "las"
     const next = pressArticle(opt, '', typed, target);
-    waiting.current = { word: w.word, written: next.typed };
     onPick(next.pick);
-    onTyped(next.typed);
-    typeOnAtEnd(inputRef, next.typed.length);
-  }, [typed, pick, target, disabled, onPick, onTyped, inputRef]);
+    if (next.typed === typed) return;
+    waiting.current = { word: w.word, written: next.typed };
+    onTyped(next.typed); // the caret is at the end and stays there: moving it here would jump back over a fast next letter
+  }, [typed, pick, target, disabled, onPick, onTyped]);
   // German decks carry the part of speech on the card itself: only a noun (or an unknown) gets the der / die / das row.
   const rowPos = target === 'de' ? (item.pos ? { pos: item.pos } : null) : cardPos(item, target);
   if (!(articleOptionsFor(target).length > 0 &&
@@ -114,7 +114,7 @@ export function ArticleRow({ item, target, answerText, pick, onPick, typed, onTy
   const shown = disabled ? pick : shownArticle(pick, typed, target);
   const press = (opt: ArticlePick) => {
     const next = pressArticle(opt, pick, typed, target);
-    waiting.current = next.pick && maybeArticle(next.pick, typed, target) ? { word: typed } : null;
+    waiting.current = next.pick && maybeArticle(typed, target) ? { word: typed } : null;
     onPick(next.pick);
     if (next.typed === typed) return;
     onTyped(next.typed);

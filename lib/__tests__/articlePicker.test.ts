@@ -227,13 +227,23 @@ describe('pressArticle: a press swaps the article typed in the field', () => {
     expect(pressArticle('la', '', 'el coche / el auto', 'es').typed).toBe('la coche / el auto');
   });
 
-  it('without a typed article the press only sets the button, a second press clears it', () => {
-    for (const typed of ['', 'champ', 'la', 'lado', 'elefante', 'laso', 'le champ', 'lo mismo', 'una casa', 'casa la']) {
-      expect(pressArticle('el', '', typed, 'es')).toEqual({ pick: 'el', typed });
-      expect(pressArticle('el', 'el', typed, 'es')).toEqual({ pick: '', typed });
+  it('without a typed article the press writes it in front, and ⊘ changes nothing', () => {
+    for (const typed of ['champ', 'champiñón', 'lado', 'elefante', 'laso', 'lo mismo', 'casa la', 'fin de semana ']) {
+      expect(pressArticle('el', '', typed, 'es')).toEqual({ pick: '', typed: `el ${typed}` });
+      expect(pressArticle('', '', typed, 'es')).toEqual({ pick: '', typed });
     }
-    expect(pressArticle('el', '', 'der Hund', 'es').typed).toBe('der Hund');
-    expect(pressArticle('der', '', 'la casa', 'de').typed).toBe('la casa');
+    expect(pressArticle('der', '', 'Hund', 'de').typed).toBe('der Hund');
+  });
+
+  it('an empty field gets the article and a space, a second press on it changes nothing', () => {
+    expect(pressArticle('el', '', '', 'es')).toEqual({ pick: '', typed: 'el ' });
+    expect(pressArticle('el', '', 'el ', 'es')).toEqual({ pick: '', typed: 'el ' });
+    expect(pressArticle('', '', 'el ', 'es')).toEqual({ pick: '', typed: '' });
+  });
+
+  it('a bare "la" only lights the button, a second press clears it', () => {
+    expect(pressArticle('el', '', 'la', 'es')).toEqual({ pick: 'el', typed: 'la' });
+    expect(pressArticle('el', 'el', 'la', 'es')).toEqual({ pick: '', typed: 'la' });
   });
 
   it('the typed article is the one that is lit and graded, never both', () => {
@@ -244,11 +254,8 @@ describe('pressArticle: a press swaps the article typed in the field', () => {
   });
 
   it('waits with a bare article that may be the start of a word', () => {
-    expect(maybeArticle('el', 'la', 'es')).toBe(true);
-    expect(maybeArticle('la', 'la', 'es')).toBe(false);
-    expect(maybeArticle('el', 'la ', 'es')).toBe(false);
-    expect(maybeArticle('el', 'lad', 'es')).toBe(false);
-    expect(maybeArticle('', 'la', 'es')).toBe(false);
+    for (const typed of ['la', 'el', 'las', ' la']) expect(maybeArticle(typed, 'es')).toBe(true);
+    for (const typed of ['', 'la ', 'lad', 'der', 'la c']) expect(maybeArticle(typed, 'es')).toBe(false);
   });
 
   it.each(LANGS)('%s: on every card, at every letter, only the article changes', (lang) => {
@@ -266,7 +273,7 @@ describe('pressArticle: a press swaps the article typed in the field', () => {
       for (let n = 1; n <= body.length; n++) {
         const part = body.slice(0, n);
         for (const to of options) {
-          if (pressArticle(to, '', part, lang).typed !== part) wrong.push(`${part} + ${to}`);
+          if (pressArticle(to, '', part, lang).typed !== (maybeArticle(part, lang) ? part : `${to} ${part}`)) wrong.push(`${part} + ${to}`);
           for (const from of options) if (pressArticle(to, '', `${from} ${part}`, lang).typed !== `${to} ${part}`) wrong.push(`${from} ${part} + ${to}`);
         }
       }
