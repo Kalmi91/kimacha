@@ -13,15 +13,15 @@ import RiseChip from './RiseChip';
 
 export type Gains = Record<string, { delta: number; id: number }>;
 
-// Columns left to right: 2nd, 1st, 3rd. Flex 1 / 1.16 / 1, the ring avatar 50 / 60 / 50, the column's height follows the XP.
+// Columns left to right: 2nd, 1st, 3rd. Flex 1 / 1.16 / 1, the ring avatar 34 / 42 / 34, the column's height follows the XP.
 const COLUMNS = [
-  { place: 2, flex: 1, avatar: 50, ghost: 100, medal: medal.silver },
-  { place: 1, flex: 1.16, avatar: 60, ghost: 112, medal: medal.gold },
-  { place: 3, flex: 1, avatar: 50, ghost: 83, medal: medal.bronze },
+  { place: 2, flex: 1, avatar: 34, ghost: 56, medal: medal.silver },
+  { place: 1, flex: 1.16, avatar: 42, ghost: 64, medal: medal.gold },
+  { place: 3, flex: 1, avatar: 34, ghost: 50, medal: medal.bronze },
 ] as const;
-const FIRST_HEIGHT = 112;
-// the sheet overlaps the column's bottom by 8; the rank and XP lines need 8 + 34 + 16 = 58, so 72 leaves them fully visible
-const MIN_HEIGHT = 72;
+const FIRST_HEIGHT = 64;
+// the rank and XP lines need 4 + 24 + 16 = 44
+const MIN_HEIGHT = 48;
 
 // The top three. `rows` null = no data (joining, loading, offline): three faint "?" columns. Fewer than three players: the
 // missing column is a faint placeholder.
@@ -81,15 +81,15 @@ export default function Podium({ rows, gains, onGainDone, metric = 'xp' }: { row
 }
 
 const styles = StyleSheet.create({
-  pod: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, paddingHorizontal: spacing.lg, minHeight: 204 },
+  pod: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, paddingHorizontal: spacing.lg, minHeight: 138 },
   col: { alignItems: 'center', minWidth: 0 },
   ring: { padding: 3, borderRadius: radius.full },
   avatar: { alignItems: 'center', justifyContent: 'center' },
-  letter: { fontSize: 20, fontWeight: '700' },
+  letter: { fontSize: fontSize.md, fontWeight: '700' },
   name: { maxWidth: '100%', marginVertical: spacing.xs, fontSize: fontSize.sm, fontWeight: '700' },
-  block: { alignSelf: 'stretch', borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, alignItems: 'center', paddingTop: spacing.sm },
-  place: { fontSize: fontSize.xxl, lineHeight: lineHeight.xxl, fontWeight: '700' },
+  block: { alignSelf: 'stretch', borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, alignItems: 'center', paddingTop: spacing.xs },
+  place: { fontSize: fontSize.lg, lineHeight: lineHeight.lg, fontWeight: '700' },
   xp: { fontSize: fontSize.xs, lineHeight: lineHeight.xs, fontWeight: '700', maxWidth: '100%' },
-  xpFirst: { fontSize: fontSize.sm },
+  xpFirst: { fontSize: fontSize.sm, lineHeight: lineHeight.sm },
   gain: { top: -9, right: spacing.xs },
 });

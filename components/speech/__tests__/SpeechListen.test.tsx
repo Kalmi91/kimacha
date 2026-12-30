@@ -1,10 +1,12 @@
-// The "Greetings: listening" step of the Speak tab. The player module is a stub (nothing plays).
+// The "Greetings: listening" step of the Listening tab. The player module is a stub (nothing plays).
 
 jest.mock('@/lib/speech', () => ({ ...require('@/test-utils/mocks').speechMock(), stop: jest.fn() }));
 jest.mock('expo-router', () => {
   const React = require('react');
   return { useFocusEffect: (cb: () => void | (() => void)) => React.useEffect(() => cb(), []) };
 });
+jest.mock('@/lib/listening/audiobookConfig', () => ({ AUDIOBOOK_CATALOGUE_URL: '' }));
+jest.mock('@/lib/listening/audio', () => ({ makePlayer: jest.fn(), setBackgroundAudio: jest.fn() }));
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 
 const mockPlayer = {
@@ -22,7 +24,7 @@ jest.mock('@/lib/listeningPlayer', () => ({ makeListeningPlayer: (id: string) =>
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { BackHandler, ScrollView, StyleSheet } from 'react-native';
 
-import SpeechTab from '@/components/speech/SpeechTab';
+import ListeningScreen from '@/app/(tabs)/listening';
 import { getDb } from '@/lib/database';
 import { setLanguage, t } from '@/lib/i18n';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
@@ -42,7 +44,7 @@ const N = GREETINGS.pairs.length;
 const mount = async () => {
   const view = render(
     <ThemeProvider>
-      <SpeechTab />
+      <ListeningScreen />
     </ThemeProvider>,
   );
   await flush();
@@ -96,19 +98,19 @@ afterEach(() => {
   (BackHandler.addEventListener as jest.Mock).mockRestore();
 });
 
-describe('Speak tab: greetings listening', () => {
+describe('Listening tab: greetings listening', () => {
   it('Spanish also shows the history 2-5 cards', async () => {
     const view = await mount();
     await press(view, 'speech-level-A2');
     const titles = [sx.historia2Title, sx.historia3Title, sx.historia4Title, sx.historia5Title];
     for (const n of [2, 3, 4, 5]) {
-      expect(view.getByText(titles[n - 2])).toBeTruthy();
+      expect(view.getAllByText(titles[n - 2])[0]).toBeTruthy();
       expect(view.getByTestId(`speech-listen-card-es-historia-${n}`)).toBeTruthy();
     }
     view.unmount();
   });
 
-  it('Spanish lists the recordings of the chosen level only, after the stories; English lists all, other targets none of these', async () => {
+  it('Spanish lists the recordings of the chosen level only, before the plain ones; English lists all, other targets none of these', async () => {
     const view = await mount();
     const shown = () => view.queryAllByTestId(/^speech-listen-card-/).map((x) => String(x.props.testID).replace('speech-listen-card-', ''));
     const all: string[] = [];
@@ -123,12 +125,11 @@ describe('Speak tab: greetings listening', () => {
     // no recording is lost between the levels
     expect(all.sort()).toEqual(listeningItems('es').map((x) => x.id).sort());
     await press(view, 'speech-level-A1');
-    expect(view.getByText(sx.greetTitle)).toBeTruthy();
+    expect(view.getAllByText(sx.greetTitle)[0]).toBeTruthy();
     expect(view.queryByTestId(`speech-listen-done-${GREETINGS.id}`)).toBeNull();
     if (GREETINGS.durationSec > 0) expect(view.getByTestId(`speech-listen-length-${GREETINGS.id}`)).toBeTruthy();
-    const tree = JSON.stringify(view.toJSON());
-    expect(tree.indexOf('speech-story-')).toBeGreaterThan(-1);
-    expect(tree.indexOf('speech-story-')).toBeLessThan(tree.indexOf('speech-listen-card-'));
+    const ids = view.getAllByTestId(/^(speech-listen-card|listening-track)-/).map((x) => String(x.props.testID));
+    expect(ids.findLastIndex((id) => id.startsWith('speech-listen-card-'))).toBeLessThan(ids.findIndex((id) => id.startsWith('listening-track-')));
     view.unmount();
     await getDb().setOnboarding('es', 'en');
     const en = await mount();
@@ -387,11 +388,11 @@ describe('Speak tab: greetings listening', () => {
   });
 });
 
-describe('Speak tab: Hungarian market story', () => {
+describe('Listening tab: Hungarian market story', () => {
   it('a Hungarian learner sees the card with its title and opens its 10 questions', async () => {
     await getDb().setOnboarding('en', 'hu');
     const view = await mount();
-    expect(view.getByText(sx.piacTitle)).toBeTruthy();
+    expect(view.getAllByText(sx.piacTitle)[0]).toBeTruthy();
     expect(view.getByText(sx.piacTeaser)).toBeTruthy();
     await press(view, `speech-listen-card-${PIAC_HU.id}`);
     expect(view.getByTestId('speech-listen-q-9-opt-0')).toBeTruthy();
@@ -400,7 +401,7 @@ describe('Speak tab: Hungarian market story', () => {
   });
 });
 
-describe('Speak tab: a direction with listening cards but no stories', () => {
+describe('Listening tab: a direction with listening cards but no stories', () => {
   // Emulator 2026-12-22: these cards sat in the centered empty state, which shrinks a card to a narrow blank column.
   it.each([['en', 'hu', PIAC_HU.id], ['es', 'en', GREETINGS_EN.id]] as const)('%s to %s: the card has the full width, no "coming" line is under it', async (source, target, id) => {
     await getDb().setOnboarding(source, target);
@@ -415,11 +416,11 @@ describe('Speak tab: a direction with listening cards but no stories', () => {
   });
 });
 
-describe('Speak tab: Hungarian apartment viewing', () => {
+describe('Listening tab: Hungarian apartment viewing', () => {
   it('explains the ironic phrase in the app language, only after the answers are checked', async () => {
     await getDb().setOnboarding('en', 'hu');
     const view = await mount();
-    expect(view.getByText(sx.alberletTitle)).toBeTruthy();
+    expect(view.getAllByText(sx.alberletTitle)[0]).toBeTruthy();
     await press(view, 'speech-listen-card-hu-alberlet');
     for (let q = 0; q < 10; q += 1) {
       expect(view.queryByTestId(`speech-listen-q-${q}-note`)).toBeNull();
@@ -433,11 +434,11 @@ describe('Speak tab: Hungarian apartment viewing', () => {
   });
 });
 
-describe('Speak tab: Hungarian arrival story', () => {
+describe('Listening tab: Hungarian arrival story', () => {
   it('all right answers give the full score, the notes of questions 5, 6 and 8 appear only after the check', async () => {
     await getDb().setOnboarding('en', 'hu');
     const view = await mount();
-    expect(view.getByText(sx.erkezesTitle)).toBeTruthy();
+    expect(view.getAllByText(sx.erkezesTitle)[0]).toBeTruthy();
     await press(view, 'speech-listen-card-hu-erkezes');
     const answers = [1, 0, 0, 2, 1, 0, 2, 1, 0, 2];
     for (let q = 0; q < answers.length; q += 1) {

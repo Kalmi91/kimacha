@@ -42,6 +42,7 @@ import { EXAM_PASS_PCT, scoreExam, type ExamScore } from '@/lib/exam/score';
 import { skillResults, weakLessons } from '@/lib/exam/skills';
 import { EXAM_LEVELS, type ExamItem, type ExamItemResult } from '@/lib/exam/types';
 import { examStatusFor } from '@/lib/exam/unlock';
+import { topicsUpTo, wholeLevelCards } from '@/lib/exam/wholeLevel';
 import type { Sm2Card } from '@/lib/sm2';
 
 // The level exam screen.
@@ -117,7 +118,9 @@ export default function ExamScreen() {
   // The typing question's Check / Next bar docks above the keyboard (components/learn/DockSlot.tsx).
   const dock = useDockSlot(colors);
   const router = useRouter();
-  const params = useLocalSearchParams<{ level?: string }>();
+  // `whole`: opened from the level button of the Progress tab. It asks from the whole level, learned here or not, so it is never locked.
+  const params = useLocalSearchParams<{ level?: string; whole?: string }>();
+  const whole = params.whole === '1';
   const { refresh, setLevel: saveLevel } = useLearner();
   const level: PcicLevel = EXAM_LEVELS.find((l) => l === params.level) ?? EXAM_LEVELS[0];
 
@@ -140,13 +143,13 @@ export default function ExamScreen() {
       buildExam({
         target: src.target,
         items: pcicItemsForLevel(level),
-        cards: src.cards,
+        cards: whole ? wholeLevelCards(level) : src.cards,
         tenses: src.tenses,
         gapSources: src.gapSources,
         lookup: findPcicItem,
         seed: Date.now(),
       }),
-    [level],
+    [level, whole],
   );
 
   useEffect(() => {
@@ -160,7 +163,7 @@ export default function ExamScreen() {
         refresh(['strictAccents']),
       ]);
       if (!alive) return;
-      const doneTopics = [...doneGrammarTopicProgress(target, grammarRows).keys()];
+      const doneTopics = whole ? topicsUpTo(level, target) : [...doneGrammarTopicProgress(target, grammarRows).keys()];
       const src: Source = {
         target,
         cards,
@@ -169,7 +172,7 @@ export default function ExamScreen() {
         strictAccents,
       };
       setSource(src);
-      if (!examStatusFor(level, target, cards, grammarRows).unlocked) {
+      if (!whole && !examStatusFor(level, target, cards, grammarRows).unlocked) {
         setPhase('locked');
         return;
       }
@@ -180,7 +183,7 @@ export default function ExamScreen() {
     return () => {
       alive = false;
     };
-  }, [level, make, refresh]);
+  }, [level, make, refresh, whole]);
 
   const start = () => {
     runId.current = Date.now();

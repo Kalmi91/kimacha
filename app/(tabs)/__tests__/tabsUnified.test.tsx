@@ -3,7 +3,6 @@
 // These tests keep it that way, for the four looks, the other themes and the classic palette.
 jest.mock('@/lib/database', () => jest.requireActual('@/lib/database.web'));
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
-jest.mock('@/lib/cloud/useHasSession', () => ({ useHasSession: () => true }));
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 0 }) }));
@@ -82,7 +81,7 @@ describe('one header on every tab', () => {
   });
 
   // The hidden Exam tab is opened from Learn and Statistics only and keeps its page heading.
-  const tabFiles = [...sources('app/(tabs)').filter((f) => !/_layout|exam-tab/.test(f)), 'components/learn/PcicCardView.tsx', 'components/learn/LookHeader.tsx', 'components/board/BoardScreen.tsx', ...sources('components/speech')];
+  const tabFiles = [...sources('app/(tabs)').filter((f) => !/_layout|exam-tab/.test(f)), 'components/learn/PcicCardView.tsx', 'components/learn/LookHeader.tsx', 'components/board/BoardSection.tsx', ...sources('components/speech')];
 
   it('no tab writes its own title into the page, and the feedback button sits in the header', () => {
     const own = tabFiles.filter((f) => />\s*\{(s|t\(\))\.tabs\.\w+\}\s*</.test(read(f)));

@@ -1,4 +1,4 @@
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 
@@ -7,9 +7,10 @@ import { filledBar, lookTabIcon } from '@/components/lookTabIcon';
 import Colors from '@/constants/Colors';
 import type { Skin } from '@/constants/Skins';
 import { useTheme } from '@/lib/ThemeContext';
-import { useHasSession } from '@/lib/cloud/useHasSession';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import { useLearner } from '@/lib/learner';
+import { hasSpeaking } from '@/lib/speech/stories';
 import { SIDE_BAR } from '@/lib/useWideLayout';
 import { useSkin } from '@/lib/useSkin';
 
@@ -20,9 +21,9 @@ const ITEMS = [
   ['pcic', '/', 'school', 'list'],
   ['grammar', '/course', 'menu_book', 'book'],
   ['sentences', '/sentences', 'forum', 'chat'],
+  ['listening', '/listening', 'headphones', 'headphones'],
   ['speak', '/speak', 'record_voice_over', 'mic'],
   ['practice', '/practice', 'exercise', 'fitness_center'],
-  ['board', '/board', 'trophy', 'emoji_events'],
   ['stats', '/stats', 'monitoring', 'bar_chart'],
   ['community', '/community', 'group', 'groups'],
   ['settings', '/settings', 'tune', 'settings'],
@@ -37,7 +38,6 @@ export const SIDE_MENU_ROUTES: Record<string, Item> = {
   'settings-voice': 'settings',
   'settings-data': 'settings',
   credits: 'settings',
-  listening: 'speak',
 };
 
 // A lighter shade under the pointer on a filled side bar (Kitchen radio's green, Race day's black) (translucent white over the bar).
@@ -47,14 +47,14 @@ export default function SideMenu({ active }: { active: Item }) {
   const router = useRouter();
   const g = useGrammarColors();
   const { look } = useSkin().skin;
-  const hasSession = useHasSession();
+  const { target } = useLearner();
   const { theme } = useTheme();
   const bar = filledBar(look, g);
   const big = !!bar || look === 'sweet';
   return (
     <View testID="side-menu" accessibilityRole="tablist" style={[styles.bar, { backgroundColor: look === 'line' ? g.bg : look === 'sweet' ? g.paper : look ? g.extra.tabBar ?? g.bg : Colors[theme].background, borderRightColor: g.border }]}>
       <Text variant="title" style={[sideMenuStyles.appName, { color: bar?.rest ?? g.ink }]}>Kimacha</Text>
-      {ITEMS.filter(([key]) => key !== 'board' || Platform.OS !== 'web' || hasSession).map(([key, href, lookIcon, plainIcon]) => {
+      {ITEMS.filter(([key]) => key !== 'speak' || hasSpeaking(target)).map(([key, href, lookIcon, plainIcon]) => {
         const focused = key === active;
         const icon = look ? lookIcon : plainIcon;
         const symbol = { ios: 'circle', android: icon, web: icon } as SymbolViewProps['name'];

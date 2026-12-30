@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   main: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: tapTarget, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   text: { flex: 1 },
   // without an action there is room for both on one line
-  beside: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  beside: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   grow: { flex: 1 },
   title: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   detail: { fontSize: fontSize.sm },

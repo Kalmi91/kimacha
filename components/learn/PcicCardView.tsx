@@ -67,8 +67,8 @@ export default function PcicCardView({
   levelSheetOpen,
   allLevelCards,
   target,
-  examRow,
   openPlacement,
+  openLevelSettings,
   handleSelectLevel,
   sourceLang,
   dockLift,
@@ -199,7 +199,7 @@ export default function PcicCardView({
     <SkinHeader>
       {feedback}
       <LookHeader
-        level={levelName(level, band)} onLevel={() => setLevelSheetOpen(true)}
+        level={levelName(level, band)} onLevel={openLevelSettings}
         showTired={!!showTired}
         tired={!!tired}
         onTired={() => handleTired?.()}
@@ -221,11 +221,11 @@ export default function PcicCardView({
       <View style={[styles.headerActions, wide && styles.headerActionsWide]}>
       {g.brutal ? (
         // The level chip box (active = filled).
-        <BrutalBox testID="learn-level-chip" fill="a" offset={2} boxStyle={styles.brutalLevelChip} onPress={() => setLevelSheetOpen(true)}>
+        <BrutalBox testID="learn-level-chip" fill="a" offset={2} boxStyle={styles.brutalLevelChip} onPress={openLevelSettings}>
           <Text style={[styles.levelChipText, { color: g.onFill, fontWeight: '500' }]}>{levelName(level, band)} ▾</Text>
         </BrutalBox>
       ) : (
-        <Pressable testID="learn-level-chip" style={[styles.levelChip, { backgroundColor: colors.tint }]} onPress={() => setLevelSheetOpen(true)}>
+        <Pressable testID="learn-level-chip" style={[styles.levelChip, { backgroundColor: colors.tint }]} onPress={openLevelSettings}>
           <Text style={[styles.levelChipText, { color: colors.onTint }]}>{levelName(level, band)} ▾</Text>
         </Pressable>
       )}
@@ -263,7 +263,7 @@ export default function PcicCardView({
     );
   }
 
-  // The level picker sheet, the same on every screen of the card (typing, intro, the questions, the done screen).
+  // The first choice of a level, on every screen of the card (typing, intro, the questions, the done screen).
   const levelSheet = (
     <LevelPickerSheet
       visible={levelSheetOpen}
@@ -272,7 +272,6 @@ export default function PcicCardView({
       colors={colors}
       title={s.pcic.chooseLevel}
       target={target}
-      exam={examRow}
       onPlacement={openPlacement} dayDone={dayDone}
       onSelect={handleSelectLevel}
       onClose={() => setLevelSheetOpen(false)}

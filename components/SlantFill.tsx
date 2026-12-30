@@ -8,22 +8,21 @@ type Props = {
   cut: number;
   /** A 2 px edge around the fill (a white button on a white card). */
   edge?: string;
+  edgeWidth?: number;
   /** The height until the first layout is measured. */
   height?: number;
   testID?: string;
 };
 
-const EDGE = 2;
-
-export default function SlantFill({ color, cut, edge, height = 48, testID }: Props) {
+export default function SlantFill({ color, cut, edge, edgeWidth = 2, height = 48, testID }: Props) {
   const [size, setSize] = useState(height);
   // the slanted sides need a wider inset for the same edge
-  const inner = edge ? { top: EDGE, bottom: EDGE, left: EDGE + 1, right: EDGE + 1 } : null;
+  const inner = edge ? { top: edgeWidth, bottom: edgeWidth, left: edgeWidth + 1, right: edgeWidth + 1 } : null;
   return (
     <View testID={testID} pointerEvents="none" style={StyleSheet.absoluteFill} onLayout={(e) => setSize(e.nativeEvent.layout.height)}>
       {edge ? <Slant color={edge} cut={cut} height={size} /> : null}
       <View style={[StyleSheet.absoluteFill, inner]}>
-        <Slant color={color} cut={cut} height={inner ? size - 2 * EDGE : size} />
+        <Slant color={color} cut={cut} height={inner ? size - 2 * edgeWidth : size} />
       </View>
     </View>
   );

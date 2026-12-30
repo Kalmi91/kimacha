@@ -19,7 +19,7 @@ jest.mock('@/lib/listening/audio', () => ({ makePlayer: () => mockPlayer, setBac
 
 import { act, fireEvent } from '@testing-library/react-native';
 
-import ListeningScreen from '../listening';
+import ListeningScreen from '../(tabs)/listening';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
 import { saveResumeValue } from '@/lib/resumeStore';

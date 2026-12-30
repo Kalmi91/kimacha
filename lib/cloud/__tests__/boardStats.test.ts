@@ -1,5 +1,5 @@
 import type { BoardData, BoardRow } from '../board';
-import { BOARD_LIST_MAX, daysLeft, formatMinutes, gaps, shiftDate, timeView, weekDayIndex, weekDayOffset, weekSummary } from '../boardStats';
+import { BOARD_LIST_MAX, daysLeft, formatMinutes, gaps, rowsAround, shiftDate, timeView, weekDayIndex, weekDayOffset, weekSummary } from '../boardStats';
 
 const rows = (xps: number[]): BoardRow[] => xps.map((xp, i) => ({ rank: i + 1, name: `p${i + 1}`, xp, me: false }));
 
@@ -116,5 +116,22 @@ describe('timeView', () => {
     expect(v.metric).toBe('time');
     expect(timeView({ ...data, me: null }).me).toBeNull();
     expect(data.rows[0].xp).toBe(10); // the input is not changed
+  });
+});
+
+describe('rowsAround', () => {
+  const rows = (n: number, meAt = 0): BoardRow[] => Array.from({ length: n }, (_, i) => ({ rank: i + 1, name: `P${i + 1}`, xp: 100 - i, me: i + 1 === meAt }));
+  const ranks = (all: BoardRow[], me: BoardData['me']) => rowsAround({ rows: all, me }).map((r) => r.rank);
+  const me = (rank: number) => ({ rank, xp: 1, name: 'Me' });
+
+  it('two ahead, two behind', () => expect(ranks(rows(50, 20), me(20))).toEqual([18, 19, 20, 21, 22]));
+  it('near an end the window slides, a short list is shown whole', () => {
+    expect(ranks(rows(50, 2), me(2))).toEqual([1, 2, 3, 4, 5]);
+    expect(ranks(rows(50, 49), me(49))[0]).toBe(46);
+    expect(ranks(rows(4, 2), me(2))).toEqual([1, 2, 3, 4]);
+  });
+  it('beyond the cut the learner stands under the last players; without a place it is the top', () => {
+    expect(ranks(rows(50), me(80))).toEqual([47, 48, 49, 50, 80]);
+    expect(ranks(rows(50), null)).toHaveLength(5);
   });
 });

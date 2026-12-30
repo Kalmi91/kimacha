@@ -7,7 +7,7 @@ import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
 import { composeSkin, skinIdOfTheme } from '@/lib/skinTheme';
 import { useTheme, type ThemeKey } from '@/lib/ThemeContext';
 
-type SkinState = {
+export type SkinState = {
   // The selection ('mix' = My mix).
   id: SkinSelection;
   // The active Skin (for a mix, composed from the four sources).

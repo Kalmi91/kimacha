@@ -25,7 +25,7 @@ import { introSides, introSpokenWord, shouldIntro } from '@/lib/learn/introCard'
 import { FLOW_GAME_ID, buildMatchWindow, liveFlowRows, matchRows, matchWindowDue, missingTypeCards, nextRecall, readFlowRows, recallDueDay, stagedIds, typeGraduates, withStage, withoutRow, withoutStaged, type FlowRow } from '@/lib/learn/a1Flow';
 import { pickLearnSession, continueLearnSession, skipReplacement, restoreReturnTimers, REVIEWS_BEFORE_NEW, type LearnSessionOptions } from '@/lib/pcicSession';
 import { advanceLearnSrsDay } from '@/lib/learn/srsDay';
-import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, practiceTopUpStep, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
+import { countDoneToday, countIntroducedTodayByKind, dayBatchDone, requeueAfterGrade, requeueAfterUndo, newTopUp, shouldAskMoreNew, nextPcicNewBonus, pcicSessionNewLimit, PCIC_NEW_BONUS_STEP, thinSentences, dropOrphanCards, countFinishedToday } from '@/lib/pcicSession';
 import { cardsForLevel } from '@/lib/pcicLevels';
 import { activeBand, bandOrder, loadBand, saveBand, splitBands, type PcicBand } from '@/lib/pcicBands';
 import { countLearned } from '@/lib/pcicStats';
@@ -34,8 +34,6 @@ import { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { GRAMMAR_PROGRESS_KEY } from '@/lib/grammar/syllabus';
 import { noteHuAccentForgiven } from '@/lib/huAccentIntro';
-import { EXAM_LEVELS } from '@/lib/exam/types';
-import { examStatusFor, examUnlock, levelHasLesson, type ExamLevelStatus } from '@/lib/exam/unlock';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { loadNewAmongReviews } from '@/lib/learn/newAmongReviews';
@@ -121,8 +119,6 @@ export function usePcicSession() {
   // needs the cards of ALL four levels, not just the active one.
   const [levelSheetOpen, setLevelSheetOpen] = useState(false);
   const [allLevelCards, setAllLevelCards] = useState<Sm2Card[]>([]);
-  // The level exam rows (A1-B2) on the level picker sheet.
-  const [examLevels, setExamLevels] = useState<ExamLevelStatus[]>([]);
   // The Settings accent-strictness switch also applies to PCIC
   // typing (the strictAccents param of gradePcicAnswer).
   // The stepper of the Settings "Missed word comes back
@@ -252,7 +248,7 @@ export function usePcicSession() {
     // If the active pair does not yet have an explicitly chosen level (Settings
     // direction switch to a direction that was not onboarded earlier; a fresh onboarding
     // always makes the user choose, so it never gets here unchosen), the level picker sheet
-    // opens by itself, the same sheet as when tapping the header chip.
+    // opens by itself for this first choice.
     let lvl: PcicLevel;
     if (overrideLevel) {
       lvl = overrideLevel;
@@ -300,12 +296,6 @@ export function usePcicSession() {
     setLevel(lvl);
     setChosenBand(bandPick);
     setAllLevelCards(rawCards);
-    const examGrammarRows = await db.getGameProgress(GRAMMAR_PROGRESS_KEY);
-    // Only a level that has a written lesson has a row (otherwise the exam could never open).
-    const examResults = await db.getExamResults();
-    setExamLevels(
-      EXAM_LEVELS.filter((l) => levelHasLesson(l, dir)).map((l) => examStatusFor(l, dir, rawCards, examGrammarRows, examResults[l])),
-    );
     setDailyNewLimit(newLimit);
     todayRef.current = day;
     setToday(day);
@@ -435,17 +425,15 @@ export function usePcicSession() {
     }
   };
 
-  // The three paths of the exam row: the exam starts, practicing the missing
-  // words (the A1 deck), or the grammar lessons (if only the lesson is missing).
-  // The sheet closes FIRST, and we navigate on only after the exit animation (web: 250 ms): if the push
-  // immediately puts this screen in the background, the Modal's exit does not complete and the sheet stays
+  // The first choice's way to the adaptive placement test. The sheet closes FIRST, and we navigate on only after the exit animation
+  // (web: 250 ms): if the push immediately puts this screen in the background, the Modal's exit does not complete and the sheet stays
   // above the new screen.
-  const closeSheetThen = (go: () => void) => {
+  const openPlacement = () => {
     setLevelSheetOpen(false);
-    setTimeout(go, SHEET_CLOSE_MS);
+    setTimeout(() => router.push('/placement'), SHEET_CLOSE_MS);
   };
-  // The level picker sheet's quiet entry point to the adaptive placement test.
-  const openPlacement = () => closeSheetThen(() => router.push('/placement'));
+  // The level is changed only in Settings (Kálmán, 2026-12-30): the level in the header leads there.
+  const openLevelSettings = () => router.push('/settings-learning');
 
   const newOrder = useMemo(() => bandOrder(pcicItemsForLevel(level).map((i) => i.id), chosenBand), [level, chosenBand]);
   const current = queue[0];
@@ -643,20 +631,6 @@ export function usePcicSession() {
   // The daily budget is DAILY, so "introduced today" counts across all levels: at the viewed level the live state
   // (allCards, updated by every grade), at the other levels the load-time state (allLevelCards).
   const cardsAllLevels = [...allCards.values(), ...allLevelCards.filter((c) => !allCards.has(c.itemId) && findPcicItem(c.itemId) !== undefined)];
-  // The exam row's numbers are computed from the LIVE cards (the load-time state did not
-  // include words learned during the session), so that "N to go" and "Practice words" mean the same number.
-  const examRow = examLevels.map((loaded) => {
-    const status: ExamLevelStatus = {
-      ...loaded,
-      ...examUnlock(loaded.level, pcicItemsForLevel(loaded.level).map((i) => i.id), cardsAllLevels, loaded.lessonDone),
-    };
-    return {
-      status,
-      onStart: () => closeSheetThen(() => router.push({ pathname: '/exam', params: { level: status.level } })),
-      onPractice: () => handlePractice(status.level, status.missing),
-      onGrammar: () => closeSheetThen(() => router.push('/(tabs)/course')),
-    };
-  });
   const introducedTodayByKind = countIntroducedTodayByKind(cardsAllLevels, today, (id) => findPcicItem(id)?.kind);
   const todayNewBudget = dailyNewLimit + pcicBonus;
   const dayDone = dayBatchDone(introducedTodayByKind.words + introducedTodayByKind.sentences, dailyNewLimit);
@@ -1056,23 +1030,6 @@ export function usePcicSession() {
     );
   };
 
-  // The exam row's "Practice words" button. If today's budget is used up, it expands from the missing
-  // words shown in the row (lib/pcicSession.ts practiceTopUpStep), and the new batch's progress bar starts at 0%;
-  // otherwise it just switches level, as before.
-  const handlePractice = async (lvl: PcicLevel, missing: number) => {
-    const introducedAllLevels = cardsAllLevels.filter((c) => c.introducedAt === today).length;
-    const step = practiceTopUpStep({ limit: dailyNewLimit, bonus: pcicBonus, introducedAllLevels, missing });
-    if (step === 0) return handleSelectLevel(lvl);
-    setLevelSheetOpen(false);
-    const db = getDb();
-    await db.setPcicNewBonus(nextPcicNewBonus({ limit: dailyNewLimit, bonus: pcicBonus, introducedToday: introducedAllLevels }, step), today);
-    if (lvl !== level || !hasLevel) await saveLevel(lvl);
-    const levelCards = lvl === level ? [...allCards.values()] : cardsForLevel(allLevelCards, lvl);
-    setLoading(true);
-    await load(lvl);
-    setBatchBase({ day: today, level: lvl, n: countDoneToday(levelCards, today) });
-  };
-
   return {
     loading,
     level,
@@ -1095,8 +1052,8 @@ export function usePcicSession() {
     // FB547: the level picker shows the live progress (the load-time list said "not started" after a finished day).
     allLevelCards: cardsAllLevels,
     target,
-    examRow,
     openPlacement,
+    openLevelSettings,
     handleSelectLevel,
     sourceLang,
     strictAccents,

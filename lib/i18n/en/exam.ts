@@ -2,14 +2,7 @@ export default {
   // labels of the level exam (level-picker row,
   // intro, questions, result). The UI never shows the exam's official name anywhere.
   exam: {
-    rowTitle: (level: string) => `${level} level exam`,
     rowLocked: (learned: number, needed: number, missing: number) => `${learned} / ${needed} words learned, ${missing} to go`,
-    rowNeedLesson: (level: string) => `Finish one ${level} grammar lesson to unlock`,
-    rowReady: 'Ready',
-    rowPassed: (best: number) => `Passed · best ${best}%`,
-    rowBest: (best: number) => `Best ${best}%`,
-    practiceWords: 'Practice words',
-    openGrammar: 'Grammar lessons',
     title: (level: string) => `${level} level exam`,
     introWords: (n: number) => `Words: ${n} ${n === 1 ? 'question' : 'questions'}`,
     introGrammar: (n: number) => `Grammar: ${n} ${n === 1 ? 'question' : 'questions'}`,

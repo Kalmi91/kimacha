@@ -1,7 +1,4 @@
 export default {
-  progress: {
-    wordsKnown: 'Words known',
-  },
   usage: {
     plusOneMinute: '+1 min',
     // over a progress bar (components/BarNote.tsx), in the UI language
@@ -38,44 +35,21 @@ export default {
   },
   stats: {
     streakNote: (n: number) => `Day ${n} in a row!`,
-    today: 'Today',
-    thisWeek: 'This week',
-    allTime: 'All-time total',
-    bestDay: 'Best day',
-    daysActive: 'Days active',
     minutes: (n: number) => `${n} min`,
     last7Days: 'Last 7 days',
+    notDone: 'not done',
+    otherMinutes: 'Other',
     weeklyGoal: 'Weekly goal',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} hours`,
     goalBehind: (left: string) => `⚠️ ${left} hours left to your goal`,
     goalReached: '🏆 Weekly goal reached!',
     noData: 'No usage yet, go learn something!',
-    learningProgress: 'Learning progress',
-    reviewsToday: 'Reviews today',
-    // "known" = interval >= 21 days, "graduated" =
-    // passed the learning steps (lib/pcicStats.ts).
-    known21: 'Known (21+ days)',
-    graduatedLabel: 'Learning → graduated',
-    knownAtLevel: (level: string, known: number) => `${level} ${known}`,
-    // how many words are put away for how long, and when they come back
-    schedule: 'Schedule',
-    scheduleDueNow: 'Waiting now',
-    scheduleWaiting: (n: number) => `${n} words put away`,
-    scheduleToday: 'Later today',
-    scheduleTomorrow: 'Tomorrow',
-    scheduleDays2to3: 'In 2-3 days',
-    scheduleDays4to7: 'In 4-7 days',
-    scheduleLater: 'In over a week',
-    scheduleWords: (n: number) => `${n} words`,
-    scheduleNext: (when: string) => `Next refresh: ${when}`,
-    scheduleNextToday: (time: string) => `today ${time}`,
-    scheduleNextTomorrow: (time: string) => `tomorrow ${time}`,
-    scheduleNextDays: (days: number) => `in ${days} ${days === 1 ? 'day' : 'days'}`,
-    scheduleEmpty: 'Nothing put away yet, learn a few words!',
   },
-  // The weekly leaderboard tab (components/board/BoardScreen.tsx).
+  // The weekly leaderboard on the Progress tab (components/board/BoardSection.tsx).
   board: {
     title: 'Weekly leaderboard',
+    showAll: 'The whole leaderboard',
+    showLess: 'Show less',
     rankLine: (rank: number, xp: number) => `Rank ${rank} · ${xp} XP`,
     joinPrompt: 'Pick a name and see where you stand among the other learners.',
     joinWarning: 'Other learners can see your name, your weekly XP and your learning time. The developer also sees how many minutes you spend in each part of the app.',
@@ -94,7 +68,7 @@ export default {
     leave: 'Leave the leaderboard',
     leaveConfirm: 'Leave? Your name and your weekly XP will be deleted from the leaderboard.',
     leaveYes: 'Leave',
-    // The weekly leaderboard tab (components/board/): the chip, the own-week panel, the bottom bar.
+    // The weekly leaderboard on the Progress tab (components/board/): the chip, the own-week panel, the bottom bar.
     chipLeft: (n: number) => `${n} ${n === 1 ? 'day' : 'days'} left · resets Monday`,
     place: 'Place',
     weekXp: 'Weekly XP',

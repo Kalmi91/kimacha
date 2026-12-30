@@ -1,9 +1,6 @@
 import type en from '../en/stats';
 
 const es: typeof en = {
-  progress: {
-    wordsKnown: 'Palabras conocidas',
-  },
   // Kimacha Play: single en-es pair. This is no longer a
   // full UI translation, the hu/es/de translation files were cut. This file
   // survives only because the product wants the usage toasts (per-minute
@@ -47,40 +44,20 @@ const es: typeof en = {
   },
   stats: {
     streakNote: (n: number) => `¡${n} días seguidos!`,
-    today: 'Hoy',
-    thisWeek: 'Esta semana',
-    allTime: 'Total histórico',
-    bestDay: 'Mejor día',
-    daysActive: 'Días activos',
     minutes: (n: number) => `${n} min`,
     last7Days: 'Últimos 7 días',
+    notDone: 'sin hacer',
+    otherMinutes: 'Otros',
     weeklyGoal: 'Objetivo semanal',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} horas`,
     goalBehind: (left: string) => `⚠️ Te faltan ${left} horas para tu objetivo`,
     goalReached: '🏆 ¡Objetivo semanal cumplido!',
     noData: '¡Todavía no hay actividad, ve a aprender algo!',
-    learningProgress: 'Progreso de aprendizaje',
-    reviewsToday: 'Repasos de hoy',
-    known21: 'Conocidas (21+ días)',
-    graduatedLabel: 'Aprendiendo → dominadas',
-    knownAtLevel: (level: string, known: number) => `${level} ${known}`,
-    schedule: 'Calendario',
-    scheduleDueNow: 'Esperando ahora',
-    scheduleWaiting: (n: number) => `${n} palabras guardadas`,
-    scheduleToday: 'Más tarde hoy',
-    scheduleTomorrow: 'Mañana',
-    scheduleDays2to3: 'En 2-3 días',
-    scheduleDays4to7: 'En 4-7 días',
-    scheduleLater: 'En más de una semana',
-    scheduleWords: (n: number) => `${n} palabras`,
-    scheduleNext: (when: string) => `Próxima repetición: ${when}`,
-    scheduleNextToday: (time: string) => `hoy ${time}`,
-    scheduleNextTomorrow: (time: string) => `mañana ${time}`,
-    scheduleNextDays: (days: number) => `en ${days} ${days === 1 ? 'día' : 'días'}`,
-    scheduleEmpty: '¡Todavía no hay nada guardado, aprende algunas palabras!',
   },
   board: {
     title: 'Ranking semanal',
+    showAll: 'Toda la clasificación',
+    showLess: 'Ver menos',
     rankLine: (rank: number, xp: number) => `Lugar ${rank} · ${xp} XP`,
     joinPrompt: 'Escribe un nombre y descubre en qué lugar estás frente a los demás estudiantes.',
     joinWarning: 'Los demás estudiantes pueden ver tu nombre, tus XP de la semana y tu tiempo de estudio. El desarrollador también ve cuántos minutos pasas en cada parte de la app.',

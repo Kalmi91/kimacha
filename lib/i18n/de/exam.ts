@@ -2,14 +2,7 @@ import type en from '../en/exam';
 
 const de: typeof en = {
   exam: {
-    rowTitle: (level: string) => `Stufenprüfung ${level}`,
     rowLocked: (learned: number, needed: number, missing: number) => `${learned} / ${needed} Wörter gelernt, noch ${missing}`,
-    rowNeedLesson: (level: string) => `Schließe eine Grammatiklektion der Stufe ${level} ab, um sie freizuschalten`,
-    rowReady: 'Bereit',
-    rowPassed: (best: number) => `Bestanden · Bestwert ${best}%`,
-    rowBest: (best: number) => `Bestwert ${best}%`,
-    practiceWords: 'Wörter üben',
-    openGrammar: 'Grammatiklektionen',
     title: (level: string) => `Stufenprüfung ${level}`,
     introWords: (n: number) => `Wörter: ${n} ${n === 1 ? 'Frage' : 'Fragen'}`,
     introGrammar: (n: number) => `Grammatik: ${n} ${n === 1 ? 'Frage' : 'Fragen'}`,

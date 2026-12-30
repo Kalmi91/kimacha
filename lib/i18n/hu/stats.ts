@@ -1,9 +1,6 @@
 import type en from '../en/stats';
 
 const hu: typeof en = {
-  progress: {
-    wordsKnown: 'Ismert szavak',
-  },
   // the usage toasts speak the language being LEARNED (stringsFor in lib/i18n/index.ts), so for
   // hu this block is shown to people learning Hungarian: simple A1-level Hungarian, {placeholders} kept.
   usage: {
@@ -42,40 +39,20 @@ const hu: typeof en = {
   },
   stats: {
     streakNote: (n: number) => `${n}. nap egymás után!`,
-    today: 'Ma',
-    thisWeek: 'Ezen a héten',
-    allTime: 'Összesen',
-    bestDay: 'Legjobb nap',
-    daysActive: 'Aktív napok',
     minutes: (n: number) => `${n} perc`,
     last7Days: 'Elmúlt 7 nap',
+    notDone: 'kimaradt',
+    otherMinutes: 'Egyéb',
     weeklyGoal: 'Heti cél',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} óra`,
     goalBehind: (left: string) => `⚠️ Még ${left} óra a célodig`,
     goalReached: '🏆 A heti cél teljesítve!',
     noData: 'Még nincs adat, tanulj valamit!',
-    learningProgress: 'Tanulási haladás',
-    reviewsToday: 'Mai ismétlések',
-    known21: 'Ismert (21+ nap)',
-    graduatedLabel: 'Tanulás → elsajátítva',
-    knownAtLevel: (level: string, known: number) => `${level} ${known}`,
-    schedule: 'Ütemezés',
-    scheduleDueNow: 'Most esedékes',
-    scheduleWaiting: (n: number) => `${n} szó elrakva`,
-    scheduleToday: 'Ma később',
-    scheduleTomorrow: 'Holnap',
-    scheduleDays2to3: '2-3 nap múlva',
-    scheduleDays4to7: '4-7 nap múlva',
-    scheduleLater: 'Egy hétnél később',
-    scheduleWords: (n: number) => `${n} szó`,
-    scheduleNext: (when: string) => `Következő ismétlés: ${when}`,
-    scheduleNextToday: (time: string) => `ma ${time}`,
-    scheduleNextTomorrow: (time: string) => `holnap ${time}`,
-    scheduleNextDays: (days: number) => `${days} nap múlva`,
-    scheduleEmpty: 'Még nincs elrakott szó, tanulj párat!',
   },
   board: {
     title: 'Heti rangsor',
+    showAll: 'A teljes rangsor',
+    showLess: 'Kevesebb',
     rankLine: (rank: number, xp: number) => `${rank}. hely · ${xp} XP`,
     joinPrompt: 'Adj meg egy nevet, és meglátod, hol állsz a többiekhez képest.',
     joinWarning: 'A nevedet, a heti XP-det és a tanulási idődet a többi tanuló is látja. A fejlesztő azt is látja, hány percet töltesz az app egyes részeiben.',

@@ -1,4 +1,4 @@
-// The weekly leaderboard tab (components/board/BoardScreen.tsx, lib/cloud/board.ts): the join form on native, the name-taken message,
+// The weekly leaderboard on the Progress tab (components/board/BoardSection.tsx, lib/cloud/board.ts): the join form on native, the name-taken message,
 // the podium + panel + list + bottom bar, leaving, the live refresh, and no board for a guest on web. The network is a mocked
 // fetch; the database is the in-memory one, so joining really stores the identity. The made-up players are switched off (the
 // board is exactly what the fake server says) except in the test that wants them.
@@ -35,7 +35,7 @@ import { setLanguage } from '@/lib/i18n';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { loadSectionsConsent, saveSectionsConsent } from '@/lib/usageSectionsDb';
 import { localDateString } from '@/lib/usageStats';
-import BoardScreen from '../board/BoardScreen';
+import BoardSection from '../board/BoardSection';
 import { BOARD_REFRESH_MS, BOARD_TICK_MS } from '../board/useBoard';
 
 jest.setTimeout(30000);
@@ -63,17 +63,18 @@ function serve(routes: Record<string, () => ReturnType<typeof answer> | Promise<
 }
 const serveBoard = (board: () => unknown = () => BOARD) => serve({ 'PUT /api/board/xp': () => answer(200, {}), 'GET /api/board': () => answer(200, board()) });
 
-const renderScreen = () =>
+const mockToggle = jest.fn();
+const renderScreen = (open = true) =>
   render(
     <ThemeProvider>
-      <BoardScreen />
+      <BoardSection open={open} onToggle={mockToggle} />
     </ThemeProvider>,
   );
 
 const callsTo = (method: string, path: string) =>
   mockFetch.mock.calls.filter(([url, init]) => (init?.method ?? 'GET') === method && String(url).includes(path));
 
-describe('BoardScreen', () => {
+describe('BoardSection', () => {
   beforeEach(async () => {
     setLanguage('en');
     mockFetch.mockReset();
@@ -103,8 +104,8 @@ describe('BoardScreen', () => {
     const view = renderScreen();
     expect(await view.findByText(/Other learners can see your name.*The developer also sees how many minutes/)).toBeTruthy();
     expect(mockFetch).not.toHaveBeenCalled();
-    // no data before joining: three faint "?" columns, no panel, no bottom bar
-    expect(view.getAllByText('?', { includeHiddenElements: true })).toHaveLength(3);
+    // no data before joining: no podium, no panel, no bottom bar
+    expect(view.queryByText('?', { includeHiddenElements: true })).toBeNull();
     expect(view.queryByTestId('board-mebar')).toBeNull();
 
     fireEvent.changeText(view.getByTestId('board-name'), 'Kálmán');
@@ -184,7 +185,7 @@ describe('BoardScreen', () => {
     view.unmount();
   });
 
-  it('joined: the podium holds the top 3, the list starts at 4th, only the own row is marked, no toggle', async () => {
+  it('joined: the podium holds the top 3, the list starts at 4th, only the own row is marked, the toggle closes it', async () => {
     await getDb().setBoardIdentity({ token: 'dev-tok', name: 'Kálmán' });
     serveBoard();
     const view = renderScreen();
@@ -199,9 +200,23 @@ describe('BoardScreen', () => {
     expect(view.getByTestId('board-row-me').props.accessibilityState).toEqual({ selected: true });
     expect(view.getByTestId('board-row-me').props.accessibilityLabel).toBe('Kálmán, Rank 6 · 172 XP');
     expect(view.getByText('164 XP')).toBeTruthy();
-    expect(view.queryByTestId('board-toggle')).toBeNull();
+    fireEvent.press(view.getByTestId('board-toggle'));
+    expect(mockToggle).toHaveBeenCalled();
     expect(view.getByText('Leave the leaderboard')).toBeTruthy();
     expect(view.getByText('5 days left · resets Monday')).toBeTruthy();
+    view.unmount();
+  });
+
+  it('closed: the podium, the own place, two ahead and two behind; no own week, no leave link', async () => {
+    await getDb().setBoardIdentity({ token: 'dev-tok', name: 'Kálmán' });
+    const rows = Array.from({ length: 30 }, (_, i) => (i === 14 ? row(15, 'Kálmán', 500, true) : row(i + 1, `P${i + 1}`, 1000 - i)));
+    serveBoard(() => ({ weekStart: WEEK_START, rows, me: { rank: 15, xp: 500, name: 'Kálmán' } }));
+    const view = renderScreen(false);
+    expect(await view.findByTestId('board-row-me')).toBeTruthy();
+    expect(view.getAllByTestId(/^board-row-\d+$/).map((r) => r.props.testID)).toEqual([13, 14, 16, 17].map((n) => `board-row-${n}`));
+    for (const id of ['board-podium-1', 'board-mebar']) expect(view.getByTestId(id)).toBeTruthy();
+    for (const id of ['board-panel', 'board-leave']) expect(view.queryByTestId(id)).toBeNull();
+    expect(view.getByTestId('board-toggle').props.accessibilityState).toEqual({ expanded: false });
     view.unmount();
   });
 
@@ -247,7 +262,7 @@ describe('BoardScreen', () => {
     const view = renderScreen();
     expect(await view.findByText('27 XP to pass')).toBeTruthy();
     expect(view.getByText('Kálmán · 172 XP')).toBeTruthy();
-    expect(view.getByTestId('board-open-week').props.accessibilityLabel).toBe('Kálmán, Rank 6 · 172 XP, 27 XP to pass');
+    expect(view.getByTestId('board-me').props.accessibilityLabel).toBe('Kálmán, Rank 6 · 172 XP, 27 XP to pass');
     view.unmount();
 
     serveBoard(() => ({ weekStart: WEEK_START, rows: [row(1, 'Kálmán', 90, true), row(2, 'Ana', 40)], me: { rank: 1, xp: 90, name: 'Kálmán' } }));
@@ -261,14 +276,12 @@ describe('BoardScreen', () => {
     solo.unmount();
   });
 
-  it('the Learn button goes to the Learn tab, and the bar\'s left side is a button', async () => {
+  it('the Learn button goes to the Learn tab', async () => {
     await getDb().setBoardIdentity({ token: 'dev-tok', name: 'Kálmán' });
     serveBoard();
     const view = renderScreen();
     fireEvent.press(await view.findByTestId('board-learn'));
     expect(mockNavigate).toHaveBeenCalledWith('/(tabs)');
-    fireEvent.press(view.getByTestId('board-open-week'));
-    expect(view.getByTestId('board-open-week').props.accessibilityRole).toBe('button');
     view.unmount();
   });
 
@@ -286,8 +299,7 @@ describe('BoardScreen', () => {
     serveBoard();
     const view = renderScreen();
     expect(await view.findByText('Még 5 nap · hétfőn nullázódik')).toBeTruthy();
-    // the title is the shared tab header's, the screen draws none of its own
-    expect(view.queryByText('Heti rangsor')).toBeNull();
+    expect(view.getByText('Heti rangsor')).toBeTruthy();
     expect(view.getByText('27 XP az előzéshez')).toBeTruthy();
     expect(view.getByText('Tanulok')).toBeTruthy();
     expect(view.getByText('Kilépés a rangsorból')).toBeTruthy();
@@ -529,7 +541,7 @@ describe('BoardScreen', () => {
       view.unmount();
     });
 
-    it('a database failure while reading the week leaves the board without the panel, the open-week button does nothing, and a later refresh brings the panel', async () => {
+    it('a database failure while reading the week leaves the board without the panel, and a later refresh brings the panel', async () => {
       await identity();
       fakeTimers();
       const spy = jest.spyOn(getDb(), 'getDailyXpTenths').mockRejectedValue(new Error('db'));
@@ -539,7 +551,6 @@ describe('BoardScreen', () => {
       expect(view.queryByTestId('board-loading')).toBeNull();
       expect(view.queryByTestId('board-panel')).toBeNull();
       expect(view.getByTestId('board-row-4')).toBeTruthy();
-      expect(view.getByTestId('board-open-week').props.accessibilityState).toMatchObject({ disabled: true });
       spy.mockRestore();
       await tick(BOARD_REFRESH_MS);
       expect(await view.findByTestId('board-panel')).toBeTruthy();
@@ -651,7 +662,7 @@ describe('BoardScreen', () => {
       serveBoard(() => ({ weekStart: WEEK_START, rows: reals, me: { rank: 58, xp: 5, name: 'Kálmán' } }));
       const far = renderScreen();
       await far.findByTestId('board-panel');
-      expect(far.getByTestId('board-open-week').props.accessibilityLabel).toBe('Kálmán, Rank 58 · 5 XP');
+      expect(far.getByTestId('board-me').props.accessibilityLabel).toBe('Kálmán, Rank 58 · 5 XP');
       expect(far.queryByText(/XP to pass/)).toBeNull();
       expect(far.queryByText('Just you so far this week')).toBeNull();
       expect(far.getAllByText('–').length).toBeGreaterThanOrEqual(2);

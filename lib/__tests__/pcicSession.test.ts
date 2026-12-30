@@ -13,7 +13,6 @@ import {
   nextPcicNewBonus,
   pcicNewBudget,
   pcicSessionNewLimit,
-  practiceTopUpStep,
   thinSentences,
   type QueuedSm2Card,
 } from '../pcicSession';
@@ -449,33 +448,6 @@ describe('pcicSessionNewLimit', () => {
     expect(next).toBe(42);
     const limit = pcicSessionNewLimit({ limit: 10, bonus: next, introducedAllLevels: 40, introducedThisLevel: 0 });
     expect(newCount([], fresh('a2', 100), limit)).toBe(12);
-  });
-});
-
-// User feedback ("there are still 40 words, why doesn't it bring them up?"): the "Practice words" button gives from the missing words when the limit has run out.
-describe('practiceTopUpStep', () => {
-  it('exhausted budget: gives all missing words on one tap', () => {
-    expect(practiceTopUpStep({ limit: 10, bonus: 0, introducedAllLevels: 10, missing: 40 })).toBe(40);
-    expect(practiceTopUpStep({ limit: 10, bonus: 0, introducedAllLevels: 10, missing: 3 })).toBe(3);
-    expect(practiceTopUpStep({ limit: 10, bonus: 15, introducedAllLevels: 25, missing: 304 })).toBe(304);
-  });
-
-  it('daily budget remains: does not extend', () => {
-    expect(practiceTopUpStep({ limit: 10, bonus: 0, introducedAllLevels: 0, missing: 40 })).toBe(0);
-    expect(practiceTopUpStep({ limit: 10, bonus: 15, introducedAllLevels: 24, missing: 40 })).toBe(0);
-  });
-
-  it('no missing word: does not extend', () => {
-    expect(practiceTopUpStep({ limit: 10, bonus: 0, introducedAllLevels: 10, missing: 0 })).toBe(0);
-  });
-
-  it('the step adds the requested count to the budget: the budget is exhausted, then exactly that many new words come', () => {
-    const step = practiceTopUpStep({ limit: 10, bonus: 0, introducedAllLevels: 10, missing: 40 });
-    const next = nextPcicNewBonus({ limit: 10, bonus: 0, introducedToday: 10 }, step);
-    const limit = pcicSessionNewLimit({ limit: 10, bonus: next, introducedAllLevels: 10, introducedThisLevel: 10 });
-    const done = Array.from({ length: 10 }, (_, i) => sm2Review(sm2NewCard(`a1-${i}`), 'good', TODAY));
-    const order = Array.from({ length: 60 }, (_, i) => `a1-new-${i}`);
-    expect(pickSm2Session(done, order, TODAY, limit).filter((c) => c.state === 'new')).toHaveLength(40);
   });
 });
 

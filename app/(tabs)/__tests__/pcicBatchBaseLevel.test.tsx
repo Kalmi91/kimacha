@@ -5,7 +5,21 @@
 
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
-jest.mock('expo-router', () => require('@/test-utils/mocks').focusEffectRouterMock());
+const mockPush = jest.fn();
+const mockFocus = new Set<() => void>();
+// Settings lies over the tab: `refocus` is the way back from it.
+jest.mock('expo-router', () => ({
+  router: { push: (to: unknown) => mockPush(to) },
+  useRouter: () => ({ push: (to: unknown) => mockPush(to) }),
+  useFocusEffect: (cb: () => void) => {
+    const { useEffect } = require('react');
+    useEffect(() => {
+      mockFocus.add(cb);
+      cb();
+      return () => { mockFocus.delete(cb); };
+    }, [cb]);
+  },
+}));
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 0 }),
@@ -33,7 +47,7 @@ jest.mock('@/data/pcic', () => ({
 }));
 
 import { StyleSheet } from 'react-native';
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database';
 import { sm2NewCard, sm2Review } from '@/lib/sm2';
@@ -64,9 +78,9 @@ describe('PCIC tab: the progress bar also advances on the other level', () => {
     fireEvent.press(getByTestId('learn-more-new-15'));
     await flush();
 
-    fireEvent.press(getByText('A1 ▾'));
-    await flush();
-    fireEvent.press(getByText('Intermediate'));
+    // changed in Settings, then back on the tab
+    await getDb().setPcicLevel('B1');
+    await act(async () => { mockFocus.forEach((cb) => cb()); });
     await flush();
     expect(getByText('B1 ▾')).toBeTruthy();
     expect(StyleSheet.flatten(getByTestId('learn-progress-fill').props.style).width).toBe('0%');

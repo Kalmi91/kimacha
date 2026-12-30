@@ -36,7 +36,7 @@ function Row({ row, gain, onGainDone, animate, metric }: { row: BoardRow; gain?:
       onLayout={onLayout}
       style={[styles.row, { backgroundColor: row.me ? mixColor(colors.tint, colors.card, 0.2) : colors.card, transform: [{ translateY: slide }] }]}
     >
-      <Text style={[styles.rank, { color: colors.textMuted }]}>{row.rank}</Text>
+      <Text style={[styles.rank, { color: row.me ? colors.text : colors.textMuted }]}>{row.rank}</Text>
       <View style={[styles.avatar, { backgroundColor: avatarColor(row.name, colors) }]}>
         <Text style={[styles.letter, { color: colors.text }]}>{[...row.name][0].toUpperCase()}</Text>
       </View>

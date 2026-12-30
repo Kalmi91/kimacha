@@ -22,7 +22,6 @@ let mockStatsTitle: string | undefined;
 jest.mock('@/lib/ThemeContext', () => ({
   useTheme: () => ({ theme: mockTheme, skin: mockSkin, grammarPalette: mockSkin === 'classic' ? 'classic' : 'brand' }),
 }));
-jest.mock('@/lib/cloud/useHasSession', () => ({ useHasSession: () => true }));
 jest.mock('@/lib/webKeyboard', () => ({ useWebKeyboardOpen: () => false }));
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));
 jest.mock('expo-router', () => {
@@ -89,7 +88,7 @@ describe('beta tab headers', () => {
     const exam = within(view.getByTestId('header-exam-tab'));
     expect(exam.getByTestId('beta-sticker-exam-tab')).toBeTruthy();
     expect(exam.getByText(t().tabs.exam)).toBeTruthy();
-    for (const tab of ['index', 'course', 'board', 'stats', 'settings']) {
+    for (const tab of ['index', 'course', 'listening', 'stats', 'settings']) {
       expect(view.queryByTestId(`beta-sticker-${tab}`)).toBeNull();
       const header = view.queryByTestId(`header-${tab}`);
       if (header) expect(within(header).queryByLabelText(t().a11y.beta)).toBeNull();
@@ -140,8 +139,7 @@ describe('beta tab headers', () => {
     for (const tab of betaTabs) {
       const header = within(view.getByTestId(`header-${tab}`));
       expect(header.getByTestId('decor-deco-divider')).toBeTruthy();
-      // only the longest title, "Speaking & Listening", may break into two lines
-      expect(header.getByText(t().tabs[tab]).props.numberOfLines).toBe(tab === 'speak' ? 2 : 1);
+      expect(header.getByText(t().tabs[tab]).props.numberOfLines).toBe(1);
       expect(header.getByTestId(`beta-sticker-${tab}`)).toBeTruthy();
     }
     expect(within(view.getByTestId('header-stats')).getByTestId('decor-deco-divider')).toBeTruthy();
