@@ -214,6 +214,8 @@ export default function TypedSentenceCard({
   const dockInsets = dockScrollInsets(dockH, dockLift, keyboardOpen);
   const scroller = useRef<ScrollView>(null);
 
+  const afterWrong = result === 'wrong' ? wrongNote?.(typed) : undefined;
+
   // The correct sentence is shown after a miss; with something typed, it comes with the answer
   // marked up so the learner sees WHERE the mistake is (an empty answer has nothing to compare).
   const showCorrect = !!result && (result === 'wrong' || missed);
@@ -317,7 +319,7 @@ export default function TypedSentenceCard({
             <Text testID="sentence-same-words-hint" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
           )}
 
-          {result === 'wrong' && !!wrongNote && <Text testID="sentence-wrong-note" style={[styles.compareNote, { color: colors.tabIconDefault }]}>{wrongNote(typed)}</Text>}
+          {!!afterWrong && <Text testID="sentence-wrong-note" style={[styles.compareNote, { color: colors.tabIconDefault }]}>{afterWrong}</Text>}
 
           {result && gradeButtons && <SentenceGradeRow colors={colors} result={result} onOverride={(ok) => setResult(ok ? 'correct' : 'wrong')} />}
         </Card>

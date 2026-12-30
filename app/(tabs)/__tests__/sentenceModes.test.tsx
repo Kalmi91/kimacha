@@ -109,6 +109,10 @@ describe('the running sentences', () => {
     expect(onScreen(after)).not.toEqual(before);
     expect(after).toMatchObject({ tries: 1, right: 0, easyRun: 0 });
     expect(await loadAdapt(getDb(), 'en→es')).toEqual({ len: 2, streak: -1 });
+    // the second mistake has nothing to say: no empty line under the verdict
+    await answer(r, 'zzz');
+    expect(r.getByText('Not quite')).toBeTruthy();
+    expect(r.queryByTestId('sentence-wrong-note')).toBeNull();
   });
 
   it('with no similar sentence the note says the same one comes again', async () => {
