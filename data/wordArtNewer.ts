@@ -6,8 +6,21 @@ import type { WORD_ART_LOOKS } from './wordArtLooks';
 type Looks = typeof WORD_ART_LOOKS;
 
 export const WORD_ART_NEWER: { [look in keyof Looks]?: Looks[look] } = {
-  line: { quiet: { get source() { return require('../assets/word-art-newer/line/quiet.webp'); } } },
-  sweet: { quiet: { get source() { return require('../assets/word-art-newer/sweet/quiet.webp'); } } },
-  radio: { quiet: { get source() { return require('../assets/word-art-newer/radio/quiet.webp'); } } },
-  folk: { quiet: { get source() { return require('../assets/word-art-newer/folk/quiet.webp'); } } },
+  line: {
+    quiet: { get source() { return require('../assets/word-art-newer/line/quiet.webp'); } },
+    bat: { get source() { return require('../assets/word-art-newer/line/bat.webp'); } },
+  },
+  sweet: {
+    quiet: { get source() { return require('../assets/word-art-newer/sweet/quiet.webp'); } },
+    bat: { get source() { return require('../assets/word-art-newer/sweet/bat.webp'); } },
+  },
+  radio: {
+    quiet: { get source() { return require('../assets/word-art-newer/radio/quiet.webp'); } },
+    bat: { get source() { return require('../assets/word-art-newer/radio/bat.webp'); } },
+  },
+  folk: {
+    quiet: { get source() { return require('../assets/word-art-newer/folk/quiet.webp'); } },
+    bat: { get source() { return require('../assets/word-art-newer/folk/bat.webp'); } },
+  },
+  race: { bat: { get source() { return require('../assets/word-art-newer/race/bat.webp'); } } },
 };

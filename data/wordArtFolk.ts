@@ -360,7 +360,7 @@ export const WORD_ART_FOLK: Record<string, { source: ImageSourcePropType }> = {
   basic: { get source() { return require('../assets/word-art/folk/1/basic.webp'); } },
   basil: { get source() { return require('../assets/word-art/folk/1/basil.webp'); } },
   basketball: { get source() { return require('../assets/word-art/folk/1/basketball.webp'); } },
-  bat: { get source() { return require('../assets/word-art/folk/1/bat.webp'); } },
+  bat: { get source() { return require('../assets/word-art-newer/folk/bat.webp'); } },
   bathroom: { get source() { return require('../assets/word-art/folk/1/bathroom.webp'); } },
   bathtub: { get source() { return require('../assets/word-art/folk/1/bathtub.webp'); } },
   battery: { get source() { return require('../assets/word-art/folk/1/battery.webp'); } },

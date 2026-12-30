@@ -194,7 +194,7 @@ export const WORD_ART_RACE: Record<string, { source: ImageSourcePropType }> = {
   barrier: { get source() { return require('../assets/word-art/race/1/barrier.webp'); } },
   baseball: { get source() { return require('../assets/word-art/race/1/baseball.webp'); } },
   basketball: { get source() { return require('../assets/word-art/race/1/basketball.webp'); } },
-  bat: { get source() { return require('../assets/word-art/race/1/bat.webp'); } },
+  bat: { get source() { return require('../assets/word-art-newer/race/bat.webp'); } },
   bathroom: { get source() { return require('../assets/word-art/race/1/bathroom.webp'); } },
   bathtub: { get source() { return require('../assets/word-art/race/1/bathtub.webp'); } },
   battery: { get source() { return require('../assets/word-art/race/1/battery.webp'); } },
