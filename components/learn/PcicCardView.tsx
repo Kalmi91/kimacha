@@ -47,7 +47,7 @@ import { spainFormsInAnswer, spainFormsInCardSentence } from '@/lib/spainForms';
 // Everything the PCIC card view reads from the session hook (lib/learn/usePcicSession.ts).
 // The intro card's four are optional so a screen rendered on its own (no A1 intro) needs none of them.
 type IntroProps = 'introActive' | 'introKey' | 'handleIntroLearned' | 'handleIntroNotYet' | 'matchWindow' | 'handleMatchDone' | 'recallCard' | 'handleRecall' | 'flowRows' | 'dailyNewLimit';
-export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | 'otherWord' | 'otherWordIsForm' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null; otherWord?: string | null; otherWordIsForm?: boolean }
+export type PcicCardViewProps = Omit<ReturnType<typeof usePcicSession>, 'srsDay' | 'dayDone' | 'band' | 'otherWord' | 'otherWordIsForm' | 'otherWords' | IntroProps> & { srsDay?: string; dayDone?: boolean; band?: PcicBand | null; otherWord?: string | null; otherWordIsForm?: boolean; otherWords?: readonly string[] }
   & Partial<Pick<ReturnType<typeof usePcicSession>, IntroProps>>;
 
 export default function PcicCardView({
@@ -109,7 +109,7 @@ export default function PcicCardView({
   handleCheck,
   handleGrade,
   handleDontLearn,
-  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, flowRows, dailyNewLimit, otherWord, otherWordIsForm,
+  introActive = false, introKey = '', handleIntroLearned, handleIntroNotYet, matchWindow, handleMatchDone, recallCard, handleRecall, flowRows, dailyNewLimit, otherWord, otherWordIsForm, otherWords,
 }: PcicCardViewProps) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -373,6 +373,7 @@ export default function PcicCardView({
       colors={colors}
       s={s}
       typedAnswer={typedAnswer}
+      otherWords={otherWords}
       grade={grade}
       nextGrade={nextGrade}
       current={current}

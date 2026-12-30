@@ -5,6 +5,7 @@ import { speak, speakAuto, speakerGenderFor, stopSpeaking } from '@/lib/speech';
 import { speakRevealed as speakRevealedShared } from '@/lib/learn/speakRevealed';
 import { rightButOther } from '@/lib/learn/otherCardWord';
 import { gradeCardAnswer } from '@/lib/learn/wordAnswer';
+import { addWord, useWordDifferences } from '@/lib/learn/wordDifference';
 import { getDb } from '@/lib/database';
 import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
@@ -217,6 +218,8 @@ export function usePcicSession() {
   const [cardSeq, setCardSeq] = useState(0);
   // The notice after another right word (or another form of the asked one), keyed to the card it was typed on.
   const [otherWordFor, setOtherWordFor] = useState<{ key: string; word: string; form: boolean } | null>(null);
+  // The other right words typed on this card so far: the result says how they differ from the asked one.
+  const [otherWordsFor, setOtherWordsFor] = useState<{ key: string; words: string[] } | null>(null);
   const [retrySeq, setRetrySeq] = useState(0); // asks for the focus again after the blur that follows Enter
   // Bumped by "Not yet" on the A1 intro card: the same card can be the next one again (a one-card queue), and its word is spoken again.
   const [introSeq, setIntroSeq] = useState(0);
@@ -504,6 +507,7 @@ export function usePcicSession() {
   // The FeedbackButton's pair label with the active direction
   // (it used to be hard-coded to "es-en", although the actual behavior was en-es).
   const languagePair = pairOf(target, sourceLang);
+  useWordDifferences(target, sourceLang);
 
   useEffect(() => {
     if (loading || !today) return;
@@ -791,6 +795,8 @@ export function usePcicSession() {
       ? rightButOther(answer, currentItem, sourceLang, target, strictAccents) : null;
     setOtherWordFor(other ? { key: `${current.itemId}-${cardSeq}`, ...other } : null);
     if (other) {
+      const key = `${current.itemId}-${cardSeq}`;
+      if (!other.form) setOtherWordsFor((was) => ({ key, words: addWord(was?.key === key ? was.words : [], other.word) }));
       setTypedAnswer('');
       setArticlePick('');
       inputRef.current?.focus();
@@ -1116,6 +1122,7 @@ export function usePcicSession() {
     setNoteOpenFor,
     otherWord: !grade && otherWordFor?.key === `${current?.itemId}-${cardSeq}` ? otherWordFor.word : null,
     otherWordIsForm: !!otherWordFor?.form,
+    otherWords: otherWordsFor?.key === `${current?.itemId}-${cardSeq}` ? otherWordsFor.words : undefined,
     grade,
     articlePick,
     setArticlePick,

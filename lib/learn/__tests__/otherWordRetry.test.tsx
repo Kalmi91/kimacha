@@ -83,6 +83,10 @@ it('gives a free retry for the other word, then grades as usual', async () => {
   await check(hook, 'bízik');
   expect(hook.result.current.grade?.match).toBe('exact');
   expect(hook.result.current.otherWord).toBeNull();
+  // the result still knows the other word (typed twice, kept once), to say how the two differ; the next card does not
+  expect(hook.result.current.otherWords).toEqual(['megbízik']);
+  await act(async () => { await hook.result.current.handleGrade('good'); });
+  expect(hook.result.current.otherWords).toBeUndefined();
 });
 
 it('takes the think time from the graded Check, not from the free one', async () => {

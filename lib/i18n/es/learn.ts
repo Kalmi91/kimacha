@@ -155,6 +155,7 @@ const es: typeof en = {
     next: (label: string) => `Siguiente → ${label}`,
     accentForgiven: 'Falta el acento, se cuenta como correcto',
     alsoLabel: 'también',
+    differenceTitle: 'La diferencia:',
     // accessibility label of the (i) explanation button.
     noteLabel: 'Más información',
     photoCredit: (author: string, license: string, cropped: boolean) => `Foto: ${author}, ${license}, Wikimedia Commons${cropped ? ' (recortada)' : ''}`,
