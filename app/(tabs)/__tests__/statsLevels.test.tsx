@@ -32,9 +32,9 @@ describe('Stats tab: level card', () => {
       </ThemeProvider>,
     );
     await flush();
-    expect(view.getByText('Your level')).toBeTruthy();
+    expect(view.getByTestId('level-card')).toBeTruthy();
     expect(view.getByTestId('level-card-headline')).toBeTruthy();
-    expect(view.getByText('Words known')).toBeTruthy();
+    expect(view.getByText('Weekly goal')).toBeTruthy();
     view.unmount();
   });
 });

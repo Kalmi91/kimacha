@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Platform, StyleSheet, View, ScrollView, type ViewStyle } from 'react-native';
 import { Text } from '@/components/KText';
-import { ProgressBar, Badge } from '@/components/grammar/Themed';
-import { useRouter, type Href } from 'expo-router';
+import { ProgressBar } from '@/components/grammar/Themed';
+import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { legibleOn } from '@/constants/Skins';
 import { PAGE, useColumnWidth, useWideLayout } from '@/lib/useWideLayout';
@@ -10,16 +10,13 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { pairOf, type Lang } from '@/lib/languagePair';
-import { languages } from '@/lib/languages';
 import { daysUntil, type ScheduleBucketKey } from '@/lib/schedulePreview';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { SkinBackdrop } from '@/components/skins/Slots';
-import MockExamCard from '@/components/exam/MockExamCard';
 import BoardSection from '@/components/board/BoardSection';
 import LevelCard from '@/components/stats/LevelCard';
 import WeekChart from '@/components/stats/WeekChart';
-import type { Source } from '@/lib/stats/weekChart';
 import { useHasSession } from '@/lib/cloud/useHasSession';
 import { useStatsScreen } from '@/lib/stats/useStatsScreen';
 
@@ -29,13 +26,8 @@ export default function StatsScreen() {
   const s = t();
   const router = useRouter();
   const {
-    usage, known, graduated, reviewsToday, weeklyGoal, schedule, pcicLevel, levelKnown, levelTotal,
-    otherLevels, targetLang, sourceLang, mockLevels, mockOverview, mockOfficial, progressLevel,
-    week, goal,
+    usage, known, graduated, reviewsToday, weeklyGoal, schedule, targetLang, sourceLang, progressLevel, week, goal,
   } = useStatsScreen();
-
-  const targetLangInfo = languages.find(l => l.code === targetLang);
-  const sourceLangInfo = languages.find(l => l.code === sourceLang);
 
   const g = useGrammarColors();
   // On the brutalist palette the big numbers are in ink at weight 500 (the a / b color may be unreadable on paper).
@@ -83,14 +75,10 @@ export default function StatsScreen() {
       <View style={wide && WIDE_BLOCK}>
       <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.stats.last7Days}</Text>
       {week.some(day => day.total > 0) ? (
-        <WeekChart days={week} target={targetLang} onOpen={source => router.navigate(SOURCE_TABS[source])} />
+        <WeekChart days={week} target={targetLang} />
       ) : (
         <Text style={[styles.noData, { color: colors.tabIconDefault }]}>{s.stats.noData}</Text>
       )}
-      </View>
-
-      <View style={wide && WIDE_BLOCK}>
-      {progressLevel && <LevelCard progress={progressLevel} onExam={level => router.push({ pathname: '/exam', params: { level, whole: '1' } })} />}
       </View>
 
       <View style={wide && WIDE_BLOCK}>
@@ -98,79 +86,7 @@ export default function StatsScreen() {
       </View>
 
       <View style={wide && WIDE_BLOCK}>
-      {/* badge of the PCIC level + known/total (interval
-          >= 21 days), below it the known count of the other 3 PCIC levels. */}
-      <Text style={[styles.sectionLabel, { color: colors.tabIconDefault }, softCaseStyle(g)]}>{s.progress.wordsKnown}</Text>
-      <Card classicStyle={styles.levelCard} style={styles.gapBottom}>
-        <View style={styles.levelCardHead}>
-          <Badge
-            label={pcicLevel}
-            rotate={-4}
-            brutalTextStyle={styles.brutalBadgeText}
-            classicStyle={[styles.levelBadge, { backgroundColor: legibleOn('#38BDF8', '#FFFFFF') }]}
-            classicTextStyle={styles.levelBadgeText}
-          />
-          <Text style={[styles.levelCardValue, { color: colors.text }]}>
-            {s.header.levelProgress(levelKnown, levelTotal)}
-          </Text>
-        </View>
-        {/* no gem grid here, just which language we learn from and to;
-            the count above says how many words the level has and how many stuck. */}
-        <Text style={[styles.levelCardPair, { color: colors.tabIconDefault }]}>
-          {sourceLangInfo?.flag ?? ''} {sourceLangInfo?.name ?? sourceLang} → {targetLangInfo?.flag ?? ''}{' '}
-          {targetLangInfo?.name ?? targetLang}
-        </Text>
-        <Text style={[styles.levelCardOthers, { color: colors.tabIconDefault }]}>
-          {otherLevels.map(r => s.stats.knownAtLevel(r.level, r.known)).join('  ·  ')}
-        </Text>
-      </Card>
-
-      </View>
-
-      <View style={wide && WIDE_BLOCK}>
-      {mockLevels.length > 0 && (
-        <MockExamCard
-          levels={mockLevels}
-          overview={mockOverview}
-          official={mockOfficial}
-          onStart={level => router.push({ pathname: '/mock-exam', params: { level } })}
-        />
-      )}
-      </View>
-
-      <View style={wide && WIDE_BLOCK}>
-      <View style={styles.tileRow}>
-        <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          {/* spell out the unit, a bare number left it unclear that
-              today's app time is counted in minutes. */}
-          <Text style={tileValueStyle(colors.tintText)}>{s.stats.minutes(usage.today)}</Text>
-          <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.today}</Text>
-        </Card>
-        <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          <Text style={tileValueStyle(colors.tintText)}>{usage.thisWeek}</Text>
-          <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.thisWeek}</Text>
-        </Card>
-      </View>
-      <View style={styles.tileRow}>
-        <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          <Text style={tileValueStyle(colors.tintText)}>{usage.allTimeTotal}</Text>
-          <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.allTime}</Text>
-        </Card>
-        <Card style={styles.tile} classicStyle={styles.tileClassic} boxStyle={styles.tileBox}>
-          <Text style={tileValueStyle(colors.tintText)}>{usage.daysActive}</Text>
-          <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.daysActive}</Text>
-        </Card>
-      </View>
-
-      {usage.bestDay && (
-        <Card classicStyle={styles.bestDayRow} style={styles.gapBottom}>
-          <Text style={[styles.tileLabel, { color: colors.tabIconDefault }]}>{s.stats.bestDay}</Text>
-          <Text style={[styles.bestDayValue, { color: colors.text }]}>
-            {usage.bestDay.date} · {s.stats.minutes(usage.bestDay.minutes)}
-          </Text>
-        </Card>
-      )}
-
+      {progressLevel && <LevelCard progress={progressLevel} onExam={level => router.push({ pathname: '/exam', params: { level, whole: '1' } })} />}
       </View>
 
       <View style={wide && WIDE_BLOCK}>
@@ -269,10 +185,6 @@ export default function StatsScreen() {
   );
 }
 
-const SOURCE_TABS: Record<Source, Href> = {
-  words: '/(tabs)', grammar: '/course', sentences: '/sentences', listening: '/listening', speaking: '/speak',
-};
-
 // CSS columns are react-native-web's; RN's types do not have them. A block is never cut in two.
 const WIDE_COLUMNS = { display: 'block', columnCount: 2, columnGap: 24 } as unknown as ViewStyle;
 const WIDE_BLOCK = { breakInside: 'avoid', marginBottom: 12 } as unknown as ViewStyle;
@@ -301,13 +213,11 @@ const styles = StyleSheet.create({
   },
   // inside of the brutalist box.
   tileBox: { paddingVertical: 14, paddingHorizontal: 12, alignItems: 'center' },
-  gapBottom: { marginBottom: 20 },
   goalOuter: { marginBottom: 24 },
   scheduleOuter: { marginBottom: 12 },
   goalBox: { padding: 16, gap: 10 },
   brutalContent: { paddingBottom: 32 },
   brutalValue: { fontWeight: '500' },
-  brutalBadgeText: { fontSize: 14 },
   tileValue: {
     fontSize: 26,
     fontWeight: '800',
@@ -317,51 +227,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 4,
     textAlign: 'center',
-  },
-  // level badge + known/total card.
-  levelCard: {
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 20,
-  },
-  levelCardHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginBottom: 10,
-  },
-  levelBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 8,
-  },
-  levelBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  levelCardValue: {
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  levelCardPair: {
-    fontSize: 13,
-    marginTop: 6,
-  },
-  // the known count of the other 3 PCIC levels, under the pair row.
-  levelCardOthers: {
-    fontSize: 12,
-    marginTop: 8,
-  },
-  bestDayRow: {
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 20,
-  },
-  bestDayValue: {
-    fontSize: 16,
-    fontWeight: '700',
-    marginTop: 4,
   },
   sectionLabel: {
     fontSize: 13,

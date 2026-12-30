@@ -71,17 +71,15 @@ export default {
   },
   // the Stats tab's level card (lib/progressLevel.ts): A1-C1, 80% of the words + every grammar topic.
   levelCard: {
-    title: 'Your level',
-    level: (level: string) => `Level ${level}`,
-    heading: (level: string) => `Heading for ${level}`,
+    title: 'Level',
     top: 'You have cleared the top level.',
-    goal: (level: string) => `To clear ${level}`,
-    rule: (pct: number) => `${pct}% of the level's words learned and every grammar topic done. Or: the level exam passed.`,
-    takeExam: (level: string) => `Take the ${level} exam`,
-    examGives: (level: string) => `Pass it and you have level ${level}.`,
-    met: (n: number) => `${n} more started. A word counts as learned once you also know it in a review.`,
-    words: (known: number, needed: number, total: number, pct: number) => `Words learned: ${known} / ${needed} (${pct}% of ${total})`,
-    grammar: (done: number, total: number) => `Grammar topics done: ${done} / ${total}`,
+    upNext: (level: string) => `Next level: ${level}`,
+    words: (pct: number) => `${pct}% of the words`,
+    grammar: (pct: number) => `${pct}% of the grammar`,
+    test: 'Test passed',
+    takeTest: (level: string) => `${level} test`,
+    met: (n: number) => `${n} started`,
+    done: 'done',
   },
   // the row under a level with no words yet (the es→en A1 until the English word list is ready):
   // the onboarding level step and the level picker sheet.

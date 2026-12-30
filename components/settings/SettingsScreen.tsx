@@ -29,7 +29,7 @@ import { getPcicTarget } from '@/data/pcic';
 import { pairOf } from '@/lib/languagePair';
 import DailyReminderToggle from '@/components/settings/DailyReminderToggle';
 import MariaRows from '@/components/settings/MariaRows';
-import ChangePinRow from '@/components/settings/ChangePinRow'; import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
+import ChangePinRow from '@/components/settings/ChangePinRow'; import LevelChoice from '@/components/settings/LevelChoice'; import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -219,7 +219,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
         </View>
         <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
       </Row>
-
+      <LevelChoice Row={Row} />
       <Row onPress={() => router.push('/missed-words')}>
         <View testID="settings-missed-words" style={styles.difficultyLabelBox}>
           <Text style={[styles.wordsOnlyLabel, { color: colors.text }]}>{s.missedWords.row}</Text>

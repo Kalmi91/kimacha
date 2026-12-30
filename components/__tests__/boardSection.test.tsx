@@ -104,8 +104,8 @@ describe('BoardSection', () => {
     const view = renderScreen();
     expect(await view.findByText(/Other learners can see your name.*The developer also sees how many minutes/)).toBeTruthy();
     expect(mockFetch).not.toHaveBeenCalled();
-    // no data before joining: three faint "?" columns, no panel, no bottom bar
-    expect(view.getAllByText('?', { includeHiddenElements: true })).toHaveLength(3);
+    // no data before joining: no podium, no panel, no bottom bar
+    expect(view.queryByText('?', { includeHiddenElements: true })).toBeNull();
     expect(view.queryByTestId('board-mebar')).toBeNull();
 
     fireEvent.changeText(view.getByTestId('board-name'), 'Kálmán');
@@ -207,14 +207,15 @@ describe('BoardSection', () => {
     view.unmount();
   });
 
-  it('closed: only the five ahead and the five behind, no podium, no own week, no leave link', async () => {
+  it('closed: the podium, the own place, two ahead and two behind; no own week, no leave link', async () => {
     await getDb().setBoardIdentity({ token: 'dev-tok', name: 'Kálmán' });
     const rows = Array.from({ length: 30 }, (_, i) => (i === 14 ? row(15, 'Kálmán', 500, true) : row(i + 1, `P${i + 1}`, 1000 - i)));
     serveBoard(() => ({ weekStart: WEEK_START, rows, me: { rank: 15, xp: 500, name: 'Kálmán' } }));
     const view = renderScreen(false);
     expect(await view.findByTestId('board-row-me')).toBeTruthy();
-    expect(view.getAllByTestId(/^board-row-\d+$/).map((r) => r.props.testID)).toEqual([10, 11, 12, 13, 14, 16, 17, 18, 19, 20].map((n) => `board-row-${n}`));
-    for (const id of ['board-podium-1', 'board-panel', 'board-mebar', 'board-leave']) expect(view.queryByTestId(id)).toBeNull();
+    expect(view.getAllByTestId(/^board-row-\d+$/).map((r) => r.props.testID)).toEqual([13, 14, 16, 17].map((n) => `board-row-${n}`));
+    for (const id of ['board-podium-1', 'board-mebar']) expect(view.getByTestId(id)).toBeTruthy();
+    for (const id of ['board-panel', 'board-leave']) expect(view.queryByTestId(id)).toBeNull();
     expect(view.getByTestId('board-toggle').props.accessibilityState).toEqual({ expanded: false });
     view.unmount();
   });

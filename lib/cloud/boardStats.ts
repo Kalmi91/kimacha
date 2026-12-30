@@ -62,7 +62,7 @@ export function gaps(rows: BoardRow[], me: { rank: number; xp: number }): Gaps {
 }
 
 // The closed leaderboard shows this many players ahead of the learner and as many behind.
-const AROUND = 5;
+const AROUND = 2;
 
 // The rows around the learner: AROUND ahead and AROUND behind, more on one side near the top or the bottom. The learner beyond the
 // cut list stands under its last players; without a place (left the board) it is the top of the list.

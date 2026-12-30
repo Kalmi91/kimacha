@@ -8,14 +8,24 @@
 // "Done topic" = the done flag of the Course tab (doneGrammarTopicProgress, lib/grammar/syllabus.ts):
 // a finished row for every task kind of the lesson; the optional lesson test is not part of it.
 
-import { pcicItemsForLevel, type PcicTarget } from '@/data/pcic';
+import { pcicItemsForLevel, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { doneGrammarTopicProgress, GRAMMAR_PROGRESS_KEY, syllabusForLevel } from '@/lib/grammar/syllabus';
 import type { DB } from '@/lib/dbTypes';
 import { cardsForLevel, isIntroduced } from '@/lib/pcicLevels';
 import { countLearned } from '@/lib/pcicStats';
-import { computeProgressLevel, PROGRESS_LEVELS, type LevelCounts, type ProgressLevel } from '@/lib/progressLevel';
+import { computeProgressLevel, levelBeforeExams, PROGRESS_LEVELS, type LevelCounts, type ProgressLevel } from '@/lib/progressLevel';
 
-type ProgressStore = Pick<DB, 'getPcicCards' | 'getGameProgress' | 'getExamResults'>;
+type ProgressStore = Pick<DB, 'getPcicCards' | 'getGameProgress' | 'setGameProgress' | 'getExamResults'>;
+
+// The level of the rule before the exams counted, written once at the first read with the new rule (null too), so that nobody loses one.
+export const KEPT_LEVEL_KEY = 'app:level-kept';
+async function keptLevel(store: ProgressStore, counts: LevelCounts[]): Promise<PcicLevel | null> {
+  const row = (await store.getGameProgress(KEPT_LEVEL_KEY)).find((r) => r.itemId === 'es');
+  if (row) return PROGRESS_LEVELS.find((l) => l === row.data) ?? null;
+  const level = levelBeforeExams(counts);
+  await store.setGameProgress(KEPT_LEVEL_KEY, 'es', 'saved', level);
+  return level;
+}
 
 /**
  * The learner's level. Only the Spanish course (target 'es') has levels: the English
@@ -40,5 +50,5 @@ export async function readProgressLevel(store: ProgressStore, target: PcicTarget
       ...(exams[level]?.passed ? { examPassed: true } : null),
     };
   });
-  return computeProgressLevel(counts);
+  return computeProgressLevel(counts, await keptLevel(store, counts));
 }

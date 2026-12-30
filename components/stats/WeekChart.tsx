@@ -5,7 +5,7 @@ import { Text } from '@/components/KText';
 import SlantFill from '@/components/SlantFill';
 import { Card } from '@/components/grammar/Brutal';
 import Colors from '@/constants/Colors';
-import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
+import { fontSize, fontWeight, lineHeight, radius, spacing } from '@/constants/Theme';
 import type { PcicTarget } from '@/data/pcic';
 import { currentLanguage, t } from '@/lib/i18n';
 import { mixColor } from '@/lib/mixColor';
@@ -14,19 +14,17 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useSkin } from '@/lib/useSkin';
 
 // The last 7 days, every source of the minutes in its own colour, drawn in the form of the look (lib/stats/weekChart.ts). The
-// numbers are not written out: a tap on a day opens them. What was not done has an empty, outlined mark, and what was not done all
-// week is offered under the chart.
+// numbers are not written out: a tap on a day opens them. What was not done has an empty, outlined mark.
 
 interface Props {
   days: ChartDay[];
   target: PcicTarget;
-  onOpen: (source: Source) => void;
 }
 
 const PLOT = 150;
 const RING = 68;
 
-export default function WeekChart({ days, target, onOpen }: Props) {
+export default function WeekChart({ days, target }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const { skin, mode } = useSkin();
@@ -41,9 +39,6 @@ export default function WeekChart({ days, target, onOpen }: Props) {
     const i = SOURCES.indexOf(source);
     return { source, i, name: names[source], fill: fills[i] };
   });
-  // without any counted source there is nothing to compare with (the minutes may be older than the counting)
-  const counted = days.some((d) => d.total > d.other);
-  const missedAllWeek = counted ? sources.filter(({ i }) => days.every((d) => d.parts[i] === 0)) : [];
   const paint: Paint = {
     marks: sources,
     maxTotal: Math.max(1, ...days.map((d) => d.total)),
@@ -107,23 +102,6 @@ export default function WeekChart({ days, target, onOpen }: Props) {
             </View>
           )}
         </Pressable>
-      )}
-      {missedAllWeek.length > 0 && (
-        <View testID="week-chart-missed" style={styles.missed}>
-          <Text style={[styles.missedText, { color: colors.text }]}>{s.stats.notYetThisWeek}</Text>
-          {missedAllWeek.map(({ source, name, fill }) => (
-            <Pressable
-              key={source}
-              testID={`week-chart-open-${source}`}
-              accessibilityRole="button"
-              onPress={() => onOpen(source)}
-              style={[styles.chip, { borderColor: colors.textMuted }]}
-            >
-              <View style={[styles.swatch, { backgroundColor: fill, borderColor: paint.edge ?? fill }]} />
-              <Text style={[styles.chipText, { color: colors.text }]}>{name}</Text>
-            </Pressable>
-          ))}
-        </View>
       )}
     </Card>
   );
@@ -309,8 +287,4 @@ const styles = StyleSheet.create({
   swatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 1 },
   tipName: { flex: 1, fontSize: fontSize.xs, lineHeight: lineHeight.xs },
   tipValue: { fontSize: fontSize.xs, lineHeight: lineHeight.xs, fontWeight: fontWeight.bold },
-  missed: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, marginTop: spacing.md },
-  missedText: { fontSize: fontSize.sm, lineHeight: lineHeight.sm },
-  chip: { minHeight: tapTarget, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.md, borderWidth: 1, borderRadius: radius.full },
-  chipText: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold },
 });

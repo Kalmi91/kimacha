@@ -38,16 +38,10 @@ export default {
   },
   stats: {
     streakNote: (n: number) => `Day ${n} in a row!`,
-    today: 'Today',
-    thisWeek: 'This week',
-    allTime: 'All-time total',
-    bestDay: 'Best day',
-    daysActive: 'Days active',
     minutes: (n: number) => `${n} min`,
     last7Days: 'Last 7 days',
     notDone: 'not done',
     otherMinutes: 'Other',
-    notYetThisWeek: 'Not yet this week:',
     weeklyGoal: 'Weekly goal',
     goalProgress: (done: string, goal: string) => `${done} / ${goal} hours`,
     goalBehind: (left: string) => `⚠️ ${left} hours left to your goal`,
@@ -59,7 +53,6 @@ export default {
     // passed the learning steps (lib/pcicStats.ts).
     known21: 'Known (21+ days)',
     graduatedLabel: 'Learning → graduated',
-    knownAtLevel: (level: string, known: number) => `${level} ${known}`,
     // how many words are put away for how long, and when they come back
     schedule: 'Schedule',
     scheduleDueNow: 'Waiting now',

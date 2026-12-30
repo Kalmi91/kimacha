@@ -21,13 +21,13 @@ import SectionsConsent from './SectionsConsent';
 import { useBoard } from './useBoard';
 
 interface Props {
-  /** The whole board (switch, podium, own week, every player); closed, only the players around the learner. */
+  /** Every player and the own week; closed, only the players around the learner. */
   open: boolean;
   onToggle: () => void;
 }
 
-// The weekly leaderboard on the Progress tab. Closed: the 5 players ahead of the learner and the 5 behind. Opened: the XP / time
-// switch, the podium, the own place, the own-week panel, the list from the 4th place and the leave link. Phases (useBoard): the join
+// The weekly leaderboard on the Progress tab: the XP / time switch, the podium, the own place, then the 2 players ahead of the learner
+// and the 2 behind. Opened: also the own-week panel, the list from the 4th place and the leave link. Phases (useBoard): the join
 // form (native without a name), loading, offline, left (list + join button) and ready.
 export default function BoardSection({ open, onToggle }: Props) {
   const { theme } = useTheme();
@@ -72,10 +72,10 @@ export default function BoardSection({ open, onToggle }: Props) {
     <Card testID="board-section" classicStyle={styles.card} boxStyle={styles.box} style={styles.outer}>
       <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{s.title}</Text>
       {showList && data ? <Text style={[styles.note, styles.left, { color: colors.textMuted }]}>{s.chipLeft(daysLeft(todayIndex))}</Text> : null}
-      {open && (
+      {hasData && (
         <View style={[styles.band, { backgroundColor: band }]}>
-          {hasData && b.timeSupported ? <MetricSwitch value={b.choice} onChange={b.switchMetric} /> : null}
-          <Podium rows={showList && data ? data.rows : null} gains={b.gains} onGainDone={b.gainDone} metric={b.shown} />
+          {b.timeSupported ? <MetricSwitch value={b.choice} onChange={b.switchMetric} /> : null}
+          <Podium rows={showList ? data.rows : null} gains={b.gains} onGainDone={b.gainDone} metric={b.shown} />
         </View>
       )}
       {(phase === 'loading' || (b.pending && hasData)) && <Text testID="board-loading" style={[styles.note, styles.pad, { color: colors.textMuted }]}>{s.loading}</Text>}
@@ -107,9 +107,9 @@ export default function BoardSection({ open, onToggle }: Props) {
           {button('board-join', s.join, b.join, canJoin)}
         </View>
       )}
+      {ready ? <MeBar me={ready.me!} rows={ready.rows} metric={b.shown} onLearn={() => router.navigate('/(tabs)' as never)} /> : null}
       {open && ready ? (
         <>
-          <MeBar me={ready.me!} rows={ready.rows} metric={b.shown} onLearn={() => router.navigate('/(tabs)' as never)} />
           <SectionsConsent />
           {b.week ? (
             <MyWeekPanel
@@ -127,7 +127,7 @@ export default function BoardSection({ open, onToggle }: Props) {
         empty ? (
           <Text testID="board-empty" style={[styles.note, styles.pad, { color: colors.textMuted }]}>{time ? s.emptyTime : s.empty}</Text>
         ) : (
-          list(open ? data.rows.filter((r) => r.rank > 3) : rowsAround(data))
+          list((open ? data.rows : rowsAround(data)).filter((r) => r.rank > 3))
         )
       ) : null}
       {phase === 'left' && (
