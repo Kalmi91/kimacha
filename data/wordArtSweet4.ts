@@ -323,7 +323,7 @@ export const WORD_ART_SWEET_4: Record<string, { source: ImageSourcePropType }> =
   basic: { get source() { return require('../assets/word-art/sweet/4/basic.webp'); } },
   basil: { get source() { return require('../assets/word-art/sweet/4/basil.webp'); } },
   basketball: { get source() { return require('../assets/word-art/sweet/4/basketball.webp'); } },
-  bat: { get source() { return require('../assets/word-art/sweet/4/bat.webp'); } },
+  bat: { get source() { return require('../assets/word-art-newer/sweet/bat.webp'); } },
   battery: { get source() { return require('../assets/word-art/sweet/4/battery.webp'); } },
   'battery-2': { get source() { return require('../assets/word-art/sweet/4/battery-2.webp'); } },
   battle: { get source() { return require('../assets/word-art/sweet/4/battle.webp'); } },
