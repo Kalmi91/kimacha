@@ -5,6 +5,17 @@ export type WordDifferences = Record<string, [string, Record<string, string>] | 
 
 const FILES: Record<string, (() => unknown) | undefined> = {
   'es-en': () => require('./es-en.json'),
+  'es-hu': () => require('./es-hu.json'),
+  'es-de': () => require('./es-de.json'),
+  'en-es': () => require('./en-es.json'),
+  'en-hu': () => require('./en-hu.json'),
+  'en-de': () => require('./en-de.json'),
+  'hu-en': () => require('./hu-en.json'),
+  'hu-es': () => require('./hu-es.json'),
+  'hu-de': () => require('./hu-de.json'),
+  'de-en': () => require('./de-en.json'),
+  'de-es': () => require('./de-es.json'),
+  'de-hu': () => require('./de-hu.json'),
 };
 
 export const DIRECTIONS: readonly string[] = Object.keys(FILES);

@@ -28,7 +28,17 @@ export function wordDifferenceNotes(item: PcicItem, target: PcicTarget, source: 
     const synonym = Object.keys(notes).find((w) => same(typed, w));
     if (synonym && !words.includes(synonym)) words.push(synonym);
   }
-  return words.length === 0 ? [] : [{ word: own, note: ownNote }, ...words.map((word) => ({ word, note: notes[word] }))];
+  return words.length === 0 ? [] : [...ownNotes(own, ownNote), ...words.map((word) => ({ word, note: notes[word] }))];
+}
+
+/** A card with several words ("job / work") has a note for each: "job: one post / work: work in general". One line a word. */
+function ownNotes(word: string, note: string): WordNote[] {
+  const heads = word.split(' / ');
+  const lines = note.split(' / ').map((part) => {
+    const head = heads.find((h) => part.startsWith(`${h}: `));
+    return head === undefined ? undefined : { word: head, note: part.slice(head.length + 2) };
+  });
+  return heads.length > 1 && lines.every((l) => l !== undefined) ? lines : [{ word, note }];
 }
 
 /** Loads the texts of the direction while a card screen is open, so they are there by the first answer. */

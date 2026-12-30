@@ -123,7 +123,6 @@ describe('the difference after the answer', () => {
 
   it('explains the asked word and the other right word typed before it', () => {
     const view = render(<PcicCardView {...card} otherWords={['afuera']} />);
-    expect(view.getByTestId('word-difference')).toHaveTextContent(new RegExp(`^${t().pcic.differenceTitle}`));
     const lines = view.getAllByTestId('word-difference-line');
     expect(lines).toHaveLength(2);
     expect(lines[0]).toHaveTextContent(/^fuera = /);

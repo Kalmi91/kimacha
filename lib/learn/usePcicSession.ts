@@ -796,7 +796,7 @@ export function usePcicSession() {
     setOtherWordFor(other ? { key: `${current.itemId}-${cardSeq}`, ...other } : null);
     if (other) {
       const key = `${current.itemId}-${cardSeq}`;
-      if (!other.form) setOtherWordsFor((was) => ({ key, words: addWord(was?.key === key ? was.words : [], other.word) }));
+      setOtherWordsFor((was) => ({ key, words: addWord(was?.key === key ? was.words : [], other.word) }));
       setTypedAnswer('');
       setArticlePick('');
       inputRef.current?.focus();

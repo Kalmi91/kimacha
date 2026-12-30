@@ -176,7 +176,6 @@ export default {
     accentForgiven: 'Missing accent, counted as correct',
     // label of the "also: b · c" line after Check (slash answer).
     alsoLabel: 'also',
-    differenceTitle: 'The difference:',
     // accessibility label of the (i) explanation button.
     noteLabel: 'More info',
     // the source line of the card's image (Wikimedia Commons).

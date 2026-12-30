@@ -149,7 +149,6 @@ const hu: typeof en = {
     next: (label: string) => `Tovább → ${label}`,
     accentForgiven: 'Hiányzó ékezet, helyesnek számít',
     alsoLabel: 'még',
-    differenceTitle: 'A különbség:',
     // accessibility label of the (i) explanation button.
     noteLabel: 'Több információ',
     photoCredit: (author: string, license: string, cropped: boolean) => `Fotó: ${author}, ${license}, Wikimedia Commons${cropped ? ' (kivágva)' : ''}`,

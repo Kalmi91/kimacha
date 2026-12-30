@@ -110,7 +110,7 @@ export default function MissedWordsScreen() {
       const right = knew ? null : rightButOther(answer, current.item, sourceLang, target, strict);
       setOther(right);
       if (right) {
-        if (!right.form) setOthers((was) => ({ seq: cardSeq, words: addWord(was.seq === cardSeq ? was.words : [], right.word) }));
+        setOthers((was) => ({ seq: cardSeq, words: addWord(was.seq === cardSeq ? was.words : [], right.word) }));
         setTyped('');
         setPick('');
         return;

@@ -10,7 +10,7 @@ import type { Lang } from '@/lib/languagePair';
 
 const SYNONYMS: Record<string, string[] | undefined> = synonyms;
 // every card of these levels has its texts
-const DONE: Record<string, string[]> = { 'es-en': ['A1', 'A2'] };
+const DONE = ['A1', 'A2'];
 
 it('lists every file, on the web too', () => {
   const files = fs.readdirSync(path.join(__dirname, '../wordDifferences')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
@@ -38,13 +38,24 @@ describe.each([...DIRECTIONS])('%s', (direction) => {
     expect(wrong).toEqual([]);
   });
 
-  it('has a short text for every word', () => {
-    const bad = Object.entries(texts).flatMap(([id, entry]) => [entry![0], ...Object.values(entry![1])].filter((s) => s.trim() === '' || s.length > 160).map((s) => `${id}: ${s}`));
+  it('has a short text for every word, and no two words with the same one', () => {
+    // a card of several words ("job / work") has a text for each: "job: one post / work: work in general"
+    const own = (id: string, note: string) => {
+      const heads = wordOf(cards.get(id)!).split(' / ');
+      const parts = note.split(' / ').map((p) => p.slice((heads.find((h) => p.startsWith(`${h}: `)) ?? '').length).replace(/^: /, ''));
+      return heads.length > 1 ? parts : [note];
+    };
+    const wordOf = (card: PcicItem) => (target === 'es' ? card.es : card[target]) ?? '';
+    const bad = Object.entries(texts).filter(([id, entry]) => {
+      const mine = own(id, entry![0]);
+      const others = Object.values(entry![1]);
+      return [...mine, ...others].some((s) => s.trim() === '' || s.length > 34) || mine.some((s) => others.includes(s));
+    }).map(([id, entry]) => `${id}: ${JSON.stringify(entry)}`);
     expect(bad).toEqual([]);
   });
 
   it('explains every listed synonym of the finished levels', () => {
-    const missing = DONE[direction].flatMap((l) => pcicItemsForLevel(l as 'A1')).flatMap((i) => (SYNONYMS[i.id] ?? []).filter((w) => !texts[i.id]?.[1][w]).map((w) => `${i.id} ${w}`));
+    const missing = DONE.flatMap((l) => pcicItemsForLevel(l as 'A1')).flatMap((i) => (SYNONYMS[i.id] ?? []).filter((w) => !texts[i.id]?.[1][w]).map((w) => `${i.id} ${w}`));
     expect(missing).toEqual([]);
   });
 });

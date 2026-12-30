@@ -61,6 +61,8 @@ describe('web card: why the read-aloud cannot be heard (row 768)', () => {
     expect(view.getByText('Tap 🔊 to turn on sound.')).toBeTruthy();
     act(() => noteSpeechTouch());
     expect(view.queryByTestId('web-sound-hint')).toBeNull();
+    // its space stays: nothing moves under the finger, so the first tap reaches its button
+    expect(view.getByTestId('web-sound-hint-space', { includeHiddenElements: true })).toHaveStyle({ opacity: 0 });
   });
 
   it('(b) a browser whose voice list has no voice for the language names the missing language', async () => {

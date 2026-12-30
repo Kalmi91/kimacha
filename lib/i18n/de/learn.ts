@@ -151,7 +151,6 @@ const de: typeof en = {
     next: (label: string) => `Weiter → ${label}`,
     accentForgiven: 'Akzent fehlt, trotzdem als richtig gewertet',
     alsoLabel: 'auch',
-    differenceTitle: 'Der Unterschied:',
     noteLabel: 'Mehr Infos',
     photoCredit: (author: string, license: string, cropped: boolean) =>
       `Foto: ${author}, ${license}, Wikimedia Commons${cropped ? ' (zugeschnitten)' : ''}`,

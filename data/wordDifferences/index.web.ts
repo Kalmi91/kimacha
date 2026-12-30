@@ -5,7 +5,12 @@ import type { WordDifferences } from './index';
 export type { WordDifferences };
 
 // the directions that have texts (the same as in index.ts)
-export const DIRECTIONS: readonly string[] = ['es-en'];
+export const DIRECTIONS: readonly string[] = [
+  'es-en', 'es-hu', 'es-de',
+  'en-es', 'en-hu', 'en-de',
+  'hu-en', 'hu-es', 'hu-de',
+  'de-en', 'de-es', 'de-hu',
+];
 
 const loaded = new Map<string, WordDifferences>();
 const running = new Map<string, Promise<void>>();
