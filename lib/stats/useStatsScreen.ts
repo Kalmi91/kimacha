@@ -83,7 +83,7 @@ export function useStatsScreen() {
   }, [refresh]);
   useScreenLoad(load);
 
-  const week = chartDays(usage.last7Days, sectionDays);
+  const week = chartDays(usage.last7Days, sectionDays, targetLang);
   const goal = weeklyGoalProgress(usage.thisWeek, weeklyGoal);
 
   return {

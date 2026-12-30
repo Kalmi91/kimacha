@@ -35,7 +35,7 @@ it.each(['brutal', 'night', 'vonal', 'edes', 'radio', 'verseny', 'nepi'] as cons
   view.unmount();
 });
 
-it('German has no listening and speaking of its own: the box does not name them', async () => {
+it('German has nothing to speak about yet: the box does not name it', async () => {
   const view = await open('night', 'de');
   fireEvent.press(view.getByTestId('week-chart-day-2026-12-24'));
   expect(view.getByTestId('week-chart-tip-words')).toBeTruthy();

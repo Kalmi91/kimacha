@@ -2,29 +2,31 @@
 import type { SkinMode } from '@/constants/Skins';
 import type { SkinState } from '@/lib/useSkin';
 import { hasSpeaking } from '@/lib/speech/stories';
-import { listeningItems } from '@/lib/speech/listening';
 import type { PcicTarget } from '@/data/pcic';
 import type { SectionDay } from '@/lib/usageSections';
 
 export const SOURCES = ['words', 'grammar', 'sentences', 'listening', 'speaking'] as const;
 export type Source = (typeof SOURCES)[number];
 
-/** `parts`: minutes in the order of SOURCES. `other`: practice, exams and the minutes from before the sources were counted. */
+/** `parts`: minutes in the order of SOURCES. `other`: practice, exams, the minutes from before the sources were counted, and those of a
+ *  source the target language does not have (the learner changed the language that day). */
 export type ChartDay = { date: string; total: number; parts: number[]; other: number };
 
-export function chartDays(days: readonly { date: string; minutes: number }[], sections: readonly SectionDay[]): ChartDay[] {
+export function chartDays(days: readonly { date: string; minutes: number }[], sections: readonly SectionDay[], target: PcicTarget): ChartDay[] {
+  const shown = sourcesFor(target);
   const byDate = new Map(sections);
   return days.map(({ date, minutes }) => {
-    const parts = SOURCES.map((source) => byDate.get(date)?.[source] ?? 0);
-    const sum = parts.reduce((a, b) => a + b, 0);
-    const total = Math.max(minutes, sum);
-    return { date, total, parts, other: total - sum };
+    const all = SOURCES.map((source) => byDate.get(date)?.[source] ?? 0);
+    const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+    const parts = all.map((n, i) => (shown.includes(SOURCES[i]) ? n : 0));
+    const total = Math.max(minutes, sum(all));
+    return { date, total, parts, other: total - sum(parts) };
   });
 }
 
-/** What a target language has at all: only these can be "missed". */
+/** What a target language has at all: only these can be "missed". Every language has the Listening tab (audiobooks). */
 export const sourcesFor = (target: PcicTarget): Source[] =>
-  SOURCES.filter((source) => (source === 'speaking' ? hasSpeaking(target) : source === 'listening' ? listeningItems(target).length > 0 : true));
+  SOURCES.filter((source) => source !== 'speaking' || hasSpeaking(target));
 
 export type ChartForm = 'bars' | 'bricks' | 'bubbles' | 'garden' | 'jars' | 'rings';
 type Look = NonNullable<SkinState['skin']['look']>;

@@ -30,7 +30,7 @@ export default function MariaCard({ line, onPress, style }: Props) {
         {skin.look && <Image testID="speech-maria-art" source={mariaArtFor(skin.look, mode)} style={styles.art} accessible={false} />}
         <View style={styles.text}>
           <Text style={[styles.title, { color: colors.text }]}>María</Text>
-          <Text testID="speech-maria-line" numberOfLines={2} style={[styles.teaser, { color: colors.textMuted }]}>{line ?? mx.cardTeaser}</Text>
+          <Text testID="speech-maria-line" numberOfLines={4} style={[styles.teaser, { color: colors.textMuted }]}>{line ?? mx.cardTeaser}</Text>
         </View>
         <View testID="speech-maria-icon" style={[styles.icon, { backgroundColor: colors.tint }]}>
           <SymbolView name={{ ios: 'message.fill', android: 'chat', web: 'chat' }} tintColor={colors.onTint} size={24} />
