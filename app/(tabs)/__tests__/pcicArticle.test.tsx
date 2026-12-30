@@ -45,15 +45,65 @@ describe('PCIC tab: article button row', () => {
     expect(getByText('⊘')).toBeTruthy();
   });
 
-  it('the el chip + a typed word give Check the form per composeAnswer', async () => {
+  it('a press writes the article in front of the typed word, and into an empty field', async () => {
     const { getByText, UNSAFE_getByType } = render(<PcicScreen />);
     await flush();
+    const field = () => UNSAFE_getByType(TextInput);
 
+    fireEvent.press(getByText('la'));
+    expect(field().props.value).toBe('la ');
+    fireEvent.press(getByText('⊘'));
+    expect(field().props.value).toBe('');
+    fireEvent.changeText(field(), 'perro');
     fireEvent.press(getByText('el'));
-    fireEvent.changeText(UNSAFE_getByType(TextInput), 'perro');
+    expect(field().props.value).toBe('el perro');
     fireEvent.press(getByText('✓ Check'));
     await flush();
+    expect(field().props.value).toBe('el perro');
+  });
 
-    expect(UNSAFE_getByType(TextInput).props.value).toBe('el perro');
+  it('a press swaps the article typed by hand, and Check grades the new one', async () => {
+    const { getByText, UNSAFE_getByType } = render(<PcicScreen />);
+    await flush();
+    const field = () => UNSAFE_getByType(TextInput);
+
+    fireEvent.changeText(field(), 'la per');
+    fireEvent.press(getByText('los'));
+    expect(field().props.value).toBe('los per');
+    fireEvent.press(getByText('el'));
+    expect(field().props.value).toBe('el per');
+    fireEvent.changeText(field(), 'el perro');
+    fireEvent.press(getByText('✓ Check'));
+    await flush();
+    expect(field().props.value).toBe('el perro');
+  });
+
+  it('a press right after "la" waits for the next character: a space swaps, a letter makes it a word', async () => {
+    const { getByText, UNSAFE_getByType } = render(<PcicScreen />);
+    await flush();
+    const field = () => UNSAFE_getByType(TextInput);
+
+    fireEvent.changeText(field(), 'la');
+    fireEvent.press(getByText('el'));
+    expect(field().props.value).toBe('la');
+    fireEvent.changeText(field(), 'la ');
+    expect(field().props.value).toBe('el ');
+    fireEvent.changeText(field(), 'la p'); // a letter that was on its way while the swap was drawn
+    expect(field().props.value).toBe('el p');
+    fireEvent.changeText(field(), 'el pe');
+    fireEvent.changeText(field(), 'la pe'); // the learner changed it back
+    expect(field().props.value).toBe('la pe');
+
+    fireEvent.changeText(field(), 'la');
+    fireEvent.press(getByText('el'));
+    fireEvent.changeText(field(), 'lad');
+    expect(field().props.value).toBe('el lad');
+    fireEvent.changeText(field(), 'el lado');
+    expect(field().props.value).toBe('el lado');
+    // an article typed after the press is the learner's own later choice
+    fireEvent.changeText(field(), '');
+    fireEvent.changeText(field(), 'la');
+    fireEvent.changeText(field(), 'la m');
+    expect(field().props.value).toBe('la m');
   });
 });

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Text } from '@/components/KText';
 
@@ -14,12 +14,18 @@ export default function WebSoundHint({ texts, color, ground }: { texts: CardText
   const g = useGrammarColors();
   const missing = useScreenFocused() && !!hint && hint.kind !== 'tap';
   useEffect(() => (missing ? noteMissingShown() : undefined), [missing]);
-  if (!hint) return null;
+  // The first touch hides the "tap" line between the press and the release: its space stays until the next card, or the button
+  // under the finger would move away and the tap would be lost.
+  const card = JSON.stringify(texts);
+  const [tapCard, setTapCard] = useState<string | null>(null);
+  if (hint?.kind === 'tap' && tapCard !== card) setTapCard(card);
   const s = t().audio;
+  if (!hint) return tapCard === card ? <Text testID="web-sound-hint-space" aria-hidden style={[styles.hint, styles.space]}>{s.webTap}</Text> : null;
   const text = hint.kind === 'noVoice' ? s.webNoVoice(hint.lang) : hint.kind === 'noEngine' ? s.webNoEngine : s.webTap;
   return <Text testID="web-sound-hint" style={[styles.hint, { color: legibleOn(color, ground ?? g.paper) }]}>{text}</Text>;
 }
 
 const styles = StyleSheet.create({
   hint: { fontSize: 14, textAlign: 'center', marginTop: 4 },
+  space: { opacity: 0 },
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, ScrollView } from 'react-native';
+import { StyleSheet, View, ScrollView, type TextInput } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Text } from '@/components/KText';
@@ -28,6 +28,7 @@ import { speechLang } from '@/lib/languages';
 import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speakRevealed } from '@/lib/learn/speakRevealed';
+import { addWord, useWordDifferences } from '@/lib/learn/wordDifference';
 import { gradeCardAnswer } from '@/lib/learn/wordAnswer';
 import { rightButOther, type RightButOther } from '@/lib/learn/otherCardWord';
 import OtherWordNote from '@/components/learn/OtherWordNote';
@@ -46,6 +47,7 @@ export default function MissedWordsScreen() {
   const { refresh } = useLearner();
   const [target, setTarget] = useState<Lang>('es');
   const [sourceLang, setSourceLang] = useState<Lang>('en');
+  useWordDifferences(target, sourceLang);
   const [strict, setStrict] = useState(false);
   const [articlePicker, setArticlePicker] = useState(true);
   const [pick, setPick] = useState<ArticlePick>('');
@@ -56,7 +58,9 @@ export default function MissedWordsScreen() {
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
   const [other, setOther] = useState<RightButOther | null>(null);
+  const [others, setOthers] = useState<{ seq: number; words: string[] }>({ seq: -1, words: [] });
   const [cardSeq, setCardSeq] = useState(0);
+  const inputRef = useRef<TextInput>(null);
   const busyRef = useRef(false);
   const mountedRef = useRef(true);
   const { dockLift } = useDockLift();
@@ -100,13 +104,14 @@ export default function MissedWordsScreen() {
     busyRef.current = true;
     try {
       // The picked article and the typed word are graded together, as on the Learn card (lib/learn/usePcicSession.ts).
-      const answer = composeAnswer(articlePicker ? pick : '', typed);
+      const answer = composeAnswer(articlePicker ? pick : '', typed, target);
       const grade = preferExampleForm(gradeCardAnswer(answer, current.item, strict, target), answerText, exampleIn(current.item, target));
       const knew = suggestedGrade(grade) === 'good';
       // Another right word or form: a free retry, as on the Learn card.
       const right = knew ? null : rightButOther(answer, current.item, sourceLang, target, strict);
       setOther(right);
       if (right) {
+        setOthers((was) => ({ seq: cardSeq, words: addWord(was.seq === cardSeq ? was.words : [], right.word) }));
         setTyped('');
         setPick('');
         return;
@@ -116,7 +121,7 @@ export default function MissedWordsScreen() {
       const cleared = next?.state === 'cleared';
       setRound((r) => [{ ...r[0], misses: next?.misses ?? r[0].misses, streak: next?.streak ?? r[0].streak }, ...r.slice(1)]);
       setTyped(answer);
-      if (grade.match !== 'exact') setPick(articleOf(grade.best, target));
+      setPick(articleOf(grade.best, target));
       setResult({ grade, knew, cleared });
       if (mountedRef.current) speakRevealed(grade.best, current.item, target);
     } finally {
@@ -166,12 +171,13 @@ export default function MissedWordsScreen() {
             </Text>
             <PromptWord word={wordIn(current.item, sourceLang) ?? ''} lang={sourceLang} speakTestID="missed-words-prompt-speak" onSpeak={() => speak(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang))} />
             <View style={pcicStyles.sectionRow}>{pos ? <PosChip pos={pos} /> : null}</View>
-            <ArticleRow item={current.item} target={target} answerText={answerText} pick={pick} onPick={setPick} disabled={!!result} />
+            <ArticleRow item={current.item} target={target} answerText={answerText} pick={pick} onPick={setPick} typed={typed} onTyped={setTyped} inputRef={inputRef} disabled={!!result} />
             <AnswerInput
               testID="missed-words-input"
               target={target}
               cardKey={`missed-${current.item.id}-${cardSeq}`}
               style={styles.input}
+              inputRef={inputRef}
               value={typed}
               onChangeText={setTyped}
               editable={!result}
@@ -181,7 +187,7 @@ export default function MissedWordsScreen() {
             {result ? (
               <>
                 <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame picture={picture} style={styles.resultBox}>
-                  <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} />
+                  <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} otherWords={others.seq === cardSeq ? others.words : undefined} />
                 </AnswerFeedbackBox>
                 {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.successText }]}>{m.cleared}</Text> : null}
               </>

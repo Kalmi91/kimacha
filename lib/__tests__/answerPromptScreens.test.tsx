@@ -178,8 +178,8 @@ describe('the Learn card and Practice missed words ask the word the same way', (
   it('missed words grade the picked article with the typed word, like the Learn card (836)', async () => {
     const { item } = wordFor('en', 'es');
     const view = await openMissed('en', 'es', item);
-    fireEvent.press(view.getByText(articleOf(item.es, 'es')));
     fireEvent.changeText(view.getByTestId('missed-words-input'), bodyOf(item.es, 'es'));
+    fireEvent.press(view.getByText(articleOf(item.es, 'es')));
     fireEvent.press(view.getByTestId('missed-words-check'));
     await waitFor(() => expect(view.getByTestId('missed-words-result')).toBeTruthy());
     expect(within(view.getByTestId('missed-words-result')).getByText(t().games.correctFeedback)).toBeTruthy();

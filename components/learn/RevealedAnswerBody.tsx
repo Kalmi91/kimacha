@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
@@ -13,6 +13,9 @@ import { pcicAlternatives, typedSentenceForWord, type PcicGrade } from '@/lib/pc
 import { sourceFor, type Lang } from '@/lib/languagePair';
 import { exampleIn, wordIn } from '@/lib/pcicItemText';
 import SpeakButton from '@/components/SpeakButton';
+import WordDifference from '@/components/learn/WordDifference';
+import { wordDifferenceNotes } from '@/lib/learn/wordDifference';
+import { useWideLayout } from '@/lib/useWideLayout';
 import AnswerWordArt from '@/components/learn/AnswerWordArt';
 import { useSadLook } from '@/components/SadVerdict';
 import { SkinSpeakLabel } from '@/components/skins/Slots';
@@ -46,6 +49,7 @@ export default function RevealedAnswerBody({
   sourceLang,
   noArt,
   compact: noRoom,
+  otherWords,
 }: {
   colors: (typeof Colors)['light'];
   s: ReturnType<typeof t>;
@@ -59,11 +63,18 @@ export default function RevealedAnswerBody({
   noArt?: boolean;
   /** Still no room without the picture: the lines stand closer. */
   compact?: boolean;
+  /** The other right words typed on this card before the answer. */
+  otherWords?: readonly string[];
 }) {
   const diff = useDiffStyles();
   // After a wrong answer the looks have the word's picture on top of the box: the lines stand closer to leave it the room.
   const wrongLook = !!useSadLook() && nextGrade !== 'good';
   const compact = noRoom || wrongLook;
+  const notes = wordDifferenceNotes(currentItem, target, sourceLang ?? sourceFor(target), otherWords ?? [], nextGrade === 'good' ? typedAnswer : '');
+  // On a laptop the notes and the picture together are taller than the window's card (a phone measures this: `noArt`).
+  const wide = useWideLayout();
+  const shortLaptop = useWindowDimensions().height < 850 && wide;
+  const hideArt = noArt || (shortLaptop && notes.length > 0);
   const example = currentItem ? exampleIn(currentItem, target) : undefined;
   const exampleGloss = currentItem ? exampleIn(currentItem, sourceLang ?? sourceFor(target)) : undefined;
   const sentenceForms = target === 'es' || (sourceLang ?? sourceFor(target)) === 'es'
@@ -140,6 +151,7 @@ export default function RevealedAnswerBody({
             ))}
           </Text>
         )}
+        <WordDifference notes={notes} color={colors.text} compact={compact} />
         {target === 'hu' && (
           <Pressable accessibilityRole="button" testID="pcic-hu-abc-link" onPress={() => router.push('/grammar/kiejtes-abc' as never)}>
             <Text style={[styles.accentNote, { color: answerColor }]}>{s.huAccentIntro.lesson} ›</Text>
@@ -160,7 +172,7 @@ export default function RevealedAnswerBody({
         {nextGrade !== 'good' && currentItem.kind !== 'sentence' && typedSentenceForWord(typedAnswer, grade.best) && (
           <Text testID="pcic-word-only-hint" style={[styles.accentNote,{ color: colors.tabIconDefault }]}>{s.pcic.wordOnlyHint}</Text>
         )}
-        {!noArt && !wrongLook && <AnswerWordArt item={currentItem} />}
+        {!hideArt && !wrongLook && <AnswerWordArt item={currentItem} />}
         {/* example sentence under the solution, only after Check
             and only if there is a match in the corpus (currentItem.exampleEs).
             It is in the target language, the other language is the gloss. */}
