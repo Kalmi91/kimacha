@@ -77,8 +77,9 @@ describe('the running sentences', () => {
     const first = await stream();
     expect(first.task).toMatchObject({ kind: 'easy', topic: expect.any(String) });
     expect(r.getByPlaceholderText('Type the sentence here in Spanish')).toBeTruthy();
-    // the forms to choose from stand above the sentence
-    expect(r.getByTestId('stream-tag').props.children).toContain(' / ');
+    // nothing above the sentence says what it practises
+    expect(r.queryByTestId('stream-tag')).toBeNull();
+    expect(r.queryByText('soy / estoy')).toBeNull();
     await answer(r, onScreen(first)[0]);
     await goOn(r);
     const next = await stream();

@@ -47,6 +47,12 @@ beforeEach(() => {
 });
 afterEach(() => scheme.mockRestore());
 
+it.each(LOOKS)('%s: in the Sentences tab the words stand alone, without the figure', async (skin, _look, tone) => {
+  const { view, color } = await draw(skin, <ResultBadge correct={false} noFigure label="Not quite" testID="alone" />);
+  expect(color('Not quite')).toBe(tone);
+  expect(view.queryByTestId('sad-figure')).toBeNull();
+});
+
 it.each(LOOKS)('%s: both boxes show its figure, the words in its colour on plain paper', async (skin, look, tone) => {
   const { view, flat } = await draw(skin, both);
   await waitFor(() => expect(view.getAllByTestId('sad-figure')).toHaveLength(2));

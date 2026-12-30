@@ -18,8 +18,6 @@ const es: typeof en = {
     again: 'Ahora viene una frase parecida con la palabra que fallaste',
     sameAgain: 'Ahora viene la misma frase otra vez',
     score: (right: number, all: number) => `${right} de ${all} respuestas correctas`,
-    review: 'Repaso',
-    forTalk: 'Para la próxima conversación',
     today: (n: number) => (n === 1 ? 'Hoy 1 frase correcta' : `Hoy ${n} frases correctas`),
     slip: (words: string) => `Solo es un descuido, cuenta. Se escribe: ${words}`,
     // shown when the two forms were mixed up (lib/sentenceGrammar.ts)
