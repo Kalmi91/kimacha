@@ -2,14 +2,7 @@ import type en from '../en/exam';
 
 const hu: typeof en = {
   exam: {
-    rowTitle: (level: string) => `${level} szintvizsga`,
     rowLocked: (learned: number, needed: number, missing: number) => `${learned} / ${needed} szó megtanulva, még ${missing} hátra`,
-    rowNeedLesson: (level: string) => `A feloldáshoz fejezz be egy ${level} nyelvtani leckét`,
-    rowReady: 'Kész',
-    rowPassed: (best: number) => `Sikeres · legjobb ${best}%`,
-    rowBest: (best: number) => `Legjobb: ${best}%`,
-    practiceWords: 'Szavak gyakorlása',
-    openGrammar: 'Nyelvtani leckék',
     title: (level: string) => `${level} szintvizsga`,
     introWords: (n: number) => `Szavak: ${n} kérdés`,
     introGrammar: (n: number) => `Nyelvtan: ${n} kérdés`,

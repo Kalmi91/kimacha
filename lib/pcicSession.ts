@@ -293,27 +293,6 @@ export function pcicSessionNewLimit({
   return budget - (introducedAllLevels - introducedThisLevel);
 }
 
-/**
- * The level picker's exam row shows how many words are missing for the unlock ("N to go"), but the "Practice words" button gave nothing
- * once the daily budget was used up. If today's budget (limit + bonus) is already spent, the button gives ALL the missing new words of the level in one
- * tap ("all at once"); if there is budget left, it does not extend (the usual daily
- * batch comes). The returned value is the requested bonus step (0 = no extension).
- */
-export function practiceTopUpStep({
-  limit,
-  bonus,
-  introducedAllLevels,
-  missing,
-}: {
-  limit: number;
-  bonus: number;
-  introducedAllLevels: number;
-  missing: number;
-}): number {
-  if (missing <= 0 || limit + bonus > introducedAllLevels) return 0;
-  return missing;
-}
-
 // The daily budget counts EVERY card
 // (word, phrase, sentence, chain member), as before - this does not change. What was missing:
 // the header did not show WHAT today's introductions consist of, so with a budget of 10 the

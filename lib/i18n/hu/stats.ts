@@ -1,9 +1,6 @@
 import type en from '../en/stats';
 
 const hu: typeof en = {
-  progress: {
-    wordsKnown: 'Ismert szavak',
-  },
   // the usage toasts speak the language being LEARNED (stringsFor in lib/i18n/index.ts), so for
   // hu this block is shown to people learning Hungarian: simple A1-level Hungarian, {placeholders} kept.
   usage: {
@@ -51,24 +48,6 @@ const hu: typeof en = {
     goalBehind: (left: string) => `⚠️ Még ${left} óra a célodig`,
     goalReached: '🏆 A heti cél teljesítve!',
     noData: 'Még nincs adat, tanulj valamit!',
-    learningProgress: 'Tanulási haladás',
-    reviewsToday: 'Mai ismétlések',
-    known21: 'Ismert (21+ nap)',
-    graduatedLabel: 'Tanulás → elsajátítva',
-    schedule: 'Ütemezés',
-    scheduleDueNow: 'Most esedékes',
-    scheduleWaiting: (n: number) => `${n} szó elrakva`,
-    scheduleToday: 'Ma később',
-    scheduleTomorrow: 'Holnap',
-    scheduleDays2to3: '2-3 nap múlva',
-    scheduleDays4to7: '4-7 nap múlva',
-    scheduleLater: 'Egy hétnél később',
-    scheduleWords: (n: number) => `${n} szó`,
-    scheduleNext: (when: string) => `Következő ismétlés: ${when}`,
-    scheduleNextToday: (time: string) => `ma ${time}`,
-    scheduleNextTomorrow: (time: string) => `holnap ${time}`,
-    scheduleNextDays: (days: number) => `${days} nap múlva`,
-    scheduleEmpty: 'Még nincs elrakott szó, tanulj párat!',
   },
   board: {
     title: 'Heti rangsor',

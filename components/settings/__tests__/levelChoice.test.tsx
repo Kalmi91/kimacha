@@ -7,7 +7,9 @@ import { getDb } from '@/lib/database';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { makeFlush } from '@/test-utils/flush';
 
+const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: (to: string) => mockPush(to) }),
   useFocusEffect: (cb: () => void) => require('react').useEffect(cb, [cb]),
 }));
 
@@ -23,5 +25,7 @@ it('shows the saved level and saves a tapped one', async () => {
   await flush();
   expect(view.getByTestId('settings-level-B1').props.accessibilityState).toEqual({ checked: true });
   expect(await getDb().getPcicLevel()).toBe('B1');
+  fireEvent.press(view.getByTestId('placement-entry'));
+  expect(mockPush).toHaveBeenCalledWith('/placement');
   view.unmount();
 });

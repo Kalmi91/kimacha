@@ -228,7 +228,7 @@ describe('Night polish', () => {
     setLevelSheetOpen: noop, lastGraded: { itemId: 'e1' } as unknown as PcicCardViewProps['lastGraded'], handleUndo: asyncNoop,
     introducedTodayByKind: { words: 0, sentences: 0 }, todayNewBudget: 0,
     askMoreNew: false, handleAskMoreNew: noop, handleDeclineMoreNew: noop, levelSheetOpen: false,
-    examRow: [], openPlacement: noop, handleSelectLevel: asyncNoop, strictAccents: false,
+    openPlacement: noop, openLevelSettings: noop, handleSelectLevel: asyncNoop, strictAccents: false,
     setDockH: noop, sessionAnswered: 0, sessionNew: 0, sessionAgain: 0, handleMoreNew: noop,
     noteOpenFor: null, setNoteOpenFor: noop, setArticlePick: noop, setTypedAnswer: noop,
     handleCheck: asyncNoop, handleGrade: asyncNoop, handleDontLearn: asyncNoop,

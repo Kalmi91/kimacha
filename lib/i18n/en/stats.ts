@@ -1,7 +1,4 @@
 export default {
-  progress: {
-    wordsKnown: 'Words known',
-  },
   usage: {
     plusOneMinute: '+1 min',
     // over a progress bar (components/BarNote.tsx), in the UI language
@@ -47,27 +44,6 @@ export default {
     goalBehind: (left: string) => `⚠️ ${left} hours left to your goal`,
     goalReached: '🏆 Weekly goal reached!',
     noData: 'No usage yet, go learn something!',
-    learningProgress: 'Learning progress',
-    reviewsToday: 'Reviews today',
-    // "known" = interval >= 21 days, "graduated" =
-    // passed the learning steps (lib/pcicStats.ts).
-    known21: 'Known (21+ days)',
-    graduatedLabel: 'Learning → graduated',
-    // how many words are put away for how long, and when they come back
-    schedule: 'Schedule',
-    scheduleDueNow: 'Waiting now',
-    scheduleWaiting: (n: number) => `${n} words put away`,
-    scheduleToday: 'Later today',
-    scheduleTomorrow: 'Tomorrow',
-    scheduleDays2to3: 'In 2-3 days',
-    scheduleDays4to7: 'In 4-7 days',
-    scheduleLater: 'In over a week',
-    scheduleWords: (n: number) => `${n} words`,
-    scheduleNext: (when: string) => `Next refresh: ${when}`,
-    scheduleNextToday: (time: string) => `today ${time}`,
-    scheduleNextTomorrow: (time: string) => `tomorrow ${time}`,
-    scheduleNextDays: (days: number) => `in ${days} ${days === 1 ? 'day' : 'days'}`,
-    scheduleEmpty: 'Nothing put away yet, learn a few words!',
   },
   // The weekly leaderboard on the Progress tab (components/board/BoardSection.tsx).
   board: {

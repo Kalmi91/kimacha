@@ -963,10 +963,8 @@ async function prepareReading(s, source) {
   await tab(s, source, 'settings');
   await s.tap({ text: source === 'hu' ? 'Tanulás' : 'Learning' }, 'Learning settings');
   await s.tap(testId('settings-intro-card'), 'beginner intro card switch');
+  await s.tap(testId('settings-level-A1'), 'A1 level');
   await s.ev('history.back()');
-  await tab(s, source, 'learn');
-  await s.tap(testId('learn-level-chip'), 'level chip');
-  await s.tap(testId('level-row-A1'), 'A1 level');
   for (let count = 0; count < 60;) {
     await tab(s, source, 'learn');
     await learnCards(s, 15);

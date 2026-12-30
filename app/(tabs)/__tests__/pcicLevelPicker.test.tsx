@@ -1,11 +1,24 @@
-// The first chip of the PCIC header is the
-// level; tapping it opens the level picker sheet; after choosing, the tab
-// immediately serves the deck of the chosen level, and progress is kept separate per level.
+// The first chip of the PCIC header is the level; it leads to Settings, the only place to change it. Back from there the tab serves the
+// deck of the new level, and progress is kept separate per level. The sheet is only the first choice of a direction without a level.
 // Mock pattern: pcicSpeak.test.tsx (db, router, speech, data/pcic).
 
 jest.mock('@/lib/speech', () => require('@/test-utils/mocks').speechMock());
 
-jest.mock('expo-router', () => require('@/test-utils/mocks').focusEffectRouterMock());
+const mockPush = jest.fn();
+const mockFocus = new Set<() => void>();
+// Settings lies over the tab: `refocus` is the way back from it.
+jest.mock('expo-router', () => ({
+  router: { push: (to: unknown) => mockPush(to) },
+  useRouter: () => ({ push: (to: unknown) => mockPush(to) }),
+  useFocusEffect: (cb: () => void) => {
+    const { useEffect } = require('react');
+    useEffect(() => {
+      mockFocus.add(cb);
+      cb();
+      return () => { mockFocus.delete(cb); };
+    }, [cb]);
+  },
+}));
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 0 }),
@@ -29,7 +42,7 @@ jest.mock('@/data/pcic', () => ({
   setPcicTarget: () => {},
 }));
 
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { TextInput } from 'react-native';
 
 import { getDb } from '@/lib/database';
@@ -38,71 +51,67 @@ import { makeFlush } from '@/test-utils/flush';
 
 const flush = makeFlush(4);
 
-describe('PCIC tab: level picker', () => {
+// what the level button of Settings does (components/settings/LevelChoice.tsx), then the way back
+const changeInSettings = async (level: 'A1' | 'B1') => {
+  await getDb().setPcicLevel(level);
+  await act(async () => { mockFocus.forEach((cb) => cb()); });
+  await flush();
+};
+
+describe('PCIC tab: level', () => {
   beforeEach(async () => {
+    mockPush.mockClear();
     await getDb().resetPcicCards();
     await getDb().setIntroCard(false); // the A1 intro card has its own tests (pcicIntroCard, introCardSession)
     await getDb().setPcicLevel('B1');
   });
 
-  it('the header shows the active level, the sheet also offers the other level', async () => {
+  it('the header shows the level and leads to Settings, no sheet opens', async () => {
     const { getByText, queryByText } = render(<PcicScreen />);
     await flush();
-
-    expect(getByText('B1 ▾')).toBeTruthy();
-    // The 🗑️ progress reset is not in the Learn header (it lives in Settings: settingsReset.test.tsx).
+    // The progress reset is not in the Learn header (it lives in Settings: settingsReset.test.tsx).
     expect(queryByText('🗑️')).toBeNull();
-    // The English prompt of the B1 item is shown by default.
     expect(getByText('life')).toBeTruthy();
 
     fireEvent.press(getByText('B1 ▾'));
     await flush();
-
-    expect(getByText('Beginner')).toBeTruthy();
-    expect(getByText('Intermediate')).toBeTruthy();
+    expect(mockPush).toHaveBeenCalledWith('/settings-learning');
+    expect(queryByText('Beginner')).toBeNull();
   });
 
-  it('choosing another level immediately gives its deck, and persists the choice', async () => {
+  it('a level changed in Settings gives its deck on the way back', async () => {
     const { getByText, queryByText } = render(<PcicScreen />);
     await flush();
-
-    fireEvent.press(getByText('B1 ▾'));
-    await flush();
-    fireEvent.press(getByText('Beginner'));
-    await flush();
-
+    await changeInSettings('A1');
     expect(getByText('A1 ▾')).toBeTruthy();
     expect(getByText('hello')).toBeTruthy();
     expect(queryByText('life')).toBeNull();
-    expect(await getDb().getPcicLevel()).toBe('A1');
   });
 
-  it('progress is separate per level: the B1 "Knew it" does not vanish when switching to A1, and survives switching back from A1', async () => {
+  it('progress is separate per level: the B1 "Knew it" survives a visit to A1', async () => {
     const { getByText, UNSAFE_getByType } = render(<PcicScreen />);
     await flush();
-
-    // Marks the B1 item as "Knew it" with the docked Next.
     fireEvent.changeText(UNSAFE_getByType(TextInput), 'vida');
     fireEvent.press(getByText('✓ Check'));
     await flush();
     fireEvent.press(getByText('Next → Knew it'));
     await flush();
 
-    // Switches to A1.
-    fireEvent.press(getByText('B1 ▾'));
+    await changeInSettings('A1');
+    expect(getByText('hello')).toBeTruthy();
+    await changeInSettings('B1');
+
+    const cards = await getDb().getPcicCards();
+    expect(cards.find((c) => c.itemId === 'b1-w1')?.state).not.toBe('new');
+  });
+
+  it('a direction without a level asks for one, and the pick is saved', async () => {
+    jest.spyOn(getDb(), 'hasPcicLevel').mockResolvedValueOnce(false);
+    const { getByText } = render(<PcicScreen />);
     await flush();
     fireEvent.press(getByText('Beginner'));
     await flush();
     expect(getByText('hello')).toBeTruthy();
-
-    // Back to B1: the word that entered "learning" earlier is no longer 'new'.
-    fireEvent.press(getByText('A1 ▾'));
-    await flush();
-    fireEvent.press(getByText('Intermediate'));
-    await flush();
-
-    const cards = await getDb().getPcicCards();
-    const b1Card = cards.find((c) => c.itemId === 'b1-w1');
-    expect(b1Card?.state).not.toBe('new');
+    expect(await getDb().getPcicLevel()).toBe('A1');
   });
 });

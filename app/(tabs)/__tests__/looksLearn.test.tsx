@@ -163,11 +163,9 @@ describe('Learn tab in the three looks', () => {
     expect(view.queryByTestId('learn-progress')).toBeNull();
   });
 
-  it.each(LOOKS)('%s: the level sheet and the feedback open', async (skin) => {
+  it.each(LOOKS)('%s: the level stands in the header and the feedback opens', async (skin) => {
     const view = await open(skin);
-    fireEvent.press(view.getByTestId('learn-level-chip'));
-    await flush();
-    expect(view.getByTestId('level-row-A1')).toBeTruthy();
+    expect(view.getByTestId('learn-level-chip')).toBeTruthy();
     fireEvent.press(view.getByLabelText(en.feedback.button));
     await flush();
     expect(view.getByTestId('feedback-modal')).toBeTruthy();

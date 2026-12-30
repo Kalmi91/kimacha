@@ -1,9 +1,6 @@
 import type en from '../en/stats';
 
 const es: typeof en = {
-  progress: {
-    wordsKnown: 'Palabras conocidas',
-  },
   // Kimacha Play: single en-es pair. This is no longer a
   // full UI translation, the hu/es/de translation files were cut. This file
   // survives only because the product wants the usage toasts (per-minute
@@ -56,24 +53,6 @@ const es: typeof en = {
     goalBehind: (left: string) => `⚠️ Te faltan ${left} horas para tu objetivo`,
     goalReached: '🏆 ¡Objetivo semanal cumplido!',
     noData: '¡Todavía no hay actividad, ve a aprender algo!',
-    learningProgress: 'Progreso de aprendizaje',
-    reviewsToday: 'Repasos de hoy',
-    known21: 'Conocidas (21+ días)',
-    graduatedLabel: 'Aprendiendo → dominadas',
-    schedule: 'Calendario',
-    scheduleDueNow: 'Esperando ahora',
-    scheduleWaiting: (n: number) => `${n} palabras guardadas`,
-    scheduleToday: 'Más tarde hoy',
-    scheduleTomorrow: 'Mañana',
-    scheduleDays2to3: 'En 2-3 días',
-    scheduleDays4to7: 'En 4-7 días',
-    scheduleLater: 'En más de una semana',
-    scheduleWords: (n: number) => `${n} palabras`,
-    scheduleNext: (when: string) => `Próxima repetición: ${when}`,
-    scheduleNextToday: (time: string) => `hoy ${time}`,
-    scheduleNextTomorrow: (time: string) => `mañana ${time}`,
-    scheduleNextDays: (days: number) => `en ${days} ${days === 1 ? 'día' : 'días'}`,
-    scheduleEmpty: '¡Todavía no hay nada guardado, aprende algunas palabras!',
   },
   board: {
     title: 'Ranking semanal',

@@ -125,23 +125,17 @@ describe('lib/i18n: full coverage of es.ts + t()/setLanguage()', () => {
   });
 
   // singular instead of "1 days" (1 day / 1 día); other numbers stay plural.
-  it('singular/plural of the day labels: intervalDays and scheduleNextDays (en, es)', () => {
+  it('singular/plural of the day labels: intervalDays (en, es)', () => {
     expect(en.pcic.intervalDays(1)).toBe('1 day');
     expect(en.pcic.intervalDays(2)).toBe('2 days');
     expect(en.pcic.intervalDays(21)).toBe('21 days');
     expect(es.pcic.intervalDays(1)).toBe('1 día');
     expect(es.pcic.intervalDays(3)).toBe('3 días');
-    expect(en.stats.scheduleNextDays(1)).toBe('in 1 day');
-    expect(en.stats.scheduleNextDays(4)).toBe('in 4 days');
-    expect(es.stats.scheduleNextDays(1)).toBe('en 1 día');
-    expect(es.stats.scheduleNextDays(4)).toBe('en 4 días');
   });
 
   it('singular/plural of the German day labels', () => {
     expect(de.pcic.intervalDays(1)).toBe('1 Tag');
     expect(de.pcic.intervalDays(3)).toBe('3 Tage');
-    expect(de.stats.scheduleNextDays(1)).toBe('in 1 Tag');
-    expect(de.stats.scheduleNextDays(4)).toBe('in 4 Tagen');
   });
 
   it('the language-dependent entries name German as well (en, es, hu, de)', () => {
