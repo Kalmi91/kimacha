@@ -10,6 +10,7 @@ import { asDeLevel } from '@/lib/deForms';
 import { isLearnedCard, isSentenceKnownIn, sentenceTokens, unknownTokensIn } from '@/lib/knownSentence';
 import { TOPICS, findTopic, type GrammarTopic } from '@/lib/sentenceGrammar';
 import { isPair, nextWords, SOON_WORDS, vocabularyOf, wordCount, type Direction, type ModeLang, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { firstForm, wordIn } from '@/lib/pcicItemText';
 import { KNOWN_INTERVAL_DAYS, sm2NewCard, type Sm2Card } from '@/lib/sm2';
 
 /** So many easy sentences in a row without a mistake bring a fresh word. */
@@ -163,10 +164,28 @@ function almostReadable(deps: StreamDeps, text: string): boolean {
 
 /** The words that are known with no card at all (yo, no, como): a sentence of these alone ("Yo no.") builds nothing. */
 const bare = new Map<ModeLang, ReadonlySet<string>>();
-function isScrap(deps: StreamDeps, text: string): boolean {
-  let words = bare.get(deps.lang);
-  if (!words) bare.set(deps.lang, (words = vocabularyOf([], [], () => undefined, new Set(), deps.lang).known));
-  return wordCount(text) < 3 && readable(deps, text, words);
+function bareWords(lang: ModeLang): ReadonlySet<string> {
+  let words = bare.get(lang);
+  if (!words) bare.set(lang, (words = vocabularyOf([], [], () => undefined, new Set(), lang).known));
+  return words;
+}
+const isScrap = (deps: StreamDeps, text: string): boolean => wordCount(text) < 3 && readable(deps, text, bareWords(deps.lang));
+
+/** Small words with more than one meaning: the one on the card may be the wrong one here. */
+const TWO_MEANINGS: Partial<Record<ModeLang, ReadonlySet<string>>> = { hu: new Set(['az', 'ki', 'alatt']), de: new Set(['sein', 'sie', 'ihr', 'das', 'zu', 'laut']), en: new Set(['may', 'her']) };
+
+/** The small words of a sentence (él, nem, with) that count as known without a card, but that the learner has neither had on a card nor
+ *  in an earlier sentence: their meaning is told once. `items`: the words of A1. */
+export function firstSmallWords(sentence: string, { lang, cards, items, recent }: { lang: ModeLang; cards: readonly Sm2Card[]; items: readonly PcicItem[]; recent: readonly string[] }): string[] {
+  const own = started(cards);
+  const earlier = new Set(recent.filter((text) => text !== sentence).flatMap((text) => sentenceTokens(text, lang)));
+  const out: string[] = [];
+  for (const token of new Set(sentenceTokens(sentence, lang))) {
+    if (!bareWords(lang).has(token) || earlier.has(token) || TWO_MEANINGS[lang]?.has(token)) continue;
+    const same = items.filter((item) => firstForm(wordIn(item, lang) ?? '', lang).toLowerCase() === token);
+    if (same.length > 0 && !same.some((item) => own.has(item.id))) out.push(same[0].id);
+  }
+  return out;
 }
 
 /** The best sentence to ask: easy to spell, not longer than the learner's length, and close to it. */

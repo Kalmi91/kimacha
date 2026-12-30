@@ -7,7 +7,7 @@ import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
 import { TOPICS, findTopic, mixedUp, sideOf } from '@/lib/sentenceGrammar';
 import { vocabularyOf, wordCount, type ModeLang } from '@/lib/sentenceGrow';
 import { sentenceSetFor } from '@/lib/sentenceSet';
-import { EASY_RUN, MET_MAX, answerStream, cardsWithBelow, cardsWithMet, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
+import { EASY_RUN, MET_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
 import { isSlip, withoutSlips } from '@/lib/sentenceTypo';
 import { mulberry32 } from '@/lib/shuffle';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
@@ -131,6 +131,19 @@ describe('a beginner', () => {
     expect(first.map((t) => t.topic)).not.toContain('muy-mucho');
     expect(texts(70).map((t) => t.topic)).toContain('muy-mucho');
     expect(texts(70).some((t) => /^(No )?como \p{L}/iu.test(t.pair[0]))).toBe(true);
+  });
+
+  it('is told the small words that need no card, the first time only', () => {
+    setPcicTarget('es', 'en');
+    const small = (lang: ModeLang, text: string, recent: string[] = [], cards: Sm2Card[] = []) =>
+      firstSmallWords(text, { lang, cards, items: pcicItemsForLevel('A1'), recent: [...recent, text] });
+    expect(small('es', 'Él no es feliz.')).toEqual(['o12', 'o5']);
+    expect(small('es', 'Él no es feliz.', ['No estoy aquí.'])).toEqual(['o12']);
+    expect(small('es', 'Él no es feliz.', [], [met('o12'), met('o5')])).toEqual([]);
+    setPcicTarget('hu', 'en');
+    // here "az" is the article, not the "that" of its card
+    expect(small('hu', 'Ez az anya.')).toEqual(['h6206']);
+    expect(small('hu', 'Ez nem kávé.')).toEqual(['h6206', 'h6117']);
   });
 
   it.each([['es', 'en'], ['hu', 'en'], ['de', 'hu'], ['en', 'hu']] as const)('%s from %s: with no word yet the same few do not go round, and "Yo no." is not asked', (target, source) => {
