@@ -12,6 +12,7 @@ import { getDb } from '@/lib/database';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { pairOf, type Lang } from '@/lib/languagePair';
+import { useNoRestart } from '@/lib/noRestart';
 import { sayLines } from '@/lib/speech/chat/level';
 import { unanswered } from '@/lib/speech/chat/session';
 import { loadChatConsent, saveChatConsent } from '@/lib/speech/chat/store';
@@ -61,6 +62,7 @@ function marked(turn: ChatTurn, lines: string[], k: number, green: string, onWor
 }
 
 export default function MariaChat({ source, onBack, onTalk }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();

@@ -9,6 +9,7 @@ import SpeakButton from '@/components/SpeakButton';
 import type { PcicTarget } from '@/data/pcic';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
+import { useNoRestart } from '@/lib/noRestart';
 import { stopSpeaking } from '@/lib/speech';
 import { say, useStopSpeechOnLeave } from '@/lib/say';
 import { speakable, type SpeechStory, type StoryBranch } from '@/lib/speech/stories';
@@ -39,6 +40,7 @@ function waysFrom(story: SpeechStory, id: string): string[][] {
 }
 
 export default function SpeechPrep({ story, target, source, onStart, onBack }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const sx = t().speechTab;

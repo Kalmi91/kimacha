@@ -109,7 +109,15 @@ export async function checkForUpdate(byHand = false): Promise<void> {
   }
 }
 
-export const restartToUpdate = (): Promise<void> => updates().reloadAsync();
+// What the phone shows while the app restarts; without it expo-updates shows a white screen, in a dark look too.
+let restartScreen: { backgroundColor: string; spinner: { color: string } } | undefined;
+export function setRestartColors(background: string, spinner: string): void {
+  // the native side takes only this form of a colour
+  const hex = /^#[\da-f]{6}$/i;
+  restartScreen = hex.test(background) && hex.test(spinner) ? { backgroundColor: background, spinner: { color: spinner } } : undefined;
+}
+
+export const restartToUpdate = (): Promise<void> => updates().reloadAsync({ reloadScreenOptions: restartScreen });
 
 export function appLeft(): void {
   leftAt = Date.now();

@@ -17,6 +17,7 @@ import { t } from '@/lib/i18n';
 import AnswerInput from '@/components/learn/AnswerInput';
 import type { Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
+import { useNoRestart } from '@/lib/noRestart';
 import type { SpokenMatch } from '@/lib/practice/situationMatch';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { isMicOffError, isNothingHeardError, useRecognizer } from '@/lib/speechRecognition';
@@ -54,6 +55,7 @@ interface Props {
 const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export default function SpeechPlay({ story, run, target, source, strictAccents, micOk, fresh, onRun, onMode, onBack, onFinish }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();

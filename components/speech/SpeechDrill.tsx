@@ -16,6 +16,7 @@ import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import { pairOf } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
+import { useNoRestart } from '@/lib/noRestart';
 import type { SpokenMatch } from '@/lib/practice/situationMatch';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -66,6 +67,7 @@ async function savedAnswer(pair: string): Promise<AnswerMode> {
 }
 
 export default function SpeechDrill({ target, source, strictAccents, micOk, onBack }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
