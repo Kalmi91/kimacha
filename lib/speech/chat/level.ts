@@ -17,3 +17,11 @@ export function tooHard(say: string, level: PcicLevel): string[] {
   if (say.split('?').length - 1 > 1) reasons.push('there must be at most one question');
   return reasons;
 }
+
+/** A whole answer longer than this does not read like a chat any more. */
+export const CHATTY_WORDS = 18;
+
+export function tooChatty(say: string): string[] {
+  const n = say.match(/[0-9A-Za-zÀ-ɏ]+/g)?.length ?? 0;
+  return n > CHATTY_WORDS ? ['at most 12 words in the whole answer'] : [];
+}

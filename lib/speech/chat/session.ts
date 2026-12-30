@@ -1,5 +1,6 @@
 import { sayLines } from './level';
-import { planAhead } from './openers';
+import { firstOpener, planAhead } from './openers';
+import { NEW_CHAT_GAP_MS } from './prompt';
 import type { ChatAhead, ChatFix, ChatReply, ChatState, ChatTurn, OpenerGroup } from './types';
 
 // The thread of the chat: pure logic (the caller passes the time in ms). Every function returns a new value.
@@ -26,6 +27,17 @@ export function materialize(state: ChatState, now: number): ChatState {
 export function firstMessage(state: ChatState, opener: ChatAhead, now: number): ChatState {
   if (state.turns.length) return state;
   return { ...state, turns: [{ who: 'ai', text: opener.text, at: now }], used: addUsed(state.used, opener.opener) };
+}
+
+// Back after a pause, and none of her messages came since: she opens a new topic, so an old chat never goes on by itself.
+export function freshTopic(state: ChatState, group: OpenerGroup, now: number): ChatState {
+  const n = state.turns.length;
+  const last = state.turns[n - 1];
+  if (!last || last.who !== 'ai' || now - last.at <= NEW_CHAT_GAP_MS) return state;
+  const before = state.turns[n - 2];
+  if (!before || (before.who === 'ai' && last.at - before.at > NEW_CHAT_GAP_MS)) return state; // her own message still waits for an answer
+  const opener = firstOpener(group, state.used, now);
+  return { ...state, turns: keep([...state.turns, { who: 'ai', text: opener.text, at: now }]), used: addUsed(state.used, opener.opener) };
 }
 
 // The next 14 days: the model's messages first (by default the ones still waiting), openers after them.

@@ -10,12 +10,12 @@ import { loadTalkMaterial } from '@/lib/speech/talk/focus';
 import { loadTalkMemory } from '@/lib/speech/talk/store';
 import { sendTranscriptPart, talkLogOn } from '@/lib/speech/talk/transcript';
 
-import { tooHard } from './level';
+import { tooChatty, tooHard } from './level';
 import { askNotify, cancelMaria, scheduleMaria } from './notify';
 import { firstOpener, openerGroup } from './openers';
 import { buildChatMessages, buildChatSystem } from './prompt';
 import { CHAT_REPLY_SCHEMA, parseChatReply } from './reply';
-import { addFacts, addMine, applyChatReply, firstMessage, materialize, replan } from './session';
+import { addFacts, addMine, applyChatReply, firstMessage, freshTopic, materialize, replan } from './session';
 import { loadAlert, loadChat, loadFacts, saveAlert, saveChat, saveFacts, type ChatAlert } from './store';
 import type { ChatContext, ChatReply, ChatState } from './types';
 
@@ -86,7 +86,7 @@ export function useMariaChat(source: Lang) {
     const now = Date.now();
     const group = openerGroup(level);
     let s = materialize(await loadChat(db), now);
-    s = firstMessage(s, firstOpener(group, s.used, now), now);
+    s = freshTopic(firstMessage(s, firstOpener(group, s.used, now), now), group, now);
     context.current = {
       level,
       uiLang: currentLanguage(),
@@ -128,13 +128,14 @@ export function useMariaChat(source: Lang) {
       return;
     }
     let reply = first.reply;
-    // Too hard for the level: one more try; a failed one is silent and the first answer stays.
-    const reasons = tooHard(reply.say, ctx.level);
+    // Too hard for the level, or too long for a chat: one more try; a failed one is silent and the first answer stays.
+    const check = (say: string) => [...tooHard(say, ctx.level), ...tooChatty(say)];
+    const reasons = check(reply.say);
     if (reasons.length) {
       const again = `(Not from the learner.) Say the same, shorter, with easier words, as 1 to 3 separate messages, one per line: ${reasons.join('; ')}. A serious safety message keeps its meaning.`;
       const second = await sendJson({ ...req, messages: [...req.messages, { role: 'assistant', content: reply.say }, { role: 'user', content: again }] }, { signal: c.signal });
       if (c.signal.aborted) return;
-      if (second.ok && tooHard(second.reply.say, ctx.level).length <= reasons.length) reply = { ...reply, say: second.reply.say, words: second.reply.words };
+      if (second.ok && check(second.reply.say).length <= reasons.length) reply = { ...reply, say: second.reply.say, words: second.reply.words };
     }
     const now = Date.now();
     facts.current = addFacts(facts.current, reply.facts);

@@ -29,7 +29,7 @@ export function buildSystem(material: TalkMaterial, memory: TalkMemoryLite | nul
   ];
   const sure = material.sure.slice(0, SURE_IN_PROMPT).map((w) => (w.gloss ? `${w.text} = ${w.gloss}` : w.text));
   if (sure.length) lines.push(`Words the learner surely knows: ${sure.join('; ')}.`);
-  if (memory?.memo) lines.push(`Yesterday's memo: ${memory.memo}. Open with one sentence that refers back to it.`);
+  if (memory?.memo) lines.push(`Memo of the last talk (background only, never open with it and never go on with its story; use it when the learner brings it up): ${memory.memo}`);
   lines.push(...extra);
   return [
     { type: 'text', text: TALK_RULES, cache_control: cache },
@@ -82,7 +82,7 @@ export function buildDirective(task: TalkTask): string {
     );
   }
   if (task.phase === 'open') {
-    parts.push('Opening: greet briefly in character (if there is a memo, refer back to it), then do step 1 of the first item.');
+    parts.push('Opening: one very short, casual line about something new (never the last talk, never the memo), then do step 1 of the first item.');
   }
   if (task.kind) {
     parts.push(`Item kind: ${task.kind}. Step ${task.step}.`);
