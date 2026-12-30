@@ -6,6 +6,7 @@ import path from 'path';
 const EXEMPT = [
   '+html.tsx', // the web export's HTML document, not a screen
   '+not-found.tsx', // error
+  'board.tsx', // only redirects to the Progress tab
   'credits.tsx', // legal
   'onboarding.tsx', // intro
   'theme-mix.tsx', // settings
