@@ -4,13 +4,14 @@ import { AppState, View } from 'react-native';
 
 let mockState: Record<string, unknown> = { step: 'idle' };
 let mockSegments = ['(tabs)'];
-const mockLib = { checkForUpdate: jest.fn(), installApk: jest.fn(), restartToUpdate: jest.fn(), setAutoUpdate: jest.fn(), appLeft: jest.fn(), appBack: jest.fn() };
+const mockLib = { checkForUpdate: jest.fn(), installApk: jest.fn(), restartToUpdate: jest.fn(), setAutoUpdate: jest.fn(), setRestartColors: jest.fn(), appLeft: jest.fn(), appBack: jest.fn() };
 jest.mock('@/lib/selfUpdate', () => ({
   checkForUpdate: (byHand?: boolean) => mockLib.checkForUpdate(byHand),
   installApk: () => mockLib.installApk(),
   restartToUpdate: () => mockLib.restartToUpdate(),
   autoUpdateOn: () => true,
   setAutoUpdate: (on: boolean) => mockLib.setAutoUpdate(on),
+  setRestartColors: (...colors: string[]) => mockLib.setRestartColors(...colors),
   appLeft: () => mockLib.appLeft(),
   appBack: (busy: () => boolean) => mockLib.appBack(busy()),
   useSelfUpdate: () => mockState,
@@ -35,6 +36,7 @@ it('looks for an update at the start and shows nothing while there is none', () 
   mockState = { step: 'latest' };
   const view = render(<SelfUpdateSheet waiting={false} />);
   expect(mockLib.checkForUpdate).toHaveBeenCalledTimes(1);
+  expect(mockLib.setRestartColors).toHaveBeenCalledWith(expect.stringMatching(/^#/), expect.stringMatching(/^#/));
   expect(view.queryByTestId('self-update')).toBeNull();
 });
 

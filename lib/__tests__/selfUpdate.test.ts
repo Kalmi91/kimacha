@@ -147,6 +147,15 @@ describe('back in an app that stayed in memory', () => {
     expect(mockUpdates.reloadAsync).toHaveBeenCalledTimes(1);
   });
 
+  it('the restart shows the colours of the look; a colour the phone cannot read is left out', () => {
+    lib.setRestartColors('#0F172A', '#F472B6');
+    away(30);
+    expect(mockUpdates.reloadAsync).toHaveBeenLastCalledWith({ reloadScreenOptions: { backgroundColor: '#0F172A', spinner: { color: '#F472B6' } } });
+    lib.setRestartColors('rgba(0,0,0,1)', '#F472B6');
+    away(30);
+    expect(mockUpdates.reloadAsync).toHaveBeenLastCalledWith({ reloadScreenOptions: undefined });
+  });
+
   it('but not after a short one, over a lesson or a recording, or when it is switched off', () => {
     away(29);
     away(60, true);
