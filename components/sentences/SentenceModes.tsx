@@ -248,7 +248,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
     const topic = running ? mixedIn(typed) : undefined;
     const found =
       (topic && stream && task?.topic === topic.id ? similarGrammar(depsFor(learner, stream, length.len, talk), stream, topic, task.side) : null) ??
-      similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: running ? stream?.recent : undefined, pairs: set.pairs, source });
+      similarTo({ pair, typed, best: check(typed).best, dir, vocab: (running && known) || learner.vocab, avoid: running ? stream?.recent : undefined, pairs: set.pairs, source });
     similarMemo.current = { seq, typed, pair: found };
     return found;
   };

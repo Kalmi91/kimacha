@@ -79,13 +79,33 @@ export function sideOf(topic: GrammarTopic, text: string): string | undefined {
   return sides.length === 1 ? sides[0] : undefined;
 }
 
+// The forms that are often typed without their accent. "esta", "se" and "si" are words too: `withAccents` leaves what the sentence itself has.
+const ACCENTED: Record<string, string> = { estas: 'estás', esta: 'está', estan: 'están', se: 'sé', eramos: 'éramos', ibamos: 'íbamos' };
+const NOUN_BEFORE = /^(?:el|la|los|las|una?|mi|tu|su|de|del|en|al?|con|muchas)$/;
+
+/** What was typed with the accents of the forms put back ("La casa esta de mi abuela" is a mistake in soy / estoy, not a missing word). */
+function withAccents(typed: string, text: string): string {
+  const own = new Set(text.match(/\p{L}+/gu));
+  let before = '';
+  return typed.replace(/\p{L}+/gu, (one) => {
+    const noun = NOUN_BEFORE.test(before);
+    before = one;
+    if (own.has(one)) return one;
+    if (Object.hasOwn(ACCENTED, one)) return noun && one === 'esta' ? one : ACCENTED[one];
+    if (noun || /^(?:gracias|hacia|casi)$/.test(one)) return one;
+    // comia, vivian, trabajabamos; comio, vivi
+    return one.replace(/^(\p{L}{2,})i(a|as|an|amos)$/u, '$1í$2').replace(/abamos$/, 'ábamos').replace(/^(\p{L}{2,})io$/u, '$1ió').replace(/^(\p{L}{3,})i$/u, '$1í');
+  });
+}
+
 /** The topic whose forms were mixed up: the sentence is on one side, the answer on another. `first` is looked at before the others. */
 export function mixedUp(lang: ModeLang, text: string, typed: string, first?: string): GrammarTopic | undefined {
   if (typed.trim() === '') return undefined;
+  const answer = lang === 'es' ? withAccents(lower(typed), lower(text)) : typed;
   // "a" or no "a" is told only where the sentence was written for it: "Voy a casa" has one too
   const topics = TOPICS[lang].filter((topic) => topic.id === first || topic.id !== 'personal-a');
   return topics.sort((a, b) => Number(b.id === first) - Number(a.id === first)).find((topic) => {
-    const [right, own] = [sideOf(topic, text), sideOf(topic, typed)];
+    const [right, own] = [sideOf(topic, text), sideOf(topic, answer)];
     return right !== undefined && own !== undefined && right !== own;
   });
 }

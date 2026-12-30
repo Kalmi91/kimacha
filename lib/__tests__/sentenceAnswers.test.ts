@@ -38,6 +38,12 @@ describe('English answers', () => {
 });
 
 describe('Spanish answers', () => {
+  it('the place may come first when the pronoun is left out', () => {
+    const right = (typed: string) => checkTranslation(typed, 'Yo no estoy bien aquí.', 'es', "I'm not well here.").ok;
+    expect(['Aqui no estoy bien', 'Aquí yo no estoy bien', 'No estoy bien aquí', 'Yo aquí no estoy bien'].map(right)).toEqual([true, true, true, true]);
+    expect(['Aquí no soy bien', 'Aquí estoy bien', 'Aquí tú no estás bien'].map(right)).toEqual([false, false, false]);
+  });
+
   it.each([
     ['Yo bebo leche', 'Bebo leche.', 'I drink milk.'],
     ['Tomo leche', 'Bebo leche.', 'I drink milk.'],

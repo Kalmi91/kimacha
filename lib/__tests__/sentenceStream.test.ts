@@ -15,11 +15,15 @@ import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 const DAY = '2026-12-30';
 const learned = (id: string, interval: number): Sm2Card => ({ ...sm2NewCard(id), state: 'review', reps: 3, interval, due: '2099-01-01', lastReview: DAY, introducedAt: DAY });
 
-function learner(target: ModeLang, source: 'en' | 'hu', level: PcicLevel, words: number, len = START.len) {
+// Learned today on the beginner cards ("I learned it"), not asked yet.
+const met = (id: string): Sm2Card => ({ ...sm2NewCard(id), introducedAt: DAY, lastReview: DAY });
+const missed = (id: string): Sm2Card => ({ ...sm2NewCard(id), state: 'learning', reps: 1, due: DAY, introducedAt: DAY, lastReview: DAY });
+
+function learner(target: ModeLang, source: 'en' | 'hu', level: PcicLevel, words: number, len = START.len, card?: (id: string) => Sm2Card) {
   setPcicTarget(target as PcicTarget, source);
   const set = sentenceSetFor(target, source)!;
   const items = pcicItemsForLevel(level);
-  const real = items.slice(0, words).map((i, n) => learned(i.id, n < words * 0.7 ? 20 : 2));
+  const real = items.slice(0, words).map((i, n) => card?.(i.id) ?? learned(i.id, n < words * 0.7 ? 20 : 2));
   const random = mulberry32(words + 1);
   const tenses = tensesAt(level, new Set());
   const vocab = (cards: readonly Sm2Card[], next = items) => withGrammarWords(level, vocabularyOf(cards, next, findPcicItem, tenses, target));
@@ -111,6 +115,22 @@ describe('the order', () => {
   });
 });
 
+describe('a beginner', () => {
+  it.each([['met', met], ['missed', missed]] as const)('with ten words only %s today starts with them, and gets grammar too', (_, card) => {
+    const who = learner('es', 'en', 'A1', 10, START.len, card);
+    const { tasks } = play(who, 20);
+    expect(tasks.slice(0, 5).map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'fresh', 'new']);
+    expect(tasks.some((t) => t.topic === 'ser-estar')).toBe(true);
+    expect(new Set(tasks.map((t) => t.pair[0])).size).toBe(20);
+  });
+
+  it.each([['es', 'en'], ['hu', 'en'], ['de', 'hu'], ['en', 'hu']] as const)('%s from %s: with no word yet the same few do not go round, and "Yo no." is not asked', (target, source) => {
+    const { tasks } = play(learner(target, source, 'A1', 0), 12);
+    expect(new Set(tasks.map((t) => t.pair[0])).size).toBeGreaterThanOrEqual(6);
+    expect(tasks.map((t) => t.pair[0])).not.toEqual(expect.arrayContaining([expect.stringMatching(/^(Yo no|Tú no|Como tú|Ich nicht)\.$/)]));
+  });
+});
+
 describe.each([['es', 'en'], ['hu', 'en'], ['de', 'hu'], ['en', 'hu']] as const)('%s from %s', (target, source) => {
   it.each([['A1', 0], ['A1', 15], ['A1', 200], ['A2', 0], ['A2', 60], ['A2', 400]] as const)('at %s with %i words there is always a next sentence, all of it readable', (level, words) => {
     const who = learner(target, source, level, words);
@@ -161,6 +181,15 @@ describe('the Spanish grammar sentences', () => {
     expect(mixedUp('es', 'Tengo hambre.', 'estoy hambre', 'tener-estar')?.id).toBe('tener-estar');
     expect(mixedUp('es', 'Veo a Ana.', 'veo Ana', 'personal-a')?.id).toBe('personal-a');
     expect(mixedUp('es', 'Estoy cansado.', 'estoy triste')).toBeUndefined();
+    // typed without its accent it is the same mistake
+    expect(mixedUp('es', 'La casa es de mi abuela.', 'La casa esta de mi abuela')?.id).toBe('ser-estar');
+    expect(mixedUp('es', 'Conozco a Ana.', 'se a Ana', 'saber-conocer')?.id).toBe('saber-conocer');
+    expect(mixedUp('es', 'Comí pan ayer.', 'comia pan ayer', 'pasado')?.id).toBe('pasado');
+    expect(mixedUp('es', 'Antes comía pan.', 'antes comi pan', 'pasado')?.id).toBe('pasado');
+    expect(mixedUp('es', 'Está en casa.', 'esta en mi casa')).toBeUndefined();
+    expect(mixedUp('es', 'Esta casa es grande.', 'esta casa grande')).toBeUndefined();
+    expect(mixedUp('es', 'Fui a la tienda.', 'voy a la farmacia', 'pasado')).toBeUndefined();
+    expect(mixedUp('es', 'Es de mi hermana.', 'es de esta hermana')).toBeUndefined();
     expect(mixedUp('hu', 'A boltba megyek.', 'a boltban megyek')?.id).toBe('ban-ba');
     expect(mixedUp('de', 'Ich habe kein Geld.', 'Ich habe nicht Geld')?.id).toBe('nicht-kein');
   });

@@ -7,9 +7,9 @@
 
 import type { PcicItem, PcicLevel } from '@/data/pcic';
 import { asDeLevel } from '@/lib/deForms';
-import { isLearnedCard, isSentenceKnownIn, sentenceTokens } from '@/lib/knownSentence';
+import { isLearnedCard, isSentenceKnownIn, sentenceTokens, unknownTokensIn } from '@/lib/knownSentence';
 import { TOPICS, findTopic, type GrammarTopic } from '@/lib/sentenceGrammar';
-import { isPair, nextWords, SOON_WORDS, wordCount, type Direction, type ModeLang, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { isPair, nextWords, SOON_WORDS, vocabularyOf, wordCount, type Direction, type ModeLang, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import { KNOWN_INTERVAL_DAYS, sm2NewCard, type Sm2Card } from '@/lib/sm2';
 
 /** So many easy sentences in a row without a mistake bring a fresh word. */
@@ -109,12 +109,17 @@ export const isEasyCard = (card: Sm2Card): boolean => isLearnedCard(card) && car
 const isFreshCard = (card: Sm2Card, day: string): boolean => card.state !== 'new' && !card.known && (card.state === 'learning' || card.interval < EASY_DAYS || card.due <= day);
 
 const asLearned = (id: string, interval: number): Sm2Card => ({ ...sm2NewCard(id), state: 'review', reps: 1, interval, due: '9999-12-31', known: interval >= EASY_DAYS });
-const started = (cards: readonly Sm2Card[]): Set<string> => new Set(cards.filter((c) => c.state !== 'new').map((c) => c.itemId));
+/** Asked before, or learned on a beginner card ("I learned it": still 'new', with the day it was introduced on). */
+const isSeen = (card: Sm2Card): boolean => card.state !== 'new' || !!card.introducedAt;
+const started = (cards: readonly Sm2Card[]): Set<string> => new Set(cards.filter(isSeen).map((c) => c.itemId));
 
-/** The cards with the words that were met here and have no card yet: fresh until they were asked often enough. */
+/** The cards as the sentences see them: every word that was seen can be read, and the words that were met here and have no card yet
+ *  are fresh until they were asked often enough. */
 export function cardsWithMet(cards: readonly Sm2Card[], { met, done }: Pick<Stream, 'met' | 'done'>): Sm2Card[] {
   const own = started(cards);
-  return [...cards, ...Object.keys(met).filter((id) => !own.has(id)).map((id) => asLearned(id, 1)), ...done.filter((id) => !own.has(id) && !(id in met)).map((id) => asLearned(id, KNOWN_INTERVAL_DAYS))];
+  // A word that was only met or answered wrong so far counts too: it is one to repeat, and a beginner has no others.
+  const seen = cards.map((c) => (isSeen(c) && !isLearnedCard(c) ? { ...c, state: 'review' as const, interval: Math.max(1, c.interval) } : c));
+  return [...seen, ...Object.keys(met).filter((id) => !own.has(id)).map((id) => asLearned(id, 1)), ...done.filter((id) => !own.has(id) && !(id in met)).map((id) => asLearned(id, KNOWN_INTERVAL_DAYS))];
 }
 
 /** Whether the cards have enough well-known words to go on with; if not, `below` (the words of the levels below) count as known. */
@@ -143,21 +148,35 @@ function readable({ lang, level }: StreamDeps, text: string, words: ReadonlySet<
   return answer;
 }
 
+/** Whether all of a sentence can be read but one word, one of the next words of the level (its meaning stands with it). */
+function almostReadable(deps: StreamDeps, text: string): boolean {
+  return readable(deps, text, deps.vocab.wider) && new Set(unknownTokensIn(text, deps.lang, deps.vocab.known)).size <= 1;
+}
+
+/** The words that are known with no card at all (yo, no, como): a sentence of these alone ("Yo no.") builds nothing. */
+const bare = new Map<ModeLang, ReadonlySet<string>>();
+function isScrap(deps: StreamDeps, text: string): boolean {
+  let words = bare.get(deps.lang);
+  if (!words) bare.set(deps.lang, (words = vocabularyOf([], [], () => undefined, new Set(), deps.lang).known));
+  return wordCount(text) < 3 && readable(deps, text, words);
+}
+
 /** The best sentence to ask: easy to spell, not longer than the learner's length, and close to it. */
 function best(deps: StreamDeps, pairs: readonly SentencePair[]): SentencePair | undefined {
   const cost = ([text]: SentencePair) => {
     const longer = wordCount(text) - deps.len;
     const spelling = sentenceTokens(text, deps.lang).some((w) => w.length > EASY_LETTERS[deps.lang]) ? 3 : 0;
-    return spelling + (longer > 0 ? longer * 4 : -longer);
+    return spelling + (isScrap(deps, text) ? 6 : 0) + (longer > 0 ? longer * 4 : -longer);
   };
   return pairs.map((pair) => ({ pair, at: cost(pair) })).sort((a, b) => a.at - b.at)[0]?.pair;
 }
 
 /** Up to `count` sentences of these words that the learner can read and has not just had. */
-function sentencesFor(deps: StreamDeps, ids: readonly string[], words: ReadonlySet<string>, recent: ReadonlySet<string>, count = ENOUGH): SentencePair[] {
+function sentencesFor(deps: StreamDeps, ids: readonly string[], words: ReadonlySet<string> | 'almost', recent: ReadonlySet<string>, count = ENOUGH): SentencePair[] {
+  const fits = (text: string) => (words === 'almost' ? almostReadable(deps, text) : readable(deps, text, words));
   const out: SentencePair[] = [];
   for (const id of ids) {
-    for (const pair of deps.steps(id)) if (!recent.has(pair[0]) && readable(deps, pair[0], words)) out.push(pair);
+    for (const pair of deps.steps(id)) if (!recent.has(pair[0]) && fits(pair[0])) out.push(pair);
     if (out.length >= count) break;
   }
   return out;
@@ -221,13 +240,16 @@ function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet
     const line = best(deps, shuffled((deps.talk ?? []).filter(([text]) => !recent.has(text) && readable(deps, text, deps.vocab.known)), deps.random));
     if (line) return { pair: line, dir, kind, talk: true };
     const [well, all] = [deps.cards.filter(isEasyCard), deps.cards.filter(isLearnedCard)].map((cards) => shuffled(cards.map((c) => c.itemId), deps.random));
-    const pair = best(deps, sentencesFor(deps, well, deps.easy.known, recent)) ?? best(deps, sentencesFor(deps, all, deps.vocab.known, recent));
+    const pair = best(deps, sentencesFor(deps, well, deps.easy.known, recent)) ?? best(deps, sentencesFor(deps, all, deps.vocab.known, recent)) ?? best(deps, sentencesFor(deps, all, 'almost', recent));
     return pair ? { pair, dir, kind } : null;
   }
   if (kind === 'fresh') {
-    for (const id of freshWords(deps, state)) {
-      const pair = best(deps, sentencesFor(deps, [id], deps.vocab.known, recent));
-      if (pair) return { pair, dir: 'en-es', kind, wordId: id };
+    // a beginner's words make few sentences alone: then one of the next words may help
+    for (const words of [deps.vocab.known, 'almost'] as const) {
+      for (const id of freshWords(deps, state)) {
+        const pair = best(deps, sentencesFor(deps, [id], words, recent));
+        if (pair && !isScrap(deps, pair[0])) return { pair, dir: 'en-es', kind, wordId: id };
+      }
     }
     return null;
   }
@@ -244,7 +266,7 @@ function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet
       const pair = best(deps, sentencesFor(deps, [id], wide ? deps.vocab.wider : new Set([...deps.vocab.known, ...own]), recent));
       if (!pair) continue;
       const task: Task = { pair, dir: 'es-en', kind, wordId: id };
-      if (sentenceTokens(pair[0], deps.lang).every((w) => w.length <= EASY_LETTERS[deps.lang])) return task;
+      if (!isScrap(deps, pair[0]) && sentenceTokens(pair[0], deps.lang).every((w) => w.length <= EASY_LETTERS[deps.lang])) return task;
       hard ??= task;
     }
     if (hard) return hard;
