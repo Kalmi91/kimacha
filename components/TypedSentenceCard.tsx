@@ -62,7 +62,8 @@ interface Props {
   // The two sentence modes (components/sentences/SentenceModes.tsx): what stands above the card, in the same scroller.
   top?: ReactNode;
   // Their own check (several good translations, lib/sentenceAnswers.ts); `best` is the right sentence that is shown.
-  check?: (typed: string) => { ok: boolean; best: string; sameWords?: boolean };
+  // `note`: a line under a right answer (a word had a slip in it).
+  check?: (typed: string) => { ok: boolean; best: string; sameWords?: boolean; note?: string };
   // The prompt already stands above the card (a speech bubble): it is not repeated in it.
   hideSource?: boolean;
   // The bubble has its own speaker button.
@@ -151,6 +152,7 @@ export default function TypedSentenceCard({
   // next Check; the notes below also follow `result`, so a manual override or an edit hides the one that no longer fits.
   const [altOrder, setAltOrder] = useState(false);
   const [sameWords, setSameWords] = useState(false);
+  const [note, setNote] = useState<string | undefined>();
 
   const say = (text: string, locale: string) => (speakerGender ? speak(text, locale, { gender: speakerGender }) : speak(text, locale));
   const sayAuto = (text: string, locale: string) => (speakerGender ? speakAuto(text, locale, { gender: speakerGender }) : speakAuto(text, locale));
@@ -173,7 +175,8 @@ export default function TypedSentenceCard({
   const handleCheck = () => {
     Keyboard.dismiss();
     if (check) {
-      const { ok, best, sameWords: moved } = check(typed);
+      const { ok, best, sameWords: moved, note: said } = check(typed);
+      setNote(said);
       setSameWords(!!moved);
       setShown(best);
       setResult(ok ? 'correct' : 'wrong');
@@ -309,6 +312,7 @@ export default function TypedSentenceCard({
           {result === 'correct' && altOrder && (
             <Text testID="sentence-alt-order-note" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.altOrderNote(targetSentence)}</Text>
           )}
+          {result === 'correct' && !!note && <Text testID="sentence-slip-note" style={[styles.note, { color: colors.tabIconDefault }]}>{note}</Text>}
           {result === 'wrong' && sameWords && (
             <Text testID="sentence-same-words-hint" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.sameWordsHint}</Text>
           )}

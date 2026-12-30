@@ -1,0 +1,202 @@
+// The running sentences on the real word lists: the order (well known, fresh, new), the grammar pairs, and that there is always a next one.
+import { PCIC_LEVELS, findPcicItem, pcicItemsForLevel, setPcicTarget, type PcicLevel, type PcicTarget } from '@/data/pcic';
+import { isSentenceKnownIn } from '@/lib/knownSentence';
+import { START } from '@/lib/sentenceAdapt';
+import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
+import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
+import { TOPICS, findTopic, mixedUp, sideOf } from '@/lib/sentenceGrammar';
+import { vocabularyOf, wordCount, type ModeLang } from '@/lib/sentenceGrow';
+import { sentenceSetFor } from '@/lib/sentenceSet';
+import { EASY_RUN, MET_MAX, answerStream, cardsWithBelow, cardsWithMet, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
+import { isSlip, withoutSlips } from '@/lib/sentenceTypo';
+import { mulberry32 } from '@/lib/shuffle';
+import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
+
+const DAY = '2026-12-30';
+const learned = (id: string, interval: number): Sm2Card => ({ ...sm2NewCard(id), state: 'review', reps: 3, interval, due: '2099-01-01', lastReview: DAY, introducedAt: DAY });
+
+function learner(target: ModeLang, source: 'en' | 'hu', level: PcicLevel, words: number, len = START.len) {
+  setPcicTarget(target as PcicTarget, source);
+  const set = sentenceSetFor(target, source)!;
+  const items = pcicItemsForLevel(level);
+  const real = items.slice(0, words).map((i, n) => learned(i.id, n < words * 0.7 ? 20 : 2));
+  const random = mulberry32(words + 1);
+  const tenses = tensesAt(level, new Set());
+  const vocab = (cards: readonly Sm2Card[], next = items) => withGrammarWords(level, vocabularyOf(cards, next, findPcicItem, tenses, target));
+  let built: { key: string; words: Pick<StreamDeps, 'cards' | 'easy' | 'vocab'> } | undefined;
+  const depsOf = (own: readonly Sm2Card[], state: Stream): StreamDeps => {
+    const key = JSON.stringify([own.length, state.met, state.done]);
+    if (built?.key !== key) {
+      const cards = cardsWithMet(own, state);
+      built = { key, words: { cards, easy: vocab(cards.filter(isEasyCard), []), vocab: vocab(cards) } };
+    }
+    return { ...built.words, lang: target, level, items, srsDay: DAY, len, steps: (id) => set.grow[id] ?? [], grammar: set.grammar, random };
+  };
+  const below = PCIC_LEVELS.slice(0, PCIC_LEVELS.indexOf(level)).flatMap((l) => pcicItemsForLevel(l));
+  const cards = cardsWithBelow(real, below, (own) => hasEnough(depsOf(own, startStream(DAY))));
+  return { set, items, deps: (state: Stream) => depsOf(cards, state) };
+}
+
+/** Plays `count` sentences; `wrong(n)` = the n-th one goes wrong at first. */
+function play(who: ReturnType<typeof learner>, count: number, wrong: (n: number) => boolean = () => false): { tasks: Task[]; state: Stream } {
+  const tasks: Task[] = [];
+  let state = withNextTask(startStream(DAY), who.deps(startStream(DAY)));
+  for (let n = 0; n < count; n++) {
+    tasks.push(state.task!);
+    if (wrong(n)) state = answerStream(state, { right: false }).state;
+    const { state: after } = answerStream(state, { right: true });
+    state = withNextTask(after, who.deps(after));
+  }
+  return { tasks, state };
+}
+
+afterAll(() => setPcicTarget('es', 'en'));
+
+describe('the order', () => {
+  it('three well-known sentences, then a fresh word, and only then a new one', () => {
+    const who = learner('es', 'en', 'A1', 300);
+    const { tasks } = play(who, 10);
+    expect(tasks.map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'fresh', 'new', 'easy', 'easy', 'easy', 'fresh', 'new']);
+    const deps = who.deps(startStream(DAY));
+    expect(tasks[3].wordId && deps.cards.find((c) => c.itemId === tasks[3].wordId)?.interval).toBe(2);
+    expect(deps.cards.some((c) => c.itemId === tasks[4].wordId)).toBe(false);
+    // the new word is read first, not written
+    expect(tasks[4].dir).toBe('es-en');
+  });
+
+  it('a mistake goes back to the well-known ones', () => {
+    const { tasks } = play(learner('es', 'en', 'A1', 300), 8, (n) => n === 2 || n === 6);
+    expect(tasks.map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'fresh', 'easy']);
+  });
+
+  it('a missed word comes first among the fresh ones', () => {
+    const who = learner('es', 'en', 'A1', 300);
+    const state: Stream = { ...startStream(DAY), easyRun: EASY_RUN, missed: ['o30'] };
+    const next = withNextTask(state, who.deps(state));
+    expect(next.task).toMatchObject({ kind: 'fresh', wordId: 'o30', dir: 'en-es' });
+    const right = answerStream(next, { right: true }).state;
+    expect(right.missed).toEqual([]);
+  });
+
+  it('a new word comes back until it sits, and no more than three are open', () => {
+    const who = learner('es', 'en', 'A1', 300);
+    const { tasks, state } = play(who, 60);
+    const met = tasks.find((t) => t.kind === 'new')!.wordId!;
+    expect(tasks.filter((t) => t.wordId === met).map((t) => t.kind)).toEqual(['new', 'fresh', 'fresh']);
+    expect(state.done).toContain(met);
+    expect(Object.keys(state.met).length).toBeLessThanOrEqual(MET_MAX);
+  });
+
+  it('the mixed-up forms come again in another sentence', () => {
+    const who = learner('es', 'en', 'A1', 300);
+    const state = withNextTask(startStream(DAY), who.deps(startStream(DAY)));
+    const topic = findTopic('es', state.task!.topic)!;
+    const other = similarGrammar(who.deps(state), state, topic, state.task!.side)!;
+    expect(other[0]).not.toBe(state.task!.pair[0]);
+    expect(sideOf(topic, other[0])).toBe(state.task!.side);
+    const { state: wrong, next } = answerStream(state, { right: false, mixed: topic.id, similar: other });
+    expect(next).toBe(false);
+    expect(wrong).toMatchObject({ tries: 1, alt: other, run: 0, weak: { [topic.id]: 3 } });
+    // it was on screen too: it does not come right back
+    expect(wrong.recent).toContain(other[0]);
+  });
+
+  it('uses the lines of the conversation that comes next', () => {
+    const who = learner('es', 'en', 'A1', 300);
+    const state: Stream = { ...startStream(DAY), easyRun: 2 };
+    const talk = who.set.talks[0].turns.flatMap((turn) => turn.lines);
+    const next = withNextTask(state, { ...who.deps(state), talk });
+    expect(next.task).toMatchObject({ kind: 'easy', talk: true });
+    expect(talk).toContain(next.task!.pair);
+  });
+});
+
+describe.each([['es', 'en'], ['hu', 'en'], ['de', 'hu'], ['en', 'hu']] as const)('%s from %s', (target, source) => {
+  it.each([['A1', 0], ['A1', 15], ['A1', 200], ['A2', 0], ['A2', 60], ['A2', 400]] as const)('at %s with %i words there is always a next sentence, all of it readable', (level, words) => {
+    const who = learner(target, source, level, words);
+    const { tasks, state } = play(who, 40, (n) => n % 9 === 8);
+    const { vocab } = who.deps(state);
+    for (const { pair, kind, wordId } of tasks) {
+      expect(isSentenceKnownIn(pair[0], target, vocab.wider, level as 'A1' | 'A2')).toBe(true);
+      if (kind === 'new') expect(wordId).toBeTruthy();
+    }
+    for (let n = 1; n < tasks.length; n++) expect(tasks[n].pair[0]).not.toBe(tasks[n - 1].pair[0]);
+    if (words >= 60) expect(new Set(tasks.map((t) => t.topic).filter(Boolean)).size).toBeGreaterThan(1);
+  });
+});
+
+describe('the Spanish grammar sentences', () => {
+  setPcicTarget('es', 'en');
+  const set = sentenceSetFor('es', 'en')!;
+  it('stand on their side, use only words of A1 and A2 (the past B1), and no accepted answer is on the other side', () => {
+    const cards = [...pcicItemsForLevel('A1'), ...pcicItemsForLevel('A2')].map((i) => learned(i.id, 20));
+    const known = (level: string) => vocabularyOf(cards, [], findPcicItem, tensesAt(level, new Set())).known;
+    const words = { A1: known('A1'), A2: known('A2'), B1: known('B1') };
+    const bad: string[] = [];
+    for (const topic of TOPICS.es) {
+      const sides = set.grammar(topic);
+      expect(Object.keys(sides).sort()).toEqual(Object.keys(topic.sides).sort());
+      for (const [side, pairs] of Object.entries(sides)) {
+        if (pairs.length < 12) bad.push(`${topic.id} ${side}: too few`);
+        if (new Set(pairs.map(([es]) => es)).size !== pairs.length) bad.push(`${topic.id} ${side}: one twice`);
+        for (const [es, en] of pairs) {
+          if (sideOf(topic, es) !== side) bad.push(`${topic.id} ${side}: ${es} is on ${sideOf(topic, es)}`);
+          if (!isSentenceKnownIn(es, 'es', words[topic.level as 'A1' | 'A2' | 'B1'])) bad.push(`${topic.id}: unknown word in ${es}`);
+          if (wordCount(es) > 7) bad.push(`${topic.id}: long ${es}`);
+          const shown = acceptedAnswers(en)[0];
+          const accepted = set.accepted(es, shown);
+          // "Tengo sueño" is right for "I'm tired" too; the other form in the same sentence never is
+          const other = (one: string) => ![side, undefined].includes(sideOf(topic, one));
+          if (!/^(tener-estar|muy-mucho)$/.test(topic.id)) for (const one of acceptedAnswers(accepted)) if (other(one)) bad.push(`${topic.id}: ${one} for ${shown}`);
+          if (!checkTranslation(es, accepted, 'es', shown).ok) bad.push(`${topic.id}: refuses ${es}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('the wrong form is told', () => {
+    expect(mixedUp('es', 'Estoy cansado.', 'soy cansado')?.id).toBe('ser-estar');
+    expect(mixedUp('es', 'Gracias por el café.', 'gracias para el café')?.id).toBe('por-para');
+    expect(mixedUp('es', 'Tengo hambre.', 'estoy hambre', 'tener-estar')?.id).toBe('tener-estar');
+    expect(mixedUp('es', 'Veo a Ana.', 'veo Ana', 'personal-a')?.id).toBe('personal-a');
+    expect(mixedUp('es', 'Estoy cansado.', 'estoy triste')).toBeUndefined();
+    expect(mixedUp('hu', 'A boltba megyek.', 'a boltban megyek')?.id).toBe('ban-ba');
+    expect(mixedUp('de', 'Ich habe kein Geld.', 'Ich habe nicht Geld')?.id).toBe('nicht-kein');
+  });
+});
+
+describe('a slip of the finger', () => {
+  it('is forgiven inside a longer word, not at its end and not in a short one', () => {
+    expect(isSlip('hermnao', 'hermano', 'es')).toBe(true);
+    expect(isSlip('refigerador', 'refrigerador', 'es')).toBe(true);
+    expect(isSlip('hermana', 'hermano', 'es')).toBe(false);
+    expect(isSlip('habla', 'hablo', 'es')).toBe(false);
+    expect(isSlip('pero', 'perro', 'es')).toBe(true);
+    expect(isSlip('soi', 'soy', 'es')).toBe(false);
+    // a missing accent is the accent rule's business
+    expect(isSlip('telefono', 'teléfono', 'es')).toBe(false);
+  });
+
+  it('another real word is no slip', () => {
+    setPcicTarget('es', 'en');
+    const { pairs } = sentenceSetFor('es', 'en')!;
+    expect(withoutSlips('el pero es negro', 'El perro es negro.', 'es', pairs, false)).toBeNull();
+    expect(withoutSlips('mi hermnao es alto', 'Mi hermano es alto.', 'es', pairs, false)).toEqual({ text: 'mi hermano es alto', words: ['hermano'] });
+    expect(withoutSlips('my borther is tall', 'My brother is tall.', 'en', pairs, true)).toEqual({ text: 'my brother is tall', words: ['brother'] });
+  });
+});
+
+describe('the saved state', () => {
+  it('goes on, on another day with the counter at zero', () => {
+    const { state } = play(learner('es', 'en', 'A1', 300), 6);
+    const raw = JSON.parse(JSON.stringify(state));
+    expect(parseStream(raw, DAY, 'es')).toEqual(raw);
+    expect(parseStream(raw, '2026-12-31', 'es')).toEqual({ ...raw, day: '2026-12-31', right: 0 });
+  });
+  it('a broken one starts again', () => {
+    expect(parseStream(null, DAY, 'es')).toEqual(startStream(DAY));
+    expect(parseStream({ v: 1, met: 3 }, DAY, 'es')).toEqual(startStream(DAY));
+    expect(parseStream({ ...startStream(DAY), task: { pair: ['x'] } }, DAY, 'es').task).toBeNull();
+  });
+});
