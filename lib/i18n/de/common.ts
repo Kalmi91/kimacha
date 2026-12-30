@@ -70,7 +70,7 @@ const de: typeof en = {
     pcic: 'Wörter',
     practice: 'Üben',
     sentences: 'Sätze',
-    speak: 'Sprechen',
+    speak: 'Sprechen und Hören',
     comingSoon: 'Bald verfügbar',
     community: 'Community',
   },

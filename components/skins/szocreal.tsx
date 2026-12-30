@@ -120,11 +120,11 @@ const styles = StyleSheet.create({
   word: { flexShrink: 1, alignItems: 'center', gap: 4 },
   sky: { width: OUTER * 2, height: OUTER },
   disc: { position: 'absolute', width: MOON_RADIUS * 2, height: MOON_RADIUS * 2, borderRadius: MOON_RADIUS },
-  strip: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 8 },
-  badge: { paddingHorizontal: 8, paddingVertical: 3, flexShrink: 1 },
-  badgeText: { fontSize: 10, textTransform: 'uppercase', letterSpacing: 1 },
+  strip: { flexDirection: 'row', alignItems: 'center', gap: 8, marginVertical: 8 },
+  badge: { paddingHorizontal: 5, paddingVertical: 3, flexShrink: 1 },
+  badgeText: { fontSize: 9, textTransform: 'uppercase', letterSpacing: 0.5 },
   plan: { flex: 1, gap: 3 },
-  planText: { fontSize: 10, textTransform: 'uppercase', letterSpacing: 1 },
+  planText: { fontSize: 9, textTransform: 'uppercase', letterSpacing: 0.3 },
   track: { height: 8, borderWidth: 1 },
 });
 

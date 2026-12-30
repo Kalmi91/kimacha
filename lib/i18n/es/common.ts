@@ -70,7 +70,7 @@ const es: typeof en = {
     pcic: 'Palabras',
     practice: 'Práctica',
     sentences: 'Frases',
-    speak: 'Hablar',
+    speak: 'Hablar y escuchar',
     comingSoon: 'Próximamente',
     community: 'Comunidad',
   },

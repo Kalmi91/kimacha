@@ -66,7 +66,7 @@ describe('tab bar: released features', () => {
     await flush();
     expect(tabLine(view, 'practice')).toBe('practice|Practice|shown');
     expect(tabLine(view, 'sentences')).toBe('sentences|Sentences|shown');
-    expect(tabLine(view, 'speak')).toBe('speak|Speak|shown');
+    expect(tabLine(view, 'speak')).toBe('speak|Speaking & Listening|shown');
     for (const name of ['index', 'course', 'board', 'stats', 'settings']) expect(tabLine(view, name)).toMatch(/\|shown$/);
     // the Exam tab is hidden from the tab bar (Kálmán, 2026-11-18)
     expect(tabLine(view, 'exam-tab')).toMatch(/\|hidden$/);
@@ -88,7 +88,7 @@ describe('tab bar: released features', () => {
     await flush();
     expect(tabLine(view, 'practice')).toBe('practice|Práctica|shown');
     expect(tabLine(view, 'sentences')).toBe('sentences|Frases|shown');
-    expect(tabLine(view, 'speak')).toBe('speak|Hablar|shown');
+    expect(tabLine(view, 'speak')).toBe('speak|Hablar y escuchar|shown');
     view.unmount();
   });
 });

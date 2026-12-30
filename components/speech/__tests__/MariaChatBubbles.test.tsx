@@ -38,6 +38,7 @@ const press = async (view: View, testID: string) => {
 };
 const send = async (view: View) => {
   await press(view, 'speech-maria-card');
+  await press(view, 'speech-chat-card');
   await press(view, 'speech-talk-adult');
   await press(view, 'speech-talk-consent-next');
   fireEvent.changeText(view.getByTestId('maria-input'), 'hola');
@@ -77,6 +78,7 @@ it('one bubble per line, one after the other, and all at once on the way back', 
   view.unmount();
   const again = await mount();
   await press(again, 'speech-maria-card');
+  await press(again, 'speech-chat-card');
   expect(again.getAllByTestId('maria-bubble-ai')).toHaveLength(4);
   expect(again.queryByTestId('maria-writing')).toBeNull();
 });

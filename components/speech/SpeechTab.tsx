@@ -6,6 +6,7 @@ import SpeechDrill from '@/components/speech/SpeechDrill';
 import { awardXpThen } from '@/lib/xpAward';
 import SpeechIntro from '@/components/speech/SpeechIntro';
 import MariaChat from '@/components/speech/MariaChat';
+import MariaHome from '@/components/speech/MariaHome';
 import SpeechListen from '@/components/speech/SpeechListen';
 import SpeechList from '@/components/speech/SpeechList';
 import SpeechPlay from '@/components/speech/SpeechPlay';
@@ -56,10 +57,14 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 
 // The Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into. Six screens, one component each: the list (level and
 // stories), the intro (new words, voice or typing), the preparation (what she will ask, what can be said), the story itself, the end, and its mistakes once more. This component holds what they share: the
-// direction, the open run (kept in the resume store after every answer, so leaving the tab and coming back, also after the app was
-// killed, continues where the learner was) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
+// direction, the open run (kept in the resume store after every answer: the tab always opens on the list, where the story of an
+// open run says "Continue" and goes on where the learner was, also after the app was killed) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'mariaChat';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'maria' | 'mariaChat';
+
+// Left for another tab, these give way to the list: the open run is saved, so nothing is lost. The end screen and the review of
+// the mistakes stay, their run is not saved any more.
+const STORY_SCREENS: ReadonlySet<Screen> = new Set<Screen>(['intro', 'prep', 'play']);
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
@@ -156,15 +161,19 @@ export default function SpeechTab() {
     setAnswerMode(savedAnswer === 'type' ? 'type' : 'voice');
     setLevel(story ? story.level : isLevel(savedLevel) ? savedLevel : 'A1');
     setStoryId(story?.id ?? null);
-    setRun(story ? saved : null);
+    setRun(story && !saved?.done ? saved : null);
     setFresh(false);
-    setScreen(story && saved ? (saved.done ? 'done' : 'play') : 'list');
+    setScreen('list');
     setLoaded(true);
-    // a saved run that is done (the app was killed after the last answer): the end screen still has to write the progress
+    // a saved run that is done (the app was killed after the last answer): the progress still has to be written
     if (story && saved?.done) await recordFinish(story, saved);
   }, [refresh, recordFinish, readMariaLine]);
-  // Leaving the tab stops the read-aloud (the tab stays mounted).
-  useScreenLoad(load, { onBlur: stopSpeaking });
+  // Leaving the tab stops the read-aloud (the tab stays mounted) and closes the story: coming back shows the list.
+  const leave = useCallback(() => {
+    stopSpeaking();
+    setScreen((s) => (STORY_SCREENS.has(s) ? 'list' : s));
+  }, []);
+  useScreenLoad(load, { onBlur: leave });
   const checkMic = useCallback(async () => {
     setMicOk(await recognitionAvailable());
   }, []);
@@ -177,7 +186,11 @@ export default function SpeechTab() {
   const backRef = useRef<() => boolean>(() => false);
   useEffect(() => {
     backRef.current = () => {
-      if (screen === 'listen' || screen === 'drill' || screen === 'talk' || screen === 'mariaChat') {
+      if (screen === 'talk' || screen === 'mariaChat') {
+        setScreen('maria');
+        return true;
+      }
+      if (screen === 'listen' || screen === 'drill' || screen === 'maria') {
         setScreen('list');
         return true;
       }
@@ -192,7 +205,7 @@ export default function SpeechTab() {
     };
   });
   useEffect(() => {
-    if (loaded && screen === 'list' && talkAvailable()) void loadChat(getDb()).then((c) => setMariaLine(unreadLine(c, Date.now())));
+    if (loaded && (screen === 'list' || screen === 'maria') && talkAvailable()) void loadChat(getDb()).then((c) => setMariaLine(unreadLine(c, Date.now())));
   }, [loaded, screen]);
   // A tap on her notification: whatever is open is left the way its back button does, then the chat opens.
   useEffect(() => {
@@ -259,6 +272,7 @@ export default function SpeechTab() {
     setScreen('intro');
   };
   const toList = () => setScreen('list');
+  const toMaria = () => setScreen('maria');
   const showDone = (s: SpeechStory, done: StoryRun) => {
     setStoryId(s.id);
     setRun(done);
@@ -274,10 +288,13 @@ export default function SpeechTab() {
     return <SpeechDrill target={target} source={source} strictAccents={strictAccents} micOk={micOk} onBack={toList} />;
   }
   if (screen === 'talk') {
-    return <SpeechTalk target={target} source={source} onBack={toList} />;
+    return <SpeechTalk target={target} source={source} onBack={toMaria} />;
   }
   if (screen === 'mariaChat') {
-    return <MariaChat source={source} onBack={toList} onTalk={() => setScreen('talk')} />;
+    return <MariaChat source={source} onBack={toMaria} onTalk={() => setScreen('talk')} />;
+  }
+  if (screen === 'maria') {
+    return <MariaHome line={mariaLine} onChat={() => setScreen('mariaChat')} onCall={() => setScreen('talk')} onBack={toList} />;
   }
   if (!story || screen === 'list') {
     return (
@@ -296,8 +313,7 @@ export default function SpeechTab() {
           setScreen('listen');
         }}
         onDrill={() => setScreen('drill')}
-        onTalk={() => setScreen('talk')}
-        onMaria={() => setScreen('mariaChat')}
+        onMaria={() => setScreen('maria')}
         mariaLine={mariaLine}
       />
     );

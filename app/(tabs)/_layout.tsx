@@ -1,5 +1,5 @@
 import { useEffect, type ComponentProps } from 'react';
-import { Platform, Pressable, StyleSheet, View, type ColorValue } from 'react-native';
+import { Platform, Pressable, StyleSheet, View, useWindowDimensions, type ColorValue } from 'react-native';
 import { Text } from '@/components/KText';
 import { Tabs } from 'expo-router';
 import { HeaderTitle, useRoute } from 'expo-router/react-navigation';
@@ -38,18 +38,24 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
   const g = useGrammarColors();
   const { HeaderOrnament } = useSkinDecor();
   // a skin with its own ornament around the title has no room for a bigger one
-  const big = useWideLayout() && !HeaderOrnament && styles.wideTitle;
+  const { width } = useWindowDimensions();
+  const wide = useWideLayout();
+  const big = wide && !HeaderOrnament && styles.wideTitle;
+  // the longest title: on a phone it breaks into two lines in the older skins, whose ornament under it needs the rest of the height
+  const twoLines = name === 'speak' && !wide && !g.soft && (HeaderOrnament ? styles.ornamentTitle : styles.twoLineTitle);
+  const lines = name === 'speak' ? 2 : 1;
   const title = HeaderOrnament ? (
     <HeaderOrnament>
       <Text
         variant="title"
-        numberOfLines={beta ? 1 : undefined}
+        numberOfLines={beta ? lines : undefined}
         style={[
           g.brutal
             ? { color: g.ink, fontSize: 17, fontWeight: '500', textTransform: 'uppercase' }
             : { color: Colors[theme].text, fontSize: 17, fontWeight: '600' },
           softTitleStyle(g),
           beta && styles.headerTitle,
+          twoLines,
         ]}
       >
         {props.children}
@@ -57,17 +63,21 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
     </HeaderOrnament>
   ) : (
     // with a row under it the title grows only a little with a large system font: the header's height is fixed
-    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} style={[props.style, big]} onLayout={beta || row ? undefined : onLayout} />
+    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} numberOfLines={lines} style={[props.style, big, twoLines]} onLayout={beta || row ? undefined : onLayout} />
   );
   if (row) return <View onLayout={onLayout}>{row(title)}</View>;
   if (!beta) return title;
   return (
-    <View onLayout={onLayout} style={styles.headerRow}>
+    <View onLayout={onLayout} style={[styles.headerRow, { maxWidth: width - HEADER_REST }]}>
       <View style={styles.headerTitle}>{title}</View>
       <BetaSticker testID={`beta-sticker-${name}`} />
     </View>
   );
 }
+
+// What a phone's header needs beside the title: the margins and the widest 💬 button (React Navigation counts on 52 for it, so a
+// long title pushed the button off the screen). The title breaks into two lines instead.
+const HEADER_REST = 100;
 
 const tabTitle = (props: HeaderTitleProps, row?: HeaderRow) => <TabHeaderTitle {...props} row={row} />;
 
@@ -146,7 +156,7 @@ export default function TabLayout() {
       return (
         <Pressable {...rest} style={sideStyle}>
           {icon}
-          <Text numberOfLines={1} style={[sideMenuStyles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
+          <Text numberOfLines={2} style={[sideMenuStyles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
         </Pressable>
       );
     };
@@ -299,8 +309,10 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '100%' },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   wideTitle: { fontSize: 22 },
+  twoLineTitle: { fontSize: 14 },
+  ornamentTitle: { fontSize: 12 },
   headerTitle: { flexShrink: 1, minWidth: 0 },
   // the place React Navigation gives the icon (uikit variant, 31 x 28), so the icon sits where it did before
   iconSlot: { width: 31, height: 28, alignItems: 'center', justifyContent: 'center' },

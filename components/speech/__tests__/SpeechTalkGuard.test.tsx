@@ -41,6 +41,7 @@ const press = async (view: ReturnType<typeof render>, id: string) => {
 const start = async () => {
   const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
   await flush();
+  await press(view, 'speech-maria-card');
   await press(view, 'speech-talk-card');
   await press(view, 'speech-talk-go');
   return view;

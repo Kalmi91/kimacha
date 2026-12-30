@@ -1,9 +1,12 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 import { Text } from '@/components/KText';
+import { LineIcon } from '@/components/SpeakButton';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
 import { accentColor, themedEdgeStyle } from '@/components/grammar/Themed';
+import MariaCard from '@/components/speech/MariaCard';
 import GameFrame from '@/components/practice/GameFrame';
 import { PCIC_LEVELS, type PcicLevel, type PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
@@ -17,9 +20,9 @@ import { useWideGrid } from '@/components/WideColumn';
 import { PAGE, useColumnWidth } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The first screen of the Speak tab: the level row, one card per story of the level, the talk and the drill, then the recordings of
-// the level (speaking comes first; without a level row every recording is listed). A finished story shows its best score, the
-// story of an open run says "Continue". Nothing is locked: every story can be opened. A direction with no card at all says so.
+// The first screen of the Speak tab: María's card, the level row, then three parts under their own headings: speaking (one card per
+// story of the level, the drill), listening with questions (the recordings of the level; without a level row every one is listed) and
+// plain listening. A finished story shows its best score, the story of an open run says "Continue". Nothing is locked.
 
 interface Props {
   target: PcicTarget;
@@ -37,15 +40,13 @@ interface Props {
   onListen: (id: string) => void;
   /** Opens the speech drill from "Mis errores" (its data is read only then). */
   onDrill: () => void;
-  /** Opens the AI conversation (the card shows only where `talkAvailable()` and the target is Spanish). */
-  onTalk: () => void;
-  /** Opens the written chat with María (same condition as the talk card). */
+  /** Opens María's page (her card shows only where `talkAvailable()` and the target is Spanish). */
   onMaria: () => void;
   /** Her last message the learner has not seen. */
   mariaLine: string | null;
 }
 
-export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill, onTalk, onMaria, mariaLine }: Props) {
+export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, listenDone, onListen, onDrill, onMaria, mariaLine }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -82,46 +83,35 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
       </Card>
     </Pressable>
   );
-  const tx = t().speechTalk;
-  const mx = t().mariaChat;
-  const mariaCard = target === 'es' && talkAvailable() && (
-    <Pressable testID="speech-maria-card" accessibilityRole="button" onPress={onMaria}>
-      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-        <View style={styles.cardText}>
-          <Text style={[styles.title, { color: colors.text }]}>{mx.cardTitle}</Text>
-          <Text testID="speech-maria-line" numberOfLines={2} style={[styles.teaser, { color: colors.textMuted }]}>{mariaLine ?? mx.cardTeaser}</Text>
-        </View>
-      </Card>
-    </Pressable>
-  );
-  const talkCard = target === 'es' && talkAvailable() && (
-    <Pressable testID="speech-talk-card" accessibilityRole="button" onPress={onTalk}>
-      <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-        <View style={styles.cardText}>
-          <Text style={[styles.title, { color: colors.text }]}>{tx.title}</Text>
-          <Text style={[styles.teaser, { color: colors.textMuted }]}>{tx.teaser}</Text>
-        </View>
-      </Card>
-    </Pressable>
+  const mariaCard = target === 'es' && talkAvailable() && <MariaCard line={mariaLine} onPress={onMaria} style={grid.wholeRow} />;
+  const heading = (label: string) => <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }, grid.wholeRow]}>{label}</Text>;
+  // the recordings with questions, then the plain listening (the day's minutes, every recording, the audiobooks: app/listening.tsx)
+  const listening = (
+    <>
+      {listenCard.length > 0 && heading(sx.questionsSection)}
+      {listenCard}
+      {heading(t().listening.title)}
+      <Pressable testID="speech-just-listen" accessibilityRole="link" onPress={() => router.push('/listening')}>
+        <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
+          <LineIcon name={{ ios: 'headphones', android: 'headphones', web: 'headphones' }} color={colors.text} size={28} />
+          <View style={styles.cardText}>
+            <Text style={[styles.title, { color: colors.text }]}>{sx.justListenTitle}</Text>
+            <Text style={[styles.teaser, { color: colors.textMuted }]}>{sx.justListenTeaser}</Text>
+          </View>
+        </Card>
+      </Pressable>
+    </>
   );
   const frame = { testID: 'speech-screen', target, currentCard: 'speech-list', hideLevelCounter: true } as const;
 
   if (!hasStories) {
-    // The centered frame shrinks its children, so a card there becomes a narrow blank column: with cards the list layout is used.
-    if (listenCard.length === 0 && !drillCard && !talkCard) {
-      return (
-        <GameFrame {...frame} centered>
-          <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }]}>{sx.emptyLanguage}</Text>
-        </GameFrame>
-      );
-    }
     return (
       <GameFrame {...frame}>
         <View style={[styles.box, grid.box]}>
-          {listenCard}
-          {drillCard}
           {mariaCard}
-          {talkCard}
+          {drillCard}
+          {listenCard.length === 0 && !drillCard && <Text testID="speech-empty-language" style={[styles.empty, { color: colors.textMuted }, grid.wholeRow]}>{sx.emptyLanguage}</Text>}
+          {listening}
         </View>
       </GameFrame>
     );
@@ -131,6 +121,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   return (
     <GameFrame {...frame}>
       <View style={[styles.box, grid.box]}>
+        {mariaCard}
         <View testID="speech-levels" accessibilityLabel={sx.levelPickerLabel} style={[styles.levels, grid.wholeRow]}>
           {PCIC_LEVELS.map((l) => {
             const selected = l === level;
@@ -153,6 +144,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
             );
           })}
         </View>
+        {(stories.length > 0 || drillCard) && heading(sx.speakSection)}
         {stories.length === 0 && recordings.length === 0 && <Text testID="speech-empty-level" style={[styles.emptyLevel, { color: colors.textMuted }]}>{sx.emptyLevel}</Text>}
         {stories.map((story) => {
           const best = progress.get(story.id);
@@ -178,10 +170,8 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
             </Pressable>
           );
         })}
-        {mariaCard}
-        {talkCard}
         {drillCard}
-        {listenCard}
+        {listening}
       </View>
     </GameFrame>
   );
@@ -198,6 +188,7 @@ const styles = StyleSheet.create({
   title: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
   teaser: { fontSize: fontSize.sm },
   badge: { fontSize: fontSize.md, fontWeight: fontWeight.bold },
+  heading: { fontSize: fontSize.lg, fontWeight: fontWeight.bold, marginTop: spacing.md },
   empty: { fontSize: fontSize.md, textAlign: 'center' },
   emptyLevel: { fontSize: fontSize.sm, textAlign: 'center', paddingVertical: spacing.lg },
 });

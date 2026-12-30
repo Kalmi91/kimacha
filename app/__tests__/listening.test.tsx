@@ -1,11 +1,9 @@
 // The Listening screen: the recordings of the target language by level, the player on top, the day's 60 minutes; and its entry on the
 // Practice tab. The player is the real one (lib/listening/player.ts) on a stubbed expo-audio player.
-const mockPush = jest.fn();
 const mockBack = jest.fn();
 jest.mock('@/lib/listening/audiobookConfig', () => ({ AUDIOBOOK_CATALOGUE_URL: '' }));
 jest.mock('expo-router', () => ({
-  useRouter: () => ({ back: mockBack, push: mockPush }),
-  router: { push: (href: string) => mockPush(href) },
+  useRouter: () => ({ back: mockBack }),
   useFocusEffect: (cb: () => void) => {
     const { useEffect } = require('react');
     useEffect(cb, []);
@@ -22,7 +20,6 @@ jest.mock('@/lib/listening/audio', () => ({ makePlayer: () => mockPlayer, setBac
 import { act, fireEvent } from '@testing-library/react-native';
 
 import ListeningScreen from '../listening';
-import ListeningEntry from '@/components/listening/ListeningEntry';
 import { getDb } from '@/lib/database';
 import { setLanguage } from '@/lib/i18n';
 import { saveResumeValue } from '@/lib/resumeStore';
@@ -93,11 +90,4 @@ it('German has no recording: the empty state, no player', async () => {
   expect(view.getByTestId('listening-empty')).toHaveTextContent('Ehhez a nyelvhez még nincs hanganyag.');
   expect(view.queryByTestId('listening-play')).toBeNull();
   expect(view.queryAllByTestId(/^listening-track-/)).toHaveLength(0);
-});
-
-it('opens from the Practice tab', async () => {
-  setLanguage('hu');
-  const view = await renderScreen(<ListeningEntry />);
-  fireEvent.press(view.getByText('Hallgatás'));
-  expect(mockPush).toHaveBeenCalledWith('/listening');
 });

@@ -45,7 +45,7 @@ const RecordingRow = memo(function RecordingRow({ track, index, current, soundin
   );
 });
 
-// The Listening screen, opened from the Practice tab: the day's 60 minutes, the player, the audiobooks (closed at first) and the app's
+// The Listening screen, opened from the Speak tab: the day's 60 minutes, the player, the audiobooks (closed at first) and the app's
 // own recordings, easy level first. The player itself is lib/listening/player.ts and the downloads are lib/listening/audiobooks.ts:
 // leaving this screen stops neither.
 export default function ListeningScreen() {

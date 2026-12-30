@@ -362,8 +362,11 @@ const es: typeof en = {
   },
   // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
   mariaChat: {
-    cardTitle: 'María · Chat',
-    cardTeaser: 'Escribe con María en español.',
+    cardTeaser: 'Chat y llamada, en español.',
+    chatTitle: 'Chat',
+    chatTeaser: 'Mensajes en español, como entre amigos.',
+    callTitle: 'Llamada',
+    callTeaser: 'Habla con ella en voz alta, en español.',
     consent: 'Lo que escribes va al proveedor de IA. María guarda notas cortas sobre ti en este teléfono y en la copia de seguridad de la app. Las charlas pueden guardarse en el registro del dueño de la app, si esta versión lo tiene. María envía una notificación al día; puedes desactivarla en Ajustes, Aprendizaje.',
     writing: 'María está escribiendo…',
     placeholder: 'Escribe a María',
@@ -380,6 +383,10 @@ const es: typeof en = {
   },
   // Pestaña Hablar (beta speechTab, PLAN-beszed): una historia en la que el alumno habla (components/speech/).
   speechTab: {
+    speakSection: 'Hablar',
+    questionsSection: 'Escuchar con preguntas',
+    justListenTitle: 'Grabaciones y audiolibros',
+    justListenTeaser: 'Solo escuchar, sin preguntas.',
     levelPickerLabel: 'Nivel de las historias',
     levelOptionA11y: (level: string) => `Nivel ${level}`,
     emptyLevel: 'Todavía no hay historias en este nivel.',

@@ -46,6 +46,7 @@ describe('the input frame of the AI conversation (R3)', () => {
   it('the notice has no typed field', async () => {
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     expect(view.getByTestId('speech-talk-consent')).toBeTruthy();
     expect(inputs(view)).toBe(0);
@@ -56,6 +57,7 @@ describe('the input frame of the AI conversation (R3)', () => {
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     expect(view.getByTestId('speech-talk-focus-words')).toBeTruthy();
     expect(inputs(view)).toBe(0);
@@ -67,6 +69,7 @@ describe('the input frame of the AI conversation (R3)', () => {
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     await press(view, 'speech-talk-go');
     expect(view.getByTestId('speech-talk-screen')).toBeTruthy();
@@ -90,6 +93,7 @@ describe('settings sheet, past lists and the start screen with both (S3b, S6, S3
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     await press(view, 'speech-talk-settings-open');
     expect(view.getByTestId('speech-talk-settings')).toBeTruthy();
@@ -102,6 +106,7 @@ describe('settings sheet, past lists and the start screen with both (S3b, S6, S3
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     await press(view, 'speech-talk-settings-open');
     await press(view, 'speech-talk-logs-open');
@@ -114,6 +119,7 @@ describe('settings sheet, past lists and the start screen with both (S3b, S6, S3
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     expect(view.getByTestId('speech-talk-settings-open')).toBeTruthy();
     expect(view.queryByTestId('speech-talk-logs-open')).toBeNull();
@@ -129,6 +135,7 @@ describe('K16: buttons and links together stay within the budget', () => {
     await saveConsent(getDb());
     const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
     await flush();
+    await press(view, 'speech-maria-card');
     await press(view, 'speech-talk-card');
     expect(tappable(view)).toBeLessThanOrEqual(8);
     await press(view, 'speech-talk-settings-open');

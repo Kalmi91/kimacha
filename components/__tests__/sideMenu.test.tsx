@@ -84,9 +84,9 @@ describe('the side menu beside a settings page', () => {
     expect(view.getAllByRole('tab').map((n) => n.props.accessibilityLabel)).toEqual(expected);
   });
 
-  it('an older theme has it, and Listening belongs to Practice', async () => {
+  it('an older theme has it, and Listening belongs to Speaking and Listening', async () => {
     const view = await open('brutal', page('listening'));
-    expect(view.getByTestId('side-menu-practice').props.accessibilityState.selected).toBe(true);
+    expect(view.getByTestId('side-menu-speak').props.accessibilityState.selected).toBe(true);
     expect(view.getByTestId('side-menu-settings').props.accessibilityState.selected).toBe(false);
   });
 

@@ -43,3 +43,19 @@ const NIGHT_SAD_ART: Partial<typeof LOOK_ART> = {
 type Look = NonNullable<Skin['look']>;
 export const lookArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_ART[look]) || LOOK_ART[look];
 export const sadArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_SAD_ART[look]) || SAD_ART[look];
+
+// María's portrait on her chat card (Speak tab): every look has its own drawing.
+const MARIA_ART: Record<Look, ImageSourcePropType> = {
+  night: require('../assets/looks/maria-night.webp'),
+  line: require('../assets/looks/maria-line.webp'),
+  sweet: require('../assets/looks/maria-sweet.webp'),
+  radio: require('../assets/looks/maria-radio.webp'),
+  race: require('../assets/looks/maria-race.webp'),
+  folk: require('../assets/looks/maria-folk.webp'),
+};
+const NIGHT_MARIA_ART: Partial<typeof MARIA_ART> = {
+  sweet: require('../assets/looks/maria-sweet-night.webp'),
+  radio: require('../assets/looks/maria-radio-night.webp'),
+  race: require('../assets/looks/maria-race-night.webp'),
+};
+export const mariaArtFor = (look: Look, mode: SkinMode) => (mode === 'dark' && NIGHT_MARIA_ART[look]) || MARIA_ART[look];
