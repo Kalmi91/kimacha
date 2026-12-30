@@ -9,6 +9,7 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
+import { somethingOpen } from '@/lib/noRestart';
 import { apkBytes, appBack, appLeft, checkForUpdate, installApk, restartToUpdate, setRestartColors, useSelfUpdate, type UpdateState } from '@/lib/selfUpdate';
 import { useTheme } from '@/lib/ThemeContext';
 import { useModalInsets } from '@/lib/useModalInsets';
@@ -69,7 +70,7 @@ export default function SelfUpdateSheet({ waiting }: { waiting: boolean }) {
     void checkForUpdate();
     const sub = AppState.addEventListener('change', (next) => {
       if (next === 'background') appLeft();
-      else if (next === 'active') appBack(() => !onTabsRef.current || listeningPlays());
+      else if (next === 'active') appBack(() => !onTabsRef.current || somethingOpen() || listeningPlays());
     });
     return () => sub.remove();
   }, []);

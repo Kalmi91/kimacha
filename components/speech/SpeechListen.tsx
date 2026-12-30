@@ -18,6 +18,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { freePlayer } from '@/lib/freePlayer';
 import { makeListeningPlayer } from '@/lib/listeningPlayer';
+import { useNoRestart } from '@/lib/noRestart';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import {
   DEFAULT_RATE,
@@ -70,6 +71,7 @@ const NO_QUESTIONS: ListeningQuestion[] = [];
 const freshSeed = () => Math.floor(Math.random() * 2147483647) + 1;
 
 export default function SpeechListen({ item, onBack, onFinished }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();

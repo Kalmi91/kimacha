@@ -9,6 +9,7 @@ import type { PcicTarget } from '@/data/pcic';
 import { getDb } from '@/lib/database';
 import { t } from '@/lib/i18n';
 import { pairOf, type Lang } from '@/lib/languagePair';
+import { useNoRestart } from '@/lib/noRestart';
 import type { TalkLog, TalkPrefs } from '@/lib/speech/talk/session';
 import { loadConsent, loadTalkLogs, loadTalkPrefs, loadTalkState, saveConsent, saveTalkPrefs } from '@/lib/speech/talk/store';
 import type { TalkFocus } from '@/lib/speech/talk/types';
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export default function SpeechTalk({ target, source, onBack }: Props) {
+  useNoRestart();
   const sx = t().speechTalk;
   const talk = useTalk({ target, source });
   const { resume } = talk;

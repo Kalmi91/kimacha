@@ -11,6 +11,7 @@ import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
+import { useNoRestart } from '@/lib/noRestart';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { reviewItems, speakable, type SpeechStory, type StoryRun } from '@/lib/speech/stories';
@@ -34,6 +35,7 @@ interface Props {
 }
 
 export default function SpeechDone({ story, run, target, source, fixed, onReview, onAgain, onList }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();

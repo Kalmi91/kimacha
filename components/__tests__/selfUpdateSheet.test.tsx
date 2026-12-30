@@ -25,6 +25,7 @@ import SelfUpdateRow from '@/components/settings/SelfUpdateRow';
 import SelfUpdateSheet from '@/components/SelfUpdateSheet';
 import { BrutalBox } from '@/components/grammar/Brutal';
 import { t } from '@/lib/i18n';
+import { useNoRestart } from '@/lib/noRestart';
 
 const apk = { versionCode: 166, version: '4.5.0', parts: [{ bytes: 394e6, sha256: '' }] };
 beforeEach(() => {
@@ -45,7 +46,7 @@ it('an update that came by itself says nothing', () => {
   expect(render(<SelfUpdateSheet waiting={false} />).queryByTestId('self-update')).toBeNull();
 });
 
-it('leaving and coming back: a lesson or a playing recording is not interrupted', () => {
+it('leaving and coming back: a lesson, an open exercise or a playing recording is not interrupted', () => {
   const view = render(<SelfUpdateSheet waiting={false} />);
   const change = jest.mocked(AppState.addEventListener).mock.calls.at(-1)![1] as unknown as (state: string) => void;
   change('background');
@@ -56,6 +57,16 @@ it('leaving and coming back: a lesson or a playing recording is not interrupted'
   change('active');
   expect(mockLib.appBack).toHaveBeenLastCalledWith(true);
   mockPlaying = false;
+  const Exercise = () => {
+    useNoRestart();
+    return null;
+  };
+  const exercise = render(<Exercise />);
+  change('active');
+  expect(mockLib.appBack).toHaveBeenLastCalledWith(true);
+  exercise.unmount();
+  change('active');
+  expect(mockLib.appBack).toHaveBeenLastCalledWith(false);
   mockSegments = ['exam'];
   view.rerender(<SelfUpdateSheet waiting={false} />);
   change('active');

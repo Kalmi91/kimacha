@@ -15,6 +15,7 @@ import type { PcicTarget } from '@/data/pcic';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
 import { speechLang } from '@/lib/languages';
+import { useNoRestart } from '@/lib/noRestart';
 import type { SpokenMatch } from '@/lib/practice/situationMatch';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { MAX_TRIES, judgeAnswer, speakable, type AnswerMode, type ReviewItem, type SpeechStory } from '@/lib/speech/stories';
@@ -44,6 +45,7 @@ interface Props {
 }
 
 export default function SpeechReview({ story, items, target, source, mode, strictAccents, micOk, onMode, onFixed, onClose }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const sx = t().speechTab;

@@ -10,6 +10,7 @@ import type { PcicTarget } from '@/data/pcic';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import type { Lang } from '@/lib/languagePair';
+import { useNoRestart } from '@/lib/noRestart';
 import { stopSpeaking } from '@/lib/speech';
 import { say } from '@/lib/say';
 import type { AnswerMode, SpeechStory, StoryWord } from '@/lib/speech/stories';
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export default function SpeechIntro({ story, target, source, words, mode, micOk, onMode, onStart, onBack }: Props) {
+  useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
