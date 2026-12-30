@@ -132,6 +132,13 @@ it('notice, opener, a reply, back and again, the next day, offline and Try again
   expect(next.getAllByTestId('maria-bubble-ai')).toHaveLength(4);
 });
 
+it('her card is the first on the list, above the levels and the stories', async () => {
+  const view = await mount();
+  const order = JSON.stringify(view.toJSON());
+  expect(order.indexOf('speech-maria-card')).toBeGreaterThan(-1);
+  expect(order.indexOf('speech-maria-card')).toBeLessThan(order.indexOf('speech-levels'));
+});
+
 it('asks once more when the answer is too hard, and keeps the easier one', async () => {
   const view = await mount();
   await accept(view);

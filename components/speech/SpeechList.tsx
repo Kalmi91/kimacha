@@ -17,8 +17,8 @@ import { useWideGrid } from '@/components/WideColumn';
 import { PAGE, useColumnWidth } from '@/lib/useWideLayout';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The first screen of the Speak tab: the level row, one card per story of the level, the talk and the drill, then the recordings of
-// the level (speaking comes first; without a level row every recording is listed). A finished story shows its best score, the
+// The first screen of the Speak tab: the chat with María, the level row, one card per story of the level, the talk and the drill,
+// then the recordings of the level (speaking comes first; without a level row every recording is listed). A finished story shows its best score, the
 // story of an open run says "Continue". Nothing is locked: every story can be opened. A direction with no card at all says so.
 
 interface Props {
@@ -118,9 +118,9 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
     return (
       <GameFrame {...frame}>
         <View style={[styles.box, grid.box]}>
+          {mariaCard}
           {listenCard}
           {drillCard}
-          {mariaCard}
           {talkCard}
         </View>
       </GameFrame>
@@ -131,6 +131,7 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
   return (
     <GameFrame {...frame}>
       <View style={[styles.box, grid.box]}>
+        {mariaCard}
         <View testID="speech-levels" accessibilityLabel={sx.levelPickerLabel} style={[styles.levels, grid.wholeRow]}>
           {PCIC_LEVELS.map((l) => {
             const selected = l === level;
@@ -178,7 +179,6 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
             </Pressable>
           );
         })}
-        {mariaCard}
         {talkCard}
         {drillCard}
         {listenCard}

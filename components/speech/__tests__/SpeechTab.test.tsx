@@ -132,6 +132,12 @@ const press = async (view: View, testID: string) => {
   fireEvent.press(view.getByTestId(testID));
   await flush();
 };
+// the tab opens on the list; its card goes on with the saved run
+const resume = async () => {
+  const view = await mount();
+  await press(view, `speech-story-${story.id}`);
+  return view;
+};
 // time passes, the timers fire
 // the intro's button leads to the preparation, its Start to the story
 const startFromIntro = async (view: View) => {
@@ -310,7 +316,7 @@ describe('Speak tab: the intro', () => {
 describe('Speak tab: the story, typed', () => {
   it('a right answer shows its bubble at once and the next line comes by itself and is read aloud', async () => {
     await saveRun(at(0));
-    const view = await mount();
+    const view = await resume();
     expect(view.getByTestId('speech-narration').props.children).toBe(story.intro.en);
     expect(text(view, 'speech-ask')).toBe(sx.ask(story.speaker));
     await type(view, 'me llamo Ana');
@@ -331,7 +337,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('a name of several words is right; the free slot takes it', async () => {
     await saveRun(at(0));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'Hola, me llamo Juan Pablo');
     expect(text(view, 'speech-answer-0')).toBe('Hola, me llamo Juan Pablo');
     expect(await savedNow()).toMatchObject({ path: WAY.slice(0, 2), firstTry: 1 });
@@ -340,7 +346,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('a wrong answer shows what was written and the red word; the try is counted; the next turn does not come', async () => {
     await saveRun(at(WORK));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'hola');
     expect(view.getByTestId('speech-result')).toBeTruthy();
     expect(text(view, 'speech-heard')).toBe(sx.wrote('hola'));
@@ -365,7 +371,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('after two wrong answers the lines and Next appear; Next gives the turn up and the story follows the main branch', async () => {
     await saveRun(at(WORK));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'hola');
     await type(view, 'adiós');
     expect(text(view, 'speech-hint-line-0-0')).toBe('No trabajo.');
@@ -384,7 +390,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('Help shows the model at once, on this turn only', async () => {
     await saveRun(at(0));
-    const view = await mount();
+    const view = await resume();
     expect(view.queryByTestId('speech-hint')).toBeNull();
     await press(view, 'speech-help');
     expect(text(view, 'speech-hint-line-0-0')).toBe('Me llamo ___.');
@@ -398,7 +404,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('the F button shows the translation in the learner\'s language and hides it again', async () => {
     await saveRun(at(0));
-    const view = await mount();
+    const view = await resume();
     expect(view.queryByTestId('speech-translation-0')).toBeNull();
     await press(view, 'speech-translate-0');
     expect(text(view, 'speech-translation-0')).toBe(lineText(0, 'en'));
@@ -411,7 +417,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('a number is any number', async () => {
     await saveRun(at(2));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'tengo 35 años');
     expect(await savedNow()).toMatchObject({ path: WAY.slice(0, 4), firstTry: 3 });
     view.unmount();
@@ -419,14 +425,14 @@ describe('Speak tab: the story, typed', () => {
 
   it('the accents count only when the setting says so (typed)', async () => {
     await saveRun(at(total - 1));
-    const loose = await mount();
+    const loose = await resume();
     await type(loose, 'es de mexico');
     await advance();
     expect(text(loose, 'speech-done')).toBe('Done');
     loose.unmount();
     await getDb().setStrictAccents(true);
     await saveRun(at(total - 1));
-    const strict = await mount();
+    const strict = await resume();
     await type(strict, 'es de mexico');
     expect(await savedNow()).toMatchObject({ path: WAY, tries: 1 });
     expect(strict.getAllByTestId('speech-said-wrong').length).toBeGreaterThan(0);
@@ -438,7 +444,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('the last answer leads to the end screen: score, the progress row, the saved run dropped', async () => {
     await saveRun(at(total - 1));
-    const view = await mount();
+    const view = await resume();
     expect(text(view, 'speech-ask')).toBe(sx.ask(story.speaker));
     await type(view, LAST);
     expect(text(view, `speech-answer-${total - 1}`)).toBe('Es de Oaxaca');
@@ -456,7 +462,7 @@ describe('Speak tab: the story, typed', () => {
   it('the progress row keeps the best score; Again starts a new run, Back to the stories shows the tick', async () => {
     await getDb().setGameProgress(SPEECH_PROGRESS_KEY, story.id, 'done', { best: 6, total, at: '2026-11-01' });
     await saveRun(at(total - 1, 'type', { firstTry: 1 }));
-    const view = await mount();
+    const view = await resume();
     await type(view, LAST);
     await advance();
     expect(text(view, 'speech-score')).toBe(`2/${total}`);
@@ -474,7 +480,7 @@ describe('Speak tab: the story, typed', () => {
 
   it('Back to the stories from the end screen', async () => {
     await saveRun(at(total - 1));
-    const view = await mount();
+    const view = await resume();
     await type(view, LAST);
     await advance();
     await press(view, 'speech-to-list');
@@ -487,7 +493,7 @@ describe('Speak tab: the story, typed', () => {
 describe('Speak tab: leaving and coming back', () => {
   it('a resumed run opens on its turn, with the earlier lines and answers, and reads nothing aloud', async () => {
     await saveRun(at(2));
-    const view = await mount();
+    const view = await resume();
     expect(view.queryByTestId('speech-levels')).toBeNull();
     for (let n = 0; n <= 2; n++) expect(text(view, `speech-line-${n}`)).toBe(lineText(n));
     expect(view.queryByTestId('speech-line-3')).toBeNull();
@@ -504,13 +510,22 @@ describe('Speak tab: leaving and coming back', () => {
 
   it('the back link keeps the run: the list says Continue and the card goes straight back into the story', async () => {
     await saveRun(at(3));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-back');
     expect(view.getByTestId(`speech-story-continue-${story.id}`).props.children).toBe('Continue');
     expect(await savedNow()).toMatchObject({ path: WAY.slice(0, 4) });
     await press(view, `speech-story-${story.id}`);
     expect(text(view, 'speech-line-3')).toBe(lineText(3));
     expect(view.queryByTestId('speech-start')).toBeNull();
+    view.unmount();
+  });
+
+  it('the tab opens on the list, also with an open run', async () => {
+    await saveRun(at(2, 'voice'));
+    const view = await mount();
+    expect(view.getByTestId('speech-levels')).toBeTruthy();
+    expect(view.getByTestId(`speech-story-continue-${story.id}`)).toBeTruthy();
+    expect(view.queryByTestId('speech-mic')).toBeNull();
     view.unmount();
   });
 
@@ -521,10 +536,10 @@ describe('Speak tab: leaving and coming back', () => {
     view.unmount();
   });
 
-  it('an app killed after the last answer: the end screen writes the progress when the tab opens', async () => {
+  it('an app killed after the last answer: the progress is written when the tab opens, the list shows the tick', async () => {
     await saveRun(at(total, 'type'));
     const view = await mount();
-    expect(text(view, 'speech-score')).toBe(`${total}/${total}`);
+    expect(view.getByTestId(`speech-story-best-${story.id}`).props.children).toBe(`✓ ${total}/${total}`);
     expect((await rows())[0]).toMatchObject({ itemId: story.id, state: 'done' });
     expect(await savedNow()).toBeNull();
     view.unmount();
@@ -532,7 +547,7 @@ describe('Speak tab: leaving and coming back', () => {
 
   it('leaving the tab stops the read-aloud and the microphone', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('start');
     (ExpoSpeechRecognitionModule.abort as jest.Mock).mockClear();
@@ -546,7 +561,7 @@ describe('Speak tab: leaving and coming back', () => {
 describe('Speak tab: by voice', () => {
   it('the mic starts the recognizer in the target language after stopping the read-aloud; a result is judged and moves the story on', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     expect(view.queryByTestId('speech-type-input')).toBeNull();
     expect(view.getByText(sx.pressToSpeak)).toBeTruthy();
     mockStopSpeaking.mockClear();
@@ -565,7 +580,7 @@ describe('Speak tab: by voice', () => {
   it('a wrong result shows "I heard" and the red word; the recognizer writes no accents, so strict accents do not apply', async () => {
     await getDb().setStrictAccents(true);
     await saveRun(at(total - 1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await heardFinal('hola');
     expect(text(view, 'speech-heard')).toBe(sx.heard('hola'));
@@ -579,7 +594,7 @@ describe('Speak tab: by voice', () => {
 
   it('nothing heard says so; a denied microphone switches to typing', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('error', { error: 'no-speech' });
     expect(view.getByTestId('speech-mic-error').props.children).toBe(sx.micMiss);
@@ -596,7 +611,7 @@ describe('Speak tab: by voice', () => {
 
   it('"Type instead" switches the run to typing and closes a running recognizer: its late result lands nowhere', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('start');
     (ExpoSpeechRecognitionModule.abort as jest.Mock).mockClear();
@@ -616,7 +631,7 @@ describe('Speak tab: by voice', () => {
 
   it('a turn change closes the microphone: after a right answer the recognizer is aborted, and a stray result lands nowhere', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('start');
     (ExpoSpeechRecognitionModule.abort as jest.Mock).mockClear();
@@ -647,7 +662,7 @@ describe('Speak tab: the strings', () => {
 describe('Speak tab: the microphone and the screen', () => {
   it('the 🔊 on a bubble closes the microphone first: the phone does not hear itself', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('start');
     (ExpoSpeechRecognitionModule.abort as jest.Mock).mockClear();
@@ -661,9 +676,9 @@ describe('Speak tab: the microphone and the screen', () => {
     view.unmount();
   });
 
-  it('losing focus (the tab stays mounted) stops the read-aloud and the microphone; getting it back keeps the screen', async () => {
+  it('losing focus (the tab stays mounted) stops the read-aloud and the microphone; getting it back shows the list, and the story goes on where it was', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('start');
     (ExpoSpeechRecognitionModule.abort as jest.Mock).mockClear();
@@ -673,18 +688,19 @@ describe('Speak tab: the microphone and the screen', () => {
     });
     expect(mockStopSpeaking).toHaveBeenCalled();
     expect(ExpoSpeechRecognitionModule.abort).toHaveBeenCalled();
-    expect(view.getByTestId('speech-screen')).toBeTruthy();
     await act(async () => {
       __focus();
     });
     await flush();
+    expect(view.getByTestId('speech-levels')).toBeTruthy();
+    await press(view, `speech-story-${story.id}`);
     expect(text(view, 'speech-line-1')).toBe(lineText(1));
     view.unmount();
   });
 
   it('after a denied microphone the link says "Say it instead": voice can be tried again in the same run', async () => {
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-mic');
     await emit('error', { error: 'not-allowed' });
     expect(view.getByTestId('speech-type-input')).toBeTruthy();
@@ -702,7 +718,7 @@ describe('Speak tab: the microphone and the screen', () => {
 describe('Speak tab: the end of the story', () => {
   it('Back right after the last answer loses nothing: the score is written at once, the list shows the tick, the story can be started again', async () => {
     await saveRun(at(total - 1));
-    const view = await mount();
+    const view = await resume();
     await type(view, LAST);
     // before motion.feedback is over: the end screen has not been reached
     await press(view, 'speech-back');
@@ -727,7 +743,7 @@ describe('Speak tab: the end of the story', () => {
     const write = jest.spyOn(getDb(), 'setGameProgress').mockImplementation((game, ...rest) => (game === SPEECH_PROGRESS_KEY ? Promise.reject(new Error('disk full')) : original(game, ...rest)));
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     try {
-      const view = await mount();
+      const view = await resume();
       await type(view, LAST);
       await advance();
       expect(text(view, 'speech-done')).toBe('Done');
@@ -747,7 +763,7 @@ describe('Speak tab: the language pair', () => {
     await saveRun(at(2));
     await saveResumeValue(getDb(), SPEECH_LEVEL_KEY, 'A1');
     await getDb().setGameProgress(SPEECH_PROGRESS_KEY, story.id, 'done', { best: 5, total, at: '2026-11-03' });
-    const view = await mount();
+    const view = await resume();
     expect(text(view, 'speech-line-2')).toBe(lineText(2));
     // hu -> es: nothing was saved there
     await getDb().setOnboarding('hu', 'es');
@@ -771,6 +787,7 @@ describe('Speak tab: the language pair', () => {
       __focus();
     });
     await flush();
+    await press(view, `speech-story-${story.id}`);
     expect(text(view, 'speech-line-2')).toBe(lineText(2));
     view.unmount();
   });
@@ -782,7 +799,7 @@ describe('Speak tab: the docked footer', () => {
   it('what was heard, the ask and the hint scroll; Check, Next and the links are fixed, the input is in the chat', async () => {
     Dimensions.set({ window: { width: 360, height: 640, scale: 1, fontScale: 1 } });
     await saveRun(at(3));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'hola');
     await type(view, 'hola');
     const scroll = view.getByTestId('speech-footer-scroll');
@@ -804,7 +821,7 @@ describe('Speak tab: the docked footer', () => {
   it('an open keyboard gives the upper part less room (it may shrink to zero); Check stays in the fixed part', async () => {
     Dimensions.set({ window: { width: 360, height: 640, scale: 1, fontScale: 1 } });
     await saveRun(at(1));
-    const view = await mount();
+    const view = await resume();
     const closed = scrollMax(view);
     await act(async () => {
       DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates: { height: 300 } });
@@ -820,7 +837,7 @@ describe('Speak tab: the docked footer', () => {
   it('by voice the mic is in the fixed part and the chat keeps room', async () => {
     Dimensions.set({ window: { width: 360, height: 640, scale: 1, fontScale: 1 } });
     await saveRun(at(1, 'voice'));
-    const view = await mount();
+    const view = await resume();
     expect(within(view.getByTestId('speech-footer-fixed')).getByTestId('speech-mic')).toBeTruthy();
     expect(within(view.getByTestId('speech-footer-scroll')).queryByTestId('speech-mic')).toBeNull();
     expect(scrollMax(view)).toBe(upperFooterMax({ room: 640, windowH: 640, kbHeight: 0, topH: TOP_ROW, fixedH: DOCK_RESERVE, voice: true }));
@@ -836,7 +853,7 @@ describe('Speak tab: the small phone with the keyboard open', () => {
   it('610 dp window, header to 145, keyboard top at 276: the footer is measured, Next is a link, the input and Check fit between the header and the keyboard', async () => {
     Dimensions.set({ window: { width: 360, height: 610, scale: 1, fontScale: 1 } });
     await saveRun(at(3));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'hola');
     await type(view, 'hola');
     // keyboard closed: Next is the full-width button
@@ -908,7 +925,7 @@ describe('Speak tab: the hardware Back', () => {
 
   it('in the story it keeps the run, like the back link: the list says Continue', async () => {
     await saveRun(at(2));
-    const view = await mount();
+    const view = await resume();
     expect(text(view, 'speech-line-2')).toBe(lineText(2));
     expect(await pressBack()).toBe(true);
     expect(view.getByTestId(`speech-story-continue-${story.id}`)).toBeTruthy();
@@ -920,7 +937,7 @@ describe('Speak tab: the hardware Back', () => {
 
   it('on the end screen it goes to the list, like Back to the stories', async () => {
     await saveRun(at(total - 1));
-    const view = await mount();
+    const view = await resume();
     await type(view, LAST);
     await advance();
     expect(view.getByTestId('speech-done')).toBeTruthy();
@@ -932,14 +949,13 @@ describe('Speak tab: the hardware Back', () => {
 
   it('only while the tab is focused: a blurred tab has no handler, a refocused one has it again', async () => {
     await saveRun(at(1));
-    const view = await mount();
+    const view = await resume();
     expect(backHandlers).toHaveLength(1);
     await act(async () => {
       __blur();
     });
     expect(backHandlers).toHaveLength(0);
     expect(await pressBack()).toBe(false);
-    expect(text(view, 'speech-line-1')).toBe(lineText(1));
     await act(async () => {
       __focus();
     });
@@ -1026,7 +1042,7 @@ describe('Speak tab: the preparation', () => {
 
   it('a resumed run skips the preparation', async () => {
     await saveRun(at(2));
-    const view = await mount();
+    const view = await resume();
     expect(view.getByTestId('speech-line-2')).toBeTruthy();
     expect(view.queryByTestId('speech-prep-line-0')).toBeNull();
     view.unmount();
@@ -1034,9 +1050,9 @@ describe('Speak tab: the preparation', () => {
 });
 
 describe('Speak tab: the answer decides how the story goes on', () => {
-  it('a right answer typed just before switching tab: the next line comes, but it is not read aloud in the other tab', async () => {
+  it('a right answer typed just before switching tab counts: nothing is read aloud in the other tab, and the story goes on at the next line', async () => {
     await saveRun(at(0));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'me llamo Ana');
     await act(async () => {
       __blur();
@@ -1045,13 +1061,18 @@ describe('Speak tab: the answer decides how the story goes on', () => {
     mockSpeak.mockClear();
     await advance();
     expect(mockSpeak).not.toHaveBeenCalled();
+    await act(async () => {
+      __focus();
+    });
+    await flush();
+    await press(view, `speech-story-${story.id}`);
     expect(text(view, 'speech-line-1')).toBe(lineText(1));
     view.unmount();
   });
 
   const answerWork = async (said: string) => {
     await saveRun(at(WORK));
-    const view = await mount();
+    const view = await resume();
     await type(view, said);
     await advance();
     return view;
@@ -1074,7 +1095,7 @@ describe('Speak tab: the answer decides how the story goes on', () => {
 
   it('the header counter is answered + 1 over answered + the longest way ahead (6/14 on the work turn), and it follows the branch', async () => {
     await saveRun(at(WORK));
-    const view = await mount();
+    const view = await resume();
     expect(view.getByLabelText(sx.progressLabel(6, 14))).toBeTruthy();
     await type(view, 'soy estudiante');
     await advance();
@@ -1085,7 +1106,7 @@ describe('Speak tab: the answer decides how the story goes on', () => {
 
   it('Help shows every line that can be said on the turn, each with 🔊 and its translation; 🔊 reads it', async () => {
     await saveRun(at(SPEAK));
-    const view = await mount();
+    const view = await resume();
     expect(view.queryByTestId('speech-hint')).toBeNull();
     await press(view, 'speech-help');
     const speakTurn = turnById(story, 'speak')!;
@@ -1105,7 +1126,7 @@ describe('Speak tab: the answer decides how the story goes on', () => {
     for (const [said, next] of Object.entries(after)) {
       await getDb().resetGameProgress(SPEECH_PROGRESS_KEY);
       await saveRun(at(SPEAK));
-      const view = await mount();
+      const view = await resume();
       await type(view, said);
       expect({ said, path: ((await savedNow()) as StoryRun).path }).toEqual({ said, path: [...WAY.slice(0, SPEAK + 1), next] });
       view.unmount();
@@ -1113,7 +1134,7 @@ describe('Speak tab: the answer decides how the story goes on', () => {
     // saying goodbye leads to the questions about her
     for (const said of ['gracias', 'adiós', 'hasta luego', 'nos vemos']) {
       await saveRun(at(BYE));
-      const view = await mount();
+      const view = await resume();
       await type(view, said);
       expect({ said, path: ((await savedNow()) as StoryRun).path }).toEqual({ said, path: [...WAY.slice(0, BYE + 1), 'recall1'] });
       view.unmount();
@@ -1129,7 +1150,7 @@ describe('Speak tab: scenes, asking back and the questions about her', () => {
 
   it('a scene line comes before her line, in the language of the interface', async () => {
     await saveRun(at(FAMILY));
-    const view = await mount();
+    const view = await resume();
     expect(text(view, `speech-scene-${FAMILY}`)).toBe(turnById(story, 'family1')!.scene!.en);
     expect(view.queryByTestId(`speech-scene-${AGE}`)).toBeNull();
     view.unmount();
@@ -1137,7 +1158,7 @@ describe('Speak tab: scenes, asking back and the questions about her', () => {
 
   it('asking back: her answer comes as a pair of bubbles, the turn stays, no try is counted, the answer afterwards still scores, and it survives leaving', async () => {
     await saveRun(at(AGE));
-    const view = await mount();
+    const view = await resume();
     mockSpeak.mockClear();
     const reply = turnById(story, 'age')!.branches[BACK].reply!;
     await type(view, '¿y tú?');
@@ -1150,7 +1171,7 @@ describe('Speak tab: scenes, asking back and the questions about her', () => {
     expect(await savedNow()).toMatchObject({ path: WAY.slice(0, AGE + 1), tries: 0, firstTry: AGE, backs: [{ at: AGE, text: '¿y tú?', branch: BACK }] });
     // leaving and coming back: the pair is still there, and silent
     view.unmount();
-    const again = await mount();
+    const again = await resume();
     expect(text(again, 'speech-back-reply-0')).toBe(reply.es);
     await type(again, 'tengo 35 años');
     await advance();
@@ -1160,7 +1181,7 @@ describe('Speak tab: scenes, asking back and the questions about her', () => {
 
   it('a turn always ends: the third ask-back is a wrong try with the red words', async () => {
     await saveRun(at(AGE));
-    const view = await mount();
+    const view = await resume();
     await type(view, 'y tú');
     await type(view, 'y tú');
     expect(view.queryByTestId('speech-result')).toBeNull();
@@ -1172,7 +1193,7 @@ describe('Speak tab: scenes, asking back and the questions about her', () => {
 
   it('the questions about her: shown as a question of the app, after a scene, with no reaction of hers before them', async () => {
     await saveRun(at(RECALL));
-    const view = await mount();
+    const view = await resume();
     expect(text(view, `speech-scene-${RECALL}`)).toBe(turnById(story, 'recall1')!.scene!.en);
     expect(text(view, `speech-line-${RECALL}`)).toBe(turnById(story, 'recall1')!.es);
     expect(view.getByText(sx.recallWho)).toBeTruthy();
@@ -1190,7 +1211,7 @@ describe('Speak tab: the order of reaction and scene, and Help with the ask-back
 
   it('a turn with a scene: her reaction to the answer is its own bubble, then the scene, then the question', async () => {
     await saveRun(at(FAMILY));
-    const view = await mount();
+    const view = await resume();
     expect(text(view, `speech-reaction-${FAMILY}`)).toBe('Ah, muy bien.');
     expect(text(view, `speech-line-${FAMILY}`)).toBe(turnById(story, 'family1')!.es);
     // the reaction comes before the scene, the scene before the question
@@ -1206,7 +1227,7 @@ describe('Speak tab: the order of reaction and scene, and Help with the ask-back
   it('Help lists the answers, then the ask-backs under their own label; Help closes the keyboard and stays open after an ask-back; the ask-backs are gone once used up', async () => {
     const dismiss = jest.spyOn(Keyboard, 'dismiss');
     await saveRun(at(AGE));
-    const view = await mount();
+    const view = await resume();
     await press(view, 'speech-help');
     expect(dismiss).toHaveBeenCalled();
     const age = turnById(story, 'age')!;
@@ -1261,7 +1282,7 @@ describe('the mistakes on the end screen', () => {
   };
   const finished = async () => {
     await saveRun(withMisses());
-    const view = await mount();
+    const view = await resume();
     await type(view, LAST);
     await advance();
     return view;
@@ -1274,7 +1295,7 @@ describe('the mistakes on the end screen', () => {
 
   it('no mistake: no list, the button is Again', async () => {
     await saveRun(at(total - 1));
-    const view = await mount();
+    const view = await resume();
     await type(view, LAST);
     await advance();
     expect(view.queryByTestId('speech-review-title')).toBeNull();

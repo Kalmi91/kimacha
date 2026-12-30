@@ -56,10 +56,14 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 
 // The Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into. Six screens, one component each: the list (level and
 // stories), the intro (new words, voice or typing), the preparation (what she will ask, what can be said), the story itself, the end, and its mistakes once more. This component holds what they share: the
-// direction, the open run (kept in the resume store after every answer, so leaving the tab and coming back, also after the app was
-// killed, continues where the learner was) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
+// direction, the open run (kept in the resume store after every answer: the tab always opens on the list, where the story of an
+// open run says "Continue" and goes on where the learner was, also after the app was killed) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
 type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'mariaChat';
+
+// Left for another tab, these give way to the list: the open run is saved, so nothing is lost. The end screen and the review of
+// the mistakes stay, their run is not saved any more.
+const STORY_SCREENS: ReadonlySet<Screen> = new Set<Screen>(['intro', 'prep', 'play']);
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
@@ -156,15 +160,19 @@ export default function SpeechTab() {
     setAnswerMode(savedAnswer === 'type' ? 'type' : 'voice');
     setLevel(story ? story.level : isLevel(savedLevel) ? savedLevel : 'A1');
     setStoryId(story?.id ?? null);
-    setRun(story ? saved : null);
+    setRun(story && !saved?.done ? saved : null);
     setFresh(false);
-    setScreen(story && saved ? (saved.done ? 'done' : 'play') : 'list');
+    setScreen('list');
     setLoaded(true);
-    // a saved run that is done (the app was killed after the last answer): the end screen still has to write the progress
+    // a saved run that is done (the app was killed after the last answer): the progress still has to be written
     if (story && saved?.done) await recordFinish(story, saved);
   }, [refresh, recordFinish, readMariaLine]);
-  // Leaving the tab stops the read-aloud (the tab stays mounted).
-  useScreenLoad(load, { onBlur: stopSpeaking });
+  // Leaving the tab stops the read-aloud (the tab stays mounted) and closes the story: coming back shows the list.
+  const leave = useCallback(() => {
+    stopSpeaking();
+    setScreen((s) => (STORY_SCREENS.has(s) ? 'list' : s));
+  }, []);
+  useScreenLoad(load, { onBlur: leave });
   const checkMic = useCallback(async () => {
     setMicOk(await recognitionAvailable());
   }, []);
