@@ -56,7 +56,8 @@ import { sm2NewCard, sm2Review } from '@/lib/sm2';
 import { DEFAULT_DAILY_NEW_LIMIT, localDateString } from '@/lib/usageStats';
 import { speak } from '@/lib/speech';
 import { makeFlush } from '@/test-utils/flush';
-import SentencesScreen from '../sentences';
+// The ladder itself: the tab shows it for the pairs with no sentence set and for the Practice tab's words.
+import SentencesScreen from '@/components/sentences/SentenceLadder';
 
 jest.setTimeout(30000);
 

@@ -1,10 +1,11 @@
-// The sentences of the growing sentence and the conversation for a language pair: Spanish from English (data/sentences/grow.json,
+// The sentences of the running sentences and the conversation for a language pair: Spanish from English (data/sentences/grow.json,
 // talks.json, similar.json; at B1 grow-b1.json and talks-b1.json) and Hungarian from English or Spanish (grow-hu.json, talks-hu.json, at B1 grow-hu-b1.json
 // and talks-hu-b1.json: the Hungarian text, its English and its Spanish), German and English from any of the other
 // languages (modesDeEn.ts: one text in four languages for all six pairs). Any other pair has none, and the Sentences tab shows the ladder there.
 
 import type { Lang } from '@/lib/languagePair';
 import { PCIC_LEVELS, getPcicTarget, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
+import grammarEs from '@/data/sentences/grammar-es.json';
 import growB1 from '@/data/sentences/grow-b1.json';
 import growHu from '@/data/sentences/grow-hu.json';
 import growHuB1 from '@/data/sentences/grow-hu-b1.json';
@@ -15,10 +16,11 @@ import talksHuB1 from '@/data/sentences/talks-hu-b1.json';
 import { exampleIn } from '@/lib/pcicItemText';
 import { MAX_WORDS, MIN_WORDS } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
+import { sentencesOf, type GrammarTopic, type TopicId } from '@/lib/sentenceGrammar';
 import { GROW, wordCount, type ModeLang, type SentencePair } from '@/lib/sentenceGrow';
 import { ALL_PAIRS, TALKS, sameMeaning, type Talk } from '@/lib/sentenceTalk';
 
-/** The levels the two modes are written for (a level without sentences shows the ladder). */
+/** The levels the sentences are written for. */
 export const MODE_LEVELS: readonly PcicLevel[] = PCIC_LEVELS.slice(0, 3);
 
 export interface SentenceSet {
@@ -28,6 +30,8 @@ export interface SentenceSet {
   partner: string;
   grow: Record<string, SentencePair[]>;
   talks: readonly Talk[];
+  /** The sentences that practise a pair of forms, by side (lib/sentenceGrammar.ts). */
+  grammar: (topic: GrammarTopic) => Record<string, SentencePair[]>;
   /** Where the similar sentence after a mistake comes from. */
   pairs: readonly SentencePair[];
   /** Every right way to write `text`, itself first (' / ' between them); `shown` is the translation on screen. */
@@ -47,6 +51,16 @@ const acceptedIn = (pairs: readonly SentencePair[], orders: Orders) => (text: st
   [...new Set(acceptedAnswers(sameMeaning(text, shown, pairs)).flatMap((one) => [one, ...(orders.get(one) ?? [])]))].join(' / ');
 const linesOf = (grow: Record<string, SentencePair[]>, talks: readonly Talk[]): SentencePair[] => [...Object.values(grow).flat(), ...talks.flatMap((talk) => talk.turns.flatMap((turn) => turn.lines))];
 
+/** The sentences of a topic, looked up among all of the set the first time it is practised. */
+function grammarFrom(grow: Record<string, SentencePair[]>): SentenceSet['grammar'] {
+  const found = new Map<TopicId, Record<string, SentencePair[]>>();
+  return (topic) => {
+    const sides = found.get(topic.id) ?? sentencesOf(topic, Object.values(grow).flat());
+    found.set(topic.id, sides);
+    return sides;
+  };
+}
+
 /** The short example sentences of the word cards are also asked after a mistake. */
 function withExamples(pairs: SentencePair[], grow: Record<string, SentencePair[]>, target: Lang, source: Lang): SentencePair[] {
   const written = new Set(pairs.map(([text]) => text));
@@ -65,8 +79,11 @@ function spanish(): SentenceSet {
   const first = (rows: SentencePair[]) => rows.map(([text, english]): SentencePair => [firstOf(orders, text), english]);
   const grow = Object.fromEntries(Object.entries(growB1 as unknown as Record<string, SentencePair[]>).map(([id, rows]) => [id, first(rows)]));
   const talks = (talksB1 as unknown as Talk[]).map((talk) => ({ ...talk, turns: talk.turns.map((turn) => ({ ...turn, lines: first(turn.lines) })) }));
-  const pairs = [...ALL_PAIRS, ...linesOf(grow, talks)];
-  return { target: 'es', source: 'en', partner: 'Ana', grow: { ...GROW, ...grow }, talks: [...TALKS, ...talks], pairs, accepted: acceptedIn(pairs, orders) };
+  const written = Object.fromEntries(
+    Object.entries(grammarEs as unknown as Record<string, { sides: Record<string, SentencePair[]> }>).map(([id, { sides }]) => [id, Object.fromEntries(Object.entries(sides).map(([side, rows]) => [side, first(rows)]))]),
+  );
+  const pairs = [...ALL_PAIRS, ...linesOf(grow, talks), ...Object.values(written).flatMap((sides) => Object.values(sides).flat())];
+  return { target: 'es', source: 'en', partner: 'Ana', grow: { ...GROW, ...grow }, talks: [...TALKS, ...talks], grammar: (topic) => written[topic.id], pairs, accepted: acceptedIn(pairs, orders) };
 }
 
 type HuRow = [hu: string, en: string, es: string];
@@ -95,7 +112,7 @@ function hungarianFrom(source: 'en' | 'es'): SentenceSet {
   }));
   const pairs = withExamples(linesOf(grow, talks), grow, 'hu', source);
   const accepted = (text: string, shown: string) => [...new Set(acceptedAnswers(sameMeaning(text, shown, pairs)).flatMap((one) => [one, ...[one, ...(orders.get(one) ?? [])].flatMap((form) => withArticle(form, shown)).flatMap(hungarianOrders)]))].join(' / ');
-  return { target: 'hu', source, partner: 'Anna', grow, talks, pairs, accepted };
+  return { target: 'hu', source, partner: 'Anna', grow, talks, grammar: grammarFrom(grow), pairs, accepted };
 }
 
 // ---- German and English ----
@@ -155,7 +172,7 @@ function sharedFrom(target: 'de' | 'en', source: Lang): SentenceSet {
     const all = acceptedAnswers(listed(text, shown)).filter((one) => one.includes('?') === text.includes('?'));
     return [...new Set([...all, ...all.flatMap((one) => [...eitherGender(one, target, source, shown), ...loving(one, target, source, shown)])])].join(' / ');
   };
-  return { target, source, partner: target === 'de' ? 'Lena' : 'Emma', grow, talks, pairs, accepted, wide: true };
+  return { target, source, partner: target === 'de' ? 'Lena' : 'Emma', grow, talks, grammar: grammarFrom(grow), pairs, accepted, wide: true };
 }
 
 let spanishSet: SentenceSet | undefined;

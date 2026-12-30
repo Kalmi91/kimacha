@@ -92,7 +92,8 @@ import { ThemeProvider } from '@/lib/ThemeContext';
 import { DEFAULT_DAILY_NEW_LIMIT, localDateString } from '@/lib/usageStats';
 import { recordPracticeResult } from '@/lib/practice/halfStep';
 import { speak } from '@/lib/speech';
-import SentencesScreen from '../sentences';
+// The ladder itself: the tab shows it for the pairs with no sentence set and for the Practice tab's words.
+import SentencesScreen from '@/components/sentences/SentenceLadder';
 import { makeFlush } from '@/test-utils/flush';
 
 jest.setTimeout(30000);

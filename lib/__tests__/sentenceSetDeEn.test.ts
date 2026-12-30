@@ -3,9 +3,9 @@
 
 import { findPcicItem, levelOfItem, pcicItemsForLevel, setPcicTarget } from '@/data/pcic';
 import { unknownTokensIn } from '@/lib/knownSentence';
-import { MAX_WORDS, MIN_WORDS, START } from '@/lib/sentenceAdapt';
+import { MAX_WORDS, MIN_WORDS } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
-import { buildGrowRound, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
+import { newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { sentenceSetFor, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { pickTalk } from '@/lib/sentenceTalk';
@@ -76,21 +76,6 @@ describe.each(['de', 'en'] as const)('the sentences for learners of %s', (target
       if (check(set, pair, 'xyz', true).ok || check(set, pair, '', false).ok) bad.push(pair[0]);
     }
     expect(bad).toEqual([]);
-  });
-
-  it('there is a round at every point of A1 and A2, all of it readable', () => {
-    const set = setOf(target, SOURCES[target][0]);
-    const all = itemsUpTo('A2');
-    for (let n = 0; n <= all.length; n += 150) {
-      const cards = all.slice(0, n).map((i) => learned(i.id));
-      const level = n < pcicItemsForLevel('A1').length ? 'A1' : 'A2';
-      const items = pcicItemsForLevel(level);
-      const vocab = vocabOf(target, cards, items);
-      const round = buildGrowRound({ cards, items, vocab, day: DAY, level, adapt: START, data: set.grow });
-      expect([n, round?.words.length]).toEqual([n, 3]);
-      expect(new Set(round!.words.map((w) => w.steps[0][0])).size).toBe(3);
-      for (const word of round!.words) for (const [text] of word.steps) expect(unknownTokensIn(text, target, vocab.wider)).toEqual([]);
-    }
   });
 
   it('has talks for both levels, and the title in the own language', () => {
