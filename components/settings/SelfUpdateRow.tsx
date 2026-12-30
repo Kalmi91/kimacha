@@ -2,17 +2,19 @@ import { useState, type ComponentType, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/KText';
+import { BrutalSwitch } from '@/components/grammar/Brutal';
 import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { t } from '@/lib/i18n';
-import { checkForUpdate, installApk, restartToUpdate, useSelfUpdate } from '@/lib/selfUpdate';
+import { autoUpdateOn, checkForUpdate, installApk, restartToUpdate, setAutoUpdate, useSelfUpdate } from '@/lib/selfUpdate';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The "Look for an update" row of the settings; `Row` is the settings row. Once something was found, a tap goes on with it.
+// The "Automatic updates" switch and the "Look for an update" row of the settings; `Row` is the settings row. Once something was found, a tap goes on with it.
 export default function SelfUpdateRow({ Row }: { Row: ComponentType<{ onPress?: () => void; children: ReactNode }> }) {
   const state = useSelfUpdate();
   // the cat only after a tap: an automatic check that failed is no news
   const [asked, setAsked] = useState(false);
+  const [auto, setAuto] = useState(autoUpdateOn);
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t().selfUpdate;
@@ -30,6 +32,21 @@ export default function SelfUpdateRow({ Row }: { Row: ComponentType<{ onPress?: 
     : null;
   return (
     <>
+      <Row>
+        <View style={styles.box}>
+          <Text style={[styles.label, { color: colors.text }]}>{s.auto}</Text>
+          <Text style={[styles.hint, { color: colors.textMuted }]}>{s.autoHint}</Text>
+        </View>
+        <BrutalSwitch
+          testID="settings-auto-update"
+          accessibilityLabel={s.auto}
+          value={auto}
+          onValueChange={(on) => {
+            setAutoUpdate(on);
+            setAuto(on);
+          }}
+        />
+      </Row>
       <Row onPress={press}>
         <View testID="settings-self-update" style={styles.box}>
           <Text style={[styles.label, { color: colors.text }]}>{s.row}</Text>

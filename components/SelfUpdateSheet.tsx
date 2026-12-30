@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSegments } from 'expo-router';
 
@@ -9,7 +9,7 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
-import { apkBytes, checkForUpdate, installApk, restartToUpdate, resumeInstall, useSelfUpdate, type UpdateState } from '@/lib/selfUpdate';
+import { apkBytes, appBack, appLeft, checkForUpdate, installApk, restartToUpdate, useSelfUpdate, type UpdateState } from '@/lib/selfUpdate';
 import { useTheme } from '@/lib/ThemeContext';
 import { useModalInsets } from '@/lib/useModalInsets';
 import { useWideDialog } from '@/lib/useWideLayout';
@@ -21,6 +21,7 @@ function contentOf(state: UpdateState): { title: string; text: string; button?: 
   const s = t().selfUpdate;
   switch (state.step) {
     case 'restart':
+      if (!state.asked) return null; // it came by itself and starts by itself
       return { title: s.readyTitle, text: s.readyText, button: s.restart, onPress: () => void restartToUpdate() };
     case 'apk':
       return { title: s.apkTitle(state.apk.version), text: s.apkText(megabytes(apkBytes(state.apk))), button: s.install, onPress: () => void installApk() };
@@ -41,8 +42,11 @@ function contentOf(state: UpdateState): { title: string; text: string; button?: 
   }
 }
 
-// The update of the sideload app (lib/selfUpdate.ts): it looks for one when the app comes to the front. The sheet comes up only
-// over a tab screen, never over a lesson or an exam. "Later" puts it away until the next start; the row in Settings goes on from there.
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- the player is not loaded at the start for this
+const listeningPlays = (): boolean => (require('@/lib/listening/player') as typeof import('@/lib/listening/player')).listeningState().playing;
+
+// The update of the sideload app (lib/selfUpdate.ts): it looks for one when the app comes to the front. The sheet comes up for a new
+// APK, and for a small update only when the learner looked for it; only over a tab screen, never over a lesson or an exam. "Later" puts it away until the next start; the row in Settings goes on from there.
 export default function SelfUpdateSheet({ waiting }: { waiting: boolean }) {
   const state = useSelfUpdate();
   const segments = useSegments() as string[];
@@ -53,19 +57,24 @@ export default function SelfUpdateSheet({ waiting }: { waiting: boolean }) {
   const modalInsets = useModalInsets();
   const [later, setLater] = useState<UpdateState['step'] | null>(null);
 
+  const onTabs = segments[0] === '(tabs)';
+  const onTabsRef = useRef(onTabs);
+  useEffect(() => {
+    onTabsRef.current = onTabs;
+  }, [onTabs]);
+
   useEffect(() => {
     void checkForUpdate();
     const sub = AppState.addEventListener('change', (next) => {
-      if (next !== 'active') return;
-      resumeInstall();
-      void checkForUpdate();
+      if (next === 'background') appLeft();
+      else if (next === 'active') appBack(() => !onTabsRef.current || listeningPlays());
     });
     return () => sub.remove();
   }, []);
 
   const content = contentOf(state);
   const busy = state.step === 'downloading' || state.step === 'installing';
-  if (!content || waiting || segments[0] !== '(tabs)' || later === state.step) return null;
+  if (!content || waiting || !onTabs || later === state.step) return null;
   const close = () => {
     if (!busy) setLater(state.step);
   };

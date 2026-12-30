@@ -13,6 +13,8 @@ const hu: typeof en = {
   },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
+    auto: 'Automatikus frissítés',
+    autoHint: 'Az új verzió magától letöltődik, és a következő indításkor már az fut.',
     readyTitle: 'Itt az új verzió',
     readyText: 'Már letöltődött. A következő indításkor magától elindul, vagy most rögtön.',
     restart: 'Újraindítás',

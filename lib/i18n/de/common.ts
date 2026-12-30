@@ -13,6 +13,8 @@ const de: typeof en = {
   },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
+    auto: 'Automatische Updates',
+    autoHint: 'Eine neue Version lädt von selbst und läuft beim nächsten Öffnen der App.',
     readyTitle: 'Die neue Version ist da',
     readyText: 'Sie ist schon geladen. Sie startet beim nächsten Öffnen der App oder jetzt gleich.',
     restart: 'Neu starten',

@@ -192,7 +192,7 @@ updates itself, and Gradle stops when `-PplayStore=true` meets an `android/` fol
 
 ```bash
 node scripts/app-update.mjs apk <file.apk>   # a new APK: offered on the phone, one tap downloads and installs it
-node scripts/app-update.mjs js               # only JS and assets changed (about 15 MB): downloads by itself, runs from the next start
+node scripts/app-update.mjs js               # only JS and assets changed (about 15 MB): downloads by itself without a word, runs from the next start
 node scripts/app-update.mjs back             # take the JS updates of the newest APK back
 ```
 
@@ -200,6 +200,9 @@ Each only says what it would do until `--send` is added. `js` refuses when the n
 when the `EXPO_PUBLIC_*` variables are not the ones that APK had. `apk` and `js` start with the release gate. The files are in the R2
 bucket under `app/`, within the same 8 GB limit as the audiobooks. They carry the keys that are inside the APK, so
 `cloud/updates.ts` gives them only to an app that sends the update key.
+
+The learner can switch this off in the settings ("Automatic updates"); then the app looks for an update only when asked there. An app
+that stayed in memory starts a downloaded update when it comes back after 30 minutes or more.
 
 ## Web deploy
 
