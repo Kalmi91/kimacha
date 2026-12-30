@@ -162,6 +162,12 @@ describe('readProgressLevel (real corpus, fake store)', () => {
     }
   });
 
+  it('words seen on a beginner card or in the learning steps are counted apart from the learned ones', async () => {
+    const [a, b, c, d] = idsOf('A1').map(sm2NewCard);
+    const cards = [{ ...a, introducedAt: '2026-12-30' }, { ...b, state: 'learning' as const }, { ...c, known: true }, d, ...idsOf('A1').slice(4, 6).map(review)];
+    expect((await readProgressLevel(store(cards), 'es'))?.next).toMatchObject({ wordsKnown: 3, wordsMet: 2 });
+  });
+
   it('a fresh learner: no level, A1 totals come from the words-open corpus and the syllabus', async () => {
     const r = await readProgressLevel(store([]), 'es');
     expect(r).toEqual({

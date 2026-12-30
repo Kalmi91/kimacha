@@ -20,6 +20,8 @@ export interface LevelCounts {
   level: PcicLevel;
   /** Learned words of the level. */
   wordsKnown: number;
+  /** Words met but not learned yet (seen on a beginner card, or still in the learning steps). */
+  wordsMet?: number;
   /** All words of the level. */
   wordsTotal: number;
   /** Done grammar topics of the level. */

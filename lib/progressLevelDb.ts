@@ -11,7 +11,7 @@
 import { pcicItemsForLevel, type PcicTarget } from '@/data/pcic';
 import { doneGrammarTopicProgress, GRAMMAR_PROGRESS_KEY, syllabusForLevel } from '@/lib/grammar/syllabus';
 import type { DB } from '@/lib/dbTypes';
-import { cardsForLevel } from '@/lib/pcicLevels';
+import { cardsForLevel, isIntroduced } from '@/lib/pcicLevels';
 import { countLearned } from '@/lib/pcicStats';
 import { computeProgressLevel, PROGRESS_LEVELS, type LevelCounts, type ProgressLevel } from '@/lib/progressLevel';
 
@@ -27,9 +27,13 @@ export async function readProgressLevel(store: ProgressStore, target: PcicTarget
   const doneTopics = doneGrammarTopicProgress('es', rows);
   const counts: LevelCounts[] = PROGRESS_LEVELS.map((level) => {
     const topics = syllabusForLevel(level, 'es');
+    const own = cardsForLevel(cards, level);
+    const wordsKnown = countLearned(own);
+    const wordsMet = own.filter((c) => c.known || isIntroduced(c)).length - wordsKnown;
     return {
       level,
-      wordsKnown: countLearned(cardsForLevel(cards, level)),
+      wordsKnown,
+      ...(wordsMet > 0 ? { wordsMet } : null),
       wordsTotal: pcicItemsForLevel(level).length,
       grammarDone: topics.filter((topic) => doneTopics.has(topic.id)).length,
       grammarTotal: topics.length,

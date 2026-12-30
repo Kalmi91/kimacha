@@ -69,6 +69,7 @@ const de: typeof en = {
     rule: (pct: number) => `${pct}% der Wörter der Stufe gelernt und jedes Grammatikthema abgeschlossen. Oder: die Niveauprüfung bestanden.`,
     takeExam: (level: string) => `${level}-Prüfung starten`,
     examGives: (level: string) => `Bestehst du sie, hast du Niveau ${level}.`,
+    met: (n: number) => `${n} weitere begonnen. Ein Wort gilt als gelernt, wenn du es auch beim Wiederholen weißt.`,
     words: (known: number, needed: number, total: number, pct: number) =>
       `Gelernte Wörter: ${known} / ${needed} (${pct}% von ${total})`,
     grammar: (done: number, total: number) => `Abgeschlossene Grammatikthemen: ${done} / ${total}`,

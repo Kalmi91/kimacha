@@ -69,6 +69,7 @@ const es: typeof en = {
     rule: (pct: number) => `El ${pct}% de las palabras del nivel aprendidas y todos los temas de gramática hechos. O bien: el examen del nivel aprobado.`,
     takeExam: (level: string) => `Hacer el examen de ${level}`,
     examGives: (level: string) => `Si lo apruebas, tienes el nivel ${level}.`,
+    met: (n: number) => `${n} más empezadas. Una palabra cuenta como aprendida cuando también la sabes al repasar.`,
     words: (known: number, needed: number, total: number, pct: number) => `Palabras aprendidas: ${known} / ${needed} (${pct}% de ${total})`,
     grammar: (done: number, total: number) => `Temas de gramática hechos: ${done} / ${total}`,
   },

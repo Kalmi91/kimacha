@@ -93,6 +93,11 @@ export default function LevelCard({ progress, onExam }: Props) {
             now={next.wordsKnown}
             max={next.wordsNeeded}
           />
+          {next.wordsMet ? (
+            <Text testID="level-card-met" style={[styles.rule, { color: colors.textMuted }]}>
+              {s.met(next.wordsMet)}
+            </Text>
+          ) : null}
           <Meter
             testID="level-card-grammar"
             label={s.grammar(next.grammarDone, next.grammarTotal)}

@@ -66,6 +66,7 @@ const hu: typeof en = {
     rule: (pct: number) => `A szint szavainak ${pct}%-a megtanulva, és minden nyelvtani téma kész. Vagy: a szintvizsga letéve.`,
     takeExam: (level: string) => `${level} szintvizsga indítása`,
     examGives: (level: string) => `Ha átmész, ez lesz a szinted: ${level}.`,
+    met: (n: number) => `Még ${n} szót elkezdtél. Akkor számít megtanultnak, ha az ismétléskor is tudod.`,
     words: (known: number, needed: number, total: number, pct: number) => `Megtanult szavak: ${known} / ${needed} (${total} szó ${pct}%-a)`,
     grammar: (done: number, total: number) => `Kész nyelvtani témák: ${done} / ${total}`,
   },

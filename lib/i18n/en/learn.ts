@@ -79,6 +79,7 @@ export default {
     rule: (pct: number) => `${pct}% of the level's words learned and every grammar topic done. Or: the level exam passed.`,
     takeExam: (level: string) => `Take the ${level} exam`,
     examGives: (level: string) => `Pass it and you have level ${level}.`,
+    met: (n: number) => `${n} more started. A word counts as learned once you also know it in a review.`,
     words: (known: number, needed: number, total: number, pct: number) => `Words learned: ${known} / ${needed} (${pct}% of ${total})`,
     grammar: (done: number, total: number) => `Grammar topics done: ${done} / ${total}`,
   },

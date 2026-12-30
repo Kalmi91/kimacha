@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { Text } from '@/components/KText';
+import SlantFill from '@/components/SlantFill';
 import { Card } from '@/components/grammar/Brutal';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -182,7 +183,9 @@ function Bricks({ day, paint }: FormProps) {
     <>
       <View style={styles.stack}>
         {bricks.reverse().map(({ key, fill }) => (
-          <View key={key} style={[styles.brick, { backgroundColor: fill, borderColor: paint.edge ?? fill }]} />
+          <View key={key} style={styles.brick}>
+            <SlantFill color={fill} edge={paint.edge ?? undefined} edgeWidth={1} cut={3} height={10} />
+          </View>
         ))}
       </View>
       <DoneRow day={day} paint={paint} />
@@ -224,8 +227,10 @@ function Bubbles({ day, paint }: FormProps) {
   );
 }
 
+// The shortest stem keeps the lowest petals above the leaf.
+const STEM = 36;
 function Garden({ day, paint }: FormProps) {
-  const stem = 24 + (day.total / paint.maxTotal) * (PLOT - 24 - 52);
+  const stem = STEM + (day.total / paint.maxTotal) * (PLOT - STEM - 52);
   return (
     <View style={styles.garden}>
       <View style={[styles.stem, { height: stem, backgroundColor: paint.stem }]} />
@@ -240,7 +245,8 @@ function Garden({ day, paint }: FormProps) {
               key={source}
               style={[
                 { position: 'absolute', left: -width / 2, top: -length / 2, width, height: length, borderRadius: width / 2, transform: [{ rotate: `${i * 72}deg` }, { translateY: -(length / 2 + 4) }] },
-                minutes ? { backgroundColor: fill } : [styles.empty, { borderColor: paint.faint }],
+                // an empty petal hides the stem behind it, but never a coloured one
+                minutes ? { backgroundColor: fill, zIndex: 1 } : [styles.empty, { borderColor: paint.faint, backgroundColor: paint.ground }],
               ]}
             />
           );
@@ -279,7 +285,7 @@ const styles = StyleSheet.create({
   label: { fontSize: fontSize.xs, lineHeight: lineHeight.xs },
   stack: { height: PLOT, justifyContent: 'flex-end', alignItems: 'center', gap: 2 },
   bar: { width: 28, borderRadius: 4 },
-  brick: { width: 30, height: 10, borderWidth: 1, transform: [{ skewX: '-14deg' }] },
+  brick: { width: 32, height: 10 },
   lid: { width: 26, height: 9, borderRadius: 3, borderWidth: 1 },
   jar: { width: 36, height: PLOT - 24, borderRadius: 10, borderWidth: 1.5, overflow: 'hidden', justifyContent: 'flex-end' },
   bubbles: { height: PLOT, justifyContent: 'space-between' },
@@ -288,7 +294,7 @@ const styles = StyleSheet.create({
   stem: { position: 'absolute', bottom: 0, left: -1.5, width: 3, borderRadius: 2 },
   leaf: { position: 'absolute', bottom: 6, left: 1, width: 13, height: 8, borderTopLeftRadius: 8, borderBottomRightRadius: 8 },
   flower: { position: 'absolute', left: 0, width: 0, height: 0 },
-  heart: { position: 'absolute', left: -5, top: -5, width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
+  heart: { position: 'absolute', left: -5, top: -5, width: 10, height: 10, borderRadius: 5, borderWidth: 2, zIndex: 2 },
   rings: { width: RING, height: RING },
   ring: { position: 'absolute' },
   doneRow: { flexDirection: 'row', gap: 2, marginTop: spacing.xs },
