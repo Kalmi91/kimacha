@@ -308,7 +308,7 @@ export default function TypedSentenceCard({
           )}
 
           {/* the same correct / wrong indicator on every card (colour + shape + ✓/✗ + text). */}
-          {result && <ResultBadge correct={result === 'correct'} label={result === 'correct' ? s.card.correct : s.card.wrong} align="center" />}
+          {result && <ResultBadge correct={result === 'correct'} label={result === 'correct' ? s.card.correct : s.card.wrong} align="center" noFigure />}
           {result === 'correct' && altOrder && (
             <Text testID="sentence-alt-order-note" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.altOrderNote(targetSentence)}</Text>
           )}

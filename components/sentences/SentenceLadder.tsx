@@ -119,6 +119,7 @@ function BuildStep({ entry, target, step, hints, onHint, onChecked, onResult }: 
       sourceHints={hints}
       onSourceHint={onHint}
       speakOnPress
+      noFigure
     />
   );
 }

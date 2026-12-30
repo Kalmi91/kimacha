@@ -21,6 +21,8 @@ import SpeakButton from '@/components/SpeakButton';
 import type { HintPiece } from '@/lib/sentenceHint';
 
 interface Props {
+  // The wrong verdict without the look's sad figure (Sentences tab).
+  noFigure?: boolean;
   sourceSentence: string;
   targetWords: string[];
   // Further right orders of the same tiles (word order task `accept`); the target stays the one that is shown.
@@ -56,7 +58,7 @@ interface Props {
   speakOnPress?: boolean;
 }
 
-export default function EasySentenceCard({ sourceSentence, targetWords, acceptWords, altOrderUsual, trapWords, onResult, onBuilt, onChecked, speechLocale, sourceSpeechLocale, gradeButtons = false, sourceHints, onSourceHint, speakerGender, spokenSentence, speakOnPress = false }: Props) {
+export default function EasySentenceCard({ sourceSentence, targetWords, acceptWords, altOrderUsual, trapWords, onResult, onBuilt, onChecked, speechLocale, sourceSpeechLocale, gradeButtons = false, sourceHints, onSourceHint, speakerGender, spokenSentence, speakOnPress = false, noFigure }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -241,7 +243,7 @@ export default function EasySentenceCard({ sourceSentence, targetWords, acceptWo
       </View>
 
       {/* the same correct / wrong indicator on every card (colour + shape + ✓/✗ + text). */}
-      {result && <ResultBadge correct={result === 'correct'} label={result === 'correct' ? s.card.correct : s.card.wrong} align="center" />}
+      {result && <ResultBadge correct={result === 'correct'} label={result === 'correct' ? s.card.correct : s.card.wrong} align="center" noFigure={noFigure} />}
       {altOrderShown && (
         <Text testID="sentence-alt-order-note" style={[styles.note, { color: colors.tabIconDefault }]}>{s.card.altOrderNote(altOrderUsual!)}</Text>
       )}

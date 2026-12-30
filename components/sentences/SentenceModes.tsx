@@ -30,7 +30,7 @@ import { START, adapt, loadAdapt, maxWordsAt, saveAdapt, type Adapt } from '@/li
 import { acceptedAnswers, checkTranslation, type SentenceCheck } from '@/lib/sentenceAnswers';
 import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
 import { newWordsIn, vocabularyOf, wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
-import { findTopic, mixedUp } from '@/lib/sentenceGrammar';
+import { mixedUp } from '@/lib/sentenceGrammar';
 import { MODE_LEVELS, type SentenceSet } from '@/lib/sentenceSet';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { MAX_MISSED, answerStream, cardsWithBelow, cardsWithMet, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps } from '@/lib/sentenceStream';
@@ -248,7 +248,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
     const topic = running ? mixedIn(typed) : undefined;
     const found =
       (topic && stream && task?.topic === topic.id ? similarGrammar(depsFor(learner, stream, length.len, talk), stream, topic, task.side) : null) ??
-      similarTo({ pair, typed, best: check(typed).best, dir, vocab: learner.vocab, avoid: running ? stream?.recent : undefined, pairs: set.pairs, source });
+      similarTo({ pair, typed, best: check(typed).best, dir, vocab: (running && known) || learner.vocab, avoid: running ? stream?.recent : undefined, pairs: set.pairs, source });
     similarMemo.current = { seq, typed, pair: found };
     return found;
   };
@@ -375,17 +375,10 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   const answer = { en: s.answerEn, es: s.answerEs, hu: s.answerHu, de: s.answerDe };
   const placeholder = dir === 'en-es' && !running && !alt ? answer[target] : field[dir === 'en-es' ? target : source];
 
-  // The forms to choose from, or that an earlier word comes back.
-  const tag = findTopic(target, task?.topic)?.label ?? (task?.kind === 'fresh' ? s.review : task?.talk ? s.forTalk : undefined);
-
   const top = (
     <View style={styles.top}>
-      {running && (tag !== undefined || !!stream?.right) && (
-        <View style={styles.row}>
-          <Text testID="stream-tag" style={[styles.tag, ink]}>{tag ?? ''}</Text>
-          {!!stream?.right && <Text testID="stream-today" style={[styles.small, muted]}>{s.today(stream.right)}</Text>}
-        </View>
-      )}
+      {/* No label for what the sentence practises (Kálmán 2026-12-30). */}
+      {running && !!stream?.right && <Text testID="stream-today" style={[styles.small, styles.today, muted]}>{s.today(stream.right)}</Text>}
       {mode === 'talk' && talk && talkData && line && (
         <>
           <Text style={[styles.small, muted]}>{`${set.partner} · ${talkData.title} · ${talk.lines.length} / ${talkData.turns.length}`}</Text>
@@ -452,8 +445,7 @@ const styles = StyleSheet.create({
   mode: { flexGrow: 1, flexShrink: 1, minHeight: tapTarget, borderRadius: radius.full, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   modeText: { fontSize: 14, fontWeight: fontWeight.semibold, textAlign: 'center' },
   top: { gap: spacing.sm, marginBottom: spacing.md },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
-  tag: { flex: 1, fontSize: 15, fontWeight: fontWeight.semibold },
+  today: { textAlign: 'right' },
   small: { fontSize: 13 },
   gloss: { fontSize: 15 },
   lines: { gap: spacing.sm },

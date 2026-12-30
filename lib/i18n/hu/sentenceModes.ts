@@ -18,8 +18,6 @@ const hu: typeof en = {
     again: 'Most egy hasonló mondat jön azzal a szóval, amit elrontottál',
     sameAgain: 'Most még egyszer ugyanaz a mondat jön',
     score: (right: number, all: number) => `${all} válaszból ${right} jó`,
-    review: 'Ismétlés',
-    forTalk: 'A következő beszélgetéshez',
     today: (n: number) => `Ma ${n} jó mondat`,
     slip: (words: string) => `Csak elütés, így is jó. Helyesen: ${words}`,
     // shown when the two forms were mixed up (lib/sentenceGrammar.ts)

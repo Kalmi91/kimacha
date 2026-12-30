@@ -25,6 +25,7 @@ export default function ResultBadge({
   borderless,
   verdict,
   beside,
+  noFigure,
 }: {
   correct: boolean;
   label?: string;
@@ -35,6 +36,8 @@ export default function ResultBadge({
   verdict?: boolean;
   /** A tall box: the sad figure stands beside the words. */
   beside?: boolean;
+  /** The words alone, without the look's sad figure (the Sentences tab, Kálmán 2026-12-30). */
+  noFigure?: boolean;
 }) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -51,7 +54,7 @@ export default function ResultBadge({
   const soft = correct && right?.gradient ? right : null;
   const softInk = soft ? soft.ink : ink;
   const sad = useSadLook();
-  if (sad && !correct && !verdict) return <SadVerdict text={text} testID={testID} align={align} beside={beside} />;
+  if (sad && !correct && !verdict) return <SadVerdict text={text} testID={testID} align={align} beside={beside} noFigure={noFigure} />;
   return (
     <View
       testID={testID}
