@@ -114,6 +114,17 @@ describe('the answers', () => {
     ['', false],
   ])('"%s" for "Nem iszom kávét."', (typed, ok) => expect(check(setOf('en'), water, typed, true).ok).toBe(ok));
 
+  it.each([
+    ['Öt alma a táskában van', 'A zacskóban öt alma van.', 'There are five apples in the bag.', true],
+    ['a zacskóban öt alma van', 'A zacskóban öt alma van.', 'There are five apples in the bag.', true],
+    ['A szatyorban van öt alma', 'A zacskóban öt alma van.', 'There are five apples in the bag.', true],
+    ['A füzet a zacskóban van', 'A füzet a táskában van.', 'The notebook is in the bag.', true],
+    ['A kenyér a táskában van', 'A kenyér a papírzacskóban van.', 'The bread is in the paper bag.', false],
+    ['Hat alma a táskában van', 'A zacskóban öt alma van.', 'There are five apples in the bag.', false],
+  ])('a bag is a táska, a zacskó or a szatyor: %s', (typed, hu, en, ok) => {
+    expect(check(setOf('en'), [hu, en, en], typed, true).ok).toBe(ok);
+  });
+
   it('takes every order of the parts, but no "Van a kulcs"', () => {
     expect(hungarianOrders('A kulcs ~ az asztalon ~ van.').map((o) => o.toLowerCase())).toEqual([
       'a kulcs az asztalon van.', 'a kulcs van az asztalon.', 'az asztalon a kulcs van.', 'az asztalon van a kulcs.',
