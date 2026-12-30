@@ -1,15 +1,20 @@
 // The sideload app keeps itself up to date (cloud/updates.ts serves it, scripts/app-update.mjs publishes). Two ways:
-//   - a JS update (lessons, looks, fixes) downloads by itself and runs from the next start on, or at once with "Restart"
+//   - a JS update (lessons, looks, fixes) downloads by itself, without a word, and runs from the next start on
 //   - a new APK (native change) is offered; one tap downloads and installs it
+// With the "Automatic updates" switch of the settings off, nothing is looked for until the learner asks in the settings.
 // Only a build with the update key does this: never the web, never the Play build (plugins/withSelfUpdate.js).
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { appBuildTag } from '@/lib/appBuild';
+import { clearFlag, isFlagSet, setFlag } from '@/lib/onceFlag';
 import { appInstaller } from '@/modules/app-installer';
 
 const BASE_URL = 'https://app.kimacha.com/updates';
 const CHECK_EVERY_MS = 60 * 60 * 1000;
+// Android can keep the app in memory for days. Back after this long is a new start too.
+const NEW_START_AFTER_MS = 30 * 60 * 1000;
+const MANUAL_KEY = 'kimacha.manualUpdates';
 
 // Metro inlines both; see lib/buildFlavor.ts.
 const updateKey = (): string | null => (process.env.EXPO_PUBLIC_PLAY_STORE === '1' ? null : process.env.EXPO_PUBLIC_KIMACHA_UPDATE_KEY || null);
@@ -21,7 +26,8 @@ export type NativeUpdate = { versionCode: number; version: string; parts: { byte
 
 export type UpdateState =
   | { step: 'idle' | 'checking' | 'latest' | 'offline' }
-  | { step: 'restart' }
+  /** Downloaded. `asked`: the learner looked for it, so the app says that it is there. */
+  | { step: 'restart'; asked: boolean }
   | { step: 'apk' | 'permission' | 'installing' | 'no-space' | 'failed'; apk: NativeUpdate }
   | { step: 'downloading'; apk: NativeUpdate; done: number };
 
@@ -32,6 +38,7 @@ const files = () => require('@dr.pogodin/react-native-fs') as typeof import('@dr
 
 let state: UpdateState = { step: 'idle' };
 let checkedAt = 0;
+let leftAt: number | null = null;
 const listeners = new Set<() => void>();
 
 function set(next: UpdateState): void {
@@ -69,12 +76,21 @@ async function newerApk(): Promise<NativeUpdate | null> {
   return apk.versionCode > Number(updates().runtimeVersion) ? apk : null;
 }
 
-/** Looks for an update; a JS update is downloaded right away. The automatic check (`byHand` false) runs at most once an hour. */
+export const autoUpdateOn = (): boolean => !isFlagSet(MANUAL_KEY);
+
+export function setAutoUpdate(on: boolean): void {
+  if (!on) return setFlag(MANUAL_KEY);
+  clearFlag(MANUAL_KEY);
+  void checkForUpdate();
+}
+
+/** Looks for an update; a JS update is downloaded right away. The automatic check (`byHand` false) runs at most once an hour,
+ *  and not at all when the learner switched it off. */
 export async function checkForUpdate(byHand = false): Promise<void> {
   if (!selfUpdateAvailable()) return;
   // something is found or running already
   if (!['idle', 'latest', 'offline'].includes(state.step)) return;
-  if (!byHand && Date.now() - checkedAt < CHECK_EVERY_MS) return;
+  if (!byHand && (!autoUpdateOn() || Date.now() - checkedAt < CHECK_EVERY_MS)) return;
   checkedAt = Date.now();
   set({ step: 'checking' });
   try {
@@ -85,7 +101,7 @@ export async function checkForUpdate(byHand = false): Promise<void> {
     const { isAvailable, isRollBackToEmbedded } = await updates().checkForUpdateAsync();
     if (!isAvailable && !isRollBackToEmbedded) return set({ step: 'latest' });
     await updates().fetchUpdateAsync();
-    set({ step: 'restart' });
+    set({ step: 'restart', asked: byHand });
   } catch (e) {
     console.warn('selfUpdate: check', e);
     checkedAt = 0; // the next time the app comes to the front it tries again
@@ -94,6 +110,22 @@ export async function checkForUpdate(byHand = false): Promise<void> {
 }
 
 export const restartToUpdate = (): Promise<void> => updates().reloadAsync();
+
+export function appLeft(): void {
+  leftAt = Date.now();
+}
+
+/** The app is in front again. After a long time away a downloaded update starts now, unless that would interrupt something (`busy`). */
+export function appBack(busy: () => boolean): void {
+  const longAway = leftAt !== null && Date.now() - leftAt >= NEW_START_AFTER_MS;
+  leftAt = null;
+  if (longAway && state.step === 'restart' && autoUpdateOn() && !busy()) {
+    restartToUpdate().catch((e) => console.warn('selfUpdate: restart', e)); // then it runs from the next cold start
+    return;
+  }
+  resumeInstall();
+  void checkForUpdate();
+}
 
 async function fetchPieces(apk: NativeUpdate): Promise<string[]> {
   const fs = files();
