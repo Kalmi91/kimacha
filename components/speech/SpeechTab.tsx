@@ -6,6 +6,7 @@ import SpeechDrill from '@/components/speech/SpeechDrill';
 import { awardXpThen } from '@/lib/xpAward';
 import SpeechIntro from '@/components/speech/SpeechIntro';
 import MariaChat from '@/components/speech/MariaChat';
+import MariaHome from '@/components/speech/MariaHome';
 import SpeechListen from '@/components/speech/SpeechListen';
 import SpeechList from '@/components/speech/SpeechList';
 import SpeechPlay from '@/components/speech/SpeechPlay';
@@ -59,7 +60,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 // direction, the open run (kept in the resume store after every answer: the tab always opens on the list, where the story of an
 // open run says "Continue" and goes on where the learner was, also after the app was killed) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'mariaChat';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'listen' | 'drill' | 'talk' | 'maria' | 'mariaChat';
 
 // Left for another tab, these give way to the list: the open run is saved, so nothing is lost. The end screen and the review of
 // the mistakes stay, their run is not saved any more.
@@ -185,7 +186,11 @@ export default function SpeechTab() {
   const backRef = useRef<() => boolean>(() => false);
   useEffect(() => {
     backRef.current = () => {
-      if (screen === 'listen' || screen === 'drill' || screen === 'talk' || screen === 'mariaChat') {
+      if (screen === 'talk' || screen === 'mariaChat') {
+        setScreen('maria');
+        return true;
+      }
+      if (screen === 'listen' || screen === 'drill' || screen === 'maria') {
         setScreen('list');
         return true;
       }
@@ -200,7 +205,7 @@ export default function SpeechTab() {
     };
   });
   useEffect(() => {
-    if (loaded && screen === 'list' && talkAvailable()) void loadChat(getDb()).then((c) => setMariaLine(unreadLine(c, Date.now())));
+    if (loaded && (screen === 'list' || screen === 'maria') && talkAvailable()) void loadChat(getDb()).then((c) => setMariaLine(unreadLine(c, Date.now())));
   }, [loaded, screen]);
   // A tap on her notification: whatever is open is left the way its back button does, then the chat opens.
   useEffect(() => {
@@ -267,6 +272,7 @@ export default function SpeechTab() {
     setScreen('intro');
   };
   const toList = () => setScreen('list');
+  const toMaria = () => setScreen('maria');
   const showDone = (s: SpeechStory, done: StoryRun) => {
     setStoryId(s.id);
     setRun(done);
@@ -282,10 +288,13 @@ export default function SpeechTab() {
     return <SpeechDrill target={target} source={source} strictAccents={strictAccents} micOk={micOk} onBack={toList} />;
   }
   if (screen === 'talk') {
-    return <SpeechTalk target={target} source={source} onBack={toList} />;
+    return <SpeechTalk target={target} source={source} onBack={toMaria} />;
   }
   if (screen === 'mariaChat') {
-    return <MariaChat source={source} onBack={toList} onTalk={() => setScreen('talk')} />;
+    return <MariaChat source={source} onBack={toMaria} onTalk={() => setScreen('talk')} />;
+  }
+  if (screen === 'maria') {
+    return <MariaHome line={mariaLine} onChat={() => setScreen('mariaChat')} onCall={() => setScreen('talk')} onBack={toList} />;
   }
   if (!story || screen === 'list') {
     return (
@@ -304,8 +313,7 @@ export default function SpeechTab() {
           setScreen('listen');
         }}
         onDrill={() => setScreen('drill')}
-        onTalk={() => setScreen('talk')}
-        onMaria={() => setScreen('mariaChat')}
+        onMaria={() => setScreen('maria')}
         mariaLine={mariaLine}
       />
     );

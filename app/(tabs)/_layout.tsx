@@ -146,7 +146,7 @@ export default function TabLayout() {
       return (
         <Pressable {...rest} style={sideStyle}>
           {icon}
-          <Text numberOfLines={1} style={[sideMenuStyles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
+          <Text numberOfLines={2} style={[sideMenuStyles.sideLabel, { color: labelColor, fontWeight: focused ? '700' : '400' }]}>{label}</Text>
         </Pressable>
       );
     };

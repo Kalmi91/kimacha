@@ -8,6 +8,7 @@ jest.mock('expo-router', () => {
   const React = require('react');
   const effects = new Set<{ run: () => void | (() => void); stop?: void | (() => void) }>();
   return {
+    router: { push: jest.fn() },
     useFocusEffect: (callback: () => void | (() => void)) => {
       React.useEffect(() => {
         const effect: { run: () => void | (() => void); stop?: void | (() => void) } = { run: callback };
@@ -221,6 +222,17 @@ describe('Speak tab: the list', () => {
     const view = await mount();
     expect(view.getByText('Bemutatkozás')).toBeTruthy();
     expect(view.getByText('Az új szomszéd')).toBeTruthy();
+    view.unmount();
+  });
+
+  it('three parts under their headings: speaking, listening with questions, plain listening, which opens its own screen', async () => {
+    const view = await mount();
+    const order = JSON.stringify(view.toJSON());
+    const places = [sx.speakSection, `speech-story-${story.id}`, sx.questionsSection, 'speech-listen-card-', 'speech-just-listen'].map((x) => order.indexOf(x));
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+    expect(places[0]).toBeGreaterThan(-1);
+    fireEvent.press(view.getByTestId('speech-just-listen'));
+    expect((require('expo-router') as { router: { push: jest.Mock } }).router.push).toHaveBeenCalledWith('/listening');
     view.unmount();
   });
 

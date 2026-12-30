@@ -46,6 +46,7 @@ const talkAndEnd = async (strong: boolean) => {
   await saveConsent(getDb());
   const view = render(<ThemeProvider><SpeechTab /></ThemeProvider>);
   await flush();
+  await press(view, 'speech-maria-card');
   await press(view, 'speech-talk-card');
   if (strong) {
     await press(view, 'speech-talk-settings-open');

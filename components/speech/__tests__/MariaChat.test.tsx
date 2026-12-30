@@ -12,7 +12,7 @@ jest.mock('@/lib/speech/talk/config', () => ({
 jest.mock('expo-notifications', () => require('@/test-utils/notifications').notificationsMock());
 
 import { act, fireEvent, render } from '@testing-library/react-native';
-import { Alert, Pressable, StyleSheet, TextInput } from 'react-native';
+import { Alert, BackHandler, Pressable, StyleSheet, TextInput } from 'react-native';
 
 import MariaRows from '@/components/settings/MariaRows';
 import SpeechTab from '@/components/speech/SpeechTab';
@@ -58,6 +58,7 @@ const press = async (view: View, testID: string) => {
 };
 const accept = async (view: View) => {
   await press(view, 'speech-maria-card');
+  await press(view, 'speech-chat-card');
   await press(view, 'speech-talk-adult');
   await press(view, 'speech-talk-consent-next');
 };
@@ -85,6 +86,7 @@ afterEach(() => {
 it('notice, opener, a reply, back and again, the next day, offline and Try again', async () => {
   const view = await mount();
   await press(view, 'speech-maria-card');
+  await press(view, 'speech-chat-card');
   expect(view.getByText(t().mariaChat.consent)).toBeTruthy();
   expect(n.scheduleNotificationAsync).not.toHaveBeenCalled();
   await press(view, 'speech-talk-adult');
@@ -109,6 +111,7 @@ it('notice, opener, a reply, back and again, the next day, offline and Try again
   view.unmount();
   const again = await mount();
   await press(again, 'speech-maria-card');
+  await press(again, 'speech-chat-card');
   expect(again.getByText('yo es Ana')).toBeTruthy();
   expect(again.getAllByTestId('maria-bubble-ai')).toHaveLength(2);
   again.unmount();
@@ -138,6 +141,19 @@ it('her card is the first on the list, above the levels and the stories', async 
   expect(order.indexOf('speech-maria-card')).toBeGreaterThan(-1);
   expect(order.indexOf('speech-maria-card')).toBeLessThan(order.indexOf('speech-levels'));
   expect(view.getByTestId('speech-maria-icon')).toBeTruthy();
+});
+
+it('her card opens her page: chat and call (beta); Back comes back to the page, then to the list', async () => {
+  const back = jest.spyOn(BackHandler, 'addEventListener');
+  const view = await mount();
+  await press(view, 'speech-maria-card');
+  expect(view.getByTestId('speech-talk-card-beta')).toBeTruthy();
+  await press(view, 'speech-talk-card');
+  expect(view.queryByTestId('maria-home')).toBeNull();
+  await act(async () => { back.mock.calls.at(-1)?.[1](); });
+  expect(view.getByTestId('maria-home')).toBeTruthy();
+  await press(view, 'maria-home-back');
+  expect(view.getByTestId('speech-levels')).toBeTruthy();
 });
 
 it('asks once more when the answer is too hard, and keeps the easier one', async () => {

@@ -9,7 +9,7 @@ import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
 import { useSkin } from '@/lib/useSkin';
 
-// The first card of the Speak tab: the chat with María. Her portrait is the active look's own drawing; a skin without a look has
+// The first card of the Speak tab, the way to María's page (MariaHome: chat or call). Her portrait is the active look's own drawing; a skin without a look has
 // none, and never borrows another's.
 
 interface Props {
@@ -29,7 +29,7 @@ export default function MariaCard({ line, onPress, style }: Props) {
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
         {skin.look && <Image testID="speech-maria-art" source={mariaArtFor(skin.look, mode)} style={styles.art} accessible={false} />}
         <View style={styles.text}>
-          <Text style={[styles.title, { color: colors.text }]}>{mx.cardTitle}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>María</Text>
           <Text testID="speech-maria-line" numberOfLines={2} style={[styles.teaser, { color: colors.textMuted }]}>{line ?? mx.cardTeaser}</Text>
         </View>
         <View testID="speech-maria-icon" style={[styles.icon, { backgroundColor: colors.tint }]}>

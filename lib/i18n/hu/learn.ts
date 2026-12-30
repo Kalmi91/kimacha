@@ -356,8 +356,11 @@ const hu: typeof en = {
   },
   // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
   mariaChat: {
-    cardTitle: 'María · Chat',
-    cardTeaser: 'Írj spanyolul Maríának.',
+    cardTeaser: 'Csevegés és hívás, spanyolul.',
+    chatTitle: 'Csevegés',
+    chatTeaser: 'Írjatok egymásnak spanyolul, mint két barát.',
+    callTitle: 'Hívás',
+    callTeaser: 'Beszélj vele élőszóban, spanyolul.',
     consent: 'Amit írsz, az az AI-szolgáltatóhoz kerül. María rövid jegyzeteket tart rólad ezen a telefonon és az app biztonsági mentésében. A beszélgetések bekerülhetnek az app tulajdonosának naplójába, ha ebben a verzióban van ilyen. María naponta egy értesítést küld; a Beállítások, Tanulás alatt kikapcsolhatod.',
     writing: 'María ír…',
     placeholder: 'Írj Maríának',
@@ -373,6 +376,10 @@ const hu: typeof en = {
     cancel: 'Mégse',
   },
   speechTab: {
+    speakSection: 'Beszéd',
+    questionsSection: 'Hallgatás kérdésekkel',
+    justListenTitle: 'Felvételek és hangoskönyvek',
+    justListenTeaser: 'Csak hallgatni, kérdések nélkül.',
     levelPickerLabel: 'Történetek szintje',
     levelOptionA11y: (level: string) => `${level} szint`,
     emptyLevel: 'Ezen a szinten még nincs történet.',

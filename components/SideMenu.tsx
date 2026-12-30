@@ -37,7 +37,7 @@ export const SIDE_MENU_ROUTES: Record<string, Item> = {
   'settings-voice': 'settings',
   'settings-data': 'settings',
   credits: 'settings',
-  listening: 'practice',
+  listening: 'speak',
 };
 
 // A lighter shade under the pointer on a filled side bar (Kitchen radio's green, Race day's black) (translucent white over the bar).
@@ -77,7 +77,7 @@ export default function SideMenu({ active }: { active: Item }) {
             ]}
           >
             <View style={[styles.slot, big && styles.slotBig]}>{look ? lookTabIcon(symbol, focused, look, g) : <SymbolView name={symbol} tintColor={sideLabelColor(focused, look, g)} size={28} />}</View>
-            <Text numberOfLines={1} style={[sideMenuStyles.sideLabel, { color: sideLabelColor(focused, look, g), fontWeight: focused ? '700' : '400' }]}>{label}</Text>
+            <Text numberOfLines={2} style={[sideMenuStyles.sideLabel, { color: sideLabelColor(focused, look, g), fontWeight: focused ? '700' : '400' }]}>{label}</Text>
           </Pressable>
         );
       })}

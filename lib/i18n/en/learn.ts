@@ -391,8 +391,11 @@ export default {
   },
   // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
   mariaChat: {
-    cardTitle: 'María · Chat',
-    cardTeaser: 'Write with María in Spanish.',
+    cardTeaser: 'Chat and call, in Spanish.',
+    chatTitle: 'Chat',
+    chatTeaser: 'Text each other in Spanish, like two friends.',
+    callTitle: 'Call',
+    callTeaser: 'Talk to her out loud, in Spanish.',
     consent: 'What you write goes to the AI provider. María keeps short notes about you on this phone and in your app backup. Chats may be saved to the app owner’s log, where this build has one. María sends one notification a day; you can switch it off in Settings, Learning.',
     writing: 'María is writing…',
     placeholder: 'Write to María',
@@ -409,6 +412,10 @@ export default {
   },
   // Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into (components/speech/).
   speechTab: {
+    speakSection: 'Speaking',
+    questionsSection: 'Listening with questions',
+    justListenTitle: 'Recordings and audiobooks',
+    justListenTeaser: 'Just listening, no questions.',
     levelPickerLabel: 'Story level',
     levelOptionA11y: (level: string) => `Level ${level}`,
     emptyLevel: 'No stories at this level yet.',

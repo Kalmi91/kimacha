@@ -358,8 +358,11 @@ const de: typeof en = {
   },
   // The written chat with María on the Speak tab (components/speech/MariaChat.tsx).
   mariaChat: {
-    cardTitle: 'María · Chat',
-    cardTeaser: 'Schreib María auf Spanisch.',
+    cardTeaser: 'Chat und Anruf, auf Spanisch.',
+    chatTitle: 'Chat',
+    chatTeaser: 'Schreibt euch auf Spanisch, wie zwei Freunde.',
+    callTitle: 'Anruf',
+    callTeaser: 'Sprich mit ihr laut auf Spanisch.',
     consent: 'Was du schreibst, geht an den KI-Anbieter. María behält kurze Notizen über dich auf diesem Telefon und in deiner App-Sicherung. Chats können im Protokoll des App-Inhabers gespeichert werden, wenn diese Version eines hat. María schickt eine Benachrichtigung pro Tag; du kannst sie unter Einstellungen, Lernen ausschalten.',
     writing: 'María schreibt…',
     placeholder: 'Schreib an María',
@@ -375,6 +378,10 @@ const de: typeof en = {
     cancel: 'Abbrechen',
   },
   speechTab: {
+    speakSection: 'Sprechen',
+    questionsSection: 'Hören mit Fragen',
+    justListenTitle: 'Aufnahmen und Hörbücher',
+    justListenTeaser: 'Einfach zuhören, ohne Fragen.',
     levelPickerLabel: 'Niveau der Geschichten',
     levelOptionA11y: (level: string) => `Niveau ${level}`,
     emptyLevel: 'Auf diesem Niveau gibt es noch keine Geschichten.',

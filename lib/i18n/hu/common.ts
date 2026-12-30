@@ -70,7 +70,7 @@ const hu: typeof en = {
     pcic: 'Szavak',
     practice: 'Gyakorlás',
     sentences: 'Mondatok',
-    speak: 'Beszéd',
+    speak: 'Beszéd és Hallgatás',
     comingSoon: 'Hamarosan',
     community: 'Közösség',
   },

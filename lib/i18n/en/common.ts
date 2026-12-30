@@ -72,7 +72,7 @@ export default {
     // the two beta tabs (Settings -> Beta) and the line on their placeholder screens.
     practice: 'Practice',
     sentences: 'Sentences',
-    speak: 'Speak',
+    speak: 'Speaking & Listening',
     comingSoon: 'Coming soon',
     community: 'Community',
   },
