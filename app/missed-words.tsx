@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, ScrollView } from 'react-native';
+import { StyleSheet, View, ScrollView, type TextInput } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Text } from '@/components/KText';
@@ -57,6 +57,7 @@ export default function MissedWordsScreen() {
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
   const [other, setOther] = useState<RightButOther | null>(null);
   const [cardSeq, setCardSeq] = useState(0);
+  const inputRef = useRef<TextInput>(null);
   const busyRef = useRef(false);
   const mountedRef = useRef(true);
   const { dockLift } = useDockLift();
@@ -100,7 +101,7 @@ export default function MissedWordsScreen() {
     busyRef.current = true;
     try {
       // The picked article and the typed word are graded together, as on the Learn card (lib/learn/usePcicSession.ts).
-      const answer = composeAnswer(articlePicker ? pick : '', typed);
+      const answer = composeAnswer(articlePicker ? pick : '', typed, target);
       const grade = preferExampleForm(gradeCardAnswer(answer, current.item, strict, target), answerText, exampleIn(current.item, target));
       const knew = suggestedGrade(grade) === 'good';
       // Another right word or form: a free retry, as on the Learn card.
@@ -116,7 +117,7 @@ export default function MissedWordsScreen() {
       const cleared = next?.state === 'cleared';
       setRound((r) => [{ ...r[0], misses: next?.misses ?? r[0].misses, streak: next?.streak ?? r[0].streak }, ...r.slice(1)]);
       setTyped(answer);
-      if (grade.match !== 'exact') setPick(articleOf(grade.best, target));
+      setPick(articleOf(grade.best, target));
       setResult({ grade, knew, cleared });
       if (mountedRef.current) speakRevealed(grade.best, current.item, target);
     } finally {
@@ -166,12 +167,13 @@ export default function MissedWordsScreen() {
             </Text>
             <PromptWord word={wordIn(current.item, sourceLang) ?? ''} lang={sourceLang} speakTestID="missed-words-prompt-speak" onSpeak={() => speak(wordIn(current.item, sourceLang) ?? '', speechLang(sourceLang))} />
             <View style={pcicStyles.sectionRow}>{pos ? <PosChip pos={pos} /> : null}</View>
-            <ArticleRow item={current.item} target={target} answerText={answerText} pick={pick} onPick={setPick} disabled={!!result} />
+            <ArticleRow item={current.item} target={target} answerText={answerText} pick={pick} onPick={setPick} typed={typed} onTyped={setTyped} inputRef={inputRef} disabled={!!result} />
             <AnswerInput
               testID="missed-words-input"
               target={target}
               cardKey={`missed-${current.item.id}-${cardSeq}`}
               style={styles.input}
+              inputRef={inputRef}
               value={typed}
               onChangeText={setTyped}
               editable={!result}

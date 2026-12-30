@@ -779,7 +779,7 @@ export function usePcicSession() {
     if (!current || !currentItem || !answerText) return;
     // A stale Check (old render after the card was graded) or one during a grade/undo/skip does nothing (C41).
     if (actedRef.current === `${cardSeq}|${loadSeq}` || gradingRef.current || undoingRef.current || pendingSkipRef.current > 0) return;
-    const answer = composeAnswer(pickerOnRef.current ? articlePick : '', typedAnswer);
+    const answer = composeAnswer(pickerOnRef.current ? articlePick : '', typedAnswer, target);
     // On reveal the correct target-language form is always spoken.
     // For a sentence item, an answer without the pronoun is also accepted.
     // Hungarian sentences also accept the curated other word orders (this path has no dictation mode).
@@ -815,7 +815,7 @@ export function usePcicSession() {
     setGrade(g);
     if (g.accentOnly && target === 'hu') noteHuAccentForgiven();
     if (target === 'hu' && suggestedGrade(g) === 'again') noteWrongAnswer();
-    if (g.match !== 'exact') setArticlePick(articleOf(g.best, target));
+    setArticlePick(articleOf(g.best, target));
     speakRevealed(g.best);
   };
 

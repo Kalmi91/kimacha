@@ -67,10 +67,48 @@ function articleCanApply(answer: string, lang: string): boolean {
   return !/\s/.test(trimmed);
 }
 
-/** What the grader sees: the chosen article and the typed word in one string. */
-export function composeAnswer(pick: ArticlePick, typed: string): string {
+/**
+ * The article typed by hand at the start of the field ("la champ"), with the text on its two sides. A space has to
+ * stand after it: "la" alone can still become "lado", "el" can become "elefante".
+ */
+function typedArticle(typed: string, lang: string): { before: string; word: string; after: string } | null {
+  const m = /^(\s*)(\S+)(\s[\s\S]*)$/.exec(typed);
+  return m && articleOf(m[2], lang) ? { before: m[1], word: m[2], after: m[3] } : null;
+}
+
+/** The button that is lit: the article typed in the field if there is one (that is what gets graded), else the picked one. */
+export function shownArticle(pick: ArticlePick, typed: string, lang: string): ArticlePick {
+  const own = typedArticle(typed, lang);
+  return own ? articleOf(own.word, lang) : pick;
+}
+
+/**
+ * A press on an article button. User feedback: "if I write la champ and realise it is el, a press on el should
+ * delete the la there and write el". Only an article typed at the start of the field is swapped (⊘ takes it out),
+ * every other character stays; without one the press only sets the button, as before.
+ */
+export function pressArticle(opt: ArticlePick, pick: ArticlePick, typed: string, lang: string): { pick: ArticlePick; typed: string } {
+  const own = typedArticle(typed, lang);
+  if (!own) return { pick: pick === opt ? '' : opt, typed };
+  if (articleOf(own.word, lang) === opt) return { pick: '', typed };
+  if (!opt) return { pick: '', typed: own.before + own.after.trimStart() };
+  const capital = own.word[0] !== own.word[0].toLowerCase();
+  return { pick: '', typed: own.before + (capital ? opt[0].toUpperCase() + opt.slice(1) : opt) + own.after };
+}
+
+/**
+ * True while the field holds nothing but an article without a space, other than the pressed one: "la" may be the article
+ * or the start of "lado", so the press leaves it, and the swap comes with the space (components/learn/AnswerPrompt.tsx).
+ */
+export function maybeArticle(opt: ArticlePick, typed: string, lang: string): boolean {
+  const word = typed.trimStart();
+  return !!opt && !/\s/.test(word) && articleOf(word, lang) !== '' && articleOf(word, lang) !== opt;
+}
+
+/** What the grader sees: the chosen article and the typed word in one string; an article typed in the field wins over the button. */
+export function composeAnswer(pick: ArticlePick, typed: string, lang = 'es'): string {
   const body = typed.trim();
-  if (!pick) return body;
+  if (!pick || typedArticle(typed, lang)) return body;
   if (!body) return pick;
   return `${pick} ${body}`;
 }

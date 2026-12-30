@@ -64,6 +64,21 @@ describe('missed-words screen', () => {
     expect((await db.getGameProgress(MISSED_GAME_ID)).find((r) => r.itemId === bird.id)?.data).toEqual({ misses: 2, streak: 3 });
   });
 
+  it('an article button swaps the article typed by hand, and the new one is graded', async () => {
+    const bird = PCIC_LEVELS.flatMap((l) => pcicItemsForLevel(l)).find((i) => i.es === 'el pájaro')!;
+    const db = getDb();
+    await db.resetGameProgress(MISSED_GAME_ID);
+    await db.setGameProgress(MISSED_GAME_ID, '__seeded', 'done');
+    await db.setGameProgress(MISSED_GAME_ID, bird.id, 'active', { misses: 2, streak: 3 });
+    const view = open();
+    fireEvent.changeText(await view.findByTestId('missed-words-input'), 'la pájaro');
+    fireEvent.press(view.getByLabelText('el'));
+    expect(view.getByTestId('missed-words-input').props.value).toBe('el pájaro');
+    fireEvent.press(view.getByTestId('missed-words-check'));
+    await waitFor(() => expect(view.getByTestId('missed-words-result')).toBeTruthy());
+    expect((await db.getGameProgress(MISSED_GAME_ID)).find((r) => r.itemId === bird.id)?.data).toEqual({ misses: 2, streak: 4 });
+  });
+
   it('5 right answers in a row clear the word', async () => {
     await seed(1, 0);
     const view = open();

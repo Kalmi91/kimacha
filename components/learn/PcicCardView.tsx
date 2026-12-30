@@ -450,7 +450,7 @@ export default function PcicCardView({
       </View>
       {!otherNote && <HuAnswerHint item={currentItem} target={target} answerText={answerText} style={[styles.hintText, { color: colors.tabIconDefault }]} />}
       {noteOpen && <CardNote note={currentItem.note} lesson={noteLessonFor(currentItem.noteLesson, target, sourceLang)} image={currentItem.image} colors={colors} />}
-      <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} disabled={!!grade} />
+      <ArticleRow item={currentItem} target={target} answerText={answerText} pick={articlePick} onPick={setArticlePick} typed={typedAnswer} onTyped={setTypedAnswer} inputRef={inputRef} disabled={!!grade} />
       {!fieldBesidePrompt && otherNote}{!fieldBesidePrompt && field.row}{!fieldBesidePrompt && field.input}
     </>
   );
