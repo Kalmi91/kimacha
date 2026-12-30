@@ -52,7 +52,10 @@ const press = async (view: View, testID: string) => {
   fireEvent.press(view.getByTestId(testID));
   await flush();
 };
-const openTalk = (view: View) => press(view, 'speech-talk-card');
+const openTalk = async (view: View) => {
+  await press(view, 'speech-maria-card');
+  await press(view, 'speech-talk-card');
+};
 const startTalk = async (view: View) => {
   await openTalk(view);
   await press(view, 'speech-talk-go');
@@ -83,16 +86,16 @@ afterEach(() => setLanguage('en'));
 describe('Speak tab: the AI conversation card (R1)', () => {
   it('shows only where the conversation exists and the target is Spanish', async () => {
     const view = await mount();
-    expect(view.getByTestId('speech-talk-card')).toBeTruthy();
+    expect(view.getByTestId('speech-maria-card')).toBeTruthy();
     view.unmount();
     (talkAvailable as jest.Mock).mockReturnValue(false);
     const off = await mount();
-    expect(off.queryByTestId('speech-talk-card')).toBeNull();
+    expect(off.queryByTestId('speech-maria-card')).toBeNull();
     off.unmount();
     (talkAvailable as jest.Mock).mockReturnValue(true);
     await getDb().setOnboarding('hu', 'en');
     const other = await mount();
-    expect(other.queryByTestId('speech-talk-card')).toBeNull();
+    expect(other.queryByTestId('speech-maria-card')).toBeNull();
     other.unmount();
   });
 });
