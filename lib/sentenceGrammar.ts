@@ -15,6 +15,8 @@ export interface GrammarTopic {
   id: TopicId;
   /** The lowest level that practises it. */
   level: PcicLevel;
+  /** The cards of its forms, where the forms count as known without a card (lib/knownSentence.ts): at A1 they have to be met first. */
+  needs?: readonly string[];
   /** How a sentence of each side is told, in lower case. */
   sides: Record<string, RegExp>;
 }
@@ -28,7 +30,7 @@ export const TOPICS: Record<ModeLang, readonly GrammarTopic[]> = {
     { id: 'ser-estar', level: 'A1', sides: { ser: word('soy|eres|es|somos|son'), estar: ESTAR } },
     { id: 'hay-estar', level: 'A1', sides: { hay: word('hay'), estar: ESTAR } },
     { id: 'tener-estar', level: 'A1', sides: { tener: word('tengo|tienes|tiene|tenemos|tienen'), estar: ESTAR } },
-    { id: 'muy-mucho', level: 'A1', sides: { muy: word('muy'), mucho: word('much[oa]s?') } },
+    { id: 'muy-mucho', level: 'A1', needs: ['o64', 'o66'], sides: { muy: word('muy'), mucho: word('much[oa]s?') } },
     { id: 'gusta-gustan', level: 'A1', sides: { gusta: word('gusta'), gustan: word('gustan') } },
     { id: 'por-para', level: 'A2', sides: { por: word('por'), para: word('para') } },
     { id: 'saber-conocer', level: 'A2', sides: { saber: word('sé|sabes|sabe|sabemos|saben'), conocer: word('conozco|conoces|conoce|conocemos|conocen') } },

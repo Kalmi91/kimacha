@@ -124,6 +124,15 @@ describe('a beginner', () => {
     expect(new Set(tasks.map((t) => t.pair[0])).size).toBe(20);
   });
 
+  it('is not asked "Como mucho." before comer, "Es la una." before uno, nor muy / mucho before both were met', () => {
+    const texts = (words: number) => [1, 2, 3].flatMap((n) => play(learner('es', 'en', 'A1', words, START.len + n - 1, met), 40).tasks);
+    const first = texts(10);
+    expect(first.map((t) => t.pair[0]).filter((text) => /^(No )?como (?!tú)|la una\./i.test(text))).toEqual([]);
+    expect(first.map((t) => t.topic)).not.toContain('muy-mucho');
+    expect(texts(70).map((t) => t.topic)).toContain('muy-mucho');
+    expect(texts(70).some((t) => /^(No )?como \p{L}/iu.test(t.pair[0]))).toBe(true);
+  });
+
   it.each([['es', 'en'], ['hu', 'en'], ['de', 'hu'], ['en', 'hu']] as const)('%s from %s: with no word yet the same few do not go round, and "Yo no." is not asked', (target, source) => {
     const { tasks } = play(learner(target, source, 'A1', 0), 12);
     expect(new Set(tasks.map((t) => t.pair[0])).size).toBeGreaterThanOrEqual(6);

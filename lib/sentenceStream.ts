@@ -138,19 +138,27 @@ function shuffled<T>(list: readonly T[], random: () => number): T[] {
   return out;
 }
 
+// "como" (like) and "una" (a) need no card, but in "Como mucho." and "Es la una." they are the verb comer and the hour.
+const OTHER_WORD: readonly { said: RegExp; needs: string }[] = [
+  { said: /(?<!(?:soy|es|canta|duerme|pronto|tan \p{L}+) )(?<!\p{L})como(?! (?:tú|yo|él|ella|siempre)(?!\p{L}))(?!\p{L})/u, needs: 'comes' },
+  { said: /(?<!\p{L})la una(?!\p{L}| \p{L})/u, needs: 'uno' },
+];
+const meansKnown = (lang: ModeLang, text: string, words: ReadonlySet<string>): boolean =>
+  lang !== 'es' || OTHER_WORD.every(({ said, needs }) => words.has(needs) || !said.test(text.toLowerCase()));
+
 // Whether a sentence can be read is asked again and again for the same words (Hungarian endings make it slow): kept for each vocabulary.
 const asked = new WeakMap<ReadonlySet<string>, Map<string, boolean>>();
 function readable({ lang, level }: StreamDeps, text: string, words: ReadonlySet<string>): boolean {
   let answers = asked.get(words);
   if (!answers) asked.set(words, (answers = new Map()));
   let answer = answers.get(text);
-  if (answer === undefined) answers.set(text, (answer = isSentenceKnownIn(text, lang, words, asDeLevel(level) ?? 'A1')));
+  if (answer === undefined) answers.set(text, (answer = meansKnown(lang, text, words) && isSentenceKnownIn(text, lang, words, asDeLevel(level) ?? 'A1')));
   return answer;
 }
 
 /** Whether all of a sentence can be read but one word, one of the next words of the level (its meaning stands with it). */
 function almostReadable(deps: StreamDeps, text: string): boolean {
-  return readable(deps, text, deps.vocab.wider) && new Set(unknownTokensIn(text, deps.lang, deps.vocab.known)).size <= 1;
+  return readable(deps, text, deps.vocab.wider) && meansKnown(deps.lang, text, deps.vocab.known) && new Set(unknownTokensIn(text, deps.lang, deps.vocab.known)).size <= 1;
 }
 
 /** The words that are known with no card at all (yo, no, como): a sentence of these alone ("Yo no.") builds nothing. */
@@ -195,7 +203,8 @@ export function hasEnough(deps: StreamDeps): boolean {
 }
 
 function grammarTask(deps: StreamDeps, state: Stream, recent: ReadonlySet<string>): { task: Task; topic: string; left: number } | null {
-  const own = topicsAt(deps);
+  const met = deps.level === 'A1' ? new Set(deps.cards.filter(isLearnedCard).map((c) => c.itemId)) : null;
+  const own = topicsAt(deps).filter((topic) => !met || !topic.needs || topic.needs.every((id) => met.has(id)));
   // the one that goes wrong most, then the one that was practised longest ago
   const order = [...own].sort((a, b) => (state.weak[b.id] ?? 0) - (state.weak[a.id] ?? 0) || state.topics.lastIndexOf(a.id) - state.topics.lastIndexOf(b.id));
   const running = state.topicLeft > 0 ? own.find((topic) => topic.id === state.topic) : undefined;
