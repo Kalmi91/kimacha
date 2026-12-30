@@ -43,11 +43,12 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
   const big = wide && !HeaderOrnament && styles.wideTitle;
   // the longest title: on a phone it breaks into two lines in the older skins, whose ornament under it needs the rest of the height
   const twoLines = name === 'speak' && !wide && !g.soft && (HeaderOrnament ? styles.ornamentTitle : styles.twoLineTitle);
+  const lines = name === 'speak' ? 2 : 1;
   const title = HeaderOrnament ? (
     <HeaderOrnament>
       <Text
         variant="title"
-        numberOfLines={beta ? 2 : undefined}
+        numberOfLines={beta ? lines : undefined}
         style={[
           g.brutal
             ? { color: g.ink, fontSize: 17, fontWeight: '500', textTransform: 'uppercase' }
@@ -62,7 +63,7 @@ function TabHeaderTitle({ onLayout, row, ...props }: ComponentProps<typeof Heade
     </HeaderOrnament>
   ) : (
     // with a row under it the title grows only a little with a large system font: the header's height is fixed
-    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} numberOfLines={beta ? 2 : 1} style={[props.style, big, twoLines]} onLayout={beta || row ? undefined : onLayout} />
+    <HeaderTitle {...props} maxFontSizeMultiplier={row ? 1.15 : undefined} numberOfLines={lines} style={[props.style, big, twoLines]} onLayout={beta || row ? undefined : onLayout} />
   );
   if (row) return <View onLayout={onLayout}>{row(title)}</View>;
   if (!beta) return title;

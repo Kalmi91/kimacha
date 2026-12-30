@@ -140,7 +140,8 @@ describe('beta tab headers', () => {
     for (const tab of betaTabs) {
       const header = within(view.getByTestId(`header-${tab}`));
       expect(header.getByTestId('decor-deco-divider')).toBeTruthy();
-      expect(header.getByText(t().tabs[tab]).props.numberOfLines).toBe(1);
+      // only the longest title, "Speaking & Listening", may break into two lines
+      expect(header.getByText(t().tabs[tab]).props.numberOfLines).toBe(tab === 'speak' ? 2 : 1);
       expect(header.getByTestId(`beta-sticker-${tab}`)).toBeTruthy();
     }
     expect(within(view.getByTestId('header-stats')).getByTestId('decor-deco-divider')).toBeTruthy();
