@@ -18,8 +18,6 @@ const de: typeof en = {
     again: 'Jetzt kommt ein ähnlicher Satz mit dem Wort, das falsch war',
     sameAgain: 'Jetzt kommt derselbe Satz noch einmal',
     score: (right: number, all: number) => `${right} von ${all} Antworten richtig`,
-    review: 'Wiederholung',
-    forTalk: 'Für das nächste Gespräch',
     today: (n: number) => (n === 1 ? 'Heute 1 richtiger Satz' : `Heute ${n} richtige Sätze`),
     slip: (words: string) => `Nur ein Tippfehler, das zählt. Richtig: ${words}`,
     // shown when the two forms were mixed up (lib/sentenceGrammar.ts)

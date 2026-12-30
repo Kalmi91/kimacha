@@ -16,8 +16,6 @@ export default {
     again: 'Next comes a similar sentence with the word you missed',
     sameAgain: 'Next comes the same sentence once more',
     score: (right: number, all: number) => `${right} of ${all} answers right`,
-    review: 'Review',
-    forTalk: 'For the next conversation',
     today: (n: number) => (n === 1 ? '1 right sentence today' : `${n} right sentences today`),
     slip: (words: string) => `Just a slip, it counts. Correct spelling: ${words}`,
     // shown when the two forms were mixed up (lib/sentenceGrammar.ts)
