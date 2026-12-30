@@ -8,7 +8,7 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('@/lib/answerLog', () => jest.requireActual('@/lib/answerLog.web'));
 jest.mock('@/data/pcic', () => {
-  const mockWord = (id: string, order: number, en: string, word: string) => ({ id, order, en, es: word, de: word, hu: word, kind: 'word', section: 'Test' });
+  const mockWord = (id: string, order: number, en: string, word: string) => ({ id, order, en, es: word, de: word, hu: word, kind: 'word', section: 'Test', pos: en.startsWith('to ') ? 'verb' : 'noun' });
   const items = [
     mockWord('b-1', 0, 'to trust', 'bízik'),
     mockWord('b-2', 1, 'to trust', 'megbízik'),
@@ -83,6 +83,10 @@ it('gives a free retry for the other word, then grades as usual', async () => {
   await check(hook, 'bízik');
   expect(hook.result.current.grade?.match).toBe('exact');
   expect(hook.result.current.otherWord).toBeNull();
+  // the result still knows the other word (typed twice, kept once), to say how the two differ; the next card does not
+  expect(hook.result.current.otherWords).toEqual(['megbízik']);
+  await act(async () => { await hook.result.current.handleGrade('good'); });
+  expect(hook.result.current.otherWords).toBeUndefined();
 });
 
 it('takes the think time from the graded Check, not from the free one', async () => {
@@ -152,4 +156,12 @@ it('asks for the focus again after the blur of Enter, on every notice', async ()
   }
   jest.useRealTimers();
   await getDb().setIntroCard(true);
+});
+
+it('keeps another form of the word too, to say how the two forms differ', async () => {
+  const hook = await open('hu');
+  await check(hook, 'bízni');
+  expect(hook.result.current.otherWordIsForm).toBe(true);
+  await check(hook, 'bízik');
+  expect(hook.result.current.otherWords).toEqual(['bízni']);
 });

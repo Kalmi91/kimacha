@@ -114,3 +114,22 @@ it.each([
   os.restore();
   expect(view.getByPlaceholderText(t().card.typeIn(target)).props.submitBehavior).toBe(expected);
 });
+
+describe('the difference after the answer', () => {
+  const card: PcicCardViewProps = {
+    ...props, target: 'es', languagePair: 'en→es', current: { ...current, itemId: 'o870' }, currentItem: { id: 'o870', es: 'fuera', en: 'outside', kind: 'word', section: '', order: 1 } as PcicCardViewProps['currentItem'],
+    answerText: 'fuera', promptSource: 'outside', typedAnswer: 'fuera', grade: { best: 'fuera', match: 'exact' }, nextGrade: 'good',
+  } as PcicCardViewProps;
+
+  it('explains the asked word and the other right word typed before it', () => {
+    const view = render(<PcicCardView {...card} otherWords={['afuera']} />);
+    const lines = view.getAllByTestId('word-difference-line');
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toHaveTextContent(/^fuera = /);
+    expect(lines[1]).toHaveTextContent(/^afuera = /);
+  });
+
+  it('is not there when no other word was typed', () => {
+    expect(render(<PcicCardView {...card} />).queryByTestId('word-difference')).toBeNull();
+  });
+});

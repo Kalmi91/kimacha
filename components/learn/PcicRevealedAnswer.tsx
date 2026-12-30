@@ -40,6 +40,7 @@ export default function PcicRevealedAnswer({
   show,
   noArt,
   compact,
+  otherWords,
   shrink = 0,
 }: {
   colors: (typeof Colors)['light'];
@@ -64,6 +65,8 @@ export default function PcicRevealedAnswer({
   shrink?: number;
   /** Still no room without the picture: the lines of the box stand closer. */
   compact?: boolean;
+  /** The other right words typed on this card before the answer. */
+  otherWords?: readonly string[];
 }) {
   // The old button row's interval preview per grade (lib/sm2.ts
   // sm2PreviewDays), formatted with i18n (not only in Hungarian).
@@ -80,7 +83,7 @@ export default function PcicRevealedAnswer({
     <>
       {/* a single right / wrong signal, identical on every card: the answer box (border + ✓/✗ + text). */}
       {show !== 'grades' && <AnswerFeedbackBox correct={nextGrade === 'good'} testID="pcic-result-box" badgeTestID="pcic-result-badge" frame picture={compact ? null : picture} style={[styles.resultSection, show === 'answer' && styles.beside, compact && styles.compactBox]}>
-        <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} noArt={noArt} compact={compact} />
+        <RevealedAnswerBody colors={colors} s={s} typedAnswer={typedAnswer} grade={grade} nextGrade={nextGrade} currentItem={currentItem} target={target} sourceLang={sourceLang} noArt={noArt} compact={compact} otherWords={otherWords} />
       </AnswerFeedbackBox>}
 
       {/* the old (pre-PR #27) Knew it / Didn't know

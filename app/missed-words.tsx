@@ -28,6 +28,7 @@ import { speechLang } from '@/lib/languages';
 import { speak, speakAuto, stopSpeaking } from '@/lib/speech';
 import { useStopSpeechOnLeave } from '@/lib/say';
 import { speakRevealed } from '@/lib/learn/speakRevealed';
+import { addWord, useWordDifferences } from '@/lib/learn/wordDifference';
 import { gradeCardAnswer } from '@/lib/learn/wordAnswer';
 import { rightButOther, type RightButOther } from '@/lib/learn/otherCardWord';
 import OtherWordNote from '@/components/learn/OtherWordNote';
@@ -46,6 +47,7 @@ export default function MissedWordsScreen() {
   const { refresh } = useLearner();
   const [target, setTarget] = useState<Lang>('es');
   const [sourceLang, setSourceLang] = useState<Lang>('en');
+  useWordDifferences(target, sourceLang);
   const [strict, setStrict] = useState(false);
   const [articlePicker, setArticlePicker] = useState(true);
   const [pick, setPick] = useState<ArticlePick>('');
@@ -56,6 +58,7 @@ export default function MissedWordsScreen() {
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<{ grade: PcicGrade; knew: boolean; cleared: boolean } | null>(null);
   const [other, setOther] = useState<RightButOther | null>(null);
+  const [others, setOthers] = useState<{ seq: number; words: string[] }>({ seq: -1, words: [] });
   const [cardSeq, setCardSeq] = useState(0);
   const inputRef = useRef<TextInput>(null);
   const busyRef = useRef(false);
@@ -108,6 +111,7 @@ export default function MissedWordsScreen() {
       const right = knew ? null : rightButOther(answer, current.item, sourceLang, target, strict);
       setOther(right);
       if (right) {
+        setOthers((was) => ({ seq: cardSeq, words: addWord(was.seq === cardSeq ? was.words : [], right.word) }));
         setTyped('');
         setPick('');
         return;
@@ -183,7 +187,7 @@ export default function MissedWordsScreen() {
             {result ? (
               <>
                 <AnswerFeedbackBox correct={result.knew} testID="missed-words-result" frame picture={picture} style={styles.resultBox}>
-                  <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} />
+                  <RevealedAnswerBody colors={colors} s={s} typedAnswer={typed} grade={result.grade} nextGrade={result.knew ? 'good' : 'again'} currentItem={current.item} target={target} sourceLang={sourceLang} otherWords={others.seq === cardSeq ? others.words : undefined} />
                 </AnswerFeedbackBox>
                 {result.cleared ? <Text testID="missed-words-cleared" style={[styles.result, { color: colors.successText }]}>{m.cleared}</Text> : null}
               </>
