@@ -1,0 +1,357 @@
+// The running sentences (Sentences tab, Kálmán 2026-12-30): no rounds, no levels, one sentence after the other for as long as the learner
+// likes. It starts with words that are well known, so that it goes well; after EASY_RUN such sentences in a row without a mistake
+// comes one with a word that is still fresh or due, and only when that was right too, a new word. A mistake goes back to the easy ones.
+// Most of the easy sentences also practise a pair of forms that are easily mixed up (lib/sentenceGrammar.ts). How long the
+// sentences are follows lib/sentenceAdapt.ts. The other easy sentence is a line of the conversation that comes next, so that the
+// conversation goes better after the sentences (Kálmán 2026-12-30). Everything here is pure; the screen is components/sentences/SentenceModes.tsx.
+
+import type { PcicItem, PcicLevel } from '@/data/pcic';
+import { asDeLevel } from '@/lib/deForms';
+import { isLearnedCard, isSentenceKnownIn, sentenceTokens } from '@/lib/knownSentence';
+import { TOPICS, findTopic, type GrammarTopic } from '@/lib/sentenceGrammar';
+import { isPair, nextWords, SOON_WORDS, wordCount, type Direction, type ModeLang, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { KNOWN_INTERVAL_DAYS, sm2NewCard, type Sm2Card } from '@/lib/sm2';
+
+/** So many easy sentences in a row without a mistake bring a fresh word. */
+export const EASY_RUN = 3;
+/** Of an easy run, so many sentences practise grammar; the last one is any sentence. */
+const GRAMMAR_RUN = 2;
+/** A pair of forms is practised for so many sentences before the next pair. */
+const TOPIC_RUN = 4;
+const TOPIC_MIN = 3;
+/** A word sits well when its card has come this far. */
+export const EASY_DAYS = 8;
+/** A word met here is asked so many times more before it counts as known, and with so many of them open no other new word comes. */
+export const MET_TIMES = 2;
+export const MET_MAX = 3;
+/** How many sentences and words are held back from coming again. */
+const RECENT_SENTENCES = 80;
+const RECENT_WORDS = 4;
+/** How many missed words are kept. */
+export const MAX_MISSED = 10;
+/** Longer words are hard to spell, and this is not a spelling exercise: they come only when nothing else is left. */
+const EASY_LETTERS: Record<ModeLang, number> = { es: 9, en: 9, hu: 11, de: 11 };
+/** So many fitting sentences are enough to choose from. */
+const ENOUGH = 12;
+/** Of the sentences of a topic, so many are looked at: with few words known most of them cannot be read yet. */
+const MAX_LOOKS = 60;
+
+export type Kind = 'easy' | 'fresh' | 'new';
+
+export interface Task {
+  pair: SentencePair;
+  dir: Direction;
+  kind: Kind;
+  /** The fresh or the new word. */
+  wordId?: string;
+  topic?: string;
+  side?: string;
+  /** A line of the conversation that comes next. */
+  talk?: boolean;
+}
+
+export interface Stream {
+  v: 1;
+  day: string;
+  task: Task | null;
+  /** Wrong answers on the sentence on screen, and the similar sentence asked after the first one. */
+  tries: number;
+  alt: SentencePair | null;
+  /** Easy sentences in a row without a mistake. */
+  easyRun: number;
+  /** Every right answer in a row, and the right ones of the day. */
+  run: number;
+  right: number;
+  /** Words that went wrong: they come first among the fresh ones. */
+  missed: string[];
+  /** New words met here, with how often they are still to be asked; `done` = asked often enough. */
+  met: Record<string, number>;
+  done: string[];
+  recent: string[];
+  recentWords: string[];
+  topic: string | null;
+  topicLeft: number;
+  /** The side of the last grammar sentence. */
+  side: string | null;
+  /** The topics in the order they were practised, the last one at the end, and how much each still goes wrong. */
+  topics: string[];
+  weak: Record<string, number>;
+  /** The direction of the last sentence that practised no grammar. */
+  dir: Direction;
+}
+
+export const startStream = (day: string): Stream => ({
+  v: 1, day, task: null, tries: 0, alt: null, easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], recent: [], recentWords: [],
+  topic: null, topicLeft: 0, side: null, topics: [], weak: {}, dir: 'es-en',
+});
+
+export interface StreamDeps {
+  lang: ModeLang;
+  /** The learner's level: grammar above it is not practised. */
+  level: PcicLevel;
+  /** The learner's cards (with the ones of `cardsWithMet`). */
+  cards: readonly Sm2Card[];
+  /** The words of the level, in the Words tab's order: the new ones come from here. */
+  items: readonly PcicItem[];
+  /** The words that sit well, and all of them. */
+  easy: Vocabulary;
+  vocab: Vocabulary;
+  srsDay: string;
+  len: number;
+  steps: (id: string) => readonly SentencePair[];
+  grammar: (topic: GrammarTopic) => Record<string, SentencePair[]>;
+  /** The lines of the conversation that comes next. */
+  talk?: readonly SentencePair[];
+  random: () => number;
+}
+
+export const isEasyCard = (card: Sm2Card): boolean => isLearnedCard(card) && card.state === 'review' && (card.known === true || card.interval >= EASY_DAYS);
+const isFreshCard = (card: Sm2Card, day: string): boolean => card.state !== 'new' && !card.known && (card.state === 'learning' || card.interval < EASY_DAYS || card.due <= day);
+
+const asLearned = (id: string, interval: number): Sm2Card => ({ ...sm2NewCard(id), state: 'review', reps: 1, interval, due: '9999-12-31', known: interval >= EASY_DAYS });
+const started = (cards: readonly Sm2Card[]): Set<string> => new Set(cards.filter((c) => c.state !== 'new').map((c) => c.itemId));
+
+/** The cards with the words that were met here and have no card yet: fresh until they were asked often enough. */
+export function cardsWithMet(cards: readonly Sm2Card[], { met, done }: Pick<Stream, 'met' | 'done'>): Sm2Card[] {
+  const own = started(cards);
+  return [...cards, ...Object.keys(met).filter((id) => !own.has(id)).map((id) => asLearned(id, 1)), ...done.filter((id) => !own.has(id) && !(id in met)).map((id) => asLearned(id, KNOWN_INTERVAL_DAYS))];
+}
+
+/** Whether the cards have enough well-known words to go on with; if not, `below` (the words of the levels below) count as known. */
+export function cardsWithBelow(cards: readonly Sm2Card[], below: readonly PcicItem[], enough: (cards: readonly Sm2Card[]) => boolean): readonly Sm2Card[] {
+  if (below.length === 0 || enough(cards)) return cards;
+  const own = started(cards);
+  return [...cards, ...below.filter((i) => !own.has(i.id)).map((i) => asLearned(i.id, KNOWN_INTERVAL_DAYS))];
+}
+
+function shuffled<T>(list: readonly T[], random: () => number): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+// Whether a sentence can be read is asked again and again for the same words (Hungarian endings make it slow): kept for each vocabulary.
+const asked = new WeakMap<ReadonlySet<string>, Map<string, boolean>>();
+function readable({ lang, level }: StreamDeps, text: string, words: ReadonlySet<string>): boolean {
+  let answers = asked.get(words);
+  if (!answers) asked.set(words, (answers = new Map()));
+  let answer = answers.get(text);
+  if (answer === undefined) answers.set(text, (answer = isSentenceKnownIn(text, lang, words, asDeLevel(level) ?? 'A1')));
+  return answer;
+}
+
+/** The best sentence to ask: easy to spell, not longer than the learner's length, and close to it. */
+function best(deps: StreamDeps, pairs: readonly SentencePair[]): SentencePair | undefined {
+  const cost = ([text]: SentencePair) => {
+    const longer = wordCount(text) - deps.len;
+    const spelling = sentenceTokens(text, deps.lang).some((w) => w.length > EASY_LETTERS[deps.lang]) ? 3 : 0;
+    return spelling + (longer > 0 ? longer * 4 : -longer);
+  };
+  return pairs.map((pair) => ({ pair, at: cost(pair) })).sort((a, b) => a.at - b.at)[0]?.pair;
+}
+
+/** Up to `count` sentences of these words that the learner can read and has not just had. */
+function sentencesFor(deps: StreamDeps, ids: readonly string[], words: ReadonlySet<string>, recent: ReadonlySet<string>, count = ENOUGH): SentencePair[] {
+  const out: SentencePair[] = [];
+  for (const id of ids) {
+    for (const pair of deps.steps(id)) if (!recent.has(pair[0]) && readable(deps, pair[0], words)) out.push(pair);
+    if (out.length >= count) break;
+  }
+  return out;
+}
+
+const LEVELS: readonly PcicLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
+const topicsAt = (deps: StreamDeps): GrammarTopic[] => TOPICS[deps.lang].filter((topic) => LEVELS.indexOf(topic.level) <= LEVELS.indexOf(deps.level));
+
+/** Whether the learner's words are enough to run on: easy sentences, and both sides of a few topics. */
+export function hasEnough(deps: StreamDeps): boolean {
+  if (sentencesFor(deps, deps.cards.filter(isEasyCard).map((c) => c.itemId), deps.easy.known, new Set()).length < ENOUGH) return false;
+  const topics = topicsAt(deps);
+  const playable = topics.filter((topic) => Object.values(deps.grammar(topic)).every((pairs) => pairs.slice(0, MAX_LOOKS).some(([text]) => readable(deps, text, deps.vocab.known))));
+  return playable.length >= Math.min(TOPIC_MIN, topics.length);
+}
+
+function grammarTask(deps: StreamDeps, state: Stream, recent: ReadonlySet<string>): { task: Task; topic: string; left: number } | null {
+  const own = topicsAt(deps);
+  // the one that goes wrong most, then the one that was practised longest ago
+  const order = [...own].sort((a, b) => (state.weak[b.id] ?? 0) - (state.weak[a.id] ?? 0) || state.topics.lastIndexOf(a.id) - state.topics.lastIndexOf(b.id));
+  const running = state.topicLeft > 0 ? own.find((topic) => topic.id === state.topic) : undefined;
+  const rest = order.filter((topic) => topic.id !== state.topic);
+  for (const topic of running ? [running, ...rest] : rest.length > 0 ? rest : order) {
+    const sides = Object.entries(deps.grammar(topic)).flatMap(([side, pairs]) => {
+      const fit: SentencePair[] = [];
+      for (const pair of shuffled(pairs, deps.random).slice(0, MAX_LOOKS)) {
+        if (recent.has(pair[0]) || !readable(deps, pair[0], deps.vocab.known)) continue;
+        fit.push(pair);
+        if (fit.length >= ENOUGH) break;
+      }
+      const pair = best(deps, fit);
+      return pair ? [{ side, pair }] : [];
+    });
+    // one side alone is no choice
+    if (sides.length < 2) continue;
+    // mostly the other side than last time, but not always: turns would give the answer away
+    const others = sides.filter(({ side }) => side !== state.side);
+    const from = deps.random() < 0.65 && others.length > 0 ? others : sides;
+    const { side, pair } = from[Math.floor(deps.random() * from.length)];
+    return { task: { pair, dir: 'en-es', kind: 'easy', topic: topic.id, side }, topic: topic.id, left: topic === running ? state.topicLeft - 1 : TOPIC_RUN - 1 };
+  }
+  return null;
+}
+
+/** The fresh words, the ones that need it most first. */
+function freshWords(deps: StreamDeps, state: Stream): string[] {
+  const held = new Set(state.recentWords);
+  const cards = deps.cards
+    .filter((c) => isFreshCard(c, deps.srsDay))
+    .sort((a, b) => Number(b.state === 'learning') - Number(a.state === 'learning') || a.interval - b.interval || (a.lastReview ?? '').localeCompare(b.lastReview ?? ''))
+    .map((c) => c.itemId);
+  const all = [...new Set([...state.missed, ...Object.keys(state.met), ...cards])];
+  return [...all.filter((id) => !held.has(id)), ...all.filter((id) => held.has(id))];
+}
+
+/** The next sentence of a kind, or null when there is none. */
+function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet<string>): Task | null {
+  if (kind === 'easy') {
+    const dir: Direction = state.dir === 'en-es' ? 'es-en' : 'en-es';
+    const line = best(deps, shuffled((deps.talk ?? []).filter(([text]) => !recent.has(text) && readable(deps, text, deps.vocab.known)), deps.random));
+    if (line) return { pair: line, dir, kind, talk: true };
+    const [well, all] = [deps.cards.filter(isEasyCard), deps.cards.filter(isLearnedCard)].map((cards) => shuffled(cards.map((c) => c.itemId), deps.random));
+    const pair = best(deps, sentencesFor(deps, well, deps.easy.known, recent)) ?? best(deps, sentencesFor(deps, all, deps.vocab.known, recent));
+    return pair ? { pair, dir, kind } : null;
+  }
+  if (kind === 'fresh') {
+    for (const id of freshWords(deps, state)) {
+      const pair = best(deps, sentencesFor(deps, [id], deps.vocab.known, recent));
+      if (pair) return { pair, dir: 'en-es', kind, wordId: id };
+    }
+    return null;
+  }
+  // of the next words, the ones the conversation needs come first
+  const said = new Set((deps.talk ?? []).flatMap(([text]) => sentenceTokens(text, deps.lang)));
+  const needed = new Set(deps.vocab.soon.filter(({ tokens }) => [...said].some((w) => tokens.has(w) && !deps.vocab.known.has(w))).map(({ id }) => id));
+  const upcoming = nextWords(deps.items, deps.cards).slice(0, SOON_WORDS).sort((a, b) => Number(needed.has(b.id)) - Number(needed.has(a.id)));
+  // only this word is new in its sentence; for a beginner another one of the next words may be in it too
+  for (const wide of [false, true]) {
+    let hard: Task | null = null;
+    for (const { id } of upcoming) {
+      const own = deps.vocab.soon.find((w) => w.id === id)?.tokens;
+      if (!own) continue;
+      const pair = best(deps, sentencesFor(deps, [id], wide ? deps.vocab.wider : new Set([...deps.vocab.known, ...own]), recent));
+      if (!pair) continue;
+      const task: Task = { pair, dir: 'es-en', kind, wordId: id };
+      if (sentenceTokens(pair[0], deps.lang).every((w) => w.length <= EASY_LETTERS[deps.lang])) return task;
+      hard ??= task;
+    }
+    if (hard) return hard;
+  }
+  return null;
+}
+
+/** What comes after the sentences so far. */
+export const nextKind = (state: Stream): Kind => {
+  if (state.easyRun < EASY_RUN) return 'easy';
+  return state.task?.kind === 'fresh' && Object.keys(state.met).length < MET_MAX ? 'new' : 'fresh';
+};
+
+/** The state with the next sentence in it; `task` is null when the learner has nothing to build from yet. */
+export function withNextTask(state: Stream, deps: StreamDeps): Stream {
+  const wish = nextKind(state);
+  const clean: Stream = { ...state, tries: 0, alt: null };
+  const order: Record<Kind, Kind[]> = { easy: ['easy', 'fresh', 'new'], fresh: ['fresh', 'new', 'easy'], new: ['new', 'easy', 'fresh'] };
+  const room = Object.keys(state.met).length < MET_MAX;
+  // the second time around the sentences may come again
+  for (const recent of [new Set(state.recent), new Set(state.recent.slice(-3)), new Set(state.recent.slice(-1))]) {
+    if (wish === 'easy' && state.easyRun < GRAMMAR_RUN) {
+      const grammar = grammarTask(deps, state, recent);
+      if (grammar) return remember({ ...clean, topic: grammar.topic, topicLeft: grammar.left, side: grammar.task.side ?? null, topics: [...state.topics.filter((t) => t !== grammar.topic), grammar.topic] }, grammar.task);
+    }
+    for (const kind of order[wish]) {
+      if (kind === 'new' && !room) continue;
+      const task = taskOf(kind, deps, state, recent);
+      if (task) return remember(kind === 'easy' ? { ...clean, dir: task.dir } : clean, task);
+    }
+  }
+  const task = taskOf('new', deps, state, new Set(state.recent.slice(-1))) ?? taskOf('new', deps, state, new Set());
+  return task ? remember(clean, task) : { ...clean, task: null };
+}
+
+function remember(state: Stream, task: Task): Stream {
+  return {
+    ...state,
+    task,
+    recent: [...state.recent.filter((t) => t !== task.pair[0]), task.pair[0]].slice(-RECENT_SENTENCES),
+    recentWords: task.wordId ? [...state.recentWords.filter((id) => id !== task.wordId), task.wordId].slice(-RECENT_WORDS) : state.recentWords,
+  };
+}
+
+export interface Answer {
+  right: boolean;
+  /** Words of the sentence that went wrong, and the forms that were mixed up. */
+  wrongIds?: readonly string[];
+  mixed?: string;
+  /** Another sentence with the same difficulty, asked after a first mistake. */
+  similar?: SentencePair | null;
+}
+
+/** The sentence on screen was answered. `next`: the sentence is done, `withNextTask` brings the one after it. */
+export function answerStream(state: Stream, { right, wrongIds = [], mixed, similar = null }: Answer): { state: Stream; next: boolean } {
+  const { task } = state;
+  if (!task) return { state, next: true };
+  const first = state.tries === 0;
+  const weak = { ...state.weak };
+  if (mixed) weak[mixed] = Math.min(6, (weak[mixed] ?? 0) + 3);
+  else if (right && first && task.topic && weak[task.topic]) weak[task.topic] -= 1;
+  const counted: Stream = { ...state, weak, right: state.right + (right ? 1 : 0), run: right ? state.run + 1 : 0 };
+  const id = task.wordId;
+  if (!right) {
+    const missed = [...new Set([...state.missed, ...(id && task.kind === 'fresh' ? [id] : []), ...wrongIds])].slice(-MAX_MISSED);
+    // the same forms stay for a while
+    const stay = mixed && mixed === state.topic ? { topicLeft: Math.max(2, state.topicLeft) } : {};
+    const met = task.kind === 'new' && id ? { ...state.met, [id]: MET_TIMES } : state.met;
+    const after: Stream = { ...counted, ...stay, missed, met, easyRun: 0 };
+    const recent = similar ? [...state.recent.filter((t) => t !== similar[0]), similar[0]].slice(-RECENT_SENTENCES) : state.recent;
+    return first ? { state: { ...after, recent, tries: 1, alt: similar }, next: false } : { state: after, next: true };
+  }
+  if (!first) return { state: { ...counted, easyRun: 0 }, next: true };
+  if (task.kind === 'easy') return { state: { ...counted, easyRun: state.easyRun >= EASY_RUN ? 1 : state.easyRun + 1 }, next: true };
+  const met = { ...state.met };
+  let done = state.done;
+  if (task.kind === 'new' && id) met[id] = MET_TIMES;
+  else if (id && id in met) {
+    met[id] -= 1;
+    if (met[id] <= 0) {
+      delete met[id];
+      done = [...done, id];
+    }
+  }
+  // after the fresh word the new one, unless enough of them are open; after the new one the easy ones again
+  const goOn = task.kind === 'fresh' && Object.keys(met).length < MET_MAX;
+  return { state: { ...counted, met, done, missed: state.missed.filter((m) => m !== id), easyRun: goOn ? EASY_RUN : 0 }, next: true };
+}
+
+/** After a mistake in the forms: another sentence on the same side of the same topic. */
+export function similarGrammar(deps: StreamDeps, state: Stream, topic: GrammarTopic, side: string | undefined): SentencePair | null {
+  const recent = new Set(state.recent);
+  const fit = shuffled((side && deps.grammar(topic)[side]) || [], deps.random).filter(([text]) => !recent.has(text) && readable(deps, text, deps.vocab.known));
+  return best(deps, fit.slice(0, ENOUGH)) ?? null;
+}
+
+const isStrings = (x: unknown): x is string[] => Array.isArray(x) && x.every((one) => typeof one === 'string');
+const isCounts = (x: unknown): x is Record<string, number> => typeof x === 'object' && x !== null && !Array.isArray(x) && Object.values(x).every((n) => typeof n === 'number');
+
+/** The saved state, or a fresh one; on another day the counters of the day start again. */
+export function parseStream(raw: unknown, day: string, lang: ModeLang): Stream {
+  const s = raw as Partial<Stream> | null;
+  if (typeof s !== 'object' || s === null || s.v !== 1) return startStream(day);
+  if (![s.missed, s.done, s.recent, s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak)) return startStream(day);
+  const state = { ...startStream(day), ...s } as Stream;
+  const { task, alt } = state;
+  const fits = task === null || (isPair(task.pair) && (task.dir === 'en-es' || task.dir === 'es-en') && ['easy', 'fresh', 'new'].includes(task.kind) && (task.topic === undefined || !!findTopic(lang, task.topic)));
+  const kept: Stream = fits && (alt === null || isPair(alt)) ? state : { ...state, task: null, tries: 0, alt: null };
+  return s.day === day ? kept : { ...kept, day, right: 0 };
+}

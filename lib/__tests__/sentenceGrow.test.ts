@@ -1,6 +1,6 @@
 import { PCIC_LEVELS, findPcicItem, levelOfItem, pcicItemsForLevel } from '@/data/pcic';
 import { MAX_WORDS, START, adapt, maxWordsAt, parseAdapt, type Adapt } from '@/lib/sentenceAdapt';
-import { GROW, answerGrow, buildGrowRound, currentGrowPair, currentGrowWord, firstStep, growProgress, newWordsIn, parseGrowRound, vocabularyOf, wordCount, type GrowRound, type SentencePair } from '@/lib/sentenceGrow';
+import { GROW, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { TALKS, answerTalk, currentLine, findTalk, lineFor, parseTalkRound, pickTalk, sameMeaning, spokenLines, startTalk } from '@/lib/sentenceTalk';
 import similarData from '@/data/sentences/similar.json';
 import { missedWords, similarTo } from '@/lib/sentenceSimilar';
@@ -16,8 +16,6 @@ const learned = (id: string, introducedAt = DAY): Sm2Card => ({ ...sm2NewCard(id
 const vocabOf = (cards: Sm2Card[], items = a1) => vocabularyOf(cards, items, findPcicItem);
 const all = (level: 'A1' | 'A2') => PCIC_LEVELS.slice(0, level === 'A1' ? 1 : 2).flatMap((l) => pcicItemsForLevel(l)).map((i) => learned(i.id));
 
-const steps: SentencePair[] = [['Bebo leche.', 'a'], ['No bebo leche.', 'b'], ['Yo bebo leche.', 'b2'], ['Bebo leche en casa.', 'c'], ['No bebo leche en casa.', 'd']];
-const one: GrowRound = { v: 1, day: DAY, level: 'A1', words: [{ id: 'o30', soon: false, steps }, { id: 'o29', soon: true, steps }], word: 0, step: 0, dir: 'en-es', tries: 0, eased: false, built: [], right: 0, answered: 0, missed: [], done: false };
 
 describe('the length', () => {
   it('grows after two right answers in a row and never on a mistake', () => {
@@ -117,74 +115,8 @@ describe('the B1 data', () => {
   });
 });
 
-describe('the growing sentence', () => {
-  const build = (cards: Sm2Card[], extra: { state?: Adapt; missed?: string[]; recent?: string[] } = {}) =>
-    buildGrowRound({ cards, items: a1, vocab: vocabOf(cards), day: DAY, level: 'A1', adapt: extra.state ?? START, missed: extra.missed, recent: extra.recent });
-
-  it('takes the newest learned words and one that comes next', () => {
-    const cards = a1.slice(0, 60).map((i, n) => learned(i.id, `2026-11-${String(1 + Math.floor(n / 3)).padStart(2, '0')}`));
-    const round = build(cards)!;
-    expect(round.words).toHaveLength(3);
-    expect(round.words.map((w) => w.soon)).toEqual([false, false, true]);
-    const newest = cards.slice(-15).map((c) => c.itemId);
-    for (const w of round.words.slice(0, 2)) expect(newest).toContain(w.id);
-    expect(cards.some((c) => c.itemId === round.words[2].id)).toBe(false);
-  });
-
-  it('puts missed words first and holds back the words of the last rounds', () => {
-    const cards = a1.slice(0, 60).map((i) => learned(i.id));
-    const first = build(cards)!;
-    const recent = first.words.map((w) => w.id);
-    const second = build(cards, { recent, missed: ['o30'] })!;
-    expect(second.words[0].id).toBe('o30');
-    expect(second.words[1].id).not.toBe(first.words[0].id);
-  });
-
-  it('works for a learner with no word yet and shows the meaning of the new words', () => {
-    const round = build([])!;
-    expect(round.words.every((w) => w.soon)).toBe(true);
-    const vocab = vocabOf([]);
-    expect(newWordsIn('Tengo hambre.', vocab)).toEqual(['o16', 'o17']);
-  });
-
-
-  it('starts one word under the length, with room to grow', () => {
-    expect([2, 4, 5].map((n) => firstStep(steps, n))).toEqual([0, 1, 3]);
-  });
-
-  it('grows on right answers and turns the direction', () => {
-    const next = answerGrow(one, true, START);
-    expect(currentGrowPair(next)![0]).toBe('No bebo leche.');
-    expect(next).toMatchObject({ dir: 'es-en', built: ['Bebo leche.'], right: 1 });
-    expect(currentGrowPair(answerGrow(next, true, START))![0]).toBe('Bebo leche en casa.');
-  });
-
-  it('after a mistake asks the same again, then never a harder one', () => {
-    const at = { ...one, step: 1 };
-    const wrong = answerGrow(at, false, START);
-    expect(wrong).toMatchObject({ step: 1, tries: 1, dir: 'en-es', missed: ['o30'] });
-    expect(currentGrowPair(answerGrow(wrong, true, START))![0]).toBe('Yo bebo leche.');
-    const eased = answerGrow(wrong, false, START);
-    expect(currentGrowPair(eased)![0]).toBe('Bebo leche.');
-    expect(currentGrowWord(answerGrow(eased, true, START))!.id).toBe('o29');
-  });
-
-  it('ends after the last word', () => {
-    const last = { ...one, word: 1, step: 4 };
-    const end = answerGrow(last, true, START);
-    expect(end.done).toBe(true);
-    expect(growProgress(end)).toEqual({ done: 2, total: 2 });
-    expect(answerGrow(end, true, START)).toBe(end);
-  });
-
-  it('continues a saved round only on the same day and level', () => {
-    const raw = JSON.parse(JSON.stringify(one));
-    expect(parseGrowRound(raw, DAY, 'A1')).toEqual(one);
-    expect(parseGrowRound(raw, '2026-12-29', 'A1')).toBeNull();
-    expect(parseGrowRound(raw, DAY, 'A2')).toBeNull();
-    expect(parseGrowRound({ ...raw, step: 9 }, DAY, 'A1')).toBeNull();
-    expect(parseGrowRound(null, DAY, 'A1')).toBeNull();
-  });
+it('a learner with no word yet is shown the meaning of the new words', () => {
+  expect(newWordsIn('Tengo hambre.', vocabOf([]))).toEqual(['o16', 'o17']);
 });
 
 describe('the conversation', () => {
@@ -271,13 +203,8 @@ describe('the similar sentence after a mistake', () => {
     }
   });
 
-  it('is asked in place of the missed one, then the round goes on', () => {
+  it('is asked in place of the missed one, then the talk goes on', () => {
     const alt: SentencePair = ['Compro leche.', 'I buy milk.'];
-    const missed = answerGrow({ ...one, step: 1 }, false, START, alt);
-    expect(currentGrowPair(missed)).toEqual(alt);
-    const next = answerGrow(missed, true, START);
-    expect(next.built).toEqual(['Compro leche.']);
-    expect(next.alt).toBeNull();
     const start = startTalk(findTalk('hungry')!, DAY, START);
     const again = answerTalk(start, findTalk('hungry')!, false, START, alt);
     expect(currentLine(again, findTalk('hungry')!)!.pair).toEqual(alt);

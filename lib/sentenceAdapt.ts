@@ -1,5 +1,5 @@
-// How long the sentences of the growing-sentence and conversation modes are (Kálmán 2026-12-27: start with 2-3 words, go up to 5,
-// a mistake never makes it harder, too easy makes it harder). One number per pair and level, kept between rounds: `len` = the length in words
+// How long the sentences of the running sentences and the conversation are (Kálmán 2026-12-27: start with 2-3 words, go up to 5,
+// a mistake never makes it harder, too easy makes it harder). One number per pair, kept over restarts: `len` = the length in words
 // the learner is on, `streak` = right answers in a row (positive) or wrong ones (negative). Two right in a row = one word longer, two
 // wrong in a row = one word shorter. Pure, plus the save.
 
@@ -8,8 +8,8 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 
 export const MIN_WORDS = 2;
 export const MAX_WORDS = 5;
-/** The longest sentences of a level: Kálmán's 5 words are for A1 and A2, B1 goes one further. */
-export const maxWordsAt = (level: string): number => (level === 'B1' ? 6 : MAX_WORDS);
+/** The longest sentences of a level: Kálmán's 5 words are for A1 and A2, from B1 on it is one more. */
+export const maxWordsAt = (level: string): number => (level === 'A1' || level === 'A2' ? MAX_WORDS : 6);
 /** So many answers of the same kind in a row move the length. */
 export const STREAK = 2;
 
@@ -35,5 +35,7 @@ export function parseAdapt(raw: unknown, max: number = MAX_WORDS): Adapt {
   return { len: Math.min(max, Math.max(MIN_WORDS, a.len as number)), streak: Math.min(STREAK - 1, Math.max(1 - STREAK, a.streak as number)) };
 }
 
-export const loadAdapt = async (db: DB, scope: string, max?: number): Promise<Adapt> => parseAdapt(await loadResumeValue(db, keyOf(scope)), max);
+/** `older`: where the length was kept before (per level, until 2026-12-30). */
+export const loadAdapt = async (db: DB, scope: string, max?: number, older?: string): Promise<Adapt> =>
+  parseAdapt((await loadResumeValue(db, keyOf(scope))) ?? (older === undefined ? null : await loadResumeValue(db, keyOf(older))), max);
 export const saveAdapt = (db: DB, scope: string, state: Adapt): Promise<boolean> => saveResumeValue(db, keyOf(scope), state);

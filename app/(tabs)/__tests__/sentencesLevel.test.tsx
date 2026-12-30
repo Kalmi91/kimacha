@@ -46,7 +46,8 @@ import { saveResumeValue } from '@/lib/resumeStore';
 import { clearSentenceRound, loadSentenceRound } from '@/lib/sentenceRound';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 import { makeFlush } from '@/test-utils/flush';
-import SentencesScreen from '../sentences';
+// The ladder itself: the tab shows it for the pairs with no sentence set and for the Practice tab's words.
+import SentencesScreen from '@/components/sentences/SentenceLadder';
 
 jest.setTimeout(30000);
 

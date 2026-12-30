@@ -184,6 +184,13 @@ def collect():
             for es, en in turn["lines"]:
                 put(u, "es", es.split(" / ")[0], "sentence")
                 put(u, "en", en.split(" / ")[0], "sentence")
+    # the grammar pairs of the running sentences (lib/sentenceGrammar.ts)
+    u = unit("sentence-grammar/es", "sentence-grammar")
+    for topic in (rj(DATA / "sentences" / "grammar-es.json") or {}).values():
+        for rows in topic["sides"].values():
+            for es, en in rows:
+                put(u, "es", es.split(" / ")[0], "sentence")
+                put(u, "en", en.split(" / ")[0], "sentence")
     # asked after a mistake in either mode (lib/sentenceSimilar.ts)
     u = unit("similar/es", "sentence-similar")
     for es, en in rj(DATA / "sentences" / "similar.json") or []:
