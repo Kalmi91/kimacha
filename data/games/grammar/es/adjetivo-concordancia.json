@@ -1167,6 +1167,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hermano is masculine, so alto keeps -o. The four forms are alto, alta, altos, altas.",
+        "es": "«Hermano» es masculino, por eso alto lleva -o. Las cuatro formas son alto, alta, altos, altas."
+      },
       "correctIndex": 0
     },
     {
@@ -1206,6 +1210,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Words in -e do not change with gender: el café caliente, la sopa caliente. Only the plural adds -s.",
+        "es": "Las palabras en -e no cambian con el género: el café caliente, la sopa caliente. Solo el plural añade -s."
+      },
       "correctIndex": 1
     },
     {
@@ -1245,6 +1253,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nationality words add -a for a woman even after a consonant: alemán, alemana.",
+        "es": "Los adjetivos de nacionalidad añaden -a para una mujer, incluso tras consonante: alemán, alemana."
+      },
       "correctIndex": 2
     },
     {
@@ -1284,6 +1296,10 @@
           }
         }
       ],
+      "because": {
+        "en": "El perro is masculine, la gata is feminine. For a mixed group Spanish uses the masculine plural: negros.",
+        "es": "«El perro» es masculino y «la gata» es femenino. Para un grupo mixto se usa el masculino plural: negros."
+      },
       "correctIndex": 0
     },
     {
@@ -1323,6 +1339,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Día is masculine singular, so bueno before it loses its -o: un buen día. After the noun it stays whole: un día bueno.",
+        "es": "«Día» es masculino singular, por eso bueno pierde la -o delante: un buen día. Detrás se queda entero: un día bueno."
+      },
       "correctIndex": 0
     },
     {
@@ -1362,6 +1382,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In Spanish the describing word usually comes second: first problema, then difícil.",
+        "es": "En español la palabra que describe suele ir en segundo lugar: primero problema, después difícil."
+      },
       "correctIndex": 0
     },
     {
@@ -1401,6 +1425,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ideas is feminine plural, so “many” is muchas. When it means “very”, muy never changes: muy altas.",
+        "es": "«Ideas» es femenino plural, por eso se dice muchas. En cambio, muy nunca cambia: muy altas."
+      },
       "correctIndex": 0
     },
     {"id": "ac-noun-01", "kind": "noun", "trial": true, "base": "el chico alto", "ask": {"en": "Give the plural, with its article", "es": "Escribe el plural, con su artículo"}, "answer": "los chicos altos", "why": {"en": "Article, noun and adjective all take the plural: el chico alto, los chicos altos.", "es": "El artículo, el sustantivo y el adjetivo pasan al plural: el chico alto, los chicos altos."}},

@@ -921,6 +921,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish says “coffee pleases me”. Coffee is one thing, so it is gusta.",
+        "es": "En español el café es el que gusta. El café es una sola cosa, por eso es gusta."
+      },
       "correctIndex": 0
     },
     {
@@ -960,6 +964,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish says “books please me”. Los libros is several things, so it is gustan.",
+        "es": "En español los libros son los que gustan. Son varias cosas, por eso es gustan."
+      },
       "correctIndex": 1
     },
     {
@@ -999,6 +1007,10 @@
           }
         }
       ],
+      "because": {
+        "en": "What I like is doing something: leer. With an action it is always gusta.",
+        "es": "Lo que me gusta es hacer algo: leer. Con una acción siempre es gusta."
+      },
       "correctIndex": 2
     },
     {
@@ -1038,6 +1050,10 @@
           }
         }
       ],
+      "because": {
+        "en": "There are two actions, comer and beber, and still it is gusta. Actions never make it gustan.",
+        "es": "Hay dos acciones, comer y beber, y aun así es gusta. Las acciones nunca piden gustan."
+      },
       "correctIndex": 2
     },
     {
@@ -1077,6 +1093,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Las vacaciones is plural in Spanish, so it is gustan. Nos only says who likes it: we do.",
+        "es": "«Las vacaciones» es plural, por eso es gustan. «Nos» solo dice a quién: a nosotros."
+      },
       "correctIndex": 1
     },
     {
@@ -1116,6 +1136,10 @@
           }
         }
       ],
+      "because": {
+        "en": "La música is one thing, so it is gusta. Le says who likes it: he or she does.",
+        "es": "«La música» es una sola cosa, por eso es gusta. «Le» dice a quién: a él o a ella."
+      },
       "correctIndex": 0
     },
     {
@@ -1155,6 +1179,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Los lunes means all Mondays, so it is plural: gustan. The no in front changes nothing about that.",
+        "es": "«Los lunes» son todos los lunes, es plural: gustan. El no de delante no cambia eso."
+      },
       "correctIndex": 1
     },
     {

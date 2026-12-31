@@ -915,6 +915,10 @@
           }
         }
       ],
+      "because": {
+        "en": "-mos already says “we”: ayudamos. You could leave out nosotros.",
+        "es": "-mos ya dice que somos nosotros: ayudamos. Podrías quitar nosotros."
+      },
       "correctIndex": 0
     },
     {
@@ -951,6 +955,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The -n shows that several people help: ayudan. Ustedes says it is you all, not they.",
+        "es": "La -n muestra que ayudan varias personas: ayudan. «Ustedes» aclara que no son ellos."
+      },
       "correctIndex": 0
     },
     {
@@ -987,6 +995,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Two people are in it: veo ends in -o, so I see, and te is the one I see.",
+        "es": "Hay dos personas: veo termina en -o, así que veo yo, y te es la persona vista."
+      },
       "correctIndex": 1
     },
     {
@@ -1023,6 +1035,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ella does the helping, me is the person who is helped. Before the verb me never means “I”.",
+        "es": "Ella es quien ayuda y me es la persona que recibe la ayuda. «Me» nunca quiere decir yo."
+      },
       "correctIndex": 1
     },
     {
@@ -1059,6 +1075,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I write, the message is the thing, and he gets it: le. A él only makes clear who le is.",
+        "es": "Yo escribo, el mensaje es la cosa y él lo recibe: le. «A él» solo aclara quién es le."
+      },
       "correctIndex": 2
     },
     {
@@ -1095,6 +1115,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You give, the book is the thing, and I get it: me.",
+        "es": "Tú das, el libro es la cosa y yo lo recibo: me."
+      },
       "correctIndex": 2
     },
     {

@@ -1054,6 +1054,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Lo stands for one masculine thing, for example el libro: lo tengo. It goes before the verb.",
+        "es": "«Lo» está en lugar de una cosa masculina, por ejemplo el libro: lo tengo. Va antes del verbo."
+      },
       "correctIndex": 0
     },
     {
@@ -1093,6 +1097,10 @@
           }
         }
       ],
+      "because": {
+        "en": "La stands for one feminine thing, for example la bolsa: la lleva. The person carrying it is ella.",
+        "es": "«La» está en lugar de una cosa femenina, por ejemplo la bolsa: la lleva. Quien la lleva es ella."
+      },
       "correctIndex": 1
     },
     {
@@ -1132,6 +1140,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Los stands for several things, for example los libros. For a mixed group it is los too.",
+        "es": "«Los» está en lugar de varias cosas, por ejemplo los libros. Para un grupo mixto también es los."
+      },
       "correctIndex": 1
     },
     {
@@ -1171,6 +1183,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Las stands for several feminine things, for example las llaves: las tienes.",
+        "es": "«Las» está en lugar de varias cosas femeninas, por ejemplo las llaves: las tienes."
+      },
       "correctIndex": 1
     },
     {
@@ -1210,6 +1226,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I am the one who sees, you are the one seen: te. It goes before the verb: te veo.",
+        "es": "Yo veo y tú eres la persona vista: te. Va antes del verbo: te veo."
+      },
       "correctIndex": 2
     },
     {
@@ -1249,6 +1269,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Someone helps, and we get the help: nos. The ending of ayuda shows who helps.",
+        "es": "Alguien ayuda y nosotros recibimos la ayuda: nos. La terminación de ayuda muestra quién ayuda."
+      },
       "correctIndex": 1
     },
     {
@@ -1288,6 +1312,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We know one woman, for example Ana, so la. The -mos shows that “we” know her.",
+        "es": "Conocemos a una mujer, por ejemplo Ana, por eso la. La terminación -mos muestra que somos nosotros."
+      },
       "correctIndex": 1
     },
     {

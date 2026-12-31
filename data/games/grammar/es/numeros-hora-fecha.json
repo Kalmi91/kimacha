@@ -883,6 +883,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Años is masculine, so veintiuno loses its -o and takes an accent: veintiún años.",
+        "es": "«Años» es masculino, por eso veintiuno pierde la -o y lleva tilde: veintiún años."
+      },
       "correctIndex": 0
     },
     {
@@ -922,6 +926,10 @@
           }
         }
       ],
+      "because": {
+        "en": "One o'clock is one hour, so singular: es la una. From two on it is plural: son las dos.",
+        "es": "La una es una sola hora, por eso va en singular: es la una. Desde las dos va en plural: son las dos."
+      },
       "correctIndex": 1
     },
     {
@@ -961,6 +969,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A date is el + number + de + month: el once de noviembre. The month is written with a small letter.",
+        "es": "La fecha es el + número + de + mes: el once de noviembre. El mes se escribe con minúscula."
+      },
       "correctIndex": 2
     },
     {
@@ -1000,6 +1012,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The number ends in uno and años is masculine, so uno becomes un: treinta y un años.",
+        "es": "El número termina en uno y años es masculino, por eso uno pasa a un: treinta y un años."
+      },
       "correctIndex": 0
     },
     {
@@ -1039,6 +1055,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ten hours are several, so plural: son las diez. Only one o'clock is es la una.",
+        "es": "Diez horas son varias, por eso va en plural: son las diez. Solo la una lleva es."
+      },
       "correctIndex": 1
     },
     {
@@ -1078,6 +1098,10 @@
           }
         }
       ],
+      "because": {
+        "en": "For the day of the month say el and the plain number: el cinco. English says “fifth”, Spanish says “five”.",
+        "es": "Para el día del mes se dice el y el número normal: el cinco. No se dice «el quinto»."
+      },
       "correctIndex": 2
     },
     {
@@ -1117,6 +1141,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Noventa y uno stands before años, a masculine noun, so uno is cut to un: noventa y un años.",
+        "es": "«Noventa y uno» va delante de años, masculino, por eso uno se acorta a un: noventa y un años."
+      },
       "correctIndex": 0
     },
     {
