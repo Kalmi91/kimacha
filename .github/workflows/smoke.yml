@@ -273,6 +273,8 @@ jobs:
     needs: web-build
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd  # the runner's tools disagree on where the devices are
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -294,8 +296,9 @@ jobs:
           image="system-images;android-36;google_apis_playstore;x86_64"
           yes | $tools/sdkmanager --licenses > /dev/null || true
           $tools/sdkmanager --install emulator platform-tools "$image" > /dev/null
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | $tools/avdmanager create avd --force --name kimacha_smoke --device pixel_6 --package "$image"
-          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=no\n' >> ~/.android/avd/kimacha_smoke.avd/config.ini
+          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=no\n' >> "$ANDROID_AVD_HOME"/kimacha_smoke.avd/config.ini
 
       - name: Tap every field
         run: node scripts/web-keyboard-smoke.mjs --no-build
