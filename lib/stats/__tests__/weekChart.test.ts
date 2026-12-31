@@ -1,4 +1,4 @@
-import { chartDays, chartLook, sourcesFor } from '../weekChart';
+import { bubbleSize, chartDays, chartLook, sourcesFor } from '../weekChart';
 
 describe('chartDays', () => {
   it('splits a day by source; practice, exams and uncounted minutes are the rest', () => {
@@ -31,4 +31,11 @@ it('every look has its own form, the other skins the bars; five different colour
   expect(new Set(looks.map((look) => chartLook(look, 'dark').form)).size).toBe(6);
   expect(chartLook(undefined, 'light').form).toBe('bars');
   for (const look of [...looks, undefined]) for (const mode of ['light', 'dark'] as const) expect(new Set(chartLook(look, mode).colors).size).toBe(5);
+});
+
+it('the surface of a bubble goes with the time: a quarter of the minutes is half as wide', () => {
+  expect(bubbleSize(60, 60)).toBe(28);
+  expect(bubbleSize(15, 60)).toBe(14);
+  expect(bubbleSize(30, 60)).toBe(20);
+  expect(bubbleSize(1, 600)).toBe(4);
 });

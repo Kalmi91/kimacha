@@ -5,7 +5,7 @@
 
 import growData from '@/data/sentences/grow.json';
 import type { PcicItem } from '@/data/pcic';
-import { knownTokens, unknownTokensIn, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
+import { isLearnedCard, knownTokens, unknownTokensIn, type LearnedEntry, type ResolvedTense } from '@/lib/knownSentence';
 import { learnedEntries, learnedEntryOf, tileWords } from '@/lib/sentenceCards';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
 import { firstForm } from '@/lib/pcicItemText';
@@ -51,11 +51,25 @@ export function nextWords(items: readonly PcicItem[], cards: readonly Sm2Card[])
   return items.filter((i) => !started.has(i.id) && i.kind !== 'sentence');
 }
 
-export function vocabularyOf(cards: readonly Sm2Card[], items: readonly PcicItem[], findItem: (id: string) => PcicItem | undefined, unlocked: ReadonlySet<ResolvedTense> = new Set(), lang: ModeLang = 'es'): Vocabulary {
+/** `before`: the vocabulary of other cards, with the same tenses and language: when all their words are learned here too, only the new ones are worked up. */
+export function vocabularyOf(
+  cards: readonly Sm2Card[],
+  items: readonly PcicItem[],
+  findItem: (id: string) => PcicItem | undefined,
+  unlocked: ReadonlySet<ResolvedTense> = new Set(),
+  lang: ModeLang = 'es',
+  before?: { cards: readonly Sm2Card[]; vocab: Vocabulary },
+): Vocabulary {
   // The present tense is what these sentences are written in: it needs no grammar lesson first.
   const tenses = new Set<ResolvedTense>([...unlocked, 'presente']);
   const names = lang === 'hu' ? HU_NAMES : [];
-  const known = knownTokens(lang, { learned: [...names, ...learnedEntries(cards, lang, findItem)], tenses });
+  const own = cards.filter(isLearnedCard);
+  const had = new Set(before?.cards.filter(isLearnedCard).map((c) => c.itemId));
+  const added = own.filter((c) => !had.has(c.itemId));
+  const part = before && own.length - added.length === had.size;
+  const learned = [...names, ...learnedEntries(part ? added : own, lang, findItem)];
+  const known = new Set(part ? before.vocab.known : undefined);
+  if (!part || learned.length > names.length) for (const token of knownTokens(lang, { learned, tenses })) known.add(token);
   for (const name of NAMES[lang] ?? []) known.add(name);
   const wider = new Set(known);
   const soon: Vocabulary['soon'] = [];

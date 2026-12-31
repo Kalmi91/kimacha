@@ -16,7 +16,8 @@ import { getDb } from '@/lib/database';
 import { GRAMMAR_PROGRESS_KEY, doneGrammarTopicProgress } from '@/lib/grammar/syllabus';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
-import { resolvedTensesFromLessons, type ResolvedTense } from '@/lib/knownSentence';
+import { inSlices } from '@/lib/inSlices';
+import { isLearnedCard, resolvedTensesFromLessons, type ResolvedTense } from '@/lib/knownSentence';
 import { speechLang } from '@/lib/languages';
 import { pairOf } from '@/lib/languagePair';
 import { countLearningToday } from '@/lib/learningDay';
@@ -32,10 +33,10 @@ import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
 import { newWordsIn, vocabularyOf, wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import { mixedUp } from '@/lib/sentenceGrammar';
 import { MODE_LEVELS, type SentenceSet } from '@/lib/sentenceSet';
-import { similarTo } from '@/lib/sentenceSimilar';
+import { cutSteps, similarTo } from '@/lib/sentenceSimilar';
 import { MAX_MISSED, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps } from '@/lib/sentenceStream';
-import { buildSentenceQueue, recordTypedWords } from '@/lib/sentenceTab';
-import { answerTalk, currentLine, findTalk, parseTalkRound, pickTalk, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
+import { buildSentenceQueue, deckSteps, recordTypedWords, type SentenceDeck } from '@/lib/sentenceTab';
+import { answerTalk, currentLine, findTalk, meaningSteps, parseTalkRound, pickTalk, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { withoutSlips } from '@/lib/sentenceTypo';
 import { gradeTypedWords } from '@/lib/sentenceTyping';
 import { hashString } from '@/lib/shuffle';
@@ -63,6 +64,9 @@ const MAX_EXAMPLE = 8;
 
 const strings = (raw: unknown): string[] => (Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : []);
 
+/** Cards with their vocabulary. */
+type Known = { cards: readonly Sm2Card[]; vocab: Vocabulary };
+
 interface Learner {
   cards: Sm2Card[];
   /** The cards, with the words of the levels below when the learner's own are too few. */
@@ -73,14 +77,33 @@ interface Learner {
   tenses: ReadonlySet<ResolvedTense>;
   day: string;
   srsDay: string;
+  /** The cards worked up for creditWords: made in the background once the first sentence is on screen, or at the first credit. */
+  deck?: Promise<SentenceDeck>;
+}
+
+const learnedIn = (cards: readonly Sm2Card[]): number => cards.filter(isLearnedCard).length;
+
+const deckOf = (who: Learner, { target }: SentenceSet): Promise<SentenceDeck> =>
+  (who.deck ??= inSlices(deckSteps({ target, cards: who.cards, tenses: who.tenses, findItem: findPcicItem, levelOf: levelOfItem, today: who.srsDay })));
+
+// What the first answers need of the sentences, once for each set.
+const warmed = new WeakSet<SentenceSet>();
+async function warmUp(who: Learner, set: SentenceSet): Promise<void> {
+  if (!warmed.has(set)) {
+    warmed.add(set);
+    await inSlices(meaningSteps(set.pairs));
+    await inSlices(cutSteps(set.pairs, set.target, set.source));
+  }
+  await deckOf(who, set);
 }
 
 /** A sentence that was typed in the learned language credits its learned words, like the typing step of the ladder. Returns the
  *  words that went wrong. `slip`: a word had a slip in it, it is neither credited nor held against the learner. */
-async function creditWords(learner: Learner, { target, source }: SentenceSet, [text, translations]: SentencePair, typed: string, correct: boolean, strictAccents: boolean, slip: boolean): Promise<string[]> {
+async function creditWords(learner: Learner, set: SentenceSet, [text, translations]: SentencePair, typed: string, correct: boolean, strictAccents: boolean, slip: boolean): Promise<string[]> {
+  const { target, source } = set;
   const example = { en: 'exampleEn', es: 'exampleEs', hu: 'exampleHu', de: 'exampleDe' } as const;
   const item = { ...learner.items[0], id: 'sentence-mode', [example[target]]: text, [example[source]]: acceptedAnswers(translations)[0] };
-  const [entry] = buildSentenceQueue({ target, cards: learner.cards, tenses: learner.tenses, items: [item], findItem: findPcicItem, levelOf: levelOfItem, today: learner.srsDay });
+  const [entry] = buildSentenceQueue({ target, cards: learner.cards, tenses: learner.tenses, items: [item], findItem: findPcicItem, levelOf: levelOfItem, today: learner.srsDay, deck: await deckOf(learner, set) });
   if (!entry) return [];
   const verdicts = gradeTypedWords(typed, entry, target, strictAccents);
   await recordTypedWords(slip ? verdicts.filter((v) => v.right) : correct ? verdicts.map((v) => ({ ...v, right: true })) : verdicts);
@@ -109,12 +132,25 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   // Bumps on every answer: a sentence that comes again gets an empty field.
   const [seq, setSeq] = useState(0);
   const loaded = useRef('');
+  // The words of the last visit, and whether they were enough to run on: learned words stay learned.
+  const visit = useRef<{ key: string; own: Known; enough: boolean } | null>(null);
+  // What an answer earns is written after the next sentence is on screen, one answer after the other.
+  const credits = useRef<Promise<void>>(Promise.resolve());
+  const later = (task: () => Promise<void>) => {
+    credits.current = credits.current.then(task).catch((e) => console.warn('sentences: credit failed', e));
+  };
+  // The running sentences as they are now: words that went wrong may be added while the next sentence is on screen.
+  const latest = useRef<Stream | null>(null);
+  const showStream = useCallback((next: Stream) => {
+    latest.current = next;
+    setStream(next);
+  }, []);
   const runOnce = useSingleFlight();
   const [dockH, setDockH] = useState(DOCK_RESERVE);
   const { dockLift, kbHeight } = useDockLift();
 
   const vocabOf = useCallback(
-    (cards: readonly Sm2Card[], items: readonly PcicItem[], tenses: ReadonlySet<ResolvedTense>) => withGrammarWords(level, vocabularyOf(cards, items, findPcicItem, tenses, target)),
+    (cards: readonly Sm2Card[], items: readonly PcicItem[], tenses: ReadonlySet<ResolvedTense>, before?: Known) => withGrammarWords(level, vocabularyOf(cards, items, findPcicItem, tenses, target, before)),
     [level, target],
   );
 
@@ -129,7 +165,8 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   );
 
   // The words the learner has change only when a new one was met here: the vocabulary is built once for each such state.
-  const built = useRef<{ who: Learner; key: string; deps: Pick<StreamDeps, 'cards' | 'easy' | 'vocab'> } | null>(null);
+  // `easy`: the same of the cards alone, a new word is only added to it.
+  const built = useRef<{ who: Learner; key: string; easy: Known; deps: Pick<StreamDeps, 'cards' | 'easy' | 'vocab'> } | null>(null);
   // The talk that comes next (the one that was started, or the one the button brings): the sentences get the learner ready for it.
   const playedTalks = useRef<string[]>([]);
   const depsFor = useCallback(
@@ -137,7 +174,12 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
       const key = JSON.stringify([state.met, state.done]);
       if (built.current?.who !== who || built.current.key !== key) {
         const cards = cardsWithMet(who.wider, state);
-        built.current = { who, key, deps: { cards, easy: vocabOf(cards.filter(isEasyCard), [], who.tenses), vocab: vocabOf(cards, who.items, who.tenses) } };
+        let easy = built.current?.who === who ? built.current.easy : undefined;
+        if (!easy) {
+          const own = who.wider.filter(isEasyCard);
+          easy = { cards: own, vocab: vocabOf(own, [], who.tenses) };
+        }
+        built.current = { who, key, easy, deps: { cards, easy: vocabOf(cards.filter(isEasyCard), [], who.tenses, easy), vocab: vocabOf(cards, who.items, who.tenses, { cards: who.wider, vocab: who.vocab }) } };
       }
       const next = started && !started.done ? findTalk(started.talkId, set.talks) : pickTalk(talkLevel, who.vocab, playedTalks.current, set.talks);
       return { ...built.current.deps, talk: next?.turns.flatMap((turn) => turn.lines), lang: target, level, items: who.items, srsDay: who.srsDay, len, steps, grammar: set.grammar, random: Math.random };
@@ -158,6 +200,8 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
 
   const load = useCallback(async () => {
     const db = getDb();
+    // the cards are read with the last answers in them
+    await credits.current;
     await refresh(['strictAccents']);
     const day = localDateString();
     const cards = dropOrphanCards(await db.getPcicCards(), (id) => findPcicItem(id) !== undefined);
@@ -165,10 +209,14 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
     const items = PCIC_LEVELS.slice(at, at + 2).flatMap((l) => pcicItemsForLevel(l));
     const tenses = new Set<ResolvedTense>([...tensesAt(level, resolvedTensesFromLessons(doneGrammarTopicProgress(target, await db.getGameProgress(GRAMMAR_PROGRESS_KEY)).keys())), 'presente']);
     const srsDay = await loadSrsDay(db, day);
-    const who: Learner = { cards, wider: cards, items, vocab: vocabOf(cards, items, tenses), tenses, day, srsDay };
-    who.wider = cardsWithBelow(cards, PCIC_LEVELS.slice(0, at).flatMap((l) => pcicItemsForLevel(l)), () => hasEnough(depsFor(who, startStream(day), START.len, null)));
+    const same = `${pairId} ${level} ${[...tenses].sort().join()}`;
+    const last = visit.current?.key === same ? visit.current : undefined;
+    const vocab = vocabOf(cards, items, tenses, last?.own);
+    const who: Learner = { cards, wider: cards, items, vocab, tenses, day, srsDay };
+    who.wider = cardsWithBelow(cards, PCIC_LEVELS.slice(0, at).flatMap((l) => pcicItemsForLevel(l)), () => (last?.enough && learnedIn(cards) >= learnedIn(last.own.cards)) || hasEnough(depsFor(who, startStream(day), START.len, null)));
+    visit.current = { key: same, own: { cards, vocab }, enough: who.wider === cards };
     if (who.wider !== cards) {
-      who.vocab = vocabOf(who.wider, items, tenses);
+      who.vocab = vocabOf(who.wider, items, tenses, { cards, vocab: who.vocab });
       built.current = null;
     }
     setLearner(who);
@@ -185,13 +233,14 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
       const saved = parseStream(await loadResumeValue(db, `sentences-stream:${pairId}`), day, target);
       const next = saved.task ? saved : withNextTask(saved, depsFor(who, saved, state.len, chat));
       await saveResumeValue(db, `sentences-stream:${pairId}`, next);
-      setStream(next);
+      showStream(next);
       setKnown(depsFor(who, next, state.len, chat).vocab);
       setSeq((n) => n + 1);
       loaded.current = key;
     }
     setLoading(false);
-  }, [depsFor, level, newTalk, pairId, refresh, scope, set, talkLevel, target, vocabOf]);
+    void warmUp(who, set);
+  }, [depsFor, level, newTalk, pairId, refresh, scope, set, showStream, talkLevel, target, vocabOf]);
 
   useScreenLoad(load, { hasData: learner !== null, setLoading });
 
@@ -265,28 +314,33 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
       const earns = tries === 0 || alt !== null;
       const credit = () => (earns && dir === 'en-es' ? creditWords(learner, set, pair, typed, correct, strictAccents, correct && (check(typed).slips?.length ?? 0) > 0) : Promise.resolve<string[]>([]));
       // The next step is saved before anything is credited: a kill in between loses a credit, it never pays one twice.
-      if (running && stream) {
-        const answered = answerStream(stream, { right: correct, mixed: correct ? undefined : mixedIn(typed)?.id, similar });
+      if (running && latest.current) {
+        const answered = answerStream(latest.current, { right: correct, mixed: correct ? undefined : mixedIn(typed)?.id, similar });
         const next = answered.next ? withNextTask(answered.state, depsFor(learner, answered.state, state.len, talk)) : answered.state;
         await saveResumeValue(db, `sentences-stream:${pairId}`, next);
-        const wrongIds = await credit();
-        const missed = [...new Set([...next.missed, ...wrongIds])].slice(-MAX_MISSED);
-        const kept = wrongIds.length > 0 ? { ...next, missed } : next;
-        if (kept !== next) await saveResumeValue(db, `sentences-stream:${pairId}`, kept);
-        setStream(kept);
-        setKnown(depsFor(learner, kept, state.len, talk).vocab);
+        showStream(next);
+        setKnown(depsFor(learner, next, state.len, talk).vocab);
+        later(async () => {
+          const wrongIds = await credit();
+          if (wrongIds.length === 0 || !latest.current) return;
+          const kept = { ...latest.current, missed: [...new Set([...latest.current.missed, ...wrongIds])].slice(-MAX_MISSED) };
+          showStream(kept);
+          await saveResumeValue(db, `sentences-stream:${pairId}`, kept);
+        });
       } else if (talk && talkData) {
         const next = answerTalk(talk, talkData, correct, state, similar);
         await saveResumeValue(db, `sentences-talk:${scope}`, next.done ? null : next);
-        await credit();
         setTalk(next);
+        later(async () => void (await credit()));
       }
       setSeq((n) => n + 1);
-      if (earns && correct) {
-        const { level: own } = await refresh(['level']);
-        await awardXp(isHardSentence(pair[0], level, own, PCIC_LEVELS) ? 'sentenceHard' : 'sentence', hashString(pair[0].trim().toLowerCase()).toString(36));
-      }
-      await countLearningToday();
+      later(async () => {
+        if (earns && correct) {
+          const { level: own } = await refresh(['level']);
+          await awardXp(isHardSentence(pair[0], level, own, PCIC_LEVELS) ? 'sentenceHard' : 'sentence', hashString(pair[0].trim().toLowerCase()).toString(36));
+        }
+        await countLearningToday();
+      });
     });
 
   // At A1 the small words that need no card are explained too, the first time.

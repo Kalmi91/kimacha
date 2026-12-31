@@ -30,6 +30,15 @@ function wordsOf(text: string, side: AnswerSide): string[] {
   return words;
 }
 
+/** Cuts up all sentences before the first mistake, one at a step (lib/inSlices.ts). */
+export function* cutSteps(pairs: readonly SentencePair[], lang: AnswerSide, source: AnswerSide): Generator<void, void> {
+  for (const [text, translations] of pairs) {
+    wordsOf(text, lang);
+    wordsOf(acceptedAnswers(translations)[0], source);
+    yield;
+  }
+}
+
 /** The words of the right answer that the typed one does not have. */
 export function missedWords(typed: string, best: string, side: AnswerSide): string[] {
   const own = new Set(side !== 'en' ? sentenceTokens(typed, side) : canonicalEnglish(typed).split(' '));
@@ -74,24 +83,32 @@ export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = A
   const own = wordsOf(pair[0], lang);
   const meanings = acceptedAnswers(pair[1]);
   const size = wordCount(pair[0]);
-  let found: { pair: SentencePair; score: number } | null = null;
-  for (const one of pairs) {
-    if (one[0] === pair[0] || one[0] === best || avoid.includes(one[0])) continue;
+  // `most`: the score with every word of it known.
+  const likely: { pair: SentencePair; words: string[]; most: number; at: number }[] = [];
+  pairs.forEach((one, at) => {
+    // first the question that most sentences fail, there are thousands of them
+    const answer = wordsOf(side === lang ? one[0] : acceptedAnswers(one[1])[0], side);
+    const covers = missed.filter((w) => answer.includes(w)).length;
+    if (covers === 0 || one[0] === pair[0] || one[0] === best || avoid.includes(one[0])) return;
     const longer = wordCount(one[0]) - Math.max(size, SHORT);
-    if (longer > 1) continue;
-    const answer = new Set(wordsOf(side === lang ? one[0] : acceptedAnswers(one[1])[0], side));
-    const covers = missed.filter((w) => answer.has(w)).length;
-    if (covers === 0) continue;
-    // the same meaning is no other sentence (asked here, not first: it is the slow question, and most sentences are out by now)
-    if (acceptedAnswers(one[1]).some((meaning) => meanings.includes(meaning))) continue;
+    if (longer > 1) return;
     const words = wordsOf(one[0], lang);
-    if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
-    const fresh = words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
     const changed = Math.max(words.length, own.length) - shared(words, own);
     // the same words with other punctuation ("¡Felicidades, Ana!" for "Felicidades, Ana.") are no other sentence
-    if (changed === 0) continue;
-    const score = covers * 10 - changed * 4 - fresh * 5 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length);
-    if (!found || score > found.score) found = { pair: one, score };
+    if (changed === 0) return;
+    likely.push({ pair: one, words, most: covers * 10 - changed * 4 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length), at });
+  });
+  // Whether a word is known is the slow question (Hungarian endings): asked from the most similar down, and no more once none can be better.
+  likely.sort((a, b) => b.most - a.most || a.at - b.at);
+  let found: { pair: SentencePair; score: number; at: number } | null = null;
+  for (const { pair: one, words, most, at } of likely) {
+    if (found && most < found.score) break;
+    if (found && most === found.score && at > found.at) continue;
+    // the same meaning is no other sentence
+    if (acceptedAnswers(one[1]).some((meaning) => meanings.includes(meaning))) continue;
+    if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
+    const score: number = most - 5 * words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
+    if (!found || score > found.score || (score === found.score && at < found.at)) found = { pair: one, score, at };
   }
   return found?.pair ?? null;
 }

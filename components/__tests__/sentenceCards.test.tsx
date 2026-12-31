@@ -165,15 +165,15 @@ describe('TypedSentenceCard (type-it)', () => {
     expect(typed('el gato').borderColor).not.toBe('#22C55E');
   });
 
-  it('a wrong answer shows the correct sentence and can be retried by editing', () => {
+  it('a wrong answer shows the correct sentence, and what was sent can no longer be rewritten (Kálmán 2026-12-31)', () => {
     const onResult = jest.fn();
-    const { getByText, getByPlaceholderText, queryByText } = render(<TypedSentenceCard {...props} onResult={onResult} />);
+    const { getByText, getByPlaceholderText } = render(<TypedSentenceCard {...props} onResult={onResult} />);
     const input = getByPlaceholderText('Type the sentence');
+    expect(input.props.editable).toBe(true);
     fireEvent.changeText(input, 'el gato');
     fireEvent.press(getByText('✓ Check'));
     expect(getByText('El libro y la mesa.')).toBeTruthy();
-    fireEvent.changeText(input, 'el libro');
-    expect(queryByText('El libro y la mesa.')).toBeNull();
+    expect(getByPlaceholderText('Type the sentence').props.editable).toBe(false);
     // the correct sentence is spoken after a wrong answer too (once, at Check).
     expect(speech.speak).toHaveBeenCalledTimes(1);
     expect(speech.speak).toHaveBeenCalledWith('El libro y la mesa.', 'es-MX');

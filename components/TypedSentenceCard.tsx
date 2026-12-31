@@ -149,7 +149,7 @@ export default function TypedSentenceCard({
   // The right sentence on show: with a `check` the accepted one closest to the answer.
   const [shown, setShown] = useState(targetSentence);
   // From the last Check (Hungarian): accepted as another correct word order / wrong but the same words. Reset on the
-  // next Check; the notes below also follow `result`, so a manual override or an edit hides the one that no longer fits.
+  // next Check; the notes below also follow `result`, so a manual override hides the one that no longer fits.
   const [altOrder, setAltOrder] = useState(false);
   const [sameWords, setSameWords] = useState(false);
   const [note, setNote] = useState<string | undefined>();
@@ -206,7 +206,7 @@ export default function TypedSentenceCard({
   const speakShown = () => {
     stopSpeech();
     if (spoken) say(spoken.text, spoken.locale);
-    else if (result || missed) {
+    else if (result) {
       if (speechLocale) say(targetSentence, speechLocale);
     } else if (sourceSpeechLocale) say(sourceSentence, sourceSpeechLocale);
   };
@@ -220,8 +220,8 @@ export default function TypedSentenceCard({
   // marked up so the learner sees WHERE the mistake is (an empty answer has nothing to compare).
   const showCorrect = !!result && (result === 'wrong' || missed);
   const cmp = showCorrect && typed.trim().length > 0 ? sentenceDiff(typed, shown, strictAccents) : null;
-  // A listening step shows the prompt once the answer was checked (it stays after an edit that clears the verdict).
-  const revealed = !listening || !!result || missed;
+  // A listening step shows the prompt once the answer was checked.
+  const revealed = !listening || !!result;
 
   // With something above it the card is kept low, so that this stays in view with the keyboard and the accent keys open:
   // small padding, the speaker button beside the sentence.
@@ -281,14 +281,10 @@ export default function TypedSentenceCard({
             ]}
             placeholder={placeholder ?? s.card.typeSentence}
             value={typed}
-            onChangeText={(v) => {
-              setTyped(v);
-              // Editing after a miss clears the verdict, so the same field takes
-              // another try instead of ending on "wrong".
-              if (result === 'wrong') setResult(null);
-            }}
+            onChangeText={setTyped}
             onSubmitEditing={result ? () => onResult(result === 'correct', typed) : handleCheck}
-            editable={result !== 'correct'}
+            // The checked answer stays as it was sent, right or wrong (Kálmán 2026-12-31): the right sentence stands under it.
+            editable={!result}
           />
 
           {showCorrect && !cmp && <Text style={[styles.correctLine, { color: colors.successText }]}>{shown}</Text>}

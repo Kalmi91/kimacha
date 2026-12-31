@@ -217,8 +217,12 @@ const topicsAt = (deps: StreamDeps): GrammarTopic[] => TOPICS[deps.lang].filter(
 export function hasEnough(deps: StreamDeps): boolean {
   if (sentencesFor(deps, deps.cards.filter(isEasyCard).map((c) => c.itemId), deps.easy.known, new Set()).length < ENOUGH) return false;
   const topics = topicsAt(deps);
-  const playable = topics.filter((topic) => Object.values(deps.grammar(topic)).every((pairs) => pairs.slice(0, MAX_LOOKS).some(([text]) => readable(deps, text, deps.vocab.known))));
-  return playable.length >= Math.min(TOPIC_MIN, topics.length);
+  let missing = Math.min(TOPIC_MIN, topics.length);
+  for (const topic of topics) {
+    if (missing === 0) break;
+    if (Object.values(deps.grammar(topic)).every((pairs) => pairs.slice(0, MAX_LOOKS).some(([text]) => readable(deps, text, deps.vocab.known)))) missing--;
+  }
+  return missing === 0;
 }
 
 function grammarTask(deps: StreamDeps, state: Stream, recent: ReadonlySet<string>): { task: Task; topic: string; left: number } | null {

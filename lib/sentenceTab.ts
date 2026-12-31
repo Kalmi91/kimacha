@@ -6,6 +6,7 @@
 // prebuilt token set instead of per sentence.
 
 import type { PcicItem, PcicTarget } from '@/data/pcic';
+import { atOnce } from '@/lib/inSlices';
 import { detachedPrefixes, isSentenceKnownIn, knownTokens, ownerKeys, sentenceTokens, type ResolvedTense } from '@/lib/knownSentence';
 import { recordPracticeResult } from '@/lib/practice/halfStep';
 import { learnedEntryOf, learnerLevel, sentenceLevel, sentencePair, tileWords } from '@/lib/sentenceCards';
@@ -69,6 +70,8 @@ export interface SentenceQueueDeps {
   ladder?: Ladder;
   /** Card ids to practise now (the `focus` route parameter): sentences with more of them come first. */
   focus?: ReadonlySet<string>;
+  /** The cards worked up before (deckSteps): for one sentence after the other from the same cards. */
+  deck?: SentenceDeck;
   /** Seeds the order of equal-priority sentences (FB587: a fresh round each time); absent = the old fixed order (fewer words first). */
   seed?: number;
   /** Sentence keys of the last rounds (lib/sentenceRecent.ts): after every non-recent sentence of the same priority. */
@@ -84,15 +87,21 @@ export function isDueCard(card: Sm2Card, today: string): boolean {
   return (card.state === 'review' || card.state === 'learning') && card.due !== '' && card.due <= today;
 }
 
-/**
- * Every sentence the learner may see: all its words learned (or free). Order: the most `focus` cards, then the
- * most due words, then the least fresh review, then the ones not played in the last rounds, then (with a `seed`) a seeded
- * random order, or without one fewer words (stable on the corpus order).
- */
-export function buildSentenceQueue({ target, cards: cardsIn, tenses, items, findItem, levelOf, today, done, ladder, focus, seed, recent }: SentenceQueueDeps): SentenceEntry[] {
+/** The learned cards as the sentences need them. */
+export interface SentenceDeck {
+  level: ReturnType<typeof learnerLevel> | undefined;
+  /** The gate's token set. */
+  known: ReadonlySet<string>;
+  /** Which learned cards own which token (a half goes to the owners). */
+  owners: ReadonlyMap<string, string[]>;
+  dueIds: ReadonlySet<string>;
+  lastReviews: ReadonlyMap<string, string>;
+}
+
+/** Works up the cards, one at a step: with a few thousand learned words it takes a phone about half a second (lib/inSlices.ts). */
+export function* deckSteps({ target, cards: cardsIn, tenses, findItem, levelOf, today }: Pick<SentenceQueueDeps, 'target' | 'cards' | 'tenses' | 'findItem' | 'levelOf' | 'today'>): Generator<void, SentenceDeck> {
   const cards = [...cardsIn];
   const level = target === 'de' ? learnerLevel(cards, levelOf) : undefined;
-  // The gate's token set, built once, plus which learned cards own which token (a half goes to the owners).
   const free = knownTokens(target, { learned: [], tenses, level });
   const known = new Set(free);
   const owners = new Map<string, string[]>();
@@ -101,6 +110,7 @@ export function buildSentenceQueue({ target, cards: cardsIn, tenses, items, find
   for (const card of cards) {
     const entry = learnedEntryOf(card, target, findItem);
     if (!entry) continue;
+    yield;
     if (isDueCard(card, today)) dueIds.add(card.itemId);
     lastReviews.set(card.itemId, card.lastReview ?? '');
     const own = knownTokens(target, { learned: [entry], tenses, level });
@@ -114,6 +124,17 @@ export function buildSentenceQueue({ target, cards: cardsIn, tenses, items, find
       else owners.set(tok, [card.itemId]);
     }
   }
+  return { level, known, owners, dueIds, lastReviews };
+}
+
+/**
+ * Every sentence the learner may see: all its words learned (or free). Order: the most `focus` cards, then the
+ * most due words, then the least fresh review, then the ones not played in the last rounds, then (with a `seed`) a seeded
+ * random order, or without one fewer words (stable on the corpus order).
+ */
+export function buildSentenceQueue(deps: SentenceQueueDeps): SentenceEntry[] {
+  const { target, items, levelOf, done, ladder, focus, seed, recent } = deps;
+  const { level, known, owners, dueIds, lastReviews } = deps.deck ?? atOnce(deckSteps(deps));
 
   const seen = new Set<string>();
   const out: SentenceEntry[] = [];

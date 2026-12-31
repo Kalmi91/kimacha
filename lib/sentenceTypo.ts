@@ -35,28 +35,22 @@ export function isSlip(typed: string, right: string, side: AnswerSide): boolean 
   return distance(typed, right) <= (right.length >= LONG ? 2 : 1);
 }
 
-const written: Record<AnswerSide, WeakMap<readonly SentencePair[], Set<string>>> = { es: new WeakMap(), en: new WeakMap(), hu: new WeakMap(), de: new WeakMap() };
-
-/** Every word the sentences of a set use on one side: such a word is never a slip. */
-function realWords(pairs: readonly SentencePair[], side: AnswerSide, own: boolean): Set<string> {
-  let words = written[side].get(pairs);
-  if (!words) {
-    words = new Set(pairs.flatMap((pair) => (own ? acceptedAnswers(pair[1]) : [pair[0]]).flatMap((text) => sentenceTokens(text, side))));
-    written[side].set(pairs, words);
-  }
-  return words;
+/** Whether a sentence of the set uses the word on this side: such a word is never a slip. */
+function isRealWord(word: string, pairs: readonly SentencePair[], side: AnswerSide, own: boolean): boolean {
+  // only the few sentences with these letters in them are cut into words: cutting up all of them takes a phone half a second
+  const [letters] = word.split("'");
+  return pairs.some((pair) => pair[own ? 1 : 0].toLowerCase().includes(letters) && (own ? acceptedAnswers(pair[1]) : [pair[0]]).some((text) => sentenceTokens(text, side).includes(word)));
 }
 
 /** The answer with its slips put right, and the words that had one; null when it has none. `own`: it is written in the learner's own language. */
 export function withoutSlips(typed: string, accepted: string, side: AnswerSide, pairs: readonly SentencePair[], own: boolean): { text: string; words: string[] } | null {
   const right = new Set(acceptedAnswers(accepted).flatMap((text) => sentenceTokens(text, side)));
-  const real = realWords(pairs, side, own);
   const words: string[] = [];
   const text = typed.replace(/[\p{L}\p{M}']+/gu, (token) => {
     const low = token.toLowerCase();
-    if (right.has(low) || real.has(low)) return token;
+    if (right.has(low)) return token;
     const meant = [...right].find((one) => isSlip(low, one, side));
-    if (!meant) return token;
+    if (!meant || isRealWord(low, pairs, side, own)) return token;
     words.push(meant);
     return meant;
   });
