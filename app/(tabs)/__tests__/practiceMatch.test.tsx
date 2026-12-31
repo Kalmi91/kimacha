@@ -93,7 +93,8 @@ const findAll = async (view: View) => {
 const halves = async (id: string) => (await getDb().getPcicCard(id))?.halfSteps ?? 0;
 
 beforeEach(async () => {
-  jest.useFakeTimers();
+  // noon: a run just before midnight would cross into the next day while the clock is moved on, and a saved round is for one day
+  jest.useFakeTimers({ now: new Date().setHours(12, 0, 0, 0) });
   await getDb().resetPcicCards();
   await getDb().setPracticeRound(null);
   await saveGame('match', null);

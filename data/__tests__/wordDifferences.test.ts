@@ -10,7 +10,7 @@ import type { Lang } from '@/lib/languagePair';
 
 const SYNONYMS: Record<string, string[] | undefined> = synonyms;
 // every card of these levels has its texts
-const DONE = ['A1', 'A2'];
+const DONE = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
 it('lists every file, on the web too', () => {
   const files = fs.readdirSync(path.join(__dirname, '../wordDifferences')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
