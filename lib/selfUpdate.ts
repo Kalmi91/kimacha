@@ -14,6 +14,10 @@ const BASE_URL = 'https://app.kimacha.com/updates';
 const CHECK_EVERY_MS = 60 * 60 * 1000;
 // Android can keep the app in memory for days. Back after this long is a new start too.
 const NEW_START_AFTER_MS = 30 * 60 * 1000;
+// Cloudflare lets 20 requests through in 10 seconds, then blocks the address for 10. An update with many new pictures stops there,
+// but the files it has got stay on the phone: each further try brings the next ones.
+const FETCH_TRIES = 15;
+const FETCH_AGAIN_AFTER_MS = 12 * 1000;
 const MANUAL_KEY = 'kimacha.manualUpdates';
 
 // Metro inlines both; see lib/buildFlavor.ts.
@@ -84,6 +88,19 @@ export function setAutoUpdate(on: boolean): void {
   void checkForUpdate();
 }
 
+async function fetchUpdate(byHand: boolean): Promise<void> {
+  for (let tries = 1; ; tries++) {
+    try {
+      await updates().fetchUpdateAsync();
+      return;
+    } catch (e) {
+      // switched off meanwhile: the automatic one stops
+      if (tries === FETCH_TRIES || (!byHand && !autoUpdateOn())) throw e;
+      await new Promise((resolve) => setTimeout(resolve, FETCH_AGAIN_AFTER_MS));
+    }
+  }
+}
+
 /** Looks for an update; a JS update is downloaded right away. The automatic check (`byHand` false) runs at most once an hour,
  *  and not at all when the learner switched it off. */
 export async function checkForUpdate(byHand = false): Promise<void> {
@@ -100,7 +117,7 @@ export async function checkForUpdate(byHand = false): Promise<void> {
     if (await fs.exists(apkRoot())) await fs.unlink(apkRoot()); // the pieces of the APK that runs now
     const { isAvailable, isRollBackToEmbedded } = await updates().checkForUpdateAsync();
     if (!isAvailable && !isRollBackToEmbedded) return set({ step: 'latest' });
-    await updates().fetchUpdateAsync();
+    await fetchUpdate(byHand);
     set({ step: 'restart', asked: byHand });
   } catch (e) {
     console.warn('selfUpdate: check', e);
