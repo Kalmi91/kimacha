@@ -119,6 +119,21 @@ describe('nothing to ask for', () => {
     expect(focus).not.toHaveBeenCalled();
   });
 
+  it('the answer was checked and the field locked: no more asks, no late focus, and Android shows no keyboard for it', () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const view = render(field(true, false));
+    advance(200);
+    tap();
+    expect(screen.getByTestId('f').props.showSoftInputOnFocus).not.toBe(false);
+    view.rerender(field(false, false));
+    expect(screen.getByTestId('f').props.showSoftInputOnFocus).toBe(false);
+    focused = false;
+    advance(10_000);
+    focused = true;
+    advance(10_000);
+    expect(focus).not.toHaveBeenCalled();
+  });
+
   it('on the web the browser owns the keyboard', () => {
     jest.replaceProperty(Platform, 'OS', 'web');
     render(field());
