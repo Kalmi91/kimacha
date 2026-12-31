@@ -26,24 +26,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'emulator-report');
 const PHONES = { small: { width: 720, height: 1280, density: 320 }, big: { width: 1080, height: 2400, density: 420 } };
 
+const SITUATION = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/practice/situations.json'), 'utf8'))[0].id;
+
 // Every screen a learner can open by an address. '' = the Words tab.
 const SCREENS = ['', 'course', 'sentences', 'practice', 'speak', 'listening', 'stats', 'community', 'exam-tab', 'settings', 'settings-learning', 'settings-voice',
   'settings-data', 'themes', 'theme-mix', 'credits', 'biology', 'missed-words', 'mistakes', 'exam', 'placement', 'mock-exam', 'grammar/presente-regular',
   'grammar/form-check/indefinido-irregular', 'grammar/deck/presente-irregular', 'grammar/big-test', 'grammar/small-test', 'grammar/level-test', 'grammar/random',
   'grammar/exam-round', 'grammar/sounds', 'grammar/tense-drill'];
 
-// Faults of the app that were there when this check began, all on the small phone (720 x 1280): there is not enough room between the
-// header and the keyboard, so Check covers the lower part of the field. Take a line out with the fix; never add one for a fault that
-// is new, that one is what the check is for.
-const LOW = 'too little room on a low phone, old';
-const KNOWN = {
-  small: [
-    { check: 'keyboard-already-open', text: /^Forms drill, round \d: Check covers the field$/, why: LOW },
-    { check: 'large-text', text: /^Forms drill: Check covers the field$/, why: LOW },
-    { check: 'dictation', text: /^word \d: Check covers the field$/, why: LOW },
-    { check: 'screens', text: /^(practice|grammar\/(form-check\/indefinido-irregular|level-test|random)): (Check covers the field|the window was pushed up)/, why: LOW },
-  ],
-};
+// Faults of the app that are written down and wait for their fix: { small: [{ check, text: /.../, why }] }. Shown, but they do not turn
+// the run red. Take a line out with the fix; never add one for a fault that is new, that one is what the check is for.
+const KNOWN = {};
 
 async function typingRun({ d, app, report, apps }) {
   const learn = async (target) => {
@@ -179,6 +172,22 @@ async function typingRun({ d, app, report, apps }) {
     } finally {
       await d.sh('settings put system font_scale 1.0');
     }
+  });
+
+  await report.check('situations', 'the field of Situations stands behind Check on a low phone', async (fault) => {
+    // straight to its third step, where a line can be typed: lib/practice/situations.ts, SituationState
+    const state = JSON.stringify({ v: 1, id: SITUATION, seed: 11, words: [], step: 'say', index: 0, wrong: 0, done: false, scores: { fill: 0, build: 0, say: 0, questions: 0 } }).replace(/"/g, '\\"');
+    // it opens to a learner who knows its words: all of A1 learned
+    const words = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/words-open/a1.json'), 'utf8')).map((w) => w.order);
+    await d.kill();
+    await d.sql(`insert or ignore into pcic_cards (item_id, state, reps, interval, due) select 'o' || value, 'review', 1, 30, '9999-12-31' from json_each('[${words}]')`);
+    await d.sql(`insert or replace into game_progress (pair, game_id, item_id, state, data_json) values ('hu→es', 'app-resume', 'situations', 'saved', '${state}')`);
+    await app.start();
+    await app.open('practice');
+    await app.tap({ id: 'practice-mode-situations' });
+    await app.tap({ id: 'situations-type' });
+    for (const f of await app.typing()) await fault(f);
+    await app.tap({ id: 'practice-mode-dictation' });
   });
 
   await report.check('cold-start', 'progress is gone, or the app does not start a second time', async (fault) => {

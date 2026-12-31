@@ -7,6 +7,7 @@ import { SkinBackdrop } from '@/components/skins/Slots';
 import DockedAction, { DOCK_RESERVE, type DockedActionTone } from '@/components/learn/DockedAction';
 import { MIN_ANSWER_ROOM, dockScrollInsets } from '@/components/learn/dockScrollInsets';
 import { useDockLift } from '@/components/learn/useDockLift';
+import { useFieldAboveDock } from '@/components/learn/useFieldAboveDock';
 import LevelCounter from '@/components/practice/LevelCounter';
 import RoundHeader from '@/components/RoundHeader';
 import type { PcicTarget } from '@/data/pcic';
@@ -93,6 +94,9 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
     if (firstKeyboard.current) { firstKeyboard.current = false; return; }
     if (keepFieldAboveDock) scroll.current?.scrollToEnd({ animated: true });
   }, [keyboardOpen, keepFieldAboveDock]);
+  // what stands under the field (the microphone) must not push it out: the last word is the field's own place. A chat with a footer
+  // ends above the footer by itself (`clipped`).
+  const above = useFieldAboveDock({ scrollRef: scroll, kbHeight, dockH, dockLift, cardKey: currentCard, on: Boolean(dock) && !footer });
   return (
     <KeyboardAvoidingView
       testID={testID}
@@ -142,10 +146,10 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
           ref={scroll}
           style={[styles.scroll, { marginBottom: insets.marginBottom }, below && styles.scrollBelow]}
           contentContainerStyle={{ paddingBottom: below ? 0 : insets.paddingBottom }}
-          onLayout={(e) => setScrollTop(Math.round(e.nativeEvent.layout.y))}
+          onLayout={(e) => { setScrollTop(Math.round(e.nativeEvent.layout.y)); above.onLayout(e); }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={keyboardDismissOnDrag()}
-          onContentSizeChange={keepFieldAboveDock ? () => { if (keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); } : undefined}
+          onContentSizeChange={(w, h) => { above.onContentSizeChange(w, h); if (keepFieldAboveDock && keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); }}
         >
           {children}
         </ScrollView>

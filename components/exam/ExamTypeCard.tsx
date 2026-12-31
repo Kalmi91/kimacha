@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Keyboard, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
@@ -9,7 +9,10 @@ import ResultBadge from '@/components/ResultBadge';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import { charDiff } from '@/lib/charDiff';
 import AnswerInput from '@/components/learn/AnswerInput';
+import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockedAction } from '@/components/learn/DockSlot';
+import { useDockLift } from '@/components/learn/useDockLift';
+import { useFieldAboveDock } from '@/components/learn/useFieldAboveDock';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { t } from '@/lib/i18n';
 import { gradePcicAnswer, gradeSentenceAnswer, suggestedGrade } from '@/lib/pcicMatch';
@@ -49,11 +52,6 @@ type Props = {
   onDone: (correct: boolean, given?: string) => void;
 };
 
-/** How far to scroll so the card's bottom (the field) clears the docked bar: 0 for a card that already fits. */
-export function keyboardScrollY(cardBottom: number, viewportHeight: number, padBottom: number): number {
-  return Math.max(0, cardBottom - (viewportHeight - padBottom) + 8);
-}
-
 export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, alsoRight, sentence, targetLang, strictAccents, keepUmlauts = false, term, instant = false, showDiff = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
@@ -63,23 +61,6 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
   const [termOpen, setTermOpen] = useState(false);
   const termAt = term ? prompt.indexOf(term.text) : -1;
   const [missed, setMissed] = useState(false);
-  // the level tests: with the keyboard open the field can sit behind the docked Check bar, so the body scrolls when the
-  // keyboard comes up, but only as far as the card's bottom needs (a short card never moves, the prompt stays in view)
-  const scrollRef = useRef<ScrollView>(null);
-  const cardBottom = useRef(0);
-  const viewportH = useRef(0);
-  const padRef = useRef(0);
-  useEffect(() => {
-    if (!instant) return;
-    const sub = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => {
-      setTimeout(() => {
-        const y = keyboardScrollY(cardBottom.current, viewportH.current, padRef.current);
-        if (y > 0) scrollRef.current?.scrollTo({ y, animated: false });
-      }, 50);
-    });
-    return () => sub.remove();
-  }, [instant]);
-
   const check = () => {
     const ok = [answer, ...(accept ?? [])].some((target) => {
       if (keepUmlauts && targetLang === 'de') return strictAnswerMatch(typed, target, { lang: 'de', keepUmlauts: true, strictAccents });
@@ -100,9 +81,10 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
       : { tone: 'check', testID: 'exam-check', disabled: typed.trim().length === 0, onPress: check }
   );
 
-  useEffect(() => {
-    padRef.current = padBottom;
-  }, [padBottom]);
+  // on a low phone the field stays above that bar while typing
+  const scrollRef = useRef<ScrollView>(null);
+  const { kbHeight } = useDockLift();
+  const above = useFieldAboveDock({ scrollRef, kbHeight, dockH: docked ? padBottom - FAB_CLEARANCE : 0, dockLift: 0, cardKey: prompt, on: docked && !missed });
 
   // with several accepted forms the learner's text is compared to the nearest one (the same rule as the drill's transform item).
   const closest = [answer, ...(accept ?? [])].reduce((best, c) => {
@@ -113,18 +95,10 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
   return (
     <ScrollView
       ref={scrollRef}
-      onLayout={(e) => {
-        viewportH.current = e.nativeEvent.layout.height;
-      }}
+      {...above}
       contentContainerStyle={[styles.scroll, bottomPad ? { paddingBottom: bottomPad } : null]}
       keyboardShouldPersistTaps="handled"
     >
-      <View
-        testID="exam-card-box"
-        onLayout={(e) => {
-          cardBottom.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
-        }}
-      >
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
         <Text testID="exam-prompt" style={[styles.prompt, { color: colors.text }]}>
           {termAt === -1 || !term ? (
@@ -190,7 +164,6 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
           </View>
         )}
       </Card>
-      </View>
       {missed ? (
         docked ? null : <InlineAction tone="next" testID="exam-next" onPress={() => onDone(false, typed)} />
       ) : (
