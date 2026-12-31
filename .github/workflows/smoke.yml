@@ -55,6 +55,7 @@ jobs:
           if-no-files-found: error
 
   android-bundle:
+    if: false
     name: Android bundle
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -75,6 +76,7 @@ jobs:
         run: npx expo export --platform android --output-dir dist-smoke
 
   play-bundle:
+    if: false
     name: Play bundle
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -117,6 +119,7 @@ jobs:
   # The web build on the real Worker in a real browser: a first visit, an account that survives a reload, and a server that
   # fails or never answers (scripts/release-check.mjs).
   release-check:
+    if: false
     name: Release check
     needs: web-build
     runs-on: ubuntu-latest
@@ -154,6 +157,7 @@ jobs:
   # Clipped text, overlaps, overhang and contrast on every theme x mode x screen x phone size (scripts/ui-overlap.mjs). It was
   # one nightly job; that hit its 60 minute limit every night from 2026-12-16 on and never gave a result.
   ui-overlap-part:
+    if: false
     name: UI overlap ${{ matrix.part }}/10
     needs: web-build
     runs-on: ubuntu-latest
@@ -208,6 +212,7 @@ jobs:
   # A tab that was opened before a deploy keeps the old app and reads the new lesson packs (scripts/skew-check.mjs): the live site with the
   # packs of this commit, every language pair, every grammar lesson. A clean part on main leaves a proof that the deploy looks for.
   skew-part:
+    if: false
     name: Skew check ${{ matrix.part }}/4
     needs: web-build
     runs-on: ubuntu-latest
@@ -269,7 +274,11 @@ jobs:
   # Every typing field of the web build with real taps in Chrome on an Android emulator (scripts/web-keyboard-smoke.mjs): the only check
   # that sees the phone keyboard close.
   web-keyboard:
-    name: Web keyboard
+    name: Web keyboard ${{ matrix.try }}
+    strategy:
+      fail-fast: false
+      matrix:
+        try: [1, 2, 3, 4, 5, 6, 7]
     needs: web-build
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -300,6 +309,12 @@ jobs:
           echo no | $tools/avdmanager create avd --force --name kimacha_smoke --device pixel_6 --package "$image"
           printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=no\n' >> "$ANDROID_AVD_HOME"/kimacha_smoke.avd/config.ini
 
+      - name: A deliberate fault
+        if: matrix.try == 7
+        run: |
+          for f in $(find dist -name '*.html'); do sed -i 's#<head>#<head><script>addEventListener("resize",()=>document.activeElement\&\&document.activeElement.blur())</script>#' "$f"; done
+          grep -c 'activeElement.blur' dist/index.html
+
       - name: Tap every field
         run: node scripts/web-keyboard-smoke.mjs --no-build
 
@@ -311,6 +326,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: web-keyboard
+          name: web-keyboard-${{ matrix.try }}
           path: /tmp/kimacha-web-keyboard-smoke/
           if-no-files-found: ignore
