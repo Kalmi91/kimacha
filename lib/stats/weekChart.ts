@@ -44,3 +44,9 @@ const PLAIN = ['#1090FC', '#F97316', '#01CD80', '#EC4899', '#8454ED'];
 
 export const chartLook = (look: Look | undefined, mode: SkinMode): { form: ChartForm; colors: string[] } =>
   look ? { form: FORMS[look].form, colors: FORMS[look][mode] } : { form: 'bars', colors: PLAIN };
+
+/** The bubble of the longest time in the 7 days. */
+export const BUBBLE = 28;
+/** The surface of a bubble goes with the time: half the minutes, half the paint (Kálmán 2026-12-31). A minute can still be seen. Whole, even
+ *  sizes: with others the circles came out as eggs. */
+export const bubbleSize = (minutes: number, longest: number): number => Math.max(4, 2 * Math.round((BUBBLE / 2) * Math.sqrt(minutes / longest)));
