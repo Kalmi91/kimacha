@@ -318,9 +318,6 @@ jobs:
       - name: Tap every field
         run: node scripts/web-keyboard-smoke.mjs --no-build
 
-      - name: Small picture
-        if: failure()
-        run: for f in /tmp/kimacha-web-keyboard-smoke/*.png; do echo "$f"; convert "$f" -resize 30% -quality 45 jpg:- | base64 -w 0 | fold -w 2000 | sed 's/^/IMG=/'; echo; done
 
       - name: Upload the pictures of the failures
         if: failure()

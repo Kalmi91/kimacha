@@ -424,8 +424,8 @@ async function skipChromeFirstRun(device) {
 }
 
 // After the first run Chrome shows a modal notification promo that covers the page; tap "No thanks" if it is there.
-async function dismissNotificationPromo(device) {
-  for (let i = 0; i < 4; i++) {
+async function dismissNotificationPromo(device, tries = 4) {
+  for (let i = 0; i < tries; i++) {
     await device.shell('uiautomator dump /sdcard/kimacha-ui.xml >/dev/null 2>&1').catch(() => {});
     const xml = await device.shell('cat /sdcard/kimacha-ui.xml').catch(() => '');
     const point = findNotificationPromoDecline(xml);
@@ -436,6 +436,15 @@ async function dismissNotificationPromo(device) {
     }
     await sleep(1500);
   }
+}
+
+// What Android shows now, for a message: the window in front and the texts on the screen.
+async function onTop(device) {
+  const focus = await device.shell('dumpsys window | grep -m1 mCurrentFocus').catch(() => '?');
+  await device.shell('uiautomator dump /sdcard/kimacha-ui.xml >/dev/null 2>&1').catch(() => {});
+  const xml = await device.shell('cat /sdcard/kimacha-ui.xml').catch(() => '');
+  const texts = [...xml.matchAll(/ text="([^"]+)"[^>]*package="([^"]+)"/g)].map((m) => `${m[2].split('.').pop()}:${m[1]}`);
+  return `${focus.trim()}; ${texts.join(' | ')}`.slice(0, 500);
 }
 
 // The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
@@ -544,11 +553,20 @@ class Session {
     const dpr = await this.ev('window.__kbd.measureNextTap()');
     const x = Math.round(this.size.width / 2);
     const y = Math.round(this.size.height / 2);
-    await this.device.shell(`input tap ${x} ${y}`);
-    const at = await until(() => this.ev('window.__kbd.measured'), 4000);
+    const tap = async () => {
+      await this.device.shell(`input tap ${x} ${y}`);
+      return until(() => this.ev('window.__kbd.measured'), 4000);
+    };
+    let at = await tap();
+    if (!at) {
+      // On a slow start Chrome's notification promo comes up later than openTab() waited for it.
+      console.log(`  (the first tap did not reach the page, on top: ${await onTop(this.device)})`);
+      await dismissNotificationPromo(this.device, 2);
+      at = await tap();
+    }
     await sleep(400); // the rest of the tap's events
     await this.ev('window.__kbd.measureDone()');
-    if (!at) throw new CannotRun('a tap on the middle of the screen did not reach the page (something of Chrome or Android is on top?)');
+    if (!at) throw new CannotRun(`a tap on the middle of the screen did not reach the page, on top: ${await onTop(this.device)}`);
     this.offset = { dpr, x: x - at.x * dpr, y: y - at.y * dpr };
   }
 
