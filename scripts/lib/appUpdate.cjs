@@ -7,7 +7,9 @@
 //   unsent  [key, …]                            only after a run that broke off: these may be missing or half there
 //   updates { <build>: [{ id, files: [key, …] }, …] }   the last ones, newest first
 const { createHash, randomUUID } = require('node:crypto');
-const { inflateRawSync } = require('node:zlib');
+const { readFileSync } = require('node:fs');
+const { basename, join } = require('node:path');
+const { brotliCompressSync, constants, inflateRawSync } = require('node:zlib');
 
 /** How many JS updates of an APK keep their files: a phone may be in the middle of loading the one before. */
 const KEEP = 2;
@@ -71,6 +73,36 @@ const assetsToSend = (assets, present) => {
   return assets.filter((asset) => !has.has(asset.md5));
 };
 
+const small = (data) => brotliCompressSync(data, { params: { [constants.BROTLI_PARAM_QUALITY]: 9, [constants.BROTLI_PARAM_LGWIN]: 24, [constants.BROTLI_PARAM_SIZE_HINT]: data.length } });
+
+/**
+ * A JS update out of `out`, the folder of `expo export`: its manifest and the files the bucket needs for it.
+ * scripts/emulator/check.mjs packs with this too, so the emulator gets the same update as a phone.
+ */
+function packJs({ out, runtime, expoClient, baseUrl, present }) {
+  const { bundle, assets: exported } = JSON.parse(readFileSync(join(out, 'metadata.json'), 'utf8')).fileMetadata.android;
+  const code = readFileSync(join(out, bundle));
+  const seen = new Set();
+  const assets = exported
+    .map(({ path, ext }) => ({ md5: basename(path), ext, path: join(out, path) }))
+    .filter(({ md5 }) => !seen.has(md5) && seen.add(md5))
+    .map((asset) => {
+      const data = readFileSync(asset.path);
+      return { ...asset, bytes: data.length, sha256: sha256(data) };
+    });
+  const launch = { md5: createHash('md5').update(code).digest('hex'), sha256: sha256(code), ext: 'bundle' };
+  const manifest = manifestOf({ runtime, launch, assets, expoClient, baseUrl });
+
+  const compressed = small(code);
+  const packedManifest = small(Buffer.from(JSON.stringify(manifest)));
+  const files = [
+    { key: `app/file/${launch.sha256}`, bytes: compressed.length, data: compressed, type: 'application/javascript', encoding: 'br' },
+    ...assetsToSend(assets, present).map(({ path, bytes, sha256: hash }) => ({ key: `app/file/${hash}`, bytes, path, type: 'application/octet-stream' })),
+    { key: `app/js/${manifest.id}/manifest.json`, bytes: packedManifest.length, data: packedManifest, type: 'application/expo+json', encoding: 'br' },
+  ];
+  return { manifest, assets, files, codeBytes: compressed.length };
+}
+
 /** Enters a JS update into the notebook. `files`: all keys it needs in the bucket, `assets`: all its assets. */
 function enterUpdate(notebook, runtime, { id, files, assets }) {
   const has = new Set(assets.map((asset) => asset.md5));
@@ -100,4 +132,4 @@ function whyNotJs(apk, { fingerprint, env }) {
   return why;
 }
 
-module.exports = { emptyNotebook, sha256, readZipEntry, cut, manifestOf, assetsToSend, enterUpdate, unused, whyNotJs };
+module.exports = { emptyNotebook, sha256, readZipEntry, cut, manifestOf, assetsToSend, packJs, enterUpdate, unused, whyNotJs };

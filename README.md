@@ -125,6 +125,7 @@ commit keeps its own result, because any of them can be released.
 | --- | --- | --- |
 | `ci.yml` | push to `main`, pull request | one job: typecheck (the app and the Worker), lint, the data audits, the frozen-files check (pull request only), then Jest (with coverage only on push to `main`) |
 | `smoke.yml` | push to `main`, pull request | bundles the app for Android and for the web with Metro, so a broken import or data file fails the check; also bundles the Play flavour and fails if the feedback endpoint is in it. Then it tests that web build in Chrome: `Release check` (`npm run release:check`) and `UI overlap` (`npm run ui:overlap`, in 8 parallel parts) |
+| `emulator.yml` | push to `main`, pull request (only when the native part, the self-update or the check itself changes), manual | builds the release APK without any secret and drives it on an Android emulator, see [Emulator check](#emulator-check) |
 | `hygiene.yml` | push to `main`, pull request | no agent working documents, no file both tracked and ignored, Conventional Commits, no AI attribution lines, release tags exist |
 | `secret-scan.yml` | push to `main`, pull request, manual | gitleaks over the commits of the push or pull request (the full history when run by hand) |
 | `codeql.yml` | push to `main`, pull request, weekly, manual | CodeQL analysis of the JavaScript and TypeScript |
@@ -136,6 +137,26 @@ commit keeps its own result, because any of them can be released.
 
 The badges above show three of the workflows that run on changes. The manual workflows are not
 part of the normal release path.
+
+### Emulator check
+
+`scripts/emulator/check.mjs` installs the release app on two emulators with the three-button bar, a small phone (720 x 1280, Android
+14) and a big one (1080 x 2400, Android 15), and uses it like a learner. It is there for what Jest and a browser cannot see:
+
+- `typing`: the first start, word cards, sentences, a story, dictation and the feedback form with the phone's own keyboard, large
+  text, every screen, and progress after a new start
+- `update`: from the app that is on the phones (`scripts/emulator/live-app.json`) with a small update and with the new APK, both
+  through the app's own updater and the code of the update server; progress must stay
+- `looks`: a start in every look
+
+A fault that got out once gets its own check there; the `guards` text names it. `KNOWN` in `check.mjs` lists the old faults that are
+still open: they are shown but do not turn the run red. The result is a table on the run's page, with pictures as an artifact.
+
+It cannot see how something sounds, what a phone maker changes in Android, a full or slow phone, the microphone or the live server,
+so new parts still get a look by hand. After an APK release put its `versionCode` and commit into `live-app.json`.
+
+The repository is public, so everything this workflow builds is too: `scripts/emulator/build.mjs` refuses to run with an
+`EXPO_PUBLIC_*` value set, and the update key in it is a dummy.
 
 ## Release process
 
