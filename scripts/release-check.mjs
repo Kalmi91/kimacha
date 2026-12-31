@@ -20,14 +20,12 @@
  *
  * Exit: 0 the release works, 1 it does not, 2 the check itself could not run. A failure leaves a picture in ui-shots/.
  */
-import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import net from 'node:net';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CheckError, connectCdp, isFile, launchChrome, pageFindTarget, pageSettle, sleep, SPEECH_MUTE } from './lib/browser.mjs';
+import { startWorker } from './lib/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHOTS = path.join(ROOT, 'ui-shots');
@@ -52,51 +50,6 @@ function parseArgs(argv) {
     i++;
   }
   return o;
-}
-
-// ---------------------------------------------------------------------------------------------
-// The site: the Worker with a fresh local database
-
-const freePort = () =>
-  new Promise((resolve, reject) => {
-    const s = net.createServer();
-    s.on('error', reject);
-    s.listen(0, '127.0.0.1', () => {
-      const { port } = s.address();
-      s.close(() => resolve(port));
-    });
-  });
-
-async function startWorker(dist) {
-  const wrangler = path.join(ROOT, 'cloud', 'node_modules', 'wrangler', 'bin', 'wrangler.js');
-  if (!isFile(wrangler)) throw new CheckError('no wrangler: run `npm ci` in cloud/');
-  const state = fs.mkdtempSync(path.join(os.tmpdir(), 'release-check-'));
-  const port = await freePort();
-  const url = `http://127.0.0.1:${port}`;
-  let log = '';
-  const proc = spawn(
-    process.execPath,
-    [wrangler, 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--persist-to', state, '--assets', dist],
-    { cwd: path.join(ROOT, 'cloud'), stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32', env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } },
-  );
-  for (const stream of [proc.stdout, proc.stderr]) stream.on('data', (d) => (log = (log + d).slice(-4000)));
-  const stop = () => {
-    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
-    else {
-      try {
-        process.kill(-proc.pid, 'SIGKILL');
-      } catch {
-        /* it is gone already */
-      }
-    }
-    fs.rmSync(state, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-  };
-  for (const end = Date.now() + 90_000; Date.now() < end && proc.exitCode === null; await sleep(300)) {
-    const up = await fetch(`${url}/`, { signal: AbortSignal.timeout(10_000) }).then((r) => r.ok, () => false);
-    if (up) return { url, stop };
-  }
-  stop();
-  throw new CheckError(`the Worker did not start:\n${log}`);
 }
 
 // ---------------------------------------------------------------------------------------------

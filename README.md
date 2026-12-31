@@ -114,7 +114,7 @@ overflowing or low-contrast text for every theme. Run it after UI changes.
 
 `npm run smoke:web-keyboard` taps every typing field of the web build with real taps in Chrome on an Android
 emulator, and fails if the phone keyboard closes again or a typed letter does not arrive. Jest and desktop browsers
-cannot see this. Run it before a web deploy (see [Web deploy](#web-deploy)).
+cannot see this. It runs on GitHub for every pull request and on `main` (see [Web deploy](#web-deploy)).
 
 ## CI
 
@@ -123,8 +123,8 @@ commit keeps its own result, because any of them can be released.
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `ci.yml` | push to `main`, pull request | one job: typecheck (the app and the Worker), lint, the data audits, the frozen-files check (pull request only), then Jest (with coverage only on push to `main`) |
-| `smoke.yml` | push to `main`, pull request | bundles the app for Android and for the web with Metro, so a broken import or data file fails the check; also bundles the Play flavour and fails if the feedback endpoint is in it. Then it tests that web build in Chrome: `Release check` (`npm run release:check`) and `UI overlap` (`npm run ui:overlap`, in 8 parallel parts) |
+| `ci.yml` | push to `main`, pull request | `Static checks`: typecheck (the app and the Worker), lint, the data audits, the frozen-files and the new-APK check (pull request only), the tests of the check scripts. `Tests 1/4` to `4/4`: Jest, every test file in exactly one part. `Typecheck, lint, data and tests` is green when all of them are; on `main` it adds up the coverage of the parts and holds it to the threshold (`scripts/coverage-merge.mjs`) |
+| `smoke.yml` | push to `main`, pull request | `JS bundle`: the app bundled for Android and for the web with Metro, so a broken import or data file fails the check; the web build has to fit the limits of Cloudflare; the Play flavour must not have the feedback endpoint. Then that web build is tested in Chrome: `Release check` (`npm run release:check`), `UI overlap` (`npm run ui:overlap`, 10 parallel parts), `Skew check` (`npm run smoke:web-skew`, 4 parts) and `Web keyboard` (`npm run smoke:web-keyboard`, on an Android emulator) |
 | `hygiene.yml` | push to `main`, pull request | no agent working documents, no file both tracked and ignored, Conventional Commits, no AI attribution lines, release tags exist |
 | `secret-scan.yml` | push to `main`, pull request, manual | gitleaks over the commits of the push or pull request (the full history when run by hand) |
 | `codeql.yml` | push to `main`, pull request, weekly, manual | CodeQL analysis of the JavaScript and TypeScript |
@@ -136,6 +136,12 @@ commit keeps its own result, because any of them can be released.
 
 The badges above show three of the workflows that run on changes. The manual workflows are not
 part of the normal release path.
+
+### A change that needs a new APK
+
+Phones get small updates that carry only JS and assets. A changed native part (`plugins/`, `modules/`, `patches/`, `app.json`, a package
+with Android code) or a changed picture in `assets/word-art/<look>/` blocks them until a new APK is out, so `npm run apk:check` fails such
+a pull request. When it is meant, put a line into a commit message: `Needs-new-apk: <why>`.
 
 ## Release process
 
@@ -209,8 +215,7 @@ that stayed in memory starts a downloaded update when it comes back after 30 min
 The web build is served by the Cloudflare Worker in `cloud/`, and goes out by hand from an up-to-date `main`:
 
 ```bash
-npm run smoke:web-keyboard   # builds dist/; 0 = go on, 1 = do not deploy, 2 = the check could not run
-cd cloud && npm run deploy   # release gate, builds dist/ again, skew check, release check, wrangler deploy, live check
+cd cloud && npm run deploy   # release gate, builds dist/, skew check, release check, wrangler deploy, live check
 ```
 
 A new crash is announced as a row of the feedback sheet. The address is a secret of the Worker, set once with `npx wrangler secret put CRASH_NOTIFY_URL` in `cloud/` (the value is `FEEDBACK_URL` in `lib/buildFlavor.ts`); without it crashes are only listed on `/admin`, which says so.
@@ -221,15 +226,15 @@ the tense drill, the grammar table deck and sign-in. It needs Node 22 or newer, 
 restores what it changes on a running one; `--no-build` or `--dist <dir>` skip the build. A failure prints the focus and
 scroll log of the page and saves a screenshot.
 
-It is not a CI job. A fresh emulator needs minutes before Chrome answers reliably, even on a desktop machine; the Chrome
-in the stock system image is old (124, against 156 on the updated AVD), while this bug class depends on the real browser;
-and since web deploys are manual, the step before the deploy already stops a bad build before it reaches anyone.
+It is the `Web keyboard` job on GitHub, and the release gate asks for it. The Chrome there is the one in the stock system image, older than
+the one on a phone: after a change of the typing screens a run on an AVD with an updated Chrome is still worth it.
 
 `npm run deploy` stops before `wrangler deploy` when the skew check fails (`scripts/skew-check.mjs`, also
 `npm run smoke:web-skew`). A tab opened before a deploy keeps the old bundle but fetches the new lesson packs, so the
 check opens the site as it is deployed now, answers its `/content/*.json` requests with the packs in `dist/`, onboards
 every language pair and opens every grammar lesson in headless Chrome; any page error fails it (exit 1, 2 = it could
-not run). `--pairs en-es,es-en`, `--limit <n>` and `--jobs <n>` shorten a run, `--url` checks another deployment.
+not run). `--pairs en-es,es-en`, `--limit <n>` and `--jobs <n>` shorten a run, `--url` checks another deployment. When GitHub has
+run it clean on this very commit against the bundle that is live now, the deploy takes that result over; otherwise it runs here.
 
 The release check (`scripts/release-check.mjs`, `npm run release:check`, needs `npm ci` in `cloud/`) runs `dist/` on the real
 Worker locally and drives it in headless Chrome: a first visit through every tab, an account whose progress survives a reload and

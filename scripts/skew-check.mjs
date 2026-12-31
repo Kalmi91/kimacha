@@ -13,6 +13,15 @@
  *   node scripts/skew-check.mjs                    the live site + packs built from this checkout
  *   node scripts/skew-check.mjs --packs dist       packs already built (dist/content/*.json)
  *   node scripts/skew-check.mjs --url <base> --pairs en-es,es-en --limit 5 --jobs 2
+ *   node scripts/skew-check.mjs --shard 1/4        every fourth pair, for parallel jobs (.github/workflows/smoke.yml)
+ *   node scripts/skew-check.mjs --packs dist --local dist
+ *                                                  this build plays the old tab too, on the local Worker: does the check still find its
+ *                                                  way through the onboarding once this build is live. It broke at a release three times.
+ *   node scripts/skew-check.mjs --packs dist --github
+ *                                                  the deploy: when GitHub has checked this very commit against the bundle that is
+ *                                                  live now, that result counts and nothing runs here
+ *
+ * It writes nothing to the live site: what the page would send (visit counters, crash reports) is answered here.
  *
  * Exit: 0 clean, 1 a lesson or the start broke (the deploy would break open tabs), 2 the check itself could not run.
  * Silent: speechSynthesis.speak is replaced before the app loads (project rule for browser tests).
@@ -24,6 +33,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CheckError, connectCdp, isFile, launchChrome, pageFindTarget, pageSettle, sleep, SPEECH_MUTE } from './lib/browser.mjs';
+import { startWorker } from './lib/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // the address players use; the old workers.dev one only shows a hand-over page and jumps here, which the check can miss
@@ -36,6 +46,11 @@ const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1')}c
 // course of the one before instead of the onboarding. Removed before the app loads, as in scripts/web-keyboard-smoke.mjs.
 const NO_GUEST_SAVE = "try{localStorage.removeItem('kimacha.cloud.guestProgress')}catch(e){}";
 
+const REPO = 'Kalmi91/kimacha';
+/** How many parallel jobs the check has on GitHub (the matrix in .github/workflows/smoke.yml; release-gate.test.mjs keeps them in step). */
+export const GITHUB_PARTS = 4;
+const ENTRY = /\/_expo\/static\/js\/web\/entry-([0-9a-f]+)\.js/;
+
 const VIEWPORT = { width: 412, height: 915 };
 // after this many broken lessons a pair stops: the deploy is already blocked, the rest would only cost time
 const MAX_FAILS_PER_PAIR = 3;
@@ -44,7 +59,7 @@ const MAX_FAILS_PER_PAIR = 3;
 // Parameters and inputs
 
 function parseArgs(argv) {
-  const o = { url: (process.env.SKEW_URL || DEFAULT_URL).replace(/\/+$/, ''), packs: null, pairs: null, limit: Infinity, jobs: 3 };
+  const o = { url: (process.env.SKEW_URL || DEFAULT_URL).replace(/\/+$/, ''), packs: null, pairs: null, limit: Infinity, jobs: 3, shard: null, local: null, github: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const val = () => {
@@ -57,6 +72,13 @@ function parseArgs(argv) {
     else if (a === '--pairs') o.pairs = val().split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--limit') o.limit = Number(val());
     else if (a === '--jobs') o.jobs = Number(val());
+    else if (a === '--local') o.local = path.resolve(val());
+    else if (a === '--github') o.github = true;
+    else if (a === '--shard') {
+      const [index, of] = val().split('/').map(Number);
+      if (!(index >= 1 && index <= of)) throw new CheckError('--shard: i/n, 1 <= i <= n');
+      o.shard = { index, of };
+    }
     else throw new CheckError(`unknown option: ${a}`);
   }
   if (!(o.limit > 0)) throw new CheckError('--limit must be a positive number');
@@ -139,10 +161,19 @@ async function runWorker(pairs, ctx) {
       if (p.type === 'error') errors.push(clip(p.args.map((a) => a.value ?? a.description ?? a.type).join(' ')));
     });
     cdp.on('Log.entryAdded', (p) => {
+      // Cloudflare's own limit on requests from one address (a run is faster than a person): says nothing about the packs
+      if (/status of 429/.test(p.entry.text) && /\/api\//.test(p.entry.url ?? '')) return;
       if (p.entry.level === 'error') errors.push(clip(`${p.entry.text}${p.entry.url ? ` (${p.entry.url})` : ''}`));
     });
     // the pack requests get the packs about to be deployed; a pack the new deploy does not have answers 404, as it would live
     cdp.on('Fetch.requestPaused', (p) => {
+      if (new URL(p.request.url).pathname.startsWith('/api/')) {
+        // reading is the real thing; a write (visit counter, crash report) must not reach the live site's statistics
+        const reading = p.request.method === 'GET';
+        const params = { requestId: p.requestId, ...(reading ? {} : { responseCode: 204 }) };
+        cdp.send(reading ? 'Fetch.continueRequest' : 'Fetch.fulfillRequest', params).catch(() => {});
+        return;
+      }
       const name = /\/content\/([^/?#]+)\.json(?:[?#].*)?$/.exec(p.request.url)?.[1];
       const body = name ? ctx.packs.get(decodeURIComponent(name)) : undefined;
       if (body === undefined) errors.push(`pack missing from the new deploy: ${name ?? p.request.url}`);
@@ -167,7 +198,7 @@ async function runWorker(pairs, ctx) {
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_LOOKS_SHEET });
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_GUEST_SAVE });
     await cdp.send('Emulation.setDeviceMetricsOverride', { ...VIEWPORT, deviceScaleFactor: 1, mobile: true });
-    await cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*/content/*.json', requestStage: 'Request' }] });
+    await cdp.send('Fetch.enable', { patterns: ['*/content/*.json', '*/api/*'].map((urlPattern) => ({ urlPattern, requestStage: 'Request' })) });
 
     const poll = async (expr, timeoutMs) => {
       const end = Date.now() + timeoutMs;
@@ -352,11 +383,61 @@ async function runPair(page, pair, ctx) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// The result of GitHub
+
+/** The hash of the bundle the site serves now. */
+async function liveEntry(url) {
+  const html = await fetch(`${url}/`, { signal: AbortSignal.timeout(20_000) }).then((r) => r.text());
+  const hash = ENTRY.exec(html)?.[1];
+  if (!hash) throw new CheckError(`no bundle in the page of ${url}`);
+  return hash;
+}
+
+/** The artifact a clean part leaves behind: which live bundle it met. */
+export const proofName = (entry, part, parts = GITHUB_PARTS) => `skew-ok-${entry}-${part}of${parts}`;
+
+/** Did every part run clean on this commit, against this live bundle? `artifactsOf(name)` = GitHub's artifacts of that name. */
+export async function provenOnGitHub(sha, entry, artifactsOf) {
+  for (let part = 1; part <= GITHUB_PARTS; part++) {
+    const found = await artifactsOf(proofName(entry, part));
+    if (!found.some((a) => a.workflow_run?.head_sha === sha && a.workflow_run.head_branch === 'main')) return false;
+  }
+  return true;
+}
+
+async function artifactsOf(name) {
+  const res = await fetch(`https://api.github.com/repos/${REPO}/actions/artifacts?per_page=100&name=${name}`, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new CheckError(`GitHub answered ${res.status}`);
+  return (await res.json()).artifacts;
+}
+
+// ---------------------------------------------------------------------------------------------
 
 async function main() {
   const opt = parseArgs(process.argv.slice(2));
+  if (opt.github) {
+    const sha = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+    const proven = await liveEntry(opt.url)
+      .then((entry) => provenOnGitHub(sha, entry, artifactsOf))
+      .catch((e) => (console.log(`skew-check: GitHub could not be asked (${e.message})`), false));
+    if (proven) {
+      console.log(`skew-check: clean, GitHub ran it on ${sha.slice(0, 8)} against the bundle that is live now`);
+      return;
+    }
+    console.log('skew-check: no result on GitHub for this commit against the live bundle, so it runs here');
+  }
+  const worker = opt.local ? await startWorker(opt.local) : null;
+  try {
+    process.exitCode = await check(worker ? { ...opt, url: worker.url } : opt);
+  } finally {
+    worker?.stop();
+  }
+}
+
+async function check(opt) {
+  const entry = opt.shard ? await liveEntry(opt.url) : null;
   const all = supportedPairs();
-  const pairs = opt.pairs ?? all;
+  const pairs = (opt.pairs ?? all).filter((_, i) => !opt.shard || i % opt.shard.of === opt.shard.index - 1);
   for (const p of pairs) if (!all.includes(p)) throw new CheckError(`unknown pair: ${p} (${all.join(', ')})`);
   const packDir = opt.packs ?? buildPacks();
   const courseTabCss = courseTabLabels().map((l) => `[role="tab"][aria-label=${JSON.stringify(l)}]`).join(', ');
@@ -383,16 +464,26 @@ async function main() {
   }
   if (broken) {
     console.log(`skew-check: ${broken} pair(s) break on an open old tab, do not deploy as is`);
-    process.exit(1);
+    return 1;
   }
   if (unchecked) {
     console.log(`skew-check: ${unchecked} pair(s) could not be checked`);
-    process.exit(2);
+    return 2;
   }
   console.log('skew-check: clean');
+  // the proof for --github; not when a deploy came in between, then nobody knows which bundle the pairs met
+  if (opt.shard && process.env.GITHUB_OUTPUT && (await liveEntry(opt.url)) === entry) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `proof=${proofName(entry, opt.shard.index, opt.shard.of)}\n`);
+  }
+  return 0;
 }
 
-main().catch((e) => {
-  console.error(`skew-check: ${e instanceof CheckError ? '' : 'unexpected error: '}${e.message}`);
-  process.exit(2);
-});
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().then(
+    () => process.exit(),
+    (e) => {
+      console.error(`skew-check: ${e instanceof CheckError ? '' : 'unexpected error: '}${e.message}`);
+      process.exit(2);
+    },
+  );
+}
