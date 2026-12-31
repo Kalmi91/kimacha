@@ -129,9 +129,9 @@ const ROUTES = {
   'small-test': { path: '/grammar/small-test', onboarded: true, ready: 'small-test-intro' },
   'big-test-answered': { path: '/grammar/big-test', onboarded: true, steps: [{ testId: 'big-test-option-0' }], ready: 'big-test-feedback' },
   // The Sentences tab: the task, a wrong answer, and the conversation. `answer`: text typed into the page's answer field, then Check.
-  sentences: { path: '/sentences', onboarded: true, seed: 'review', docked: true, ready: 'learn-docked-action' },
-  'sentences-wrong': { path: '/sentences', onboarded: true, seed: 'review', docked: true, ready: 'learn-docked-action', answer: 'xyz' },
-  'sentences-talk': { path: '/sentences', onboarded: true, seed: 'review', docked: true, steps: [{ testId: 'sentence-mode-talk' }], ready: 'learn-docked-action' },
+  sentences: { path: '/sentences', onboarded: true, seed: 'review', docked: true, readyText: 'check' },
+  'sentences-wrong': { path: '/sentences', onboarded: true, seed: 'review', docked: true, readyText: 'check', answer: 'xyz' },
+  'sentences-talk': { path: '/sentences', onboarded: true, seed: 'review', docked: true, steps: [{ testId: 'sentence-mode-talk' }], readyText: 'check' },
   // A grammar lesson: the page itself, a tapped exercise before and after its answer, and the table cards.
   lesson: { path: '/grammar/ser-estar', onboarded: true, docked: true, ready: 'lesson-exercises' },
   'lesson-choice': { path: '/grammar/ser-estar', onboarded: true, docked: true, steps: [{ testId: 'grammar-start-choice' }], ready: 'grammar-option' },
@@ -146,9 +146,9 @@ const ROUTES = {
   placement: { path: '/placement', onboarded: true, ready: 'placement-option-0' },
   // The first page of a story of the Speak tab.
   story: { path: '/speak', onboarded: true, docked: true, steps: [{ css: '[data-testid^="speech-story-"]' }], ready: 'speech-get-ready' },
-  'settings-voice': { path: '/settings-voice', onboarded: true, ready: 'settings-voice-back' },
-  'settings-data': { path: '/settings-data', onboarded: true, ready: 'settings-data-back' },
-  mistakes: { path: '/mistakes', onboarded: true, ready: 'mistakes-back' },
+  'settings-voice': { path: '/settings-voice', onboarded: true, ready: 'settings-list' },
+  'settings-data': { path: '/settings-data', onboarded: true, ready: 'settings-list' },
+  mistakes: { path: '/mistakes', onboarded: true, readyText: 'my mistakes' },
 };
 // The docked Check button of the Learn card: a testID on the Neo-brutalist branch, the label on the Classic one.
 const CHECK = { testId: 'learn-docked-action', text: '✓ Check' };
@@ -578,6 +578,8 @@ function pageAnalyze(checks, opts = {}) {
     if (!byEl.has(el)) byEl.set(el, []);
     byEl.get(el).push(n);
   }
+  // The box of a line of text follows its font, which can be taller than the distance of the lines: the line height counts.
+  const lineBox = (r, lh) => (lh > 0 && lh < r.height ? { l: r.left, t: r.top + (r.height - lh) / 2, r: r.right, b: r.bottom - (r.height - lh) / 2 } : { l: r.left, t: r.top, r: r.right, b: r.bottom });
   const range = document.createRange();
   const items = [];
   for (const [el, nodes] of byEl) {
@@ -589,13 +591,7 @@ function pageAnalyze(checks, opts = {}) {
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) {
         if (r.width < 0.5 || r.height < 0.5) continue;
-        let top = r.top;
-        let h = r.height;
-        if (lh > 0 && lh < h) {
-          top += (h - lh) / 2;
-          h = lh;
-        }
-        raw.push({ l: r.left, t: top, r: r.right, b: top + h });
+        raw.push(lineBox(r, lh));
       }
     }
     if (!raw.length) continue;
@@ -623,7 +619,9 @@ function pageAnalyze(checks, opts = {}) {
     if (r.width < 1 || r.height < 1) continue;
     const label =
       (el.innerText ?? '').trim() || el.getAttribute('aria-label') || el.getAttribute('data-testid') || el.tagName;
-    const rect = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    // a tappable word inside a sentence is a line of text too
+    const word = cs.display === 'inline' && el.getClientRects().length === 1;
+    const rect = lineBox(r, word ? parseFloat(cs.lineHeight) : NaN);
     items.push({ kind: 'click', el, label: trunc(label), raw: [rect], oraw: [deinflate(angleOf(el), rect)], cl: clippingAncestors(el, false), cs });
   }
   const clickEls = new Map(items.map((it, i) => [it.el, i]).filter(([, i]) => items[i].kind === 'click'));
@@ -727,10 +725,12 @@ function pageAnalyze(checks, opts = {}) {
   // the elements further down can be compared too), clippers that do not contain the other element do (a line
   // hanging out from under the scroller does not overlap a bar above it).
   const visFor = (it, other) => clipRects(it.oraw, it.cl.filter((a) => !a.el.contains(other.el)));
+  // boxes that share less than a pixel only touch: the browser rounds where a line stands
+  const deep = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) >= 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) >= 1;
   const overlaps = (p, q) => {
     if (area(p.box, q.box) <= 4) return false;
     const qs = visFor(q, p);
-    for (const a of visFor(p, q)) for (const b of qs) if (area(a, b) > 4) return true;
+    for (const a of visFor(p, q)) for (const b of qs) if (area(a, b) > 4 && deep(a, b)) return true;
     return false;
   };
   const reported = new Set();

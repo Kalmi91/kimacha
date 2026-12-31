@@ -259,7 +259,7 @@ export default function TableDeckScreen() {
     setNow(Date.now());
   };
 
-  // the round header (exit, bar, XP chip, feedback) and under it the title (shrinks, then ellipsis).
+  // the round header (exit, bar, XP chip, feedback) and under it the title (shrinks to one line, a wide font may take two).
   const headerFor = (card: string) => (
     <>
       <RoundHeader
@@ -272,7 +272,7 @@ export default function TableDeckScreen() {
         currentCard={card}
       />
       <View style={[styles.header, brutalHeaderRowStyle(g)]}>
-        <FitText variant="title" base={17} maxLines={1} numberOfLines={1} reserve={20} caps={g.brutal} style={[styles.title, { color: colors.text }, g.brutal && styles.brutalTitle, softTitleStyle(g)]}>
+        <FitText variant="title" base={17} maxLines={1} numberOfLines={2} reserve={20} caps={g.brutal} style={[styles.title, { color: colors.text }, g.brutal && styles.brutalTitle, softTitleStyle(g)]}>
           {lessonTitle}
         </FitText>
       </View>

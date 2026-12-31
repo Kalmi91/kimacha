@@ -154,14 +154,14 @@ jobs:
   # Clipped text, overlaps, overhang and contrast on every theme x mode x screen x phone size (scripts/ui-overlap.mjs). It was
   # one nightly job; that hit its 60 minute limit every night from 2026-12-16 on and never gave a result.
   ui-overlap-part:
-    name: UI overlap ${{ matrix.part }}/8
+    name: UI overlap ${{ matrix.part }}/10
     needs: web-build
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -182,7 +182,7 @@ jobs:
       - name: Run the UI overlap check
         env:
           CHROME_PATH: /usr/bin/google-chrome
-        run: npm run ui:overlap -- --no-build --jobs 3 --shard ${{ matrix.part }}/8
+        run: npm run ui:overlap -- --no-build --jobs 3 --shard ${{ matrix.part }}/10
 
       - name: Upload the report and the pictures of the failures
         if: failure()
