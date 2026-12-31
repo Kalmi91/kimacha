@@ -315,8 +315,16 @@ jobs:
           for f in $(find dist -name '*.html'); do sed -i 's#<head>#<head><script>addEventListener("resize",()=>document.activeElement\&\&document.activeElement.blur())</script>#' "$f"; done
           grep -c 'activeElement.blur' dist/index.html
 
+      # Exit 2 = the emulator or Chrome did not get going, which says nothing about the app: once more. A field that fails (1) is a result.
       - name: Tap every field
-        run: node scripts/web-keyboard-smoke.mjs --no-build
+        run: |
+          code=0
+          node scripts/web-keyboard-smoke.mjs --no-build || code=$?
+          if [ $code = 2 ]; then
+            code=0
+            node scripts/web-keyboard-smoke.mjs --no-build || code=$?
+          fi
+          exit $code
 
 
       - name: Upload the pictures of the failures

@@ -59,6 +59,7 @@ const KEY_ROWS_DP = [203, 260, 142]; // the keyboard's second, first and third k
 
 const HOLD_MS = 2000; // how long the field must keep the focus and the keyboard
 const OPEN_MS = 15000; // a tap must open the keyboard within this (the first open of a cold keyboard takes seconds)
+const KEY_MS = 4000; // a tapped key reaches the field within this (a slow emulator needs seconds)
 const QUIET_MS = 800; // no resize, scroll or focus change for this long before a field is tapped
 const FIND_MS = 45000; // a screen must show its control within this (a page load parses the whole bundle)
 const BOOT_MS = 5 * 60000;
@@ -653,11 +654,11 @@ class Session {
       const changed = await until(async () => {
         const now = await this.ev('window.__kbd.el.value');
         return now !== before ? { now } : null;
-      }, 1500);
+      }, KEY_MS);
       if (!changed) continue;
       value = changed.now;
       const added = value.slice(before.length);
-      if (/^[\p{L}\p{N}]$/u.test(added)) return added;
+      if (/^[\p{L}\p{N}]+$/u.test(added)) return added; // two when the key of the row before arrived late
     }
     return null;
   }
