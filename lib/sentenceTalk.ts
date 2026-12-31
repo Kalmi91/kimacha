@@ -5,6 +5,7 @@
 
 import similarData from '@/data/sentences/similar.json';
 import talkData from '@/data/sentences/talks.json';
+import { atOnce } from '@/lib/inSlices';
 import { isKnownWord, sentenceTokens } from '@/lib/knownSentence';
 import type { Adapt } from '@/lib/sentenceAdapt';
 import { acceptedAnswers } from '@/lib/sentenceAnswers';
@@ -106,16 +107,25 @@ const bySource = new WeakMap<readonly SentencePair[], Map<string, string[]>>();
 /** Every sentence of the two modes: the growing ones, the talks and the similar ones asked after a mistake. */
 export const ALL_PAIRS: readonly SentencePair[] = [...Object.values(GROW).flat(), ...TALKS.flatMap((t) => t.turns.flatMap((turn) => turn.lines)), ...(similarData as unknown as SentencePair[])];
 
+/** Sorts the sentences by their translations, one at a step (lib/inSlices.ts). */
+export function* meaningSteps(pairs: readonly SentencePair[]): Generator<void, Map<string, string[]>> {
+  const table = new Map<string, string[]>();
+  for (const [target, translations] of pairs) {
+    for (const one of acceptedAnswers(translations)) {
+      const key = plain(one);
+      const list = table.get(key);
+      if (list) list.push(target);
+      else table.set(key, [target]);
+    }
+    yield;
+  }
+  bySource.set(pairs, table);
+  return table;
+}
+
 /** Every sentence of `pairs` with this translation among its own, `text` first (' / ' between them):
  *  "I'm not well." asks for "Estoy mal.", and "No estoy bien." says the same. */
 export function sameMeaning(text: string, source: string, pairs: readonly SentencePair[] = ALL_PAIRS): string {
-  let table = bySource.get(pairs);
-  if (!table) {
-    table = new Map();
-    for (const [target, translations] of pairs) {
-      for (const one of acceptedAnswers(translations)) table.set(plain(one), [...(table.get(plain(one)) ?? []), target]);
-    }
-    bySource.set(pairs, table);
-  }
+  const table = bySource.get(pairs) ?? atOnce(meaningSteps(pairs));
   return [...new Set([text, ...(table.get(plain(source)) ?? [])])].join(' / ');
 }
