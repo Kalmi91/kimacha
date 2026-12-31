@@ -7,6 +7,7 @@ import { fontSize, fontWeight, motion, radius, spacing, tapTarget } from '@/cons
 import { Card, textOnFill } from '@/components/grammar/Brutal';
 import { ActionButton, BackButton, ProgressBar, themedEdgeStyle, themedInputStyle } from '@/components/grammar/Themed';
 import { DOCK_RESERVE } from '@/components/learn/DockedAction';
+import { compactTypingNeeded } from '@/components/learn/dockScrollInsets';
 import { useDockLift } from '@/components/learn/useDockLift';
 import GameFrame from '@/components/practice/GameFrame';
 import SpeakButton from '@/components/SpeakButton';
@@ -202,6 +203,9 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
   const mark = (right: boolean) => ({ color: right ? colors.successText : colors.dangerText });
   // With the keyboard open the fixed part is just the input row and one link row: Next is a link then, in the place of Help
   const keyboardOpen = kbHeight > 0;
+  // A short screen with the keyboard open: the back row and the ask step aside (they are back when it closes), so the end of her
+  // line and the field fit; after a wrong answer the marked words stand in the chat, right above the field.
+  const compact = compactTypingNeeded(windowH, kbHeight, dockLift);
   const canSkip = !waiting && run.tries >= MAX_TRIES;
 
   // the lines of the Help list: what answers the turn, then (while the turn still takes them) what she can be asked back
@@ -227,23 +231,25 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
           )),
     );
 
+  const result = !waiting && heard && (
+    <View testID="speech-result" style={[styles.result, compact && styles.resultInChat, themedEdgeStyle(g), { borderColor: colors.danger, backgroundColor: colors.card }]}>
+      {!compact && <Text testID="speech-heard" style={[styles.resultText, { color: colors.text }]}>{heard.typed ? sx.wrote(heard.text) : sx.heard(heard.text)}</Text>}
+      <View style={styles.said}>
+        {heard.match.words.map((w, n) => (
+          <Text key={n} testID={w.right ? 'speech-said-right' : 'speech-said-wrong'} style={[styles.saidWord, mark(w.right), !w.right && styles.struck]}>
+            {w.word}
+          </Text>
+        ))}
+      </View>
+      {!compact && <Text style={[styles.resultText, { color: colors.textMuted }]}>{sx.missingWord}</Text>}
+    </View>
+  );
+
   const upperPart = (
     <>
-      {!waiting && heard && (
-        <View testID="speech-result" style={[styles.result, themedEdgeStyle(g), { borderColor: colors.danger, backgroundColor: colors.card }]}>
-          <Text testID="speech-heard" style={[styles.resultText, { color: colors.text }]}>{heard.typed ? sx.wrote(heard.text) : sx.heard(heard.text)}</Text>
-          <View style={styles.said}>
-            {heard.match.words.map((w, n) => (
-              <Text key={n} testID={w.right ? 'speech-said-right' : 'speech-said-wrong'} style={[styles.saidWord, mark(w.right), !w.right && styles.struck]}>
-                {w.word}
-              </Text>
-            ))}
-          </View>
-          <Text style={[styles.resultText, { color: colors.textMuted }]}>{sx.missingWord}</Text>
-        </View>
-      )}
-      <Text style={[styles.yourTurn, { color: colors.textMuted }]}>{sx.yourTurn}</Text>
-      <Text testID="speech-ask" style={[styles.ask, { color: colors.text }]}>{sx.ask(story.speaker)}</Text>
+      {!compact && result}
+      {!compact && <Text style={[styles.yourTurn, { color: colors.textMuted }]}>{sx.yourTurn}</Text>}
+      {!compact && <Text testID="speech-ask" style={[styles.ask, { color: colors.text }]}>{sx.ask(story.speaker)}</Text>}
       {hintOn && (
         <View testID="speech-hint" style={[styles.hint, themedEdgeStyle(g), { borderColor: colors.border, backgroundColor: colors.card }]}>
           <Text style={[styles.hintTitle, { color: colors.textMuted }]}>{`💡 ${sx.canSay}`}</Text>
@@ -333,7 +339,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
       <ScrollView
         ref={upper}
         testID="speech-footer-scroll"
-        style={[styles.upper, { maxHeight: upperFooterMax({ room: (frameH > 0 ? frameH : windowH) - dockLift, windowH, kbHeight, topH, fixedH, voice, help: hintOn }) }]}
+        style={[styles.upper, { maxHeight: upperFooterMax({ room: (frameH > 0 ? frameH : windowH) - dockLift, windowH, kbHeight, topH: compact ? 0 : topH, fixedH, voice, help: hintOn }) }]}
         keyboardShouldPersistTaps="handled"
       >
         {upperPart}
@@ -352,7 +358,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
       hideLevelCounter
       scrollKey={`${shown}:${run.answers.length}:${run.backs.length}:${heard ? 1 : 0}:${hintOn ? 1 : 0}:${voice ? 1 : 0}:${focusTick}`}
       onFrameLayout={setFrameH}
-      top={
+      top={compact ? null : (
         <View style={styles.top} onLayout={(e) => setTopH(Math.round(e.nativeEvent.layout.height))}>
           <BackButton testID="speech-back" onPress={onBack} pressStyle={styles.backPress} arrowStyle={[styles.backArrow, { color: colors.text }]} />
           <View accessible accessibilityLabel={sx.progressLabel(progress.n, progress.total)} style={styles.progress}>
@@ -366,7 +372,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
             />
           </View>
         </View>
-      }
+      )}
       footer={footer}
     >
       <View style={styles.chat}>
@@ -455,6 +461,7 @@ export default function SpeechPlay({ story, run, target, source, strictAccents, 
             </View>
           );
         })}
+        {compact && result}
         {!voice && !run.done && (
             <AnswerInput
               bare
@@ -505,6 +512,7 @@ const styles = StyleSheet.create({
   line: { fontSize: fontSize.md },
   translation: { fontSize: fontSize.sm },
   result: { borderWidth: 2, borderRadius: radius.md, padding: spacing.sm, gap: spacing.xs, marginBottom: spacing.sm },
+  resultInChat: { marginBottom: 0 },
   resultText: { fontSize: fontSize.sm },
   said: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   saidWord: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },

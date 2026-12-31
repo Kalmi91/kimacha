@@ -5,7 +5,7 @@ import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, spacing } from '@/constants/Theme';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import DockedAction, { DOCK_RESERVE, type DockedActionTone } from '@/components/learn/DockedAction';
-import { dockScrollInsets } from '@/components/learn/dockScrollInsets';
+import { MIN_ANSWER_ROOM, dockScrollInsets } from '@/components/learn/dockScrollInsets';
 import { useDockLift } from '@/components/learn/useDockLift';
 import LevelCounter from '@/components/practice/LevelCounter';
 import RoundHeader from '@/components/RoundHeader';
@@ -70,16 +70,23 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   // still scrolls above it.
   const below = useWideLayout() && Boolean(footer);
   const docked = Boolean(dock || footer);
-  const insets = dockScrollInsets(footer ? footerH : docked ? dockH : 0, docked || kbHeight > 0 ? dockLift : 0, kbHeight > 0);
+  // With the keyboard open a chat with a footer ends above the footer too. When it reached down behind the keys, a new bubble
+  // pushed the focused field there, Android panned the whole window to it and left it so: the footer stood mid-screen and the
+  // header was gone. Only when a field still fits: on a very small phone the pan is what shows it.
+  const [frameH, setFrameH] = useState(0);
+  const [scrollTop, setScrollTop] = useState(0);
+  const clipped = Boolean(footer) && kbHeight > 0 && frameH - scrollTop - footerH - dockLift >= MIN_ANSWER_ROOM;
+  const insets = dockScrollInsets(footer ? footerH : docked ? dockH : 0, docked || kbHeight > 0 ? dockLift : 0, kbHeight > 0 && !clipped);
   const scroll = useRef<ScrollView>(null);
   // A new dock action (e.g. Next after an answer) scrolls to the end, so the feedback under the options is not left
   // behind the dock (emulator 2026-10-22: "The opposite: …" half hidden under Next). So does a change of `scrollKey`.
   // The footer is measured after that: when it grew (the Speak tab's Help list) the end has moved, so it scrolls again.
   const dockId = dock?.testID;
   const footerRoom = footer && scrollKey !== undefined ? footerH : 0;
+  // the chat got shorter: its end, where the field is, comes back into view
   useEffect(() => {
     if ((dockId && scrollToEndOnDock) || scrollKey !== undefined) scroll.current?.scrollToEnd({ animated: true });
-  }, [dockId, scrollKey, scrollToEndOnDock, footerRoom]);
+  }, [dockId, scrollKey, scrollToEndOnDock, footerRoom, clipped]);
   const keyboardOpen = kbHeight > 0;
   const firstKeyboard = useRef(true);
   useEffect(() => {
@@ -91,7 +98,11 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
       testID={testID}
       style={[styles.screen, { backgroundColor: colors.background }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      onLayout={onFrameLayout ? (e) => onFrameLayout(Math.round(e.nativeEvent.layout.height)) : undefined}
+      onLayout={(e) => {
+        const h = Math.round(e.nativeEvent.layout.height);
+        setFrameH(h);
+        onFrameLayout?.(h);
+      }}
     >
       <SkinBackdrop />
       {!hideLevelCounter ? (
@@ -131,6 +142,7 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
           ref={scroll}
           style={[styles.scroll, { marginBottom: insets.marginBottom }, below && styles.scrollBelow]}
           contentContainerStyle={{ paddingBottom: below ? 0 : insets.paddingBottom }}
+          onLayout={(e) => setScrollTop(Math.round(e.nativeEvent.layout.y))}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={keyboardDismissOnDrag()}
           onContentSizeChange={keepFieldAboveDock ? () => { if (keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); } : undefined}
