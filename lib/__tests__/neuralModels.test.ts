@@ -16,7 +16,7 @@ const mockPauseExtract = new Set<string>();
 const mockFailLoad = new Set<string>();
 const mockLoaded: string[] = [];
 const mockReady = new Set<string>();
-const mockPairReleased: string[] = [];
+const mockVoiceReleased: string[] = [];
 let mockReleased = 0;
 
 // the sentence pack's index: the same sentence by the two speakers
@@ -82,17 +82,16 @@ jest.mock('../neuralTts', () => ({
     mockReady.add(`${lang}:${voice.engine}:${voice.id}`);
     return 1;
   },
-  isNeuralReady: (lang: string, engine: string) => {
-    const { voicePair } = require('../neuralVoices');
-    return voicePair(lang, engine).every((v: { id: string }) => mockReady.has(`${lang}:${engine}:${v.id}`));
-  },
+  // the two Kokoro voices of a language are one engine
+  isVoiceLoaded: (voice: { id: string; engine: string }, lang: string) =>
+    [...mockReady].some(key => (voice.engine === 'kokoro' ? key.startsWith(`${lang}:kokoro:`) : key === `${lang}:piper:${voice.id}`)),
   releaseNeural: async () => {
     mockReleased += 1;
     mockReady.clear();
   },
-  releaseNeuralPair: async (lang: string, engine: string) => {
-    mockPairReleased.push(`${lang}:${engine}`);
-    for (const key of [...mockReady]) if (key.startsWith(`${lang}:${engine}:`)) mockReady.delete(key);
+  releaseVoice: async (voice: { id: string; engine: string }, lang: string) => {
+    mockVoiceReleased.push(`${lang}:${voice.engine}`);
+    for (const key of [...mockReady]) if (key.startsWith(`${lang}:${voice.engine}:`)) mockReady.delete(key);
   },
   stopNeural: jest.fn(),
 }));
@@ -131,7 +130,7 @@ beforeEach(() => {
   mockFailExtract.clear();
   mockPauseExtract.clear();
   mockFailLoad.clear();
-  mockPairReleased.length = 0;
+  mockVoiceReleased.length = 0;
   mockLoaded.length = 0;
   mockReady.clear();
   mockReleased = 0;
@@ -167,7 +166,7 @@ describe('better voice: state at start', () => {
     expect(mockLoaded).toEqual([]);
     expect(m.neuralEngineFor('es')).toBeNull(); // asking starts its load
     await flush();
-    expect(mockLoaded.map(x => x.split('@')[0]).sort()).toEqual(['es:es_MX-ald-medium', 'es:es_MX-claude-high']);
+    expect(mockLoaded.map(x => x.split('@')[0]).sort()).toEqual(['es:es_MX-claude-high']) // the person who speaks, not the pair;
     expect(m.neuralEngineFor('es')).toBe('piper');
     expect(m.neuralEngineFor('hu')).toBeNull();
     await flush();
@@ -175,14 +174,14 @@ describe('better voice: state at start', () => {
     expect(mockLoaded.some(x => x.startsWith('en:'))).toBe(false); // English was never asked for
   });
 
-  it('German loads Kerstin and Thorsten (Piper) on first use and is Piper only', async () => {
+  it('German loads Kerstin (Piper) on first use and is Piper only', async () => {
     for (const key of PIPER_MODEL_KEYS) installModel(key);
     const m = load();
     await m.startNeural();
     await flush();
     expect(m.neuralEngineFor('de')).toBeNull(); // asking starts its load
     await flush();
-    expect(mockLoaded.map(x => x.split('@')[0]).sort()).toEqual(['de:de_DE-kerstin-low', 'de:de_DE-thorsten-medium']);
+    expect(mockLoaded.map(x => x.split('@')[0]).sort()).toEqual(['de:de_DE-kerstin-low']);
     expect(m.neuralEngineFor('de')).toBe('piper');
     expect(m.neuralPackFile('de', 'der Hund')).toBeNull();
     await m.setNeuralEngine('de', 'kokoro');
@@ -207,7 +206,7 @@ describe('better voice: state at start', () => {
       expect(m.neuralEngineFor('es')).toBeNull();
       await flush();
     }
-    expect(mockLoaded).toHaveLength(1); // one attempt, the first voice of the pair
+    expect(mockLoaded).toHaveLength(1); // one attempt
   });
 
   it('a failed load is tried again after the retry wait, and the Settings state says so meanwhile', async () => {
@@ -303,23 +302,67 @@ describe('better voice: state at start', () => {
     expect(mockLoaded).toHaveLength(loadedBefore);
   });
 
-  it('one engine pair at a time across languages: es then en leaves only en loaded, and es can load again', async () => {
+  it('the two languages of the learner stay loaded side by side: 30 word cards load two voices, once', async () => {
+    for (const key of PIPER_MODEL_KEYS) installModel(key);
+    const m = load();
+    await m.startNeural();
+    for (let card = 0; card < 30; card += 1) {
+      m.neuralEngineFor('en');
+      await flush();
+      m.neuralEngineFor('es');
+      await flush();
+    }
+    expect(mockLoaded.map(x => x.split('@')[0])).toEqual(['en:en_US-kristin-medium', 'es:es_MX-claude-high']);
+    expect(mockVoiceReleased).toEqual([]);
+    expect(m.neuralEngineFor('en')).toBe('piper');
+    expect(m.neuralEngineFor('es')).toBe('piper');
+  });
+
+  it('a fourth voice takes the place of the longest unused one, at its second ask in a row while that one is in use', async () => {
+    for (const key of PIPER_MODEL_KEYS) installModel(key);
+    const m = load();
+    await m.startNeural();
+    m.neuralEngineFor('en');
+    await flush();
+    m.neuralEngineFor('es');
+    await flush();
+    m.neuralEngineFor('de');
+    await flush();
+    m.neuralEngineFor('hu');
+    await flush();
+    expect(mockVoiceReleased).toEqual([]);
+    m.neuralEngineFor('hu');
+    await flush();
+    expect(mockVoiceReleased).toEqual(['en:piper']);
+    expect(m.neuralEngineFor('hu')).toBe('piper');
+    expect(m.neuralEngineFor('es')).toBe('piper');
+  });
+
+  it('two Kokoro languages by turns: the first keeps the only place, they do not push each other out at every speech', async () => {
+    for (const key of [...PIPER_MODEL_KEYS, 'kokoro']) installModel(key);
+    mockFs.set(`${TTS}/settings.json`, JSON.stringify({ enabled: true, engines: { es: 'kokoro', en: 'kokoro', hu: 'piper', de: 'piper' } }));
+    const m = load();
+    await m.startNeural();
+    for (let card = 0; card < 10; card += 1) {
+      m.neuralEngineFor('es');
+      await flush();
+      m.neuralEngineFor('en');
+      await flush();
+    }
+    expect(mockLoaded).toHaveLength(1);
+    expect(m.neuralEngineFor('es')).toBe('kokoro');
+  });
+
+  it('the other person of a language (the practice exam) loads when a text needs them', async () => {
     for (const key of PIPER_MODEL_KEYS) installModel(key);
     const m = load();
     await m.startNeural();
     m.neuralEngineFor('es');
     await flush();
-    expect(m.neuralEngineFor('es')).toBe('piper');
-    m.neuralEngineFor('en');
+    expect(m.neuralEngineFor('es', 'm')).toBeNull();
     await flush();
-    expect(mockPairReleased).toContain('es:piper');
-    expect(m.neuralEngineFor('en')).toBe('piper');
-    const loadedBefore = mockLoaded.length;
-    m.neuralEngineFor('es'); // es lost its pair and its load tag: it loads again (and releases en)
-    await flush();
-    expect(mockLoaded.length).toBeGreaterThan(loadedBefore);
-    expect(mockPairReleased).toContain('en:piper');
-    expect(m.neuralEngineFor('es')).toBe('piper');
+    expect(m.neuralEngineFor('es', 'm')).toBe('piper');
+    expect(m.neuralEngineFor('es', 'f')).toBe('piper');
   });
 
   it('trouble of the stand-in engine is not reported as the chosen voice, and Hungarian has no fallback', async () => {
@@ -800,16 +843,15 @@ describe('better voice: switch and engine choice', () => {
     await m.startNeural();
     m.neuralEngineFor('es');
     await flush();
-    expect(mockPairReleased).toEqual(['es:kokoro']); // the chosen Piper is loaded: nothing else of the language is kept
-    mockPairReleased.length = 0;
+    expect(mockVoiceReleased).toEqual([]);
     await m.setNeuralEngine('es', 'kokoro');
     await flush();
-    expect(mockPairReleased).toEqual(['es:piper']);
+    expect(mockVoiceReleased).toEqual(['es:piper']);
     expect(m.neuralEngineFor('es')).toBe('kokoro');
-    mockPairReleased.length = 0;
+    mockVoiceReleased.length = 0;
     await m.setNeuralEngine('es', 'piper');
     await flush();
-    expect(mockPairReleased).toEqual(['es:kokoro']);
+    expect(mockVoiceReleased).toEqual(['es:kokoro']);
     expect(m.neuralEngineFor('es')).toBe('piper');
   });
 

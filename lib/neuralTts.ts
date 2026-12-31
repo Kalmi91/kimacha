@@ -12,7 +12,7 @@
 
 import { Platform } from 'react-native';
 import type { StreamingTtsEngine, TtsStreamController } from 'react-native-sherpa-onnx/tts';
-import { KOKORO_LANG_TAG, voicePair, type NeuralEngine, type NeuralLang, type NeuralVoice } from './neuralVoices';
+import { KOKORO_LANG_TAG, type NeuralEngine, type NeuralLang, type NeuralVoice } from './neuralVoices';
 import { cleanPcm } from './pcmClean';
 
 export interface NeuralSpeakOptions {
@@ -103,9 +103,40 @@ function engineKey(voice: NeuralVoice, lang: NeuralLang): string {
   return voice.engine === 'kokoro' ? `kokoro:${lang}` : voice.model;
 }
 
-// Both voices of the pair are loaded: the pair alternates, so half of the words would otherwise fall back.
-export function isNeuralReady(lang: NeuralLang, engine: NeuralEngine): boolean {
-  return voicePair(lang, engine).every(voice => engines.has(engineKey(voice, lang)));
+export function isVoiceLoaded(voice: NeuralVoice, lang: NeuralLang): boolean {
+  return engines.has(engineKey(voice, lang));
+}
+
+function createEngine(voice: NeuralVoice, lang: NeuralLang, modelDir: string, options: { numThreads?: number; debug?: boolean }): Promise<StreamingTtsEngine> {
+  const { createStreamingTTS } = require('react-native-sherpa-onnx/tts') as typeof import('react-native-sherpa-onnx/tts');
+  return createStreamingTTS({
+    modelPath: { type: 'file', path: modelDir },
+    // "kokoro@es-419": the language rides on the type string (see scripts/patch-sherpa-onnx.mjs)
+    modelType: (voice.engine === 'kokoro' ? `kokoro@${KOKORO_LANG_TAG[lang as 'es' | 'en']}` : 'vits') as 'kokoro',
+    numThreads: options.numThreads ?? 2,
+    debug: options.debug ?? false,
+  });
+}
+
+// An engine keeps the working memory of every sentence length it has met: a Piper voice grows from about 50 to 175 MB in 150
+// sentences, and only freeing the engine gives it back. So after this many sentences a fresh engine takes over between two
+// speeches. Kokoro stays at its size from the first sentences on, and a second one beside it would cost too much.
+const RENEW_AFTER = 30;
+const renewals = new WeakMap<StreamingTtsEngine, { left: number; create: () => Promise<StreamingTtsEngine> }>();
+
+async function renewWhenWorn(key: string, old: StreamingTtsEngine): Promise<void> {
+  const renewal = renewals.get(old);
+  if (!renewal || renewal.left > 0) return;
+  renewal.left = RENEW_AFTER; // also the pause before the next try when this one fails
+  try {
+    const fresh = await renewal.create();
+    if (engines.get(key) !== old) return void (await fresh.destroy().catch(() => {})); // freed meanwhile
+    renewals.set(fresh, { ...renewal, left: RENEW_AFTER });
+    engines.set(key, fresh);
+    await retire(old);
+  } catch {
+    // the old one goes on
+  }
 }
 
 // Loads the engine of one voice from its model folder (a no-op when it is loaded already). Resolves with
@@ -122,17 +153,12 @@ export function loadNeuralVoice(
   const pending = loading.get(key);
   if (pending) return pending;
   const run = (async () => {
-    const { createStreamingTTS } = require('react-native-sherpa-onnx/tts') as typeof import('react-native-sherpa-onnx/tts');
     const t0 = now();
-    const engine = await createStreamingTTS({
-      modelPath: { type: 'file', path: modelDir },
-      // "kokoro@es-419": the language rides on the type string (see scripts/patch-sherpa-onnx.mjs)
-      modelType: (voice.engine === 'kokoro' ? `kokoro@${KOKORO_LANG_TAG[lang as 'es' | 'en']}` : 'vits') as 'kokoro',
-      numThreads: options.numThreads ?? 2,
-      debug: options.debug ?? false,
-    });
+    const create = () => createEngine(voice, lang, modelDir, options);
+    const engine = await create();
     sampleRates.set(key, await engine.getSampleRate());
     engines.set(key, engine);
+    renewals.set(engine, { left: voice.engine === 'piper' ? RENEW_AFTER : Infinity, create });
     const loadMs = now() - t0;
     console.log(`[neural] loaded ${key} in ${loadMs} ms (sampleRate ${sampleRates.get(key)})`);
     return loadMs;
@@ -143,39 +169,42 @@ export function loadNeuralVoice(
   return run;
 }
 
-// Frees the engines (Settings switched the better voice off, or deleted the models).
-export async function releaseNeural(): Promise<void> {
-  stopNeural();
+// Frees an engine that no speech can start on any more. The native side frees the model at once, also under a generation that is
+// still reading it, and that can close the whole app (feedback 909, 2026-12-31): a cancelled generation runs on to its next
+// chunk, seconds for a sentence. So the engine goes only when its last speech is over and its generation has really ended.
+async function retire(engine: StreamingTtsEngine): Promise<void> {
+  while (active?.engine === engine) await new Promise(resolve => setTimeout(resolve, 200));
   await stopping;
-  const all = [...engines.values()];
-  engines.clear();
-  sampleRates.clear();
-  for (const engine of all) {
-    try {
-      await engine.destroy();
-    } catch {
-      // already gone
+  const destroy = () => engine.destroy().catch(() => {}); // already gone
+  const running = generating.get(engine);
+  if (running) {
+    await settledOrAfter(running, NATIVE_END_WAIT_MS);
+    if (generating.get(engine) === running) {
+      void running.then(destroy); // still at it: later, or never
+      return;
     }
   }
+  await destroy();
 }
 
-// Frees the engines of one language's pair: its other engine is the chosen and loaded one now, and the
-// memory of two loaded models is not needed (a Piper pair is two models, the Kokoro engine ~130 MB).
-export async function releaseNeuralPair(lang: NeuralLang, engine: NeuralEngine): Promise<void> {
-  const keys = [...new Set(voicePair(lang, engine).map(voice => engineKey(voice, lang)))].filter(key => engines.has(key));
-  if (keys.length === 0) return;
-  if (active && keys.some(key => engines.get(key) === active?.engine)) stopNeural();
-  await stopping;
-  for (const key of keys) {
-    const gone = engines.get(key);
-    engines.delete(key);
-    sampleRates.delete(key);
-    try {
-      await gone?.destroy();
-    } catch {
-      // already gone
-    }
-  }
+async function destroyEngine(key: string): Promise<void> {
+  const engine = engines.get(key);
+  if (!engine) return;
+  engines.delete(key); // from here on no speech can start on it (speakNeural looks again after its waits)
+  sampleRates.delete(key);
+  if (active?.engine === engine) stopNeural();
+  await retire(engine);
+}
+
+// Frees every engine (Settings switched the better voice off).
+export async function releaseNeural(): Promise<void> {
+  stopNeural();
+  await Promise.all([...engines.keys()].map(destroyEngine));
+}
+
+// Frees the engine of one voice: another one needs its room.
+export function releaseVoice(voice: NeuralVoice, lang: NeuralLang): Promise<void> {
+  return destroyEngine(engineKey(voice, lang));
 }
 
 // Queues the release of an engine's PCM player behind the stops that are under way.
@@ -285,6 +314,11 @@ export async function speakNeural(
   const budgetLeft = options.firstChunkTimeoutMs === undefined ? undefined : options.firstChunkTimeoutMs - (now() - budgetStart);
   if (budgetLeft !== undefined && budgetLeft <= 0) throw new NeuralBusyError();
 
+  if (engines.get(key) !== engine) { // while this speech waited: a fresh engine took over, or the voice was released
+    if (engines.has(key)) return speakNeural(text, lang, voice, options);
+    throw new Error(`neural voice released: ${lang}/${voice.id}`);
+  }
+
   const run: ActiveRun = { engine, controller: null, timer: null, slowTimer: null, finished: false, onStopped: options.onStopped, started: Promise.resolve(), ended: Promise.resolve() };
   active = run;
 
@@ -324,6 +358,8 @@ export async function speakNeural(
     });
 
     generating.set(engine, run.ended);
+    const renewal = renewals.get(engine);
+    if (renewal) renewal.left -= 1;
     void run.ended.then(() => {
       if (generating.get(engine) === run.ended) generating.delete(engine);
     });
@@ -377,6 +413,7 @@ export async function speakNeural(
                   if (active === run) active = null;
                   releasePlayer(engine);
                   options.onDone?.();
+                  void renewWhenWorn(key, engine);
                 }, PCM_TAIL_MS);
               })
               .catch(fail);
