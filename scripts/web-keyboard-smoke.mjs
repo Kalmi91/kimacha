@@ -708,6 +708,10 @@ class Session {
       const { focused, shown } = await this.keepsKeyboard();
       const lost = await this.ev('window.__kbd.focusLost');
       const dump = await this.device.shell("dumpsys window InputMethod | grep -E 'isOnScreen|touchable region|mFrame|Frames:'").catch(() => '');
+      // The page did its part: the field has the focus, never lost it, and Android was asked for the keyboard, but did not draw it
+      // (2 of 40 runs on GitHub's emulator, when one field follows the other fast). No verdict on the page, so the check runs again;
+      // a page that caused it would do so again.
+      if (focused && shown && lost === 0) throw new CannotRun(`Android was asked for the keyboard but did not draw it (its window: ${dump.replace(/\s+/g, ' ').slice(0, 400)})`);
       return `the keyboard did not stay open within ${OPEN_MS / 1000} s of the tap (focused=${focused}, mInputShown=${shown}, the field lost the focus ${lost} times; its window: ${dump.replace(/\s+/g, ' ').slice(0, 400)})`;
     }
     const openedAt = Date.now();
