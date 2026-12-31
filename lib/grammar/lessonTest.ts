@@ -33,6 +33,7 @@ import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { fixedSentence } from '@/components/grammar/NewKinds';
 import { termDefinition } from '@/lib/grammar/termDefinitions';
+import { trGivesAway } from '@/lib/grammar/whyTranslation';
 import { formDetail, formTask, splitAtWord, trText, whyNotOf, withoutRepeat, type QuestionDetail } from '@/lib/grammar/resultDetail';
 
 export const LESSON_TEST_SIZE = 10;
@@ -131,7 +132,7 @@ export function lessonTestUnlocked(lesson: GrammarTopicData, rows: Row[], topicI
 // (the lesson's `why`) comes on the result sheet for the missed items.
 
 export type LessonTestView =
-  | { card: 'choice'; heading: string; text: string; options: string[]; correctIndex: number }
+  | { card: 'choice'; heading: string; text: string; tr?: string; options: string[]; correctIndex: number }
   | { card: 'type'; prompt: string; hint?: string; answer: string; accept?: string[]; sentence: boolean; keepUmlauts?: boolean; term?: { text: string; definition: string } }
   | { card: 'tiles'; prompt: string; answerTokens: string[]; sentence: string; acceptTokens?: string[][]; distractors?: string[] }
   | { card: 'match'; pairs: { left: string; right: string }[] };
@@ -251,16 +252,26 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
       item.correctIndex,
       optionSeed(item.id)
     );
+    const tr = trText(item.tr, pick, item.es);
     const heading = item.target ? s.games.grammarChoice.whyQuestion(item.target) : s.lessonTest.whyHeading;
     return {
       id: item.id,
       kind,
-      view: { card: 'choice', heading, text: item.es, options: sh.options, correctIndex: sh.correctIndex },
+      view: {
+        card: 'choice',
+        heading,
+        text: item.es,
+        // FB913: the learner has to understand the sentence before the question about it
+        ...(tr && !trGivesAway(tr, sh.options, sh.correctIndex) ? { tr } : {}),
+        options: sh.options,
+        correctIndex: sh.correctIndex,
+      },
       // The result sheet also shows the question text, not just the sentence.
       review: { question: `${heading}\n${item.es}`, answer: sh.options[sh.correctIndex], why: pick(item.tr) },
       say: item.es,
       detail: {
-        tr: trText(item.tr, pick, item.es),
+        tr,
+        ...(item.because ? { because: pick(item.because) } : {}),
         whyNot: whyNotOf(sh.options, sh.correctIndex, (o) => {
           const opt = item.options.find((x) => pick(x.text) === o);
           return opt?.wrong ? pick(opt.wrong) : undefined;

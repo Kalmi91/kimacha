@@ -25,6 +25,8 @@ export interface QuestionDetail {
   filled?: { before: string; word: string; after: string };
   /** The translation, absent when it equals the sentence. */
   tr?: string;
+  /** "Why this sentence" items: the right answer in plain words (FB913). */
+  because?: string;
   /** Two example sentences of the rule (gap and mark items), for the Practice rule box. */
   examples?: string[];
   /** One entry per wrong option that has a text. */

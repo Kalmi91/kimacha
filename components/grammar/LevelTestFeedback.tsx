@@ -72,7 +72,7 @@ export default function LevelTestFeedback({
   const givenLabel =card === 'type' ? l.youTyped : card === 'tiles' ? l.youBuilt : l.youChose;
   // FB914: after the answer stands ONE reason, only as much as needed: why the right one is right. The texts of the wrong
   // options wait behind "Why not the others?" (the chosen one first). A task with no reason of its own shows the chosen option's.
-  const hasReason = !!q.review.why && q.review.why !== d?.tr;
+  const hasReason = (!!q.review.why && q.review.why !== d?.tr) || !!d?.because;
   const lead = !ok && !hasReason ? d?.whyNot?.find((w) => w.option === given) : undefined;
   const others = (d?.whyNot ?? []).filter((w) => w !== lead);
   const hasWhyNot = others.length > 0;
@@ -155,6 +155,11 @@ export default function LevelTestFeedback({
           {q.review.why && q.review.why !== d?.tr ? (
             <Text testID="level-test-feedback-why" style={[styles.why, { color: colors.successText }]}>
               {q.review.why}
+            </Text>
+          ) : null}
+          {d?.because ? (
+            <Text testID="level-test-feedback-because" style={[styles.because, { color: colors.text }]}>
+              {d.because}
             </Text>
           ) : null}
           {typedText ? (
@@ -268,6 +273,7 @@ const styles = StyleSheet.create({
   answer: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   tr: { fontSize: fontSize.sm, fontStyle: 'italic' },
   why: { fontSize: fontSize.sm },
+  because: { fontSize: fontSize.md },
   link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   group: { gap: spacing.xs },
   table: { borderWidth: 1, borderRadius: radius.sm, overflow: 'hidden' },
