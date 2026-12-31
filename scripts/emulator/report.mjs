@@ -58,7 +58,7 @@ export class Report {
   /** The table for the run's page on GitHub, and the result as the exit code. */
   finish(title) {
     const failed = this.results.filter((r) => r.faults.length);
-    const cell = (s) => s.replace(/\|/g, '\\|').replace(/\n/g, '<br>');
+    const cell = (s) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, '<br>');
     const lines = [`### ${title}: ${failed.length ? `${failed.length} of ${this.results.length} checks failed` : `all ${this.results.length} checks passed`}`, '', '| Check | Result | s | Guards against |', '|---|---|---|---|',
       ...this.results.map((r) => `| ${r.name} | ${cell([...(r.faults.length ? r.faults : ['ok']), ...r.known.map((k) => `known: ${k}`)].join('\n'))} | ${r.seconds} | ${cell(r.guards)} |`), ''];
     fs.writeFileSync(path.join(this.outDir, 'result.json'), JSON.stringify(this.results, null, 2));
