@@ -2112,6 +2112,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hacer gets a g only with yo: hago. The rest is regular: haces, hace.",
+        "es": "«Hacer» lleva g solo con yo: hago. El resto es regular: haces, hace."
+      },
       "correctIndex": 0
     },
     {
@@ -2151,6 +2155,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Conocer gets -zco only with yo: conozco. After that it is regular: conoces, conoce.",
+        "es": "«Conocer» lleva -zco solo con yo: conozco. Después es regular: conoces, conoce."
+      },
       "correctIndex": 1
     },
     {
@@ -2190,6 +2198,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Tener has two oddities: yo gets a g, tengo, and in tienes, tiene the e becomes ie.",
+        "es": "«Tener» tiene dos rarezas: yo lleva g, tengo, y en tienes, tiene la e pasa a ie."
+      },
       "correctIndex": 1
     },
     {
@@ -2229,6 +2241,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ir looks nothing like its forms: voy, vas, va, vamos, van. You have to learn them by heart.",
+        "es": "«Ir» no se parece a sus formas: voy, vas, va, vamos, van. Hay que aprenderlas de memoria."
+      },
       "correctIndex": 1
     },
     {
@@ -2268,6 +2284,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Only yo is odd: sé, with an accent. The rest is regular: sabes, sabe.",
+        "es": "Solo yo es raro: sé, con tilde. El resto es regular: sabes, sabe."
+      },
       "correctIndex": 2
     },
     {
@@ -2307,6 +2327,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In digo, dices, dice the e turns into i. With nosotros it stays: decimos.",
+        "es": "En digo, dices, dice la e pasa a i. Con nosotros se queda: decimos."
+      },
       "correctIndex": 2
     },
     {
@@ -2346,6 +2370,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Only yo is odd: doy, with a y at the end, like soy, voy, estoy. The rest is das, da.",
+        "es": "Solo yo es raro: doy, con y al final, como soy, voy, estoy. El resto es das, da."
+      },
       "correctIndex": 2
     },
     {

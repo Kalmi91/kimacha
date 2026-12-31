@@ -1102,6 +1102,10 @@
           }
         }
       ],
+      "because": {
+        "en": "To whom does he or she write? To me: me. It goes before the verb: me escribe.",
+        "es": "¿A quién escribe? A mí: me. Va antes del verbo: me escribe."
+      },
       "correctIndex": 0
     },
     {
@@ -1141,6 +1145,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I bring the keys. For whom? For you: te. The keys are the thing, te is the person who gets them.",
+        "es": "Traigo las llaves. ¿Para quién? Para ti: te. Las llaves son la cosa y te es quien las recibe."
+      },
       "correctIndex": 1
     },
     {
@@ -1180,6 +1188,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Juan gets the book, one person: le. Spanish says both, le and a Juan.",
+        "es": "Juan recibe el libro, es una persona: le. En español se dicen los dos, le y a Juan."
+      },
       "correctIndex": 1
     },
     {
@@ -1219,6 +1231,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Who gets the message? We do: nos. The verb manda shows that one person sends it.",
+        "es": "¿Quién recibe el mensaje? Nosotros: nos. El verbo manda muestra que lo envía una persona."
+      },
       "correctIndex": 1
     },
     {
@@ -1258,6 +1274,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mis papás are two people, so le becomes les. Spanish says both, les and a mis papás.",
+        "es": "Mis papás son dos personas, por eso le pasa a les. Se dicen los dos, les y a mis papás."
+      },
       "correctIndex": 2
     },
     {
@@ -1297,6 +1317,10 @@
           }
         }
       ],
+      "because": {
+        "en": "María gets the book, so it is le. Le is the same for a man and a woman.",
+        "es": "María recibe el libro, por eso es le. «Le» es igual para un hombre y para una mujer."
+      },
       "correctIndex": 0
     },
     {

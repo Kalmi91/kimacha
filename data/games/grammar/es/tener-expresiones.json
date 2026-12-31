@@ -1127,6 +1127,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish says “to have sleep”: tener sueño. Hunger and thirst work the same way: tener hambre, tener sed.",
+        "es": "En español el sueño se tiene: tener sueño. Con el hambre y la sed es igual: tener hambre, tener sed."
+      },
       "correctIndex": 1
     },
     {
@@ -1166,6 +1170,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish says “to have years”: tiene cinco años. Never use ser for age.",
+        "es": "En español los años se tienen: tiene cinco años. Para la edad nunca se usa ser."
+      },
       "correctIndex": 2
     },
     {
@@ -1205,6 +1213,10 @@
           }
         }
       ],
+      "because": {
+        "en": "For the weather Spanish says “it makes”: hace viento, hace frío, hace calor. It is always hace.",
+        "es": "Para el tiempo se usa hacer: hace viento, hace frío, hace calor. Siempre es hace."
+      },
       "correctIndex": 0
     },
     {
@@ -1244,6 +1256,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A thing is hot: está caliente. A person feels hot: tiene calor. The weather is hot: hace calor.",
+        "es": "Una cosa está caliente. Una persona tiene calor. Y del tiempo se dice hace calor."
+      },
       "correctIndex": 2
     },
     {
@@ -1283,6 +1299,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ganas is feminine plural, so it is muchas. It does not matter who feels like it.",
+        "es": "«Ganas» es femenino plural, por eso es muchas. No importa quién tiene ganas."
+      },
       "correctIndex": 1
     },
     {
@@ -1322,6 +1342,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Tener alone means “to have”, but tener que + infinitive means “to have to”: tiene que trabajar.",
+        "es": "«Tener» solo es poseer, pero tener que + infinitivo es una obligación: tiene que trabajar."
+      },
       "correctIndex": 2
     },
     {
@@ -1361,6 +1385,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish says “to have luck”: tener suerte. Being right works the same way: tener razón.",
+        "es": "En español la suerte se tiene: tener suerte. Con la razón es igual: tener razón."
+      },
       "correctIndex": 0
     },
     {

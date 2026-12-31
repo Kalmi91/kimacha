@@ -791,6 +791,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Agua is feminine, but it starts with a strong a. La agua would be hard to say, so it is el agua. The adjective stays feminine: fría.",
+        "es": "«Agua» es femenina, pero empieza con una a fuerte. «La agua» sería difícil de decir, por eso es el agua. El adjetivo sigue en femenino: fría."
+      },
       "correctIndex": 1
     },
     {
@@ -830,6 +834,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Problema ends in -a but is masculine, like many words in -ma: el problema, el tema, el clima.",
+        "es": "«Problema» termina en -a, pero es masculino, como muchas palabras en -ma: el problema, el tema, el clima."
+      },
       "correctIndex": 1
     },
     {
@@ -869,6 +877,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mano ends in -o but is feminine. You just learn it together with its article: la mano.",
+        "es": "«Mano» termina en -o, pero es femenina. Hay que aprenderla con su artículo: la mano."
+      },
       "correctIndex": 2
     },
     {
@@ -908,6 +920,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Any good restaurant will do, we do not know which one yet. That is why it is un, not el.",
+        "es": "Vale cualquier restaurante bueno, todavía no sabemos cuál. Por eso es un y no el."
+      },
       "correctIndex": 1
     },
     {
@@ -947,6 +963,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Words in -dad and -ción are feminine: la ciudad, la verdad, la canción.",
+        "es": "Las palabras en -dad y -ción son femeninas: la ciudad, la verdad, la canción."
+      },
       "correctIndex": 1
     },
     {
@@ -986,6 +1006,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Foto is short for la fotografía. That is why it is feminine even though it ends in -o.",
+        "es": "«Foto» es la forma corta de la fotografía. Por eso es femenina aunque termine en -o."
+      },
       "correctIndex": 2
     },
     {
