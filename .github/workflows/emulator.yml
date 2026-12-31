@@ -142,8 +142,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download ${{ github.run_id }} --name app-new --dir apps
-          gh run download ${{ github.run_id }} --name app-live --dir apps
+          # one download stood still for 20 minutes once (31 Dec 2026); it takes 15 seconds
+          mkdir -p apps
+          for app in app-new app-live; do
+            for try in 1 2 3; do
+              if timeout 180 gh run download ${{ github.run_id }} --name "$app" --dir "part/$app-$try"; then
+                mv "part/$app-$try"/* apps/
+                continue 2
+              fi
+            done
+            exit 1
+          done
 
       - name: Emulator
         run: |
