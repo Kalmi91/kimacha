@@ -99,9 +99,13 @@ export class Device {
       return (await d.adb(['shell', 'getprop sys.boot_completed'], { timeout: 10_000 }).catch(() => '')).trim() === '1';
     }, 8 * 60_000, 2000);
     if (!up) throw new CannotRun(`the emulator did not start in 8 minutes:\n${said()}`);
-    await d.adb(['root']);
-    await sleep(3000);
-    await d.adb(['wait-for-device']);
+    // Right after the start Android restarts its adb now and then, and "root" meets a closed connection: asked until it is so.
+    const root = await until(async () => {
+      if ((await d.sh('id -u', { timeout: 10_000 }).catch(() => '')) === '0') return true;
+      await d.adb(['root'], { timeout: 15_000 }).catch(() => {});
+      return false;
+    }, 2 * 60_000, 3000);
+    if (!root) throw new CannotRun('no root on the emulator in 2 minutes');
     await d.setUp({ width, height, density });
     return d;
   }
