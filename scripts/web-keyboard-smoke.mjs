@@ -762,6 +762,8 @@ async function walkScreens(s) {
   });
   await s.screen('feedback form', async () => {
     await s.tap(testId('feedback-fab', '💬'), 'the feedback button');
+    // The form focuses its field by itself once it is up, and the keyboard moves it: a tap in that moment lands beside the field.
+    await until(async () => (await s.ev(`window.__kbd.focusedOn({ sel: 'textarea' })`)) && (await s.imeShown()) && (await s.keyboardOnScreen()), OPEN_MS);
     await s.checkField({ sel: 'textarea' }, 'feedback form');
     await s.tap({ text: 'Cancel' }, 'Cancel');
   });

@@ -278,7 +278,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        try: [1, 2, 3, 4, 5, 6, 7]
+        try: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     needs: web-build
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -310,7 +310,7 @@ jobs:
           printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=no\n' >> "$ANDROID_AVD_HOME"/kimacha_smoke.avd/config.ini
 
       - name: A deliberate fault
-        if: matrix.try == 7
+        if: matrix.try == 0
         run: |
           for f in $(find dist -name '*.html'); do sed -i 's#<head>#<head><script>addEventListener("resize",()=>document.activeElement\&\&document.activeElement.blur())</script>#' "$f"; done
           grep -c 'activeElement.blur' dist/index.html
@@ -320,7 +320,7 @@ jobs:
 
       - name: Small picture
         if: failure()
-        run: for f in /tmp/kimacha-web-keyboard-smoke/*.png; do echo "$f"; convert "$f" -resize 30% -quality 45 jpg:- | base64 -w 2000 | sed 's/^/IMG /'; done
+        run: for f in /tmp/kimacha-web-keyboard-smoke/*.png; do echo "$f"; convert "$f" -resize 30% -quality 45 jpg:- | base64 -w 0 | fold -w 2000 | sed 's/^/IMG=/'; echo; done
 
       - name: Upload the pictures of the failures
         if: failure()
