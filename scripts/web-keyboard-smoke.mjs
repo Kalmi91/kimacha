@@ -59,6 +59,7 @@ const KEY_ROWS_DP = [203, 260, 142]; // the keyboard's second, first and third k
 
 const HOLD_MS = 2000; // how long the field must keep the focus and the keyboard
 const OPEN_MS = 15000; // a tap must open the keyboard within this (the first open of a cold keyboard takes seconds)
+const KEY_MS = 4000; // a tapped key reaches the field within this (a slow emulator needs seconds)
 const QUIET_MS = 800; // no resize, scroll or focus change for this long before a field is tapped
 const FIND_MS = 45000; // a screen must show its control within this (a page load parses the whole bundle)
 const BOOT_MS = 5 * 60000;
@@ -424,8 +425,8 @@ async function skipChromeFirstRun(device) {
 }
 
 // After the first run Chrome shows a modal notification promo that covers the page; tap "No thanks" if it is there.
-async function dismissNotificationPromo(device) {
-  for (let i = 0; i < 4; i++) {
+async function dismissNotificationPromo(device, tries = 4) {
+  for (let i = 0; i < tries; i++) {
     await device.shell('uiautomator dump /sdcard/kimacha-ui.xml >/dev/null 2>&1').catch(() => {});
     const xml = await device.shell('cat /sdcard/kimacha-ui.xml').catch(() => '');
     const point = findNotificationPromoDecline(xml);
@@ -436,6 +437,15 @@ async function dismissNotificationPromo(device) {
     }
     await sleep(1500);
   }
+}
+
+// What Android shows now, for a message: the window in front and the texts on the screen.
+async function onTop(device) {
+  const focus = await device.shell('dumpsys window | grep -m1 mCurrentFocus').catch(() => '?');
+  await device.shell('uiautomator dump /sdcard/kimacha-ui.xml >/dev/null 2>&1').catch(() => {});
+  const xml = await device.shell('cat /sdcard/kimacha-ui.xml').catch(() => '');
+  const texts = [...xml.matchAll(/ text="([^"]+)"[^>]*package="([^"]+)"/g)].map((m) => `${m[2].split('.').pop()}:${m[1]}`);
+  return `${focus.trim()}; ${texts.join(' | ')}`.slice(0, 500);
 }
 
 // The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
@@ -544,11 +554,20 @@ class Session {
     const dpr = await this.ev('window.__kbd.measureNextTap()');
     const x = Math.round(this.size.width / 2);
     const y = Math.round(this.size.height / 2);
-    await this.device.shell(`input tap ${x} ${y}`);
-    const at = await until(() => this.ev('window.__kbd.measured'), 4000);
+    const tap = async () => {
+      await this.device.shell(`input tap ${x} ${y}`);
+      return until(() => this.ev('window.__kbd.measured'), 4000);
+    };
+    let at = await tap();
+    if (!at) {
+      // On a slow start Chrome's notification promo comes up later than openTab() waited for it.
+      console.log(`  (the first tap did not reach the page, on top: ${await onTop(this.device)})`);
+      await dismissNotificationPromo(this.device, 2);
+      at = await tap();
+    }
     await sleep(400); // the rest of the tap's events
     await this.ev('window.__kbd.measureDone()');
-    if (!at) throw new CannotRun('a tap on the middle of the screen did not reach the page (something of Chrome or Android is on top?)');
+    if (!at) throw new CannotRun(`a tap on the middle of the screen did not reach the page, on top: ${await onTop(this.device)}`);
     this.offset = { dpr, x: x - at.x * dpr, y: y - at.y * dpr };
   }
 
@@ -635,11 +654,11 @@ class Session {
       const changed = await until(async () => {
         const now = await this.ev('window.__kbd.el.value');
         return now !== before ? { now } : null;
-      }, 1500);
+      }, KEY_MS);
       if (!changed) continue;
       value = changed.now;
       const added = value.slice(before.length);
-      if (/^[\p{L}\p{N}]$/u.test(added)) return added;
+      if (/^[\p{L}\p{N}]+$/u.test(added)) return added; // two when the key of the row before arrived late
     }
     return null;
   }
@@ -688,7 +707,12 @@ class Session {
     if (!opened) {
       const { focused, shown } = await this.keepsKeyboard();
       const lost = await this.ev('window.__kbd.focusLost');
-      return `the keyboard did not stay open within ${OPEN_MS / 1000} s of the tap (focused=${focused}, mInputShown=${shown}, the field lost the focus ${lost} times)`;
+      const dump = await this.device.shell("dumpsys window InputMethod | grep -E 'isOnScreen|touchable region|mFrame|Frames:'").catch(() => '');
+      // The page did its part: the field has the focus, never lost it, and Android was asked for the keyboard, but did not draw it
+      // (2 of 40 runs on GitHub's emulator, when one field follows the other fast). No verdict on the page, so the check runs again;
+      // a page that caused it would do so again.
+      if (focused && shown && lost === 0) throw new CannotRun(`Android was asked for the keyboard but did not draw it (its window: ${dump.replace(/\s+/g, ' ').slice(0, 400)})`);
+      return `the keyboard did not stay open within ${OPEN_MS / 1000} s of the tap (focused=${focused}, mInputShown=${shown}, the field lost the focus ${lost} times; its window: ${dump.replace(/\s+/g, ' ').slice(0, 400)})`;
     }
     const openedAt = Date.now();
     while (Date.now() - openedAt < HOLD_MS) {
@@ -761,6 +785,8 @@ async function walkScreens(s) {
   });
   await s.screen('feedback form', async () => {
     await s.tap(testId('feedback-fab', '💬'), 'the feedback button');
+    // The form focuses its field by itself once it is up, and the keyboard moves it: a tap in that moment lands beside the field.
+    await until(async () => (await s.ev(`window.__kbd.focusedOn({ sel: 'textarea' })`)) && (await s.imeShown()) && (await s.keyboardOnScreen()), OPEN_MS);
     await s.checkField({ sel: 'textarea' }, 'feedback form');
     await s.tap({ text: 'Cancel' }, 'Cancel');
   });

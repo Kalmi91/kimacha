@@ -178,3 +178,14 @@ jobs:
           path: emulator-report/
           if-no-files-found: ignore
           retention-days: 7
+
+  # One name for the release gate, whatever the number of runs.
+  emulator:
+    name: Emulator check
+    needs: phone
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every run is green
+        run: test "${{ needs.phone.result }}" = success

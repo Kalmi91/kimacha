@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read  # the last job fetches the coverage of the test jobs
 
 # A newer push to a pull request replaces the run of the older one. On main every commit keeps its own run: any of them can be
 # released, and scripts/release-gate.mjs asks for the result of exactly that commit.
@@ -14,18 +15,17 @@ concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# What checks the text of the code and what runs the tests stand side by side; the job at the end carries the name that the branch rule
+# and scripts/release-gate.mjs ask for.
 jobs:
-  # One job, one `npm ci` (the install was done three times before). The cheap
-  # steps run first, so a type or lint error fails the run before the tests start.
-  ci:
-    name: Typecheck, lint, data and tests
+  static:
+    name: Static checks
     runs-on: ubuntu-latest
-    # with coverage the tests alone took over 17 minutes on 2026-12-24, and the old limit of 20 cut main's runs off without a result
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 0  # the frozen-files check needs the base branch and its history
+          fetch-depth: 0  # the frozen-files and the APK check need the base branch and its history
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
@@ -62,24 +62,91 @@ jobs:
           FROZEN_BASE: origin/${{ github.base_ref }}
         run: npm run frozen:check
 
-      # The release gate itself: what it lets through, and that its list matches the jobs in these workflows.
-      - name: Release gate
+      # A change that no small update can carry to the phones has to be meant, not found out at the release.
+      - name: Needs a new APK?
+        if: github.event_name == 'pull_request'
+        env:
+          APK_BASE: origin/${{ github.base_ref }}
+        run: npm run apk:check
+
+      # The checks themselves: what the release gate lets through and that its list matches the jobs in these workflows, the APK check,
+      # and the adding up of the coverage.
+      - name: Tests of the checks
         run: npm run release:gate:test
 
-      # Coverage and its threshold (jest.config.js) are measured on main only;
-      # a pull request runs the plain suite, which is faster.
+  # Every test file runs in exactly one part. On main with coverage, which takes longer; the threshold is judged below, on the whole.
+  tests:
+    name: Tests ${{ matrix.part }}/4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Run tests
         if: github.event_name == 'pull_request'
-        run: npx jest --ci --maxWorkers=4
+        run: npx jest --ci --maxWorkers=4 --shard=${{ matrix.part }}/4
 
       - name: Run tests with coverage
         if: github.event_name != 'pull_request'
-        run: npm run test:ci
+        run: npx jest --ci --maxWorkers=4 --shard=${{ matrix.part }}/4 --coverage --coverageReporters=json --coverageThreshold='{}'
+
+      - name: Hand the coverage on
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: coverage-${{ matrix.part }}
+          path: coverage/coverage-final.json
+          retention-days: 3
+          if-no-files-found: error
+
+  ci:
+    name: Typecheck, lint, data and tests
+    needs: [static, tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Every part is green
+        run: test "${{ needs.static.result }} ${{ needs.tests.result }}" = "success success"
+
+      # Coverage and its threshold (jest.config.js) are measured on main only.
+      - if: github.event_name != 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: github.event_name != 'pull_request'
+        run: npm ci --ignore-scripts
+
+      - name: Coverage threshold
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ github.run_id }} --pattern 'coverage-*' --dir coverage
+          node scripts/coverage-merge.mjs coverage
 
       - name: Upload coverage
         if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: coverage
-          path: coverage/
+          path: coverage/coverage-final.json
           if-no-files-found: ignore

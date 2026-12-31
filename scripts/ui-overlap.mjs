@@ -40,7 +40,7 @@
 // itself failed.
 //
 // Usage: node scripts/ui-overlap.mjs [--skins a,b|mix] [--routes r1,r2]
-//            [--viewports 360x740,412x915] [--shots] [--no-build] [--shard 1/6]
+//            [--viewports 360x740,412x915] [--shots] [--no-build] [--shard 1/6] [--jobs 3]
 //            [--checks clip,overlap,offscreen,contrast,navbar]   (all by default) [--navbar 48]
 // (npm run ui:overlap -- --skins brutal,deco)
 import { spawn, spawnSync } from 'node:child_process';
@@ -75,6 +75,10 @@ const NO_GUEST_SAVE = `try{localStorage.removeItem('kimacha.cloud.guestProgress'
 const SAMPLE_MIX = { colors: 'ukiyoe', font: 'memphis', shape: 'szecesszio', decor: 'deco' };
 
 const VIEWPORTS = ['360x740', '412x915'];
+// A laptop has its own layout from this width on (lib/useWideLayout.ts) and no navigation bar. By default the six looks the
+// onboarding offers are looked at there (ONBOARDING_SKINS); the others share that layout, so they are left out for time.
+const LAPTOP = '1366x768';
+const LAPTOP_FROM = 900;
 // The height of Android's three-button navigation bar in dp: the tallest system bar a phone has at the bottom.
 const NAV_BAR = 48;
 
@@ -124,6 +128,27 @@ const ROUTES = {
   sounds: { path: '/grammar/sounds', onboarded: true, ready: 'sound-board' },
   'small-test': { path: '/grammar/small-test', onboarded: true, ready: 'small-test-intro' },
   'big-test-answered': { path: '/grammar/big-test', onboarded: true, steps: [{ testId: 'big-test-option-0' }], ready: 'big-test-feedback' },
+  // The Sentences tab: the task, a wrong answer, and the conversation. `answer`: text typed into the page's answer field, then Check.
+  sentences: { path: '/sentences', onboarded: true, seed: 'review', docked: true, readyText: 'check' },
+  'sentences-wrong': { path: '/sentences', onboarded: true, seed: 'review', docked: true, readyText: 'check', answer: 'xyz' },
+  'sentences-talk': { path: '/sentences', onboarded: true, seed: 'review', docked: true, steps: [{ testId: 'sentence-mode-talk' }], readyText: 'check' },
+  // A grammar lesson: the page itself, a tapped exercise before and after its answer, and the table cards.
+  lesson: { path: '/grammar/ser-estar', onboarded: true, docked: true, ready: 'lesson-exercises' },
+  'lesson-choice': { path: '/grammar/ser-estar', onboarded: true, docked: true, steps: [{ testId: 'grammar-start-choice' }], ready: 'grammar-option' },
+  // Without the contrast check: the word put into the gap stands on its own chip, whose colour the check does not see.
+  'lesson-choice-answered': { path: '/grammar/ser-estar', onboarded: true, docked: true, steps: [{ testId: 'grammar-start-choice' }, { testId: 'grammar-option' }], ready: 'grammar-next', checks: ['clip', 'overlap', 'offscreen', 'navbar'] },
+  'table-deck': { path: '/grammar/deck/presente-irregular', onboarded: true, docked: true, ready: 'tabledeck-input' },
+  'table-deck-wrong': { path: '/grammar/deck/presente-irregular', onboarded: true, docked: true, ready: 'tabledeck-input', answer: 'xyz' },
+  'tense-drill': { path: '/grammar/tense-drill', onboarded: true, ready: 'tensedrill-begin' },
+  // Tests and exams.
+  'exam-tab': { path: '/exam-tab', onboarded: true, ready: 'exam-tab-level-A1' },
+  'mock-exam': { path: '/mock-exam?level=B1', onboarded: true, docked: true, ready: 'mock-begin' },
+  placement: { path: '/placement', onboarded: true, ready: 'placement-option-0' },
+  // The first page of a story of the Speak tab.
+  story: { path: '/speak', onboarded: true, docked: true, steps: [{ css: '[data-testid^="speech-story-"]' }], ready: 'speech-get-ready' },
+  'settings-voice': { path: '/settings-voice', onboarded: true, ready: 'settings-list' },
+  'settings-data': { path: '/settings-data', onboarded: true, ready: 'settings-list' },
+  mistakes: { path: '/mistakes', onboarded: true, readyText: 'my mistakes' },
 };
 // The docked Check button of the Learn card: a testID on the Neo-brutalist branch, the label on the Classic one.
 const CHECK = { testId: 'learn-docked-action', text: '✓ Check' };
@@ -132,7 +157,7 @@ const CHECK = { testId: 'learn-docked-action', text: '✓ Check' };
 // Parameters
 
 function parseArgs(argv) {
-  const o = { skins: null, routes: null, viewports: null, checks: null, shots: false, build: true, shard: null, navbar: NAV_BAR };
+  const o = { skins: null, routes: null, viewports: null, checks: null, shots: false, build: true, shard: null, navbar: NAV_BAR, jobs: 1 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const list = () => (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -141,6 +166,13 @@ function parseArgs(argv) {
     else if (a === '--viewports') o.viewports = list();
     else if (a === '--checks') o.checks = list();
     else if (a === '--navbar') o.navbar = Number(argv[++i]);
+    else if (a === '--jobs') {
+      o.jobs = Number(argv[++i]);
+      if (!(o.jobs >= 1)) {
+        console.error('--jobs: 1 vagy több');
+        process.exit(2);
+      }
+    }
     else if (a === '--shard') {
       const m = /^([1-9]\d*)\/([1-9]\d*)$/.exec(argv[++i] ?? '');
       if (!m || Number(m[1]) > Number(m[2])) {
@@ -400,7 +432,7 @@ async function pageSettle(quietMs, maxMs) {
 
 // The coordinates of the target element's centre (scrolled into view), by testID or its own text; null if there is none.
 function pageFindTarget(spec) {
-  let el = spec.testId ? document.querySelector(`[data-testid="${spec.testId}"]`) : null;
+  let el = spec.testId || spec.css ? document.querySelector(spec.css ?? `[data-testid="${spec.testId}"]`) : null;
   if (!el && spec.text) {
     el = [...document.querySelectorAll('div, span, button, a')].find(
       (e) =>
@@ -442,7 +474,14 @@ function pageScrollBottom() {
       return true;
     }
   }
-  return false;
+  // no answer field on the page (a lesson, a tapped exercise): the scroller that shows the most
+  const area = (e) => e.clientWidth * e.clientHeight;
+  const [main] = [...document.querySelectorAll('div')]
+    .filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1 && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+    .sort((a, b) => area(b) - area(a));
+  if (!main) return false;
+  main.scrollTop = main.scrollHeight;
+  return true;
 }
 
 // The check: { issues: [{ type, text, other? }], stats }. opts.underDock: at the top of the scroll,
@@ -477,9 +516,11 @@ function pageAnalyze(checks, opts = {}) {
       const y = cs.overflowY !== 'visible';
       if (!(x || y) || a.clientWidth <= 0 || a.clientHeight <= 0) continue;
       const r = a.getBoundingClientRect();
-      const l = r.left + a.clientLeft;
-      const t = r.top + a.clientTop;
-      out.push({ el: a, hard: clips(cs.overflowX) || clips(cs.overflowY), hx: clips(cs.overflowX), hy: clips(cs.overflowY), sx: scrolls(cs.overflowX), sy: scrolls(cs.overflowY), x, y, l, t, r: l + a.clientWidth, b: t + a.clientHeight });
+      // the laptop column is zoomed (components/WideColumn.tsx): client sizes come without the zoom, rectangles with it
+      const z = a.currentCSSZoom ?? 1;
+      const l = r.left + a.clientLeft * z;
+      const t = r.top + a.clientTop * z;
+      out.push({ el: a, hard: clips(cs.overflowX) || clips(cs.overflowY), hx: clips(cs.overflowX), hy: clips(cs.overflowY), sx: scrolls(cs.overflowX), sy: scrolls(cs.overflowY), x, y, l, t, r: l + a.clientWidth * z, b: t + a.clientHeight * z });
     }
     return out;
   };
@@ -537,6 +578,8 @@ function pageAnalyze(checks, opts = {}) {
     if (!byEl.has(el)) byEl.set(el, []);
     byEl.get(el).push(n);
   }
+  // The box of a line of text follows its font, which can be taller than the distance of the lines: the line height counts.
+  const lineBox = (r, lh) => (lh > 0 && lh < r.height ? { l: r.left, t: r.top + (r.height - lh) / 2, r: r.right, b: r.bottom - (r.height - lh) / 2 } : { l: r.left, t: r.top, r: r.right, b: r.bottom });
   const range = document.createRange();
   const items = [];
   for (const [el, nodes] of byEl) {
@@ -548,13 +591,7 @@ function pageAnalyze(checks, opts = {}) {
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) {
         if (r.width < 0.5 || r.height < 0.5) continue;
-        let top = r.top;
-        let h = r.height;
-        if (lh > 0 && lh < h) {
-          top += (h - lh) / 2;
-          h = lh;
-        }
-        raw.push({ l: r.left, t: top, r: r.right, b: top + h });
+        raw.push(lineBox(r, lh));
       }
     }
     if (!raw.length) continue;
@@ -582,7 +619,9 @@ function pageAnalyze(checks, opts = {}) {
     if (r.width < 1 || r.height < 1) continue;
     const label =
       (el.innerText ?? '').trim() || el.getAttribute('aria-label') || el.getAttribute('data-testid') || el.tagName;
-    const rect = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    // a tappable word inside a sentence is a line of text too
+    const word = cs.display === 'inline' && el.getClientRects().length === 1;
+    const rect = lineBox(r, word ? parseFloat(cs.lineHeight) : NaN);
     items.push({ kind: 'click', el, label: trunc(label), raw: [rect], oraw: [deinflate(angleOf(el), rect)], cl: clippingAncestors(el, false), cs });
   }
   const clickEls = new Map(items.map((it, i) => [it.el, i]).filter(([, i]) => items[i].kind === 'click'));
@@ -686,10 +725,12 @@ function pageAnalyze(checks, opts = {}) {
   // the elements further down can be compared too), clippers that do not contain the other element do (a line
   // hanging out from under the scroller does not overlap a bar above it).
   const visFor = (it, other) => clipRects(it.oraw, it.cl.filter((a) => !a.el.contains(other.el)));
+  // boxes that share less than a pixel only touch: the browser rounds where a line stands
+  const deep = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) >= 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) >= 1;
   const overlaps = (p, q) => {
     if (area(p.box, q.box) <= 4) return false;
     const qs = visFor(q, p);
-    for (const a of visFor(p, q)) for (const b of qs) if (area(a, b) > 4) return true;
+    for (const a of visFor(p, q)) for (const b of qs) if (area(a, b) > 4 && deep(a, b)) return true;
     return false;
   };
   const reported = new Set();
@@ -821,7 +862,7 @@ function pageAnalyze(checks, opts = {}) {
     }
   }
   // is there still somewhere to scroll in the nearest vertical scroller (there is still content below the element)
-  const dock = document.querySelector('[data-testid="learn-dock"]');
+  const dock = document.querySelector('[data-testid="learn-dock"], [data-testid="lesson-to-exercises"]');
   const canScroll = (el) => {
     for (let a = el.parentElement; a; a = a.parentElement) {
       const cs = getComputedStyle(a);
@@ -857,7 +898,7 @@ async function main() {
   for (const r of routeList) if (!ROUTES[r]) throw new Error(`Ismeretlen útvonal: ${r} (${Object.keys(ROUTES).join(', ')})`);
   const skippedRoutes = routeList.filter((r) => ROUTES[r].file && !fs.existsSync(path.join(ROOT, ROUTES[r].file)));
   const routes = routeList.filter((r) => !skippedRoutes.includes(r));
-  const viewports = (opt.viewports ?? VIEWPORTS).map((v) => {
+  const viewports = (opt.viewports ?? [...VIEWPORTS, LAPTOP]).map((v) => {
     const m = /^(\d+)x(\d+)$/.exec(v);
     if (!m) throw new Error(`Rossz nézet: ${v} (pl. 360x740)`);
     return { name: v, width: Number(m[1]), height: Number(m[2]) };
@@ -879,7 +920,9 @@ async function main() {
   for (const skin of skinList) {
     const modes = skin === 'mix' ? SKINS[SAMPLE_MIX.colors].modes : SKINS[skin].modes;
     for (const mode of modes) {
-      for (const route of routes) for (const vp of viewports) all.push({ skin, mode, route, vp });
+      for (const route of routes) {
+        for (const vp of viewports) if (opt.viewports || vp.name !== LAPTOP || skinsMod.ONBOARDING_SKINS.includes(skin)) all.push({ skin, mode, route, vp });
+      }
     }
   }
   // --shard i/n: every n-th combination, so each part gets the same mix of slow and fast pages
@@ -888,155 +931,171 @@ async function main() {
 
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const chrome = await launchChrome();
-  const cdp = connectCdp(chrome.wsUrl);
   const issues = [];
   const t0 = Date.now();
   let done = 0;
-  try {
-    await cdp.ready;
-    await cdp.send('Page.enable');
-    await cdp.send('Runtime.enable');
-    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH_MUTE });
-    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_ONE_TIME_SHEETS });
-    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_GUEST_SAVE });
-    fs.mkdirSync(SHOTS, { recursive: true });
+  let next = 0;
+  // One Chrome takes combinations off the common list until it is empty; --jobs of them run side by side.
+  const work = async () => {
+    const chrome = await launchChrome();
+    const cdp = connectCdp(chrome.wsUrl);
+    try {
+      await cdp.ready;
+      await cdp.send('Page.enable');
+      await cdp.send('Runtime.enable');
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH_MUTE });
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_ONE_TIME_SHEETS });
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: NO_GUEST_SAVE });
+      fs.mkdirSync(SHOTS, { recursive: true });
 
-    const poll = async (expr, timeoutMs) => {
-      const end = Date.now() + timeoutMs;
-      for (;;) {
-        const v = await cdp.evaluate(expr);
-        if (v) return v;
-        if (Date.now() > end) return null;
-        await sleep(100);
-      }
-    };
-    const settle = () => cdp.evaluate(`(${pageSettle})(450, 8000)`);
-    const click = async (pos) => {
-      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
-        await cdp.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 });
-      }
-    };
-    const open = async (url) => {
-      // On a cold start the app returns to the last tab it was on (lib/useAppResume.ts, kept in localStorage): without
-      // forgetting it, the page opened after a Settings combination would come up as Settings. Likewise a returning visitor
-      // (lib/cloud/guest.ts) gets the welcome screen instead of the app, so every combination has to be a first visit.
-      await cdp.evaluate(`try { localStorage.removeItem('kimacha-resume'); localStorage.removeItem('kimacha.cloud.visited'); } catch (e) {}`).catch(() => {});
-      const loaded = cdp.waitEvent('Page.loadEventFired', 60000);
-      await cdp.send('Page.navigate', { url });
-      await loaded;
-      // the app has rendered (empty until the fonts load)
-      if (!(await poll('document.body.innerText.trim().length > 0', 30000))) throw new Error('nem renderelt semmit');
-      await poll(`!document.querySelector('[data-testid="cloud-notice"]')`, 30000);
-    };
-    // Types the text into the Learn answer field, presses Check, waits for the revealed state.
-    const typeAndCheck = async (text) => {
-      if (!(await poll(`(${pageFocusInput})()`, 15000))) throw new Error('nincs válaszmező');
-      await cdp.send('Input.insertText', { text });
-      await sleep(100);
-      const pos = await poll(`(${pageFindTarget})(${JSON.stringify(CHECK)})`, 15000);
-      if (!pos) throw new Error('nincs Check gomb');
-      await click(pos);
-      if (!(await poll(`!!document.querySelector('[data-testid="pcic-grades"]')`, 15000))) throw new Error('nincs felfedés');
-    };
-
-    for (const c of combos) {
-      const def = ROUTES[c.route];
-      const q = new URLSearchParams({ skin: c.skin, mode: c.mode });
-      if (c.skin === 'mix') q.set('mix', Object.values(SAMPLE_MIX).join('.'));
-      if (def.onboarded) q.set('onboarded', '1');
-      if (def.seed) q.set('seed', def.seed);
-      const url = `${base}${def.path}?${q}`;
-      const comboIssues = [];
-      let bottomIssues = [];
-      let loadFailed = false;
-      const saveShot = async (suffix) => {
-        try {
-          const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
-          const name = `${c.skin}-${c.mode}-${c.route}-${c.vp.name}${suffix}.png`;
-          fs.writeFileSync(path.join(SHOTS, name), Buffer.from(shot.data, 'base64'));
-        } catch {
-          /* the screenshot is not critical */
+      const poll = async (expr, timeoutMs) => {
+        const end = Date.now() + timeoutMs;
+        for (;;) {
+          const v = await cdp.evaluate(expr);
+          if (v) return v;
+          if (Date.now() > end) return null;
+          await sleep(100);
         }
       };
-      try {
-        await cdp.send('Emulation.setDeviceMetricsOverride', {
-          width: c.vp.width,
-          height: c.vp.height,
-          deviceScaleFactor: 1,
-          mobile: false,
-        });
-        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: opt.navbar } });
-        await open(url);
-        // loading the fonts reflows the page: we wait for it before clicking (otherwise the click lands beside the target)
-        if (def.steps?.length || def.reveal) await settle();
-        for (const step of def.steps ?? []) {
-          const spec = JSON.stringify(step);
-          const pos = await poll(`(${pageFindTarget})(${spec})`, 15000);
-          if (!pos) throw new Error(`lépés: nincs gomb (${step.testId ?? step.text})`);
-          await click(pos);
-          await sleep(150);
+      const settle = () => cdp.evaluate(`(${pageSettle})(450, 8000)`);
+      const click = async (pos) => {
+        for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
+          await cdp.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 });
         }
-        if (def.ready && !(await poll(`!!document.querySelector('[data-testid="${def.ready}"]')`, 15000))) {
-          throw new Error(`nincs ${def.ready}`);
-        }
-        if (def.readyText && !(await poll(`document.body.innerText.toLowerCase().includes(${JSON.stringify(def.readyText)})`, 15000))) {
-          throw new Error(`nincs ${def.readyText}`);
-        }
-        if (def.reveal) {
-          let typed = 'xyz';
-          if (def.reveal === 'ok') {
-            // the correct answer can be read from the reveal; after the reload (no grading, same card) we type that
+      };
+      const open = async (url) => {
+        // On a cold start the app returns to the last tab it was on (lib/useAppResume.ts, kept in localStorage): without
+        // forgetting it, the page opened after a Settings combination would come up as Settings. Likewise a returning visitor
+        // (lib/cloud/guest.ts) gets the welcome screen instead of the app, and a lesson goes on with the exercise that was
+        // left open, so every combination has to be a first visit.
+        await cdp.evaluate('try { localStorage.clear(); } catch (e) {}').catch(() => {});
+        const loaded = cdp.waitEvent('Page.loadEventFired', 60000);
+        await cdp.send('Page.navigate', { url });
+        await loaded;
+        // the app has rendered (empty until the fonts load)
+        if (!(await poll('document.body.innerText.trim().length > 0', 30000))) throw new Error('nem renderelt semmit');
+        await poll(`!document.querySelector('[data-testid="cloud-notice"]')`, 30000);
+      };
+      const answer = async (text) => {
+        if (!(await poll(`(${pageFocusInput})()`, 15000))) throw new Error('nincs válaszmező');
+        await cdp.send('Input.insertText', { text });
+        await sleep(100);
+        const pos = await poll(`(${pageFindTarget})(${JSON.stringify(CHECK)})`, 15000);
+        if (!pos) throw new Error('nincs Check gomb');
+        await click(pos);
+      };
+      // Types the text into the Learn answer field, presses Check, waits for the revealed state.
+      const typeAndCheck = async (text) => {
+        await answer(text);
+        if (!(await poll(`!!document.querySelector('[data-testid="pcic-grades"]')`, 15000))) throw new Error('nincs felfedés');
+      };
+
+      for (let c = combos[next++]; c; c = combos[next++]) {
+        const def = ROUTES[c.route];
+        const navbar = c.vp.width < LAPTOP_FROM ? opt.navbar : 0;
+        const q = new URLSearchParams({ skin: c.skin, mode: c.mode });
+        if (c.skin === 'mix') q.set('mix', Object.values(SAMPLE_MIX).join('.'));
+        if (def.onboarded) q.set('onboarded', '1');
+        if (def.seed) q.set('seed', def.seed);
+        const url = `${base}${def.path}${def.path.includes('?') ? '&' : '?'}${q}`;
+        const comboIssues = [];
+        let bottomIssues = [];
+        let loadFailed = false;
+        const saveShot = async (suffix) => {
+          try {
+            const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+            const name = `${c.skin}-${c.mode}-${c.route}-${c.vp.name}${suffix}.png`;
+            fs.writeFileSync(path.join(SHOTS, name), Buffer.from(shot.data, 'base64'));
+          } catch {
+            /* the screenshot is not critical */
+          }
+        };
+        try {
+          await cdp.send('Emulation.setDeviceMetricsOverride', {
+            width: c.vp.width,
+            height: c.vp.height,
+            deviceScaleFactor: 1,
+            mobile: false,
+          });
+          await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: navbar } });
+          await open(url);
+          // loading the fonts reflows the page: we wait for it before clicking (otherwise the click lands beside the target)
+          if (def.steps?.length || def.reveal) await settle();
+          for (const step of def.steps ?? []) {
+            const spec = JSON.stringify(step);
+            const pos = await poll(`(${pageFindTarget})(${spec})`, 15000);
+            if (!pos) throw new Error(`lépés: nincs gomb (${step.testId ?? step.css ?? step.text})`);
+            await click(pos);
+            await sleep(150);
+          }
+          if (def.ready && !(await poll(`!!document.querySelector('[data-testid="${def.ready}"]')`, 15000))) {
+            throw new Error(`nincs ${def.ready}`);
+          }
+          if (def.readyText && !(await poll(`document.body.innerText.toLowerCase().includes(${JSON.stringify(def.readyText)})`, 15000))) {
+            throw new Error(`nincs ${def.readyText}`);
+          }
+          if (def.answer) {
+            await settle();
+            await answer(def.answer);
+          }
+          if (def.reveal) {
+            let typed = 'xyz';
+            if (def.reveal === 'ok') {
+              // the correct answer can be read from the reveal; after the reload (no grading, same card) we type that
+              await typeAndCheck(typed);
+              typed = await cdp.evaluate(`(${pageCorrectAnswer})()`);
+              if (!typed) throw new Error('nincs helyes válasz a DOM-ban');
+              await open(url);
+              await settle();
+            }
             await typeAndCheck(typed);
-            typed = await cdp.evaluate(`(${pageCorrectAnswer})()`);
-            if (!typed) throw new Error('nincs helyes válasz a DOM-ban');
-            await open(url);
-            await settle();
           }
-          await typeAndCheck(typed);
-        }
-        await settle();
-        const own = def.checks ? checks.filter((k) => def.checks.includes(k)) : checks;
-        const res = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(own)}, ${JSON.stringify({ underDock: !!(def.reveal || def.docked), navbar: opt.navbar })})`);
-        comboIssues.push(...res.issues);
-        if (def.reveal || def.docked) {
-          // the content reaches under the docked bar: whether it comes out from under it when scrolled to the bottom (at the top,
-          // the still scrollable part under the bar is not an error, see underDock). Contrast does not depend on scrolling, no need to repeat it.
-          if (opt.shots || res.issues.length) await saveShot('');
-          const rest = checks.filter((k) => k !== 'contrast');
-          if (rest.length && (await cdp.evaluate(`(${pageScrollBottom})()`))) {
-            await settle();
-            const res2 = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(rest)}, { fab: true, navbar: ${opt.navbar} })`);
-            const seen = new Set(comboIssues.map((i) => `${i.type}|${i.text}|${i.other ?? ''}`));
-            bottomIssues = res2.issues.filter((i) => !seen.has(`${i.type}|${i.text}|${i.other ?? ''}`));
-            comboIssues.push(...bottomIssues);
+          await settle();
+          const own = def.checks ? checks.filter((k) => def.checks.includes(k)) : checks;
+          const res = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(own)}, ${JSON.stringify({ underDock: !!(def.reveal || def.docked), navbar })})`);
+          comboIssues.push(...res.issues);
+          if (def.reveal || def.docked) {
+            // the content reaches under the docked bar: whether it comes out from under it when scrolled to the bottom (at the top,
+            // the still scrollable part under the bar is not an error, see underDock). Contrast does not depend on scrolling, no need to repeat it.
+            if (opt.shots || res.issues.length) await saveShot('');
+            const rest = own.filter((k) => k !== 'contrast');
+            if (rest.length && (await cdp.evaluate(`(${pageScrollBottom})()`))) {
+              await settle();
+              const res2 = await cdp.evaluate(`(${pageAnalyze})(${JSON.stringify(rest)}, { fab: true, navbar: ${navbar} })`);
+              const seen = new Set(comboIssues.map((i) => `${i.type}|${i.text}|${i.other ?? ''}`));
+              bottomIssues = res2.issues.filter((i) => !seen.has(`${i.type}|${i.text}|${i.other ?? ''}`));
+              comboIssues.push(...bottomIssues);
+            }
           }
+        } catch (err) {
+          loadFailed = true;
+          comboIssues.push({ type: 'load', text: String(err.message ?? err).slice(0, 40) });
         }
-      } catch (err) {
-        loadFailed = true;
-        comboIssues.push({ type: 'load', text: String(err.message ?? err).slice(0, 40) });
+        for (const i of comboIssues) {
+          issues.push({ skin: c.skin, mode: c.mode, route: c.route, viewport: c.vp.name, ...i });
+          // at once, so a run that is stopped by a time limit still says what it found
+          console.log(`  ${i.type} ${c.skin}/${c.mode} ${c.route} ${c.vp.name}: ${i.text}${i.other ? ` x ${i.other}` : ''}`);
+        }
+        // for the revealed state the screenshot from the top is the one above (without -bottom), the one scrolled to the bottom is a separate file
+        if ((def.reveal || def.docked) && !loadFailed) {
+          if (opt.shots || bottomIssues.length) await saveShot('-bottom');
+        } else if (opt.shots || comboIssues.length) {
+          await saveShot('');
+        }
+        done++;
+        if (done % 10 === 0 || done === combos.length) {
+          console.log(`  ${done}/${combos.length} kombináció, ${issues.length} hiba, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+        }
       }
-      for (const i of comboIssues) {
-        issues.push({ skin: c.skin, mode: c.mode, route: c.route, viewport: c.vp.name, ...i });
-        // at once, so a run that is stopped by a time limit still says what it found
-        console.log(`  ${i.type} ${c.skin}/${c.mode} ${c.route} ${c.vp.name}: ${i.text}${i.other ? ` x ${i.other}` : ''}`);
-      }
-      // for the revealed state the screenshot from the top is the one above (without -bottom), the one scrolled to the bottom is a separate file
-      if ((def.reveal || def.docked) && !loadFailed) {
-        if (opt.shots || bottomIssues.length) await saveShot('-bottom');
-      } else if (opt.shots || comboIssues.length) {
-        await saveShot('');
-      }
-      done++;
-      if (done % 10 === 0 || done === combos.length) {
-        console.log(`  ${done}/${combos.length} kombináció, ${issues.length} hiba, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-      }
+    } finally {
+      cdp.close();
+      chrome.stop();
     }
-  } finally {
-    cdp.close();
-    chrome.stop();
-    server.close();
-  }
+  };
+  // allSettled: one Chrome that fails must not leave the others running when the process exits
+  const failed = (await Promise.allSettled(Array.from({ length: opt.jobs }, work))).find((w) => w.status === 'rejected');
+  server.close();
+  if (failed) throw failed.reason;
 
   const seconds = (Date.now() - t0) / 1000;
   const totals = {};
