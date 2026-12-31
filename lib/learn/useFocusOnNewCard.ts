@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Keyboard, Platform, type TextInput } from 'react-native';
 
 import { forgetFocusedInput } from './textInputRecord';
@@ -16,11 +16,15 @@ import { forgetFocusedInput } from './textInputRecord';
 // closed it (web keyboard smoke, 4.2.16).
 const FOCUS_TRIES_MS = [150, 450, 2500];
 
-export function useFocusOnNewCard(inputRef: RefObject<TextInput | null>, ready: boolean, cardKey: string): void {
+export function useFocusOnNewCard(inputRef: RefObject<TextInput | null>, ready: boolean, cardKey: string, locked = false): void {
+  // A ref: unlocking the field again is no new card, it must not focus by itself.
+  const isLocked = useRef(locked);
+  useEffect(() => { isLocked.current = locked; }, [locked]);
   useEffect(() => {
     if (!ready) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const attempt = (n: number) => {
+      if (isLocked.current) return; // answered within the 2.5 s: nothing to type any more
       const input = inputRef.current;
       if (n > 0 && Keyboard.isVisible()) return;
       const focused = n > 0 && !!input?.isFocused?.();

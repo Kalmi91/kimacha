@@ -108,6 +108,21 @@ describe('recordPracticeResult (memory db)', () => {
     expect(await db.getPcicCard('w2b')).toEqual({ ...card, halfSteps: 0, wrongStreak: 0 });
   });
 
+  it('worked ahead: a word due tomorrow moves on too, not one seen today, not one due later', async () => {
+    const twice = async (over: Partial<Sm2Card>) => {
+      const card = review('w2c', { interval: 3, ...over });
+      await db.upsertPcicCard(card);
+      for (let n = 0; n < 2; n++) await recordPracticeResult('w2c', 'correct', TODAY, true);
+      return { card, after: await db.getPcicCard('w2c') };
+    };
+    const next = await twice({ due: '2026-10-13', lastReview: '2026-10-10' });
+    expect(next.after).toEqual({ ...sm2Review(next.card, 'good', TODAY), halfSteps: 0, wrongStreak: 0 });
+    for (const over of [{ due: '2026-10-13', lastReview: TODAY }, { due: '2026-10-14', lastReview: '2026-10-10' }]) {
+      const same = await twice(over);
+      expect(same.after).toEqual({ ...same.card, halfSteps: 0, wrongStreak: 0 });
+    }
+  });
+
   it('2 wrong typed answers in a row = 1 step back; a wrong pick in between changes nothing', async () => {
     await db.upsertPcicCard(review('w3', { interval: 8, ease: 2.5, due: '2026-10-20' }));
     await recordPracticeResult('w3', 'wrongTyped', TODAY);

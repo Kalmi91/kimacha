@@ -45,9 +45,11 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
   const inputRef = useRef<TextInput>(null);
   useImperativeHandle(outerRef, () => inputRef.current as TextInput); // the caller's ref (object or callback) points at the field
   const [focused, setFocused] = useState(false);
-  useFocusOnNewCard(inputRef, ready && !bare, cardKey);
-  const onPress = useReaskOnTap(inputRef, rest.editable !== false);
-  const accent = useAccentKeys(target, rest.editable === false || !!bare, value ?? '', onChangeText ?? (() => {}), inputRef, colors, g);
+  // A checked answer that is locked must not bring the keyboard back: no late focus, and Android is told not to show it.
+  const locked = rest.editable === false;
+  useFocusOnNewCard(inputRef, ready && !bare, cardKey, locked);
+  const onPress = useReaskOnTap(inputRef, !locked);
+  const accent = useAccentKeys(target, locked || !!bare, value ?? '', onChangeText ?? (() => {}), inputRef, colors, g);
   const input = (
     <TextInput
       key={cardKey}
@@ -57,6 +59,7 @@ export function useAnswerInput({ target, cardKey, ready = true, style, value, on
       onFocus={(e) => { setFocused(true); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
       placeholder={bare ? placeholder : placeholder ?? t().card.typeIn(target)}
       placeholderTextColor={colors.tabIconDefault}
+      {...(locked && Platform.OS === 'android' ? { showSoftInputOnFocus: false } : null)}
       {...rest}
       {...(stockKeyboard ? null : answerInputProps)}
     />

@@ -1,6 +1,7 @@
 // The running sentences (Sentences tab, Kálmán 2026-12-30): no rounds, no levels, one sentence after the other for as long as the learner
 // likes. It starts with words that are well known, so that it goes well; after EASY_RUN such sentences in a row without a mistake
-// comes one with a word that is still fresh or due, and only when that was right too, a new word. A mistake goes back to the easy ones.
+// come the words to repeat: what went wrong, what is due today, and when that is done what is due tomorrow. Only when nothing of these
+// is left does a new word come (Kálmán 2026-12-31: older words first, work ahead for tomorrow). A mistake goes back to the easy ones.
 // Most of the easy sentences also practise a pair of forms that are easily mixed up (lib/sentenceGrammar.ts). How long the
 // sentences are follows lib/sentenceAdapt.ts. The other easy sentence is a line of the conversation that comes next, so that the
 // conversation goes better after the sentences (Kálmán 2026-12-30). Everything here is pure; the screen is components/sentences/SentenceModes.tsx.
@@ -10,8 +11,9 @@ import { asDeLevel } from '@/lib/deForms';
 import { isLearnedCard, isSentenceKnownIn, sentenceTokens, unknownTokensIn } from '@/lib/knownSentence';
 import { TOPICS, findTopic, type GrammarTopic } from '@/lib/sentenceGrammar';
 import { isPair, nextWords, SOON_WORDS, vocabularyOf, wordCount, type Direction, type ModeLang, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { HALVES_PER_STEP } from '@/lib/practice/halfStep';
 import { firstForm, wordIn } from '@/lib/pcicItemText';
-import { KNOWN_INTERVAL_DAYS, sm2NewCard, type Sm2Card } from '@/lib/sm2';
+import { KNOWN_INTERVAL_DAYS, addDays, sm2NewCard, type Sm2Card } from '@/lib/sm2';
 
 /** So many easy sentences in a row without a mistake bring a fresh word. */
 export const EASY_RUN = 3;
@@ -68,6 +70,8 @@ export interface Stream {
   /** New words met here, with how often they are still to be asked; `done` = asked often enough. */
   met: Record<string, number>;
   done: string[];
+  /** How often each word was repeated today: two right answers move a word on (lib/practice/halfStep.ts), then its turn is over. */
+  repeated: Record<string, number>;
   recent: string[];
   recentWords: string[];
   topic: string | null;
@@ -82,7 +86,7 @@ export interface Stream {
 }
 
 export const startStream = (day: string): Stream => ({
-  v: 1, day, task: null, tries: 0, alt: null, easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], recent: [], recentWords: [],
+  v: 1, day, task: null, tries: 0, alt: null, easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentWords: [],
   topic: null, topicLeft: 0, side: null, topics: [], weak: {}, dir: 'es-en',
 });
 
@@ -107,6 +111,9 @@ export interface StreamDeps {
 }
 
 export const isEasyCard = (card: Sm2Card): boolean => isLearnedCard(card) && card.state === 'review' && (card.known === true || card.interval >= EASY_DAYS);
+const isDue = (card: Sm2Card, day: string): boolean => card.state !== 'new' && card.due !== '' && card.due <= day;
+/** Due tomorrow, and not seen today: a word that was learned today is not hurried on. */
+const isDueNext = (card: Sm2Card, tomorrow: string, today: string): boolean => card.lastReview !== today && isDue(card, tomorrow);
 const isFreshCard = (card: Sm2Card, day: string): boolean => card.state !== 'new' && !card.known && (card.state === 'learning' || card.interval < EASY_DAYS || card.due <= day);
 
 const asLearned = (id: string, interval: number): Sm2Card => ({ ...sm2NewCard(id), state: 'review', reps: 1, interval, due: '9999-12-31', known: interval >= EASY_DAYS });
@@ -257,16 +264,30 @@ function grammarTask(deps: StreamDeps, state: Stream, recent: ReadonlySet<string
 /** The fresh words, the ones that need it most first. */
 function freshWords(deps: StreamDeps, state: Stream): string[] {
   const held = new Set(state.recentWords);
+  const times = (c: Sm2Card) => state.repeated[c.itemId] ?? 0;
+  const tomorrow = addDays(deps.srsDay, 1);
+  // 0 = due today, 1 = due tomorrow, 2 = the others that do not sit well yet, and what had its turns today
+  const turns = new Map(deps.cards.map((c) => [c, times(c) >= HALVES_PER_STEP ? 2 : isDue(c, deps.srsDay) ? 0 : isDueNext(c, tomorrow, state.day) ? 1 : 2]));
   const cards = deps.cards
-    .filter((c) => isFreshCard(c, deps.srsDay))
-    .sort((a, b) => Number(b.state === 'learning') - Number(a.state === 'learning') || a.interval - b.interval || (a.lastReview ?? '').localeCompare(b.lastReview ?? ''))
+    .filter((c) => isFreshCard(c, deps.srsDay) || turns.get(c)! < 2)
+    .sort((a, b) => turns.get(a)! - turns.get(b)! || times(a) - times(b) || Number(b.state === 'learning') - Number(a.state === 'learning') || a.interval - b.interval || (a.lastReview ?? '').localeCompare(b.lastReview ?? ''))
     .map((c) => c.itemId);
   const all = [...new Set([...state.missed, ...Object.keys(state.met), ...cards])];
   return [...all.filter((id) => !held.has(id)), ...all.filter((id) => held.has(id))];
 }
 
-/** The next sentence of a kind, or null when there is none. */
-function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet<string>): Task | null {
+/** The words that come before any new one: those that went wrong, and those due today or tomorrow that had no turn today. */
+function toRepeat(deps: StreamDeps, state: Stream): Set<string> {
+  const tomorrow = addDays(deps.srsDay, 1);
+  const open = deps.cards.filter((c) => (state.repeated[c.itemId] ?? 0) < HALVES_PER_STEP && (isDue(c, deps.srsDay) || isDueNext(c, tomorrow, state.day)));
+  const ids = new Set([...state.missed, ...open.map((c) => c.itemId)]);
+  // the word that was just asked does not come twice in a row
+  ids.delete(state.recentWords[state.recentWords.length - 1]);
+  return ids;
+}
+
+/** The next sentence of a kind, or null when there is none. In place of a new word comes one to repeat, as long as there is one (`sure`: no). */
+function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet<string>, sure = false): Task | null {
   if (kind === 'easy') {
     const dir: Direction = state.dir === 'en-es' ? 'es-en' : 'en-es';
     const line = best(deps, shuffled((deps.talk ?? []).filter(([text]) => !recent.has(text) && readable(deps, text, deps.vocab.known)), deps.random));
@@ -274,6 +295,13 @@ function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet
     const [well, all] = [deps.cards.filter(isEasyCard), deps.cards.filter(isLearnedCard)].map((cards) => shuffled(cards.map((c) => c.itemId), deps.random));
     const pair = best(deps, sentencesFor(deps, well, deps.easy.known, recent)) ?? best(deps, sentencesFor(deps, all, deps.vocab.known, recent)) ?? best(deps, sentencesFor(deps, all, 'almost', recent));
     return pair ? { pair, dir, kind } : null;
+  }
+  if (kind === 'new' && !sure) {
+    const open = toRepeat(deps, state);
+    for (const id of freshWords(deps, state).filter((one) => open.has(one))) {
+      const pair = best(deps, sentencesFor(deps, [id], deps.vocab.known, recent));
+      if (pair && !isScrap(deps, pair[0])) return { pair, dir: 'en-es', kind: 'fresh', wordId: id };
+    }
   }
   if (kind === 'fresh') {
     // a beginner's words make few sentences alone: then one of the next words may help
@@ -330,7 +358,7 @@ export function withNextTask(state: Stream, deps: StreamDeps): Stream {
       if (task) return remember(kind === 'easy' ? { ...clean, dir: task.dir } : clean, task);
     }
   }
-  const task = taskOf('new', deps, state, new Set(state.recent.slice(-1))) ?? taskOf('new', deps, state, new Set());
+  const task = taskOf('new', deps, state, new Set(state.recent.slice(-1)), true) ?? taskOf('new', deps, state, new Set(), true);
   return task ? remember(clean, task) : { ...clean, task: null };
 }
 
@@ -373,6 +401,7 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
   }
   if (!first) return { state: { ...counted, easyRun: 0 }, next: true };
   if (task.kind === 'easy') return { state: { ...counted, easyRun: state.easyRun >= EASY_RUN ? 1 : state.easyRun + 1 }, next: true };
+  const repeated = task.kind === 'fresh' && id ? { ...state.repeated, [id]: (state.repeated[id] ?? 0) + 1 } : state.repeated;
   const met = { ...state.met };
   let done = state.done;
   if (task.kind === 'new' && id) met[id] = MET_TIMES;
@@ -385,7 +414,7 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
   }
   // after the fresh word the new one, unless enough of them are open; after the new one the easy ones again
   const goOn = task.kind === 'fresh' && Object.keys(met).length < MET_MAX;
-  return { state: { ...counted, met, done, missed: state.missed.filter((m) => m !== id), easyRun: goOn ? EASY_RUN : 0 }, next: true };
+  return { state: { ...counted, met, done, repeated, missed: state.missed.filter((m) => m !== id), easyRun: goOn ? EASY_RUN : 0 }, next: true };
 }
 
 /** After a mistake in the forms: another sentence on the same side of the same topic. */
@@ -402,10 +431,10 @@ const isCounts = (x: unknown): x is Record<string, number> => typeof x === 'obje
 export function parseStream(raw: unknown, day: string, lang: ModeLang): Stream {
   const s = raw as Partial<Stream> | null;
   if (typeof s !== 'object' || s === null || s.v !== 1) return startStream(day);
-  if (![s.missed, s.done, s.recent, s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak)) return startStream(day);
+  if (![s.missed, s.done, s.recent, s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak) || !isCounts(s.repeated ?? {})) return startStream(day);
   const state = { ...startStream(day), ...s } as Stream;
   const { task, alt } = state;
   const fits = task === null || (isPair(task.pair) && (task.dir === 'en-es' || task.dir === 'es-en') && ['easy', 'fresh', 'new'].includes(task.kind) && (task.topic === undefined || !!findTopic(lang, task.topic)));
   const kept: Stream = fits && (alt === null || isPair(alt)) ? state : { ...state, task: null, tries: 0, alt: null };
-  return s.day === day ? kept : { ...kept, day, right: 0 };
+  return s.day === day ? kept : { ...kept, day, right: 0, repeated: {} };
 }

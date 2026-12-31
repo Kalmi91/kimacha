@@ -205,6 +205,7 @@ export function afterSentence(queue: readonly SentenceEntry[], correct: boolean)
 export async function recordTypedWords(
   verdicts: readonly WordVerdict[],
   today?: string,
+  ahead = false,
 ): Promise<{ right: number; wrong: number }> {
   let right = 0;
   let wrong = 0;
@@ -213,7 +214,7 @@ export async function recordTypedWords(
     if (seen.has(v.id)) continue;
     seen.add(v.id);
     if (v.right) {
-      const outcome = today === undefined ? await recordPracticeResult(v.id, 'correct') : await recordPracticeResult(v.id, 'correct', today);
+      const outcome = ahead ? await recordPracticeResult(v.id, 'correct', today, true) : today === undefined ? await recordPracticeResult(v.id, 'correct') : await recordPracticeResult(v.id, 'correct', today);
       if (outcome) right++;
     } else if (v.due) {
       const outcome = today === undefined ? await recordPracticeResult(v.id, 'wrongTyped') : await recordPracticeResult(v.id, 'wrongTyped', today);

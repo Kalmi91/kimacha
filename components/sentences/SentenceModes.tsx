@@ -106,7 +106,7 @@ async function creditWords(learner: Learner, set: SentenceSet, [text, translatio
   const [entry] = buildSentenceQueue({ target, cards: learner.cards, tenses: learner.tenses, items: [item], findItem: findPcicItem, levelOf: levelOfItem, today: learner.srsDay, deck: await deckOf(learner, set) });
   if (!entry) return [];
   const verdicts = gradeTypedWords(typed, entry, target, strictAccents);
-  await recordTypedWords(slip ? verdicts.filter((v) => v.right) : correct ? verdicts.map((v) => ({ ...v, right: true })) : verdicts);
+  await recordTypedWords(slip ? verdicts.filter((v) => v.right) : correct ? verdicts.map((v) => ({ ...v, right: true })) : verdicts, undefined, true);
   return correct ? [] : verdicts.filter((v) => !v.right).map((v) => v.id);
 }
 

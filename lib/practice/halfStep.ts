@@ -50,18 +50,19 @@ export function sm2StepBack(card: Sm2Card, today: string, calendarDay: string = 
 
 // Saves the counters and, when they say so, moves the word on the SRS ladder: forward = the same
 // scheduler step as the main card's "Knew it" (sm2Review 'good'), back = sm2StepBack. A word that is
-// not due can get a half too. A word with no card yet (never introduced) is left alone: returns null.
+// not due can get a half too. `ahead`: a word due tomorrow moves on as well, unless it was seen today already. A word with no card yet (never introduced) is left alone: returns null.
 export async function recordPracticeResult(
   cardId: string,
   result: PracticeResult,
-  today: string = localDateString()
+  today: string = localDateString(),
+  ahead = false,
 ): Promise<PracticeOutcome | null> {
   const db = getDb();
   const card = await db.getPcicCard(cardId);
   if (!card || card.state === 'new') return null;
   const outcome = applyPracticeResult({ halfSteps: card.halfSteps ?? 0, wrongStreak: card.wrongStreak ?? 0 }, result);
   const srsDay = await loadSrsDay(db, today);
-  const moved = outcome.srs === 'forward' && card.due <= srsDay ? sm2Review(card, 'good', srsDay, today) : outcome.srs === 'back' ? sm2StepBack(card, srsDay, today) : card;
+  const moved = outcome.srs === 'forward' && (card.due <= srsDay || (ahead && card.lastReview !== today && card.due <= addDays(srsDay, 1))) ? sm2Review(card, 'good', srsDay, today) : outcome.srs === 'back' ? sm2StepBack(card, srsDay, today) : card;
   await db.upsertPcicCard({ ...moved, halfSteps: outcome.halfSteps, wrongStreak: outcome.wrongStreak });
   // Missed-words drill: a right typed answer or a wrong typed one counts, anything else does not.
   try {

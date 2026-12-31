@@ -11,7 +11,8 @@ const REASK_MS = [700, 2000, 4500];
 
 export function useReaskOnTap(inputRef: RefObject<TextInput | null>, editable: boolean): () => void {
   const cancel = useRef(() => {});
-  useEffect(() => () => cancel.current(), []);
+  // a field that gets locked (the answer was checked) stops asking
+  useEffect(() => () => cancel.current(), [editable]);
   return useCallback(() => {
     cancel.current();
     if (Platform.OS === 'web' || !editable || Keyboard.isVisible()) return;

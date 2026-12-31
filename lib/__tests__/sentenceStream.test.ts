@@ -105,6 +105,24 @@ describe('the order', () => {
     expect(wrong.recent).toContain(other[0]);
   });
 
+  it('what is due today comes first, then what is due tomorrow, and a new word only when both had their two turns', () => {
+    const day = (id: string): Sm2Card | undefined => (['o30', 'o31'].includes(id) ? { ...learned(id, 20), due: '2026-12-29', lastReview: '2026-12-01' } : ['o33', 'o34'].includes(id) ? { ...learned(id, 20), due: '2026-12-31', lastReview: '2026-12-01' } : undefined);
+    const who = learner('es', 'en', 'A1', 300, START.len, (id) => day(id) ?? learned(id, 20));
+    const { tasks } = play(who, 30);
+    const order = tasks.filter((t) => t.kind !== 'easy').map((t) => t.wordId!);
+    const firstNew = tasks.findIndex((t) => t.kind === 'new');
+    const repeated = order.slice(0, 8);
+    expect(repeated.slice(0, 4).sort()).toEqual(['o30', 'o31', 'o33', 'o34']);
+    expect(repeated.slice(0, 2).sort()).toEqual(['o30', 'o31']);
+    expect(repeated.slice(4).sort()).toEqual(['o30', 'o31', 'o33', 'o34']);
+    expect(firstNew).toBeGreaterThan(tasks.map((t) => t.wordId).lastIndexOf(repeated[7]));
+  });
+
+  it('a word learned today is not hurried on for tomorrow', () => {
+    const who = learner('es', 'en', 'A1', 300, START.len, (id) => ({ ...learned(id, 20), due: id === 'o30' ? '2026-12-31' : '2099-01-01' }));
+    expect(play(who, 5).tasks.map((t) => t.kind)[3]).toBe('new');
+  });
+
   it('uses the lines of the conversation that comes next', () => {
     const who = learner('es', 'en', 'A1', 300);
     const state: Stream = { ...startStream(DAY), easyRun: 2 };
@@ -116,10 +134,10 @@ describe('the order', () => {
 });
 
 describe('a beginner', () => {
-  it.each([['met', met], ['missed', missed]] as const)('with ten words only %s today starts with them, and gets grammar too', (_, card) => {
+  it.each([['met', met, 'new'], ['missed', missed, 'fresh']] as const)('with ten words only %s today starts with them, and gets grammar too', (_, card, fifth) => {
     const who = learner('es', 'en', 'A1', 10, START.len, card);
     const { tasks } = play(who, 20);
-    expect(tasks.slice(0, 5).map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'fresh', 'new']);
+    expect(tasks.slice(0, 5).map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'fresh', fifth]);
     expect(tasks.some((t) => t.topic === 'ser-estar')).toBe(true);
     expect(new Set(tasks.map((t) => t.pair[0])).size).toBe(20);
   });
@@ -243,7 +261,7 @@ describe('the saved state', () => {
     const { state } = play(learner('es', 'en', 'A1', 300), 6);
     const raw = JSON.parse(JSON.stringify(state));
     expect(parseStream(raw, DAY, 'es')).toEqual(raw);
-    expect(parseStream(raw, '2026-12-31', 'es')).toEqual({ ...raw, day: '2026-12-31', right: 0 });
+    expect(parseStream(raw, '2026-12-31', 'es')).toEqual({ ...raw, day: '2026-12-31', right: 0, repeated: {} });
   });
   it('a broken one starts again', () => {
     expect(parseStream(null, DAY, 'es')).toEqual(startStream(DAY));
