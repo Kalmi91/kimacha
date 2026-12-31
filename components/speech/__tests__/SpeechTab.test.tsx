@@ -829,7 +829,7 @@ describe('Speak tab: the docked footer', () => {
     const open = scrollMax(view);
     expect(open).toBeLessThan(closed);
     expect(open).toBeGreaterThanOrEqual(0);
-    expect(open).toBe(upperFooterMax({ room: 640 - 300, windowH: 640, kbHeight: 300, topH: TOP_ROW, fixedH: DOCK_RESERVE, voice: false }));
+    expect(open).toBe(upperFooterMax({ room: 640 - 300, windowH: 640, kbHeight: 300, topH: 0, fixedH: DOCK_RESERVE, voice: false }));
     expect(within(view.getByTestId('speech-footer-fixed')).getByTestId('speech-check')).toBeTruthy();
     view.unmount();
   });
@@ -866,7 +866,7 @@ describe('Speak tab: the small phone with the keyboard open', () => {
       DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates: { height: 610 - 276 } });
     });
     const upper = scrollMax(view);
-    expect(upper).toBe(upperFooterMax({ room: 610 - 145 - (610 - 276), windowH: 610, kbHeight: 610 - 276, topH: TOP_ROW, fixedH: 95, voice: false }));
+    expect(upper).toBe(upperFooterMax({ room: 610 - 145 - (610 - 276), windowH: 610, kbHeight: 610 - 276, topH: 0, fixedH: 95, voice: false }));
     expect(upper).toBeGreaterThanOrEqual(0);
     expect(FOOTER_PAD + upper + 95).toBeLessThanOrEqual(276 - 145);
     // Next moved into the links row, in the place of Help (the hint is showing)
@@ -889,6 +889,47 @@ describe('Speak tab: the small phone with the keyboard open', () => {
     await type(view, 'hola');
     expect(view.getByTestId('speech-skip')).toBeTruthy();
     expect(view.queryByTestId('speech-skip-link')).toBeNull();
+    view.unmount();
+  });
+
+  // emulator 2026-12-31, 360 x 640: the marked words had no room above Check, only closing the keyboard brought them
+  it('360 x 640: after a wrong answer the marked words stand in the chat above the field, the back row and the ask step aside until the keyboard closes', async () => {
+    Dimensions.set({ window: { width: 360, height: 640, scale: 1, fontScale: 1 } });
+    await saveRun(at(3));
+    const view = await resume();
+    expect(view.getByTestId('speech-back')).toBeTruthy();
+    await act(async () => {
+      DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates: { height: 300 } });
+    });
+    expect(view.queryByTestId('speech-back')).toBeNull();
+    expect(view.queryByTestId('speech-ask')).toBeNull();
+    await type(view, 'hola');
+    const footer = view.getByTestId('speech-footer-scroll');
+    expect(view.getByTestId('speech-result')).toBeTruthy();
+    expect(view.getAllByTestId(/^speech-said-/).length).toBeGreaterThan(0);
+    expect(within(footer).queryByTestId('speech-result')).toBeNull();
+    await act(async () => {
+      DeviceEventEmitter.emit('keyboardDidHide', {});
+    });
+    expect(view.getByTestId('speech-back')).toBeTruthy();
+    expect(within(view.getByTestId('speech-footer-scroll')).getByTestId('speech-result')).toBeTruthy();
+    expect(view.getByTestId('speech-heard')).toBeTruthy();
+    view.unmount();
+  });
+
+  it('a normal phone keeps the back row and the result above Check while typing', async () => {
+    Dimensions.set({ window: { width: 412, height: 915, scale: 1, fontScale: 1 } });
+    await saveRun(at(3));
+    const view = await resume();
+    await act(async () => {
+      DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates: { height: 300 } });
+    });
+    await type(view, 'hola');
+    expect(view.getByTestId('speech-back')).toBeTruthy();
+    expect(within(view.getByTestId('speech-footer-scroll')).getByTestId('speech-result')).toBeTruthy();
+    await act(async () => {
+      DeviceEventEmitter.emit('keyboardDidHide', {});
+    });
     view.unmount();
   });
 
