@@ -22,7 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'Kalmi91/kimacha';
 
 /** The jobs a release needs, by the name GitHub shows (.github/workflows; scripts/release-gate.test.mjs keeps them in step). */
-export const REQUIRED = ['Typecheck, lint, data and tests', 'Repository hygiene', 'JS bundle', 'Release check', 'UI overlap', 'gitleaks', 'Analyze (javascript-typescript)'];
+export const REQUIRED = ['Typecheck, lint, data and tests', 'Repository hygiene', 'JS bundle', 'Release check', 'UI overlap', 'Skew check', 'Web keyboard', 'gitleaks', 'Analyze (javascript-typescript)'];
 
 /** What stops the release, from the check runs of the commit (GitHub's `check_runs`, the latest of each); empty = go. */
 export function problemsOf(checkRuns, required = REQUIRED) {
