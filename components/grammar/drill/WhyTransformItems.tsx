@@ -130,6 +130,7 @@ export function WhyDrillItem({
         {answered ? (
           <>
             <AnswerFeedbackBox correct={isCorrect} badgeLabel={isCorrect ? s.games.correctFeedback : s.games.wrongFeedback} style={styles.brutalFeedback}>
+              {item.because ? <Text testID="why-because" style={[styles.explainText, { color: g.ink }]}>{item.because[contentLang] ?? item.because.en}</Text> : null}
               {!isCorrect ? (
                 <Text style={[styles.explainText, { color: g.ink }]}>
                   {shown.options[selected].wrong?.[contentLang] ?? shown.options[selected].wrong?.en ?? ''}
@@ -201,6 +202,7 @@ export function WhyDrillItem({
 
       {answered ? (
         <AnswerFeedbackBox correct={isCorrect} badgeLabel={isCorrect ? s.games.correctFeedback : s.games.wrongFeedback} style={styles.explainCard}>
+          {item.because ? <Text testID="why-because" style={[styles.explainText, { color: colors.text }]}>{item.because[contentLang] ?? item.because.en}</Text> : null}
           {!isCorrect ? (
             <Text style={[styles.explainText, { color: colors.text }]}>
               {shown.options[selected].wrong?.[contentLang] ?? shown.options[selected].wrong?.en ?? ''}

@@ -152,6 +152,11 @@ export default function LevelTestFeedback({
               {q.review.why}
             </Text>
           ) : null}
+          {d?.because ? (
+            <Text testID="level-test-feedback-because" style={[styles.because, { color: colors.text }]}>
+              {d.because}
+            </Text>
+          ) : null}
           {typedText ? (
             <Text testID="level-test-feedback-typed" style={[styles.why, { color: colors.text }]}>
               {typedText}
@@ -258,6 +263,7 @@ const styles = StyleSheet.create({
   answer: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   tr: { fontSize: fontSize.sm, fontStyle: 'italic' },
   why: { fontSize: fontSize.sm },
+  because: { fontSize: fontSize.md },
   link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   group: { gap: spacing.xs },
   table: { borderWidth: 1, borderRadius: radius.sm, overflow: 'hidden' },
