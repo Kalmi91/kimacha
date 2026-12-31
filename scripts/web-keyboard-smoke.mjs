@@ -688,7 +688,8 @@ class Session {
     if (!opened) {
       const { focused, shown } = await this.keepsKeyboard();
       const lost = await this.ev('window.__kbd.focusLost');
-      return `the keyboard did not stay open within ${OPEN_MS / 1000} s of the tap (focused=${focused}, mInputShown=${shown}, the field lost the focus ${lost} times)`;
+      const dump = await this.device.shell("dumpsys window InputMethod | grep -E 'isOnScreen|touchable region|mFrame|Frames:'").catch(() => '');
+      return `the keyboard did not stay open within ${OPEN_MS / 1000} s of the tap (focused=${focused}, mInputShown=${shown}, the field lost the focus ${lost} times; its window: ${dump.replace(/\s+/g, ' ').slice(0, 400)})`;
     }
     const openedAt = Date.now();
     while (Date.now() - openedAt < HOLD_MS) {
