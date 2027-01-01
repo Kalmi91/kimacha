@@ -82,6 +82,20 @@ export class App {
     return this.tap(spec, 1000);
   }
 
+  /** What may stand under the lower edge of a low phone: scrolls down to it. */
+  async findBelow(spec) {
+    let n = await this.find(spec, 8000);
+    for (let i = 0; i < 4; i++) {
+      // a strip of it is not enough to tap
+      if (n && n.y2 - n.y1 > 30 * this.d.dp) return n;
+      const x = this.d.width >> 1;
+      await this.d.sh(`input swipe ${x} ${Math.round(this.d.height * 0.65)} ${x} ${Math.round(this.d.height * 0.35)} 400`);
+      await sleep(900);
+      n = await this.find(spec, 2000);
+    }
+    return n;
+  }
+
   /** A learner cannot tap what the keyboard covers: they close it first. The node, where it is then. */
   async aboveKeys(n, spec) {
     const top = await this.d.keyboardTop();

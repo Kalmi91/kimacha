@@ -186,7 +186,7 @@ async function typingRun({ d, app, report, apps }) {
     await app.open('practice');
     await app.tapInRow('practice-modes', { id: 'practice-mode-situations' });
     // a phone without speech recognition shows the field at once, the others the microphone and a link to the field
-    const way = await app.find({ id: /^situations-type(-input)?$/ });
+    const way = await app.findBelow({ id: /^situations-type(-input)?$/ });
     if (!way) return fault('the third step of Situations did not open');
     if (way.id === 'situations-type') await app.tap({ id: 'situations-type' });
     for (const f of await app.typing()) await fault(f);
