@@ -119,7 +119,7 @@ async function typingRun({ d, app, report, apps }) {
 
   await report.check('dictation', 'the typed game of the Practice tab: keyboard, field and Check, three words in a row (#410)', async (fault) => {
     await app.open('practice');
-    await app.tap({ id: 'practice-mode-dictation' });
+    await app.tapInRow('practice-modes', { id: 'practice-mode-dictation' });
     for (let i = 1; i <= 3; i++) {
       const faults = await app.typing({ hold: 1200 });
       for (const f of faults) await fault(`word ${i}: ${f}`);
@@ -184,10 +184,10 @@ async function typingRun({ d, app, report, apps }) {
     await d.sql(`insert or replace into game_progress (pair, game_id, item_id, state, data_json) values ('hu→es', 'app-resume', 'situations', 'saved', '${state}')`);
     await app.start();
     await app.open('practice');
-    await app.tap({ id: 'practice-mode-situations' });
+    await app.tapInRow('practice-modes', { id: 'practice-mode-situations' });
     await app.tap({ id: 'situations-type' });
     for (const f of await app.typing()) await fault(f);
-    await app.tap({ id: 'practice-mode-dictation' });
+    await app.tapInRow('practice-modes', { id: 'practice-mode-dictation' });
   });
 
   await report.check('cold-start', 'progress is gone, or the app does not start a second time', async (fault) => {

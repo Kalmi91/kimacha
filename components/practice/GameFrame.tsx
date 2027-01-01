@@ -77,6 +77,10 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const [frameH, setFrameH] = useState(0);
   const [scrollTop, setScrollTop] = useState(0);
   const clipped = Boolean(footer) && kbHeight > 0 && frameH - scrollTop - footerH - dockLift >= MIN_ANSWER_ROOM;
+  // A very low phone (720 x 1280): between the header and the docked Check there is no room for the field, so the level counter
+  // goes away while typing. Counted from where the header ends with the counter in it, so taking it away cannot bring it back.
+  const [headerEnd, setHeaderEnd] = useState(0);
+  const counterAway = Boolean(dock) && !footer && kbHeight > 0 && frameH > 0 && headerEnd > 0 && frameH - headerEnd - dockH - dockLift < MIN_ANSWER_ROOM;
   const insets = dockScrollInsets(footer ? footerH : docked ? dockH : 0, docked || kbHeight > 0 ? dockLift : 0, kbHeight > 0 && !clipped);
   const scroll = useRef<ScrollView>(null);
   // A new dock action (e.g. Next after an answer) scrolls to the end, so the feedback under the options is not left
@@ -125,7 +129,11 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
             languagePair={pairOf(target)}
             currentCard={currentCard}
           />
-          <View style={styles.counterRow}>
+          <View
+            testID="game-counter-row"
+            style={[styles.counterRow, counterAway && styles.away]}
+            onLayout={({ nativeEvent: { layout } }) => { if (layout.height > 0) setHeaderEnd(Math.round(layout.y + layout.height)); }}
+          >
             <LevelCounter refreshKey={creditSeq} />
           </View>
         </View>
@@ -222,6 +230,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.md },
   counterRow: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
+  away: { display: 'none' },
   progress: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   scroll: { flex: 1 },
   scrollBelow: { flexGrow: 0, flexShrink: 1, flexBasis: 'auto', marginBottom: 0 },
