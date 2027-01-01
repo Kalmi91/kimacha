@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { NightSentence } from '@/components/grammar/drill/NightBlank';
 import { Text } from '@/components/KText';
@@ -39,7 +39,7 @@ import { GlossRuns, useLessonGloss } from '@/components/grammar/LessonGloss';
 import RoundHeader from '@/components/RoundHeader';
 import SpeakButton from '@/components/SpeakButton';
 import OptionTile from '@/components/OptionTile';
-import { BrutalBox, Sticker, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
+import { BrutalBox, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
 import { useGrammarColors, type GrammarColors } from '@/lib/grammarColors';
