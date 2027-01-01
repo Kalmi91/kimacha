@@ -294,7 +294,7 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
         accept: item.accept,
         sentence: true,
       },
-      review: { question: sentence, answer: item.answer, why: pick(item.why) },
+      review: { question: sentence, answer: item.answer, why: withoutRepeat(pick(item.why), item.answer) },
       say: item.answer,
     };
   }

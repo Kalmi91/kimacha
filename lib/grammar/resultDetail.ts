@@ -216,9 +216,13 @@ export function whyNotOf(options: string[], correctIndex: number, textOf: (optio
  * because the card shows that sentence anyway. The label may be one or two words; any other ending stays.
  */
 export function withoutRepeat(text: string, ...shown: (string | undefined)[]): string {
+  const key = (x: string) => bare(x.replace(/\s+/g, ' ').trim());
+  // an example in brackets at the end that is a piece (two words or more) of what stands above
+  const end = /^(.*\S)\s+\(([^()]+ [^()]+)\)\.?$/su.exec(text);
+  const example = end ? key(end[2]) : '';
+  if (end && example !== '' && shown.some((x) => x !== undefined && ` ${key(x)} `.includes(` ${example} `))) return `${end[1]}.`;
   const m = /^(.*\S)\s*[;.,]\s*[^\s;:.,]+(?: [^\s;:.,]+)?:\s+(\S.*)$/su.exec(text);
   if (!m) return text;
-  const key = (x: string) => bare(x.replace(/\s+/g, ' ').trim());
   const tail = key(m[2]);
   return tail !== '' && shown.some((x) => x !== undefined && key(x) === tail) ? `${m[1].replace(/[;,]$/, '')}.` : text;
 }

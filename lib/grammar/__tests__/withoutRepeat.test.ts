@@ -13,6 +13,15 @@ it('cuts the tail that repeats the right sentence, in every interface language',
   expect(withoutRepeat('So it is feminine, correct: ninguna', S, 'ninguna')).toBe('So it is feminine.');
 });
 
+it('cuts an example in brackets that is a piece of the right sentence', () => {
+  const r = 'Hoy no voy a comer nada.';
+  expect(withoutRepeat('The negative word goes after the verb with no (no voy a comer nada).', r)).toBe('The negative word goes after the verb with no.');
+  const other = 'The negative word goes after the verb with no (no veo a nadie).';
+  expect(withoutRepeat(other, r)).toBe(other);
+  const oneWord = 'The negative word goes after the verb (nada).';
+  expect(withoutRepeat(oneWord, r)).toBe(oneWord);
+});
+
 it('keeps an ending that says something new', () => {
   const t = 'Ninguno stands without a noun; compare: No tengo ninguno.';
   expect(withoutRepeat(t, S)).toBe(t);

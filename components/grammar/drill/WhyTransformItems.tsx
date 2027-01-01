@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Keyboard, Pressable, TextInput, View } from 'react-native';
 import { Text } from '@/components/KText';
+import { withoutRepeat } from '@/lib/grammar/resultDetail';
 import Colors from '@/constants/Colors';
 import { t } from '@/lib/i18n';
 import { isTransformAnswerRight } from '@/lib/grammar/typedAnswer';
@@ -336,7 +337,7 @@ export function TransformDrillItem({
               {result === 'bad' ? (
                 <AnswerCompare typed={input} correct={closest} g={g} />
               ) : null}
-              <Text style={[styles.explainText, { color: g.ink }]}>{item.why[contentLang] ?? item.why.en}</Text>
+              <Text style={[styles.explainText, { color: g.ink }]}>{withoutRepeat(item.why[contentLang] ?? item.why.en, item.answer)}</Text>
             </AnswerFeedbackBox>
             {result === 'bad' && !docked ? <MistypedButton onPress={() => onDone(true)} /> : null}
             {docked ? null : <BrutalInkButton g={g} testID="transform-next" label={s.grammar.next} onPress={() => onDone(result === 'ok', input)} />}
@@ -391,7 +392,7 @@ export function TransformDrillItem({
       ) : (
         <AnswerFeedbackBox correct={result === 'ok'} badgeLabel={result === 'ok' ? s.grammar.correct : s.games.wrongFeedback} style={styles.transformResultBox}>
           {result === 'ok' ? null : <AnswerCompare typed={input} correct={closest} g={g} />}
-          <Text style={[styles.explainText, { color: colors.text }]}>{item.why[contentLang] ?? item.why.en}</Text>
+          <Text style={[styles.explainText, { color: colors.text }]}>{withoutRepeat(item.why[contentLang] ?? item.why.en, item.answer)}</Text>
         </AnswerFeedbackBox>
       )}
 
