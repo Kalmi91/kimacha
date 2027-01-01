@@ -88,6 +88,49 @@ it('a JS update is downloaded without a question and waits for the restart', asy
   expect(state()).toEqual({ step: 'restart', asked: false });
 });
 
+describe('a download that the server stops half way', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    mockUpdates.checkForUpdateAsync.mockResolvedValue({ isAvailable: true });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    mockUpdates.fetchUpdateAsync.mockReset().mockResolvedValue({});
+  });
+
+  it('goes on by itself after a pause, in the same start', async () => {
+    mockUpdates.fetchUpdateAsync.mockRejectedValueOnce(new Error('assets')).mockRejectedValueOnce(new Error('assets'));
+    const done = lib.checkForUpdate();
+    await jest.advanceTimersByTimeAsync(11_000);
+    expect(mockUpdates.fetchUpdateAsync).toHaveBeenCalledTimes(1);
+    await jest.advanceTimersByTimeAsync(13_000);
+    await done;
+    expect(mockUpdates.fetchUpdateAsync).toHaveBeenCalledTimes(3);
+    expect(state()).toEqual({ step: 'restart', asked: false });
+  });
+
+  it('gives up after 15 tries, and at once when the updates are switched off', async () => {
+    mockUpdates.fetchUpdateAsync.mockRejectedValue(new Error('assets'));
+    const all = lib.checkForUpdate();
+    await jest.advanceTimersByTimeAsync(15 * 12_000);
+    await all;
+    expect(mockUpdates.fetchUpdateAsync).toHaveBeenCalledTimes(15);
+    expect(state().step).toBe('offline');
+    lib.setAutoUpdate(false);
+    const off = lib.checkForUpdate(true);
+    await jest.advanceTimersByTimeAsync(0);
+    expect(state().step).toBe('checking'); // asked for by hand: it goes on
+    await jest.advanceTimersByTimeAsync(15 * 12_000);
+    await off;
+    lib.setAutoUpdate(true);
+    await jest.advanceTimersByTimeAsync(0);
+    lib.setAutoUpdate(false);
+    await jest.advanceTimersByTimeAsync(12_000);
+    expect(mockUpdates.fetchUpdateAsync).toHaveBeenCalledTimes(32);
+    expect(state().step).toBe('offline');
+  });
+});
+
 it('an update that was taken back is followed too', async () => {
   mockUpdates.checkForUpdateAsync.mockResolvedValue({ isAvailable: false, isRollBackToEmbedded: true });
   await lib.checkForUpdate();

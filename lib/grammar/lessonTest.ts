@@ -33,7 +33,7 @@ import { hashString, shuffleArray, shuffleOptions } from '@/lib/shuffle';
 import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { fixedSentence } from '@/components/grammar/NewKinds';
 import { termDefinition } from '@/lib/grammar/termDefinitions';
-import { formDetail, formTask, splitAtWord, trText, whyNotOf, type QuestionDetail } from '@/lib/grammar/resultDetail';
+import { formDetail, formTask, splitAtWord, trText, whyNotOf, withoutRepeat, type QuestionDetail } from '@/lib/grammar/resultDetail';
 
 export const LESSON_TEST_SIZE = 10;
 export const LESSON_TEST_PASS_PCT = EXAM_PASS_PCT;
@@ -181,7 +181,7 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
           examples: it.examples,
           filled: splitAtWord(it.sentence, r.options[r.correctIndex], it.answerIndex ?? 0) ?? undefined,
           tr: trText(it.tr, pick, it.sentence),
-          whyNot: whyNotOf(r.options, r.correctIndex, (o) => (it.wrong?.[o] ? pick(it.wrong[o]) : undefined)),
+          whyNot: whyNotOf(r.options, r.correctIndex, (o) => (it.wrong?.[o] ? withoutRepeat(pick(it.wrong[o]), it.sentence) : undefined)),
         },
       };
     }
@@ -198,7 +198,7 @@ function toQuestion(r: GrammarRoundItem, ctx: Ctx): LessonTestQuestion | null {
         examples: it.examples,
         filled: { before: it.sentence.slice(0, gapAt), word: r.options[r.correctIndex], after: it.sentence.slice(gapAt + 3) },
         tr: trText(it.tr, pick, filled),
-        whyNot: whyNotOf(r.options, r.correctIndex, (o) => (it.wrong?.[o] ? pick(it.wrong[o]) : undefined)),
+        whyNot: whyNotOf(r.options, r.correctIndex, (o) => (it.wrong?.[o] ? withoutRepeat(pick(it.wrong[o]), filled, r.options[r.correctIndex]) : undefined)),
       },
     };
   }

@@ -1,7 +1,7 @@
 // Web twin of lib/neuralTts.ts: the web build keeps the browser's own speech, so
 // nothing is ever "ready" here and the native package is never bundled.
 
-import type { NeuralEngine, NeuralLang, NeuralVoice } from './neuralVoices';
+import type { NeuralLang, NeuralVoice } from './neuralVoices';
 
 export interface NeuralSpeakOptions {
   rate?: number;
@@ -16,7 +16,7 @@ export interface NeuralTimings {
   peak: number;
 }
 
-export function isNeuralReady(_lang: NeuralLang, _engine: NeuralEngine): boolean {
+export function isVoiceLoaded(_voice: NeuralVoice, _lang: NeuralLang): boolean {
   return false;
 }
 

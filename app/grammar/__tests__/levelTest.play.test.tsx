@@ -417,7 +417,7 @@ describe.each(['brand', 'classic'] as const)('grammar level test (%s palette)', 
       expect(screen.getByTestId('level-test-next')).toBeTruthy(); // still on the same card
     });
 
-    it('a wrong choice shows the question, what was chosen, the right answer, the why and every why-not text, no extra link', async () => {
+    it('a wrong choice shows the question, what was chosen, the right answer, the why, and the why-not texts behind the link (FB914)', async () => {
       await open();
       const { q } = await answer(false);
       const v = q.view;
@@ -427,6 +427,8 @@ describe.each(['brand', 'classic'] as const)('grammar level test (%s palette)', 
       expect(screen.getByTestId('level-test-feedback-given')).toHaveTextContent(`You chose: ${chosen}`);
       expect(text('level-test-feedback-answer')).toBe(q.review.answer);
       expect(screen.getByTestId('level-test-feedback-why')).toHaveTextContent(q.review.why ?? '');
+      expect(screen.queryByTestId('level-test-whynot')).toBeNull();
+      await press('level-test-whynot-link');
       for (const w of q.detail?.whyNot ?? []) expect(flat('level-test-whynot')).toContain(`${w.option}: ${w.text}`);
       expect(screen.queryByTestId('level-test-whynot-link')).toBeNull();
       expect(screen.getByTestId('level-test-practice')).toBeTruthy(); // Practice is offered on a wrong answer
