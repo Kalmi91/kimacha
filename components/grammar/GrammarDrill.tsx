@@ -77,7 +77,7 @@ interface Props {
   /** for the feedback context: id of the item currently visible. */
   onItemChange?: (itemId: string) => void;
   onAnswer?: (itemId: string, correct: boolean) => void; // every answered item, for the XP (FB591)
-  /** stats of the round at its end (BEFORE onFinish): best combo, time, the first mistaken sentence. */
+  /** stats of the round at its end (BEFORE onFinish): time, the first mistaken sentence. */
   onRoundStats?: (stats: RoundStats) => void;
   /** the X closing the brutalist header (same as the lesson page's ← button: back to the lesson). */
   onClose?: () => void;
@@ -95,7 +95,6 @@ interface Props {
 
 // data for the end-of-round screen; in memory only, no DB write.
 export interface RoundStats {
-  bestCombo: number;
   seconds: number;
   /** Every mistaken answer of the round (task, what the learner gave, right solution), for the "Mistakes:" list. */
   misses: GrammarMiss[];
@@ -189,15 +188,8 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
   const [correctCount, setCorrectCount] = useState(initialCorrect);
   // whether the choice item's sentence translation (F button) is open; closed again for a new item.
   const [showTr, setShowTr] = useState(false);
-  // consecutive right answers within the round, in memory only; resets on a mistake, the sticker shows from "x2".
-  const [combo, setCombo] = useState(0);
-  const comboRef = useRef(0);
-  const bestComboRef = useRef(0);
   const [startedAt] = useState(() => Date.now());
   const noteResult = (wasCorrect: boolean, miss?: GrammarMiss | null) => {
-    comboRef.current = wasCorrect ? comboRef.current + 1 : 0;
-    bestComboRef.current = Math.max(bestComboRef.current, comboRef.current);
-    setCombo(comboRef.current);
     onAnswer?.(round[index].item.id, wasCorrect);
     if (!wasCorrect && miss) missesRef.current.push(miss);
   };
@@ -235,7 +227,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     // parent computes the `seen` map from them); the other branches get the earlier
     // 2-argument call, so the existing onFinish tests
     // (toHaveBeenCalledWith(correct, total)) don't break.
-    onRoundStats?.({ bestCombo: bestComboRef.current, seconds: secondsSince(startedAt), misses: missesRef.current });
+    onRoundStats?.({ seconds: secondsSince(startedAt), misses: missesRef.current });
     if (useTransformRounds || kindSeen) onFinish(finalCorrectCount, totalUnits, round.map((r) => r.item.id));
     else onFinish(finalCorrectCount, totalUnits);
   };
@@ -258,7 +250,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
     advance(finalCount);
   };
 
-  // neo-brutalist header: segmented progress + combo sticker (b).
+  // neo-brutalist header: segmented progress.
   const progressText = s.games.grammarChoice.progress(index + 1, round.length);
   const roundHeader = (
     <RoundHeader
@@ -266,7 +258,6 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
       exitTestID="grammar-back"
       progress={{ done: index, total: round.length }}
       progressTestID="grammar-drill-segments"
-      center={g.brutal && combo >= 2 ? <Sticker testID="grammar-combo" label={s.grammar.comboLabel(combo)} fill="b" rotate={5} /> : undefined}
       {...feedback}
     />
   );

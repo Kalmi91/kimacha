@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
   btnText: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
   startBtn: { marginTop: 18 },
   // the exercise buttons sit in their own block, spaced like the page around them
-  exercises: { gap: 8 },
+  exercises: { gap: 14 },
   btnTextOnTint: { color: '#FFFFFF' },
   // neo-brutalist buttons, title (uppercase, weight 500).
   // The last button also scrolls clear of the chat button (FAB).
@@ -59,7 +59,6 @@ export const styles = StyleSheet.create({
   brutalScoreBox: { padding: 24, alignItems: 'center', gap: 6 },
   brutalScore: { fontSize: 56, fontWeight: '500' },
   brutalNote: { fontSize: 13, fontWeight: '500', textAlign: 'center' },
-  brutalComboPos: { position: 'absolute', top: -14, right: -8 },
   brutalStats: { flexDirection: 'row', gap: 10 },
   brutalStatWrap: { flex: 1 },
   brutalStat: { paddingVertical: 12, alignItems: 'center', gap: 2 },
@@ -78,7 +77,6 @@ export const styles = StyleSheet.create({
   // the cumulative "So far: NN%" line, under the score and the "done" message.
   lessonPercentNote: { fontSize: 12, textAlign: 'center', marginTop: -6, marginBottom: 12 },
   // the same line style, under each kind's own button.
-  kindPercentNote: { fontSize: 12, textAlign: 'center', marginTop: 2 },
   // the line under the lesson-test button, and the lesson page's "Test passed" mark.
   lessonTestNote: { fontSize: 12, textAlign: 'center', marginTop: 4 },
   testPassedNote: { fontSize: 14, fontWeight: '700', marginTop: 10 },

@@ -10,7 +10,7 @@ import { closeOrCourse } from '@/lib/closeScreen';
 import { grammarKindCounts } from '@/lib/games/content';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import { syllabusTopic } from '@/lib/grammar/syllabus';
-import { kindPercent, kindProgressFromRows, kindRunKey, runSummary, type KindRun } from '@/lib/grammar/lessonScore';
+import { kindPercent, kindProgressFromRows, kindRunKey, topicLessonPercent, type KindRun } from '@/lib/grammar/lessonScore';
 import { askedTableCellsForLesson, tableDrillCells, wordCellsForLesson, WORD_DECK_MIN_CARDS } from '@/lib/grammar/tableDeck';
 import { kindRoundSize } from '@/lib/grammar/kindRounds';
 import { TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
@@ -30,7 +30,7 @@ import SoundBackLinks from '@/components/grammar/sounds/SoundBackLinks';
 import SoundBoard from '@/components/grammar/sounds/SoundBoard';
 import LessonTest from '@/components/grammar/LessonTest';
 import A2Lesson from '@/components/grammar/practice/A2Lesson';
-import PracticeLesson from '@/components/grammar/practice/PracticeLesson';
+import PracticeLesson, { ExerciseButton, LessonBar } from '@/components/grammar/practice/PracticeLesson';
 import PracticeRound from '@/components/grammar/practice/PracticeRound';
 import { A2_TEST_SIZE } from '@/lib/grammar/a2Practice';
 import { exercisesFinished, practiceFor } from '@/lib/grammar/lessonPractice';
@@ -397,18 +397,11 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     );
   }
 
-  // only the next exercise is a filled button: the first kind that has no finished round yet
-  const nextKind = availableKinds.find((k) => {
-    const p = kindProgressFromRows(progressRows, String(topicId), k);
-    return p.best === null && p.legacy === null;
-  });
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
+      {/* the same bar and the same filling exercise buttons as in the lessons with their own page (feedback, 2027-01-01) */}
       {header}
-      <View testID="lesson-reading-xp">
-        <XpChip />
-      </View>
+      <LessonBar pct={topicLessonPercent(progressRows, learnedLang, String(topicId)) ?? 0} />
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={[styles.body, themedDockPad(g)]}
@@ -425,6 +418,9 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
         scrollEventThrottle={100}
         onContentSizeChange={() => scrollRef.current?.scrollTo({ y: getScrollY(String(topicId)), animated: false })}
       >
+        <View testID="lesson-reading-xp">
+          <XpChip />
+        </View>
         {/* the body blocks alternate with the rule/more prose, and
             lesson.speak is read aloud with a single play<->stop button. */}
         <Text style={[styles.sectionLabel, { color: accentText }, softCaseStyle(g)]}>{s.grammar.ruleLabel}</Text>
@@ -460,8 +456,7 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
 
         {/* one button per kind, so that sentences / matching / conjugation can be
             started separately, not the whole lesson at once.
-            Under the button the kind's OWN %, with the same lessonPercent
-            logic that gives the cumulative number on the Done screen. */}
+            The button itself fills by the kind's OWN %. */}
         {testBlock}
         <View
           testID="lesson-exercises"
@@ -473,18 +468,19 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
           }}
         >
           {availableKinds.map((kind, i) => {
-            // for an abandoned round "3/10 · 30%" (an unanswered item counts 0), otherwise the
-            // kind's best round; the better result overwrites the old one (lib/grammar/lessonScore.ts).
-            const kindProg = kindProgressFromRows(progressRows, String(topicId), kind);
-            const runInfo = kindProg.run ? runSummary(kindProg.run) : null;
-            const kindPct = kindPercent(kindProg);
+            // the button fills by the kind's % (an unanswered item of an abandoned round counts 0, a better round
+            // overwrites the old one: lib/grammar/lessonScore.ts)
+            const share = (kindPercent(kindProgressFromRows(progressRows, String(topicId), kind)) ?? 0) / 100;
             // a big pool is played in parts: "6 / 12"
             const roundSize = kindRoundSize(kind, kindCounts[kind], learnedLang);
             const count = roundSize < kindCounts[kind] ? `${roundSize} / ${kindCounts[kind]}` : kindCounts[kind];
             return (
-              <View key={kind}>
-                {lessonButton(
-                  `grammar-start-${kind}`,
+              <ExerciseButton
+                key={kind}
+                id={kind}
+                share={share}
+                first={i === 0}
+                label={
                   kind === 'choice'
                       ? s.grammar.startChoice(count)
                       : kind === 'article'
@@ -513,20 +509,13 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
                                             ? s.grammar.startBank(count)
                                             : kindCounts.transform > TRANSFORM_ROUND_SIZE
                                       ? s.grammar.startTransformRound(TRANSFORM_ROUND_SIZE, kindCounts.transform)
-                                      : s.grammar.startTransform(count),
-                  () => {
-                    setDrillKind(kind);
-                    setPhase('drill');
-                  },
-                  kind === nextKind,
-                  i === 0
-                )}
-                {runInfo || kindPct !== null ? (
-                  <Text testID={`grammar-kind-percent-${kind}`} style={[styles.kindPercentNote, { color: colors.tabIconDefault }]}>
-                    {runInfo ? s.grammar.runProgress(runInfo.answered, runInfo.of, runInfo.percent) : s.grammar.lessonPercent(kindPct as number)}
-                  </Text>
-                ) : null}
-              </View>
+                                      : s.grammar.startTransform(count)
+                }
+                onPress={() => {
+                  setDrillKind(kind);
+                  setPhase('drill');
+                }}
+              />
             );
           })}
         </View>

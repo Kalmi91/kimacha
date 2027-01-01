@@ -58,7 +58,6 @@ export default {
     knownFromTestTag: 'Known from the test',
     continueTag: 'continue →',
     // brutalist drill.
-    comboLabel: (n: number) => `combo x${n}`,
     perfect: 'Correct',
     nextArrow: 'Next →',
     // brutalist round end.
@@ -127,8 +126,6 @@ export default {
     practiceWords: (n: number) => `Practice the words · ${n} cards`,
     // the learner's own answer above the correct one for a wrong conjugation (AnswerCompare).
     yourAnswer: 'Your answer',
-    // the line of an abandoned task under the button, e.g. "3/10 · 30%".
-    runProgress: (done: number, total: number, pct: number) => `${done}/${total} · ${pct}%`,
     // button of the el / la article-chooser task (only where such a set exists).
     startArticle: (n: number) => `El or la? (${n})`,
     // the same for the German course (der / die / das).

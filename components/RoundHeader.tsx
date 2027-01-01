@@ -7,8 +7,8 @@ import Colors from '@/constants/Colors';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
 
-// The one header of every round: exit on the left, progress bar, an optional centre slot (clock, counter, combo
-// sticker), the XP chip, the feedback button on the right. Each part shows only when its prop is given.
+// The one header of every round: exit on the left, progress bar, an optional centre slot (clock,
+// counter), the XP chip, the feedback button on the right. Each part shows only when its prop is given.
 export default function RoundHeader({
   onExit,
   exitTestID,

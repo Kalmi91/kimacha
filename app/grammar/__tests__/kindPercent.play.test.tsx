@@ -81,6 +81,9 @@ async function clearProgress() {
   }
 }
 
+/** How far the kind's button is filled, in %. */
+const shareOf = (kind: string): number => screen.getByTestId(`grammar-start-${kind}`).props.accessibilityValue.now;
+
 describe('grammar lesson screen: lesson % = average of ALL kinds', () => {
   beforeEach(clearProgress);
 
@@ -89,7 +92,8 @@ describe('grammar lesson screen: lesson % = average of ALL kinds', () => {
     render(<GrammarLessonScreen />);
     await flush(4);
 
-    expect(screen.queryByTestId('grammar-kind-percent-match')).toBeNull();
+    expect(shareOf('match')).toBe(0);
+    expect(screen.getByTestId('practice-percent')).toHaveTextContent('0%');
 
     fireEvent.press(screen.getByTestId('grammar-start-match'));
     await flush(1);
@@ -101,8 +105,10 @@ describe('grammar lesson screen: lesson % = average of ALL kinds', () => {
     screen.unmount();
     render(<GrammarLessonScreen />);
     await flush(1);
-    expect(screen.getByTestId('grammar-kind-percent-match')).toHaveTextContent('So far: 100% correct');
-    expect(screen.queryByTestId('grammar-kind-percent-form')).toBeNull();
+    expect(shareOf('match')).toBe(100);
+    expect(shareOf('form')).toBe(0);
+    // the bar on top says the lesson's %
+    expect(screen.getByTestId('practice-percent')).toHaveTextContent(`${Math.round(100 / KIND_COUNT)}%`);
   });
 
   it('a match with one wrong pair out of six scores 5/6 = 83%, not 0', async () => {
@@ -117,7 +123,7 @@ describe('grammar lesson screen: lesson % = average of ALL kinds', () => {
     screen.unmount();
     render(<GrammarLessonScreen />);
     await flush(1);
-    expect(screen.getByTestId('grammar-kind-percent-match')).toHaveTextContent('So far: 83% correct');
+    expect(shareOf('match')).toBe(83);
   });
 });
 
@@ -130,7 +136,7 @@ describe('grammar lesson screen: a half-done round is saved and resumed', () => 
     (Date.now as jest.Mock).mockRestore();
   });
 
-  it('shows "3/5 · 40%" for 2 right of 3 answered, resumes at item 4, and a weaker restart does not lower the best', async () => {
+  it('the button fills to 40% for 2 right of 3 answered out of 5, resumes at item 4, and a weaker restart does not lower the best', async () => {
     render(<GrammarLessonScreen />);
     await flush(4);
 
@@ -143,7 +149,7 @@ describe('grammar lesson screen: a half-done round is saved and resumed', () => 
     // ✕: back to the lesson, the round is left unfinished
     fireEvent.press(screen.getByText('✕'));
     await flush(1);
-    expect(screen.getByTestId('grammar-kind-percent-form')).toHaveTextContent('3/5 · 40%');
+    expect(shareOf('form')).toBe(40);
 
     // reopened, it continues at the 4th item
     fireEvent.press(screen.getByTestId('grammar-start-form'));
@@ -157,15 +163,15 @@ describe('grammar lesson screen: a half-done round is saved and resumed', () => 
     screen.unmount();
     render(<GrammarLessonScreen />);
     await flush(1);
-    expect(screen.getByTestId('grammar-kind-percent-form')).toHaveTextContent('So far: 80% correct');
+    expect(shareOf('form')).toBe(80);
 
-    // a new, weaker half-finished round: the row shows its own standing, but the kind's best does not get worse
+    // a new, weaker half-finished round: the button keeps the kind's best
     fireEvent.press(screen.getByTestId('grammar-start-form'));
     await flush(1);
     await answerForm(0, false);
     fireEvent.press(screen.getByText('✕'));
     await flush(1);
-    expect(screen.getByTestId('grammar-kind-percent-form')).toHaveTextContent('1/5 · 0%');
+    expect(shareOf('form')).toBe(80);
     const rows = await getDb().getGameProgress(GRAMMAR_PROGRESS_KEY);
     expect(rows.find((r) => r.itemId === 'ser-estar:form:best')?.data).toEqual({ correct: 4, total: 5 });
   });
