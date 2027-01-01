@@ -29,17 +29,15 @@ export function useNeuralState(): NeuralState {
 
 export async function startNeural(): Promise<void> {}
 
-export function neuralEngineFor(_lang: NeuralLang): NeuralEngine | null {
+export function neuralEngineFor(_lang: NeuralLang, _gender?: 'f' | 'm'): NeuralEngine | null {
   return null;
 }
 
-export function neuralFallbackEngine(_lang: NeuralLang, _failed: NeuralEngine): NeuralEngine | null {
+export function neuralFallbackEngine(_lang: NeuralLang, _failed: NeuralEngine, _gender?: 'f' | 'm'): NeuralEngine | null {
   return null;
 }
 
 export function noteNeuralOk(_lang: NeuralLang, _engine: NeuralEngine): void {}
-
-export async function releaseStandIns(_except?: NeuralLang): Promise<void> {}
 
 export function noteNeuralTrouble(_lang: NeuralLang, _engine: NeuralEngine, _kind: 'slow' | 'failed'): void {}
 

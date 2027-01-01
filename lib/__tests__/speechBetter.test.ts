@@ -121,7 +121,7 @@ describe('speak(): the levels', () => {
     speak('el perro', 'es-MX');
     expect(engineFor).not.toHaveBeenCalled();
     playPack.mock.calls[0][1].onFail();
-    expect(engineFor).toHaveBeenCalledWith('es');
+    expect(engineFor).toHaveBeenCalledWith('es', expect.stringMatching(/^[fm]$/));
     expect(speakNeural).toHaveBeenCalledWith('el perro', 'es', expect.objectContaining({ id: 'es_MX-claude-high' }), expect.anything());
   });
 
@@ -227,7 +227,7 @@ describe('speak(): the levels', () => {
   it('German speaks with the German Piper voice when it is installed', () => {
     engineFor.mockReturnValue('piper');
     speak('der Hund', 'de-DE');
-    expect(engineFor).toHaveBeenCalledWith('de');
+    expect(engineFor).toHaveBeenCalledWith('de', expect.stringMatching(/^[fm]$/));
     expect(speakNeural).toHaveBeenCalledTimes(1);
     expect(speakNeural).toHaveBeenCalledWith('der Hund', 'de', expect.objectContaining({ id: expect.stringMatching(/^de_DE-(kerstin-low|thorsten-medium)$/), engine: 'piper' }), expect.anything());
     expect(speech.speak).not.toHaveBeenCalled();

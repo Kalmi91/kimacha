@@ -11,7 +11,7 @@ const mockPlayers: any[] = [];
 const mockCreatePlayer = jest.fn();
 jest.mock('expo-audio', () => ({ createAudioPlayer: (...args: unknown[]) => mockCreatePlayer(...args) }), { virtual: true });
 
-import { NeuralSlowError, isNeuralReady, loadNeuralVoice, releaseNeural, speakNeural, stopNeural } from '../neuralTts';
+import { NeuralSlowError, isVoiceLoaded, loadNeuralVoice, releaseNeural, releaseVoice, speakNeural, stopNeural } from '../neuralTts';
 import { playPackFile, stopPack } from '../packAudio';
 import { KOKORO_VOICES, PIPER_VOICES } from '../neuralVoices';
 
@@ -52,7 +52,12 @@ beforeAll(() => {
 });
 
 afterEach(async () => {
-  await releaseNeural();
+  // some engines here never end their generation, and a release waits for that
+  jest.useFakeTimers();
+  const released = releaseNeural();
+  await jest.advanceTimersByTimeAsync(31000);
+  await released;
+  jest.useRealTimers();
   mockEngines.length = 0;
   mockPlayers.length = 0;
   mockCreate.mockReset();
@@ -62,16 +67,16 @@ afterEach(async () => {
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 describe('neural engines', () => {
-  it('Piper loads as a VITS model, one engine per voice, ready when both voices of the pair are loaded', async () => {
+  it('Piper loads as a VITS model, one engine per voice', async () => {
     mockCreate.mockImplementation(async () => fakeEngine());
     const [berta, imre] = PIPER_VOICES.hu;
-    expect(isNeuralReady('hu', 'piper')).toBe(false);
+    expect(isVoiceLoaded(berta, 'hu')).toBe(false);
     await loadNeuralVoice(berta, 'hu', '/files/tts/vits-piper-hu_HU-berta-medium-int8');
     expect(mockCreate).toHaveBeenCalledWith(expect.objectContaining({ modelType: 'vits', modelPath: { type: 'file', path: '/files/tts/vits-piper-hu_HU-berta-medium-int8' } }));
-    expect(isNeuralReady('hu', 'piper')).toBe(false);
+    expect(isVoiceLoaded(berta, 'hu')).toBe(true);
+    expect(isVoiceLoaded(imre, 'hu')).toBe(false);
     await loadNeuralVoice(imre, 'hu', '/files/tts/vits-piper-hu_HU-imre-medium-int8');
-    expect(isNeuralReady('hu', 'piper')).toBe(true);
-    expect(isNeuralReady('en', 'piper')).toBe(false); // another language's pair is not loaded
+    expect(isVoiceLoaded(imre, 'hu')).toBe(true);
   });
 
   it('Kokoro carries its language on the type string, Spanish as es-419, one engine per language over one folder', async () => {
@@ -81,8 +86,8 @@ describe('neural engines', () => {
     await loadNeuralVoice(KOKORO_VOICES.es[1], 'es', dir);
     expect(mockCreate).toHaveBeenCalledTimes(1); // the Spanish pair shares one engine
     expect(mockCreate.mock.calls[0][0].modelType).toBe('kokoro@es-419');
-    expect(isNeuralReady('es', 'kokoro')).toBe(true);
-    expect(isNeuralReady('en', 'kokoro')).toBe(false);
+    expect(isVoiceLoaded(KOKORO_VOICES.es[1], 'es')).toBe(true);
+    expect(isVoiceLoaded(KOKORO_VOICES.en[0], 'en')).toBe(false);
     await loadNeuralVoice(KOKORO_VOICES.en[0], 'en', dir);
     expect(mockCreate.mock.calls[1][0].modelType).toBe('kokoro@en-us');
     expect(mockCreate.mock.calls[1][0].modelPath.path).toBe(dir);
@@ -95,7 +100,7 @@ describe('neural engines', () => {
     expect(mockCreate).toHaveBeenCalledTimes(1);
     mockCreate.mockRejectedValueOnce(new Error('bad model'));
     await expect(loadNeuralVoice(PIPER_VOICES.en[1], 'en', '/broken')).rejects.toThrow('bad model');
-    expect(isNeuralReady('en', 'piper')).toBe(false);
+    expect(isVoiceLoaded(PIPER_VOICES.en[1], 'en')).toBe(false);
   });
 
   it('speaks with the voice sid and the speed, resolves with timings and calls onDone after the audio played', async () => {
@@ -166,7 +171,7 @@ describe('neural engines', () => {
     await loadNeuralVoice(PIPER_VOICES.hu[0], 'hu', '/p');
     await releaseNeural();
     expect(engine.destroy).toHaveBeenCalled();
-    expect(isNeuralReady('hu', 'piper')).toBe(false);
+    expect(isVoiceLoaded(PIPER_VOICES.hu[0], 'hu')).toBe(false);
   });
 });
 
@@ -379,6 +384,90 @@ describe('neural engines: a new request while the native generation is still run
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+// Feedback 909 (2026-12-31): the app closed by itself after long use. The native side frees a model at once, also under the
+// generation that still reads it, and a cancelled generation runs on until its next chunk.
+describe('neural engines: an engine is freed only after its generation has ended', () => {
+  const voice = PIPER_VOICES.es[0];
+
+  it('a cut speech: the voice is out of use at once, its engine goes when the generation is over', async () => {
+    const { engine } = nativeEngine({ genMs: 80 });
+    mockCreate.mockImplementation(async () => engine);
+    await loadNeuralVoice(voice, 'es', '/p');
+    void speakNeural('una frase larga', 'es', voice).catch(() => {});
+    await wait(20);
+    stopNeural();
+    const released = releaseVoice(voice, 'es');
+    expect(isVoiceLoaded(voice, 'es')).toBe(false);
+    await wait(30);
+    expect(engine.destroy).not.toHaveBeenCalled();
+    await released;
+    expect(engine.destroy).toHaveBeenCalledTimes(1);
+  });
+
+  it('a generation that never ends keeps its engine: memory is lost, the app stays', async () => {
+    jest.useFakeTimers();
+    try {
+      const { engine } = nativeEngine({ genMs: 0, neverEnds: true });
+      mockCreate.mockImplementation(async () => engine);
+      await loadNeuralVoice(voice, 'es', '/p');
+      void speakNeural('uno', 'es', voice).catch(() => {});
+      await jest.advanceTimersByTimeAsync(10);
+      const released = releaseNeural();
+      await jest.advanceTimersByTimeAsync(31000);
+      await released;
+      expect(engine.destroy).not.toHaveBeenCalled();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('a speech that was waiting for its turn does not start on an engine that was freed meanwhile', async () => {
+    const { engine, started } = nativeEngine({ genMs: 60 });
+    mockCreate.mockImplementation(async () => engine);
+    await loadNeuralVoice(voice, 'es', '/p');
+    void speakNeural('uno', 'es', voice).catch(() => {});
+    await wait(10);
+    stopNeural();
+    const second = speakNeural('dos', 'es', voice).then(() => 'spoke', err => String(err));
+    await wait(5);
+    await releaseVoice(voice, 'es');
+    expect(await second).toContain('released'); // the caller hands the text to the phone
+    expect(started).toEqual(['uno']);
+  });
+});
+
+describe('neural engines: a Piper engine that has spoken a lot is replaced, so that its memory does not grow', () => {
+  const speakMany = async (voice: (typeof PIPER_VOICES)['es'][0], times: number) => {
+    jest.useFakeTimers();
+    try {
+      const made: any[] = [];
+      mockCreate.mockImplementation(async () => {
+        made.push(nativeEngine({ genMs: 5 }));
+        return made[made.length - 1].engine;
+      });
+      await loadNeuralVoice(voice, 'es', '/p');
+      for (let i = 0; i < times; i += 1) {
+        const spoken = speakNeural(`frase ${i}`, 'es', voice);
+        await jest.advanceTimersByTimeAsync(1000);
+        await spoken;
+      }
+      return made;
+    } finally {
+      jest.useRealTimers();
+    }
+  };
+
+  it('70 sentences: three engines one after the other, the old ones freed, no sentence lost', async () => {
+    const made = await speakMany(PIPER_VOICES.es[0], 70);
+    expect(made.map(m => m.started.length)).toEqual([30, 30, 10]);
+    expect(made.map(m => m.engine.destroy.mock.calls.length)).toEqual([1, 1, 0]);
+  });
+
+  it('Kokoro keeps its one engine', async () => {
+    expect(await speakMany(KOKORO_VOICES.es[0], 70)).toHaveLength(1);
   });
 });
 

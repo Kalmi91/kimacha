@@ -30,7 +30,7 @@
 import { AppState, Platform } from 'react-native';
 import * as Speech from 'expo-speech';
 import { speakNeural, stopNeural } from './neuralTts';
-import { chosenNeuralEngine, neuralEngineFor, neuralFallbackEngine, neuralPackFile, neuralSentenceFile, noteNeuralOk, noteNeuralTrouble, releaseStandIns, startNeural } from './neuralModels';
+import { chosenNeuralEngine, neuralEngineFor, neuralFallbackEngine, neuralPackFile, neuralSentenceFile, noteNeuralOk, noteNeuralTrouble, startNeural } from './neuralModels';
 import { playPackFile, stopPack } from './packAudio';
 import { neuralTimeLimitMs, voiceFor, type NeuralEngine, type NeuralLang, type VoiceGender } from './neuralVoices';
 import { onVoiceSettingsChange, preferredGender } from './voicePreference';
@@ -368,7 +368,8 @@ function speakBetter(text: string, locale: string, opts: BetterOptions, phone: (
   const pack = wordFile ?? (chosenNeuralEngine(lang) === 'kokoro' ? neuralSentenceFile(lang, text, gender) : null);
   // A recording plays at once and asks for no engine (asking starts its load); the engine is asked for only without
   // a recording, or when the recording fails (viaEngine).
-  const engine = pack ? null : neuralEngineFor(lang);
+  const person = voiceFor(lang, 'piper', text, gender).gender; // both engines' pairs are ordered f, m
+  const engine = pack ? null : neuralEngineFor(lang, person);
   if (!pack && !engine) return false;
   // The phone takes over from a level that failed: whatever of that level still sounds is cut first.
   const toPhone = () => {
@@ -397,7 +398,7 @@ function speakBetter(text: string, locale: string, opts: BetterOptions, phone: (
         // the learner's own cut generation still running is not the engine's fault: hand over, report nothing
         const name = err instanceof Error ? err.name : '';
         if (name !== 'NeuralBusyError') noteNeuralTrouble(lang, engine, name === 'NeuralSlowError' ? 'slow' : 'failed');
-        const next = canHandOver ? neuralFallbackEngine(lang, engine) : null;
+        const next = canHandOver ? neuralFallbackEngine(lang, engine, person) : null;
         if (next) attempt(next, false);
         else toPhone();
       },
@@ -405,7 +406,7 @@ function speakBetter(text: string, locale: string, opts: BetterOptions, phone: (
   };
   const viaEngine = () => {
     if (run !== speakingRun) return;
-    const now = neuralEngineFor(lang);
+    const now = neuralEngineFor(lang, person);
     if (!now) {
       toPhone();
       return;
@@ -462,7 +463,6 @@ export function stopSpeaking(): void {
 // it cannot keep speaking in the background anyway, and in the foreground the
 // next speak() starts with a clean slate. The root layout wires it up, following the usageTimer pattern.
 let appStateSub: { remove(): void } | null = null;
-let memorySub: { remove(): void } | null = null;
 
 export function watchAppStateForSpeech(): () => void {
   // FB633: the phone's voice list is asked for at start, not by the first speech: a speech that comes before the list is
@@ -470,8 +470,6 @@ export function watchAppStateForSpeech(): () => void {
   startupList = true;
   void loadVoices();
   void startNeural(); // reads the better voice's settings and loads its engines (once per run)
-  memorySub?.remove();
-  memorySub = AppState.addEventListener('memoryWarning', () => void releaseStandIns());
   appStateSub?.remove();
   appStateSub = AppState.addEventListener('change', state => {
     stop();
@@ -483,8 +481,6 @@ export function watchAppStateForSpeech(): () => void {
   return () => {
     appStateSub?.remove();
     appStateSub = null;
-    memorySub?.remove();
-    memorySub = null;
   };
 }
 

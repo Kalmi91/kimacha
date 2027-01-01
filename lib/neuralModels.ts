@@ -47,14 +47,15 @@ import {
   type EngineChoice,
   type NeuralEngine,
   type NeuralLang,
+  type NeuralVoice,
   type PackIndex,
   type SpeakerChoice,
   type SpeakerChoices,
   type VoiceGender,
 } from './neuralVoices';
-import { isNeuralReady, loadNeuralVoice, releaseNeural, releaseNeuralPair, stopNeural } from './neuralTts';
+import { isVoiceLoaded, loadNeuralVoice, releaseNeural, releaseVoice, stopNeural } from './neuralTts';
 import { stopPack } from './packAudio';
-import { getSpeakerChoices, setSpeakerChoice, setSpeakerChoices } from './voicePreference';
+import { getSpeakerChoices, preferredGender, setSpeakerChoice, setSpeakerChoices } from './voicePreference';
 
 export interface NeuralDownloadState {
   running: boolean;
@@ -230,11 +231,28 @@ async function loadPackIndex(fs: Fs): Promise<void> {
   sentenceRoot = sentences?.root ?? null;
 }
 
-// Voices load one after the other (a load takes seconds and memory). A language loads lazily, on its first
-// use (neuralEngineFor), and once: a load that failed is not tried again until the switch is toggled, the
-// engine choice changes or a download ran, so a broken model does not cost a load attempt on every speech.
-// The language keeps the phone's voice meanwhile.
-const loadedLangs = new Set<string>();
+// The loaded voices. A voice loads at its first use, and only the one that speaks (one person per language since 2026-11-17, not
+// the pair). The learner's two languages stay side by side: with one language at a time every word card
+// (English question, Spanish answer) loaded and freed the models twice (feedback 909). Kokoro (its model is five times Piper's)
+// counts as two, so there is room for three Piper voices, or for one Kokoro and one Piper; never for two Kokoros.
+interface Held {
+  key: string;
+  lang: NeuralLang;
+  voice: NeuralVoice;
+  usedAt: number;
+}
+let held: Held[] = [];
+const ROOM = 3;
+const roomOf = (voice: NeuralVoice) => (voice.engine === 'kokoro' ? 2 : 1);
+// A voice that spoke this recently gives up its room only to one that is asked for twice in a row; else two languages with no
+// room for both would push each other out at every speech, and neither would ever be ready.
+const IN_USE_MS = 30000;
+let turnedAway: string | null = null;
+let loadingKey: string | null = null;
+let queued: Held | null = null; // only the last wish waits: an older one is out of date by the time its turn comes
+const voiceKey = (lang: NeuralLang, voice: NeuralVoice) => `${lang}:${voice.engine === 'kokoro' ? 'kokoro' : voice.model}`;
+const voiceOf = (lang: NeuralLang, engine: NeuralEngine, gender?: 'f' | 'm') => voicePair(lang, engine)[gender === 'm' ? 1 : 0];
+
 // A load that failed is tried again on a later speech once this long has passed (a model that was busy or short of
 // memory then; a really broken one fails again and the Settings row keeps saying so).
 const loadFailedAt = new Map<string, number>();
@@ -249,51 +267,88 @@ function setIssue(lang: NeuralLang, issue: NeuralIssue | null): void {
   else delete issues[lang];
   update({ issues });
 }
-let loadingChain: Promise<void> = Promise.resolve();
 
-function loadEngines(lang: NeuralLang): void {
+// The voices that have to go before `want` fits, the longest unused first. The other engine of its own language stays until the
+// new one is loaded: it speaks meanwhile.
+function victimsFor(want: Held): Held[] {
+  const others = held.filter(h => h.lang !== want.lang || h.voice.engine === want.voice.engine).sort((a, b) => a.usedAt - b.usedAt);
+  let used = others.reduce((sum, h) => sum + roomOf(h.voice), 0);
+  const victims: Held[] = [];
+  for (const h of others) {
+    if (used + roomOf(want.voice) <= ROOM) break;
+    victims.push(h);
+    used -= roomOf(h.voice);
+  }
+  return victims;
+}
+
+async function letGo(gone: Held[]): Promise<void> {
+  held = held.filter(h => !gone.includes(h));
+  for (const h of gone) await releaseVoice(h.voice, h.lang);
+}
+
+async function bring(want: Held): Promise<void> {
+  const { key, lang, voice } = want;
+  if (!state.enabled || isVoiceLoaded(voice, lang)) return;
+  await letGo(victimsFor(want));
+  try {
+    await loadNeuralVoice(voice, lang, itemDir(getFs(), voice.model));
+  } catch (e) {
+    console.log(`[neural] load failed ${lang}/${voice.id}: ${String(e).slice(0, 120)}`);
+    loadFailedAt.set(key, Date.now()); // the next try waits LOAD_RETRY_MS
+    setIssue(lang, { engine: voice.engine, kind: 'load-failed', at: Date.now() });
+    return;
+  }
+  if (!state.enabled) return releaseVoice(voice, lang); // switched off while it loaded
+  held.push({ ...want, usedAt: Date.now() });
+  if (state.issues[lang]?.kind === 'load-failed' && state.issues[lang]?.engine === voice.engine) setIssue(lang, null);
+  update({}); // the voice is ready now
+  // The language's other engine is not needed any more (the old choice, or the stand-in while this one loaded).
+  if (state.engines[lang] === voice.engine) await letGo(held.filter(h => h.lang === lang && h.voice.engine !== voice.engine));
+}
+
+async function loadQueued(): Promise<void> {
+  while (queued) {
+    const want = queued;
+    queued = null;
+    loadingKey = want.key;
+    try {
+      await bring(want);
+    } finally {
+      loadingKey = null;
+    }
+  }
+}
+
+// Asks for a language's voice: notes the use of a loaded one, starts the load of another. `now`: the learner has just chosen it.
+function askVoice(lang: NeuralLang, gender: 'f' | 'm' | undefined, now = false): void {
   if (!state.supported || !state.enabled) return;
   // The chosen engine's files are missing (a Kokoro download that was cut off, never made): the other engine,
   // when it is installed, is loaded in its place, so the learner still hears a better voice and not the phone's.
   const chosen = state.engines[lang];
   const chosenInstalled = voicePair(lang, chosen).every(v => state.installed[v.model]);
   const engine: NeuralEngine = chosenInstalled || isPiperOnly(lang) ? chosen : chosen === 'piper' ? 'kokoro' : 'piper';
-  const tag = `${lang}:${engine}`;
-  const pair = voicePair(lang, engine);
-  if (!pair.every(v => state.installed[v.model])) return;
-  const failedAt = loadFailedAt.get(tag);
-  if (loadedLangs.has(tag) && (failedAt === undefined || Date.now() - failedAt < LOAD_RETRY_MS)) return;
-  loadFailedAt.delete(tag);
-  loadedLangs.add(tag);
-  // One engine pair at a time across languages: the other languages' pairs go, and their load tags with them, so a
-  // later speech in that language loads its pair again.
-  const others = [...loadedLangs].filter(t => !t.startsWith(`${lang}:`));
-  for (const t of others) if (!loadFailedAt.has(t)) loadedLangs.delete(t);
-  loadingChain = loadingChain.then(async () => {
-    for (const t of others) {
-      const [otherLang, otherEngine] = t.split(':') as [NeuralLang, NeuralEngine];
-      await releaseNeuralPair(otherLang, otherEngine);
-    }
-    const fs = getFs();
-    for (const voice of pair) {
-      try {
-        await loadNeuralVoice(voice, lang, itemDir(fs, voice.model));
-      } catch (e) {
-        console.log(`[neural] load failed ${lang}/${voice.id}: ${String(e).slice(0, 120)}`);
-        loadFailedAt.set(tag, Date.now()); // the tag stays in loadedLangs: the next try waits LOAD_RETRY_MS
-        setIssue(lang, { engine, kind: 'load-failed', at: Date.now() });
-        return;
-      }
-    }
-    if (state.issues[lang]?.kind === 'load-failed' && state.issues[lang]?.engine === engine) setIssue(lang, null);
-    update({}); // the engine is ready now
-    // The language's other engine is not needed any more (the old choice, or the stand-in while this one loaded).
-    if (!isPiperOnly(lang) && state.engines[lang] === engine) {
-      const other: NeuralEngine = engine === 'piper' ? 'kokoro' : 'piper';
-      loadedLangs.delete(`${lang}:${other}`); // choosing it again loads it again
-      await releaseNeuralPair(lang, other);
-    }
-  });
+  const voice = voiceOf(lang, engine, gender);
+  if (!state.installed[voice.model]) return;
+  const key = voiceKey(lang, voice);
+  const loaded = held.find(h => h.key === key);
+  if (loaded) {
+    loaded.usedAt = Date.now();
+    turnedAway = null;
+    return;
+  }
+  if (loadingKey === key) return;
+  const failedAt = loadFailedAt.get(key);
+  if (failedAt !== undefined && Date.now() - failedAt < LOAD_RETRY_MS) return;
+  loadFailedAt.delete(key);
+  const want: Held = { key, lang, voice, usedAt: Date.now() };
+  if (!now && turnedAway !== key && victimsFor(want).some(h => Date.now() - h.usedAt < IN_USE_MS)) {
+    turnedAway = key;
+    return;
+  }
+  turnedAway = null;
+  queued = want;
+  if (loadingKey === null) void loadQueued();
 }
 
 // Once per app run (lib/speech.ts calls it from watchAppStateForSpeech). It reads the settings and the installed
@@ -317,26 +372,28 @@ export async function startNeural(): Promise<void> {
 
 // Which engine speaks this language's sentences right now: the chosen one if it is loaded, else the other
 // one of es/en if that is (Kokoro chosen but still downloading or loading: Piper speaks meanwhile);
-// null = none is ready, the phone speaks. Asking also starts the first load of a language.
-export function neuralEngineFor(lang: NeuralLang): NeuralEngine | null {
+// null = none is ready, the phone speaks. Asking also starts the first load of the voice. `gender`: whose voice is
+// needed, when it is not the one chosen in Settings -> Voice (the practice exam's speakers).
+export function neuralEngineFor(lang: NeuralLang, gender: 'f' | 'm' | undefined = preferredGender(lang)): NeuralEngine | null {
   if (!state.supported || !state.enabled) return null;
-  loadEngines(lang);
+  askVoice(lang, gender);
+  const isReady = (engine: NeuralEngine) => isVoiceLoaded(voiceOf(lang, engine, gender), lang);
   const chosen = state.engines[lang];
   const other: NeuralEngine = chosen === 'piper' ? 'kokoro' : 'piper';
   const issue = state.issues[lang];
   const tooSlow = issue?.kind === 'slow' && issue.engine === chosen && Date.now() - issue.at < SLOW_COOLDOWN_MS;
-  if (tooSlow && !isPiperOnly(lang) && isNeuralReady(lang, other)) return other;
-  if (isNeuralReady(lang, chosen)) return chosen;
-  if (!isPiperOnly(lang) && isNeuralReady(lang, other)) return other;
+  if (tooSlow && !isPiperOnly(lang) && isReady(other)) return other;
+  if (isReady(chosen)) return chosen;
+  if (!isPiperOnly(lang) && isReady(other)) return other;
   return null;
 }
 
 // The engine that takes over when `failed` did not deliver audio in time or broke: the language's other engine,
 // only if it is already loaded. It never starts a load (the memory peak); null = the phone speaks.
-export function neuralFallbackEngine(lang: NeuralLang, failed: NeuralEngine): NeuralEngine | null {
+export function neuralFallbackEngine(lang: NeuralLang, failed: NeuralEngine, gender: 'f' | 'm' | undefined = preferredGender(lang)): NeuralEngine | null {
   if (!state.supported || !state.enabled || isPiperOnly(lang)) return null;
   const other: NeuralEngine = failed === 'piper' ? 'kokoro' : 'piper';
-  return isNeuralReady(lang, other) ? other : null;
+  return isVoiceLoaded(voiceOf(lang, other, gender), lang) ? other : null;
 }
 
 // lib/speech.ts reports an engine that could not speak (too slow, an error): the Settings row says so in words.
@@ -358,19 +415,6 @@ export function noteNeuralOk(lang: NeuralLang, engine: NeuralEngine): void {
   failedInARow.delete(lang);
   const issue = state.issues[lang];
   if (issue && issue.engine === engine && issue.kind !== 'standin-failed') setIssue(lang, null);
-}
-
-// Stand-in engines (the other engine, loaded because the chosen one failed): only the speaking language keeps one,
-// and the system's memory warning drops them all. The chosen engine is never touched.
-const standIns = new Set<NeuralLang>();
-export async function releaseStandIns(except?: NeuralLang): Promise<void> {
-  for (const lang of [...standIns]) {
-    if (lang === except) continue;
-    standIns.delete(lang);
-    const other: NeuralEngine = state.engines[lang] === 'piper' ? 'kokoro' : 'piper';
-    loadedLangs.delete(`${lang}:${other}`);
-    await releaseNeuralPair(lang, other);
-  }
 }
 
 // Absolute path of the word pack's audio for this card word, or null (not installed, switched off, or the
@@ -408,7 +452,8 @@ export async function setNeuralEnabled(enabled: boolean): Promise<void> {
   if (!enabled) {
     stopNeural();
     stopPack();
-    loadedLangs.clear();
+    held = [];
+    queued = null;
     await releaseNeural();
   }
 }
@@ -422,7 +467,7 @@ export async function setNeuralEngine(lang: NeuralLang, engine: NeuralEngine): P
   void writeSettings();
   const needs = voicePair(lang, next[lang]).some(v => !state.installed[v.model]);
   if (needs) await downloadNeural(modelKeysFor(lang, next[lang]));
-  loadEngines(lang);
+  askVoice(lang, preferredGender(lang), true);
 }
 
 interface Job {
@@ -532,7 +577,6 @@ export async function downloadNeural(keys?: string[]): Promise<void> {
   update({ installed: await readInstalled(fs) });
   await loadPackIndex(fs);
   update({ download: { running: false, percent: failed.length ? state.download.percent : 100, phase: 'download', failed } });
-  loadedLangs.clear(); // new files may have repaired a model that failed to load: the next use tries again
-  loadFailedAt.clear();
+  loadFailedAt.clear(); // new files may have repaired a model that failed to load: the next use tries again
   update({ issues: {} });
 }
