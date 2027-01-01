@@ -1143,6 +1143,10 @@
           }
         }
       ],
+      "because": {
+        "en": "-ar verbs swap a for e: hablas, hables.",
+        "es": "Los verbos en -ar cambian a por e: hablas, hables."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1186,6 +1190,10 @@
           }
         }
       ],
+      "because": {
+        "en": "-er verbs swap e for a: comes, comas.",
+        "es": "Los verbos en -er cambian e por a: comes, comas."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1229,6 +1237,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Start from tengo, with its g: tengas.",
+        "es": "Parte de tengo, con su g: tengas."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1272,6 +1284,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Start from puedo, with its ue: puedas.",
+        "es": "Parte de puedo, con su ue: puedas."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1315,6 +1331,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Start from pido, with its i: pidan.",
+        "es": "Parte de pido, con su i: pidan."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1358,6 +1378,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ser does not follow soy: it is sea, seas, sea.",
+        "es": "«Ser» no sigue a soy: es sea, seas, sea."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1401,6 +1425,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ir does not follow voy: it is vaya, vayas, vaya.",
+        "es": "«Ir» no sigue a voy: es vaya, vayas, vaya."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1444,6 +1472,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Saber does not follow sé: it is sepa, sepas, sepa.",
+        "es": "«Saber» no sigue a sé: es sepa, sepas, sepa."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",

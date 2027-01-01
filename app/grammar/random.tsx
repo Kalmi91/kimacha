@@ -48,7 +48,7 @@ import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import RandomOtherWrong from '@/components/grammar/RandomOtherWrong';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
-import TestQuestionView from '@/components/grammar/TestQuestionView';
+import TestQuestionView, { type LookedUp } from '@/components/grammar/TestQuestionView';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
@@ -79,7 +79,7 @@ interface Feedback {
   index: number;
   of: number;
   /** The exam-style phases (check / re-check / full): the shared LevelTestFeedback after every answer. */
-  exam?: { phase: AskPhase; given?: string };
+  exam?: { phase: AskPhase; given?: string; lookedUp?: LookedUp };
 }
 
 const pctText = (p: number | null) => (p === null ? '–' : `${p}%`);
@@ -255,7 +255,7 @@ export default function RandomRoundScreen() {
   const pendingQ =
     run.pending && phase !== 'done' ? questionsOf(data, run.seed, run.pending.topicId).find((q) => q.id === run.pending?.qid) : undefined;
 
-  const answered = (ok: boolean, given?: string) => {
+  const answered = (ok: boolean, given?: string, lookedUp?: LookedUp) => {
     if (!run.pending || !pendingQ || phase === 'done') return;
     const { topicId } = run.pending;
     const answer: EvidenceAnswer = { id: pendingQ.id, kind: pendingQ.kind, ok, at: localDateString() };
@@ -275,7 +275,7 @@ export default function RandomRoundScreen() {
     setEarned(0);
     if (ok) awardXpThen(phase === 'practice' ? 'levelPractice' : 'grammar', pendingQ.id, setEarned);
     if (phase === 'practice') setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of });
-    else setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of, exam: { phase, given } });
+    else setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of, exam: { phase, given, lookedUp } });
     // FB549: a right answer chimes first and the sentence follows; a wrong one is only read out
     const say = () => {
       if (pendingQ.say) speak(pendingQ.say, speechLang(data.learnedLang));
@@ -325,7 +325,7 @@ export default function RandomRoundScreen() {
       <View style={styles.flex}>
         {header(phaseLabel(s, exam.phase, feedback.index, feedback.of), `${exam.phase}:${q.id}`, { done: feedback.index, total: feedback.of })}
         <DockSlotProvider host={dock}>
-          <LevelTestFeedback q={q} ok={ok} given={exam.given} onNext={() => setFeedback(null)} replay={q.say ? () => say(q.say!, data.learnedLang) : undefined} />
+          <LevelTestFeedback q={q} ok={ok} given={exam.given} lookedUp={exam.lookedUp} onNext={() => setFeedback(null)} replay={q.say ? () => say(q.say!, data.learnedLang) : undefined} />
         </DockSlotProvider>
         {dock.node}
       </View>,

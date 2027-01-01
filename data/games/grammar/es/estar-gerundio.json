@@ -959,6 +959,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hablar ends in -ar, so take off -ar and add -ando.",
+        "es": "«Hablar» termina en -ar: quita -ar y pon -ando."
+      },
       "correctIndex": 0
     },
     {
@@ -998,6 +1002,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Vivir ends in -ir, so take off -ir and add -iendo.",
+        "es": "«Vivir» termina en -ir: quita -ir y pon -iendo."
+      },
       "correctIndex": 1
     },
     {
@@ -1037,6 +1045,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In leer the i would stand between two vowels, so it is written y: leyendo.",
+        "es": "En leer la i queda entre dos vocales, por eso se escribe y: leyendo."
+      },
       "correctIndex": 2
     },
     {
@@ -1076,6 +1088,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In dormir the o turns into u: durmiendo.",
+        "es": "En dormir la o pasa a u: durmiendo."
+      },
       "correctIndex": 0
     },
     {
@@ -1115,6 +1131,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Trabajar ends in -ar, so it takes -ando.",
+        "es": "«Trabajar» termina en -ar, por eso lleva -ando."
+      },
       "correctIndex": 0
     },
     {
@@ -1154,6 +1174,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In decir the e turns into i: diciendo.",
+        "es": "En decir la e pasa a i: diciendo."
+      },
       "correctIndex": 2
     },
     {
@@ -1193,6 +1217,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Comer ends in -er, so it takes -iendo.",
+        "es": "«Comer» termina en -er, por eso lleva -iendo."
+      },
       "correctIndex": 1
     },
     {"id":"eg-tr-01","kind":"transform","tense":{"from":"presente","to":"imperfecto"},"prompt":{"en":"I am working at the office. (yesterday at eight)","es":"Estoy trabajando en la oficina. (ayer a las ocho)"},"answer":"Ayer a las ocho estaba trabajando en la oficina.","accept":["Estaba trabajando en la oficina ayer a las ocho.","Yo estaba trabajando en la oficina ayer a las ocho.","Ayer a las ocho yo estaba trabajando en la oficina."],"wordIds":["49","258","172"],"why":{"en":"Past progressive: estar goes into the imperfect and the gerund stays the same. estoy trabajando → estaba trabajando.","es":"Progresivo pasado: estar pasa al imperfecto y el gerundio queda igual. estoy trabajando → estaba trabajando."}},

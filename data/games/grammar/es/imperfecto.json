@@ -1361,6 +1361,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hablaba can be “I” or “he, she”. Here the translation says it is me.",
+        "es": "«Hablaba» puede ser yo, él o ella. Aquí soy yo."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1404,6 +1408,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The -s at the end means “you”: comías.",
+        "es": "La -s del final quiere decir tú: comías."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1447,6 +1455,10 @@
           }
         }
       ],
+      "because": {
+        "en": "There is no -s and no -n: one person, here he or she.",
+        "es": "No hay -s ni -n: una sola persona, aquí él o ella."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1490,6 +1502,10 @@
           }
         }
       ],
+      "because": {
+        "en": "-mos means “we”, and here the word takes an accent: hablábamos.",
+        "es": "-mos quiere decir nosotros, y aquí lleva tilde: hablábamos."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1533,6 +1549,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The -n at the end means several people: iban.",
+        "es": "La -n del final quiere decir varias personas: iban."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1576,6 +1596,10 @@
           }
         }
       ],
+      "because": {
+        "en": "-mos means “we”. Ver keeps its e: veíamos.",
+        "es": "-mos quiere decir nosotros. «Ver» conserva la e: veíamos."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",

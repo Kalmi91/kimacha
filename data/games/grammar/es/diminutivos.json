@@ -1287,6 +1287,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Abuelita is not a small grandmother, it is a warm word for her.",
+        "es": "«Abuelita» no es una abuela pequeña, es una palabra cariñosa."
+      },
       "correctIndex": 2
     },
     {
@@ -1326,6 +1330,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The coffee is normal size. Cafecito only makes the request friendlier.",
+        "es": "El café es de tamaño normal. «Cafecito» solo hace más amable la petición."
+      },
       "correctIndex": 2
     },
     {
@@ -1365,6 +1373,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The house has one room, so it really is small.",
+        "es": "La casa tiene un cuarto, así que de verdad es pequeña."
+      },
       "correctIndex": 1
     },
     {
@@ -1404,6 +1416,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Llegó is past, so ahorita means “just now”.",
+        "es": "«Llegó» es pasado, por eso ahorita es hace un momento."
+      },
       "correctIndex": 1
     },
     {
@@ -1443,6 +1459,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Estoy manejando is going on now, so ahorita means “right now”.",
+        "es": "«Estoy manejando» pasa ahora, por eso ahorita es en este momento."
+      },
       "correctIndex": 1
     },
     {
@@ -1482,6 +1502,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Camión ends in -n, so you add -cito: camioncito, without the accent.",
+        "es": "«Camión» termina en -n, por eso lleva -cito: camioncito, sin tilde."
+      },
       "correctIndex": 1
     },
     {
@@ -1521,6 +1545,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish does not write z before i, so taza becomes tacita.",
+        "es": "En español no se escribe z delante de i, por eso taza pasa a tacita."
+      },
       "correctIndex": 1
     }
   ]

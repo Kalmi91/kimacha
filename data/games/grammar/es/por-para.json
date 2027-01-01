@@ -637,6 +637,10 @@
           }
         }
       ],
+      "because": {
+        "en": "What for? To travel. An aim takes para.",
+        "es": "¿Para qué? Para viajar. Un objetivo lleva para."
+      },
       "correctIndex": 0
     },
     {
@@ -662,6 +666,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Why not? Because of the rain. A cause takes por.",
+        "es": "¿Por qué no? Por la lluvia. Una causa lleva por."
+      },
       "correctIndex": 1
     },
     {
@@ -687,6 +695,10 @@
         },
         { "text": { "en": "duration, how long", "es": "duración, cuánto tiempo" } }
       ],
+      "because": {
+        "en": "How long? Two weeks. A length of time takes por.",
+        "es": "¿Cuánto tiempo? Dos semanas. Una duración lleva por."
+      },
       "correctIndex": 2
     },
     {
@@ -712,6 +724,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You give the money and get the shirt. An exchange takes por.",
+        "es": "Das el dinero y recibes la camisa. Un cambio lleva por."
+      },
       "correctIndex": 0
     },
     {
@@ -737,6 +753,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Monday is the last day for it. A deadline takes para.",
+        "es": "El lunes es el último día. Un plazo lleva para."
+      },
       "correctIndex": 1
     },
     {
@@ -762,6 +782,10 @@
         },
         { "text": { "en": "recipient, who gets it", "es": "destinatario, quién lo recibe" } }
       ],
+      "because": {
+        "en": "You get the gift. The one who gets it takes para.",
+        "es": "Tú recibes el regalo. Quien recibe algo lleva para."
+      },
       "correctIndex": 2
     },
     {
@@ -787,6 +811,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Who wrote it? Cervantes. The doer takes por here.",
+        "es": "¿Quién lo escribió? Cervantes. Aquí el autor lleva por."
+      },
       "correctIndex": 0
     },
     {

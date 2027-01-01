@@ -268,5 +268,12 @@
  "deck::gerundio::dormir::gerundio": "aludni (gerundium)",
  "deck::gerundio::morir::gerundio": "meghalni (gerundium)",
  "deck::gerundio::leer::gerundio": "olvasni (gerundium)",
- "deck::gerundio::ir::gerundio": "menni (gerundium)"
+ "deck::gerundio::ir::gerundio": "menni (gerundium)",
+ "Hablar ends in -ar, so take off -ar and add -ando.": "A hablar -ar végű: az -ar helyére -ando kerül.",
+ "Vivir ends in -ir, so take off -ir and add -iendo.": "A vivir -ir végű: az -ir helyére -iendo kerül.",
+ "In leer the i would stand between two vowels, so it is written y: leyendo.": "A leer szónál az i két magánhangzó közé kerülne, ezért y lesz belőle: leyendo.",
+ "In dormir the o turns into u: durmiendo.": "A dormir o-jából u lesz: durmiendo.",
+ "Trabajar ends in -ar, so it takes -ando.": "A trabajar -ar végű, ezért -ando jár hozzá.",
+ "In decir the e turns into i: diciendo.": "A decir e-jéből i lesz: diciendo.",
+ "Comer ends in -er, so it takes -iendo.": "A comer -er végű, ezért -iendo jár hozzá."
 }

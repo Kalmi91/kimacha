@@ -1184,6 +1184,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ojalá is “I hope”, and a wish takes llueva, not llueve.",
+        "es": "«Ojalá» es un deseo, y un deseo lleva llueva, no llueve."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1227,6 +1231,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A lo mejor is “maybe”, but it always takes the normal form: llueve.",
+        "es": "«A lo mejor» siempre lleva la forma normal: llueve."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1270,6 +1278,10 @@
           }
         }
       ],
+      "because": {
+        "en": "No sé shows how unsure you are, so venga.",
+        "es": "«No sé» muestra que dudas mucho, por eso venga."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1313,6 +1325,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Creo que sí shows you are almost sure, so está.",
+        "es": "«Creo que sí» muestra que estás casi seguro, por eso está."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1356,6 +1372,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Both parts are about me, and still it is pueda: ojalá never changes its rule.",
+        "es": "Las dos partes hablan de mí, y aun así es pueda: con ojalá siempre es así."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1399,6 +1419,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After a lo mejor comes the normal form: viene, never venga.",
+        "es": "Después de a lo mejor va la forma normal: viene, nunca venga."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1442,6 +1466,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Lo dudo shows you do not believe it, so gane.",
+        "es": "«Lo dudo» muestra que no lo crees, por eso gane."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",

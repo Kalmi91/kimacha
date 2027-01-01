@@ -947,6 +947,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I get myself up: me levanto. Both me and -o mean “I”.",
+        "es": "Me levanto yo: tanto me como -o indican yo."
+      },
       "correctIndex": 0
     },
     {
@@ -986,6 +990,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He showers himself: se ducha. Without se he would wash someone else.",
+        "es": "Se ducha él mismo. Sin se, ducharía a otra persona."
+      },
       "correctIndex": 1
     },
     {
@@ -1025,6 +1033,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We see each other. “Each other” for us is nos.",
+        "es": "Yo te veo y tú me ves: eso es nos vemos."
+      },
       "correctIndex": 0
     },
     {
@@ -1064,6 +1076,10 @@
           }
         }
       ],
+      "because": {
+        "en": "They put themselves to bed: se. The -n shows several people.",
+        "es": "Se acuestan ellos mismos: se. La -n muestra que son varios."
+      },
       "correctIndex": 1
     },
     {
@@ -1103,6 +1119,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You wash yourself: te duchas. Te and -s both mean “you”.",
+        "es": "Te duchas tú: te y la -s indican tú."
+      },
       "correctIndex": 1
     },
     {
@@ -1142,6 +1162,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Quedarse is “to stay”, and for me it is me quedo.",
+        "es": "«Quedarse» es no irse, y conmigo es me quedo."
+      },
       "correctIndex": 0
     },
     {

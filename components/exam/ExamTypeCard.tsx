@@ -21,6 +21,7 @@ import { stripSentencePunct } from '@/lib/sentenceCards';
 import { useTheme } from '@/lib/ThemeContext';
 import ExamButton from './ExamButton';
 import InlineAction from '@/components/learn/InlineAction';
+import TermPopup from './TermPopup';
 
 // word or sentence typing. After a correct answer there is NO feedback, the exam moves on; after a
 // wrong (or "I don't know") answer it shows the correct one, and "Next" moves on. No sound: the
@@ -46,11 +47,13 @@ type Props = {
   instant?: boolean;
   /** After a wrong typed answer: the learner's own text and the right one one under the other, the differing letters marked (the grammar tests). */
   showDiff?: boolean;
-  /** FB861: a grammar term inside the prompt; tapping it shows its definition. */
+  /** FB861: a grammar term inside the prompt; tapping it asks first, then shows its definition in a window, and the task counts as wrong from then on. */
   term?: { text: string; definition: string };
-  /** `given`: what was typed (absent for "I don't know"). */
-  onDone: (correct: boolean, given?: string) => void;
+  /** `given`: what was typed (absent for "I don't know"). `lookedUp`: the term was looked up, so `correct` is false; what the answer itself was. */
+  onDone: (correct: boolean, given?: string, lookedUp?: LookedUp) => void;
 };
+
+export type LookedUp = 'right' | 'wrong';
 
 export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, alsoRight, sentence, targetLang, strictAccents, keepUmlauts = false, term, instant = false, showDiff = false, onDone }: Props) {
   const { theme } = useTheme();
@@ -59,6 +62,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
   const s = t();
   const [typed, setTyped] = useState('');
   const [termOpen, setTermOpen] = useState(false);
+  const [lookedUp, setLookedUp] = useState(false);
   const termAt = term ? prompt.indexOf(term.text) : -1;
   const [missed, setMissed] = useState(false);
   const check = () => {
@@ -69,10 +73,11 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
         : gradePcicAnswer(typed, target, strictAccents, targetLang);
       return suggestedGrade(grade) === 'good';
     }) || !!alsoRight?.(typed);
-    if (ok || instant) onDone(ok, typed);
+    if (lookedUp && (ok || instant)) onDone(false, typed, ok ? 'right' : 'wrong');
+    else if (ok || instant) onDone(ok, typed);
     else setMissed(true);
   };
-  const giveUp = () => (instant ? onDone(false) : setMissed(true));
+  const giveUp = () => (instant ? (lookedUp ? onDone(false, undefined, 'wrong') : onDone(false)) : setMissed(true));
 
   // Check (and Next after a wrong answer) is a bar docked above the keyboard, as on the word card (DockSlot).
   const { docked, padBottom } = useDockedAction(
@@ -110,7 +115,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
                 testID="exam-term"
                 accessibilityRole="button"
                 accessibilityHint={s.grammar.termHint}
-                onPress={() => setTermOpen((v) => !v)}
+                onPress={() => setTermOpen(true)}
                 style={{ textDecorationLine: 'underline' }}
               >
                 {term.text}
@@ -120,9 +125,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
           )}
         </Text>
         {term && termOpen ? (
-          <Text testID="exam-term-definition" style={[styles.hint, { color: colors.textMuted, marginTop: spacing.sm }]}>
-            {term.definition}
-          </Text>
+          <TermPopup definition={term.definition} shown={lookedUp} onShow={() => setLookedUp(true)} onClose={() => setTermOpen(false)} />
         ) : null}
         {hint ? (
           <Text testID="exam-hint" style={[styles.hint, { color: colors.textMuted }]}>

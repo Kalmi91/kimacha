@@ -900,6 +900,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Puebla is not where I am, so they go: van.",
+        "es": "Puebla no es donde estoy yo, por eso es van."
+      },
       "correctIndex": 0
     },
     {
@@ -939,6 +943,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You come to my place, toward me: vienes.",
+        "es": "Te mueves hacia mi casa, hacia mí: vienes."
+      },
       "correctIndex": 1
     },
     {
@@ -978,6 +986,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We go together to another place, so llevo.",
+        "es": "Vamos juntos a otro lugar, por eso llevo."
+      },
       "correctIndex": 2
     },
     {
@@ -1017,6 +1029,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The book should come here, to me: trae.",
+        "es": "El libro tiene que llegar aquí, a mí: trae."
+      },
       "correctIndex": 0
     },
     {
@@ -1056,6 +1072,10 @@
           }
         }
       ],
+      "because": {
+        "en": "English says “I'm coming”, but in Spanish I go to you: voy.",
+        "es": "Yo me muevo hacia ti, por eso digo voy, nunca vengo."
+      },
       "correctIndex": 1
     },
     {
@@ -1095,6 +1115,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Aquí is where I am, so viene.",
+        "es": "«Aquí» es donde estoy yo, por eso viene."
+      },
       "correctIndex": 2
     },
     {
@@ -1134,6 +1158,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The dessert arrives at my place with you: traes.",
+        "es": "El postre llega a mi casa contigo: traes."
+      },
       "correctIndex": 1
     }
   ]

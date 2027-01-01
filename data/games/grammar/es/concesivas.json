@@ -940,6 +940,10 @@
           }
         }
       ],
+      "because": {
+        "en": "That he is sleepy is a fact, so tiene. Aunque means “although” here.",
+        "es": "Que tiene sueño es un hecho, por eso tiene."
+      },
       "correctIndex": 0
     },
     {
@@ -979,6 +983,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nobody knows yet if it will be cold, so haga: “even if”.",
+        "es": "Todavía no se sabe si hará frío, por eso haga."
+      },
       "correctIndex": 1
     },
     {
@@ -1018,6 +1026,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A noun follows, so a pesar de is enough, with no que.",
+        "es": "Sigue un sustantivo, por eso basta a pesar de, sin que."
+      },
       "correctIndex": 1
     },
     {
@@ -1057,6 +1069,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A whole sentence with a verb follows, so you need que.",
+        "es": "Sigue una frase con verbo, por eso hace falta que."
+      },
       "correctIndex": 2
     },
     {
@@ -1096,6 +1112,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Por más que means “however much you do it”, and nothing will change.",
+        "es": "«Por más que» quiere decir: hazlo cuanto quieras, no cambia nada."
+      },
       "correctIndex": 2
     },
     {
@@ -1135,6 +1155,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The price does not matter to me, so sea.",
+        "es": "El precio no me importa, por eso sea."
+      },
       "correctIndex": 2
     },
     {
@@ -1174,6 +1198,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It really was late, a fact, so era.",
+        "es": "De verdad era tarde, es un hecho, por eso era."
+      },
       "correctIndex": 1
     },
     {

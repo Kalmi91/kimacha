@@ -870,6 +870,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I want, but you should come. A wish for someone else takes vengas.",
+        "es": "Yo quiero, pero vienes tú. Un deseo para otra persona lleva vengas."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -910,6 +914,10 @@
           }
         }
       ],
+      "because": {
+        "en": "With no creo que you are not sure, so sea.",
+        "es": "Con no creo que no estás seguro, por eso sea."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -950,6 +958,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Creo que says what you hold true, so the normal form: tiene.",
+        "es": "«Creo que» dice lo que tienes por cierto, por eso la forma normal: tiene."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -990,6 +1002,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I want and I eat, the same person, so no que: quiero comer.",
+        "es": "Quiero yo y como yo, la misma persona, por eso sin que: quiero comer."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -1030,6 +1046,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Dudo que is doubt, so vengan.",
+        "es": "«Dudo que» es una duda, por eso vengan."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -1070,6 +1090,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is a fact, so the normal form: llueve.",
+        "es": "Es un hecho, por eso la forma normal: llueve."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -1110,6 +1134,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I am glad and I am here, the same person, so estar.",
+        "es": "Me alegro yo y estoy yo aquí, la misma persona, por eso estar."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },

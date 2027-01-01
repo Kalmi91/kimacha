@@ -925,6 +925,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Que works for people and things, and it is always right without a preposition.",
+        "es": "«Que» sirve para personas y cosas, siempre que no haya preposición."
+      },
       "correctIndex": 1
     },
     {
@@ -964,6 +968,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Que already stands for the book, so you do not add lo.",
+        "es": "«Que» ya es el libro, por eso no se añade lo."
+      },
       "correctIndex": 1
     },
     {
@@ -1003,6 +1011,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After con, a person is quien.",
+        "es": "Después de con, una persona es quien."
+      },
       "correctIndex": 0
     },
     {
@@ -1042,6 +1054,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The neighbors are several, so quienes.",
+        "es": "Los vecinos son varios, por eso quienes."
+      },
       "correctIndex": 1
     },
     {
@@ -1081,6 +1097,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The city is a place, so donde, “where”.",
+        "es": "La ciudad es un lugar, por eso donde."
+      },
       "correctIndex": 2
     },
     {
@@ -1120,6 +1140,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After a, a person is quien.",
+        "es": "Después de a, una persona es quien."
+      },
       "correctIndex": 1
     },
     {
@@ -1159,6 +1183,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The part between commas is extra information. Here both que and quien are right.",
+        "es": "Lo que va entre comas es información extra. Aquí valen que y quien."
+      },
       "correctIndex": 1
     },
     {

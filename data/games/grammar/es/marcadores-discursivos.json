@@ -1045,6 +1045,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You would expect them to stay home, but they went: sin embargo is “but still”.",
+        "es": "Con lluvia uno se queda en casa, pero salieron: sin embargo es «pero aun así»."
+      },
       "correctIndex": 0
     },
     {
@@ -1084,6 +1088,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The second part is the result of the first: por lo tanto is “therefore”.",
+        "es": "La segunda parte es el resultado de la primera."
+      },
       "correctIndex": 1
     },
     {
@@ -1123,6 +1131,10 @@
           }
         }
       ],
+      "because": {
+        "en": "En cuanto a only says what you will talk about: “as for the prices”.",
+        "es": "«En cuanto a» solo anuncia de qué vas a hablar."
+      },
       "correctIndex": 2
     },
     {
@@ -1162,6 +1174,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Expensive, yet approved: no obstante is a formal “but still”.",
+        "es": "Es caro y aun así lo aprobaron: no obstante es un pero formal."
+      },
       "correctIndex": 0
     },
     {
@@ -1201,6 +1217,10 @@
           }
         }
       ],
+      "because": {
+        "en": "No job, and the result: he looked for one. Así que is the everyday “so”.",
+        "es": "No tenía trabajo, y el resultado fue buscar otro."
+      },
       "correctIndex": 1
     },
     {
@@ -1240,6 +1260,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Es decir says the same thing again in other words: “that is”.",
+        "es": "«Es decir» repite lo mismo con otras palabras."
+      },
       "correctIndex": 2
     },
     {
@@ -1279,6 +1303,10 @@
           }
         }
       ],
+      "because": {
+        "en": "En cambio puts two people side by side: one studies, the other does not.",
+        "es": "«En cambio» compara a dos personas: uno estudia y el otro no."
+      },
       "correctIndex": 0
     },
     {

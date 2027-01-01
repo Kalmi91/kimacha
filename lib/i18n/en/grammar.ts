@@ -95,6 +95,13 @@ export default {
     matchExtraHint: 'On each side there is one item with no match.',
     formHint: 'Type the correct form',
     termHint: 'Tap to see what this term means',
+    termAsk: 'If we show you what it means, this sentence counts as wrong.',
+    termAskSure: 'Do you still want to see it?',
+    termYes: 'Yes',
+    termNo: 'No',
+    termOk: 'Got it',
+    termWrong: 'Counts as wrong',
+    termRight: 'Your answer is right, but you looked up the word.',
     showTable: 'Table',
     check: 'Check',
     // tense rewrite drill.

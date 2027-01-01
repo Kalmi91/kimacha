@@ -1246,6 +1246,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Picture tomorrow at this hour: the arriving is already behind you.",
+        "es": "Imagina mañana a esta hora: la llegada ya pasó."
+      },
       "correctIndex": 0
     },
     {
@@ -1285,6 +1289,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I did not go, I was sick. Habría ido says what did not happen.",
+        "es": "No fui, estaba enfermo. «Habría ido» dice lo que no pasó."
+      },
       "correctIndex": 1
     },
     {
@@ -1324,6 +1332,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He said “habré terminado”. Told later, habré becomes habría.",
+        "es": "Dijo «habré terminado». Contado después, habré pasa a habría."
+      },
       "correctIndex": 2
     },
     {
@@ -1363,6 +1375,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is over now, you only say what you would have done.",
+        "es": "Ya pasó, solo dices lo que tú habrías hecho."
+      },
       "correctIndex": 0
     },
     {
@@ -1402,6 +1418,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Los goes before habré and never between habré and leído.",
+        "es": "«Los» va antes de habré, nunca entre habré y leído."
+      },
       "correctIndex": 2
     },
     {
@@ -1441,6 +1461,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Look back from ten o'clock: the leaving is already done.",
+        "es": "Mira desde las diez: la salida ya pasó."
+      },
       "correctIndex": 1
     },
     {
@@ -1480,6 +1504,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We did not arrive on time. Habríamos llegado says what did not happen.",
+        "es": "No llegamos a tiempo. «Habríamos llegado» dice lo que no pasó."
+      },
       "correctIndex": 0
     },
     {

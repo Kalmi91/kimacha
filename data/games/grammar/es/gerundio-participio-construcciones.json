@@ -1047,6 +1047,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Driving and talking happen at the same time.",
+        "es": "Manejar y hablar pasan al mismo tiempo."
+      },
       "correctIndex": 0
     },
     {
@@ -1086,6 +1090,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Estando enfermo means “because I was ill”.",
+        "es": "«Estando enfermo» quiere decir «porque estaba enfermo»."
+      },
       "correctIndex": 1
     },
     {
@@ -1125,6 +1133,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Practicando means “if you practise”.",
+        "es": "«Practicando» quiere decir «si practicas»."
+      },
       "correctIndex": 2
     },
     {
@@ -1164,6 +1176,10 @@
           }
         }
       ],
+      "because": {
+        "en": "First the house was sold, then they left. Casa is feminine, so vendida.",
+        "es": "Primero se vendió la casa y luego se fueron. «Casa» es femenino: vendida."
+      },
       "correctIndex": 0
     },
     {
@@ -1203,6 +1219,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Dicho esto means “after this was said”.",
+        "es": "«Dicho esto» quiere decir «después de decir esto»."
+      },
       "correctIndex": 1
     },
     {
@@ -1242,6 +1262,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The bill is paid and off my mind. Cuenta is feminine, so pagada.",
+        "es": "La cuenta ya quedó lista. «Cuenta» es femenino: pagada."
+      },
       "correctIndex": 2
     },
     {
@@ -1281,6 +1305,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He got on after buying the ticket. For the next step use y + verb, not -ndo.",
+        "es": "Subió después de comprar. Para el paso siguiente se usa y + verbo, no -ndo."
+      },
       "correctIndex": 0
     },
     {

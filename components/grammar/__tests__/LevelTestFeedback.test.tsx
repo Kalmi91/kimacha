@@ -72,6 +72,15 @@ describe('the reason under the correct answer (FB641)', () => {
   });
 });
 
+describe('every line of the panel stands in the middle (FB913)', () => {
+  it.each([true, false])('answer right: %s', (ok) => {
+    show(od01(), ok);
+    const lines = within(screen.getByTestId('level-test-feedback-box')).getAllByTestId(/^level-test-feedback-(sentence|question|given|answer|tr|why|badge)$/);
+    expect(lines.length).toBeGreaterThan(3);
+    for (const l of lines) if (l.props.testID !== 'level-test-feedback-badge') expect(StyleSheet.flatten(l.props.style).textAlign).toBe('center');
+  });
+});
+
 describe('Accept as correct (FB732)', () => {
   it('a wrong answer with onAccept shows the button above Next, and pressing it calls onAccept', () => {
     const onAccept = jest.fn();
