@@ -35,9 +35,10 @@ test('every required name is a job that runs on each push to main', () => {
   for (const name of REQUIRED) {
     const wf = workflows.find((s) => s.split('\n').some((l) => l.trim() === `name: ${name}`));
     assert.ok(wf, `no job is called "${name}"`);
-    const on = wf.slice(wf.indexOf('\non:'), wf.indexOf('\npermissions:'));
-    assert.match(on, /push:\s+branches: \[main\]/);
-    assert.doesNotMatch(on, /paths/, `${name} would be missing on some commits`);
+    // paths may narrow the pull requests (emulator.yml), never the pushes to main
+    const push = /\n  push:\n((?: {4}.*\n)+)/.exec(wf)?.[1] ?? '';
+    assert.match(push, /branches: \[main\]/);
+    assert.doesNotMatch(push, /paths/, `${name} would be missing on some commits`);
   }
 });
 

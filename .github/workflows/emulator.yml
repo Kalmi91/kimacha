@@ -1,0 +1,191 @@
+name: Emulator
+
+# The installed app on an Android emulator, on a small and a big phone with the three-button bar (scripts/emulator/check.mjs).
+# Everything here is public: no secret is used, and scripts/emulator/build.mjs refuses to build with one.
+
+on:
+  push:
+    branches: [main]
+  # A pull request only when it changes the native part of the app or this check: a build and the runs take about 50 minutes.
+  pull_request:
+    paths:
+      - .github/workflows/emulator.yml
+      - scripts/emulator/**
+      - scripts/app-update.mjs
+      - scripts/lib/appUpdate.cjs
+      - app.json
+      - package-lock.json
+      - plugins/**
+      - modules/**
+      - lib/selfUpdate.ts
+      - cloud/updates.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: emulator-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The release app of this commit, and of the version that is on the phones now (scripts/emulator/live-app.json).
+  # Unchanged sources take the app of an earlier run from the cache.
+  app:
+    name: App (${{ matrix.which }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        which: [new, live]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Which sources
+        id: src
+        run: |
+          if [ "${{ matrix.which }}" = live ]; then
+            sha=$(node -p "require('./scripts/emulator/live-app.json').commit")
+          else
+            sha=$GITHUB_SHA
+          fi
+          # tests, checks and workflows are not in the app
+          key=$({ git ls-tree -r "$sha" -- . | grep -vE '	(\.github/|docs/|store/|cloud/|test-utils/|scripts/(emulator/|__tests__|audit|release|ui-overlap|web-|skew|theme)|.*/__tests__/)'; cat scripts/emulator/build.mjs; } | sha256sum | cut -c1-24)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "key=emulator-app-${{ matrix.which }}-$key" >> "$GITHUB_OUTPUT"
+
+      - name: The same app from an earlier run
+        id: cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0
+        with:
+          path: out
+          key: ${{ steps.src.outputs.key }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd  # v4.0.4
+        if: steps.cache.outputs.cache-hit != 'true'
+
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/tool out
+          cp -r scripts/emulator /tmp/tool/
+          git checkout -q --detach "${{ steps.src.outputs.sha }}"
+          npm ci
+          if [ "${{ matrix.which }}" = live ]; then
+            node /tmp/tool/emulator/build.mjs apk out/live.apk
+          else
+            # the update first: it needs only the JS, and --code below is for the APK alone
+            node /tmp/tool/emulator/build.mjs js out/js
+            git checkout -q -- .
+            node /tmp/tool/emulator/build.mjs apk out/new.apk --code 9000
+          fi
+          df -h / | tail -1
+
+      # A small update cannot change the native part: then only the way over a new APK is tried.
+      - name: Can this commit go out as a small update
+        if: matrix.which == 'new'
+        run: |
+          rm -f out/native-same
+          live=$(git show "$GITHUB_SHA:scripts/emulator/live-app.json" | node -p "JSON.parse(require('fs').readFileSync(0)).commit")
+          if git diff --quiet "$live" "$GITHUB_SHA" -- app.json package-lock.json plugins modules 'scripts/patch-*' assets/word-art/line assets/word-art/sweet assets/word-art/radio assets/word-art/race assets/word-art/folk; then touch out/native-same; else git diff --stat "$live" "$GITHUB_SHA" -- app.json package-lock.json plugins modules 'scripts/patch-*' assets/word-art/line assets/word-art/sweet assets/word-art/radio assets/word-art/race assets/word-art/folk | tail -5; fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: app-${{ matrix.which }}
+          path: out/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  phone:
+    name: ${{ matrix.run }}, ${{ matrix.phone }} phone
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      # 20 jobs at once is all this account has, for every workflow together
+      max-parallel: 3
+      matrix:
+        include:
+          - { run: typing, phone: small }
+          - { run: typing, phone: big }
+          - { run: update, phone: big }
+          - { run: looks, phone: small }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Fetch the apps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # one download stood still for 20 minutes once (31 Dec 2026); it takes 15 seconds
+          mkdir -p apps
+          for app in app-new app-live; do
+            for try in 1 2 3; do
+              if timeout 180 gh run download ${{ github.run_id }} --name "$app" --dir "part/$app-$try"; then
+                mv "part/$app-$try"/* apps/
+                continue 2
+              fi
+            done
+            exit 1
+          done
+
+      - name: Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          api=${{ matrix.phone == 'small' && 34 || 35 }}
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $tools/sdkmanager --licenses > /dev/null || true
+          $tools/sdkmanager --install emulator platform-tools "system-images;android-$api;google_apis;x86_64" > /dev/null
+          echo no | $tools/avdmanager create avd --force --name check --package "system-images;android-$api;google_apis;x86_64"
+
+      - name: Check
+        env:
+          PICTURES: '1'
+        run: node scripts/emulator/check.mjs --run ${{ matrix.run }} --phone ${{ matrix.phone }}
+
+      - name: Upload the pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: report-${{ matrix.run }}-${{ matrix.phone }}
+          path: emulator-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # One name for the release gate, whatever the number of runs.
+  emulator:
+    name: Emulator check
+    needs: phone
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every run is green
+        run: test "${{ needs.phone.result }}" = success
