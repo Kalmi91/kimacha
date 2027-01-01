@@ -125,6 +125,7 @@ commit keeps its own result, because any of them can be released.
 | --- | --- | --- |
 | `ci.yml` | push to `main`, pull request | `Static checks`: typecheck (the app and the Worker), lint, the data audits, the frozen-files and the new-APK check (pull request only), the tests of the check scripts. `Tests 1/4` to `4/4`: Jest, every test file in exactly one part. `Typecheck, lint, data and tests` is green when all of them are; on `main` it adds up the coverage of the parts and holds it to the threshold (`scripts/coverage-merge.mjs`) |
 | `smoke.yml` | push to `main`, pull request | `JS bundle`: the app bundled for Android and for the web with Metro, so a broken import or data file fails the check; the web build has to fit the limits of Cloudflare; the Play flavour must not have the feedback endpoint. Then that web build is tested in Chrome: `Release check` (`npm run release:check`), `UI overlap` (`npm run ui:overlap`, 10 parallel parts), `Skew check` (`npm run smoke:web-skew`, 4 parts) and `Web keyboard` (`npm run smoke:web-keyboard`, on an Android emulator) |
+| `emulator.yml` | push to `main`, pull request (only when the native part, the self-update or the check itself changes), manual | builds the release APK without any secret and drives it on an Android emulator, see [Emulator check](#emulator-check) |
 | `hygiene.yml` | push to `main`, pull request | no agent working documents, no file both tracked and ignored, Conventional Commits, no AI attribution lines, release tags exist |
 | `secret-scan.yml` | push to `main`, pull request, manual | gitleaks over the commits of the push or pull request (the full history when run by hand) |
 | `codeql.yml` | push to `main`, pull request, weekly, manual | CodeQL analysis of the JavaScript and TypeScript |
@@ -142,6 +143,26 @@ part of the normal release path.
 Phones get small updates that carry only JS and assets. A changed native part (`plugins/`, `modules/`, `patches/`, `app.json`, a package
 with Android code) or a changed picture in `assets/word-art/<look>/` blocks them until a new APK is out, so `npm run apk:check` fails such
 a pull request. When it is meant, put a line into a commit message: `Needs-new-apk: <why>`.
+
+### Emulator check
+
+`scripts/emulator/check.mjs` installs the release app on two emulators with the three-button bar, a small phone (720 x 1280, Android
+14) and a big one (1080 x 2400, Android 15), and uses it like a learner. It is there for what Jest and a browser cannot see:
+
+- `typing`: the first start, word cards, sentences, a story, dictation and the feedback form with the phone's own keyboard, large
+  text, every screen, and progress after a new start
+- `update`: from the app that is on the phones (`scripts/emulator/live-app.json`) with a small update and with the new APK, both
+  through the app's own updater and the code of the update server; progress must stay
+- `looks`: a start in every look
+
+A fault that got out once gets its own check there; the `guards` text names it. `KNOWN` in `check.mjs` lists the old faults that are
+still open: they are shown but do not turn the run red. The result is a table on the run's page, with pictures as an artifact.
+
+It cannot see how something sounds, what a phone maker changes in Android, a full or slow phone, the microphone or the live server,
+so new parts still get a look by hand. After an APK release put its `versionCode` and commit into `live-app.json`.
+
+The repository is public, so everything this workflow builds is too: `scripts/emulator/build.mjs` refuses to run with an
+`EXPO_PUBLIC_*` value set, and the update key in it is a dummy.
 
 ## Release process
 

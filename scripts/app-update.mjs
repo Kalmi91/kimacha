@@ -1,12 +1,10 @@
 #!/usr/bin/env node
 // Publishes an update of the sideload app (lib/selfUpdate.ts) to the R2 bucket; cloud/updates.ts serves it to the phones.
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { brotliCompressSync, constants } from 'node:zlib';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -15,7 +13,7 @@ import { releaseGate } from './release-gate.mjs';
 
 const require = createRequire(import.meta.url);
 const { LIMIT_BYTES, bytesAfter } = require('./lib/bookUpload.cjs');
-const { emptyNotebook, sha256, readZipEntry, cut, manifestOf, assetsToSend, enterUpdate, unused, whyNotJs } = require('./lib/appUpdate.cjs');
+const { emptyNotebook, sha256, readZipEntry, cut, packJs, enterUpdate, unused, whyNotJs } = require('./lib/appUpdate.cjs');
 const { LOOKS } = require('../plugins/withWordArt.js');
 
 const HELP = `Publishes an update of the sideload app. Without --send it only says what it would do.
@@ -139,29 +137,8 @@ async function js(notebook, runtime, send) {
   // --clear: Metro does not key its cache on the EXPO_PUBLIC_* variables
   execFileSync(process.execPath, ['-r', join(ROOT, 'scripts/limit-open-files.cjs'), ...expo, 'export', '--platform', 'android', '--clear', '--output-dir', out], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
   const expoClient = JSON.parse(execFileSync(process.execPath, [...expo, 'config', '--type', 'public', '--json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8 }));
-  const { bundle, assets: exported } = JSON.parse(readFileSync(join(out, 'metadata.json'), 'utf8')).fileMetadata.android;
-
-  const code = readFileSync(join(out, bundle));
-  const seen = new Set();
-  const assets = exported
-    .map(({ path, ext }) => ({ md5: basename(path), ext, path: join(out, path) }))
-    .filter(({ md5 }) => !seen.has(md5) && seen.add(md5))
-    .map((asset) => {
-      const data = readFileSync(asset.path);
-      return { ...asset, bytes: data.length, sha256: sha256(data) };
-    });
-  const launch = { md5: createHash('md5').update(code).digest('hex'), sha256: sha256(code), ext: 'bundle' };
-  const manifest = manifestOf({ runtime, launch, assets, expoClient, baseUrl: BASE_URL });
-
-  const small = (data) => brotliCompressSync(data, { params: { [constants.BROTLI_PARAM_QUALITY]: 9, [constants.BROTLI_PARAM_LGWIN]: 24, [constants.BROTLI_PARAM_SIZE_HINT]: data.length } });
-  const compressed = small(code);
-  const packedManifest = small(Buffer.from(JSON.stringify(manifest)));
-  const files = [
-    { key: `app/file/${launch.sha256}`, bytes: compressed.length, data: compressed, type: 'application/javascript', encoding: 'br' },
-    ...assetsToSend(assets, notebook.apks[runtime].present).map(({ path, bytes, sha256: hash }) => ({ key: `app/file/${hash}`, bytes, path, type: 'application/octet-stream' })),
-    { key: `app/js/${manifest.id}/manifest.json`, bytes: packedManifest.length, data: packedManifest, type: 'application/expo+json', encoding: 'br' },
-  ];
-  console.log(`JS update for build ${runtime}: ${mb(compressed.length)} of code, ${files.length - 2} new asset(s) of ${assets.length}`);
+  const { manifest, assets, files, codeBytes } = packJs({ out, runtime, expoClient, baseUrl: BASE_URL, present: notebook.apks[runtime].present });
+  console.log(`JS update for build ${runtime}: ${mb(codeBytes)} of code, ${files.length - 2} new asset(s) of ${assets.length}`);
   await publish(
     enterUpdate(notebook, runtime, { id: manifest.id, files: files.map((file) => file.key), assets }),
     files,
