@@ -14,6 +14,7 @@ import type { GrammarMiss } from '@/lib/grammar/roundMiss';
 import { Card } from '@/components/grammar/Brutal';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import LevelTestFeedback, { TableView } from '@/components/grammar/LevelTestFeedback';
+import type { LookedUp } from '@/components/exam/ExamTypeCard';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
@@ -66,7 +67,7 @@ export default function LevelPractice({
   const [right, setRight] = useState(0);
   // the XP the answer on screen gave (FB591); 0 shows nothing
   const [, setEarned] = useState(0);
-  const [result, setResult] = useState<{ ok: boolean; given?: string } | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; given?: string; lookedUp?: LookedUp } | null>(null);
   // every wrong answer of the run, for the "Mistakes:" list of the end screen
   const [misses, setMisses] = useState<GrammarMiss[]>([]);
   const retried = useRef(new Set<string>());
@@ -85,11 +86,11 @@ export default function LevelPractice({
   const done = index >= queue.length;
   const cur = done ? null : queue[index];
 
-  const answered = (ok: boolean, given?: string) => {
+  const answered = (ok: boolean, given?: string, lookedUp?: LookedUp) => {
     if (!cur) return;
     Keyboard.dismiss();
-    setResult({ ok, given });
-    if (!ok) setMisses((m) => [...m, { prompt: cur.q.review.question, given: given ?? null, correct: cur.q.review.answer }]);
+    setResult({ ok, given, lookedUp });
+    if (!ok) setMisses((m) => [...m, { prompt: cur.q.review.question, given: lookedUp === 'right' ? null : given ?? null, correct: cur.q.review.answer }]);
     setEarned(0);
     if (ok) {
       setRight((n) => n + 1);
@@ -195,7 +196,7 @@ export default function LevelPractice({
     );
   } else if (result && cur) {
     body = (
-      <LevelTestFeedback q={cur.q} topicTitle={topicTitle} ok={result.ok} given={result.given} onNext={next} onRule={onRule} onAccept={accept} acceptTestID="level-practice-accept" replay={cur.q.say ? () => speak(cur.q.say!, speechLang(learnedLang)) : undefined} />
+      <LevelTestFeedback q={cur.q} topicTitle={topicTitle} ok={result.ok} given={result.given} lookedUp={result.lookedUp} onNext={next} onRule={onRule} onAccept={accept} acceptTestID="level-practice-accept" replay={cur.q.say ? () => speak(cur.q.say!, speechLang(learnedLang)) : undefined} />
     );
   } else if (cur) {
     body = (

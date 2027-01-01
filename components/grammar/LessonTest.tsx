@@ -23,6 +23,7 @@ import { localDateString } from '@/lib/usageStats';
 import { Card } from '@/components/grammar/Brutal';
 import ResultBadge from '@/components/ResultBadge';
 import ExamButton from '@/components/exam/ExamButton';
+import type { LookedUp } from '@/components/exam/ExamTypeCard';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -111,7 +112,7 @@ export default function LessonTest({
   const [answers, setAnswers] = useState<Answered[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   // the answer just given: the shared feedback shows until Next (then the answer is counted)
-  const [shown, setShown] = useState<{ ok: boolean; given?: string } | null>(null);
+  const [shown, setShown] = useState<{ ok: boolean; given?: string; lookedUp?: LookedUp } | null>(null);
   // A hardware Back on a question asks like the ✕, and Back on the question keeps going where the test stood (the
   // answers given so far count); on the result it is left to the navigator.
   useBackAsksBeforeLeave(phase !== 'result' && strictReady && questions.length > 0, (update) =>
@@ -147,10 +148,10 @@ export default function LessonTest({
   };
 
   // the XP of a right answer is awarded at answer time (as before the shared feedback); Next only counts the answer
-  const onAnswer = (ok: boolean, given?: string) => {
+  const onAnswer = (ok: boolean, given?: string, lookedUp?: LookedUp) => {
     setEarned(0);
     if (ok) awardXpThen('grammar', questions[index].id, setEarned);
-    setShown({ ok, given });
+    setShown({ ok, given, lookedUp });
   };
 
   // Next counts an answer once: a double tap (same round and question) is ignored
@@ -252,7 +253,7 @@ export default function LessonTest({
       />
       <DockSlotProvider host={dock}>
         {questions[index] && shown ? (
-          <LevelTestFeedback q={questions[index]} ok={shown.ok} given={shown.given} onNext={() => answered(shown.ok)} />
+          <LevelTestFeedback q={questions[index]} ok={shown.ok} given={shown.given} lookedUp={shown.lookedUp} onNext={() => answered(shown.ok)} />
         ) : questions[index] ? (
           <TestQuestionView
             key={`${topicId}:${index}:${questions[index].id}`}

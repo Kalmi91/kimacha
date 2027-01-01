@@ -46,6 +46,7 @@ import { Card } from '@/components/grammar/Brutal';
 import LevelPractice from '@/components/grammar/LevelPractice';
 import LevelTestFeedback from '@/components/grammar/LevelTestFeedback';
 import { ProgressBar } from '@/components/grammar/Themed';
+import type { LookedUp } from '@/components/exam/ExamTypeCard';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
@@ -78,6 +79,7 @@ interface Result {
   ok: boolean;
   /** What was pressed or typed. */
   given?: string;
+  lookedUp?: LookedUp;
   /** The Practice tasks for a wrong answer (built once, when it is given). */
   practice: LessonTestQuestion[];
 }
@@ -190,7 +192,7 @@ export default function LevelTestScreen() {
   const saveRound = (r: LevelRound | null) => enqueue(async () => void (await saveResumeValue(getDb(), levelRoundKey(pair, level), r)));
   const roundEnd = round.n >= LEVEL_ROUND_SIZE && !result;
 
-  const answered = (ok: boolean, given?: string) => {
+  const answered = (ok: boolean, given?: string, lookedUp?: LookedUp) => {
     if (!pendingQ) return;
     const { topicId } = current;
     const answer: EvidenceAnswer = { id: pendingQ.id, kind: pendingQ.kind, ok, at: localDateString() };
@@ -208,7 +210,7 @@ export default function LevelTestScreen() {
     };
     setRound(nextRound);
     saveRound(nextRound);
-    if (!ok) setMisses((m) => [...m, { prompt: pendingQ.review.question, given: given ?? null, correct: pendingQ.review.answer }]);
+    if (!ok) setMisses((m) => [...m, { prompt: pendingQ.review.question, given: lookedUp === 'right' ? null : given ?? null, correct: pendingQ.review.answer }]);
     const nextShown = nextShownPct(shown, levelPercent(ids, nextEvidence), ok);
     if (nextShown !== shown) {
       setShown(nextShown);
@@ -223,7 +225,7 @@ export default function LevelTestScreen() {
     Keyboard.dismiss();
     const lesson = ok ? undefined : lessonFor(data.learnedLang, topicId);
     const practiceTasks = lesson ? buildPractice(pendingQ, lesson, { learnedLang: data.learnedLang, contentLang: data.contentLang, seed }) : [];
-    setResult({ q: pendingQ, topicId, ok, given, practice: practiceTasks });
+    setResult({ q: pendingQ, topicId, ok, given, lookedUp, practice: practiceTasks });
     setEarned(0);
     if (ok) awardXpThen('levelTest', pendingQ.id, setEarned);
     // a right answer chimes first and the sentence follows; a wrong one is only read out
@@ -324,6 +326,7 @@ export default function LevelTestScreen() {
             topicTitle={titleOf(result.topicId)}
             ok={result.ok}
             given={result.given}
+            lookedUp={result.lookedUp}
             onNext={() => setResult(null)}
             replay={result.q.say ? () => say(result.q.say!, data.learnedLang) : undefined}
             onRule={() => router.push(`/grammar/${result.topicId}` as never)}

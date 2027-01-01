@@ -55,6 +55,7 @@ import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ItemAnswer from '@/components/grammar/ItemAnswer';
 import LevelTestFeedback, { DockNext } from '@/components/grammar/LevelTestFeedback';
 import { ProgressBar } from '@/components/grammar/Themed';
+import type { LookedUp } from '@/components/exam/ExamTypeCard';
 import TestQuestionView from '@/components/grammar/TestQuestionView';
 import ExamButton from '@/components/exam/ExamButton';
 import { missOfItem, type GrammarMiss } from '@/lib/grammar/roundMiss';
@@ -78,6 +79,7 @@ interface Result {
   cur: SmallCur;
   ok: boolean;
   given?: string;
+  lookedUp?: LookedUp;
 }
 
 // A double tap on Next must not answer the next question too (same guard as the Nagy teszt): for TAP_GUARD_MS after a new
@@ -296,7 +298,7 @@ function SmallTestLevel() {
     if (!ok && !mistyped && cur.role !== 'mini' && cur.role !== 'drill') {
       const f = v.find(cur.topic, cur.qid);
       const huTexts = data.contentLang === 'hu' && f?.item && isMatchItem(f.item) ? huPairTexts(f.item, huPairMap(data.learnedLang, cur.topic)) : null;
-      const miss: GrammarMiss | null = f?.q ? { prompt: f.q.review.question, given: result?.given ?? null, correct: f.q.review.answer } : f?.item ? missOfItem(f.item, data.contentLang, result?.given, huTexts) : null;
+      const miss: GrammarMiss | null = f?.q ? { prompt: f.q.review.question, given: result?.lookedUp === 'right' ? null : result?.given ?? null, correct: f.q.review.answer } : f?.item ? missOfItem(f.item, data.contentLang, result?.given, huTexts) : null;
       if (miss) setMisses((m) => [...m, miss]);
     }
     Keyboard.dismiss();
@@ -305,8 +307,8 @@ function SmallTestLevel() {
   };
 
   // the result card opens: the answer is saved at once, so the X on the card does not lose it
-  const show = (cur: SmallCur, ok: boolean, given?: Result['given']) => {
-    setResult({ cur, ok, given });
+  const show = (cur: SmallCur, ok: boolean, given?: string, lookedUp?: LookedUp) => {
+    setResult({ cur, ok, given, lookedUp });
     if (stRef.current) commit(markShown(stRef.current, ok));
   };
 
@@ -494,6 +496,7 @@ function SmallTestLevel() {
               topicTitle={titleOf(cur.topic)}
               ok={result.ok}
               given={result.given}
+              lookedUp={result.lookedUp}
               onNext={() => settle(result.ok)}
               onRule={() => router.push(`/grammar/${cur.topic}` as never)}
             />
@@ -540,7 +543,7 @@ function SmallTestLevel() {
               learnedLang={data.learnedLang}
               strictAccents={strictAccents}
               instant
-              onDone={(ok, given) => (guardOpen() ? show(cur, ok, given) : setRedo((n) => n + 1))}
+              onDone={(ok, given, lookedUp) => (guardOpen() ? show(cur, ok, given, lookedUp) : setRedo((n) => n + 1))}
             />
           ) : (
             <ScrollView contentContainerStyle={styles.drill} keyboardShouldPersistTaps="handled">

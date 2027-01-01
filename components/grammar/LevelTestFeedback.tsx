@@ -17,6 +17,7 @@ import InlineAction from '@/components/learn/InlineAction';
 import SpeakButton from '@/components/SpeakButton';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import type { LookedUp } from '@/components/exam/ExamTypeCard';
 import { useDockedAction } from '@/components/learn/DockSlot';
 
 // The card after EVERY answer in the level test (FB571, FB578-580, FB588, FB589): the test no longer moves on by itself.
@@ -27,13 +28,14 @@ import { useDockedAction } from '@/components/learn/DockSlot';
 export default function LevelTestFeedback({
   q,
   topicTitle,
-  ok,
+  ok: counted,
   given,
   onNext,
   onRule,
   practiceCount = 0,
   onPractice,
   onAccept,
+  lookedUp,
   acceptTestID = 'level-test-accept',
   replay,
 }: {
@@ -51,6 +53,8 @@ export default function LevelTestFeedback({
   onPractice?: () => void;
   /** "I mistyped" under the answer box after a wrong answer: the learner owns up to a typo, the answer counts as right. */
   onAccept?: () => void;
+  /** A grammar word of the question was looked up before the answer: it counts as wrong (`ok` is false), and what the answer itself was. */
+  lookedUp?: LookedUp;
   acceptTestID?: string;
   /** Speaks again what the screen read aloud at answer time (same text, same language); absent where the screen speaks nothing. */
   replay?: () => void;
@@ -65,6 +69,8 @@ export default function LevelTestFeedback({
   const { docked, padBottom } = useDockedAction({ tone: 'next', testID: 'level-test-next', onPress: onNext });
   const d = q.detail;
   const card = q.view.card;
+  // a right answer after a look at the word: it counts as wrong, but nothing in it is marked as a mistake
+  const ok = counted || lookedUp === 'right';
   const marks = card === 'type' || card === 'tiles';
   const diff = !ok && marks && given !== undefined && q.review.answer !== '' ? diffWords(given, q.review.answer) : null;
   // a typed answer: the wrong letters are marked, as under a word card (a tiles answer keeps the word marks)
@@ -118,7 +124,10 @@ export default function LevelTestFeedback({
             {topicTitle}
           </Text>
         ) : null}
-        <AnswerFeedbackBox correct={ok} testID="level-test-feedback-box" badgeLabel={ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
+        <AnswerFeedbackBox correct={counted} testID="level-test-feedback-box" badgeLabel={lookedUp ? t().grammar.termWrong : ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
+          {lookedUp === 'right' ? (
+            <Text testID="level-test-feedback-looked-up" style={[styles.line, { color: colors.text }]}>{t().grammar.termRight}</Text>
+          ) : null}
           {ok && d?.filled ? (
             <Text testID="level-test-feedback-sentence" style={[styles.question, { color: colors.text }]}>
               {d.filled.before}
@@ -186,7 +195,7 @@ export default function LevelTestFeedback({
           {replay && !g.brutal ? <SpeakButton testID="level-test-speak" onPress={replay} style={styles.speak} iconStyle={styles.speakIcon} /> : null}
         </AnswerFeedbackBox>
         {replay && g.brutal ? <SpeakButton testID="level-test-speak" onPress={replay} brutalStyle={styles.speakBrutal} /> : null}
-        {!ok && onAccept ? <MistypedButton testID={acceptTestID} onPress={onAccept} /> : null}
+        {!ok && !lookedUp && onAccept ? <MistypedButton testID={acceptTestID} onPress={onAccept} /> : null}
         {!ok && onPractice && practiceCount > 0 ? (
           <ExamButton testID="level-test-practice" secondary label={l.practiceButton(practiceCount)} onPress={onPractice} />
         ) : null}
