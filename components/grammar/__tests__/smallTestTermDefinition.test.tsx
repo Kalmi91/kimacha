@@ -21,14 +21,16 @@ function question() {
   return { q, lesson };
 }
 
-it('tapping "superlative" in the small-test question opens a window with the definition that says the task counts as wrong', () => {
+it('tapping "superlative" in the small-test question asks first, and shows the definition only after Yes', () => {
   const { q } = question();
   render(<TestQuestionView q={q} learnedLang="es" strictAccents={false} onDone={jest.fn()} />);
   expect(screen.getByTestId('exam-prompt')).toHaveTextContent(/superlative/);
   expect(screen.queryByTestId('exam-term-definition')).toBeNull();
   fireEvent.press(screen.getByTestId('exam-term'));
+  expect(screen.getByTestId('exam-term-ask')).toHaveTextContent('If we show you what it means, this sentence counts as wrong.');
+  expect(screen.queryByTestId('exam-term-definition')).toBeNull();
+  fireEvent.press(screen.getByTestId('exam-term-yes'));
   expect(screen.getByTestId('exam-term-definition').props.children).toBe(termDefinition('superlativo', 'en'));
-  expect(screen.getByTestId('exam-term-counts')).toHaveTextContent('This task now counts as wrong');
   fireEvent.press(screen.getByTestId('exam-term-ok'));
   expect(screen.queryByTestId('exam-term-popup')).toBeNull();
 });
@@ -39,20 +41,24 @@ it('tapping "gerundio" in the small-test question shows the definition', () => {
   const q = questionOfItem(lesson.items.find((i) => i.id === 'eg-form-03') as GrammarItem, lesson, 'es', 'en', 1)!;
   render(<TestQuestionView q={q} learnedLang="es" strictAccents={false} onDone={jest.fn()} />);
   fireEvent.press(screen.getByTestId('exam-term'));
+  fireEvent.press(screen.getByTestId('exam-term-yes'));
   expect(screen.getByTestId('exam-term-definition')).toHaveTextContent(/going on right now/);
 });
 
 it.each([
-  [false, 'el menor', [true, 'el menor']],
-  [true, 'el menor', [false, 'el menor', 'right']],
-  [true, 'el mayor', [false, 'el mayor', 'wrong']],
-])('word looked up: %s, typed "%s": a looked-up task never counts as right', (looked, typed, result) => {
+  ['', 'el menor', [true, 'el menor']],
+  ['no', 'el menor', [true, 'el menor']],
+  ['yes', 'el menor', [false, 'el menor', 'right']],
+  ['yes', 'el mayor', [false, 'el mayor', 'wrong']],
+])('answer in the window: "%s", typed "%s": only after Yes does the task count as wrong', (looked, typed, result) => {
   const { q } = question();
   const onDone = jest.fn();
   render(<TestQuestionView q={q} learnedLang="es" strictAccents={false} instant onDone={onDone} />);
   if (looked) {
     fireEvent.press(screen.getByTestId('exam-term'));
-    fireEvent.press(screen.getByTestId('exam-term-ok'));
+    fireEvent.press(screen.getByTestId(`exam-term-${looked}`));
+    if (looked === 'yes') fireEvent.press(screen.getByTestId('exam-term-ok'));
+    expect(screen.queryByTestId('exam-term-popup')).toBeNull();
   }
   fireEvent.changeText(screen.getByTestId('exam-input'), typed);
   fireEvent.press(screen.getByTestId('exam-check'));

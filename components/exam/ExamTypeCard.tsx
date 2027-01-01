@@ -44,7 +44,7 @@ type Props = {
   instant?: boolean;
   /** After a wrong typed answer: the learner's own text and the right one one under the other, the differing letters marked (the grammar tests). */
   showDiff?: boolean;
-  /** FB861: a grammar term inside the prompt; tapping it shows its definition in a window, and the task counts as wrong from then on. */
+  /** FB861: a grammar term inside the prompt; tapping it asks first, then shows its definition in a window, and the task counts as wrong from then on. */
   term?: { text: string; definition: string };
   /** `given`: what was typed (absent for "I don't know"). `lookedUp`: the term was looked up, so `correct` is false; what the answer itself was. */
   onDone: (correct: boolean, given?: string, lookedUp?: LookedUp) => void;
@@ -141,10 +141,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
                 testID="exam-term"
                 accessibilityRole="button"
                 accessibilityHint={s.grammar.termHint}
-                onPress={() => {
-                  setLookedUp(true);
-                  setTermOpen(true);
-                }}
+                onPress={() => setTermOpen(true)}
                 style={{ textDecorationLine: 'underline' }}
               >
                 {term.text}
@@ -154,7 +151,7 @@ export default function ExamTypeCard({ prompt, bottomPad, hint, answer, accept, 
           )}
         </Text>
         {term && termOpen ? (
-          <TermPopup definition={term.definition} onClose={() => setTermOpen(false)} />
+          <TermPopup definition={term.definition} shown={lookedUp} onShow={() => setLookedUp(true)} onClose={() => setTermOpen(false)} />
         ) : null}
         {hint ? (
           <Text testID="exam-hint" style={[styles.hint, { color: colors.textMuted }]}>
