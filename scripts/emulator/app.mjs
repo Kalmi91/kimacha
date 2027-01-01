@@ -67,6 +67,35 @@ export class App {
     return n;
   }
 
+  /** Taps what stands in a row that slides sideways (`row`), which may be past either edge of the screen. */
+  async tapInRow(row, spec) {
+    for (const way of [1, 1, 1, 1, -1, -1, -1, -1, -1, -1]) {
+      const n = Device.pick(await this.screen(), spec);
+      // an edge of it is not enough: the tap has to land on it
+      if (n && n.x2 - n.x1 > 40 * this.d.dp) return this.tap(spec);
+      const r = await this.find({ id: row });
+      if (!r) break;
+      const [y, mid, by] = [(r.y1 + r.y2) >> 1, (r.x1 + r.x2) >> 1, way * ((r.x2 - r.x1) >> 2)];
+      await this.d.sh(`input swipe ${mid + by} ${y} ${mid - by} ${y} 400`);
+      await sleep(900);
+    }
+    return this.tap(spec, 1000);
+  }
+
+  /** What may stand under the lower edge of a low phone: scrolls down to it. */
+  async findBelow(spec) {
+    let n = await this.find(spec, 8000);
+    for (let i = 0; i < 4; i++) {
+      // a strip of it is not enough to tap
+      if (n && n.y2 - n.y1 > 30 * this.d.dp) return n;
+      const x = this.d.width >> 1;
+      await this.d.sh(`input swipe ${x} ${Math.round(this.d.height * 0.65)} ${x} ${Math.round(this.d.height * 0.35)} 400`);
+      await sleep(900);
+      n = await this.find(spec, 2000);
+    }
+    return n;
+  }
+
   /** A learner cannot tap what the keyboard covers: they close it first. The node, where it is then. */
   async aboveKeys(n, spec) {
     const top = await this.d.keyboardTop();

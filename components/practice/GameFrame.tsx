@@ -7,6 +7,7 @@ import { SkinBackdrop } from '@/components/skins/Slots';
 import DockedAction, { DOCK_RESERVE, type DockedActionTone } from '@/components/learn/DockedAction';
 import { MIN_ANSWER_ROOM, dockScrollInsets } from '@/components/learn/dockScrollInsets';
 import { useDockLift } from '@/components/learn/useDockLift';
+import { useFieldAboveDock } from '@/components/learn/useFieldAboveDock';
 import LevelCounter from '@/components/practice/LevelCounter';
 import RoundHeader from '@/components/RoundHeader';
 import type { PcicTarget } from '@/data/pcic';
@@ -76,6 +77,10 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
   const [frameH, setFrameH] = useState(0);
   const [scrollTop, setScrollTop] = useState(0);
   const clipped = Boolean(footer) && kbHeight > 0 && frameH - scrollTop - footerH - dockLift >= MIN_ANSWER_ROOM;
+  // A very low phone (720 x 1280): between the header and the docked Check there is no room for the field, so the level counter
+  // goes away while typing. Counted from where the header ends with the counter in it, so taking it away cannot bring it back.
+  const [headerEnd, setHeaderEnd] = useState(0);
+  const counterAway = Boolean(dock) && !footer && kbHeight > 0 && frameH > 0 && headerEnd > 0 && frameH - headerEnd - dockH - dockLift < MIN_ANSWER_ROOM;
   const insets = dockScrollInsets(footer ? footerH : docked ? dockH : 0, docked || kbHeight > 0 ? dockLift : 0, kbHeight > 0 && !clipped);
   const scroll = useRef<ScrollView>(null);
   // A new dock action (e.g. Next after an answer) scrolls to the end, so the feedback under the options is not left
@@ -93,6 +98,9 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
     if (firstKeyboard.current) { firstKeyboard.current = false; return; }
     if (keepFieldAboveDock) scroll.current?.scrollToEnd({ animated: true });
   }, [keyboardOpen, keepFieldAboveDock]);
+  // what stands under the field (the microphone) must not push it out: the last word is the field's own place. A chat with a footer
+  // ends above the footer by itself (`clipped`).
+  const above = useFieldAboveDock({ scrollRef: scroll, kbHeight, dockH, dockLift, cardKey: currentCard, on: Boolean(dock) && !footer });
   return (
     <KeyboardAvoidingView
       testID={testID}
@@ -121,7 +129,11 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
             languagePair={pairOf(target)}
             currentCard={currentCard}
           />
-          <View style={styles.counterRow}>
+          <View
+            testID="game-counter-row"
+            style={[styles.counterRow, counterAway && styles.away]}
+            onLayout={({ nativeEvent: { layout } }) => { if (layout.height > 0) setHeaderEnd(Math.round(layout.y + layout.height)); }}
+          >
             <LevelCounter refreshKey={creditSeq} />
           </View>
         </View>
@@ -142,10 +154,10 @@ export default function GameFrame({ testID, target, currentCard, creditSeq = 0, 
           ref={scroll}
           style={[styles.scroll, { marginBottom: insets.marginBottom }, below && styles.scrollBelow]}
           contentContainerStyle={{ paddingBottom: below ? 0 : insets.paddingBottom }}
-          onLayout={(e) => setScrollTop(Math.round(e.nativeEvent.layout.y))}
+          onLayout={(e) => { setScrollTop(Math.round(e.nativeEvent.layout.y)); above.onLayout(e); }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={keyboardDismissOnDrag()}
-          onContentSizeChange={keepFieldAboveDock ? () => { if (keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); } : undefined}
+          onContentSizeChange={(w, h) => { above.onContentSizeChange(w, h); if (keepFieldAboveDock && keyboardOpen) scroll.current?.scrollToEnd({ animated: true }); }}
         >
           {children}
         </ScrollView>
@@ -218,6 +230,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.md },
   counterRow: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
+  away: { display: 'none' },
   progress: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   scroll: { flex: 1 },
   scrollBelow: { flexGrow: 0, flexShrink: 1, flexBasis: 'auto', marginBottom: 0 },

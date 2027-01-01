@@ -137,3 +137,38 @@ describe('the typed answer keeps its field above the Check bar', () => {
     view.unmount();
   });
 });
+
+// Emulator check, 720 x 1280, 2027-01-01: header, keys and Check left 28 dp for the field of a dictation, which is twice as tall.
+describe('GameFrame level counter while typing', () => {
+  const layout = (node: Parameters<typeof fireEvent>[0], y: number, height: number) =>
+    fireEvent(node, 'layout', { persist: () => {}, nativeEvent: { layout: { x: 0, y, width: 360, height } } });
+  const open = async (frameH: number) => {
+    const view = await mount(<GameFrame testID="frame" target="es" currentCard="test" dock={dock}><Text>content</Text></GameFrame>);
+    layout(view.getByTestId('frame'), 0, frameH);
+    layout(view.getByTestId('game-counter-row'), 56, 46);
+    await flush();
+    return view;
+  };
+  const away = (view: Awaited<ReturnType<typeof open>>) =>
+    StyleSheet.flatten(view.getByTestId('game-counter-row', { includeHiddenElements: true }).props.style).display === 'none';
+
+  it('a low phone: it goes away with the keyboard, stays away once it has no height, and comes back after', async () => {
+    const view = await open(496);
+    expect(away(view)).toBe(false);
+    await kb(true);
+    expect(away(view)).toBe(true);
+    layout(view.getByTestId('game-counter-row', { includeHiddenElements: true }), 56, 0);
+    await flush();
+    expect(away(view)).toBe(true);
+    await kb(false);
+    expect(away(view)).toBe(false);
+    view.unmount();
+  });
+
+  it('a phone with room for the field: it stays', async () => {
+    const view = await open(700);
+    await kb(true);
+    expect(away(view)).toBe(false);
+    view.unmount();
+  });
+});
