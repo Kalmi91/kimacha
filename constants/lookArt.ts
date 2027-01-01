@@ -18,9 +18,10 @@ export const LOOK_ART: Record<NonNullable<Skin['look']>, { source: ImageSourcePr
 // Folk night's word pictures hold the subject only: the flowers beside it and the dotted ground are this one picture, behind all of them.
 export const FOLK_FRAME: ImageSourcePropType = require('../assets/word-art/folk-frame.webp');
 
-// The same figure, sad, on a wrong answer (components/SadVerdict.tsx).
+// The figure on a wrong answer (components/SadVerdict.tsx): the look's own one, sad; Night's cat flies on by rocket instead
+// (Kálmán 2027-01-01: a crying cat only takes up room).
 export const SAD_ART: typeof LOOK_ART = {
-  night: { source: require('../assets/looks/sad-night.webp'), ratio: 96 / 88 },
+  night: { source: require('../assets/looks/wrong-night.webp'), ratio: 366 / 264 },
   line: { source: require('../assets/looks/sad-line.webp'), ratio: 176 / 88 },
   sweet: { source: require('../assets/looks/sad-cup.webp'), ratio: 126 / 88 },
   radio: { source: require('../assets/looks/sad-radio.webp'), ratio: 140 / 88 },
