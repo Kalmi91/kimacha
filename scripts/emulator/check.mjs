@@ -41,7 +41,7 @@ const KNOWN = {};
 async function typingRun({ d, app, report, apps }) {
   const learn = async (target) => {
     await d.kill();
-    await d.sql(`insert into learn_settings (pair, pcic_level) values ('hu→${target}', 'A2') on conflict(pair) do update set pcic_level='A2'; update onboarding set target='${target}'`);
+    await d.sql(`insert into learn_settings (pair, pcic_level) values ('hu-${target}', 'A2') on conflict(pair) do update set pcic_level='A2'; update onboarding set target='${target}'`);
     await app.start();
   };
   await report.check('first-start', 'the app closes at start (#164, #402), a slow first start (#463), first-day screens under the buttons (#495)', async (fault) => {
@@ -180,12 +180,15 @@ async function typingRun({ d, app, report, apps }) {
     // it opens to a learner who knows its words: all of A1 learned
     const words = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/words-open/a1.json'), 'utf8')).map((w) => w.order);
     await d.kill();
-    await d.sql(`insert or ignore into pcic_cards (item_id, state, reps, interval, due) select 'o' || value, 'review', 1, 30, '9999-12-31' from json_each('[${words}]')`);
-    await d.sql(`insert or replace into game_progress (pair, game_id, item_id, state, data_json) values ('hu→es', 'app-resume', 'situations', 'saved', '${state}')`);
+    await d.sql(`insert or ignore into pcic_cards (pair, item_id, state, reps, interval, due) select 'hu-es', 'o' || value, 'review', 1, 30, '9999-12-31' from json_each('[${words}]')`);
+    await d.sql(`insert or replace into game_progress (pair, game_id, item_id, state, data_json) values ('hu-es', 'app-resume', 'situations', 'saved', '${state}')`);
     await app.start();
     await app.open('practice');
     await app.tapInRow('practice-modes', { id: 'practice-mode-situations' });
-    await app.tap({ id: 'situations-type' });
+    // a phone without speech recognition shows the field at once, the others the microphone and a link to the field
+    const way = await app.find({ id: /^situations-type(-input)?$/ });
+    if (!way) return fault('the third step of Situations did not open');
+    if (way.id === 'situations-type') await app.tap({ id: 'situations-type' });
     for (const f of await app.typing()) await fault(f);
     await app.tapInRow('practice-modes', { id: 'practice-mode-dictation' });
   });
