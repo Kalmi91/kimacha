@@ -85,7 +85,7 @@ export default function AnswerFeedbackBox({
     const label = badgeLabel ?? (correct ? s.games.correctFeedback : s.games.wrongFeedback);
     // Night keeps its stripe and the cross; the other looks frame a wrong answer and drop the cross.
     const framed = !!sad && sad.look !== 'night';
-    const titleStyle = { color: correct ? colors.successText : sad?.tone ?? colors.dangerText, fontSize: 19, fontWeight: '700' } as const;
+    const titleStyle = { color: correct ? colors.successText : sad?.tone ?? colors.dangerText, fontSize: 19, fontWeight: '700', textAlign: 'center' } as const;
     const title = framed ? (
       <Text testID={badgeTestID} accessibilityRole="text" style={titleStyle}>{label}</Text>
     ) : (

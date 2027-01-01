@@ -141,7 +141,7 @@ export default function LevelTestFeedback({
           ) : null}
           {!letterDiff && q.review.answer !== '' && (ok ? !d?.filled : true) ? (
             <>
-              <Text style={[styles.label, { color: colors.textMuted, textAlign: 'center' }]}>{t().exam.correctAnswer}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }]}>{t().exam.correctAnswer}</Text>
               <Text testID="level-test-feedback-answer" style={[styles.answer, { color: colors.successText }]}>
                 {diff ? words(diff.right, false) : q.review.answer}
               </Text>
@@ -267,14 +267,14 @@ const styles = StyleSheet.create({
   body: { padding: spacing.lg, gap: spacing.md },
   brutalCard: { padding: spacing.lg, gap: spacing.md },
   topicTitle: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center', marginTop: spacing.sm },
-  question: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  line: { fontSize: fontSize.md },
-  label: { fontSize: fontSize.sm },
+  question: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
+  line: { fontSize: fontSize.md, textAlign: 'center' },
+  label: { fontSize: fontSize.sm, textAlign: 'center' },
   answer: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
-  tr: { fontSize: fontSize.sm, fontStyle: 'italic' },
-  why: { fontSize: fontSize.sm },
-  because: { fontSize: fontSize.md },
-  link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
+  tr: { fontSize: fontSize.sm, fontStyle: 'italic', textAlign: 'center' },
+  why: { fontSize: fontSize.sm, textAlign: 'center' },
+  because: { fontSize: fontSize.md, textAlign: 'center' },
+  link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   group: { gap: spacing.xs },
   table: { borderWidth: 1, borderRadius: radius.sm, overflow: 'hidden' },
   row: { flexDirection: 'row' },
