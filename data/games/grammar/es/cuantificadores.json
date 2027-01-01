@@ -1083,6 +1083,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Toda la noche is one night from beginning to end.",
+        "es": "«Toda la noche» es una noche de principio a fin."
+      },
       "correctIndex": 2
     },
     {
@@ -1122,6 +1126,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Cada takes one week at a time, so semana stays singular.",
+        "es": "«Cada» toma las semanas de una en una, por eso semana va en singular."
+      },
       "correctIndex": 1
     },
     {
@@ -1161,6 +1169,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Another” is just otro, never un otro.",
+        "es": "Se dice solo otro, nunca un otro."
+      },
       "correctIndex": 2
     },
     {
@@ -1200,6 +1212,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Not a similar book but exactly that one: el mismo.",
+        "es": "No es un libro parecido, es exactamente ese: el mismo."
+      },
       "correctIndex": 0
     },
     {
@@ -1239,6 +1255,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Demasiado means the noise is a problem. Mucho would only say there is a lot.",
+        "es": "«Demasiado» dice que el ruido molesta. Mucho solo dice que hay bastante."
+      },
       "correctIndex": 1
     },
     {
@@ -1278,6 +1298,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Bastante means you have enough, even a bit more.",
+        "es": "«Bastante» quiere decir suficiente, y hasta un poco más."
+      },
       "correctIndex": 1
     },
     {
@@ -1317,6 +1341,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We know there are two houses, so the second one is la otra.",
+        "es": "Sabemos que hay dos casas, por eso la segunda es la otra."
+      },
       "correctIndex": 0
     },
     {

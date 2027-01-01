@@ -1333,6 +1333,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Lately” reaches up to now: he dormido.",
+        "es": "«Últimamente» llega hasta hoy: he dormido."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1376,6 +1380,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You still live here, so he vivido.",
+        "es": "Todavía vives aquí, por eso he vivido."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1419,6 +1427,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He may still call, the waiting goes on: no ha llamado.",
+        "es": "Todavía puede llamar, la espera sigue: no ha llamado."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1462,6 +1474,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Yesterday is over: comí.",
+        "es": "Ayer ya terminó: comí."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1505,6 +1521,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After haber the word always ends in -o: han llegado, for girls too.",
+        "es": "Después de haber siempre termina en -o: han llegado, también con las chicas."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1548,6 +1568,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Lo never stands between he and visto: lo he visto.",
+        "es": "«Lo» nunca va entre he y visto: lo he visto."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1591,6 +1615,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In Mexico a finished meal takes the simple past, even today: comí. In Spain: he comido.",
+        "es": "En México una comida terminada va en pretérito, también hoy: comí. En España: he comido."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",

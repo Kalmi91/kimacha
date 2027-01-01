@@ -892,6 +892,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You are not home yet, so llegues.",
+        "es": "Todavía no estás en casa, por eso llegues."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -923,6 +927,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It happens every day, so the normal form: llego.",
+        "es": "Pasa todos los días, por eso la forma normal: llego."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -954,6 +962,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Antes de que always takes this form: salgas.",
+        "es": "«Antes de que» siempre lleva esta forma: salgas."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -985,6 +997,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I go out and I wash my hands, the same person, so no que: antes de salir.",
+        "es": "Salgo yo y me lavo yo, la misma persona, por eso sin que: antes de salir."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -1016,6 +1032,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You really live here already, so vivo.",
+        "es": "Ya vives aquí de verdad, por eso vivo."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },
@@ -1047,6 +1067,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The task is not finished yet, so termine.",
+        "es": "La tarea todavía no está terminada, por eso termine."
+      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "subjuntivo-presente" }
     },

@@ -1126,6 +1126,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The feet are what hurts, and they are two: duelen.",
+        "es": "Los pies son los que duelen, y son dos: duelen."
+      },
       "correctIndex": 1
     },
     {
@@ -1165,6 +1169,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Me already says it is my head, so la is enough.",
+        "es": "«Me» ya dice que es mi cabeza, por eso basta la."
+      },
       "correctIndex": 2
     },
     {
@@ -1204,6 +1212,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Le could be anyone. A Ana says who.",
+        "es": "«Le» puede ser cualquiera. «A Ana» dice quién es."
+      },
       "correctIndex": 1
     },
     {
@@ -1243,6 +1255,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Spanish says “history interests me”, so me, not yo.",
+        "es": "La historia es la que interesa, y a mí: me, no yo."
+      },
       "correctIndex": 1
     },
     {
@@ -1282,6 +1298,10 @@
           }
         }
       ],
+      "because": {
+        "en": "No comes first, then me, then the verb.",
+        "es": "Primero va no, luego me y después el verbo."
+      },
       "correctIndex": 1
     },
     {
@@ -1321,6 +1341,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Time is what is missing, one thing: falta.",
+        "es": "El tiempo es lo que falta, una sola cosa: falta."
+      },
       "correctIndex": 1
     },
     {
@@ -1360,6 +1384,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Me parece que is a soft “I think that”.",
+        "es": "«Me parece que» es una forma suave de dar tu opinión."
+      },
       "correctIndex": 1
     }
   ]

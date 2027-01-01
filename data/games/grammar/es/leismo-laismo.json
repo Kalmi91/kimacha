@@ -972,6 +972,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I wait for him, he gets nothing from me: lo.",
+        "es": "Lo espero a él, no le doy nada: lo."
+      },
       "correctIndex": 1
     },
     {
@@ -1011,6 +1015,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We see him, so lo. In Spain you also hear le vemos for a man.",
+        "es": "Lo vemos a él, por eso lo. En España también se oye le vemos."
+      },
       "correctIndex": 2
     },
     {
@@ -1050,6 +1058,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The gift is the thing, and mom gets it: le.",
+        "es": "El regalo es la cosa, y mi mamá lo recibe: le."
+      },
       "correctIndex": 1
     },
     {
@@ -1089,6 +1101,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The uncles get the letters, and they are several: les.",
+        "es": "Los tíos reciben las cartas, y son varios: les."
+      },
       "correctIndex": 2
     },
     {
@@ -1128,6 +1144,10 @@
           }
         }
       ],
+      "because": {
+        "en": "For a thing it is always lo or la, in Spain too.",
+        "es": "Para una cosa siempre es lo o la, también en España."
+      },
       "correctIndex": 1
     },
     {
@@ -1167,6 +1187,10 @@
           }
         }
       ],
+      "because": {
+        "en": "They know her, so la.",
+        "es": "La conocen a ella, por eso la."
+      },
       "correctIndex": 0
     },
     {
@@ -1206,6 +1230,10 @@
           }
         }
       ],
+      "because": {
+        "en": "We talk to her, and le is the same for a man and a woman.",
+        "es": "Le hablamos a ella, y le es igual para hombre y mujer."
+      },
       "correctIndex": 0
     },
     {

@@ -902,6 +902,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Fruit and vegetables are several things, so venden.",
+        "es": "Las frutas y verduras son varias cosas, por eso venden."
+      },
       "correctIndex": 1
     },
     {
@@ -941,6 +945,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is about people in general, and no thing is named: se duerme.",
+        "es": "Habla de la gente en general y no nombra ninguna cosa: se duerme."
+      },
       "correctIndex": 0
     },
     {
@@ -980,6 +988,10 @@
           }
         }
       ],
+      "because": {
+        "en": "When a + person follows, the verb stays singular: se llama a.",
+        "es": "Cuando sigue a + persona, el verbo queda en singular: se llama a."
+      },
       "correctIndex": 2
     },
     {
@@ -1019,6 +1031,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Se puede means “it is allowed”. It always stays singular before a verb.",
+        "es": "«Se puede» es está permitido. Delante de un verbo queda en singular."
+      },
       "correctIndex": 1
     },
     {
@@ -1058,6 +1074,10 @@
           }
         }
       ],
+      "because": {
+        "en": "They look for one teacher, so busca.",
+        "es": "Se necesita una sola profesora, por eso busca."
+      },
       "correctIndex": 2
     },
     {
@@ -1097,6 +1117,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“One eats well” there: no food is named, so se come.",
+        "es": "No se nombra ninguna comida, solo que la gente come bien: se come."
+      },
       "correctIndex": 2
     },
     {
@@ -1136,6 +1160,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A los niños is a + person, so the verb stays singular: se ve.",
+        "es": "«A los niños» es a + persona, por eso queda en singular: se ve."
+      },
       "correctIndex": 0
     },
     {

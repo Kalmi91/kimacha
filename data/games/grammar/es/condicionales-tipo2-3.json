@@ -779,6 +779,10 @@
           "wrong": { "en": "There's no \"hubiera\" or \"habría\" in the sentence: this isn't about the past, but the present/future.", "es": "No hay «hubiera» ni «habría» en la oración: esto no es del pasado, sino del presente/futuro." }
         }
       ],
+      "because": {
+        "en": "I do not have the money now. What is not true now takes tuviera after si.",
+        "es": "Ahora no tengo el dinero. Lo que no es verdad ahora lleva tuviera después de si."
+      },
       "correctIndex": 0
     },
     {
@@ -800,6 +804,10 @@
           "wrong": { "en": "The main clause also points to the past (habría dicho), not the present: this isn't the mixed form, but the pure unreal past.", "es": "La oración principal también apunta al pasado (habría dicho), no al presente: esto no es la forma mixta, sino el pasado irreal puro." }
         }
       ],
+      "because": {
+        "en": "I did not know it then, and that cannot be changed: hubiera sabido.",
+        "es": "Entonces no lo sabía, y eso ya no cambia: hubiera sabido."
+      },
       "correctIndex": 0
     },
     {
@@ -821,6 +829,10 @@
           "wrong": { "en": "The si-clause is \"hubiera estudiado\", that's pluperfect, not plain imperfect subjunctive.", "es": "La cláusula con si es «hubiera estudiado», eso es pluscuamperfecto, no imperfecto de subjuntivo simple." }
         }
       ],
+      "because": {
+        "en": "The studying is past, but the result is about today: sería.",
+        "es": "Lo de estudiar es pasado, pero el resultado es de hoy: sería."
+      },
       "correctIndex": 1
     },
     {
@@ -842,6 +854,10 @@
           "wrong": { "en": "There's no \"hubiera\" or \"habría\" in the sentence, this refers to the present/future, not the past.", "es": "No hay «hubiera» ni «habría» en la oración, esto se refiere al presente/futuro, no al pasado." }
         }
       ],
+      "because": {
+        "en": "You are not kind now, so after si comes fueras, never serías.",
+        "es": "Ahora no eres amable, por eso después de si va fueras, nunca serías."
+      },
       "correctIndex": 0
     },
     {
@@ -863,6 +879,10 @@
           "wrong": { "en": "The main clause also points to the past (habrías aprobado), not the present: this isn't the mixed form.", "es": "La oración principal también apunta al pasado (habrías aprobado), no al presente: esto no es la forma mixta." }
         }
       ],
+      "because": {
+        "en": "You did not study enough, and the exam is over: hubieras estudiado.",
+        "es": "No estudiaste bastante y el examen ya pasó: hubieras estudiado."
+      },
       "correctIndex": 1
     },
     {
@@ -884,6 +904,10 @@
           "wrong": { "en": "The sentence has \"ojalá\", not \"como si\": this is a wish, not a description of a false appearance.", "es": "La oración tiene «ojalá», no «como si»: esto es un deseo, no la descripción de una apariencia falsa." }
         }
       ],
+      "because": {
+        "en": "I do not have the time. A wish against the facts takes tuviera.",
+        "es": "No tengo ese tiempo. Un deseo contra la realidad lleva tuviera."
+      },
       "correctIndex": 0
     },
     {
@@ -905,6 +929,10 @@
           "wrong": { "en": "The si-clause is \"hubiera sabido\", that's pluperfect, not plain imperfect subjunctive.", "es": "La cláusula con si es «hubiera sabido», eso es pluscuamperfecto, no imperfecto de subjuntivo simple." }
         }
       ],
+      "because": {
+        "en": "In Mexico people often say hubiera in both halves. In writing: habría venido.",
+        "es": "En México se dice mucho hubiera en las dos partes. Por escrito: habría venido."
+      },
       "correctIndex": 1
     },
     {

@@ -997,6 +997,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After para, yo turns into mí and tú into ti. The others stay: para ella.",
+        "es": "Después de para, yo pasa a mí y tú a ti. Los demás no cambian: para ella."
+      },
       "correctIndex": 1
     },
     {
@@ -1036,6 +1040,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“With me” is one word: conmigo. “With you” is contigo.",
+        "es": "Con + yo es una sola palabra: conmigo. Con + tú es contigo."
+      },
       "correctIndex": 2
     },
     {
@@ -1075,6 +1083,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After entre it stays tú y yo, not ti or mí.",
+        "es": "Después de entre se queda tú y yo, no ti ni mí."
+      },
       "correctIndex": 1
     },
     {
@@ -1114,6 +1126,10 @@
           }
         }
       ],
+      "because": {
+        "en": "A mí only adds weight. Me must stay: me gusta.",
+        "es": "«A mí» solo da fuerza. «Me» no se puede quitar: me gusta."
+      },
       "correctIndex": 0
     },
     {
@@ -1153,6 +1169,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mi hermano is “my brother”: no accent. Mí with an accent is “me”.",
+        "es": "En mi hermano, mi va sin tilde. «Mí» con tilde es la persona: para mí."
+      },
       "correctIndex": 1
     },
     {
@@ -1192,6 +1212,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After sin only yo and tú change. Ella stays: sin ella.",
+        "es": "Después de sin solo cambian yo y tú. «Ella» se queda: sin ella."
+      },
       "correctIndex": 2
     },
     {
@@ -1231,6 +1255,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After salvo it stays yo, not mí.",
+        "es": "Después de salvo se queda yo, no mí."
+      },
       "correctIndex": 0
     },
     {

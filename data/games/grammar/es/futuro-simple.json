@@ -1368,6 +1368,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“I promise” shows it: you give your word for later, so tendré.",
+        "es": "«Te lo prometo» lo muestra: das tu palabra para después, por eso tendré."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1411,6 +1415,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nobody decides the rain. You only say what you expect tomorrow.",
+        "es": "Nadie decide la lluvia. Solo dices lo que esperas para mañana."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1454,6 +1462,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You do not know where Ana is now, you guess. Estará means “she is probably”.",
+        "es": "No sabes dónde está Ana ahora, lo supones. «Estará» es probablemente está."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1497,6 +1509,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Te prometo que is followed by the future: no diré.",
+        "es": "Después de te prometo que va el futuro: no diré."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1540,6 +1556,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Next year is still far, so the plan is in the future: viviremos.",
+        "es": "El año que viene queda lejos, por eso el plan va en futuro: viviremos."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1583,6 +1603,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You guess the age: tendrá unos treinta means “he is probably about thirty”.",
+        "es": "Supones la edad: tendrá unos treinta es probablemente tiene treinta."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -1626,6 +1650,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After si comes the present, terminas. The result stands in the future, saldremos.",
+        "es": "Después de si va el presente, terminas. El resultado va en futuro, saldremos."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",

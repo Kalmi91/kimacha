@@ -1200,6 +1200,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The arriving would be already over, and no creo is now: haya llegado.",
+        "es": "La llegada ya habría pasado, y no creo es de ahora: haya llegado."
+      },
       "correctIndex": 0
     },
     {
@@ -1239,6 +1243,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Esperaba is past, and the coming was even earlier: hubieras venido.",
+        "es": "«Esperaba» es pasado, y venir era todavía antes: hubieras venido."
+      },
       "correctIndex": 1
     },
     {
@@ -1278,6 +1286,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I did not study, and it is too late now: hubiera estudiado.",
+        "es": "No estudié, y ya es tarde: hubiera estudiado."
+      },
       "correctIndex": 2
     },
     {
@@ -1317,6 +1329,10 @@
           }
         }
       ],
+      "because": {
+        "en": "First you finish, then you call, and both are still to come: hayas terminado.",
+        "es": "Primero terminas y luego llamas, y las dos cosas faltan: hayas terminado."
+      },
       "correctIndex": 0
     },
     {
@@ -1356,6 +1372,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I did not know it, and that cannot be changed: hubiera sabido.",
+        "es": "No lo sabía, y eso ya no cambia: hubiera sabido."
+      },
       "correctIndex": 1
     },
     {
@@ -1395,6 +1415,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Sé que says it is certain, so the normal form: ha llegado.",
+        "es": "«Sé que» dice que es seguro, por eso la forma normal: ha llegado."
+      },
       "correctIndex": 2
     },
     {
@@ -1434,6 +1458,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Me molestó is past, and the missing call was before it: hubieras llamado.",
+        "es": "«Me molestó» es pasado, y la llamada faltó antes: hubieras llamado."
+      },
       "correctIndex": 0
     },
     {

@@ -500,6 +500,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Siempre shows it was like that all the time, so había.",
+        "es": "«Siempre» muestra que era así todo el tiempo, por eso había."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -543,6 +547,10 @@
           }
         }
       ],
+      "because": {
+        "en": "An accident happens once and is over, so hubo.",
+        "es": "Un accidente pasa una vez y termina, por eso hubo."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -586,6 +594,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“There was” and “there were” are the same: había, never habían here.",
+        "es": "Con una persona o con dos se dice igual: había, aquí nunca habían."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -629,6 +641,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Antes no tells how things used to be, so había.",
+        "es": "«Antes no» cuenta cómo eran las cosas, por eso había."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -672,6 +688,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The meeting took place yesterday and ended, so hubo.",
+        "es": "La reunión fue ayer y terminó, por eso hubo."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",

@@ -933,6 +933,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You still live here, so the verb is present: vivo.",
+        "es": "Todavía vives aquí, por eso el verbo va en presente: vivo."
+      },
       "correctIndex": 1
     },
     {
@@ -972,6 +976,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You arrived once, and that was two years ago: hace dos años.",
+        "es": "Llegaste una vez, y eso fue hace dos años."
+      },
       "correctIndex": 0
     },
     {
@@ -1011,6 +1019,10 @@
           }
         }
       ],
+      "because": {
+        "en": "January is the starting point, so only desde. With a length of time it is desde hace.",
+        "es": "Enero es el punto de inicio, por eso solo desde. Con una duración es desde hace."
+      },
       "correctIndex": 2
     },
     {
@@ -1050,6 +1062,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Llevo plus a length of time plus estudiando means “I have been studying for”.",
+        "es": "«Llevo» + tiempo + estudiando dice cuánto hace que estudias."
+      },
       "correctIndex": 0
     },
     {
@@ -1089,6 +1105,10 @@
           }
         }
       ],
+      "because": {
+        "en": "When hace comes first, you add que: hace seis meses que vivo.",
+        "es": "Cuando hace va al principio, se añade que: hace seis meses que vivo."
+      },
       "correctIndex": 1
     },
     {
@@ -1128,6 +1148,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He arrived once, an hour before now: hace una hora.",
+        "es": "Llegó una vez, una hora antes de ahora: hace una hora."
+      },
       "correctIndex": 2
     },
     {
@@ -1167,6 +1191,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Eight o'clock is when it began, so desde las ocho.",
+        "es": "Las ocho es cuando empezó, por eso desde las ocho."
+      },
       "correctIndex": 1
     },
     {

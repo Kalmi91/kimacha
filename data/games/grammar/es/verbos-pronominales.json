@@ -1112,6 +1112,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Quejarse never stands without its pronoun: se queja, me quejo.",
+        "es": "«Quejarse» nunca va sin su pronombre: se queja, me quejo."
+      },
       "correctIndex": 0
     },
     {
@@ -1151,6 +1155,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is darse cuenta de, and de stays before que.",
+        "es": "Es darse cuenta de, y de se queda delante de que."
+      },
       "correctIndex": 1
     },
     {
@@ -1190,6 +1198,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“To look like someone” is parecerse a.",
+        "es": "Ser similar a alguien es parecerse a."
+      },
       "correctIndex": 1
     },
     {
@@ -1229,6 +1241,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Acordar is “to agree”. With a pronoun, acordarse is “to remember”.",
+        "es": "«Acordar» es decidir juntos. Con pronombre, acordarse es recordar."
+      },
       "correctIndex": 2
     },
     {
@@ -1268,6 +1284,10 @@
           }
         }
       ],
+      "because": {
+        "en": "With tú the pronoun is te: te quejas.",
+        "es": "Con tú el pronombre es te: te quejas."
+      },
       "correctIndex": 1
     },
     {
@@ -1307,6 +1327,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is about me, so se turns into me: quejarme.",
+        "es": "Hablo de mí, por eso se pasa a me: quejarme."
+      },
       "correctIndex": 2
     },
     {
@@ -1346,6 +1370,10 @@
           }
         }
       ],
+      "because": {
+        "en": "With the pronoun it takes de: olvidarse de. Without it, just olvidar.",
+        "es": "Con pronombre lleva de: olvidarse de. Sin él, solo olvidar."
+      },
       "correctIndex": 0
     },
     {

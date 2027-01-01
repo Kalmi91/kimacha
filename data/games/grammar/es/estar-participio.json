@@ -975,6 +975,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Someone opened it before. Now we only see how it is: está.",
+        "es": "Alguien la abrió antes. Ahora solo vemos cómo está."
+      },
       "correctIndex": 1
     },
     {
@@ -1014,6 +1018,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ventanas is feminine plural, so rotas.",
+        "es": "«Ventanas» es femenino plural, por eso rotas."
+      },
       "correctIndex": 1
     },
     {
@@ -1053,6 +1061,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Last year someone sold it: that is an event, so fue.",
+        "es": "El año pasado alguien lo vendió: es un hecho, por eso fue."
+      },
       "correctIndex": 1
     },
     {
@@ -1092,6 +1104,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hacer does not become hacido but hecho, here hecha for la cena.",
+        "es": "«Hacer» no da hacido, sino hecho, aquí hecha por la cena."
+      },
       "correctIndex": 2
     },
     {
@@ -1131,6 +1147,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Estaba shows it was in the past. Terminada only says “finished”.",
+        "es": "«Estaba» muestra que era en el pasado. «Terminada» solo dice cómo."
+      },
       "correctIndex": 1
     },
     {
@@ -1170,6 +1190,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Papás is a mother and a father together, so masculine plural.",
+        "es": "«Papás» son la mamá y el papá juntos, por eso masculino plural."
+      },
       "correctIndex": 1
     },
     {
@@ -1209,6 +1233,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The trip makes you tired: es cansado. A tired person está cansado.",
+        "es": "El viaje cansa: es cansado. Una persona está cansada."
+      },
       "correctIndex": 1
     },
     {

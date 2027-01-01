@@ -950,6 +950,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Before a number, “more than” is más de, not más que.",
+        "es": "Delante de un número se dice más de, no más que."
+      },
       "correctIndex": 0
     },
     {
@@ -989,6 +993,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Gente is feminine, so “as many” is tanta, and “as” is como.",
+        "es": "«Gente» es femenino, por eso es tanta, y luego va como."
+      },
       "correctIndex": 1
     },
     {
@@ -1028,6 +1036,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mayor means “older”. For people you rarely say más viejo.",
+        "es": "«Mayor» es de más edad. De las personas casi no se dice más viejo."
+      },
       "correctIndex": 2
     },
     {
@@ -1067,6 +1079,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Cien is a number, so it is más de cien.",
+        "es": "«Cien» es un número, por eso es más de cien."
+      },
       "correctIndex": 0
     },
     {
@@ -1106,6 +1122,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Libros is masculine plural, so it is tantos libros como.",
+        "es": "«Libros» es masculino plural, por eso es tantos libros como."
+      },
       "correctIndex": 1
     },
     {
@@ -1145,6 +1165,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Worse” has its own word: peor, not más malo.",
+        "es": "Lo contrario de mejor es peor, no más malo."
+      },
       "correctIndex": 2
     },
     {
@@ -1184,6 +1208,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Diez is a number, so it is más de diez.",
+        "es": "«Diez» es un número, por eso es más de diez."
+      },
       "correctIndex": 0
     },
     {

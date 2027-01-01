@@ -1061,6 +1061,10 @@
           }
         }
       ],
+      "because": {
+        "en": "First Ana left, then I arrived. The earlier one takes había.",
+        "es": "Primero salió Ana y después llegué yo. Lo anterior lleva había."
+      },
       "correctIndex": 0
     },
     {
@@ -1100,6 +1104,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is about the time before that day, so había.",
+        "es": "Habla del tiempo antes de ese día, por eso había."
+      },
       "correctIndex": 2
     },
     {
@@ -1139,6 +1147,10 @@
           }
         }
       ],
+      "because": {
+        "en": "First he ate, then he told me. The earlier one takes había.",
+        "es": "Primero comió y después me lo dijo. Lo anterior lleva había."
+      },
       "correctIndex": 1
     },
     {
@@ -1178,6 +1190,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Today is not over yet, so he, not había.",
+        "es": "El día de hoy no ha terminado, por eso he y no había."
+      },
       "correctIndex": 1
     },
     {
@@ -1217,6 +1233,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I arrived and then Ana left. One after the other, so salió.",
+        "es": "Llegué y después Ana salió. Una cosa tras otra, por eso salió."
+      },
       "correctIndex": 2
     },
     {
@@ -1256,6 +1276,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hacer becomes hecho, not hacido.",
+        "es": "«Hacer» da hecho, no hacido."
+      },
       "correctIndex": 0
     },
     {
@@ -1295,6 +1319,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Me goes before había and never between había and levantado.",
+        "es": "«Me» va antes de había, nunca entre había y levantado."
+      },
       "correctIndex": 2
     },
     {

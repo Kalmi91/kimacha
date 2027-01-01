@@ -995,6 +995,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Algo is “something”, a thing. For a person it would be alguien.",
+        "es": "«Algo» es una cosa. Para una persona sería alguien."
+      },
       "correctIndex": 0
     },
     {
@@ -1034,6 +1038,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nadie is “nobody”, a person, and a stands before it.",
+        "es": "«Nadie» es una persona, y lleva a delante."
+      },
       "correctIndex": 1
     },
     {
@@ -1073,6 +1081,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Problema is masculine, so ninguno loses its -o: ningún.",
+        "es": "«Problema» es masculino, por eso ninguno pierde la -o: ningún."
+      },
       "correctIndex": 2
     },
     {
@@ -1112,6 +1124,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mesa is feminine, so alguna.",
+        "es": "«Mesa» es femenino, por eso alguna."
+      },
       "correctIndex": 0
     },
     {
@@ -1151,6 +1167,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The word libros is not repeated, so the full form stands alone: ninguno.",
+        "es": "No se repite libros, por eso va la forma entera: ninguno."
+      },
       "correctIndex": 1
     },
     {
@@ -1190,6 +1210,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nada comes after the verb, so no must stand before it.",
+        "es": "«Nada» va después del verbo, por eso hace falta no delante."
+      },
       "correctIndex": 2
     },
     {
@@ -1229,6 +1253,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nadie comes before the verb, so no second no is needed.",
+        "es": "«Nadie» va antes del verbo, por eso no hace falta otro no."
+      },
       "correctIndex": 0
     },
     {

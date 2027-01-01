@@ -683,6 +683,10 @@
           "wrong": { "en": "\"Salimos\" is indicative, not imperative: there's no command in the sentence.", "es": "«Salimos» está en indicativo, no en imperativo: no hay una orden en la oración." }
         }
       ],
+      "because": {
+        "en": "It is always like this when it rains, so both halves are present.",
+        "es": "Siempre es así cuando llueve, por eso las dos partes van en presente."
+      },
       "correctIndex": 0
     },
     {
@@ -704,6 +708,10 @@
           "wrong": { "en": "\"Estudias\" is present, not future: the si-clause is always in the present.", "es": "«Estudias» es presente, no futuro: la cláusula con si siempre va en presente." }
         }
       ],
+      "because": {
+        "en": "The result comes later, so aprobarás. After si never use the future.",
+        "es": "El resultado viene después, por eso aprobarás. Después de si nunca va el futuro."
+      },
       "correctIndex": 1
     },
     {
@@ -725,6 +733,10 @@
           "wrong": { "en": "The sentence starts with si, not cuando, and has no subjunctive.", "es": "La oración empieza con si, no con cuando, y no tiene subjuntivo." }
         }
       ],
+      "because": {
+        "en": "You tell the person what to do: cierra.",
+        "es": "Le dices a la persona qué hacer: cierra."
+      },
       "correctIndex": 0
     },
     {
@@ -746,6 +758,10 @@
           "wrong": { "en": "The main clause is \"vamos a empezar\", not plain present (\"empezamos\").", "es": "La oración principal es «vamos a empezar», no presente simple («empezamos»)." }
         }
       ],
+      "because": {
+        "en": "Vamos a empezar is the everyday way to talk about the future.",
+        "es": "«Vamos a empezar» es la forma de todos los días para el futuro."
+      },
       "correctIndex": 1
     },
     {
@@ -767,6 +783,10 @@
           "wrong": { "en": "There's neither si nor a future tense in the sentence.", "es": "No hay ni si ni futuro en la oración." }
         }
       ],
+      "because": {
+        "en": "Cuando means every time it rains. Si would mean “maybe”.",
+        "es": "«Cuando» es cada vez que llueve. «Si» sería una posibilidad."
+      },
       "correctIndex": 0
     },
     {
@@ -788,6 +808,10 @@
           "wrong": { "en": "The sentence has si, not cuando.", "es": "La oración tiene si, no cuando." }
         }
       ],
+      "because": {
+        "en": "When si comes second, there is no comma.",
+        "es": "Cuando si va en segundo lugar, no hay coma."
+      },
       "correctIndex": 0
     },
     {
@@ -809,6 +833,10 @@
           "wrong": { "en": "\"Llame\" is imperative, not future (that would be \"llamará\").", "es": "«Llame» es imperativo, no futuro (sería «llamará»)." }
         }
       ],
+      "because": {
+        "en": "You tell a customer politely what to do: llame.",
+        "es": "Le dices a alguien con respeto qué hacer: llame."
+      },
       "correctIndex": 0
     },
     {

@@ -1098,6 +1098,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You tell someone to do it, so me and lo join the end.",
+        "es": "Pides que lo haga, por eso me y lo van pegados al final."
+      },
       "correctIndex": 1
     },
     {
@@ -1137,6 +1141,10 @@
           }
         }
       ],
+      "because": {
+        "en": "With no, the short words stand apart and before the verb.",
+        "es": "Con no, las palabras cortas van separadas y antes del verbo."
+      },
       "correctIndex": 0
     },
     {
@@ -1176,6 +1184,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Compra keeps its stress when lo joins it, and the accent shows that: cómpralo.",
+        "es": "«Compra» conserva su acento al unirse lo, y la tilde lo marca: cómpralo."
+      },
       "correctIndex": 2
     },
     {
@@ -1215,6 +1227,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Dime has only two syllables and is stressed on the first, so no accent.",
+        "es": "«Dime» solo tiene dos sílabas y suena fuerte la primera, por eso no lleva tilde."
+      },
       "correctIndex": 1
     },
     {
@@ -1254,6 +1270,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Le and lo never stand together: le becomes se, dáselo.",
+        "es": "«Le» y lo nunca van juntos: le pasa a se, dáselo."
+      },
       "correctIndex": 2
     },
     {
@@ -1293,6 +1313,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You speak politely to a señora, so se instead of te: siéntese.",
+        "es": "Hablas con respeto a una señora, por eso se y no te: siéntese."
+      },
       "correctIndex": 0
     },
     {
@@ -1332,6 +1356,10 @@
           }
         }
       ],
+      "because": {
+        "en": "With no, te goes before the verb and ve turns into vayas.",
+        "es": "Con no, te va antes del verbo y ve pasa a vayas."
+      },
       "correctIndex": 1
     }
   ]

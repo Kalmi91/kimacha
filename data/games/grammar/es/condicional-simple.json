@@ -1877,6 +1877,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Hablaría can be “I” or “he, she”. The si tuviera that follows is about me here.",
+        "es": "«Hablaría» puede ser yo, él o ella. Aquí hablo de mí."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "presente",
@@ -1920,6 +1924,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The -s means “you”. Podrías is softer than puedes.",
+        "es": "La -s quiere decir tú. «Podrías» es más suave que puedes."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -1963,6 +1971,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mi hermana is one person, so no -s and no -n: tendría.",
+        "es": "«Mi hermana» es una persona, por eso no hay -s ni -n: tendría."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -2006,6 +2018,10 @@
           }
         }
       ],
+      "because": {
+        "en": "-mos means “we”: viviríamos.",
+        "es": "-mos quiere decir nosotros: viviríamos."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",
@@ -2049,6 +2065,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ellos is several people, so -n: vendrían.",
+        "es": "«Ellos» son varios, por eso lleva -n: vendrían."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "presente",
@@ -2092,6 +2112,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The -s means “you”. En mi lugar is “if you were me”.",
+        "es": "La -s quiere decir tú. «En mi lugar» es si fueras yo."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "presente",

@@ -926,6 +926,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ana calls, but you help: two people, so para que + ayudes.",
+        "es": "Llama Ana, pero ayudas tú: dos personas, por eso para que + ayudes."
+      },
       "correctIndex": 0
     },
     {
@@ -965,6 +969,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The rain is the real reason, so porque + llueve.",
+        "es": "La lluvia es la razón real, por eso porque + llueve."
+      },
       "correctIndex": 1
     },
     {
@@ -1004,6 +1012,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I study and I pass: one person, so para + aprobar.",
+        "es": "Estudio yo y apruebo yo: una persona, por eso para + aprobar."
+      },
       "correctIndex": 2
     },
     {
@@ -1043,6 +1055,10 @@
           }
         }
       ],
+      "because": {
+        "en": "When the reason comes first, it starts with como.",
+        "es": "Cuando la razón va primero, empieza con como."
+      },
       "correctIndex": 1
     },
     {
@@ -1082,6 +1098,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He comes, but you help: two people, so a que + ayudes.",
+        "es": "Viene él, pero ayudas tú: dos personas, por eso a que + ayudes."
+      },
       "correctIndex": 0
     },
     {
@@ -1121,6 +1141,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Puesto que gives a reason you both know: sabes.",
+        "es": "«Puesto que» da una razón que los dos conocen: sabes."
+      },
       "correctIndex": 1
     },
     {
@@ -1160,6 +1184,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I work and I earn: one person, so para + ganar.",
+        "es": "Trabajo yo y gano yo: una persona, por eso para + ganar."
+      },
       "correctIndex": 2
     },
     {

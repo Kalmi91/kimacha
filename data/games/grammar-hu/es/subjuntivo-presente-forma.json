@@ -343,5 +343,13 @@
  "deck::subjuntivo::ustedes::ir": "hogy önök menjenek",
  "deck::subjuntivo::ustedes::saber": "hogy önök tudják (a választ)",
  "deck::subjuntivo::ustedes::poder": "hogy önök tudjanak (megtenni)",
- "deck::subjuntivo::ustedes::pedir": "hogy önök kérjenek"
+ "deck::subjuntivo::ustedes::pedir": "hogy önök kérjenek",
+ "-ar verbs swap a for e: hablas, hables.": "Az -ar végű igéknél az a helyére e kerül: hablas, hables.",
+ "-er verbs swap e for a: comes, comas.": "Az -er végű igéknél az e helyére a kerül: comes, comas.",
+ "Start from tengo, with its g: tengas.": "A tengo alakból indulj, a g-vel együtt: tengas.",
+ "Start from puedo, with its ue: puedas.": "A puedo alakból indulj, az ue-vel együtt: puedas.",
+ "Start from pido, with its i: pidan.": "A pido alakból indulj, az i-vel együtt: pidan.",
+ "Ser does not follow soy: it is sea, seas, sea.": "A ser nem a soy alakból indul: sea, seas, sea.",
+ "Ir does not follow voy: it is vaya, vayas, vaya.": "Az ir nem a voy alakból indul: vaya, vayas, vaya.",
+ "Saber does not follow sé: it is sepa, sepas, sepa.": "A saber nem a sé alakból indul: sepa, sepas, sepa."
 }
