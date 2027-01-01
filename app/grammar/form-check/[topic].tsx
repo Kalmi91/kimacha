@@ -14,6 +14,7 @@ import MistypedButton from '@/components/grammar/MistypedButton';
 import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { FEEDBACK_CORNER_CLEAR } from '@/components/learn/pcicStyles';
 import { useDockLift } from '@/components/learn/useDockLift';
+import { useFieldAboveDock } from '@/components/learn/useFieldAboveDock';
 import { useTheme } from '@/lib/ThemeContext';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { brutalHeaderRowStyle } from '@/lib/brutalHeader';
@@ -57,8 +58,10 @@ export default function FormCheckScreen() {
   const [state, setState] = useState<FormCheckState>(() => freshFormCheckState([]));
   const [typed, setTyped] = useState('');
   const [sequence, setSequence] = useState(0);
-  const { dockLift } = useDockLift();
+  const { dockLift, kbHeight } = useDockLift();
   const [dockH, setDockH] = useState(DOCK_RESERVE);
+  const scrollRef = useRef<ScrollView>(null);
+  const above = useFieldAboveDock({ scrollRef, kbHeight, dockH, dockLift, cardKey: `${topicId}-${sequence}`, on: !state.result });
   const webKeyboardOpen = useWebKeyboardOpen();
 
   const load = useCallback(async () => {
@@ -154,7 +157,7 @@ export default function FormCheckScreen() {
       <Text testID="formcheck-progress" style={[styles.progress, { color: colors.tabIconDefault }]}>
         {state.phase === 'check' ? `${state.index + 1}/${cells.length}` : `${state.done.length}/${state.wrong.length}`}
       </Text>
-      <ScrollView style={styles.scroll} contentContainerStyle={[styles.cardBody, { paddingBottom: FAB_CLEARANCE + dockH + dockLift }]} keyboardShouldPersistTaps="handled" keyboardDismissMode={keyboardDismissOnDrag()}>
+      <ScrollView ref={scrollRef} {...above} style={styles.scroll} contentContainerStyle={[styles.cardBody, { paddingBottom: FAB_CLEARANCE + dockH + dockLift }]} keyboardShouldPersistTaps="handled" keyboardDismissMode={keyboardDismissOnDrag()}>
         <CardShell compact colors={colors} onPress={dismissKeyboardOnTap}>
           <FitText variant="word" base={32} maxLines={3} reserve={100} style={[styles.prompt, { color: colors.text }]}>{`${current.verb} · ${current.person}`}</FitText>
           <AnswerInput

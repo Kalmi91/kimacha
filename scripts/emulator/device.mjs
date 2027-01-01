@@ -249,8 +249,16 @@ export class Device {
     return log.split('\n').filter((l) => l.includes('ReactNativeJS'));
   }
 
-  /** One value from the app's database (the emulator is rooted). */
+  /** One value from the app's database (the emulator is rooted). A statement that fails stops the check: unseen, it would test nothing. */
   async sql(query) {
-    return this.sh(`sqlite3 /data/data/${PKG}/files/SQLite/kimacha.db "${query}"`);
+    for (let i = 1; ; i++) {
+      try {
+        return (await this.adb(['shell', `sqlite3 /data/data/${PKG}/files/SQLite/kimacha.db "${query}"`])).trim();
+      } catch (e) {
+        const said = String(e.stderr || e.stdout || e.message).trim();
+        if (i === 3 || !/locked|busy/i.test(said)) throw new Error(`the database said: ${said.slice(0, 300)}`);
+        await sleep(1000);
+      }
+    }
   }
 }
