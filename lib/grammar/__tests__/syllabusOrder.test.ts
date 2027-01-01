@@ -118,7 +118,7 @@ describe('Spanish course order: no lesson uses a tense taught later', () => {
   // Every Spanish string a learner sees in the practice: the gapped sentence, the full sentence
   // (tr.es), the examples, the accepted answers and the correct option. Translations, explanations
   // and wrong-answer notes are skipped.
-  const SKIP_KEYS = new Set(['en', 'hu', 'de', 'why', 'wrong', 'because', 'gloss', 'title', 'speak', 'prompt']);
+  const SKIP_KEYS = new Set(['en', 'hu', 'de', 'why', 'wrong', 'gloss', 'title', 'speak', 'prompt']);
   const SPANISH_KEYS = new Set(['sentence', 'es', 'answer', 'answers', 'accept', 'examples', 'text']);
 
   function spanishStrings(node: unknown, out: Set<string>, key = ''): void {

@@ -38,12 +38,23 @@ describe('the reason under the correct answer (FB641)', () => {
     expect(StyleSheet.flatten(why.props.style).color).toBe(successColor());
   });
 
-  it('a wrong answer shows the same why in the success colour, with the wrong-option text and the why-not link kept', () => {
+  it('a wrong answer shows the same why in the success colour, and the texts of the wrong options wait behind the link (FB914)', () => {
     show(od01(), false);
     const why = screen.getByTestId('level-test-feedback-why');
     expect(why).toHaveTextContent('El libro is masculine and singular, so lo.');
     expect(StyleSheet.flatten(why.props.style).color).toBe(successColor());
+    expect(screen.queryByTestId('level-test-whynot')).toBeNull();
+    fireEvent.press(screen.getByTestId('level-test-whynot-link'));
     expect(screen.getByTestId('level-test-whynot')).toBeTruthy();
+  });
+
+  it('a task without a reason of its own shows the chosen option at once, the rest behind the link', () => {
+    const q = od01();
+    const bareQ = { ...q, review: { ...q.review, why: undefined } };
+    const chosen = q.detail!.whyNot!.find((w) => w.option === 'La')!;
+    show(bareQ, false);
+    expect(screen.getByTestId('level-test-feedback-chosen')).toHaveTextContent(`${chosen.option}: ${chosen.text}`);
+    expect(screen.queryByTestId('level-test-whynot')).toBeNull();
   });
 
   it('a right answer keeps the "Why not the others?" link', () => {
@@ -88,6 +99,7 @@ describe('Accept as correct (FB732)', () => {
 describe('the wrong choice view scrolls (E151)', () => {
   it('keeps the long "why not" list in a scroller with a visible scrollbar, Next and the lesson button outside it', () => {
     show(od01(), false);
+    fireEvent.press(screen.getByTestId('level-test-whynot-link'));
     const scroll = screen.getByTestId('level-test-scroll');
     expect(scroll.props.persistentScrollbar).toBe(true);
     expect(within(scroll).getByTestId('level-test-whynot')).toBeTruthy();

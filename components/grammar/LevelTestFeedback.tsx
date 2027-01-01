@@ -21,8 +21,8 @@ import { useDockedAction } from '@/components/learn/DockSlot';
 
 // The card after EVERY answer in the level test (FB571, FB578-580, FB588, FB589): the test no longer moves on by itself.
 // Right: a green badge, the filled sentence with the right word in green, its translation, "Why not the others?" in place.
-// Wrong: what was chosen or typed (the differing words marked), the right answer, the translation, the why, every wrong
-// option's text, and for a form task the table with the asked cell. Next stays visible under the scrolling body; the lesson
+// Wrong: what was chosen or typed (the differing words marked), the right answer, the translation, the why, the same
+// "Why not the others?" link (FB914), and for a form task the table with the asked cell. Next stays visible under the scrolling body; the lesson
 // opens with a push (back returns to the test, nothing is lost).
 export default function LevelTestFeedback({
   q,
@@ -70,14 +70,19 @@ export default function LevelTestFeedback({
   // a typed answer: the wrong letters are marked, as under a word card (a tiles answer keeps the word marks)
   const letterDiff = !ok && card === 'type' && given !== undefined && given.trim() !== '' && q.review.answer !== '';
   const givenLabel =card === 'type' ? l.youTyped : card === 'tiles' ? l.youBuilt : l.youChose;
-  const hasWhyNot = !!d?.whyNot && d.whyNot.length > 0;
+  // FB914: after the answer stands ONE reason, only as much as needed: why the right one is right. The texts of the wrong
+  // options wait behind "Why not the others?" (the chosen one first). A task with no reason of its own shows the chosen option's.
+  const hasReason = !!q.review.why && q.review.why !== d?.tr;
+  const lead = !ok && !hasReason ? d?.whyNot?.find((w) => w.option === given) : undefined;
+  const others = (d?.whyNot ?? []).filter((w) => w !== lead);
+  const hasWhyNot = others.length > 0;
   // after a wrong typed answer: its own text, or which other form it is, else the rule before the table
   const typedText = !ok && card === 'type' ? (given !== undefined ? d?.explainTyped?.(given) : null) || (d?.table ? undefined : d?.rule) : undefined;
 
   const whyNotList = hasWhyNot ? (
     <View testID="level-test-whynot" style={styles.group}>
       <Text style={[styles.label, { color: colors.textMuted }]}>{l.whyNotTitle}</Text>
-      {[...d!.whyNot!]
+      {[...others]
         .sort((a, b) => Number(b.option === given) - Number(a.option === given))
         .map((w) => (
           <Text key={w.option} style={[styles.why, { color: colors.text }]}>
@@ -152,18 +157,18 @@ export default function LevelTestFeedback({
               {q.review.why}
             </Text>
           ) : null}
-          {d?.because ? (
-            <Text testID="level-test-feedback-because" style={[styles.because, { color: colors.text }]}>
-              {d.because}
-            </Text>
-          ) : null}
           {typedText ? (
             <Text testID="level-test-feedback-typed" style={[styles.why, { color: colors.text }]}>
               {typedText}
             </Text>
           ) : null}
-          {!ok ? whyNotList : null}
-          {ok && hasWhyNot ? (
+          {lead ? (
+            <Text testID="level-test-feedback-chosen" style={[styles.why, { color: colors.text }]}>
+              <Text style={{ fontWeight: fontWeight.bold }}>{lead.option}</Text>
+              {`: ${lead.text}`}
+            </Text>
+          ) : null}
+          {hasWhyNot ? (
             whyNotOpen ? (
               whyNotList
             ) : (
@@ -263,7 +268,6 @@ const styles = StyleSheet.create({
   answer: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   tr: { fontSize: fontSize.sm, fontStyle: 'italic' },
   why: { fontSize: fontSize.sm },
-  because: { fontSize: fontSize.md },
   link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   group: { gap: spacing.xs },
   table: { borderWidth: 1, borderRadius: radius.sm, overflow: 'hidden' },

@@ -27,7 +27,7 @@ export default function TestQuestionView({
   const v = q.view;
   switch (v.card) {
     case 'choice':
-      return <ExamChoiceCard heading={v.heading} text={v.text} tr={v.tr} options={v.options} correctIndex={v.correctIndex} instant={instant} onDone={onDone} />;
+      return <ExamChoiceCard heading={v.heading} text={v.text} options={v.options} correctIndex={v.correctIndex} instant={instant} onDone={onDone} />;
     case 'type':
       return (
         <ExamTypeCard

@@ -813,10 +813,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Nada stands after veo, so no must go in front: no veo nada. Two negatives are correct in Spanish.",
-        "es": "«Nada» va después de veo, por eso hace falta no delante: no veo nada. En español dos negaciones están bien."
-      },
       "correctIndex": 0
     },
     {
@@ -853,10 +849,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Nadie stands before viene and already says “no”. So there is no second no: nadie viene.",
-        "es": "«Nadie» va antes de viene y ya niega. Por eso no hay otro no: nadie viene."
-      },
       "correctIndex": 1
     },
     {
@@ -893,10 +885,6 @@
           }
         }
       ],
-      "because": {
-        "en": "También agrees with something positive, tampoco with something negative: you do not like it, and I do not either.",
-        "es": "«También» se une a algo positivo, tampoco a algo negativo: a ti no te gusta y a mí tampoco."
-      },
       "correctIndex": 2
     },
     {
@@ -933,10 +921,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Nunca stands after como, so no goes in front: no como nunca. You can also say nunca como.",
-        "es": "«Nunca» va después de como, por eso va no delante: no como nunca. También puedes decir nunca como."
-      },
       "correctIndex": 0
     },
     {
@@ -973,10 +957,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Nunca stands before bebo, so it is enough alone. After the verb it would be no bebo nunca café.",
-        "es": "«Nunca» va antes de bebo, así que basta por sí solo. Después del verbo sería no bebo nunca café."
-      },
       "correctIndex": 1
     },
     {
@@ -1013,10 +993,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Ningún stands after tengo, so no goes in front. Before a masculine noun ninguno becomes ningún.",
-        "es": "«Ningún» va después de tengo, por eso va no delante. Ante un sustantivo masculino ninguno pasa a ningún."
-      },
       "correctIndex": 0
     },
     {
@@ -1053,10 +1029,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Somebody else is not working, and I am not either: yo tampoco. No is not needed before trabajo.",
-        "es": "Otra persona no trabaja y yo tampoco. Antes de trabajo no hace falta no."
-      },
       "correctIndex": 2
     },
     {

@@ -285,8 +285,6 @@ export interface WhyItem {
   // `es` field at a word boundary, see lib/grammar/whyTarget.ts.
   target?: string;
   tr: Lang4; // translation of the sentence; tr.es === es, uniform for the read-aloud
-  // optional: the right answer in one or two plain sentences, without grammar terms where possible; shown after the answer (FB913).
-  because?: Lang4;
   options: { text: Lang4; wrong?: Lang4 }[]; // 3 rule names; `wrong` is mandatory on the incorrect options
   correctIndex: number;
   tense?: { from: TenseId; to: TenseId };

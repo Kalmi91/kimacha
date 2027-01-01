@@ -20,8 +20,6 @@ type Props = {
   heading: string;
   /** The gap sentence or the text to read. */
   text: string;
-  /** The translation of the text, shown under it before the answer. */
-  tr?: string;
   options: string[];
   correctIndex: number;
   /** The result is handed over at once (`onDone(correct)`), without the card's own reveal and Next: for a screen that shows the answer itself. */
@@ -30,7 +28,7 @@ type Props = {
   onDone: (correct: boolean, given?: string) => void;
 };
 
-export default function ExamChoiceCard({ heading, text, tr, options, correctIndex, instant = false, onDone }: Props) {
+export default function ExamChoiceCard({ heading, text, options, correctIndex, instant = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t();
@@ -53,7 +51,6 @@ export default function ExamChoiceCard({ heading, text, tr, options, correctInde
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
         <Text style={[styles.heading, { color: colors.textMuted }]}>{heading}</Text>
         <Text testID="exam-text" style={[styles.text, { color: colors.text }]}>{text}</Text>
-        {tr ? <Text testID="exam-text-tr" style={[styles.tr, { color: colors.textMuted }]}>{tr}</Text> : null}
         {picked !== null && <ResultBadge correct={false} label={s.games.wrongFeedback} />}
       </Card>
       <View style={styles.options}>
@@ -74,6 +71,5 @@ const styles = StyleSheet.create({
   brutalCard: { padding: spacing.lg, gap: spacing.md },
   heading: { fontSize: fontSize.sm, textAlign: 'center' },
   text: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center', lineHeight: lineHeight.lg },
-  tr: { fontSize: fontSize.md, textAlign: 'center' },
   options: { gap: spacing.sm },
 });

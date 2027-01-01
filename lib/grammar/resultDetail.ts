@@ -25,8 +25,6 @@ export interface QuestionDetail {
   filled?: { before: string; word: string; after: string };
   /** The translation, absent when it equals the sentence. */
   tr?: string;
-  /** "Why this sentence" items: the right answer in plain words (FB913). */
-  because?: string;
   /** Two example sentences of the rule (gap and mark items), for the Practice rule box. */
   examples?: string[];
   /** One entry per wrong option that has a text. */
@@ -209,6 +207,18 @@ export function whyNotOf(options: string[], correctIndex: number, textOf: (optio
     if (text) out.push({ option, text });
   });
   return out.length > 0 ? out : undefined;
+}
+
+/**
+ * FB914: an explanation without its tail that only repeats the right sentence ("...; correctly: Hoy no hay ninguna clase."),
+ * because the card shows that sentence anyway. The label may be one or two words; any other ending stays.
+ */
+export function withoutRepeat(text: string, ...shown: (string | undefined)[]): string {
+  const m = /^(.*\S)\s*[;.,]\s*[^\s;:.,]+(?: [^\s;:.,]+)?:\s+(\S.*)$/su.exec(text);
+  if (!m) return text;
+  const key = (x: string) => bare(x.replace(/\s+/g, ' ').trim());
+  const tail = key(m[2]);
+  return tail !== '' && shown.some((x) => x !== undefined && key(x) === tail) ? `${m[1].replace(/[;,]$/, '')}.` : text;
 }
 
 /** The sentence cut at the n-th occurrence of `word` (mark items), or null if it is not there. */

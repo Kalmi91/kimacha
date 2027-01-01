@@ -946,10 +946,6 @@
           }
         }
       ],
-      "because": {
-        "en": "I have the book here, next to me. What is by me is este.",
-        "es": "Tengo el libro aquí, a mi lado. Lo que está junto a mí es este."
-      },
       "correctIndex": 0
     },
     {
@@ -989,10 +985,6 @@
           }
         }
       ],
-      "because": {
-        "en": "The book is in your hand, not in mine. What is by you is ese.",
-        "es": "El libro está en tu mano, no en la mía. Lo que está junto a ti es ese."
-      },
       "correctIndex": 1
     },
     {
@@ -1032,10 +1024,6 @@
           }
         }
       ],
-      "because": {
-        "en": "The mountains are far from you and from me. For that Spanish has a third word: aquel, here aquellas.",
-        "es": "Las montañas están lejos de ti y de mí. Para eso hay una tercera palabra: aquel, aquí aquellas."
-      },
       "correctIndex": 2
     },
     {
@@ -1075,10 +1063,6 @@
           }
         }
       ],
-      "because": {
-        "en": "We do not know yet what the thing is, so we cannot say if it is masculine or feminine. Then use esto.",
-        "es": "Todavía no sabemos qué es la cosa, así que no podemos decir si es masculina o femenina. Entonces se usa esto."
-      },
       "correctIndex": 2
     },
     {
@@ -1118,10 +1102,6 @@
           }
         }
       ],
-      "because": {
-        "en": "This is the week we are in now. What is close in time is also este or esta.",
-        "es": "Es la semana en la que estamos ahora. Lo que está cerca en el tiempo también es este o esta."
-      },
       "correctIndex": 0
     },
     {
@@ -1161,10 +1141,6 @@
           }
         }
       ],
-      "because": {
-        "en": "You are carrying the bag, so it is by you: esa. It is not esta, because I do not have it.",
-        "es": "Tú llevas la bolsa, así que está junto a ti: esa. No es esta, porque no la tengo yo."
-      },
       "correctIndex": 1
     },
     {
@@ -1204,10 +1180,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Those years are long gone. What is far away in time is also aquel, here aquellos.",
-        "es": "Esos años pasaron hace mucho. Lo que está lejos en el tiempo también es aquel, aquí aquellos."
-      },
       "correctIndex": 2
     },
     {

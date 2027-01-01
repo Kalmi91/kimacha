@@ -1086,10 +1086,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Libro ends in -o, so it is masculine and takes el. Words in -a usually take la: la casa.",
-        "es": "«Libro» termina en -o, por eso es masculino y lleva el. Las palabras en -a suelen llevar la: la casa."
-      },
       "correctIndex": 0
     },
     {
@@ -1117,10 +1113,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Ciudad ends in -dad, and all such words are feminine: la ciudad, la universidad.",
-        "es": "«Ciudad» termina en -dad, y esas palabras son femeninas: la ciudad, la universidad."
-      },
       "correctIndex": 1
     },
     {
@@ -1148,10 +1140,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Papel ends in l, a consonant, so a plain -s is not enough: papeles.",
-        "es": "«Papel» termina en l, una consonante, por eso no basta con -s: papeles."
-      },
       "correctIndex": 0
     },
     {
@@ -1179,10 +1167,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Spanish does not write z before e. So lápiz turns z into c and adds -es: lápices.",
-        "es": "En español no se escribe z delante de e. Por eso lápiz cambia z por c y añade -es: lápices."
-      },
       "correctIndex": 0
     },
     {
@@ -1210,10 +1194,6 @@
           }
         }
       ],
-      "because": {
-        "en": "The -a at the end misleads you: problema is masculine, so it takes el.",
-        "es": "La -a del final engaña: problema es masculino y lleva el."
-      },
       "correctIndex": 0
     },
     {
@@ -1241,10 +1221,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Lección gets one more syllable in the plural, so it no longer needs the accent: lecciones.",
-        "es": "«Lección» gana una sílaba en plural y ya no necesita la tilde: lecciones."
-      },
       "correctIndex": 0
     },
     {
@@ -1272,10 +1248,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Days from lunes to viernes already end in -s, so only the article changes: el lunes, los lunes.",
-        "es": "Los días de lunes a viernes ya terminan en -s, por eso solo cambia el artículo: el lunes, los lunes."
-      },
       "correctIndex": 0
     },
     {

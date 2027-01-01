@@ -705,10 +705,6 @@
           }
         }
       ],
-      "because": {
-        "en": "You are moving toward a place: where to? To school. After ir comes a.",
-        "es": "Te mueves hacia un lugar: ¿adónde? A la escuela. Después de ir va a."
-      },
       "correctIndex": 0
     },
     {
@@ -736,10 +732,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Whose book is it? Ana's. Spanish has no 's: it says “the book of Ana”, el libro de Ana.",
-        "es": "¿De quién es el libro? De Ana. El dueño siempre va después de de: el libro de Ana."
-      },
       "correctIndex": 1
     },
     {
@@ -767,10 +759,6 @@
           "text": { "en": "place, month, or means of transport", "es": "lugar, mes o medio de transporte" }
         }
       ],
-      "because": {
-        "en": "You are not moving, you are there: where? At home. A place you are in takes en.",
-        "es": "No te mueves, ya estás allí: ¿dónde? En casa. El lugar donde estás lleva en."
-      },
       "correctIndex": 2
     },
     {
@@ -798,10 +786,6 @@
           }
         }
       ],
-      "because": {
-        "en": "At what time? At eight. A clock time takes a: a las ocho.",
-        "es": "¿A qué hora? A las ocho. La hora del reloj lleva a."
-      },
       "correctIndex": 0
     },
     {
@@ -829,10 +813,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Where do you come from? From England. Where you come from takes de: soy de Inglaterra.",
-        "es": "¿De dónde eres? De Inglaterra. El origen lleva de: soy de Inglaterra."
-      },
       "correctIndex": 1
     },
     {
@@ -860,10 +840,6 @@
           "text": { "en": "place, month, or means of transport", "es": "lugar, mes o medio de transporte" }
         }
       ],
-      "because": {
-        "en": "A month takes en: en mayo. A single day has no en: el cinco de mayo.",
-        "es": "El mes lleva en: en mayo. Un día concreto no lleva en: el cinco de mayo."
-      },
       "correctIndex": 2
     },
     {
@@ -891,10 +867,6 @@
           "text": { "en": "place, month, or means of transport", "es": "lugar, mes o medio de transporte" }
         }
       ],
-      "because": {
-        "en": "You sit inside the metro while you travel, so it is en: en metro, en autobús. On foot is a pie.",
-        "es": "Viajas dentro del metro, por eso es en: en metro, en autobús. Caminando es a pie."
-      },
       "correctIndex": 2
     },
     {

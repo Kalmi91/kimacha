@@ -1247,10 +1247,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Querer has an e in the middle, and with yo it becomes ie: quiero.",
-        "es": "«Querer» tiene una e en el medio, y con yo pasa a ie: quiero."
-      },
       "correctIndex": 0
     },
     {
@@ -1290,10 +1286,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Poder has an o in the middle, and with yo it becomes ue: puedo.",
-        "es": "«Poder» tiene una o en el medio, y con yo pasa a ue: puedo."
-      },
       "correctIndex": 1
     },
     {
@@ -1333,10 +1325,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Pedir turns its e into a simple i, not into ie: pido, pides, pide.",
-        "es": "«Pedir» cambia la e por una i simple, no por ie: pido, pides, pide."
-      },
       "correctIndex": 2
     },
     {
@@ -1376,10 +1364,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Jugar is the only verb where u becomes ue: juego, juegas, juega.",
-        "es": "«Jugar» es el único verbo en el que u pasa a ue: juego, juegas, juega."
-      },
       "correctIndex": 1
     },
     {
@@ -1419,10 +1403,6 @@
           }
         }
       ],
-      "because": {
-        "en": "With nosotros the vowel stays as in querer: queremos. The change comes only in quiero, quieres, quiere, quieren.",
-        "es": "Con nosotros la vocal queda como en querer: queremos. El cambio solo está en quiero, quieres, quiere, quieren."
-      },
       "correctIndex": 2
     },
     {
@@ -1462,10 +1442,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Pedir changes e to i with ellos too: piden. Only pedimos keeps the e.",
-        "es": "«Pedir» cambia e por i también con ellos: piden. Solo pedimos conserva la e."
-      },
       "correctIndex": 2
     },
     {
@@ -1505,10 +1481,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Volver turns o into ue: vuelvo, vuelves, vuelve. With nosotros it stays: volvemos.",
-        "es": "«Volver» cambia o por ue: vuelvo, vuelves, vuelve. Con nosotros se queda: volvemos."
-      },
       "correctIndex": 1
     },
     {

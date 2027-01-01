@@ -31,6 +31,15 @@ it('tapping "superlative" in the small-test question shows the definition', () =
   expect(screen.queryByTestId('exam-term-definition')).toBeNull();
 });
 
+// FB915 (context grammar-small-test:A2:eg-form-03): "what is a gerund" must be tappable too.
+it('tapping "gerundio" in the small-test question shows the definition', () => {
+  const lesson = lessonFor('es', 'estar-gerundio')!;
+  const q = questionOfItem(lesson.items.find((i) => i.id === 'eg-form-03') as GrammarItem, lesson, 'es', 'en', 1)!;
+  render(<TestQuestionView q={q} learnedLang="es" strictAccents={false} onDone={jest.fn()} />);
+  fireEvent.press(screen.getByTestId('exam-term'));
+  expect(screen.getByTestId('exam-term-definition')).toHaveTextContent(/going on right now/);
+});
+
 it('the question still plays: type the answer and check', () => {
   const { q } = question();
   const onDone = jest.fn();

@@ -987,10 +987,6 @@
           }
         }
       ],
-      "because": {
-        "en": "I am the one who is going to study, so ir is voy. After it come a and estudiar.",
-        "es": "Soy yo quien va a estudiar, por eso ir es voy. Después van a y estudiar."
-      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "ir-a" }
     },
@@ -1031,10 +1027,6 @@
           }
         }
       ],
-      "because": {
-        "en": "We are leaving, so ir is vamos. Only this word changes, salir stays as it is.",
-        "es": "Salimos nosotros, por eso ir es vamos. Solo cambia esta palabra, salir queda igual."
-      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "ir-a" }
     },
@@ -1075,10 +1067,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Ustedes means “you all”, but it takes the same form as “they”: van.",
-        "es": "«Ustedes» son las personas a quienes hablas, pero usa la misma forma que ellos: van."
-      },
       "correctIndex": 1,
       "tense": { "from": "presente", "to": "ir-a" }
     },
@@ -1119,10 +1107,6 @@
           }
         }
       ],
-      "because": {
-        "en": "They are going to travel, so ir is van. Juntos, together, also shows that there are several people.",
-        "es": "Viajan ellos, por eso ir es van. «Juntos» también muestra que son varios."
-      },
       "correctIndex": 2,
       "tense": { "from": "presente", "to": "ir-a" }
     },
@@ -1163,10 +1147,6 @@
           }
         }
       ],
-      "because": {
-        "en": "They are not coming, so it is van. No goes before it: no van a venir.",
-        "es": "Los que no vienen son ellos, por eso es van. «No» va delante: no van a venir."
-      },
       "correctIndex": 0,
       "tense": { "from": "presente", "to": "ir-a" }
     },

@@ -953,10 +953,6 @@
           }
         }
       ],
-      "because": {
-        "en": "There are several siblings, so mi becomes mis. It does not matter that I am only one person.",
-        "es": "Los hermanos son varios, por eso mi pasa a mis. No importa que yo sea una sola persona."
-      },
       "correctIndex": 0
     },
     {
@@ -996,10 +992,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Casa is feminine, so it is nuestra. Mi, tu and su have no feminine form, but nuestro does.",
-        "es": "«Casa» es femenina, por eso es nuestra. Mi, tu y su no tienen forma femenina, pero nuestro sí."
-      },
       "correctIndex": 1
     },
     {
@@ -1039,10 +1031,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Su can mean his, her, their or your (usted). Here you speak politely to someone, so it is “your son”.",
-        "es": "«Su» puede ser de él, de ella, de ellos o de usted. Aquí hablas con respeto a alguien: es el hijo de usted."
-      },
       "correctIndex": 2
     },
     {
@@ -1082,10 +1070,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Carro is masculine, so it is nuestro. With casa it would be nuestra.",
-        "es": "«Carro» es masculino, por eso es nuestro. Con casa sería nuestra."
-      },
       "correctIndex": 1
     },
     {
@@ -1125,10 +1109,6 @@
           }
         }
       ],
-      "because": {
-        "en": "There are several children, so su becomes sus. The -s counts the children, not the parents.",
-        "es": "Los hijos son varios, por eso su pasa a sus. La -s cuenta a los hijos, no a los padres."
-      },
       "correctIndex": 0
     },
     {
@@ -1168,10 +1148,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Abuela is feminine, so it is nuestra. For grandfather it would be nuestro abuelo.",
-        "es": "«Abuela» es femenina, por eso es nuestra. Con el abuelo sería nuestro abuelo."
-      },
       "correctIndex": 1
     },
     {
@@ -1211,10 +1187,6 @@
           }
         }
       ],
-      "because": {
-        "en": "Su does not say if the owner is he or she. The talk before it tells you, or you say la casa de Ana.",
-        "es": "«Su» no dice si es de él o de ella. Lo aclara la conversación, o dices la casa de Ana."
-      },
       "correctIndex": 2
     },
     {
