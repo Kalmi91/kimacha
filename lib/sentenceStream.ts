@@ -73,6 +73,8 @@ export interface Stream {
   /** How often each word was repeated today: two right answers move a word on (lib/practice/halfStep.ts), then its turn is over. */
   repeated: Record<string, number>;
   recent: string[];
+  /** What those sentences mean: two sentences with one translation (No estoy bien. / Yo no estoy bien.) look like the same task. */
+  recentMeanings: string[];
   recentWords: string[];
   topic: string | null;
   topicLeft: number;
@@ -86,7 +88,7 @@ export interface Stream {
 }
 
 export const startStream = (day: string): Stream => ({
-  v: 1, day, task: null, tries: 0, alt: null, easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentWords: [],
+  v: 1, day, task: null, tries: 0, alt: null, easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentMeanings: [], recentWords: [],
   topic: null, topicLeft: 0, side: null, topics: [], weak: {}, dir: 'es-en',
 });
 
@@ -195,6 +197,11 @@ export function firstSmallWords(sentence: string, { lang, cards, items, recent }
   return out;
 }
 
+/** The last `count` sentences and their translations: none of them comes now, nor another sentence with the same translation. */
+const held = (state: Stream, count = RECENT_SENTENCES): Set<string> => new Set([...state.recent.slice(-count), ...state.recentMeanings.slice(-count)]);
+const isHeld = (recent: ReadonlySet<string>, [text, meaning]: SentencePair): boolean => recent.has(text) || recent.has(meaning);
+const added = (list: readonly string[], one: string): string[] => [...list.filter((t) => t !== one), one].slice(-RECENT_SENTENCES);
+
 /** The best sentence to ask: easy to spell, not longer than the learner's length, and close to it. */
 function best(deps: StreamDeps, pairs: readonly SentencePair[]): SentencePair | undefined {
   const cost = ([text]: SentencePair) => {
@@ -210,7 +217,7 @@ function sentencesFor(deps: StreamDeps, ids: readonly string[], words: ReadonlyS
   const fits = (text: string) => (words === 'almost' ? almostReadable(deps, text) : readable(deps, text, words));
   const out: SentencePair[] = [];
   for (const id of ids) {
-    for (const pair of deps.steps(id)) if (!recent.has(pair[0]) && fits(pair[0])) out.push(pair);
+    for (const pair of deps.steps(id)) if (!isHeld(recent, pair) && fits(pair[0])) out.push(pair);
     if (out.length >= count) break;
   }
   return out;
@@ -243,7 +250,7 @@ function grammarTask(deps: StreamDeps, state: Stream, recent: ReadonlySet<string
     const sides = Object.entries(deps.grammar(topic)).flatMap(([side, pairs]) => {
       const fit: SentencePair[] = [];
       for (const pair of shuffled(pairs, deps.random).slice(0, MAX_LOOKS)) {
-        if (recent.has(pair[0]) || !readable(deps, pair[0], deps.vocab.known)) continue;
+        if (isHeld(recent, pair) || !readable(deps, pair[0], deps.vocab.known)) continue;
         fit.push(pair);
         if (fit.length >= ENOUGH) break;
       }
@@ -290,7 +297,7 @@ function toRepeat(deps: StreamDeps, state: Stream): Set<string> {
 function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet<string>, sure = false): Task | null {
   if (kind === 'easy') {
     const dir: Direction = state.dir === 'en-es' ? 'es-en' : 'en-es';
-    const line = best(deps, shuffled((deps.talk ?? []).filter(([text]) => !recent.has(text) && readable(deps, text, deps.vocab.known)), deps.random));
+    const line = best(deps, shuffled((deps.talk ?? []).filter((pair) => !isHeld(recent, pair) && readable(deps, pair[0], deps.vocab.known)), deps.random));
     if (line) return { pair: line, dir, kind, talk: true };
     const [well, all] = [deps.cards.filter(isEasyCard), deps.cards.filter(isLearnedCard)].map((cards) => shuffled(cards.map((c) => c.itemId), deps.random));
     const pair = best(deps, sentencesFor(deps, well, deps.easy.known, recent)) ?? best(deps, sentencesFor(deps, all, deps.vocab.known, recent)) ?? best(deps, sentencesFor(deps, all, 'almost', recent));
@@ -347,7 +354,7 @@ export function withNextTask(state: Stream, deps: StreamDeps): Stream {
   const order: Record<Kind, Kind[]> = { easy: ['easy', 'fresh', 'new'], fresh: ['fresh', 'new', 'easy'], new: ['new', 'easy', 'fresh'] };
   const room = Object.keys(state.met).length < MET_MAX;
   // the second time around the sentences may come again
-  for (const recent of [new Set(state.recent), new Set(state.recent.slice(-3)), new Set(state.recent.slice(-1))]) {
+  for (const recent of [held(state), held(state, 3), held(state, 1)]) {
     if (wish === 'easy' && state.easyRun < GRAMMAR_RUN) {
       const grammar = grammarTask(deps, state, recent);
       if (grammar) return remember({ ...clean, topic: grammar.topic, topicLeft: grammar.left, side: grammar.task.side ?? null, topics: [...state.topics.filter((t) => t !== grammar.topic), grammar.topic] }, grammar.task);
@@ -358,7 +365,7 @@ export function withNextTask(state: Stream, deps: StreamDeps): Stream {
       if (task) return remember(kind === 'easy' ? { ...clean, dir: task.dir } : clean, task);
     }
   }
-  const task = taskOf('new', deps, state, new Set(state.recent.slice(-1)), true) ?? taskOf('new', deps, state, new Set(), true);
+  const task = taskOf('new', deps, state, held(state, 1), true) ?? taskOf('new', deps, state, new Set(), true);
   return task ? remember(clean, task) : { ...clean, task: null };
 }
 
@@ -366,7 +373,8 @@ function remember(state: Stream, task: Task): Stream {
   return {
     ...state,
     task,
-    recent: [...state.recent.filter((t) => t !== task.pair[0]), task.pair[0]].slice(-RECENT_SENTENCES),
+    recent: added(state.recent, task.pair[0]),
+    recentMeanings: added(state.recentMeanings, task.pair[1]),
     recentWords: task.wordId ? [...state.recentWords.filter((id) => id !== task.wordId), task.wordId].slice(-RECENT_WORDS) : state.recentWords,
   };
 }
@@ -396,8 +404,8 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
     const stay = mixed && mixed === state.topic ? { topicLeft: Math.max(2, state.topicLeft) } : {};
     const met = task.kind === 'new' && id ? { ...state.met, [id]: MET_TIMES } : state.met;
     const after: Stream = { ...counted, ...stay, missed, met, easyRun: 0 };
-    const recent = similar ? [...state.recent.filter((t) => t !== similar[0]), similar[0]].slice(-RECENT_SENTENCES) : state.recent;
-    return first ? { state: { ...after, recent, tries: 1, alt: similar }, next: false } : { state: after, next: true };
+    const seen = similar ? { recent: added(state.recent, similar[0]), recentMeanings: added(state.recentMeanings, similar[1]) } : {};
+    return first ? { state: { ...after, ...seen, tries: 1, alt: similar }, next: false } : { state: after, next: true };
   }
   if (!first) return { state: { ...counted, easyRun: 0 }, next: true };
   if (task.kind === 'easy') return { state: { ...counted, easyRun: state.easyRun >= EASY_RUN ? 1 : state.easyRun + 1 }, next: true };
@@ -419,8 +427,8 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
 
 /** After a mistake in the forms: another sentence on the same side of the same topic. */
 export function similarGrammar(deps: StreamDeps, state: Stream, topic: GrammarTopic, side: string | undefined): SentencePair | null {
-  const recent = new Set(state.recent);
-  const fit = shuffled((side && deps.grammar(topic)[side]) || [], deps.random).filter(([text]) => !recent.has(text) && readable(deps, text, deps.vocab.known));
+  const recent = held(state);
+  const fit = shuffled((side && deps.grammar(topic)[side]) || [], deps.random).filter((pair) => !isHeld(recent, pair) && readable(deps, pair[0], deps.vocab.known));
   return best(deps, fit.slice(0, ENOUGH)) ?? null;
 }
 
@@ -431,7 +439,7 @@ const isCounts = (x: unknown): x is Record<string, number> => typeof x === 'obje
 export function parseStream(raw: unknown, day: string, lang: ModeLang): Stream {
   const s = raw as Partial<Stream> | null;
   if (typeof s !== 'object' || s === null || s.v !== 1) return startStream(day);
-  if (![s.missed, s.done, s.recent, s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak) || !isCounts(s.repeated ?? {})) return startStream(day);
+  if (![s.missed, s.done, s.recent, s.recentMeanings ?? [], s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak) || !isCounts(s.repeated ?? {})) return startStream(day);
   const state = { ...startStream(day), ...s } as Stream;
   const { task, alt } = state;
   const fits = task === null || (isPair(task.pair) && (task.dir === 'en-es' || task.dir === 'es-en') && ['easy', 'fresh', 'new'].includes(task.kind) && (task.topic === undefined || !!findTopic(lang, task.topic)));
