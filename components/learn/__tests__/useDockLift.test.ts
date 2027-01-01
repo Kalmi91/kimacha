@@ -1,10 +1,15 @@
 import { act, renderHook } from '@testing-library/react-native';
-import { DeviceEventEmitter, Keyboard, Platform } from 'react-native';
+import { DeviceEventEmitter, Dimensions, Keyboard, Platform } from 'react-native';
 import { useDockLift } from '../useDockLift';
 
 // shared out of app/(tabs)/index.tsx (Learn) so the PCIC tab's docked
 // Check bar lifts above the keyboard the same way. `Keyboard.addListener`
 // registers on the shared `DeviceEventEmitter`, so tests drive it from there.
+const mockStored = new Map<string, string>();
+jest.mock('expo-sqlite/kv-store', () => ({
+  __esModule: true,
+  default: { getItemSync: (k: string) => mockStored.get(k) ?? null, setItemSync: (k: string, v: string) => void mockStored.set(k, v) },
+}));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, left: 0, right: 0, bottom: 48 }),
 }));
@@ -37,6 +42,41 @@ describe('useDockLift', () => {
     });
     expect(result.current.dockLift).toBe(0);
     metrics.mockRestore();
+  });
+
+  describe('Android reports the keyboard before it slides in (height 0 or minus the navigation bar)', () => {
+    const show = (height: number, screenY: number) => act(() => void DeviceEventEmitter.emit('keyboardDidShow', { endCoordinates: { height, screenY, screenX: 0, width: 411 } }));
+    const hide = () => act(() => void DeviceEventEmitter.emit('keyboardDidHide', {}));
+    beforeEach(() => {
+      mockStored.clear();
+      jest.spyOn(console, 'warn').mockImplementation(() => {});
+      jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 411, height: 914, scale: 2.625, fontScale: 1 });
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    it('the bar still rises: by the top edge of the keyboard when that is right', () => {
+      const { result } = renderHook(() => useDockLift());
+      show(-48, 578);
+      expect(result.current.dockLift).toBe(914 - 578);
+    });
+
+    it('by the height of the last good opening, also after a cold start', () => {
+      const first = renderHook(() => useDockLift());
+      show(291, 575);
+      hide();
+      show(-48, 914);
+      expect(first.result.current.kbHeight).toBe(291);
+      first.unmount();
+      expect(mockStored.get('kimacha.keyboardHeight')).toBe('291');
+    });
+
+    it('and by a share of the screen on a phone that had no good one yet', () => {
+      jest.isolateModules(() => {
+        const { keyboardHeight } = jest.requireActual<typeof import('@/lib/keyboardHeight')>('@/lib/keyboardHeight');
+        expect(keyboardHeight({ height: 0, screenY: 0, screenX: 0, width: 411 }, 48)).toBeGreaterThan(290);
+        expect(keyboardHeight(undefined, 48)).toBe(0);
+      });
+    });
   });
 
   // the web build: react-native-web fires no Keyboard events, the visual viewport is the only signal.

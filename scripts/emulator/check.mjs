@@ -99,6 +99,20 @@ async function typingRun({ d, app, report, apps }) {
     await learn('es');
   });
 
+  await report.check('first-tap-after-start', 'Check stays behind the keyboard at the first tap in Sentences after a cold start, a race: 4 to 9 of 10 (2027-01-01)', async (fault) => {
+    await learn('en');
+    for (let i = 1; i <= 8; i++) {
+      await d.kill();
+      await d.open('sentences');
+      if (!(await app.shown())) return fault(`start ${i}: the app showed nothing`);
+      for (const f of await app.typing({ hold: 500 })) await fault(`start ${i}: ${f}`);
+    }
+    // how often Android told a wrong height (lib/keyboardHeight.ts): with none the race did not come up in this run
+    const early = (await d.sh('logcat -d -b main -s ReactNativeJS:W')).split('\n').filter((l) => l.includes('keyboard: reported height'));
+    console.log(`  wrong keyboard heights from Android so far: ${early.length}${early.length ? `, the last: ${early.at(-1).replace(/^.*keyboard: /, '')}` : ''}`);
+    await learn('es');
+  });
+
   await report.check('story', 'the screen breaks up at the third typed answer of a story (#572)', async (fault) => {
     await app.open('speak');
     await app.tap({ id: /^speech-story-(?!continue|best)/ });
