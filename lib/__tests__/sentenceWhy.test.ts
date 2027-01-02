@@ -25,6 +25,10 @@ describe('why it is wrong', () => {
     expect(english('Do you have a fever or a cof?', 'Do you have a fever or a cough?', '¿Tienes fiebre o tos?')).toEqual([{ kind: 'word', right: 'cough', typed: 'cof', means: 'tos' }]);
   });
 
+  it('a missing accent is not the reason beside a real mistake', () => {
+    expect(spanish('Vives aqui con Ana', '¿Usted vive aquí con Ana?')).toEqual([{ kind: 'person', right: 'vive', typed: 'vives', who: 'el', typedWho: 'tu' }]);
+  });
+
   it('nothing typed, or only the order is wrong: nothing to say', () => {
     expect(spanish('', 'Voy a la casa.')).toEqual([]);
     expect(spanish('Voy a casa la', 'Voy a la casa.')).toEqual([]);

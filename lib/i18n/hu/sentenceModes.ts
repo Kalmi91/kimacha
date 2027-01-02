@@ -51,7 +51,7 @@ const hu: typeof en = {
       missing: (word: string) => `Kimaradt: ${word}`,
       word: (right: string, typed: string) => `${right}, nem ${typed}`,
       extra: (typed: string) => `Nem kell: ${typed}`,
-      persons: { yo: 'én', tu: 'te', el: 'ő', nosotros: 'mi', ellos: 'ők' },
+      persons: { yo: 'én', tu: 'te', el: 'ő, ön (usted)', nosotros: 'mi', ellos: 'ők, önök (ustedes)' },
     },
     talkDone: 'Vége a beszélgetésnek',
     nextTalk: 'Következő beszélgetés',

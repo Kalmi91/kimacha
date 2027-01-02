@@ -118,5 +118,7 @@ export function whyWrong(typed: string, best: string, deps: WhyDeps): Reason[] {
     for (const one of mine) if (!silent?.has(one)) out.push({ kind: 'extra', typed: one });
   }
   const order: Reason['kind'][] = ['person', 'article', 'ending', 'word', 'missing', 'spelling', 'accent', 'extra'];
-  return out.map((reason, at) => ({ reason, at })).sort((a, b) => order.indexOf(a.reason.kind) - order.indexOf(b.reason.kind) || a.at - b.at).slice(0, MAX_REASONS).map(({ reason }) => reason);
+  // an accent alone may be forgiven (Settings), so beside another mistake it is not the reason
+  const real = out.filter((r) => r.kind !== 'accent');
+  return (real.length > 0 ? real : out).map((reason, at) => ({ reason, at })).sort((a, b) => order.indexOf(a.reason.kind) - order.indexOf(b.reason.kind) || a.at - b.at).slice(0, MAX_REASONS).map(({ reason }) => reason);
 }

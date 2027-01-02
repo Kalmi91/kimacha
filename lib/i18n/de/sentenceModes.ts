@@ -51,7 +51,7 @@ const de: typeof en = {
       missing: (word: string) => `Es fehlt: ${word}`,
       word: (right: string, typed: string) => `${right}, nicht ${typed}`,
       extra: (typed: string) => `Nicht nötig: ${typed}`,
-      persons: { yo: 'ich', tu: 'du', el: 'er, sie', nosotros: 'wir', ellos: 'sie (viele)' },
+      persons: { yo: 'ich', tu: 'du', el: 'usted, er, sie', nosotros: 'wir', ellos: 'ustedes, sie (viele)' },
     },
     talkDone: 'Das Gespräch ist zu Ende',
     nextTalk: 'Nächstes Gespräch',

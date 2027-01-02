@@ -50,7 +50,7 @@ export default {
       missing: (word: string) => `Missing: ${word}`,
       word: (right: string, typed: string) => `${right}, not ${typed}`,
       extra: (typed: string) => `Not needed: ${typed}`,
-      persons: { yo: 'I', tu: 'you', el: 'he, she', nosotros: 'we', ellos: 'they' },
+      persons: { yo: 'I', tu: 'you', el: 'usted, he, she', nosotros: 'we', ellos: 'ustedes, they' },
     },
     talkDone: 'The conversation is over',
     nextTalk: 'Next conversation',

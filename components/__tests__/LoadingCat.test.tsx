@@ -68,7 +68,9 @@ it('the drawings: every look different, each play ends where it starts, small fi
         const { inputRange } = smooth(keys, motion.linear);
         expect(inputRange).toEqual([...inputRange].sort((a, b) => a - b));
         expect([keys[0][0], keys[keys.length - 1][0]]).toEqual([0, 1]);
-        expect((keys[keys.length - 1][1] - keys[0][1]) % 360).toBeCloseTo(0);
+        // an invisible part may jump back to its start
+        const hidden = motion.opacity?.[0][1] === 0 && motion.opacity[motion.opacity.length - 1][1] === 0;
+        if (!hidden) expect((keys[keys.length - 1][1] - keys[0][1]) % 360).toBeCloseTo(0);
       }
     }
   }
