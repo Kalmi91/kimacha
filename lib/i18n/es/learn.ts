@@ -375,12 +375,19 @@ const es: typeof en = {
     talk: 'Hablar con María',
     daily: 'Mensaje diario de María',
     dailyHint: 'Una notificación al día, en español.',
-    forgotten: 'Las notas de María sobre ti se han borrado.',
+    forgotten: 'Las notas de María y Arnold sobre ti se han borrado.',
     forget: 'Olvida lo que sabes de mí',
-    forgetHint: 'Las notas de María sobre ti, del chat.',
-    forgetAsk: 'María olvidará sus notas sobre ti. ¿Seguro?',
+    forgetHint: 'Las notas de María y Arnold sobre ti, de los chats.',
+    forgetAsk: 'María y Arnold olvidarán sus notas sobre ti, y la historia de Arnold empezará de nuevo. ¿Seguro?',
     forgetYes: 'Sí, olvidar',
     cancel: 'Cancelar',
+  },
+  // The same chat with Arnold; the texts not here are María's.
+  arnoldChat: {
+    cardTeaser: 'Chat con Arnold, en español: entrenamiento, comida, películas.',
+    consent: 'Lo que escribes va al proveedor de IA. Arnold es un personaje inventado y no sustituye a un médico ni a un nutriólogo. Guarda notas breves sobre ti en este teléfono y en la copia de seguridad de la app, y su historia sigue tus consejos. Los chats pueden llegar al registro del dueño de la app, si esta versión tiene uno.',
+    writing: 'Arnold está escribiendo…',
+    placeholder: 'Escribe a Arnold',
   },
   // Pestaña Hablar (beta speechTab, PLAN-beszed): una historia en la que el alumno habla (components/speech/).
   speechTab: {

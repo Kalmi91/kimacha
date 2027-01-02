@@ -34,9 +34,17 @@ export async function switchBell(db: DB, want: boolean): Promise<boolean> {
   return on;
 }
 
+// Arnold forgets the learner, and his life begins again: what happened in it came from their advice.
+async function forgetArnold(db: DB): Promise<void> {
+  await saveFacts(db, [], 'arnold');
+  const { story: _gone, ...chat } = await loadChat(db, 'arnold');
+  await saveChat(db, { ...chat, memo: '', ahead: [] }, 'arnold');
+}
+
 /** Her notes about the learner go, and the waiting messages that were written from them. */
 export async function forgetNotes(db: DB): Promise<void> {
   await saveFacts(db, []);
+  await forgetArnold(db);
   const chat = { ...(await loadChat(db)), memo: '' };
   if ((await loadAlert(db)).on) await plan(db, chat, []);
   else await saveChat(db, chat);

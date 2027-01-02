@@ -404,12 +404,19 @@ export default {
     talk: 'Talk with María',
     daily: 'Daily message from María',
     dailyHint: 'One notification a day, in Spanish.',
-    forgotten: "María's notes about you are gone.",
+    forgotten: 'The notes of María and Arnold about you are gone.',
     forget: 'Forget what you know about me',
-    forgetHint: "María's notes about you, from the chat.",
-    forgetAsk: 'María will forget her notes about you. Sure?',
+    forgetHint: 'The notes of María and Arnold about you, from the chats.',
+    forgetAsk: 'María and Arnold will forget their notes about you, and Arnold\'s story begins again. Sure?',
     forgetYes: 'Yes, forget',
     cancel: 'Cancel',
+  },
+  // The same chat with Arnold; the texts not here are María's.
+  arnoldChat: {
+    cardTeaser: 'Chat with Arnold, in Spanish: training, food, films.',
+    consent: 'What you write goes to the AI provider. Arnold is an invented character and does not replace a doctor or a dietitian. He keeps short notes about you on this phone and in the app\'s backup, and his story follows your advice. The chats may go to the log of the app\'s owner, if this version has one.',
+    writing: 'Arnold is writing…',
+    placeholder: 'Write to Arnold',
   },
   // Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into (components/speech/).
   speechTab: {

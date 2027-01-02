@@ -7,32 +7,36 @@ import { mariaArtFor } from '@/constants/lookArt';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
+import { PERSONS } from '@/lib/speech/chat/person';
+import type { PersonId } from '@/lib/speech/chat/types';
 import { useSkin } from '@/lib/useSkin';
 
 // The first card of the Speak tab, the way to María's page (MariaHome: chat or call). Her portrait is the active look's own drawing; a skin without a look has
 // none, and never borrows another's.
 
 interface Props {
+  /** María by default. Arnold has no drawing yet, so his card shows none. */
+  who?: PersonId;
   /** Her last message the learner has not seen. */
   line: string | null;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
 }
 
-export default function MariaCard({ line, onPress, style }: Props) {
+export default function MariaCard({ who = 'maria', line, onPress, style }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const { skin, mode } = useSkin();
-  const mx = t().mariaChat;
+  const teaser = (who === 'maria' ? t().mariaChat : t().arnoldChat).cardTeaser;
   return (
-    <Pressable testID="speech-maria-card" accessibilityRole="button" onPress={onPress} style={style}>
+    <Pressable testID={`speech-${who}-card`} accessibilityRole="button" onPress={onPress} style={style}>
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
-        {skin.look && <Image testID="speech-maria-art" source={mariaArtFor(skin.look, mode)} style={styles.art} accessible={false} />}
+        {who === 'maria' && skin.look && <Image testID="speech-maria-art" source={mariaArtFor(skin.look, mode)} style={styles.art} accessible={false} />}
         <View style={styles.text}>
-          <Text style={[styles.title, { color: colors.text }]}>María</Text>
-          <Text testID="speech-maria-line" numberOfLines={4} style={[styles.teaser, { color: colors.textMuted }]}>{line ?? mx.cardTeaser}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{PERSONS[who].name}</Text>
+          <Text testID={`speech-${who}-line`} numberOfLines={4} style={[styles.teaser, { color: colors.textMuted }]}>{line ?? teaser}</Text>
         </View>
-        <View testID="speech-maria-icon" style={[styles.icon, { backgroundColor: colors.tint }]}>
+        <View testID={`speech-${who}-icon`} style={[styles.icon, { backgroundColor: colors.tint }]}>
           <SymbolView name={{ ios: 'message.fill', android: 'chat', web: 'chat' }} tintColor={colors.onTint} size={24} />
         </View>
       </Card>

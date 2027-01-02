@@ -73,8 +73,9 @@ export function buildChatSystem(c: ChatContext): TalkSystemBlock[] {
   if (c.facts.length) lines.push(`Facts about the friend (background only): ${c.facts.map((f) => f.replace(/\.$/, '')).join('; ')}.`);
   if (c.memo) lines.push(`Memo of older chats (background only, never bring it up yourself): ${c.memo}`);
   if (c.talkMemo) lines.push(`Memo of the last spoken talk (background only, never bring it up yourself): ${c.talkMemo}`);
+  if (c.story) lines.push(...c.story);
   return [
-    { type: 'text', text: CHAT_RULES, cache_control: cache },
+    { type: 'text', text: c.rules ?? CHAT_RULES, cache_control: cache },
     { type: 'text', text: lines.join('\n'), cache_control: cache },
   ];
 }

@@ -16,7 +16,8 @@ import { useNoRestart } from '@/lib/noRestart';
 import { sayLines } from '@/lib/speech/chat/level';
 import { unanswered } from '@/lib/speech/chat/session';
 import { loadChatConsent, saveChatConsent } from '@/lib/speech/chat/store';
-import type { ChatTurn } from '@/lib/speech/chat/types';
+import { PERSONS } from '@/lib/speech/chat/person';
+import type { ChatTurn, PersonId } from '@/lib/speech/chat/types';
 import { useMariaChat } from '@/lib/speech/chat/useMariaChat';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
@@ -27,8 +28,11 @@ import { useLoadOnMount } from '@/lib/useLoadOnMount';
 
 interface Props {
   source: Lang;
+  /** María by default; the screen is the same for everybody. */
+  who?: PersonId;
   onBack: () => void;
-  onTalk: () => void;
+  /** The way to the spoken talk, for who has one. */
+  onTalk?: () => void;
 }
 
 /** The pause between two bubbles of a new answer. */
@@ -61,24 +65,25 @@ function marked(turn: ChatTurn, lines: string[], k: number, green: string, onWor
   return out;
 }
 
-export default function MariaChat({ source, onBack, onTalk }: Props) {
+export default function MariaChat({ source, who = 'maria', onBack, onTalk }: Props) {
   useNoRestart();
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const sx = t().speechTalk;
   const mx = t().mariaChat;
-  const chat = useMariaChat(source);
+  const px = who === 'maria' ? mx : t().arnoldChat;
+  const chat = useMariaChat(source, who);
   const { open, state, busy, error } = chat;
   const [consent, setConsent] = useState<boolean | null>(null);
   const [typed, setTyped] = useState('');
   const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
 
   const load = useCallback(async () => {
-    const ok = await loadChatConsent(getDb());
+    const ok = await loadChatConsent(getDb(), who);
     setConsent(ok);
     if (ok) await open();
-  }, [open]);
+  }, [open, who]);
   useLoadOnMount(load);
 
   // Only the answer that arrived now, while it is the last turn, comes bubble by bubble; the rest is there at once.
@@ -96,16 +101,16 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
     return (
       <SpeechTalkConsent
         target="es"
-        text={mx.consent}
+        text={px.consent}
         onAccept={() => {
-          void saveChatConsent(getDb());
+          void saveChatConsent(getDb(), who);
           setConsent(true);
           void open();
         }}
       />
     );
   }
-  if (!state) return <ScreenFeedback placement="header" level="-" languagePair={pairOf('es')} currentCard="speech-maria-chat" />;
+  if (!state) return <ScreenFeedback placement="header" level="-" languagePair={pairOf('es')} currentCard={`speech-${who}-chat`} />;
 
   const turns = state.turns;
   const errText = { offline: sx.errOffline, auth: sx.errAuth, limit: sx.errLimit, busy: sx.errBusy, timeout: sx.errTimeout, bad: sx.errBad, aborted: '' }[error ?? 'aborted'];
@@ -126,10 +131,10 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
   const top = (
     <View style={styles.top}>
       <BackButton testID="maria-back" onPress={onBack} pressStyle={styles.press} arrowStyle={[styles.backArrow, { color: colors.text }]} />
-      <Text style={[styles.title, { color: colors.text }]}>María</Text>
-      <Pressable testID="maria-talk" accessibilityRole="button" accessibilityLabel={mx.talk} onPress={onTalk} style={styles.press}>
+      <Text style={[styles.title, { color: colors.text }]}>{PERSONS[who].name}</Text>
+      {onTalk && <Pressable testID="maria-talk" accessibilityRole="button" accessibilityLabel={mx.talk} onPress={onTalk} style={styles.press}>
         <Text style={[styles.icon, { color: colors.text }]}>🎤</Text>
-      </Pressable>
+      </Pressable>}
     </View>
   );
 
@@ -145,7 +150,7 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
       <View style={styles.row}>
         {/* one field for the whole chat: a new one for every message closed the keyboard and opened it again, twice per message */}
         <View style={styles.field}>
-          <AnswerInput testID="maria-input" target="es" cardKey="maria" style={styles.input} value={typed} onChangeText={setTyped} onSubmitEditing={send} submitBehavior="submit" placeholder={mx.placeholder} />
+          <AnswerInput testID="maria-input" target="es" cardKey="maria" style={styles.input} value={typed} onChangeText={setTyped} onSubmitEditing={send} submitBehavior="submit" placeholder={px.placeholder} />
         </View>
         <Pressable testID="maria-send" accessibilityRole="button" disabled={!typed.trim() || busy} onPress={send} style={[styles.small, { backgroundColor: colors.tint, opacity: typed.trim() && !busy ? 1 : 0.5 }]}>
           <Text style={[styles.smallText, { color: colors.onTint }]}>{sx.send}</Text>
@@ -155,7 +160,7 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
   );
 
   return (
-    <GameFrame testID="maria-screen" target="es" currentCard="speech-maria-chat" hideLevelCounter keepFieldAboveDock top={top} footer={footer} scrollKey={`${turns.length}-${busy}-${revealed}`}>
+    <GameFrame testID="maria-screen" target="es" currentCard={`speech-${who}-chat`} hideLevelCounter keepFieldAboveDock top={top} footer={footer} scrollKey={`${turns.length}-${busy}-${revealed}`}>
       <View style={styles.box}>
         {turns.map((turn, i) => {
           const mine = turn.who === 'me';
@@ -181,7 +186,7 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
             </View>
           );
         })}
-        {(busy || revealed < coming) && <Text testID="maria-writing" style={[styles.note, { color: colors.textMuted }]}>{mx.writing}</Text>}
+        {(busy || revealed < coming) && <Text testID="maria-writing" style={[styles.note, { color: colors.textMuted }]}>{px.writing}</Text>}
       </View>
     </GameFrame>
   );

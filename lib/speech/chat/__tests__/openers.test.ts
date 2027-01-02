@@ -1,5 +1,6 @@
 import { pcicItemsForLevel, setPcicTarget, PCIC_LEVELS } from '@/data/pcic';
 
+import { ARNOLD_OPENERS } from '../arnold/openers';
 import { tooHard } from '../level';
 import { OPENERS, dayAt, firstOpener, planAhead } from '../openers';
 import type { OpenerGroup } from '../types';
@@ -38,6 +39,16 @@ describe.each(['A1', 'A2', 'B1'] as OpenerGroup[])('the openers of %s', (group) 
     const known = taught(group);
     const unknown = OPENERS[group].flatMap((t) => words(t)).filter((w) => !known(w));
     expect([...new Set(unknown)].join(" ")).toEqual("");
+  });
+});
+
+describe.each(['A1', 'A2', 'B1'] as OpenerGroup[])("Arnold's openers of %s", (group) => {
+  it('are 14, within the level limits, without ¿ and ¡, with words the app teaches', () => {
+    expect(new Set(ARNOLD_OPENERS[group]).size).toBe(14);
+    for (const text of ARNOLD_OPENERS[group]) expect({ text, reasons: tooHard(text, group), marks: /[¿¡]/.test(text) }).toEqual({ text, reasons: [], marks: false });
+    const known = taught(group);
+    const own = words('arnold del vi comí prefieres rompí quería dio'); // his name, and irregular forms of taught verbs
+    expect([...new Set(ARNOLD_OPENERS[group].flatMap((t) => words(t)).filter((w) => !known(w) && !own.includes(w)))].join(' ')).toEqual('');
   });
 });
 

@@ -20,12 +20,17 @@ export default function MariaRows({ Row }: { Row: ComponentType<{ onPress?: () =
   const mx = t().mariaChat;
   // null: no chat yet (or not read yet)
   const [bell, setBell] = useState<boolean | null>(null);
+  // notes to forget: María's or Arnold's
+  const [notes, setNotes] = useState(false);
   const [forgotten, setForgotten] = useState(false);
   const load = useCallback(async () => {
-    if (talkAvailable() && (await loadChatConsent(getDb()))) setBell(await loadBell(getDb()));
+    if (!talkAvailable()) return;
+    const maria = await loadChatConsent(getDb());
+    setNotes(maria || (await loadChatConsent(getDb(), 'arnold')));
+    if (maria) setBell(await loadBell(getDb()));
   }, []);
   useLoadOnMount(load);
-  if (bell === null) return null;
+  if (!notes) return null;
   const forget = () =>
     Alert.alert(mx.forget, mx.forgetAsk, [
       { text: mx.cancel, style: 'cancel' },
@@ -33,13 +38,13 @@ export default function MariaRows({ Row }: { Row: ComponentType<{ onPress?: () =
     ]);
   return (
     <>
-      <Row>
+      {bell !== null && <Row>
         <View style={styles.box}>
           <Text style={[styles.label, { color: colors.text }]}>{mx.daily}</Text>
           <Text style={[styles.hint, { color: colors.textMuted }]}>{mx.dailyHint}</Text>
         </View>
         <BrutalSwitch testID="settings-maria-daily" accessibilityLabel={mx.daily} value={bell} onValueChange={(v) => void switchBell(getDb(), v).then(setBell)} />
-      </Row>
+      </Row>}
       <Row onPress={forget}>
         <View testID="settings-maria-forget" style={styles.box}>
           <Text style={[styles.label, { color: colors.text }]}>{mx.forget}</Text>

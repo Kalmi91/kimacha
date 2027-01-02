@@ -369,12 +369,19 @@ const hu: typeof en = {
     talk: 'Beszélgetés Maríával',
     daily: 'María napi üzenete',
     dailyHint: 'Naponta egy értesítés, spanyolul.',
-    forgotten: 'María jegyzetei rólad törölve.',
+    forgotten: 'María és Arnold jegyzetei rólad törölve.',
     forget: 'Felejtsd el, amit rólam tudsz',
-    forgetHint: 'María jegyzetei rólad, a chatből.',
-    forgetAsk: 'María elfelejti a rólad szóló jegyzeteit. Biztos?',
+    forgetHint: 'María és Arnold jegyzetei rólad, a chatből.',
+    forgetAsk: 'María és Arnold elfelejti a rólad szóló jegyzeteit, Arnold története elölről kezdődik. Biztos?',
     forgetYes: 'Igen, felejtse el',
     cancel: 'Mégse',
+  },
+  // The same chat with Arnold; the texts not here are María's.
+  arnoldChat: {
+    cardTeaser: 'Csevegés Arnolddal, spanyolul: edzés, étel, filmek.',
+    consent: 'Amit írsz, az az AI-szolgáltatóhoz kerül. Arnold kitalált szereplő, nem helyettesít orvost vagy dietetikust. Rövid jegyzeteket tart rólad ezen a telefonon és az app biztonsági mentésében, és a története a tanácsaid szerint alakul. A beszélgetések bekerülhetnek az app tulajdonosának naplójába, ha ebben a verzióban van ilyen.',
+    writing: 'Arnold ír…',
+    placeholder: 'Írj Arnoldnak',
   },
   speechTab: {
     questionsSection: 'Hallgatás kérdésekkel',

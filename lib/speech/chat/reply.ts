@@ -2,10 +2,10 @@ import { sayLines } from './level';
 import type { ChatFix, ChatReply, ChatWord } from './types';
 
 const str = { type: 'string' } as const;
-const obj = <P extends Record<string, unknown>>(properties: P) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties }) as const;
+export const obj = <P extends Record<string, unknown>>(properties: P) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties }) as const;
 
 // The JSON schema of her answer (no length limits here: parseChatReply trims them).
-export const CHAT_REPLY_SCHEMA = obj({
+export const CHAT_REPLY_PROPS = {
   say: str,
   tell: { type: 'boolean' },
   fix: { anyOf: [obj({ wrong: str, right: str, why: str }), { type: 'null' }] },
@@ -13,7 +13,8 @@ export const CHAT_REPLY_SCHEMA = obj({
   facts: { type: 'array', items: str },
   memo: str,
   ahead: { type: 'array', items: str },
-});
+} as const;
+export const CHAT_REPLY_SCHEMA = obj(CHAT_REPLY_PROPS);
 
 export const CHAT_CAPS = { say: 400, field: 120, words: 3, facts: 2, memo: 300, ahead: 3, aheadChars: 90 } as const;
 

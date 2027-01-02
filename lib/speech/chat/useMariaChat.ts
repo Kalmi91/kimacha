@@ -10,19 +10,18 @@ import { loadTalkMaterial } from '@/lib/speech/talk/focus';
 import { loadTalkMemory } from '@/lib/speech/talk/store';
 import { sendTranscriptPart, talkLogOn } from '@/lib/speech/talk/transcript';
 
-import { CHATTY_WORDS, TELL_WORDS, tooChatty, tooHard } from './level';
+import { tooChatty, tooHard } from './level';
 import { askNotify, cancelMaria, scheduleMaria } from './notify';
+import { advance, applyMove, newStory, storyLines, storyOpener, talked } from './arnold/story';
 import { firstOpener, openerGroup } from './openers';
+import { PERSONS } from './person';
 import { buildChatMessages, buildChatSystem } from './prompt';
-import { CHAT_REPLY_SCHEMA, parseChatReply } from './reply';
-import { addFacts, addMine, applyChatReply, firstMessage, freshTopic, materialize, replan } from './session';
+import { addFacts, addMine, applyChatReply, firstMessage, freshTopic, materialize, replan, tellNews } from './session';
 import { loadAlert, loadChat, loadFacts, saveAlert, saveChat, saveFacts, type ChatAlert } from './store';
-import type { ChatContext, ChatReply, ChatState } from './types';
+import type { ChatContext, ChatReply, ChatState, PersonId } from './types';
 
 // The hook of the chat screen: it orders the side effects (call, store, notifications, voice); the decisions are session.ts's.
 
-/** The model of the written chat, its own setting (not the spoken talk's). */
-const CHAT_MODEL: JsonRequest<ChatReply>['model'] = 'fast';
 const CHAT_MAX_TOKENS = 600;
 
 // a few items, a different start each day
@@ -31,7 +30,8 @@ function ofDay<T>(list: T[], n: number, now: number): T[] {
   return Array.from({ length: Math.min(n, list.length) }, (_, i) => list[(day * n + i) % list.length]);
 }
 
-export function useMariaChat(source: Lang) {
+export function useMariaChat(source: Lang, who: PersonId = 'maria') {
+  const person = PERSONS[who];
   const [state, setState] = useState<ChatState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TalkFail | null>(null);
@@ -50,8 +50,8 @@ export function useMariaChat(source: Lang) {
   const commit = useCallback((next: ChatState) => {
     st.current = next;
     setState(next);
-    void saveChat(getDb(), next);
-  }, []);
+    void saveChat(getDb(), next, who);
+  }, [who]);
 
   // The transcript upload: one part per day of the chat, sent turns are not sent again.
   const flush = useCallback(async () => {
@@ -59,34 +59,40 @@ export function useMariaChat(source: Lang) {
     if (!s || !talkLogOn() || sending.current) return;
     sending.current = true;
     const d = new Date();
-    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    // the log knows a chat by its start: Arnold's of the same day is one ms later
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() + (who === 'maria' ? 0 : 1);
     const part = s.sent.talkId === String(day) ? s.sent.part : 0;
-    const r = await sendTranscriptPart({ startedAt: day, model: CHAT_MODEL, focus: 'chat', turns: s.turns }, part + 1, s.sent.sentAt);
+    const r = await sendTranscriptPart({ startedAt: day, model: person.model, focus: who === 'maria' ? 'chat' : `chat-${who}`, turns: s.turns }, part + 1, s.sent.sentAt);
     sending.current = false;
     if (!r.posted) return;
     const sent = { talkId: String(day), part: part + 1, sentAt: r.sentAt };
     if (alive.current && st.current) commit({ ...st.current, sent });
-    else await saveChat(getDb(), { ...(await loadChat(getDb())), sent });
-  }, [commit]);
+    else await saveChat(getDb(), { ...(await loadChat(getDb(), who)), sent }, who);
+  }, [commit, person, who]);
 
   // What the phone has planned follows the thread; with the bell off there is nothing to show.
   const plan = useCallback((next: ChatState) => {
+    if (!person.daily) return commit(next);
     commit(alert.current.on ? next : { ...next, ahead: [] });
     if (alert.current.on) void scheduleMaria(next.ahead);
     else void cancelMaria();
-  }, [commit]);
+  }, [commit, person]);
 
   const open = useCallback(async () => {
     const db = getDb();
     const level = await db.getPcicLevel();
     const material = await loadTalkMaterial(db, 'es', source, level);
-    const spoken = await loadTalkMemory(db);
+    const spoken = person.daily ? await loadTalkMemory(db) : null;
     alert.current = await loadAlert(db);
-    facts.current = await loadFacts(db);
+    facts.current = await loadFacts(db, who);
     const now = Date.now();
     const group = openerGroup(level);
-    let s = materialize(await loadChat(db), now);
-    s = freshTopic(firstMessage(s, firstOpener(group, s.used, now), now), group, now);
+    let s = materialize(await loadChat(db, who), now);
+    const before = s.story;
+    if (person.story) s = { ...s, story: advance(before ?? newStory(Math.random() * 1000, now), now) };
+    const news = before && s.story && s.story.open !== before.open ? storyOpener(s.story) : undefined;
+    if (news) s = tellNews(s, news, now);
+    else s = freshTopic(firstMessage(s, firstOpener(group, s.used, now, person.openers), now), group, now, person.openers);
     context.current = {
       level,
       uiLang: currentLanguage(),
@@ -99,9 +105,9 @@ export function useMariaChat(source: Lang) {
       talkMemo: spoken?.memo ?? '',
     };
     if (!alive.current) return;
-    plan(replan({ ...s, seenAt: now }, group, now));
+    plan(replan({ ...s, seenAt: now }, group, now, undefined, person.openers));
     void flush();
-  }, [source, plan, flush]);
+  }, [source, plan, flush, person, who]);
 
   const ask = useCallback(async () => {
     const s = st.current;
@@ -113,12 +119,12 @@ export function useMariaChat(source: Lang) {
     setError(null);
     setBusy(true);
     const req: JsonRequest<ChatReply> = {
-      model: CHAT_MODEL,
-      system: buildChatSystem({ ...ctx, facts: facts.current, memo: s.memo, mistakes: [...ctx.mistakes, ...s.mistakes].slice(-10) }),
+      model: person.model,
+      system: buildChatSystem({ ...ctx, rules: person.rules, story: s.story && storyLines(s.story), facts: facts.current, memo: s.memo, mistakes: [...ctx.mistakes, ...s.mistakes].slice(-10) }),
       messages: buildChatMessages(s.turns),
-      schema: CHAT_REPLY_SCHEMA,
+      schema: person.schema,
       maxTokens: CHAT_MAX_TOKENS,
-      parse: parseChatReply,
+      parse: person.parse,
     };
     const first = await sendJson(req, { signal: c.signal });
     if (c.signal.aborted) return;
@@ -129,7 +135,7 @@ export function useMariaChat(source: Lang) {
     }
     let reply = first.reply;
     // Too hard for the level, or too long for a chat: one more try; a failed one is silent and the first answer stays.
-    const limit = reply.tell ? TELL_WORDS : CHATTY_WORDS;
+    const limit = reply.tell ? person.tellWords : undefined;
     const check = (say: string) => [...tooHard(say, ctx.level), ...tooChatty(say, limit)];
     const reasons = check(reply.say);
     if (reasons.length) {
@@ -140,13 +146,15 @@ export function useMariaChat(source: Lang) {
     }
     const now = Date.now();
     facts.current = addFacts(facts.current, reply.facts);
-    void saveFacts(getDb(), facts.current);
+    void saveFacts(getDb(), facts.current, who);
     setBusy(false);
-    const next = applyChatReply(st.current ?? s, reply, openerGroup(ctx.level), now);
+    const at = st.current ?? s;
+    const told = at.story && reply.move ? { ...at, story: applyMove(at.story, reply.move, now) } : at;
+    const next = applyChatReply(told, reply, openerGroup(ctx.level), now, person.openers);
     setFresh(next.turns[next.turns.length - 1].at);
     plan(next);
     void flush();
-  }, [plan, flush]);
+  }, [plan, flush, person, who]);
 
   // The system question, once, after the first own message; the screen shows why above it.
   const permission = useCallback(async () => {
@@ -161,18 +169,20 @@ export function useMariaChat(source: Lang) {
   const send = useCallback((text: string) => {
     const s = st.current;
     if (!s || busy) return false;
-    const next = addMine(s, text, Date.now());
+    const now = Date.now();
+    const next = addMine(s, text, now);
     if (next === s) return false;
-    commit(next);
-    if (!alert.current.asked) void permission();
+    // written again on a later day on the open screen: his life goes on there too
+    commit(next.story ? { ...next, story: talked(advance(next.story, now), now) } : next);
+    if (person.daily && !alert.current.asked) void permission();
     void ask();
     return true;
-  }, [ask, busy, commit, permission]);
+  }, [ask, busy, commit, permission, person]);
 
   const say = useCallback((text: string) => {
     stopSpeaking();
-    speak(text, speechLang('es'), { gender: 'f' });
-  }, []);
+    speak(text, speechLang('es'), { gender: person.voice });
+  }, [person]);
 
   useEffect(() => {
     alive.current = true;

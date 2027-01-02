@@ -59,7 +59,7 @@ import { useScreenLoad } from '@/lib/useScreenLoad';
 // direction, the open run (kept in the resume store after every answer: the tab always opens on the list, where the story of an
 // open run says "Continue" and goes on where the learner was, also after the app was killed) and the finished stories (the `game_progress` table). No SRS writes; a finished story pays XP once (lib/xpAward.ts).
 
-type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'drill' | 'talk' | 'maria' | 'mariaChat';
+type Screen = 'list' | 'intro' | 'prep' | 'play' | 'done' | 'review' | 'drill' | 'talk' | 'maria' | 'mariaChat' | 'arnoldChat';
 
 // Left for another tab, these give way to the list: the open run is saved, so nothing is lost. The end screen and the review of
 // the mistakes stay, their run is not saved any more.
@@ -114,8 +114,11 @@ export default function SpeechTab() {
   const shownPair = useRef<string | null>(null);
   // María's last unread message, on her card
   const [mariaLine, setMariaLine] = useState<string | null>(null);
+  const [arnoldLine, setArnoldLine] = useState<string | null>(null);
   const readMariaLine = useCallback(async () => {
-    if (talkAvailable()) setMariaLine(unreadLine(await loadChat(getDb()), Date.now()));
+    if (!talkAvailable()) return;
+    setMariaLine(unreadLine(await loadChat(getDb()), Date.now()));
+    setArnoldLine(unreadLine(await loadChat(getDb(), 'arnold'), Date.now()));
   }, []);
 
   // A finished run: the progress row (`best` keeps the higher value, so writing it twice changes nothing) and the saved run
@@ -284,6 +287,9 @@ export default function SpeechTab() {
   if (screen === 'mariaChat') {
     return <MariaChat source={source} onBack={toMaria} onTalk={() => setScreen('talk')} />;
   }
+  if (screen === 'arnoldChat') {
+    return <MariaChat key="arnold" who="arnold" source={source} onBack={toList} />;
+  }
   if (screen === 'maria') {
     return <MariaHome line={mariaLine} onChat={() => setScreen('mariaChat')} onCall={() => setScreen('talk')} onBack={toList} />;
   }
@@ -301,6 +307,8 @@ export default function SpeechTab() {
         onDrill={() => setScreen('drill')}
         onMaria={() => setScreen('maria')}
         mariaLine={mariaLine}
+        onArnold={() => setScreen('arnoldChat')}
+        arnoldLine={arnoldLine}
       />
     );
   }
