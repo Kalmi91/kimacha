@@ -84,7 +84,7 @@ async function typingRun({ d, app, report, apps }) {
     }
   });
 
-  await report.check('sentences', 'the question is hidden while typing (#558), the growing sentence is empty at A2 (#529)', async (fault) => {
+  await report.check('sentences', 'the question is hidden while typing (#558), the growing sentence is empty at A2 (#529), the grade row stays behind the bar after a mistake (#589)', async (fault) => {
     // the sentences are written for some language pairs only (lib/sentenceSet.ts), Spanish from Hungarian is not one: English is
     await learn('en');
     await app.open('sentences');

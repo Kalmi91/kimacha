@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, Keyboard, View } from 'react-native';
+import { ScrollView, StyleSheet, Keyboard, View, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/KText';
 import { speak, speakAuto, stop as stopSpeech } from '@/lib/speech';
 import type { VoiceGender } from '@/lib/neuralVoices';
@@ -80,6 +80,8 @@ interface Props {
 
 // The size of the two compared sentences (the marks need the contrast of this size).
 const ANSWER_SIZE = 16;
+/** Below this window height the checked card is set tighter. */
+const SMALL_WINDOW = 700;
 
 type Seg = { text: string; kind: 'ok' | 'wrong' | 'missing' };
 
@@ -144,6 +146,8 @@ export default function TypedSentenceCard({
   const g = useGrammarColors();
   const diff = useDiffStyles(ANSWER_SIZE);
   const s = t();
+
+  const { height: windowH } = useWindowDimensions();
 
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null);
@@ -217,6 +221,11 @@ export default function TypedSentenceCard({
   const dockInsets = dockScrollInsets(dockH, dockLift, keyboardOpen);
   const scroller = useRef<ScrollView>(null);
 
+  // With something above the card the verdict falls below the fold too.
+  const showEnd = () => {
+    if (keyboardOpen || (top && result)) scroller.current?.scrollToEnd({ animated: true });
+  };
+
   const afterWrong = result === 'wrong' ? wrongNote?.(typed) : undefined;
 
   // The correct sentence is shown after a miss; with something typed, it comes with the answer
@@ -229,6 +238,8 @@ export default function TypedSentenceCard({
   // With something above it the card is kept low, so that this stays in view with the keyboard and the accent keys open:
   // small padding, the speaker button beside the sentence.
   const compact = !!top;
+  // A small phone (360 x 640) has no room for the verdict, the reason and the grade row in the usual spacing.
+  const tight = compact && !!result && windowH < SMALL_WINDOW && styles.tight;
   const prompt = revealed && !hideSource && <HintedSentence text={promptNote ? `${sourceSentence} (${promptNote})` : sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, compact && styles.promptText, { color: colors.text }]} />;
   const speaker = speakOnPress && !listening && !hideSpeak && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />;
 
@@ -245,13 +256,12 @@ export default function TypedSentenceCard({
         keyboardDismissMode={keyboardDismissOnDrag()}
         // The answer field is the card's last row: with the keyboard open and a tall card above it, it sat behind the
         // docked bar and the learner typed blind. The bottom padding above keeps it just over the bar.
-        onContentSizeChange={() => {
-          // With something above the card the verdict falls below the fold too.
-          if (keyboardOpen || (top && result)) scroller.current?.scrollToEnd({ animated: true });
-        }}
+        onContentSizeChange={showEnd}
+        // The bar takes its place from the scroller only when the keyboard has closed: on a phone that comes after the verdict.
+        onLayout={showEnd}
       >
         {top}
-        <Card classicStyle={[styles.card, compact && styles.low]} boxStyle={[styles.brutalCard, compact && styles.low]}>
+        <Card classicStyle={[styles.card, compact && styles.low, tight]} boxStyle={[styles.brutalCard, compact && styles.low, tight]}>
           {listening && (
             <>
               <SpeakButton
@@ -343,6 +353,7 @@ const styles = StyleSheet.create({
   promptText: { flexShrink: 1, fontSize: 18 },
   // with something above it the card is only as tall as its content
   low: { minHeight: 0, padding: 12, gap: 14 },
+  tight: { padding: 8, gap: 6 },
   compareNote: { fontSize: 14, textAlign: 'center' },
   scroll: { flex: 1 },
   sourceText: { fontSize: 20, fontWeight: '700', textAlign: 'center' },

@@ -2,9 +2,9 @@ import { memo, type ComponentProps, type ReactNode } from 'react';
 import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { LineIcon } from '@/components/SpeakButton';
-import { softCaseStyle } from '@/components/grammar/Brutal';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import TrackRow from '@/components/listening/TrackRow';
+import { withUnderstood } from '@/components/listening/UnderstoodRow';
 import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -58,15 +58,18 @@ function IconButton({ testID, label, name, onPress }: { testID: string; label: s
   );
 }
 
-/** The section's title, what audiobooks cost in space, and what they take now. */
-export function AudiobooksHead({ usedBytes, offline, empty }: Pick<AudiobookState, 'usedBytes' | 'offline'> & { empty: boolean }) {
+/** What audiobooks cost in space, and what they take now. */
+export function AudiobooksHead({ usedBytes, offline, empty, noneAtLevel }: Pick<AudiobookState, 'usedBytes' | 'offline'> & {
+  /** There is no book of this language at all. */
+  empty: boolean;
+  /** The list is there, and has no book for the chosen level. */
+  noneAtLevel: boolean;
+}) {
   const { theme } = useTheme();
   const colors = Colors[theme];
-  const g = useGrammarColors();
   const s = t().listening.books;
   return (
     <View style={styles.head}>
-      <Text accessibilityRole="header" style={[styles.heading, { color: colors.textMuted }, softCaseStyle(g)]}>{s.title}</Text>
       <Text testID="audiobooks-note" style={[styles.small, { color: colors.textMuted }]}>{canDownload ? s.note : s.webNote}</Text>
       {canDownload && <Text testID="audiobooks-used" style={[styles.used, { color: colors.text }]}>{s.used(size(usedBytes))}</Text>}
       {offline && empty && (
@@ -75,6 +78,7 @@ export function AudiobooksHead({ usedBytes, offline, empty }: Pick<AudiobookStat
           <Button testID="audiobooks-reload" label={t().trouble.retry} onPress={() => void refreshCatalogue()} />
         </View>
       )}
+      {noneAtLevel && <Text testID="audiobooks-none" style={[styles.used, { color: colors.text }]}>{s.noneAtLevel}</Text>}
     </View>
   );
 }
@@ -177,9 +181,11 @@ export interface PartRowProps {
   percent: number;
   current: boolean;
   sounding: boolean;
+  /** How much of it the learner said they understood, in percent. */
+  understood?: number;
 }
 
-export const PartRow = memo(function PartRow({ book, part, status, percent, current, sounding }: PartRowProps) {
+export const PartRow = memo(function PartRow({ book, part, status, percent, current, sounding, understood }: PartRowProps) {
   const { theme } = useTheme();
   const s = t().listening.books;
   const key = partKey(book.id, part.id);
@@ -202,7 +208,7 @@ export const PartRow = memo(function PartRow({ book, part, status, percent, curr
       <TrackRow
         testID={`audiobook-part-${key}`}
         title={part.title}
-        detail={canDownload ? `${length} · ${size(part.bytes)}` : length}
+        detail={withUnderstood(canDownload ? `${length} · ${size(part.bytes)}` : length, understood)}
         current={current}
         sounding={sounding}
         playable={!canDownload || status === 'here'}
@@ -233,7 +239,6 @@ export function partProgress(book: Audiobook, part: BookPart, state: AudiobookSt
 
 const styles = StyleSheet.create({
   head: { gap: spacing.sm, marginTop: spacing.lg },
-  heading: { fontSize: fontSize.sm, fontWeight: fontWeight.bold, textTransform: 'uppercase' },
   small: { fontSize: fontSize.sm },
   used: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
   book: { borderRadius: radius.md, borderWidth: 1, padding: spacing.md, gap: spacing.sm, marginTop: spacing.sm },

@@ -48,6 +48,7 @@ const mount = async () => {
     </ThemeProvider>,
   );
   await flush();
+  fireEvent.press(view.getByTestId('listening-choice-questions'));
   return view;
 };
 type View = Awaited<ReturnType<typeof mount>>;
@@ -110,7 +111,7 @@ describe('Listening tab: greetings listening', () => {
     view.unmount();
   });
 
-  it('Spanish lists the recordings of the chosen level only, before the plain ones; English lists all, other targets none of these', async () => {
+  it('Spanish lists the recordings of the chosen level only, without the plain ones; English lists all, other targets none of these', async () => {
     const view = await mount();
     const shown = () => view.queryAllByTestId(/^speech-listen-card-/).map((x) => String(x.props.testID).replace('speech-listen-card-', ''));
     const all: string[] = [];
@@ -128,8 +129,7 @@ describe('Listening tab: greetings listening', () => {
     expect(view.getAllByText(sx.greetTitle)[0]).toBeTruthy();
     expect(view.queryByTestId(`speech-listen-done-${GREETINGS.id}`)).toBeNull();
     if (GREETINGS.durationSec > 0) expect(view.getByTestId(`speech-listen-length-${GREETINGS.id}`)).toBeTruthy();
-    const ids = view.getAllByTestId(/^(speech-listen-card|listening-track)-/).map((x) => String(x.props.testID));
-    expect(ids.findLastIndex((id) => id.startsWith('speech-listen-card-'))).toBeLessThan(ids.findIndex((id) => id.startsWith('listening-track-')));
+    expect(view.queryAllByTestId(/^listening-track-/)).toHaveLength(0);
     view.unmount();
     await getDb().setOnboarding('es', 'en');
     const en = await mount();

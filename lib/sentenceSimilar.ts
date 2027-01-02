@@ -2,6 +2,7 @@
 // same form, and something else has changed (Kálmán 2026-12-28): "Bebo leche." missed on "leche" -> "Compro leche.". The
 // candidates are all sentences of the two modes plus data/sentences/similar.json. Only words the learner has, or that come next
 // in the Words tab, may be in it.
+// A word that is practised until it goes well comes back in the shortest sentence there is, beside easy words (Kálmán 2027-01-02).
 
 import { isKnownWord, sentenceTokens } from '@/lib/knownSentence';
 import { acceptedAnswers, type AnswerSide } from '@/lib/sentenceAnswers';
@@ -82,7 +83,7 @@ export interface SimilarDeps {
   best: string;
   dir: Direction;
   vocab: Vocabulary;
-  /** The words to practise; absent = what the answer lacks. */
+  /** The words to practise, one at a time and as easily as it gets; absent = what the answer lacks, in the most similar sentence. */
   words?: readonly string[];
   /** Sentences that were just on screen. */
   avoid?: readonly string[];
@@ -91,10 +92,14 @@ export interface SimilarDeps {
   source?: AnswerSide;
 }
 
-/** The most similar other sentence with the missed word in it, or null. */
+/** In a practice sentence every word counts more than anything but a word that is not learned yet; one word alone is no sentence. */
+const practiceScore = (length: number, first: number, covers: number): number => -10 * Math.max(length, 2) - (length < 2 ? 15 : 0) - 8 * (covers - 1) - first;
+
+/** The most similar (with `words`: the easiest) other sentence with the missed word in it, or null. */
 export function similarTo({ pair, typed, best, dir, vocab, words: wanted, avoid = [], pairs = ALL_PAIRS, source = 'en' }: SimilarDeps): SentencePair | null {
   const { lang } = vocab;
   const side = dir === 'en-es' ? lang : source;
+  const practice = Boolean(wanted?.length);
   const missed = wanted?.length ? wanted : missedWords(typed, best, side);
   const own = wordsOf(pair[0], lang);
   const meanings = acceptedAnswers(pair[1]);
@@ -112,7 +117,10 @@ export function similarTo({ pair, typed, best, dir, vocab, words: wanted, avoid 
     const changed = Math.max(words.length, own.length) - shared(words, own);
     // the same words with other punctuation ("¡Felicidades, Ana!" for "Felicidades, Ana.") are no other sentence
     if (changed === 0) return;
-    likely.push({ pair: one, words, most: covers * 10 - changed * 4 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length), at });
+    const most = practice
+      ? practiceScore(words.length, missed.findIndex((w) => answer.includes(w)), covers)
+      : covers * 10 - changed * 4 - (longer > 0 ? 15 : 0) - Math.abs(words.length - own.length);
+    likely.push({ pair: one, words, most, at });
   });
   // Whether a word is known is the slow question (Hungarian endings): asked from the most similar down, and no more once none can be better.
   likely.sort((a, b) => b.most - a.most || a.at - b.at);
@@ -123,7 +131,7 @@ export function similarTo({ pair, typed, best, dir, vocab, words: wanted, avoid 
     // the same meaning is no other sentence
     if (acceptedAnswers(one[1]).some((meaning) => meanings.includes(meaning))) continue;
     if (!words.every((w) => own.includes(w) || isKnownWord(w, lang, vocab.wider))) continue;
-    const score: number = most - 5 * words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
+    const score: number = most - (practice ? 25 : 5) * words.filter((w) => !own.includes(w) && !isKnownWord(w, lang, vocab.known)).length;
     if (!found || score > found.score || (score === found.score && at < found.at)) found = { pair: one, score, at };
   }
   return found?.pair ?? null;

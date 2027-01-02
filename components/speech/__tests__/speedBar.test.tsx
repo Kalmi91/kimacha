@@ -47,6 +47,7 @@ async function open(skin: SkinId) {
     </ThemeProvider>,
   );
   await flush();
+  fireEvent.press(view.getByTestId('listening-choice-questions'));
   fireEvent.press(view.getByTestId(`speech-listen-card-${GREETINGS.id}`));
   await flush();
   return view;

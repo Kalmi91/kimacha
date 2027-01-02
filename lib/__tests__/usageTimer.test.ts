@@ -3,6 +3,7 @@ import {
   startUsageTimer,
   stopUsageTimer,
   noteInteraction,
+  addListenedSeconds,
   onActiveMinute,
   onUsageMilestone,
   __resetForTests,
@@ -72,6 +73,35 @@ describe('usageTimer', () => {
       jest.advanceTimersByTime(1_000);
     }
     expect(mockAddSectionMinute.mock.calls).toEqual([['speaking']]);
+  });
+
+  it('counts what a recording played with the phone locked, without the messages', () => {
+    const onMinute = jest.fn();
+    onActiveMinute(onMinute);
+    mockAddSectionMinute.mockClear();
+    startUsageTimer();
+    changeHandler('background');
+    for (let i = 0; i < 130; i++) {
+      jest.setSystemTime(Date.now() + 500);
+      addListenedSeconds(0.5);
+    }
+    expect(mockAddUsageMinute).toHaveBeenCalledTimes(1);
+    // a report that was held back: all of it
+    jest.setSystemTime(Date.now() + 180_000);
+    addListenedSeconds(180);
+    expect(mockAddUsageMinute).toHaveBeenCalledTimes(4);
+    expect(mockAddSectionMinute.mock.calls).toEqual([['listening'], ['listening'], ['listening'], ['listening']]);
+    expect(onMinute).not.toHaveBeenCalled();
+  });
+
+  it('counts listening once while the learner touches the screen too', () => {
+    startUsageTimer();
+    for (let i = 0; i < 300; i++) {
+      if (i % 2 === 0) noteInteraction('words');
+      jest.advanceTimersByTime(500);
+      addListenedSeconds(0.5);
+    }
+    expect(mockAddUsageMinute).toHaveBeenCalledTimes(2);
   });
 
   it('does not accrue seconds before the first interaction', () => {

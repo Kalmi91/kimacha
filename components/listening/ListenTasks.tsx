@@ -21,6 +21,20 @@ const LEVELS_FROM = 10;
 
 const isLevel = (x: unknown): x is PcicLevel => typeof x === 'string' && (PCIC_LEVELS as string[]).includes(x);
 
+/** While `active`, Android's Back does what the screen's own back button does. */
+export function useAndroidBack(active: boolean, back: () => void) {
+  useFocusEffect(
+    useCallback(() => {
+      if (!active) return;
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        back();
+        return true;
+      });
+      return () => subscription.remove();
+    }, [active, back]),
+  );
+}
+
 // The recordings with questions on the Listening tab: the chosen level, the finished ones and the open one.
 export function useListenTasks() {
   const { refresh, target } = useLearner();
@@ -39,18 +53,8 @@ export function useListenTasks() {
   }, [refresh]);
   useScreenLoad(load);
 
-  // Android's Back closes the open recording, like its own back button.
-  const isOpen = open !== null;
-  useFocusEffect(
-    useCallback(() => {
-      if (!isOpen) return;
-      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-        setOpenId(null);
-        return true;
-      });
-      return () => subscription.remove();
-    }, [isOpen]),
-  );
+  const close = useCallback(() => setOpenId(null), []);
+  useAndroidBack(open !== null, close);
 
   return {
     target,
@@ -63,7 +67,7 @@ export function useListenTasks() {
       void saveResumeValue(getDb(), SPEECH_LEVEL_KEY, next);
     },
     show: (item: ListeningData) => setOpenId(item.id),
-    close: () => setOpenId(null),
+    close,
     finish: () => open && setDone((all) => new Set(all).add(open.id)),
   };
 }
@@ -73,12 +77,10 @@ export default function ListenTasks({ tasks }: { tasks: ReturnType<typeof useLis
   const colors = Colors[theme];
   const sx = t().speechTab;
   const { items, target, level, done } = tasks;
-  if (items.length === 0) return null;
   const byLevel = items.length >= LEVELS_FROM;
   const shown = byLevel ? items.filter((x) => x.level === level) : items;
   return (
     <View style={styles.box}>
-      <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>{sx.questionsSection}</Text>
       {byLevel && <LevelRow level={level} onLevel={tasks.chooseLevel} />}
       {shown.map((item) => (
         <Pressable key={item.id} testID={`speech-listen-card-${item.id}`} accessibilityRole="button" onPress={() => tasks.show(item)}>
@@ -102,7 +104,6 @@ export default function ListenTasks({ tasks }: { tasks: ReturnType<typeof useLis
 
 const styles = StyleSheet.create({
   box: { gap: spacing.md },
-  heading: { fontSize: fontSize.lg, fontWeight: fontWeight.bold },
   card: { borderRadius: radius.lg, padding: spacing.lg, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   brutalCard: { padding: spacing.lg, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   cardText: { flex: 1, gap: spacing.xs },
