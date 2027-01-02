@@ -30,8 +30,11 @@ export function nativeConfig(text) {
   return JSON.stringify({ ...expo, android });
 }
 
-/** Packages of a package-lock.json, name (its folder) -> version. */
-const packagesOf = (lock) => new Map(Object.entries(JSON.parse(lock).packages).filter(([dir, p]) => dir && !p.dev).map(([dir, p]) => [dir, p.version]));
+/** A package for some computers only (fsevents: macOS) is never built into the app. */
+const forComputersOnly = (p) => !!p.os && !p.os.includes('android');
+
+/** Packages of a package-lock.json that can be in the app, name (its folder) -> version. */
+const packagesOf = (lock) => new Map(Object.entries(JSON.parse(lock).packages).filter(([dir, p]) => dir && !p.dev && !forComputersOnly(p)).map(([dir, p]) => [dir, p.version]));
 
 /** The packages whose version differs between two package-lock.json texts. */
 export function changedPackages(before, after) {
