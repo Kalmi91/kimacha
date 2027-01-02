@@ -27,6 +27,9 @@ export default {
     welcomeCancel: 'Cancel',
     saveWords: 'Save my words',
     saveNote: 'With an account you can go on with them on any device. Without one they stay only in this browser.',
+    // the daily reminder as a browser notification (lib/webPush.ts)
+    pushAsk: 'A notification in this browser',
+    pushDenied: 'The notification could not be turned on. Allow notifications for this site in the browser, then try again.',
     // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
     calendarAsk: 'Remind me every day',
     calendarNever: "No thanks, don't show this again",

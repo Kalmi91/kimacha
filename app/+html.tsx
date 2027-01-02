@@ -19,6 +19,8 @@ export default function Root({ children }: { children: ReactNode }) {
         />
         <ScrollViewStyleReset />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* An iPhone gives notifications (lib/webPush.ts) only to an app on the home screen that has a manifest. */}
+        <link rel="manifest" href="/manifest.webmanifest" />
         {headNodes}
       </head>
       <body {...bodyAttributes}>

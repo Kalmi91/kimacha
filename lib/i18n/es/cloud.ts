@@ -27,6 +27,9 @@ const es: typeof en = {
     welcomeCancel: 'Cancelar',
     saveWords: 'Guardar mis palabras',
     saveNote: 'Con una cuenta puedes seguir en cualquier dispositivo. Sin ella, tus palabras se quedan solo en este navegador.',
+    // the daily reminder as a browser notification (lib/webPush.ts)
+    pushAsk: 'Una notificación en este navegador',
+    pushDenied: 'No se pudo activar la notificación. Permite las notificaciones de este sitio en el navegador e inténtalo de nuevo.',
     // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
     calendarAsk: 'Recuérdamelo cada día',
     calendarNever: 'No, gracias, no volver a mostrar',

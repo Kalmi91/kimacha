@@ -4,9 +4,11 @@ import { AppState, Platform } from 'react-native';
 
 import { t } from '@/lib/i18n';
 import { clearFlag, isFlagSet, setFlag } from '@/lib/onceFlag';
+import { askWebPush, cancelWebPush, planWebPush, webPushAllowed, webPushAvailable } from '@/lib/webPush';
 
-// The learner's own daily reminder (Android, off until asked for): local notifications for the next REMIND_DAYS days, planned again
-// each time the app is left, so a day with practice gets none, and a week without the app ends them. No push server, no exact alarm.
+// The learner's own daily reminder (off until asked for): one a day for the next REMIND_DAYS days, planned again each time the app is
+// left, so a day with practice gets none, and a week without the app ends them. On Android they are local notifications, no push server,
+// no exact alarm; in a browser our server sends them (webPush.ts).
 // The native module is required only inside a function: web never loads it.
 export const REMINDER_KEY = 'kimacha.dailyReminder';
 export const REMIND_DAYS = 7;
@@ -15,9 +17,10 @@ const IDS = Array.from({ length: REMIND_DAYS }, (_, i) => `reminder-${i + 1}`);
 const EARLIEST_HOUR = 9;
 const LATEST_HOUR = 20;
 
-export const reminderAvailable = (): boolean => Platform.OS === 'android';
+export const phoneReminder = (): boolean => Platform.OS === 'android';
+export const reminderAvailable = (): boolean => phoneReminder() || webPushAvailable();
 
-const isOn = (): boolean => reminderAvailable() && isFlagSet(REMINDER_KEY);
+const isOn = (): boolean => (phoneReminder() || webPushAllowed()) && isFlagSet(REMINDER_KEY);
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- loaded only on Android
 const api = (): typeof Notifications => require('expo-notifications');
@@ -51,7 +54,22 @@ async function openChannel(): Promise<void> {
   await api().setNotificationChannelAsync(CHANNEL, { name: t().settings.dailyReminder, importance: api().AndroidImportance.DEFAULT, enableVibrate: false, vibrationPattern: null });
 }
 
+const planWeb = () => planWebPush(reminderTimes(new Date())[0], t().pcic.remindBody);
+
+async function setWebReminder(on: boolean): Promise<boolean> {
+  if (!on) {
+    clearFlag(REMINDER_KEY);
+    await cancelWebPush();
+    return true;
+  }
+  if (!(await askWebPush())) return false;
+  await planWeb();
+  setFlag(REMINDER_KEY);
+  return true;
+}
+
 async function plan(): Promise<void> {
+  if (!phoneReminder()) return isOn() ? planWeb() : undefined;
   await cancelAll();
   if (!isOn() || !(await api().getPermissionsAsync()).granted) return;
   await openChannel();
@@ -69,6 +87,7 @@ async function plan(): Promise<void> {
 /** Switches the reminder; false when the phone does not allow notifications (it then stays off). */
 export function setDailyReminder(on: boolean): Promise<boolean> {
   return inTurn(async () => {
+    if (!phoneReminder()) return setWebReminder(on);
     if (!on) {
       clearFlag(REMINDER_KEY);
       await cancelAll();
@@ -85,6 +104,7 @@ export function setDailyReminder(on: boolean): Promise<boolean> {
 /** Plans the coming days again whenever the app is left. Returns the unsubscribe. */
 export function watchDailyReminder(): () => void {
   if (!reminderAvailable()) return () => {};
+  if (!phoneReminder() && isOn()) void inTurn(plan, undefined); // a closed tab may not get to it, so the web plans at the start too
   const sub = AppState.addEventListener('change', (state) => {
     if (state === 'background' && isOn()) void inTurn(plan, undefined);
   });
