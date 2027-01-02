@@ -152,7 +152,8 @@ a pull request. When it is meant, put a line into a commit message: `Needs-new-a
 - `typing`: the first start, word cards, sentences, a story, dictation and the feedback form with the phone's own keyboard, large
   text, every screen, and progress after a new start
 - `update`: from the app that is on the phones (`scripts/emulator/live-app.json`) with a small update and with the new APK, both
-  through the app's own updater and the code of the update server; progress must stay
+  through the app's own updater and the code of the update server; progress must stay. When the native part differs from that app
+  (`npm run apk:check`), no small update can go out: that check is left out, and the result says `LEFT OUT`
 - `looks`: a start in every look
 
 A fault that got out once gets its own check there; the `guards` text names it. `KNOWN` in `check.mjs` lists the old faults that are
