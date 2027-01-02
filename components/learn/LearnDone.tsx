@@ -3,9 +3,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import DoneBadge from '@/components/DoneBadge';
 import { Text } from '@/components/KText';
-import { BrutalBox, radiusStyle, textOnFill, type BrutalFill } from '@/components/grammar/Brutal';
+import { BrutalBox, radiusStyle, textOnFill } from '@/components/grammar/Brutal';
 import { ActionButton, ProgressBar, TitleText } from '@/components/grammar/Themed';
+import CalendarReminder from '@/components/learn/CalendarReminder';
 import TomorrowNote from '@/components/learn/TomorrowNote';
+import WideButton from '@/components/learn/WideButton';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing } from '@/constants/Theme';
@@ -72,21 +74,6 @@ const newWordsLeft = ({ newOrder, allCards }: Props) => newOrder.some((id) => (a
 // More words than this would push the buttons off a phone; the newest ones stay.
 const SHOWN_WORDS = 5;
 
-function WideButton({ testID, label, onPress, fill }: { testID: string; label: string; onPress: () => void; fill: BrutalFill }) {
-  const { theme } = useTheme();
-  const colors = Colors[theme];
-  return (
-    <ActionButton
-      testID={testID}
-      label={label}
-      onPress={onPress}
-      fill={fill}
-      classicStyle={[pcicStyles.checkBtn, styles.button, { backgroundColor: colors.tint }]}
-      classicTextStyle={[pcicStyles.checkBtnText, { color: colors.onTint }]}
-    />
-  );
-}
-
 // To a web guest: an account. Every day, not only the first: a guest's words stay on this browser, so guests come back.
 function SaveWords() {
   const { theme } = useTheme();
@@ -137,6 +124,7 @@ function FirstDay(props: Props & { words: string[] }) {
         ))}
       </View>
       <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} flowRows={flowRows} today={today} color={colors.text} line={(n) => s.pcic.firstDayTomorrow(n, dailyNewLimit)} />
+      <CalendarReminder />
       <SaveWords />
       {newWordsLeft(props) ? <WideButton testID="learn-more-new-5" label={s.pcic.moreNew(PCIC_NEW_BONUS_STEPS[0])} onPress={() => onMoreNew(PCIC_NEW_BONUS_STEPS[0])} fill="paper" /> : null}
     </ScrollView>
@@ -162,6 +150,7 @@ function DayDone(props: Props) {
       </View>
       <Streak color={colors.text} />
       <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} flowRows={flowRows} today={today} color={colors.text} />
+      <CalendarReminder />
       <SaveWords />
       {g.brutal ? (
         <View style={pcicStyles.tilesRow}>
@@ -231,7 +220,6 @@ const styles = StyleSheet.create({
   target: { fontSize: fontSize.lg, fontWeight: fontWeight.bold, flexShrink: 1 },
   source: { fontSize: fontSize.md, flexShrink: 1 },
   save: { gap: spacing.xs },
-  button: { marginTop: 0 },
   streak: { fontSize: fontSize.md, fontWeight: fontWeight.bold, textAlign: 'center' },
   note: { fontSize: fontSize.sm, textAlign: 'center' },
 });
