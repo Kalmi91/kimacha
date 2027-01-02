@@ -119,7 +119,10 @@ const ROUTES = {
   'practice-answered': { path: '/practice', onboarded: true, seed: 'practice', docked: true, steps: [{ testId: 'practice-action' }, { testId: 'practice-option-0' }], ready: 'practice-explanation' },
   // Speak tab (beta speechTab, on by default): the story list with the level row.
   speak: { path: '/speak', onboarded: true, ready: 'speech-levels' },
-  listening: { path: '/listening', onboarded: true, ready: 'speech-levels' },
+  // Listening tab: the two choices, then each of them.
+  listening: { path: '/listening', onboarded: true, ready: 'listening-choice-long' },
+  'listening-questions': { path: '/listening', onboarded: true, steps: [{ testId: 'listening-choice-questions' }], ready: 'speech-levels' },
+  'listening-long': { path: '/listening', onboarded: true, steps: [{ testId: 'listening-choice-long' }], ready: 'speech-levels' },
   // Texts in the state colours (known / mixed up, new, the correct answer): on the page, on a card and in a result box.
   // The sheet on the bottom edge and a dialog, over a tab and over a stack screen.
   'settings-learning': { path: '/settings-learning', onboarded: true, ready: 'settings-level-A2' },

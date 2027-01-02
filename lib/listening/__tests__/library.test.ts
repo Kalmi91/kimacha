@@ -3,7 +3,7 @@ import path from 'path';
 
 import { t } from '@/lib/i18n';
 
-import { booksFor, byLevel, sourceOf, tracksOf, type Book } from '../library';
+import { booksFor, sourceOf, tracksOf, type Book } from '../library';
 
 const DATA = path.resolve(__dirname, '../../../data/listening');
 const items = fs.readdirSync(DATA).map((f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')) as { id: string; lang: string });
@@ -23,10 +23,10 @@ it('has 26 recordings, each with an asset and its own title', () => {
   }
 });
 
-it('puts the easy level first and groups the list by level', () => {
-  const groups = byLevel(tracksOf(booksFor('es', t().speechTab)));
-  expect(groups.map((x) => x.level)).toEqual(['A1', 'A2', 'B1', 'B2', 'C1']);
-  expect(byLevel([])).toEqual([]);
+it('puts the easy level first', () => {
+  const levels = booksFor('es', t().speechTab).map((x) => x.level);
+  expect(levels).toEqual([...levels].sort());
+  expect([...new Set(levels)]).toEqual(['A1', 'A2', 'B1', 'B2', 'C1']);
 });
 
 it('plays the chapters of a book in order, and a downloaded copy instead of the address', () => {

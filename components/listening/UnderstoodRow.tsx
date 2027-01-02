@@ -13,8 +13,8 @@ import { useTheme } from '@/lib/ThemeContext';
 export const withUnderstood = (detail: string, percent: number | undefined): string =>
   percent === undefined ? detail : [detail, `${percent}%`].filter(Boolean).join(' · ');
 
-// "How much did you understand?" (Kálmán 2027-01-02). It always stands at the bottom of the player's card, so nothing moves when a
-// recording ends and the next one goes on, with the phone locked too: it then asks about the one that ended, until it is answered
+// "How much did you understand?" (Kálmán 2027-01-02), for audiobooks only: the other recordings have questions. It always stands at the bottom of the player's card, so nothing moves when a
+// part ends and the next one goes on, with the phone locked too: it then asks about the one that ended, until it is answered
 // there or the learner picks another recording. Before that it is about what is playing.
 export default function UnderstoodRow({ understood, track }: { understood: Understood; track: { id: string; title: string } }) {
   const { theme } = useTheme();

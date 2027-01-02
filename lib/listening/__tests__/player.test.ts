@@ -357,16 +357,38 @@ it('gives what was played to the learning time, in the background too', () => {
   expect(given).toBeGreaterThanOrEqual(29);
 });
 
-it('asks how much was understood of the recording that ended, while the next one goes on', async () => {
+it('asks how much was understood of the part of an audiobook that ended, while the next one goes on', async () => {
+  const part = (n: number): Track => ({ ...tracks[0], id: `q/${n}`, bookId: 'q', title: `Part ${n}` });
+  P.setBookQueues(new Map([['q', [part(1), part(2), part(3)]]]));
+  P.playPart('q', 'q/1');
+  listen(98, 1);
+  finish();
+  const heard = { id: 'q/1', title: 'Part 1' };
+  expect(P.listeningState()).toMatchObject({ index: 1, playing: true, understood: { percents: {}, heard } });
+  P.rateUnderstood('q/1', 50);
+  await flush();
+  expect(mockStore.get('es:listening-understood')).toEqual({ percents: { 'q/1': 50 }, heard });
+  // the learner picks another one: the question is about that one
+  P.playPart('q', 'q/3');
+  expect(P.listeningState().understood).toEqual({ percents: { 'q/1': 50 }, heard: null });
+  await flush();
+});
+
+it('does not ask about a recording that has questions', () => {
   P.playAt(0);
   listen(98, 1);
   finish();
-  expect(P.listeningState()).toMatchObject({ index: 1, playing: true, understood: { percents: {}, heard: { id: 'a', title: 'A' } } });
-  P.rateUnderstood('a', 50);
+  expect(P.listeningState().understood.heard).toBeNull();
+});
+
+it('keeps the daily goal the learner set, within its limits', async () => {
+  expect(P.listeningState().goalMin).toBe(60);
+  P.setGoal(30);
   await flush();
-  expect(mockStore.get('es:listening-understood')).toEqual({ percents: { a: 50 }, heard: { id: 'a', title: 'A' } });
-  // the learner picks another one: the question is about that one
-  P.playAt(2);
-  expect(P.listeningState().understood).toEqual({ percents: { a: 50 }, heard: null });
+  expect(mockStore.get('es:listening-goal')).toBe(30);
+  await P.openListening(tracks);
+  expect(P.listeningState().goalMin).toBe(30);
+  P.setGoal(0);
+  expect(P.listeningState().goalMin).toBe(5);
   await flush();
 });

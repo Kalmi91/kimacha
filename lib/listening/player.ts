@@ -13,11 +13,15 @@ import { sourceOf, type Track } from './library';
 import {
   BOOK_PLACES_KEY,
   DAY_KEY,
+  GOAL_DEFAULT,
+  GOAL_KEY,
   PLACE_KEY,
   UNDERSTOOD_KEY,
   addPlayed,
+  clampGoal,
   parseBookPlaces,
   parseDay,
+  parseGoal,
   parsePlace,
   parseUnderstood,
   placeIn,
@@ -55,6 +59,8 @@ export interface ListeningState {
   duration: number;
   rate: number;
   day: ListenDay;
+  /** The daily goal, minutes. */
+  goalMin: number;
   understood: Understood;
   /** The recording could not be played. */
   failed: boolean;
@@ -79,6 +85,7 @@ const INITIAL: ListeningState = {
   duration: 0,
   rate: DEFAULT_RATE,
   day: { date: '', seconds: 0 },
+  goalMin: GOAL_DEFAULT,
   understood: { percents: {}, heard: null },
   failed: false,
 };
@@ -220,7 +227,8 @@ function onStatus(s: AudioStatus): void {
 
 function finished(): void {
   const ended = track();
-  if (ended) setUnderstood({ ...state.understood, heard: { id: ended.id, title: ended.title } });
+  // the app's own recordings have questions for that
+  if (ended && state.bookId !== null) setUnderstood({ ...state.understood, heard: { id: ended.id, title: ended.title } });
   const stopHere = ended?.stopAfter;
   if (!stopHere && state.index + 1 < state.tracks.length) {
     start(state.index + 1, 0);
@@ -275,15 +283,27 @@ function silence(): void {
   lockScreen(false);
 }
 
-function setUnderstood(understood: Understood): void {
-  set({ understood });
+/** Saves one value at once, unless the language was switched meanwhile. */
+function keep(key: string, value: unknown): void {
   void (async () => {
     try {
-      if ((await currentPair()) === pair) await saveResumeValue(getDb(), UNDERSTOOD_KEY, understood);
+      if ((await currentPair()) === pair) await saveResumeValue(getDb(), key, value);
     } catch (e) {
       console.warn('listening: could not save', e);
     }
   })();
+}
+
+/** The minutes to listen a day. */
+export function setGoal(minutes: number): void {
+  const goalMin = clampGoal(minutes);
+  set({ goalMin });
+  keep(GOAL_KEY, goalMin);
+}
+
+function setUnderstood(understood: Understood): void {
+  set({ understood });
+  keep(UNDERSTOOD_KEY, understood);
 }
 
 /** The learner says how much of a recording they understood. */
@@ -341,6 +361,7 @@ export async function openListening(recordings: Track[]): Promise<void> {
   if (now !== pair) silence();
   const [day, savedPlace] = [parseDay(await loadResumeValue(getDb(), DAY_KEY)), parsePlace(await loadResumeValue(getDb(), PLACE_KEY))];
   const understood = parseUnderstood(await loadResumeValue(getDb(), UNDERSTOOD_KEY));
+  const goalMin = parseGoal(await loadResumeValue(getDb(), GOAL_KEY));
   const savedBooks = parseBookPlaces(await loadResumeValue(getDb(), BOOK_PLACES_KEY));
   const inBook = [...books].find(([, parts]) => parts.some((part) => part.id === savedPlace.trackId));
   const bookId = inBook?.[0] ?? null;
@@ -364,6 +385,7 @@ export async function openListening(recordings: Track[]): Promise<void> {
     duration: loaded !== null && state.duration > 0 ? state.duration : (queue[place.index]?.durationSec ?? 0),
     rate: savedPlace.rate,
     day,
+    goalMin,
     understood,
     failed: false,
   });

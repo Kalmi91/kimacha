@@ -86,7 +86,7 @@ export default function PlayerCard({ player }: { player: ListeningState }) {
           }}
         />
       )}
-      <UnderstoodRow understood={player.understood} track={track} />
+      {player.bookId !== null && <UnderstoodRow understood={player.understood} track={track} />}
     </Card>
   );
 }
