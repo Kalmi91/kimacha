@@ -52,16 +52,21 @@ export class App {
     return until(async () => Device.pick(await this.screen(), spec), ms, 400);
   }
 
-  async tap(spec, ms) {
+  /** What was found, once it has stopped moving: a tap would land beside it, which closes the keyboard. */
+  async still(spec, ms) {
     let n = await this.find(spec, ms);
-    // not while it moves: the tap would land beside it, which closes the keyboard
     for (let i = 0; n && i < 5; i++) {
       await sleep(250);
       const now = await this.find(spec, 2000);
-      const still = !now || (now.x1 === n.x1 && now.y1 === n.y1 && now.y2 === n.y2);
+      const stands = !now || (now.x1 === n.x1 && now.y1 === n.y1 && now.y2 === n.y2);
       n = now ?? n;
-      if (still) break;
+      if (stands) break;
     }
+    return n;
+  }
+
+  async tap(spec, ms) {
+    const n = await this.still(spec, ms);
     if (!n) throw new Error(`not on the screen: ${JSON.stringify(spec, (_, v) => (v instanceof RegExp ? String(v) : v))}`);
     await this.d.tapNode(await this.aboveKeys(n, spec));
     return n;
@@ -167,7 +172,8 @@ export class App {
     let top = await this.keyboard(auto ? 12_000 : 1500);
     if (!top && auto) faults.push('the keyboard did not come by itself');
     if (!top) {
-      await this.tapField(field);
+      // where it is now: the "Audio could not play" line can come in between and push the field down, and the tap would miss it
+      await this.tapField((await this.still({ cls: 'EditText' })) ?? field);
       top = await this.keyboard();
       if (!top) return [...faults, 'the keyboard did not come after a tap on the field'];
     }
