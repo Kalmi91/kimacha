@@ -3,6 +3,7 @@ import type { TalkModelChoice } from '@/lib/speech/talk/config';
 import { ARNOLD_OPENERS } from './arnold/openers';
 import { ARNOLD_REPLY_SCHEMA, parseArnoldReply } from './arnold/reply';
 import { ARNOLD_RULES } from './arnold/rules';
+import { TELL_WORDS } from './level';
 import { OPENERS } from './openers';
 import { CHAT_RULES } from './prompt';
 import { CHAT_REPLY_SCHEMA, parseChatReply } from './reply';
@@ -28,6 +29,6 @@ export interface ChatPerson {
 }
 
 export const PERSONS: Record<PersonId, ChatPerson> = {
-  maria: { id: 'maria', name: 'María', model: 'strong', rules: CHAT_RULES, openers: OPENERS, schema: CHAT_REPLY_SCHEMA, parse: parseChatReply, voice: 'f', daily: true, story: false },
+  maria: { id: 'maria', name: 'María', model: 'fast', rules: CHAT_RULES, openers: OPENERS, schema: CHAT_REPLY_SCHEMA, parse: parseChatReply, voice: 'f', tellWords: TELL_WORDS, daily: true, story: false },
   arnold: { id: 'arnold', name: 'Arnold', model: 'strong', rules: ARNOLD_RULES, openers: ARNOLD_OPENERS, schema: ARNOLD_REPLY_SCHEMA, parse: parseArnoldReply, voice: 'm', tellWords: 36, daily: false, story: true },
 };

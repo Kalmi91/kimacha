@@ -3,6 +3,7 @@ import { parseArnoldReply } from '../arnold/reply';
 import { ARNOLD_RULES } from '../arnold/rules';
 import { advance, applyMove, newStory, storyLines, storyOpener, talked, type StoryMove, type StoryState } from '../arnold/story';
 import { tooHard } from '../level';
+import { PERSONS } from '../person';
 
 const day = (n: number) => new Date(2026, 4, 1 + n, 18, 0).getTime();
 const none: StoryMove = { asked: false, cheered: false, mocked: false, told: false, choice: '', advice: '' };
@@ -115,4 +116,9 @@ it('reads the answer: what the learner did, and nothing when a field is missing'
   expect(full).toMatchObject({ tell: true, move: { asked: true, cheered: false, mocked: false, told: true, choice: 'rest', advice: 'descansa' } });
   expect(parseArnoldReply({ say: 'hola' })?.move).toEqual(none);
   expect(parseArnoldReply('{')).toBeNull();
+});
+
+it('each person has an own model and an own limit for a longer answer', () => {
+  expect([PERSONS.maria.model, PERSONS.maria.tellWords]).toEqual(['fast', 45]);
+  expect([PERSONS.arnold.model, PERSONS.arnold.tellWords]).toEqual(['strong', 36]);
 });
