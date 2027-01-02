@@ -376,13 +376,6 @@ const hu: typeof en = {
     forgetYes: 'Igen, felejtse el',
     cancel: 'Mégse',
   },
-  // The same chat with Arnold; the texts not here are María's.
-  arnoldChat: {
-    cardTeaser: 'Csevegés Arnolddal, spanyolul: edzés, étel, filmek.',
-    consent: 'Amit írsz, az az AI-szolgáltatóhoz kerül. Arnold kitalált szereplő, nem helyettesít orvost vagy dietetikust. Rövid jegyzeteket tart rólad ezen a telefonon és az app biztonsági mentésében, és a története a tanácsaid szerint alakul. A beszélgetések bekerülhetnek az app tulajdonosának naplójába, ha ebben a verzióban van ilyen.',
-    writing: 'Arnold ír…',
-    placeholder: 'Írj Arnoldnak',
-  },
   speechTab: {
     questionsSection: 'Hallgatás kérdésekkel',
     levelPickerLabel: 'Történetek szintje',

@@ -6,6 +6,7 @@ import learn from './learn';
 import sentenceModes from './sentenceModes';
 import listening from './listening';
 import speechReview from './speechReview';
+import arnoldChat from './arnoldChat';
 import grammar from './grammar';
 import exam from './exam';
 import stats from './stats';
@@ -18,6 +19,7 @@ export default {
   ...sentenceModes,
   ...listening,
   ...speechReview,
+  ...arnoldChat,
   ...grammar,
   ...exam,
   ...stats,

@@ -411,13 +411,6 @@ export default {
     forgetYes: 'Yes, forget',
     cancel: 'Cancel',
   },
-  // The same chat with Arnold; the texts not here are María's.
-  arnoldChat: {
-    cardTeaser: 'Chat with Arnold, in Spanish: training, food, films.',
-    consent: 'What you write goes to the AI provider. Arnold is an invented character and does not replace a doctor or a dietitian. He keeps short notes about you on this phone and in the app\'s backup, and his story follows your advice. The chats may go to the log of the app\'s owner, if this version has one.',
-    writing: 'Arnold is writing…',
-    placeholder: 'Write to Arnold',
-  },
   // Speak tab (beta speechTab, PLAN-beszed): a story the learner talks into (components/speech/).
   speechTab: {
     questionsSection: 'Listening with questions',
