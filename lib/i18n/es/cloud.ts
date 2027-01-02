@@ -1,5 +1,8 @@
 import type en from '../en/cloud';
 
+const LANGUAGE = { es: 'español', hu: 'húngaro', de: 'alemán', en: 'inglés' } as const;
+type Learned = keyof typeof LANGUAGE;
+
 const es: typeof en = {
   cloud: {
     howtoTitle: 'Cómo empezar con Kimacha',
@@ -33,6 +36,13 @@ const es: typeof en = {
     calendarTitle: 'Kimacha: hora de tus palabras',
     calendarOther: 'Apple, Outlook u otro',
     calendarNote: (time: string, days: number) => `Tu propio calendario te avisa cada día a las ${time}, durante ${days} días. Ahí puedes cambiarlo o borrarlo.`,
+    // today's result as a picture (components/learn/ShareResult.tsx, lib/shareCard.ts)
+    shareAsk: 'Compartir mi resultado',
+    shareSend: 'Compartir la imagen',
+    shareSaved: 'La imagen se guardó y el texto con el enlace está copiado. Pégalo donde quieras.',
+    shareFailed: 'No se pudo crear la imagen. Inténtalo más tarde.',
+    shareDays: (days: number, lang: Learned) => `¡Llevo ${days} días seguidos aprendiendo ${LANGUAGE[lang]}!`,
+    shareWords: (n: number, lang: Learned) => `¡Hoy aprendí ${n} ${n === 1 ? 'palabra' : 'palabras'} en ${LANGUAGE[lang]}!`,
     errorBadPin: 'PIN incorrecto. Inténtalo de nuevo.',
     errorLocked: (minutes: number) => `Demasiados PIN incorrectos. Inténtalo de nuevo en ${minutes} min.`,
     errorNetwork: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.',

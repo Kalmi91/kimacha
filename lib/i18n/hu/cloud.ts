@@ -1,5 +1,8 @@
 import type en from '../en/cloud';
 
+const LANGUAGE = { es: 'spanyol', hu: 'magyar', de: 'német', en: 'angol' } as const;
+type Learned = keyof typeof LANGUAGE;
+
 const hu: typeof en = {
   cloud: {
     howtoTitle: 'Így kezdj a Kimachával',
@@ -33,6 +36,13 @@ const hu: typeof en = {
     calendarTitle: 'Kimacha: jöhetnek a szavaid',
     calendarOther: 'Apple, Outlook vagy más',
     calendarNote: (time: string, days: number) => `A saját naptárad szól, minden nap ${time}-kor, ${days} napig. Ott bármikor átírhatod vagy törölheted.`,
+    // today's result as a picture (components/learn/ShareResult.tsx, lib/shareCard.ts)
+    shareAsk: 'Megosztom az eredményem',
+    shareSend: 'Kép megosztása',
+    shareSaved: 'A kép letöltve, a szöveg a linkkel a vágólapon van. Bárhova beillesztheted.',
+    shareFailed: 'A kép most nem készült el. Próbáld újra később.',
+    shareDays: (days: number, lang: Learned) => `Már ${days} napja minden nap ${{ es: 'spanyolul', hu: 'magyarul', de: 'németül', en: 'angolul' }[lang]} tanulok!`,
+    shareWords: (n: number, lang: Learned) => `Ma ${n} ${LANGUAGE[lang]} szót tanultam!`,
     errorBadPin: 'Rossz PIN. Próbáld újra.',
     errorLocked: (minutes: number) => `Túl sok rossz PIN. Próbáld újra ${minutes} perc múlva.`,
     errorNetwork: 'Nincs kapcsolat. Nézd meg az internetet, és próbáld újra.',

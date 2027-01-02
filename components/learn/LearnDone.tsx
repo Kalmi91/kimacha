@@ -6,6 +6,7 @@ import { Text } from '@/components/KText';
 import { BrutalBox, radiusStyle, textOnFill } from '@/components/grammar/Brutal';
 import { ActionButton, ProgressBar, TitleText } from '@/components/grammar/Themed';
 import CalendarReminder from '@/components/learn/CalendarReminder';
+import ShareResult from '@/components/learn/ShareResult';
 import TomorrowNote from '@/components/learn/TomorrowNote';
 import WideButton from '@/components/learn/WideButton';
 import { SkinBackdrop } from '@/components/skins/Slots';
@@ -88,16 +89,24 @@ function SaveWords() {
   );
 }
 
-// The learning days in a row, from the second one on.
-function Streak({ color }: { color: string }) {
+// The learning days in a row, counted today.
+function useStreak(): number {
   const [days, setDays] = useState(0);
   useEffect(() => {
     let live = true;
     getDb().getStreak().then((r) => { if (live) setDays(r?.current_count ?? 0); }, () => {});
     return () => { live = false; };
   }, []);
-  return days > 1 ? <Text testID="learn-streak" style={[styles.streak, { color }]}>{t().stats.streakNote(days)}</Text> : null;
+  return days;
 }
+
+// The words of these cards in both languages, as the learner sees them.
+const wordRows = (ids: readonly string[], target: Lang, sourceLang: Lang) =>
+  ids.flatMap((id) => {
+    const item = findPcicItem(id);
+    const sides = item && introSides(item, target, sourceLang);
+    return sides ? [{ id, word: sides.word, translation: sides.translation }] : [];
+  });
 
 function FirstDay(props: Props & { words: string[] }) {
   const { words, allCards, srsDay, today, parkedCards, flowRows, target, sourceLang, dailyNewLimit = DEFAULT_DAILY_NEW_LIMIT, onMoreNew } = props;
@@ -106,11 +115,7 @@ function FirstDay(props: Props & { words: string[] }) {
   const g = useGrammarColors();
   const { shape } = useSkin().skin;
   const s = t();
-  const rows = words.slice(-SHOWN_WORDS).flatMap((id) => {
-    const item = findPcicItem(id);
-    const sides = item && introSides(item, target, sourceLang);
-    return sides ? [{ id, ...sides }] : [];
-  });
+  const rows = wordRows(words.slice(-SHOWN_WORDS), target, sourceLang);
   const corner = g.brutal ? radiusStyle(shape.radius) : { borderRadius: radius.md };
   return (
     <ScrollView testID="learn-first-day" style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -126,17 +131,20 @@ function FirstDay(props: Props & { words: string[] }) {
       <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} flowRows={flowRows} today={today} color={colors.text} line={(n) => s.pcic.firstDayTomorrow(n, dailyNewLimit)} />
       <CalendarReminder />
       <SaveWords />
+      <ShareResult target={target} words={rows} learned={words.length} days={0} />
       {newWordsLeft(props) ? <WideButton testID="learn-more-new-5" label={s.pcic.moreNew(PCIC_NEW_BONUS_STEPS[0])} onPress={() => onMoreNew(PCIC_NEW_BONUS_STEPS[0])} fill="paper" /> : null}
     </ScrollView>
   );
 }
 
 function DayDone(props: Props) {
-  const { allCards, newOrder, srsDay, today, parkedCards, flowRows, sessionAnswered, sessionNew, sessionAgain, onMoreNew } = props;
+  const { allCards, newOrder, srsDay, today, parkedCards, flowRows, target, sourceLang, sessionAnswered, sessionNew, sessionAgain, onMoreNew } = props;
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
   const s = t();
+  const days = useStreak();
+  const newToday = newOrder.filter((id) => allCards.get(id)?.introducedAt === today);
   // How many PCIC items are already introduced (lib/pcicLevels.ts isIntroduced) in the whole
   // list, for the done screen's own progress bar.
   const introducedCount = [...allCards.values()].filter(isIntroduced).length;
@@ -148,10 +156,11 @@ function DayDone(props: Props) {
         <DoneBadge />
         <TitleText variant="title" style={[pcicStyles.title, { color: colors.text }]}>{s.pcic.doneTitle}</TitleText>
       </View>
-      <Streak color={colors.text} />
+      {days > 1 ? <Text testID="learn-streak" style={[styles.streak, { color: colors.text }]}>{s.stats.streakNote(days)}</Text> : null}
       <TomorrowNote cards={allCards} srsDay={srsDay} parked={parkedCards} flowRows={flowRows} today={today} color={colors.text} />
       <CalendarReminder />
       <SaveWords />
+      <ShareResult target={target} words={wordRows(newToday.slice(-SHOWN_WORDS), target, sourceLang)} learned={newToday.length} days={days} />
       {g.brutal ? (
         <View style={pcicStyles.tilesRow}>
           {([['b', sessionAnswered, s.pcic.tileAnswered], ['paper', sessionNew, s.pcic.tileNew], ['a', sessionAgain, s.pcic.tileAgain]] as const).map(([fill, n, label]) => (
