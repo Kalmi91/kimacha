@@ -27,6 +27,12 @@ const hu: typeof en = {
     welcomeCancel: 'Mégse',
     saveWords: 'Mentem a szavaimat',
     saveNote: 'Fiókkal bármelyik eszközön folytathatod. Nélküle a szavaid csak ebben a böngészőben maradnak meg.',
+    // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
+    calendarAsk: 'Emlékeztess minden nap',
+    calendarNever: 'Nem kérem, többet ne jelenjen meg',
+    calendarTitle: 'Kimacha: jöhetnek a szavaid',
+    calendarOther: 'Apple, Outlook vagy más',
+    calendarNote: (time: string, days: number) => `A saját naptárad szól, minden nap ${time}-kor, ${days} napig. Ott bármikor átírhatod vagy törölheted.`,
     errorBadPin: 'Rossz PIN. Próbáld újra.',
     errorLocked: (minutes: number) => `Túl sok rossz PIN. Próbáld újra ${minutes} perc múlva.`,
     errorNetwork: 'Nincs kapcsolat. Nézd meg az internetet, és próbáld újra.',

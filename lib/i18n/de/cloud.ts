@@ -27,6 +27,12 @@ const de: typeof en = {
     welcomeCancel: 'Abbrechen',
     saveWords: 'Meine Wörter speichern',
     saveNote: 'Mit einem Konto kannst du auf jedem Gerät weitermachen. Ohne Konto bleiben deine Wörter nur in diesem Browser.',
+    // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
+    calendarAsk: 'Erinnere mich jeden Tag',
+    calendarNever: 'Nein danke, nicht mehr anzeigen',
+    calendarTitle: 'Kimacha: Zeit für deine Wörter',
+    calendarOther: 'Apple, Outlook oder andere',
+    calendarNote: (time: string, days: number) => `Dein eigener Kalender erinnert dich jeden Tag um ${time} Uhr, ${days} Tage lang. Dort kannst du es ändern oder löschen.`,
     errorBadPin: 'Falsche PIN. Versuche es noch einmal.',
     errorLocked: (minutes: number) => `Zu viele falsche PIN-Eingaben. Versuche es in ${minutes} Min. noch einmal.`,
     errorNetwork: 'Keine Verbindung. Prüfe dein Internet und versuche es noch einmal.',

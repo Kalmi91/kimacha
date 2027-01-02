@@ -100,6 +100,7 @@ const ROUTES = {
   // A later day with nothing left, for a guest: the days in a row, tomorrow's words, the account offer and the counts.
   // Without the contrast check: the white text on the Classic look's coloured count tiles is older than this route and fails it.
   'learn-done': { path: '/', onboarded: true, seed: 'done', ready: 'learn-save-words', checks: ['clip', 'overlap', 'offscreen', 'navbar'] },
+  'learn-done-calendar': { path: '/', onboarded: true, seed: 'done', steps: [{ testId: 'learn-calendar' }], ready: 'learn-calendar-note', checks: ['clip', 'overlap', 'offscreen', 'navbar'] },
   course: { path: '/course', onboarded: true },
   stats: { path: '/stats', onboarded: true },
   settings: { path: '/settings', onboarded: true },
