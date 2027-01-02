@@ -5,7 +5,7 @@
 // Most of the easy sentences also practise a pair of forms that are easily mixed up (lib/sentenceGrammar.ts). How long the
 // sentences are follows lib/sentenceAdapt.ts. The other easy sentence is a line of the conversation that comes next, so that the
 // conversation goes better after the sentences (Kálmán 2026-12-30). After a mistake similar sentences come until they go well, one for
-// each word that went wrong, and the sentence itself is asked again BACK_AFTER sentences later (Kálmán 2027-01-02). Everything here is pure; the screen is components/sentences/SentenceModes.tsx.
+// each word that went wrong, and the sentence itself is asked again 4, then 8, then 16 sentences later (Kálmán 2027-01-02). Everything here is pure; the screen is components/sentences/SentenceModes.tsx.
 
 import type { PcicItem, PcicLevel } from '@/data/pcic';
 import { asDeLevel } from '@/lib/deForms';
@@ -30,9 +30,11 @@ export const MET_MAX = 3;
 /** How many sentences and words are held back from coming again. */
 const RECENT_SENTENCES = 80;
 const RECENT_WORDS = 4;
-/** After so many other sentences the one that went wrong is asked again. */
+/** After so many other sentences the one that went wrong is asked again. It comes more than once (Kálmán 2027-01-02, "többször is feljöhetne"):
+ *  while it goes well, ever later, and after another mistake from the start. */
 export const BACK_AFTER = 4;
-const BACK_MAX = 8;
+export const BACK_GAPS = [BACK_AFTER, 8, 16] as const;
+const BACK_MAX = 12;
 /** So many sentences at most are spent on one mistake: then it goes on, and the sentence still comes back. */
 export const PRACTICE_MAX = 6;
 /** How many missed words are kept. */
@@ -58,10 +60,12 @@ export interface Task {
   talk?: boolean;
   /** It went wrong a few sentences ago: does it go now? */
   again?: boolean;
+  /** The how manieth time that is, from 0. */
+  round?: number;
 }
 
 /** A sentence that went wrong, and how many others still come before it. */
-interface Back { pair: SentencePair; dir: Direction; left: number; topic?: string; side?: string }
+interface Back { pair: SentencePair; dir: Direction; left: number; round?: number; topic?: string; side?: string }
 
 export interface Stream {
   v: 1;
@@ -369,7 +373,7 @@ export function withNextTask(state: Stream, deps: StreamDeps): Stream {
   const wish = nextKind(state);
   const clean: Stream = { ...state, tries: 0, alt: null, drill: [] };
   const due = state.back.find((one) => one.left <= 0);
-  if (due) return remember({ ...clean, back: state.back.filter((one) => one !== due) }, { pair: due.pair, dir: due.dir, kind: 'easy', topic: due.topic, side: due.side, again: true });
+  if (due) return remember({ ...clean, back: state.back.filter((one) => one !== due) }, { pair: due.pair, dir: due.dir, kind: 'easy', topic: due.topic, side: due.side, again: true, round: due.round ?? 0 });
   const order: Record<Kind, Kind[]> = { easy: ['easy', 'fresh', 'new'], fresh: ['fresh', 'new', 'easy'], new: ['new', 'easy', 'fresh'] };
   const room = Object.keys(state.met).length < MET_MAX;
   // the second time around the sentences may come again
@@ -408,7 +412,7 @@ export interface Answer {
   words?: readonly string[];
 }
 
-const withBack = (back: readonly Back[], { pair, dir, topic, side }: Task): Back[] => [...back.filter((one) => one.pair[0] !== pair[0]), { pair, dir, left: BACK_AFTER, topic, side }].slice(-BACK_MAX);
+const withBack = (back: readonly Back[], { pair, dir, topic, side }: Task, round = 0): Back[] => [...back.filter((one) => one.pair[0] !== pair[0]), { pair, dir, left: BACK_GAPS[round], round, topic, side }].slice(-BACK_MAX);
 
 /** The sentence on screen was answered. `next`: the sentence is done, `withNextTask` brings the one after it. */
 export function answerStream(state: Stream, { right, wrongIds = [], mixed, similar = null, words = [] }: Answer): { state: Stream; next: boolean } {
@@ -436,7 +440,10 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
   }
   if (!first) return other ? { state: { ...counted, ...other, easyRun: 0, tries: state.tries + 1 }, next: false } : finished({ ...counted, easyRun: 0 });
   // a sentence that is asked again after a mistake is the hard one of its run
-  if (task.again) return finished({ ...counted, easyRun: 0 });
+  if (task.again) {
+    const round = (task.round ?? 0) + 1;
+    return finished({ ...counted, back: round < BACK_GAPS.length ? withBack(counted.back, task, round) : counted.back, easyRun: 0 });
+  }
   if (task.kind === 'easy') return finished({ ...counted, easyRun: state.easyRun >= easyBeforeHard(state.firsts) ? 1 : state.easyRun + 1 });
   const repeated = task.kind === 'fresh' && id ? { ...state.repeated, [id]: (state.repeated[id] ?? 0) + 1 } : state.repeated;
   const met = { ...state.met };
