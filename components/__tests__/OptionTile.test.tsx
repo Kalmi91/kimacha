@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
-import OptionTile, { type OptionTileState } from '@/components/OptionTile';
+import OptionTile, { answerState, type OptionTileState } from '@/components/OptionTile';
 import type { SkinId } from '@/constants/Skins';
 import Colors from '@/constants/Colors';
 import { getDb } from '@/lib/database';
@@ -57,13 +57,13 @@ describe('OptionTile', () => {
       ['idle', '', false],
       ['selected', '', true],
       ['right', '✓', false],
+      ['missed', '✓', false],
       ['wrong', '✗', true],
     ])('state %s: mark "%s", selected %s', async (state, mark, selected) => {
       await renderWithSkin(skin, <OptionTile testID="tile" label="gato" state={state} onPress={() => {}} />);
       const tile = screen.getByTestId('tile');
       expect(tile.props.accessibilityState).toMatchObject({ selected, disabled: false });
-      const shown = screen.getByText(/gato/).props.children.join('');
-      expect(shown).toBe(`${mark ? `${mark} ` : ''}gato`);
+      expect(tile).toHaveTextContent(`${mark ? `${mark} ` : ''}gato`);
     });
 
     it('fires onPress, and does not fire when disabled', async () => {
@@ -87,6 +87,28 @@ describe('OptionTile', () => {
       expect(screen.getByTestId('tile-hint')).toHaveTextContent('el animal');
     });
 
+    // Kálmán 2027-01-01: after a wrong pick the good option only gets a green frame.
+    it('the missed right option keeps the plain fill, has a green frame and the same size inside', async () => {
+      let green = '';
+      function Probe() {
+        green = Colors[useTheme().theme].successText;
+        return null;
+      }
+      await renderWithSkin(
+        skin,
+        <>
+          <Probe />
+          <OptionTile testID="idle" label="a" onPress={() => {}} />
+          <OptionTile testID="missed" label="a" state="missed" onPress={() => {}} />
+        </>
+      );
+      const box = (id: string) => RN.StyleSheet.flatten(screen.getByTestId(id).props.style);
+      expect(box('missed').backgroundColor).toBe(box('idle').backgroundColor);
+      expect(box('missed').borderColor).toBe(green);
+      expect(box('missed').borderWidth).toBeGreaterThanOrEqual(2);
+      expect(box('missed').borderWidth + box('missed').paddingVertical).toBe(box('idle').borderWidth + box('idle').paddingVertical);
+    });
+
     it('right and wrong differ from idle in colour', async () => {
       await renderWithSkin(
         skin,
@@ -102,4 +124,14 @@ describe('OptionTile', () => {
       expect(bg('wrong')).not.toBe(bg('right'));
     });
   });
+});
+
+it.each([
+  [false, true, false, 'idle'],
+  [true, true, true, 'right'],
+  [true, true, false, 'missed'],
+  [true, false, true, 'wrong'],
+  [true, false, false, 'idle'],
+])('answered %s, right %s, picked %s: %s', (answered, right, picked, state) => {
+  expect(answerState(answered, right, picked)).toBe(state);
 });

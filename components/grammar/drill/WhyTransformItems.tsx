@@ -17,7 +17,7 @@ import { findWholeWord } from '@/lib/grammar/whyTarget';
 import { optionHint } from '@/lib/grammar/optionHints';
 import { hashString, shuffleOptions } from '@/lib/shuffle';
 import { useDockedAction } from '@/components/learn/DockSlot';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import { BrutalBox, softTitleStyle } from '@/components/grammar/Brutal';
 import AnswerCompare from '@/components/grammar/AnswerCompare';
 import { charDiff } from '@/lib/charDiff';
@@ -110,14 +110,12 @@ export function WhyDrillItem({
           {shown.options.map((opt, i) => {
             const isPicked = selected === i;
             const isRightAnswer = i === shown.correctIndex;
-            const hit = answered && isRightAnswer;
-            const miss = answered && isPicked && !isRightAnswer;
             return (
               <OptionTile
                 key={i}
                 testID="grammar-option"
                 label={opt.text[contentLang] ?? opt.text.en}
-                state={hit ? 'right' : miss ? 'wrong' : 'idle'}
+                state={answerState(answered, isRightAnswer, isPicked)}
                 // lowercase example line under the rule's name, showing what belongs to it.
                 hint={optionHint(opt.text, contentLang) || undefined}
                 hintTestID="why-option-hint"
@@ -191,7 +189,7 @@ export function WhyDrillItem({
               key={i}
               testID="grammar-option"
               label={opt.text[contentLang] ?? opt.text.en}
-              state={answered && isRightAnswer ? 'right' : answered && isPicked ? 'wrong' : 'idle'}
+              state={answerState(answered, isRightAnswer, isPicked)}
               hint={optionHint(opt.text, contentLang) || undefined}
               hintTestID="why-option-hint"
               onPress={() => select(i)}

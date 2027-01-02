@@ -38,7 +38,7 @@ import GlossText from '@/components/games/GlossText';
 import { GlossRuns, useLessonGloss } from '@/components/grammar/LessonGloss';
 import RoundHeader from '@/components/RoundHeader';
 import SpeakButton from '@/components/SpeakButton';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import { BrutalBox, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { NewKindDrillItem } from '@/components/grammar/NewKinds';
@@ -454,7 +454,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
                 key={opt}
                 testID="grammar-option"
                 label={opt}
-                state={answered && isRightAnswer ? 'right' : answered && isPicked ? 'wrong' : 'idle'}
+                state={answerState(answered, isRightAnswer, isPicked)}
                 onPress={() => selectOption(i)}
                 disabled={answered}
                 style={styles.brutalOption}
@@ -553,7 +553,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
               key={opt}
               testID="grammar-option"
               label={opt}
-              state={answered && isRightAnswer ? 'right' : answered && isPicked ? 'wrong' : 'idle'}
+              state={answerState(answered, isRightAnswer, isPicked)}
               onPress={() => selectOption(i)}
               disabled={answered}
             />
