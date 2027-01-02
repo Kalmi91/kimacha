@@ -12,6 +12,8 @@ const es: typeof en = {
     back: (n: number) => `Retroceder ${n} segundos`,
     forward: (n: number) => `Avanzar ${n} segundos`,
     failed: 'No se pudo reproducir esta grabación.',
+    understoodAsk: '¿Cuánto entendiste?',
+    understood: (p: number) => `${p} % entendido`,
     books: {
       title: 'Audiolibros',
       note: 'Los audiolibros ocupan mucho espacio en el teléfono, unos 30 MB por hora. Una vez descargados suenan sin internet, y puedes borrarlos cuando quieras.',

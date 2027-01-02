@@ -9,6 +9,7 @@ export const DAILY_GOAL_SEC = 60 * 60;
 export const DAY_KEY = 'listening-day';
 export const PLACE_KEY = 'listening-place';
 export const BOOK_PLACES_KEY = 'listening-books';
+export const UNDERSTOOD_KEY = 'listening-understood';
 
 /** The seconds played on one local day. */
 export interface ListenDay {
@@ -86,6 +87,25 @@ export function parseBookPlaces(raw: unknown): BookPlaces {
     if (trackId !== null) places[id] = { trackId, position };
   }
   return places;
+}
+
+/** What a learner can say about how much of a recording they understood, in percent. */
+export const UNDERSTOOD_STEPS = [0, 25, 50, 75, 100] as const;
+
+/** How much was understood of every recording (by its id), and the last one heard to its end: the question is about that one. */
+export interface Understood {
+  percents: Readonly<Record<string, number>>;
+  heard: { id: string; title: string } | null;
+}
+
+export function parseUnderstood(raw: unknown): Understood {
+  const r = (raw ?? {}) as { percents?: unknown; heard?: { id?: unknown; title?: unknown } | null };
+  const percents: Record<string, number> = {};
+  for (const [id, one] of Object.entries((r.percents ?? {}) as Record<string, unknown>)) {
+    if (typeof one === 'number' && (UNDERSTOOD_STEPS as readonly number[]).includes(one)) percents[id] = one;
+  }
+  const { id, title } = r.heard ?? {};
+  return { percents, heard: typeof id === 'string' && typeof title === 'string' ? { id, title } : null };
 }
 
 /** The place in an audiobook: a part that was heard to its end means the next one, if it is there. */

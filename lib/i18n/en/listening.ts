@@ -11,6 +11,8 @@ export default {
     back: (n: number) => `Back ${n} seconds`,
     forward: (n: number) => `Forward ${n} seconds`,
     failed: 'This recording could not be played.',
+    understoodAsk: 'How much did you understand?',
+    understood: (p: number) => `${p}% understood`,
     books: {
       title: 'Audiobooks',
       note: 'Audiobooks take up a lot of space on the phone, about 30 MB for every hour. Once downloaded they play without internet, and you can delete them at any time.',

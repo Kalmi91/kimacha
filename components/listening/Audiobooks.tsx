@@ -5,6 +5,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { softCaseStyle } from '@/components/grammar/Brutal';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import TrackRow from '@/components/listening/TrackRow';
+import { withUnderstood } from '@/components/listening/UnderstoodRow';
 import TroubleCat from '@/components/TroubleCat';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
@@ -177,9 +178,11 @@ export interface PartRowProps {
   percent: number;
   current: boolean;
   sounding: boolean;
+  /** How much of it the learner said they understood, in percent. */
+  understood?: number;
 }
 
-export const PartRow = memo(function PartRow({ book, part, status, percent, current, sounding }: PartRowProps) {
+export const PartRow = memo(function PartRow({ book, part, status, percent, current, sounding, understood }: PartRowProps) {
   const { theme } = useTheme();
   const s = t().listening.books;
   const key = partKey(book.id, part.id);
@@ -202,7 +205,7 @@ export const PartRow = memo(function PartRow({ book, part, status, percent, curr
       <TrackRow
         testID={`audiobook-part-${key}`}
         title={part.title}
-        detail={canDownload ? `${length} · ${size(part.bytes)}` : length}
+        detail={withUnderstood(canDownload ? `${length} · ${size(part.bytes)}` : length, understood)}
         current={current}
         sounding={sounding}
         playable={!canDownload || status === 'here'}

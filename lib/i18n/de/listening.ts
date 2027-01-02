@@ -12,6 +12,8 @@ const de: typeof en = {
     back: (n: number) => `${n} Sekunden zurück`,
     forward: (n: number) => `${n} Sekunden vor`,
     failed: 'Diese Aufnahme konnte nicht abgespielt werden.',
+    understoodAsk: 'Wie viel hast du verstanden?',
+    understood: (p: number) => `${p} % verstanden`,
     books: {
       title: 'Hörbücher',
       note: 'Hörbücher brauchen viel Platz auf dem Handy, etwa 30 MB pro Stunde. Nach dem Herunterladen laufen sie ohne Internet, und du kannst sie jederzeit löschen.',

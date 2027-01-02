@@ -23,6 +23,9 @@ jest.mock('@/lib/resumeStore', () => ({
   },
 }));
 
+const mockListened = jest.fn();
+jest.mock('@/lib/usageTimer', () => ({ addListenedSeconds: (n: number) => mockListened(n) }));
+
 const tracks = ['a', 'b', 'c'].map(
   (id): Track => ({ id, bookId: id, bookTitle: id.toUpperCase(), title: id.toUpperCase(), level: 'A1', durationSec: 100, source: { kind: 'file', uri: id } }),
 );
@@ -343,4 +346,27 @@ describe('audiobooks', () => {
     expect(mockAudio.replace).toHaveBeenLastCalledWith({ uri: 'b' });
     expect(mockAudio.seekTo).toHaveBeenLastCalledWith(20);
   });
+});
+
+it('gives what was played to the learning time, in the background too', () => {
+  P.playAt(0);
+  setAppState('background');
+  listen(0, 30);
+  const given = mockListened.mock.calls.reduce((sum, [n]) => sum + n, 0);
+  expect(given).toBeCloseTo(seconds());
+  expect(given).toBeGreaterThanOrEqual(29);
+});
+
+it('asks how much was understood of the recording that ended, while the next one goes on', async () => {
+  P.playAt(0);
+  listen(98, 1);
+  finish();
+  expect(P.listeningState()).toMatchObject({ index: 1, playing: true, understood: { percents: {}, heard: { id: 'a', title: 'A' } } });
+  P.rateUnderstood('a', 50);
+  await flush();
+  expect(mockStore.get('es:listening-understood')).toEqual({ percents: { a: 50 }, heard: { id: 'a', title: 'A' } });
+  // the learner picks another one: the question is about that one
+  P.playAt(2);
+  expect(P.listeningState().understood).toEqual({ percents: { a: 50 }, heard: null });
+  await flush();
 });

@@ -4,6 +4,8 @@
 import type { AudioPlayer } from 'expo-audio';
 
 import { otherAudioStarts } from '@/lib/listening/audioInterrupt';
+import { playedSince, type PlayMark } from '@/lib/listening/progress';
+import { addListenedSeconds } from '@/lib/usageTimer';
 
 const FILES: Record<string, () => number> = {
   'es-greetings': () => require('../assets/listening/es-greetings.mp3'),
@@ -42,7 +44,12 @@ export function makeListeningPlayer(id: string): AudioPlayer {
   const player = createAudioPlayer(listeningAsset(id));
   // the Listening player pauses when this one starts
   let playing = false;
+  // and what it plays is learning time, without a touch too
+  let mark: PlayMark | null = null;
   player.addListener('playbackStatusUpdate', (s) => {
+    const at = Date.now();
+    if (mark) addListenedSeconds(playedSince(mark, at, s.currentTime));
+    mark = s.playing && !s.didJustFinish ? { at, position: s.currentTime, rate: s.playbackRate || 1 } : null;
     if (s.playing && !playing) otherAudioStarts();
     playing = s.playing;
   });

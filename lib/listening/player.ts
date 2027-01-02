@@ -5,6 +5,7 @@ import { getDb } from '@/lib/database';
 import { activePairOf } from '@/lib/db/cardPairs';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { DEFAULT_RATE } from '@/lib/speech/listening';
+import { addListenedSeconds } from '@/lib/usageTimer';
 
 import { makePlayer, setBackgroundAudio, type AudioPlayer, type AudioStatus } from './audio';
 import { onOtherAudio } from './audioInterrupt';
@@ -13,16 +14,19 @@ import {
   BOOK_PLACES_KEY,
   DAY_KEY,
   PLACE_KEY,
+  UNDERSTOOD_KEY,
   addPlayed,
   parseBookPlaces,
   parseDay,
   parsePlace,
+  parseUnderstood,
   placeIn,
   placeInBook,
   playedSince,
   type BookPlaces,
   type ListenDay,
   type PlayMark,
+  type Understood,
 } from './progress';
 
 // The one Listening player of the app. It lives here and not in the screen, so it goes on when the learner leaves the screen, and
@@ -51,6 +55,7 @@ export interface ListeningState {
   duration: number;
   rate: number;
   day: ListenDay;
+  understood: Understood;
   /** The recording could not be played. */
   failed: boolean;
 }
@@ -74,6 +79,7 @@ const INITIAL: ListeningState = {
   duration: 0,
   rate: DEFAULT_RATE,
   day: { date: '', seconds: 0 },
+  understood: { percents: {}, heard: null },
   failed: false,
 };
 
@@ -185,6 +191,7 @@ function onStatus(s: AudioStatus): void {
     if (seconds > 0) {
       unsaved += seconds;
       set({ day: addPlayed(state.day, seconds, new Date(at)) });
+      addListenedSeconds(seconds);
     }
   }
   mark = s.playing && !s.didJustFinish ? { at, position: s.currentTime, rate: state.rate } : null;
@@ -212,7 +219,9 @@ function onStatus(s: AudioStatus): void {
 }
 
 function finished(): void {
-  const stopHere = track()?.stopAfter;
+  const ended = track();
+  if (ended) setUnderstood({ ...state.understood, heard: { id: ended.id, title: ended.title } });
+  const stopHere = ended?.stopAfter;
   if (!stopHere && state.index + 1 < state.tracks.length) {
     start(state.index + 1, 0);
     return;
@@ -266,6 +275,26 @@ function silence(): void {
   lockScreen(false);
 }
 
+function setUnderstood(understood: Understood): void {
+  set({ understood });
+  void (async () => {
+    try {
+      if ((await currentPair()) === pair) await saveResumeValue(getDb(), UNDERSTOOD_KEY, understood);
+    } catch (e) {
+      console.warn('listening: could not save', e);
+    }
+  })();
+}
+
+/** The learner says how much of a recording they understood. */
+export const rateUnderstood = (id: string, percent: number): void =>
+  setUnderstood({ ...state.understood, percents: { ...state.understood.percents, [id]: percent } });
+
+/** The learner picked what to hear: the question is no longer about the one that ended before. */
+function forgetHeard(): void {
+  if (state.understood.heard) setUnderstood({ ...state.understood, heard: null });
+}
+
 /** Makes a queue the current one, standing at `place`. What plays goes on until start() puts the new recording in. */
 function enter(bookId: string | null, tracks: Track[], place: { index: number; position: number }): void {
   notePlace();
@@ -311,6 +340,7 @@ export async function openListening(recordings: Track[]): Promise<void> {
   if (state.ready && now === pair && state.playing) return;
   if (now !== pair) silence();
   const [day, savedPlace] = [parseDay(await loadResumeValue(getDb(), DAY_KEY)), parsePlace(await loadResumeValue(getDb(), PLACE_KEY))];
+  const understood = parseUnderstood(await loadResumeValue(getDb(), UNDERSTOOD_KEY));
   const savedBooks = parseBookPlaces(await loadResumeValue(getDb(), BOOK_PLACES_KEY));
   const inBook = [...books].find(([, parts]) => parts.some((part) => part.id === savedPlace.trackId));
   const bookId = inBook?.[0] ?? null;
@@ -334,6 +364,7 @@ export async function openListening(recordings: Track[]): Promise<void> {
     duration: loaded !== null && state.duration > 0 ? state.duration : (queue[place.index]?.durationSec ?? 0),
     rate: savedPlace.rate,
     day,
+    understood,
     failed: false,
   });
 }
@@ -357,8 +388,12 @@ export function toggle(): void {
 
 /** A tap in the queue: another recording plays from its start, the current one pauses or goes on. */
 export function playAt(index: number): void {
-  if (index === state.index) toggle();
-  else start(index, 0);
+  if (index === state.index) {
+    toggle();
+    return;
+  }
+  forgetHeard();
+  start(index, 0);
 }
 
 /** A tap on one of the app's own recordings. */
@@ -368,6 +403,7 @@ export function playRecording(index: number): void {
     toggle();
     return;
   }
+  forgetHeard();
   start(index, 0);
 }
 
@@ -382,6 +418,7 @@ export function playPart(bookId: string, trackId: string): void {
   }
   const place = placeInBook(bookPlaces[bookId], tracks);
   const position = place.index === index ? place.position : 0;
+  forgetHeard();
   enter(bookId, tracks, { index, position });
   start(index, position);
 }
@@ -398,6 +435,7 @@ export function playBook(bookId: string): void {
 
 /** Goes to a recording and plays it only if the player was playing. */
 function goTo(index: number): void {
+  forgetHeard();
   if (state.playing) {
     start(index, 0);
     return;

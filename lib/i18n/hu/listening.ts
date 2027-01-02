@@ -12,6 +12,8 @@ const hu: typeof en = {
     back: (n: number) => `Vissza ${n} másodpercet`,
     forward: (n: number) => `Előre ${n} másodpercet`,
     failed: 'Ezt a felvételt nem sikerült lejátszani.',
+    understoodAsk: 'Mennyit értettél belőle?',
+    understood: (p: number) => `${p}% értve`,
     books: {
       title: 'Hangoskönyvek',
       note: 'A hangoskönyvek sok helyet foglalnak a telefonon, óránként kb. 30 MB-ot. Letöltés után internet nélkül is szólnak, és bármikor törölheted őket.',

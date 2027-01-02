@@ -4,6 +4,7 @@ import { Text } from '@/components/KText';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
 import { ProgressBar } from '@/components/grammar/Themed';
 import { AudiobooksHead, BookRow, PartRow, bookProgress, partProgress } from '@/components/listening/Audiobooks';
+import { withUnderstood } from '@/components/listening/UnderstoodRow';
 import PlayerCard from '@/components/listening/PlayerCard';
 import ListenTasks, { useListenTasks } from '@/components/listening/ListenTasks';
 import TrackRow from '@/components/listening/TrackRow';
@@ -32,12 +33,12 @@ type Item =
   | { key: string; kind: 'level'; level: string }
   | { key: string; kind: 'recording'; track: Track; index: number };
 
-const RecordingRow = memo(function RecordingRow({ track, index, current, sounding }: { track: Track; index: number; current: boolean; sounding: boolean }) {
+const RecordingRow = memo(function RecordingRow({ track, index, current, sounding, understood }: { track: Track; index: number; current: boolean; sounding: boolean; understood?: number }) {
   return (
     <TrackRow
       testID={`listening-track-${track.id}`}
       title={track.title}
-      detail={track.durationSec > 0 ? clock(track.durationSec) : ''}
+      detail={withUnderstood(track.durationSec > 0 ? clock(track.durationSec) : '', understood)}
       current={current}
       sounding={sounding}
       onPress={() => playRecording(index)}
@@ -97,6 +98,7 @@ export default function ListeningScreen() {
     return list;
   }, [hasSection, shown, openBooks, recordings]);
 
+  const { percents } = player.understood;
   const currentId = player.tracks[player.index]?.id;
   const row = ({ item }: { item: Item }) => {
     switch (item.kind) {
@@ -115,13 +117,13 @@ export default function ListeningScreen() {
         );
       case 'part': {
         const current = currentId === partKey(item.book.id, item.part.id);
-        return <PartRow book={item.book} part={item.part} {...partProgress(item.book, item.part, audiobooks)} current={current} sounding={current && player.playing} />;
+        return <PartRow book={item.book} part={item.part} {...partProgress(item.book, item.part, audiobooks)} current={current} sounding={current && player.playing} understood={percents[partKey(item.book.id, item.part.id)]} />;
       }
       case 'level':
         return <Text accessibilityRole="header" style={[styles.level, { color: colors.textMuted }, softCaseStyle(g)]}>{item.level}</Text>;
       case 'recording': {
         const current = currentId === item.track.id;
-        return <RecordingRow track={item.track} index={item.index} current={current} sounding={current && player.playing} />;
+        return <RecordingRow track={item.track} index={item.index} current={current} sounding={current && player.playing} understood={percents[item.track.id]} />;
       }
     }
   };

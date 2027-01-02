@@ -16,6 +16,7 @@ import { localDateString } from './usageStats';
 // 60 active seconds accrue, one full minute is persisted (db.addUsageMinute())
 // and every onActiveMinute() subscriber fires (the root layout uses this to
 // pop the toast).
+// The one exception is listening: what the player really played counts on its own (addListenedSeconds), with the phone locked too.
 
 const IDLE_TIMEOUT_MS = 30_000;
 const TICK_MS = 1000;
@@ -46,6 +47,7 @@ let appStateSub: { remove: () => void } | null = null;
 let appState: AppStateStatus = 'active';
 let lastInteractionAt = 0;
 let lastSection: UsageSection = 'other'; // where the last counted touch was; a full minute goes to it
+let lastTickAt = 0; // the last second counted from touches
 let activeSeconds = 0; // partial progress toward the next full minute (0-59)
 let sessionMinutes = 0; // full active minutes accrued in this app run
 let currentDay: string | null = null; // local calendar day the ticks belong to
@@ -74,23 +76,31 @@ function stopInterval() {
 function tick() {
   if (!isCountingNow()) return;
   checkDayRollover();
-  activeSeconds += 1;
-  if (activeSeconds >= MINUTE_SECONDS) {
+  lastTickAt = Date.now();
+  count(1, lastSection);
+}
+
+/** `seconds` more of learning. The messages of a full minute wait for nobody: with the app in the background there are none. */
+function count(seconds: number, section: UsageSection): void {
+  activeSeconds += seconds;
+  while (activeSeconds >= MINUTE_SECONDS) {
     activeSeconds -= MINUTE_SECONDS;
     sessionMinutes += 1;
+    const seen = appState === 'active';
     getDb()
       .addUsageMinute()
       .then(todayMinutes => {
-        if (typeof todayMinutes === 'number' && isDailyMilestone(todayMinutes)) {
+        if (seen && typeof todayMinutes === 'number' && isDailyMilestone(todayMinutes)) {
           emitMilestone({ scope: 'daily', minutes: todayMinutes });
         }
       })
       .catch(() => {
         // a failed write skips the daily milestone check of this minute
       });
-    addSectionMinute(lastSection).catch(() => {
+    addSectionMinute(section).catch(() => {
       // a failed write only loses this minute's section
     });
+    if (!seen) continue;
     for (const listener of listeners) {
       try {
         listener();
@@ -177,6 +187,16 @@ export function noteInteraction(section: UsageSection = 'other'): void {
   lastInteractionAt = Date.now();
 }
 
+/**
+ * The seconds a recording has just played, up to now (lib/listening/player.ts). They count without a touch and with the screen locked
+ * (Kálmán 2027-01-02); what the touches counted already in the same time is left out.
+ */
+export function addListenedSeconds(seconds: number): void {
+  const uncounted = (Date.now() - lastTickAt) / 1000 - (running && isCountingNow() ? TICK_MS / 1000 : 0);
+  const own = Math.min(seconds, uncounted);
+  if (own > 0) count(own, 'listening');
+}
+
 export function onActiveMinute(callback: Listener): () => void {
   listeners.add(callback);
   return () => listeners.delete(callback);
@@ -202,6 +222,7 @@ export function __resetForTests(): void {
   lastInteractionAt = 0;
   lastSection = 'other';
   activeSeconds = 0;
+  lastTickAt = 0;
   sessionMinutes = 0;
   currentDay = null;
   listeners.clear();
