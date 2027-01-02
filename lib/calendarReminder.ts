@@ -6,6 +6,7 @@ import { reminderTimes } from '@/lib/dailyReminder';
 
 export const CALENDAR_DAYS = 30;
 const SHOWN_AGAIN_KEY = 'kimacha.calendarReminderUntil';
+const NEVER = 'never';
 const MINUTES = 10;
 // The label of the funnel (lib/cloud/funnel.ts): it counts only in a browser that has not been here yet.
 const APP_URL = 'https://app.kimacha.com/?src=calendar';
@@ -87,23 +88,28 @@ export function calendarFile({ title, text }: CalendarEvent, start: Date, now: D
   ].map(fold).join('\r\n');
 }
 
-/** On the web, until the learner has made the event; then again when its days are over. */
+/** On the web, until the learner has made the event; then again when its days are over. After "No thanks" never again. */
 export function calendarReminderOffered(now: Date = new Date()): boolean {
   if (Platform.OS !== 'web') return false;
   try {
-    return now.getTime() >= Number(localStorage.getItem(SHOWN_AGAIN_KEY) ?? 0);
+    const until = localStorage.getItem(SHOWN_AGAIN_KEY);
+    return until !== NEVER && now.getTime() >= Number(until ?? 0);
   } catch {
     return true;
   }
 }
 
-function remember(now: Date): void {
+function store(until: string): void {
   try {
-    localStorage.setItem(SHOWN_AGAIN_KEY, String(now.getTime() + CALENDAR_DAYS * 86_400_000));
+    localStorage.setItem(SHOWN_AGAIN_KEY, until);
   } catch {
     // not stored: the offer stays
   }
 }
+const remember = (now: Date) => store(String(now.getTime() + CALENDAR_DAYS * 86_400_000));
+
+/** "No thanks": not offered in this browser again. */
+export const refuseCalendarReminder = (): void => store(NEVER);
 
 export const calendarFileWorks = (): boolean => typeof navigator !== 'undefined' && !IN_APP_BROWSER.test(navigator.userAgent ?? '');
 

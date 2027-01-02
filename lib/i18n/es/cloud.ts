@@ -29,6 +29,7 @@ const es: typeof en = {
     saveNote: 'Con una cuenta puedes seguir en cualquier dispositivo. Sin ella, tus palabras se quedan solo en este navegador.',
     // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
     calendarAsk: 'Recuérdamelo cada día',
+    calendarNever: 'No, gracias, no volver a mostrar',
     calendarTitle: 'Kimacha: hora de tus palabras',
     calendarOther: 'Apple, Outlook u otro',
     calendarNote: (time: string, days: number) => `Tu propio calendario te avisa cada día a las ${time}, durante ${days} días. Ahí puedes cambiarlo o borrarlo.`,

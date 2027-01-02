@@ -29,6 +29,7 @@ export default {
     saveNote: 'With an account you can go on with them on any device. Without one they stay only in this browser.',
     // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
     calendarAsk: 'Remind me every day',
+    calendarNever: "No thanks, don't show this again",
     calendarTitle: 'Kimacha: time for your words',
     calendarOther: 'Apple, Outlook or another',
     calendarNote: (time: string, days: number) => `Your own calendar reminds you, every day at ${time} for ${days} days. You can change or delete it there.`,

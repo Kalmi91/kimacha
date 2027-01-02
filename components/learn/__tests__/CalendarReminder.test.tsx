@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Linking, Platform } from 'react-native';
 
+import { calendarReminderOffered } from '@/lib/calendarReminder';
 import CalendarReminder from '../CalendarReminder';
 
 const store = new Map<string, string>();
@@ -25,6 +26,16 @@ it('opens the choice, then Google Calendar, and is not offered again in the next
   fireEvent.press(screen.getByTestId('learn-calendar-google'));
   expect(Linking.openURL).toHaveBeenCalledWith(expect.stringContaining('calendar.google.com'));
   unmount();
+  render(<CalendarReminder />);
+  expect(screen.queryByTestId('learn-calendar')).toBeNull();
+});
+
+it('"No thanks" takes it away at once, and it never comes back', () => {
+  const { unmount } = render(<CalendarReminder />);
+  fireEvent.press(screen.getByTestId('learn-calendar-never'));
+  expect(screen.queryByTestId('learn-calendar')).toBeNull();
+  unmount();
+  expect(calendarReminderOffered(new Date(2040, 0, 1))).toBe(false);
   render(<CalendarReminder />);
   expect(screen.queryByTestId('learn-calendar')).toBeNull();
 });

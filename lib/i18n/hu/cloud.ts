@@ -29,6 +29,7 @@ const hu: typeof en = {
     saveNote: 'Fiókkal bármelyik eszközön folytathatod. Nélküle a szavaid csak ebben a böngészőben maradnak meg.',
     // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
     calendarAsk: 'Emlékeztess minden nap',
+    calendarNever: 'Nem kérem, többet ne jelenjen meg',
     calendarTitle: 'Kimacha: jöhetnek a szavaid',
     calendarOther: 'Apple, Outlook vagy más',
     calendarNote: (time: string, days: number) => `A saját naptárad szól, minden nap ${time}-kor, ${days} napig. Ott bármikor átírhatod vagy törölheted.`,
