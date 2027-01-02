@@ -130,3 +130,16 @@ describe('Spanish answers', () => {
     expect(es('telefono nuevo', 'Teléfono nuevo.', 'New phone.', true)).toBe(false);
   });
 });
+
+describe('a missing apostrophe in English', () => {
+  it.each([['Its OK.', "It's OK. / It's fine."], ['hes here', "He's here."], ['Well go tomorrow', "We'll go tomorrow."], ['were happy', "We're happy."]])(
+    'is no mistake for a learner of Spanish: %s',
+    (typed, accepted) => expect(checkTranslation(typed, accepted, 'en', 'x').ok).toBe(true),
+  );
+  it('is one for a learner of English', () => {
+    expect(checkTranslation('were happy', "We're happy.", 'en', 'x', false, { own: false }).ok).toBe(false);
+  });
+  it('does not make another word right', () => {
+    expect(checkTranslation('It OK', "It's OK.", 'en', 'x').ok).toBe(false);
+  });
+});
