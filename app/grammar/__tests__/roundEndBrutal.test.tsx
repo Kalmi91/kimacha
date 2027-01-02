@@ -38,6 +38,7 @@ describe.each(['classic', 'brand'] as const)('round end, %s palette', (palette) 
     await db.setGrammarPalette(palette);
     // nothing practised yet: an earlier test's round would change this one
     await db.setGameProgress(GRAMMAR_PROGRESS_KEY, 'ser-estar:choice:seen', 'cleared', null);
+    await db.setGameProgress(GRAMMAR_PROGRESS_KEY, 'ser-estar:choice:weak', 'cleared', null);
     jest.spyOn(Date, 'now').mockReturnValue(now);
   });
   afterEach(() => (Date.now as jest.Mock).mockRestore());

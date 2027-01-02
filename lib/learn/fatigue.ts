@@ -1,4 +1,5 @@
 import { mixNewCards, type QueuedSm2Card } from '@/lib/pcicSession';
+import { orderByDifficulty, type WordPace } from '@/lib/learn/hardWords';
 import { orderNewWords } from '@/lib/learn/newWordOrder';
 import type { DB } from '@/lib/dbTypes';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
@@ -21,6 +22,8 @@ export interface FatigueOptions {
   mixNew?: boolean;
   // Kálmán 2026-12-18: reviews before the first new word (REVIEWS_BEFORE_NEW with the switch on); missing = 1.
   newGap?: number;
+  // Easy and hard words take turns (lib/learn/hardWords.ts); missing = the plain order.
+  pace?: WordPace;
 }
 
 export const emptyFatigue = (day: string): FatigueState => ({ day, tired: false, misses: {}, parked: [] });
@@ -67,7 +70,10 @@ export function arrangeQueue(queue: QueuedSm2Card[], day: string, value: Fatigue
 }
 
 function arrangeFatigue(base: QueuedSm2Card[], day: string, state: FatigueState, opts: FatigueOptions): QueuedSm2Card[] {
-  if (!(opts.tiredButton || opts.detector) || !state.tired) return opts.mixNew ? mixNewCards(base, day, opts.newGap ?? 1) : base;
+  if (!(opts.tiredButton || opts.detector) || !state.tired) {
+    const mixed = opts.mixNew ? mixNewCards(base, day, opts.newGap ?? 1) : base;
+    return opts.pace ? orderByDifficulty(mixed, day, opts.pace, opts.newGap ?? 1, !!opts.keepFirst) : mixed;
+  }
   const head = opts.keepFirst ? base.slice(0, 1) : [];
   const rest = opts.keepFirst ? base.slice(1) : base;
   const ordinary = (c: QueuedSm2Card) => isFatigueReview(c, day) && c.returnAt === undefined;

@@ -37,8 +37,9 @@ import { noteHuAccentForgiven } from '@/lib/huAccentIntro';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import { loadNewAmongReviews } from '@/lib/learn/newAmongReviews';
+import { START_PACE, gapFromLog, paceAfter, type WordPace } from '@/lib/learn/hardWords';
 import { arrangeQueue, emptyFatigue, FATIGUE_KEY, isFatigueReview, readFatigue, recordMiss, undoMiss, type FatigueOptions, type FatigueState } from '@/lib/learn/fatigue';
-import { answerLog } from '@/lib/answerLog';
+import { answerLog, type AnswerLogEntry } from '@/lib/answerLog';
 import { ensureSeeded, recordWordAnswer, restoreWordEntry, type MissedRow } from '@/lib/missedWords';
 import { currentRun, FATIGUE_DETECTOR, FATIGUE_OFFER_KEY, readFatigueOffer, shouldOfferFatigue, type FatigueOffer, type FatigueOfferState } from '@/lib/learn/fatigueDetector';
 
@@ -85,6 +86,8 @@ interface UndoEntry {
   flow?: boolean;
   // A right typed answer that graduated a word out of stage 'type': the undo puts the stage back.
   typeDone?: boolean;
+  // The pace between hard words before this grade, put back by the undo.
+  paceBefore?: WordPace;
   // "Don't learn this" on a new word: the new word that took its place (undo takes it back out).
   added?: string;
 }
@@ -131,6 +134,12 @@ export function usePcicSession() {
   const fatigueRef = useRef(fatigue);
   const [fatigueOptions, setFatigueOptions] = useState<FatigueOptions>({ tiredButton: false, missCap: false });
   const fatigueOptionsRef = useRef(fatigueOptions);
+  // The last answers, oldest first: read once at a load, then kept up here (a grade does not read the log again).
+  const lastAnswersRef = useRef<AnswerLogEntry[]>([]);
+  // Where the learner is between two hard words; it travels with the ordering options, so every queue build sees it.
+  const setPace = (pace: WordPace) => {
+    fatigueOptionsRef.current = { ...fatigueOptionsRef.current, pace };
+  };
   const [fatigueOffer, setFatigueOffer] = useState<FatigueOffer | null>(null);
   const deferredFatigueOfferRef = useRef<FatigueOffer | null>(null);
   const fatigueOfferStateRef = useRef<FatigueOfferState>(readFatigueOffer(null, ''));
@@ -272,7 +281,9 @@ export function usePcicSession() {
     const { tiredButton, missCap, fatigueDetector } = await refresh(['tiredButton', 'missCap', 'fatigueDetector']);
     const newAmongReviews = await loadNewAmongReviews(db);
     newAmongReviewsRef.current = newAmongReviews;
-    const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGap: newAmongReviews ? REVIEWS_BEFORE_NEW : 1 };
+    lastAnswersRef.current = answerLog.recent(pairOf(dir, sourceFor(dir, src)), FATIGUE_DETECTOR.MAX_RUN_ANSWERS);
+    const pace: WordPace = { ...(fatigueOptionsRef.current.pace ?? START_PACE), gap: gapFromLog(lastAnswersRef.current) };
+    const loadedOptions = { tiredButton, missCap, detector: fatigueDetector, newGap: newAmongReviews ? REVIEWS_BEFORE_NEW : 1, pace };
     const loadedFatigue = tiredButton || missCap || fatigueDetector ? readFatigue(await loadResumeValue(db, FATIGUE_KEY), day) : emptyFatigue(day);
     const parked = missCap ? loadedFatigue.parked : [];
     const noPileUp = await db.getNoPileUp();
@@ -682,9 +693,13 @@ export function usePcicSession() {
       fatigueMiss = { day, parked: !previous.parked.includes(current.itemId) && updated.parked.includes(current.itemId) };
       await persistFatigue(updated);
     }
-    answerLog.append({ at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' });
+    const answer: AnswerLogEntry = { at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' };
+    answerLog.append(answer);
+    lastAnswersRef.current = [...lastAnswersRef.current, answer].slice(-FATIGUE_DETECTOR.MAX_RUN_ANSWERS);
+    const paceBefore = fatigueOptionsRef.current.pace ?? START_PACE;
+    setPace({ ...paceAfter(paceBefore, queue, current, g !== 'again', todayRef.current), gap: gapFromLog(lastAnswersRef.current) });
     const missedBefore = await recordWordAnswer(current.itemId, g !== 'again', languagePair);
-    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates, countedNew });
+    setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates, countedNew, paceBefore });
     setSessionAnswered((n) => n + 1);
     if (countedNew) setSessionNew((n) => n + 1);
     if (g === 'again') setSessionAgain((n) => n + 1);
@@ -851,6 +866,7 @@ export function usePcicSession() {
       const base = fatigueOptionsRef.current.missCap ? fatigueRef.current : readFatigue(await loadResumeValue(getDb(), FATIGUE_KEY), todayRef.current);
       await persistFatigue(undoMiss(base, todayRef.current, entry.before.itemId, entry.fatigueMiss.parked));
     }
+    if (entry.paceBefore) setPace(entry.paceBefore);
     // Undoing a skip takes back the new word that took the skipped one's place, while it is still unseen.
     const { added } = entry;
     // The undone card is always on screen after an undo, even if a lowered daily limit would drop it (C52).
@@ -862,6 +878,7 @@ export function usePcicSession() {
     // The floor is 0 because it can be pressed during a session reset (load) too.
     if (entry.counted) {
       answerLog.removeLast(entry.answerPair ?? languagePair, entry.before.itemId);
+      if (lastAnswersRef.current.at(-1)?.itemId === entry.before.itemId) lastAnswersRef.current = lastAnswersRef.current.slice(0, -1);
       if (entry.missedBefore !== undefined) await restoreWordEntry(entry.before.itemId, entry.missedBefore);
       thinkRef.current = { key: `${entry.before.itemId}-${cardSeq}-${loadSeq}`, startedAt: Date.now(), thinkMs: entry.answerThinkMs ?? null };
       setSessionAnswered((n) => Math.max(0, n - 1));

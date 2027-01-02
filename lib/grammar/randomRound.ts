@@ -22,6 +22,8 @@ export const META_ITEM_ID = '_meta';
 export const RUN_ITEM_ID = '_run';
 
 export const CHECK_SIZE = 10;
+/** So many right answers in a row bring the next level. */
+const LADDER_UP = 3;
 export const PRACTICE_SIZE = 8;
 export const MAX_WEAK_TOPICS = 3;
 export const FULL_SIZE = 20;
@@ -257,8 +259,9 @@ export function newRun(mode: RoundMode, seed: number, startLevel: Level): RoundR
 const countPhase = (run: RoundRun, phase: AskPhase): number => run.steps.filter((s) => s.phase === phase).length;
 
 /**
- * The check ladder: starts at the start level, two correct in a row go one level up (ceiling: the
- * last level), a wrong answer goes one level down (floor: the first level).
+ * The check ladder: starts at the start level, three correct in a row go one level up (ceiling: the
+ * last level), a wrong answer goes one level down (floor: the first level). Three up and one down settles where about four of
+ * five answers are right (Kálmán 2027-01-02: four easy ones, then a hard one).
  */
 export function ladderIndex(run: RoundRun, levels: Level[]): number {
   const top = Math.max(levels.length - 1, 0);
@@ -268,7 +271,7 @@ export function ladderIndex(run: RoundRun, levels: Level[]): number {
     if (s.phase !== 'check') continue;
     if (s.ok) {
       streak += 1;
-      if (streak === 2) {
+      if (streak === LADDER_UP) {
         idx = Math.min(idx + 1, top);
         streak = 0;
       }

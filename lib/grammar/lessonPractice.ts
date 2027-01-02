@@ -12,6 +12,7 @@
 // as every other game_progress row today). The `right` list is a set that only grows, so a union merge would be lossless if
 // the sync ever gets a rule for these rows; until then nothing in the row shape can prevent the loss.
 
+import { spreadHard } from '@/lib/practice/difficulty';
 import { sentenceBuildMatch } from '@/lib/answerMatch';
 import type { GrammarGapItem, GrammarKind } from '@/lib/games/content';
 import { shuffleArray } from '@/lib/shuffle';
@@ -358,7 +359,8 @@ export function drawRound(
     itemIds.filter((id) => right.has(id) && !missed.includes(id)),
     seed + 1,
   );
-  const ids = shuffleArray([...missed, ...unseen, ...seen].slice(0, size), seed + 2);
+  // the missed ones are the hard ones of the round: spread out (Kálmán 2027-01-02)
+  const ids = spreadHard(shuffleArray([...missed, ...unseen, ...seen].slice(0, size), seed + 2), (id) => missed.includes(id));
   const again = ids.filter((id) => missed.includes(id));
   return { seed, size, ids, n: 0, ok: 0, bad: [], misses: [], ...(again.length > 0 ? { again } : {}) };
 }
