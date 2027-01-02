@@ -30,8 +30,7 @@ import {
   openLesson,
   markShown,
   repairSmallRun,
-  settleShown,
-  resolveAnswer,
+  settleShown, resolveAnswer,
   roundRight,
   roundRows,
   runSize,
@@ -60,7 +59,7 @@ import ExamButton from '@/components/exam/ExamButton';
 import { missOfItem, type GrammarMiss } from '@/lib/grammar/roundMiss';
 import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { isMatchItem } from '@/lib/games/content';
-import { noteAnswer } from '@/lib/steps';
+import { noteTask } from '@/lib/stepDetail';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -289,7 +288,8 @@ function SmallTestLevel() {
     const cur = stRef.current?.run?.current;
     const v = viewRef.current;
     if (!cur || !v || !stRef.current) return;
-    noteAnswer('grammar', `${cur.topic}/${cur.qid}`, ok);
+    const about = v.find(cur.topic, cur.qid)?.q;
+    noteTask(cur.topic, cur.qid, ok, { lang: data.learnedLang, question: about?.review.question, given: result?.given, correct: about?.review.answer, options: about?.view.card === 'choice' ? about.view.options : undefined, lookedUp: result?.lookedUp });
     const written = evidenceOf(data, seedRef.current, v, evRef.current, cur, ok);
     if (written) {
       evRef.current = written.map;

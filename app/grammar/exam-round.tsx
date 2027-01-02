@@ -36,7 +36,7 @@ import { loadResumeValue, saveResumeValue } from '@/lib/resumeStore';
 import RoundHeader from '@/components/RoundHeader';
 import { useTheme } from '@/lib/ThemeContext';
 import { localDateString } from '@/lib/usageStats';
-import { noteAnswer } from '@/lib/steps';
+import { noteTask } from '@/lib/stepDetail';
 
 // The exam round (Grammar tab, the first button of the exam strip): two gap texts in exam format, one text per page,
 // 6 gaps with 3 options each, no feedback until "Check". The texts are picked so that the weakest topics of the level get
@@ -196,7 +196,8 @@ export default function ExamRoundScreen() {
     const nextEvidence = new Map(evidence);
     const touched: string[] = [];
     for (const r of rows) {
-      noteAnswer('grammar', `${r.topic}/${text.id}#${r.n}`, r.ok);
+      const gap = text.gaps[rows.indexOf(r)];
+      noteTask(r.topic, `${text.id}#${r.n}`, r.ok, { lang: loaded.learnedLang, question: `${text.title} (${r.n})`, given: r.picked === null ? '' : gap.options[r.picked], options: gap.options });
       const answer = { id: `${text.id}#${r.n}`, kind: 'cloze' as const, ok: r.ok, at: localDateString() };
       nextEvidence.set(r.topic, appendEvidence(nextEvidence.get(r.topic), answer));
       if (!touched.includes(r.topic)) touched.push(r.topic);

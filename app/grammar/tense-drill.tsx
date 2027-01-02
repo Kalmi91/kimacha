@@ -41,7 +41,7 @@ import DockedAction, { DOCK_RESERVE, FAB_CLEARANCE } from '@/components/learn/Do
 import { useDockLift } from '@/components/learn/useDockLift';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
 import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
-import { noteAnswer } from '@/lib/steps';
+import { noteTask } from '@/lib/stepDetail';
 
 // The German tense drill (Grammar tab, German course): a verb, a person and a tense are shown ("er/sie/es · aufstehen",
 // Perfekt), the learner types the form with its pronoun ("er ist aufgestanden"). The verbs are the verbs of the German deck up to
@@ -127,7 +127,7 @@ export default function TenseDrillScreen() {
     if (!current) return;
     const correct = gradeTense(typed, current, { strictAccents });
     if (!correct) rejectedAnswerLog.append({ at: Date.now(), where: 'tense-drill', itemId: current.id, typed, expected: current.answer, lang: 'de', strictAccents });
-    noteAnswer('grammar', `tense-drill/${current.id}`, correct);
+    noteTask('tense-drill', current.id, correct, { lang: 'de', question: `${current.personLabel} · ${current.infinitive}`, given: typed, correct: current.answer });
     setChecked({ correct });
     setEarned(0);
     if (!correct) setMisses((m) => [...m, { prompt: `${current.personLabel} · ${current.infinitive}`, given: typed.trim() || null, correct: current.answer }]);

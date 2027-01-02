@@ -11,7 +11,7 @@ import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { noteCardGraded } from '@/lib/cloud/guest';
 import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
-import { exampleIn, wordIn } from '@/lib/pcicItemText';
+import { exampleIn, firstForm, wordIn } from '@/lib/pcicItemText';
 import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, xpForHalf, type DailyXp } from '@/lib/dailyXp';
@@ -42,6 +42,7 @@ import { answerLog } from '@/lib/answerLog';
 import { ensureSeeded, recordWordAnswer, restoreWordEntry, type MissedRow } from '@/lib/missedWords';
 import { currentRun, FATIGUE_DETECTOR, FATIGUE_OFFER_KEY, readFatigueOffer, shouldOfferFatigue, type FatigueOffer, type FatigueOfferState } from '@/lib/learn/fatigueDetector';
 import { noteAnswer, takeBackAnswer } from '@/lib/steps';
+import { typedMistake } from '@/lib/stepDetail';
 
 // How long the level picker sheet takes to close (the RN-web Modal's 250 ms exit animation, which starts about 100 ms late, plus a margin).
 const SHEET_CLOSE_MS = 500;
@@ -689,7 +690,12 @@ export function usePcicSession() {
       await persistFatigue(updated);
     }
     answerLog.append({ at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' });
-    noteAnswer('words', stepWord(current.itemId), g !== 'again');
+    const word = findPcicItem(current.itemId);
+    const forms = (word && wordIn(word, target)) ?? '';
+    noteAnswer('words', stepWord(current.itemId), g !== 'again', {
+      text: word && `${forms} (${(target !== 'hu' && wordIn(word, 'hu')) || word.en})`,
+      wrong: typedMistake(typedAnswer, [firstForm(forms, target), ...forms.split(' / ')]),
+    });
     const missedBefore = await recordWordAnswer(current.itemId, g !== 'again', languagePair);
     setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates, countedNew });
     setSessionAnswered((n) => n + 1);

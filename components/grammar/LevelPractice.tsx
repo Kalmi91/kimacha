@@ -20,7 +20,7 @@ import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
-import { noteAnswer } from '@/lib/steps';
+import { noteQuestion } from '@/lib/stepDetail';
 
 // The Practice run after a wrong answer in the level test (FB574, FB575): the rule on top, then the tasks one by one, each
 // with the same result card as the test (no Practice button). A wrong task comes back once, 3 places later, and the total
@@ -90,7 +90,7 @@ export default function LevelPractice({
   const answered = (ok: boolean, given?: string, lookedUp?: LookedUp) => {
     if (!cur) return;
     Keyboard.dismiss();
-    noteAnswer('grammar', `practice/${cur.q.id}`, ok);
+    noteQuestion('practice', cur.q, ok, learnedLang, given, lookedUp);
     setResult({ ok, given, lookedUp });
     if (!ok) setMisses((m) => [...m, { prompt: cur.q.review.question, given: lookedUp === 'right' ? null : given ?? null, correct: cur.q.review.answer }]);
     setEarned(0);

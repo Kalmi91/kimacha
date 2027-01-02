@@ -54,7 +54,7 @@ import { awardXpThen } from '@/lib/xpAward';
 import { useTheme } from '@/lib/ThemeContext';
 import { useSkin } from '@/lib/useSkin';
 import { localDateString } from '@/lib/usageStats';
-import { noteAnswer } from '@/lib/steps';
+import { noteAnswer, noteFinish } from '@/lib/steps';
 
 // The "Greetings: listening" screen of the Speak tab: a player (one Play, a bar to tap or drag, Replay, speed chips) and, always
 // below it, the matching task (places on the left, greetings on the right). The run is kept after every right pair, the first
@@ -213,6 +213,7 @@ export default function SpeechListen({ item, onBack, onFinished }: Props) {
   const finishIfComplete = (nextRun: MatchRun, nextQuiz: QuizRun) => {
     if (!itemComplete(data, nextRun, nextQuiz) || reported.current) return;
     reported.current = true;
+    noteFinish();
     void (async () => {
       try {
         const db = getDb();

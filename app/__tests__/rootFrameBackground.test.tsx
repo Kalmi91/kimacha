@@ -42,6 +42,7 @@ jest.mock('@/lib/database', () => ({ getDb: () => ({}) }));
 jest.mock('@/lib/learner', () => ({
   LearnerStore: class {
     refresh = async () => ({ onboarded: false });
+    subscribe = () => () => {};
   },
   LearnerProvider: ({ children }: { children: React.ReactNode }) => children,
 }));

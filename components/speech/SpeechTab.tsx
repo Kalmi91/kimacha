@@ -4,6 +4,7 @@ import { useFocusEffect } from 'expo-router';
 import SpeechDone from '@/components/speech/SpeechDone';
 import SpeechDrill from '@/components/speech/SpeechDrill';
 import { awardXpThen } from '@/lib/xpAward';
+import { noteFinish } from '@/lib/steps';
 import SpeechIntro from '@/components/speech/SpeechIntro';
 import MariaChat from '@/components/speech/MariaChat';
 import MariaHome from '@/components/speech/MariaHome';
@@ -229,6 +230,7 @@ export default function SpeechTab() {
     setRun(next);
     if (next.done && forStory) {
       void recordFinish(forStory, next);
+      noteFinish();
       setEarned(0);
       awardXpThen('speech', forStory.id, setEarned);
     }

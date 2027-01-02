@@ -14,7 +14,7 @@ import { getDb } from '@/lib/database';
 import { initI18n, setLanguage, subscribeLanguage } from '@/lib/i18n';
 import { FORCED_PAIR, needsPairCorrection } from '@/lib/languages';
 import { watchDailyReminder } from '@/lib/dailyReminder';
-import { LearnerProvider, LearnerStore, useLearner } from '@/lib/learner';
+import { LearnerProvider, LearnerStore, useLearner, type LearnerState } from '@/lib/learner';
 import { wantMaria, watchMariaTaps } from '@/lib/speech/chat/tap';
 import { talkAvailable } from '@/lib/speech/talk/config';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
@@ -45,7 +45,7 @@ import AppErrorBoundary from '@/components/AppErrorBoundary';
 import TroubleScreen from '@/components/TroubleScreen';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
-import { noteScreen, startSteps } from '@/lib/steps';
+import { noteScreen, setStepsLearner, startSteps, stepsPossible } from '@/lib/steps';
 import StepsSheet from '@/components/StepsSheet';
 
 export function ErrorBoundary(props: ErrorBoundaryProps) {
@@ -91,6 +91,13 @@ function RootLayout() {
   useEffect(() => {
     if (onboardingDone !== null) noteScreen(pathname);
   }, [pathname, onboardingDone]);
+  useEffect(() => {
+    // until the level is read, the store holds a default
+    const tell = ({ source, target, level, hasLevel }: LearnerState) => hasLevel && source && setStepsLearner(source, target, level);
+    const stop = learner.subscribe(() => tell(learner.getState()));
+    if (onboardingDone && stepsPossible()) void learner.refresh(['hasLevel', 'level']).then(tell, () => {});
+    return stop;
+  }, [learner, onboardingDone]);
 
   // On a cold start it returns to the last used tab / lesson (lib/useAppResume.ts).
   const resumeSettled = useAppResume(onboardingDone);

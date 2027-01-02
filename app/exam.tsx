@@ -44,7 +44,7 @@ import { EXAM_LEVELS, type ExamItem, type ExamItemResult } from '@/lib/exam/type
 import { examStatusFor } from '@/lib/exam/unlock';
 import { topicsUpTo, wholeLevelCards } from '@/lib/exam/wholeLevel';
 import type { Sm2Card } from '@/lib/sm2';
-import { noteAnswer } from '@/lib/steps';
+import { noteAnswer, noteFinish } from '@/lib/steps';
 
 // The level exam screen.
 // Intro -> questions (no lives; no feedback after a correct answer, after a wrong one
@@ -217,6 +217,7 @@ export default function ExamScreen() {
       const fresh = new Map(back.map((c) => [c.itemId, c]));
       setSource({ ...source, cards: source.cards.map((c) => fresh.get(c.itemId) ?? c) });
     }
+    noteFinish();
     setScore(sc);
     setPhase('result');
   };

@@ -13,7 +13,7 @@ import { FORGET_SEC, MAX_NAME_FAILS, BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, 
 import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
-import { monthBefore, parseCode, parseSteps, STEP_PLATFORMS, STEPS_BODY_MAX_BYTES, STEPS_KEEP_MONTHS, STEPS_MAX_WRITES_PER_DAY, toStepUse, TRAIL_KEEP_DAYS, type StepUseRow } from './steps';
+import { fixFirst, parseCode, parseSteps, SCREEN_FIELDS, STEP_PLATFORMS, STEPS_BODY_MAX_BYTES, STEPS_KEEP_WEEKS, STEPS_MAX_WRITES_PER_DAY, TASK_FIELDS, toStepUse, TRAIL_KEEP_DAYS, weekStart, type StepUseRow, type TaskRow } from './steps';
 import { handleUpdates } from './updates';
 import { handleWordArt } from './wordArt';
 
@@ -157,19 +157,18 @@ export class KimachaUsers extends DurableObject<Env> {
         sig TEXT PRIMARY KEY, version TEXT NOT NULL, platform TEXT NOT NULL, event TEXT NOT NULL, message TEXT NOT NULL, stack TEXT NOT NULL,
         count INTEGER NOT NULL, day_count INTEGER NOT NULL, first_day TEXT NOT NULL, last_day TEXT NOT NULL, notified_day TEXT)`,
     );
-    // Where learners get stuck (steps.ts). `steps` and `step_use` hold sums only; `trails` holds the steps in order of who said yes.
-    // `writes`: the rows written that day, for the daily limit. No rowid: one written row per task, not two.
-    sql.exec(
-      `CREATE TABLE IF NOT EXISTS steps (
-        month TEXT NOT NULL, platform TEXT NOT NULL, place TEXT NOT NULL, item TEXT NOT NULL,
-        good INTEGER NOT NULL, bad INTEGER NOT NULL, quits INTEGER NOT NULL, PRIMARY KEY (month, platform, place, item)) WITHOUT ROWID`,
-    );
+    // Where learners get stuck (steps.ts). Sums only, per week (its Monday), platform and `who` (language pair and level); `trails` holds the
+    // steps in order of who said yes. `writes`: the rows written that day, for the daily limit. No rowid: one written row per task, not two.
+    const counts = (fields: readonly string[]) => fields.map((f) => `${f} INTEGER NOT NULL`).join(', ');
+    sql.exec(`CREATE TABLE IF NOT EXISTS step_tasks (week TEXT NOT NULL, platform TEXT NOT NULL, who TEXT NOT NULL, place TEXT NOT NULL, item TEXT NOT NULL, text TEXT NOT NULL, ${counts(TASK_FIELDS)}, PRIMARY KEY (week, platform, who, place, item)) WITHOUT ROWID`);
+    sql.exec('CREATE TABLE IF NOT EXISTS step_wrongs (week TEXT NOT NULL, platform TEXT NOT NULL, place TEXT NOT NULL, item TEXT NOT NULL, wrong TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (week, platform, place, item, wrong)) WITHOUT ROWID');
+    sql.exec(`CREATE TABLE IF NOT EXISTS step_screens (week TEXT NOT NULL, platform TEXT NOT NULL, who TEXT NOT NULL, item TEXT NOT NULL, text TEXT NOT NULL, ${counts(SCREEN_FIELDS)}, PRIMARY KEY (week, platform, who, item)) WITHOUT ROWID`);
     sql.exec(
       `CREATE TABLE IF NOT EXISTS step_use (
-        day TEXT NOT NULL, platform TEXT NOT NULL, people INTEGER NOT NULL, week INTEGER NOT NULL, month INTEGER NOT NULL, first_seen INTEGER NOT NULL,
-        writes INTEGER NOT NULL, PRIMARY KEY (day, platform)) WITHOUT ROWID`,
+        day TEXT NOT NULL, platform TEXT NOT NULL, version TEXT NOT NULL, people INTEGER NOT NULL, week INTEGER NOT NULL, month INTEGER NOT NULL, first_seen INTEGER NOT NULL,
+        writes INTEGER NOT NULL, PRIMARY KEY (day, platform, version)) WITHOUT ROWID`,
     );
-    sql.exec('CREATE TABLE IF NOT EXISTS trails (code TEXT NOT NULL, at INTEGER NOT NULL, n INTEGER NOT NULL, platform TEXT NOT NULL, steps TEXT NOT NULL, PRIMARY KEY (code, at, n)) WITHOUT ROWID');
+    sql.exec('CREATE TABLE IF NOT EXISTS trails (code TEXT NOT NULL, at INTEGER NOT NULL, n INTEGER NOT NULL, platform TEXT NOT NULL, version TEXT NOT NULL, who TEXT NOT NULL, steps TEXT NOT NULL, PRIMARY KEY (code, at, n)) WITHOUT ROWID');
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -692,32 +691,37 @@ export class KimachaUsers extends DurableObject<Env> {
     const report = parseSteps(body, now);
     if (!report) return json({ error: 'bad_input' }, 400);
     const sql = this.ctx.storage.sql;
-    const { platform, use, counts, trail } = report;
+    const { platform, version, use, tasks, screens, trail } = report;
     const day = new Date(now).toISOString().slice(0, 10);
+    const week = weekStart(day);
     const today = sql.exec<{ writes: number }>('SELECT writes FROM step_use WHERE day = ?', day).toArray();
-    const writes = counts.length + (trail ? 1 : 0) + 1;
+    const writes = tasks.reduce((n, t) => n + 1 + t.wrongs.length, 0) + screens.length + (trail ? 1 : 0) + 1;
     if (today.reduce((sum, r) => sum + r.writes, 0) + writes > STEPS_MAX_WRITES_PER_DAY) return json({ error: 'busy' }, 503);
     if (today.length === 0) {
-      sql.exec('DELETE FROM steps WHERE month <= ?', monthBefore(day, STEPS_KEEP_MONTHS));
+      for (const table of ['step_tasks', 'step_wrongs', 'step_screens']) sql.exec(`DELETE FROM ${table} WHERE week < ?`, weekStart(day, STEPS_KEEP_WEEKS));
       sql.exec('DELETE FROM trails WHERE at < ?', now - TRAIL_KEEP_DAYS * 86_400_000);
     }
-    const flag = (on: boolean | undefined) => (on ? 1 : 0);
-    sql.exec(
-      `INSERT INTO step_use (day, platform, people, week, month, first_seen, writes) VALUES (?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT (day, platform) DO UPDATE SET people = people + excluded.people, week = week + excluded.week, month = month + excluded.month,
-        first_seen = first_seen + excluded.first_seen, writes = writes + excluded.writes`,
-      day, platform, flag(use !== null), flag(use?.week), flag(use?.month), flag(use?.first), writes,
-    );
-    for (const c of counts) {
+    /** Adds a row's counts to its sums. */
+    const add = (table: string, keys: Record<string, string>, fields: readonly string[], row: Record<string, unknown>, text?: string) => {
+      const names = [...Object.keys(keys), ...(text === undefined ? [] : ['text']), ...fields];
+      const sums = fields.map((f) => `${f} = ${f} + excluded.${f}`);
+      if (text) sums.push('text = excluded.text');
       sql.exec(
-        `INSERT INTO steps (month, platform, place, item, good, bad, quits) VALUES (?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT (month, platform, place, item) DO UPDATE SET good = good + excluded.good, bad = bad + excluded.bad, quits = quits + excluded.quits`,
-        day.slice(0, 7), platform, c.place, c.item, c.good, c.bad, c.left,
+        `INSERT INTO ${table} (${names.join(', ')}) VALUES (${names.map(() => '?').join(', ')}) ON CONFLICT (${Object.keys(keys).join(', ')}) DO UPDATE SET ${sums.join(', ')}`,
+        ...Object.values(keys),
+        ...(text === undefined ? [] : [text]),
+        ...fields.map((f) => Number(row[f])),
       );
+    };
+    add('step_use', { day, platform, version }, ['people', 'week', 'month', 'first_seen', 'writes'], { people: use !== null, week: use?.week ?? false, month: use?.month ?? false, first_seen: use?.first ?? false, writes });
+    for (const t of tasks) {
+      add('step_tasks', { week, platform, who: t.who, place: t.place, item: t.item }, TASK_FIELDS, t, t.text);
+      for (const [wrong, n] of t.wrongs) add('step_wrongs', { week, platform, place: t.place, item: t.item, wrong }, ['n'], { n });
     }
+    for (const s of screens) add('step_screens', { week, platform, who: s.who, item: s.item }, SCREEN_FIELDS, s, s.text);
     if (trail) {
       const { n } = sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM trails WHERE code = ? AND at = ?', trail.code, now).toArray()[0];
-      sql.exec('INSERT INTO trails (code, at, n, platform, steps) VALUES (?, ?, ?, ?, ?)', trail.code, now, n, platform, JSON.stringify(trail.steps));
+      sql.exec('INSERT INTO trails (code, at, n, platform, version, who, steps) VALUES (?, ?, ?, ?, ?, ?, ?)', trail.code, now, n, platform, version, trail.who, JSON.stringify(trail.steps));
     }
     return json({});
   }
@@ -729,24 +733,42 @@ export class KimachaUsers extends DurableObject<Env> {
     return json({});
   }
 
-  // This month and the one before: the tasks that go wrong or are left the most, the screens that are left the most, and who said yes.
+  // The last four weeks: what to fix first, how hard each part is, the tasks that go wrong, the screens people leave, and who said yes.
   private adminSteps(req: Request): Response {
     if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
     const sql = this.ctx.storage.sql;
     const day = new Date().toISOString().slice(0, 10);
-    const top = (platform: string, where: string, order: string, limit: number) =>
-      sql
-        .exec(
-          `SELECT platform, place, item, SUM(good) AS good, SUM(bad) AS bad, SUM(quits) AS quits FROM steps WHERE month >= ? AND platform = ? AND ${where}
-          GROUP BY place, item HAVING SUM(bad) > 0 OR SUM(quits) > 0 ORDER BY ${order} LIMIT ${limit}`,
-          monthBefore(day, 1),
-          platform,
-        )
-        .toArray();
+    const since = weekStart(day, 3);
+    const sums = (fields: readonly string[]) => fields.map((f) => `SUM(${f}) AS ${f}`).join(', ');
+    const all = sql
+      .exec<TaskRow>(
+        `SELECT platform, GROUP_CONCAT(DISTINCT who) AS who, place, item, MAX(text) AS text, ${sums(TASK_FIELDS)} FROM step_tasks WHERE week >= ?
+        GROUP BY platform, place, item HAVING SUM(bad) > 0 ORDER BY bad DESC, quits DESC, item LIMIT 500`,
+        since,
+      )
+      .toArray();
+    /** With the wrong answer given most, and the share of wrong ones in the four weeks before (null: none then). */
+    const detailed = (rows: TaskRow[]) =>
+      rows.map((r) => {
+        const key = [r.platform, r.place, r.item];
+        const top = sql.exec<{ wrong: string; n: number }>('SELECT wrong, SUM(n) AS n FROM step_wrongs WHERE week >= ? AND platform = ? AND place = ? AND item = ? GROUP BY wrong ORDER BY n DESC, wrong LIMIT 1', since, ...key).toArray()[0];
+        const old = sql.exec<{ good: number | null; bad: number | null }>('SELECT SUM(good) AS good, SUM(bad) AS bad FROM step_tasks WHERE week >= ? AND week < ? AND platform = ? AND place = ? AND item = ?', weekStart(day, 7), since, ...key).toArray()[0];
+        const answers = (old?.good ?? 0) + (old?.bad ?? 0);
+        return { ...r, wrong: top?.wrong ?? null, wrongCount: top?.n ?? null, before: answers ? (old?.bad ?? 0) / answers : null };
+      });
+    const perPlatform = <T extends { platform: string }>(rows: T[], max: number) => STEP_PLATFORMS.flatMap((p) => rows.filter((r) => r.platform === p).slice(0, max));
     return json({
       use: toStepUse(sql.exec<StepUseRow>('SELECT day, platform, people, week, month, first_seen AS first FROM step_use').toArray(), day),
-      tasks: STEP_PLATFORMS.flatMap((p) => top(p, "place != 'screen'", 'bad DESC, quits DESC, item', 50)),
-      screens: STEP_PLATFORMS.flatMap((p) => top(p, "place = 'screen'", 'quits DESC, item', 25)),
+      versions: sql.exec("SELECT platform, version, SUM(people) AS uses FROM step_use WHERE day >= ? AND people > 0 GROUP BY platform, version ORDER BY platform, uses DESC", weekStart(day)).toArray(),
+      first: detailed(fixFirst(all)),
+      levels: sql.exec("SELECT place, substr(who, -2) AS level, SUM(good) AS good, SUM(bad) AS bad FROM step_tasks WHERE week >= ? AND who != '' GROUP BY place, substr(who, -2) ORDER BY place, level", since).toArray(),
+      tasks: detailed(perPlatform(all, 40)),
+      screens: perPlatform(
+        sql
+          .exec<{ platform: string }>(`SELECT platform, item, MAX(text) AS text, ${sums(SCREEN_FIELDS)} FROM step_screens WHERE week >= ? GROUP BY platform, item ORDER BY quits DESC, item`, since)
+          .toArray(),
+        25,
+      ),
       trails: sql.exec('SELECT code, MAX(platform) AS platform, MAX(at) AS last FROM trails GROUP BY code ORDER BY last DESC LIMIT 200').toArray(),
     });
   }

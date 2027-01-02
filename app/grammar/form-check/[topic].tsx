@@ -39,7 +39,7 @@ import {
   type FormCheckCell, type FormCheckState,
 } from '@/lib/grammar/formCheck';
 import ScreenFeedback from '@/lib/screenFeedback';
-import { noteAnswer } from '@/lib/steps';
+import { noteTask } from '@/lib/stepDetail';
 
 export default function FormCheckScreen() {
   const { topic } = useLocalSearchParams<{ topic: string }>();
@@ -97,7 +97,7 @@ export default function FormCheckScreen() {
     checkedKey.current = key;
     const correct = typed.trim().length > 0 && strictAnswerMatch(typed, current.answer, { strictAccents, lang: learnedLang });
     if (!correct) rejectedAnswerLog.append({ at: Date.now(), where: 'form-check', itemId: `${topicId}:${current.id}`, typed, expected: current.answer, lang: learnedLang, strictAccents });
-    noteAnswer('grammar', `${topicId}/form:${current.id}`, correct);
+    noteTask(topicId, `form:${current.id}`, correct, { lang: learnedLang, question: `${current.verb} · ${current.person}`, given: typed, correct: current.answer });
     save({ ...state, result: { id: current.id, typed, correct } });
     if (correct) awardXpThen('grammar', `formcheck:${current.id}`, () => {});
     void countLearningToday();

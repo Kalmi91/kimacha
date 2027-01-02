@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, spacing } from '@/constants/Theme';
 import { t } from '@/lib/i18n';
+import { noteFinish } from '@/lib/steps';
 import type { GrammarMiss } from '@/lib/grammar/roundMiss';
 import { useTheme } from '@/lib/ThemeContext';
 import { Card, softCaseStyle } from '@/components/grammar/Brutal';
@@ -51,6 +52,7 @@ export default function GrammarResult({
   children,
   middle,
 }: Props) {
+  useEffect(() => noteFinish(), []);
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();

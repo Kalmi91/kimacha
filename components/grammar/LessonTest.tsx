@@ -32,7 +32,7 @@ import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
-import { noteAnswer } from '@/lib/steps';
+import { noteQuestion } from '@/lib/stepDetail';
 
 // the end-of-lesson test screen of a grammar lesson. There is no intro
 // (under the lesson's done-page button it says "10 questions, pass 80%"): questions (no lives;
@@ -151,7 +151,7 @@ export default function LessonTest({
   // the XP of a right answer is awarded at answer time (as before the shared feedback); Next only counts the answer
   const onAnswer = (ok: boolean, given?: string, lookedUp?: LookedUp) => {
     setEarned(0);
-    noteAnswer('grammar', `${topicId}/${questions[index].id}`, ok);
+    noteQuestion(topicId, questions[index], ok, learnedLang, given, lookedUp);
     if (ok) awardXpThen('grammar', questions[index].id, setEarned);
     setShown({ ok, given, lookedUp });
   };
