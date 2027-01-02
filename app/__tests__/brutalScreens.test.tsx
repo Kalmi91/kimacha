@@ -52,7 +52,6 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import FeedbackButton from '@/components/FeedbackModal';
-import { PALETTE_FILLS } from '@/constants/GrammarPalettes';
 import { SKINS } from '@/constants/Skins';
 import { getDb } from '@/lib/database';
 import { validateMistakesPayload } from '@/lib/mistakes/format';
@@ -186,18 +185,18 @@ const ROWS: Row[] = [
     steps: [{ has: ['tabledeck-back', 'tabledeck-segments'] }],
   },
   {
-    name: 'Lesson page, brand palette: the back box, the filled start button and the table are present, the button uses the a color',
+    name: 'Lesson page, brand palette: the back box, the progress bar and the table are present, an untouched exercise button is not filled',
     palette: 'brand',
     ui: <GrammarLessonScreen />,
     setup: grammarState,
-    steps: [{ has: ['grammar-back', 'table-ser-presente'], style: { 'grammar-start-choice': { backgroundColor: PALETTE_FILLS.brand.a } } }],
+    steps: [{ has: ['grammar-back', 'practice-bar', 'table-ser-presente'], lacks: ['grammar-start-choice-fill'] }],
   },
   {
     name: 'Lesson page, classic palette: the current page shows (no back box)',
     palette: 'classic',
     ui: <GrammarLessonScreen />,
     setup: grammarState,
-    steps: [{ lacks: ['grammar-back'], style: { 'grammar-start-choice': { borderRadius: 26 } }, press: 'grammar-start-choice' }],
+    steps: [{ has: ['practice-bar'], lacks: ['grammar-back', 'grammar-start-choice-fill'], press: 'grammar-start-choice' }],
   },
 ];
 

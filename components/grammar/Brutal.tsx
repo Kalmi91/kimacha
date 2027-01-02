@@ -202,7 +202,7 @@ export function BrutalBox({
 }
 
 // Sticker: 2 px border, small letters, weight 500, rotated between -6° and +8°
-// (streak, CORE, DONE, combo).
+// (streak, CORE, DONE).
 export function Sticker({
   label,
   fill = 'a',

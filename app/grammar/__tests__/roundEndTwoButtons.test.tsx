@@ -24,7 +24,7 @@ const setScore = jest.fn();
 
 const miss = (n: number): GrammarMiss => ({ prompt: `Prompt ${n} ___`, given: `wrong${n}`, correct: `right${n}` });
 const show = (misses: GrammarMiss[]) => {
-  const roundStats: RoundStats = { bestCombo: 0, seconds: 42, misses };
+  const roundStats: RoundStats = { seconds: 42, misses };
   return render(
     <GrammarRoundEnd
       score={{ correct: 4, total: 5 }}

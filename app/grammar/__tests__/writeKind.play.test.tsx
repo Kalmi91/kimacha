@@ -252,7 +252,7 @@ describe('write: the saved result and the way back', () => {
     screen.unmount();
     render(<GrammarLessonScreen />);
     await flush(2);
-    expect(screen.getByTestId('grammar-kind-percent-write')).toHaveTextContent('So far: 92% correct');
+    expect(screen.getByTestId('grammar-start-write').props.accessibilityValue.now).toBe(92);
     // the lesson % is the average of the scored kinds only: the write result is not in it
     expect(screen.queryByTestId('grammar-lesson-percent')).toBeNull();
   });
@@ -267,7 +267,7 @@ describe('write: the saved result and the way back', () => {
 
     fireEvent.press(screen.getByText('✕'));
     await flush(2);
-    expect(screen.getByTestId('grammar-kind-percent-write')).toHaveTextContent('2/12 · 8%');
+    expect(screen.getByTestId('grammar-start-write').props.accessibilityValue.now).toBe(8);
 
     fireEvent.press(screen.getByTestId('grammar-start-write'));
     await flush(2);

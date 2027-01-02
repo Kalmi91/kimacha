@@ -46,7 +46,7 @@ export function Feedback({ ok, spoken, children }: { ok: boolean; spoken: string
   return (
     <AnswerFeedbackBox testID="practice-feedback" correct={ok}>
       {children}
-      <SpeakButton testID="practice-replay" brutalStyle={{ alignSelf: 'flex-start' }} accessibilityLabel={t().grammar.readAloud} onPress={() => say(spoken, 'es')} />
+      <SpeakButton testID="practice-replay" brutalStyle={{ alignSelf: 'center' }} accessibilityLabel={t().grammar.readAloud} onPress={() => say(spoken, 'es')} />
     </AnswerFeedbackBox>
   );
 }
@@ -538,7 +538,7 @@ export function TransformView({ item, ctx }: { item: TransformPracticeItem; ctx:
     <View style={styles.stack}>
       <SentenceCard>
         <View style={styles.trRow}>
-          <Text style={[styles.sentence, styles.left, { color: g.text }]}>{item.sentence}</Text>
+          <Text style={[styles.sentence, styles.besideF, { color: g.text }]}>{item.sentence}</Text>
           <FButton on={showTr} onPress={() => setShowTr((v) => !v)} />
         </View>
         {showTr ? (
