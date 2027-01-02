@@ -16,8 +16,8 @@ test('a changed picture inside the APK is found, the other pictures are not', ()
 });
 
 test('native code is found, its tests are not', () => {
-  const files = ['plugins/withWordArt.js', 'plugins/__tests__/withWordArt.test.ts', 'modules/app-installer/android/A.kt', 'lib/sm2.ts'];
-  assert.deepEqual(findNative(files, none, none).map((f) => f.path), ['plugins/withWordArt.js', 'modules/app-installer/android/A.kt']);
+  const files = ['plugins/withWordArt.js', 'plugins/__tests__/withWordArt.test.ts', 'modules/app-installer/android/A.kt', 'scripts/patch-expo-speech.mjs', 'lib/sm2.ts'];
+  assert.deepEqual(findNative(files, none, none).map((f) => f.path), ['plugins/withWordArt.js', 'modules/app-installer/android/A.kt', 'scripts/patch-expo-speech.mjs']);
 });
 
 test('app.json counts only beyond the version numbers', () => {

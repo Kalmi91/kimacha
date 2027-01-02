@@ -7,6 +7,7 @@
 // Base -> HEAD. Counts as native: the looks' word pictures in assets/word-art/<look>, plugins/, modules/, patches/, app.json except
 // the version numbers, and an added, removed or changed npm package with Android code. Meant: a commit in base..HEAD with a line
 // `Needs-new-apk: <why>`.
+// With `--really` a reason does not help: can this commit go out as a small update to the app of the base (the emulator check).
 // Exit: 0 clean or meant, 1 a new APK would be needed, 2 the check itself could not run. Base: $APK_BASE or origin/main.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ const { LOOKS } = createRequire(import.meta.url)('../plugins/withWordArt.js');
 const NATIVE = [
   { path: new RegExp(`^assets/word-art/(${LOOKS.join('|')})/`), why: 'this picture lies in the APK: leave the old file, put the new one in assets/word-art-newer and list it in data/wordArtNewer.ts' },
   { path: /^(plugins|modules)\/(?!.*__tests__)/, why: 'native code' },
-  { path: /^patches\//, why: 'patches a package' },
+  { path: /^(patches\/|scripts\/patch-)/, why: 'patches a package' },
 ];
 
 /** app.json without what every release changes. */
@@ -76,7 +77,7 @@ function main() {
   };
   const found = findNative(files, (rev, file) => git('show', `${rev === 'base' ? base : 'HEAD'}:${file}`), isNative);
   if (!found.length) return console.log('apk check: clean, a small update can carry this');
-  const reasons = reasonsIn(git('log', '--format=%B', `${base}..HEAD`));
+  const reasons = process.argv.includes('--really') ? [] : reasonsIn(git('log', '--format=%B', `${base}..HEAD`));
   console.log(found.slice(0, 20).map((f) => `  ${f.path}: ${f.why}`).join('\n') + (found.length > 20 ? `\n  and ${found.length - 20} more` : ''));
   if (reasons.length) return console.log(`apk check: needs a new APK, and it is meant: ${reasons.join('; ')}`);
   console.log('apk check: this blocks every small update until a new APK is out. If that is meant, say so in a commit message: Needs-new-apk: <why>');

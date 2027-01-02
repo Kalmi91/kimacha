@@ -34,3 +34,13 @@ test('a fault turns the run red, a known one does not, and a check that breaks i
   assert.deepEqual(bad.results.map((r) => r.faults), [['new thing'], ['old thing'], ['broke']]);
   assert.equal(bad.finish('t'), 1);
 });
+
+test('a check that is left out stays green but is named in the result', () => {
+  const r = report();
+  r.leftOut('small-update', 'the native part differs');
+  const said = [];
+  const { log } = console;
+  console.log = (line) => said.push(line);
+  try { assert.equal(r.finish('t'), 0); } finally { console.log = log; }
+  assert.match(said.join('\n'), /1 LEFT OUT[^]*\| small-update \| LEFT OUT: the native part differs \|/);
+});

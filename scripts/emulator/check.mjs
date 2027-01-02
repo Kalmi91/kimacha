@@ -257,7 +257,7 @@ async function updateRun({ d, app, report, apps }) {
   if (fs.existsSync(`${apps}/native-same`)) {
     await report.check('small-update', 'a small update that does not come, does not run or loses progress (#566)', (fault) => smallUpdate('live.apk', fault));
     server.clear();
-  } else console.log('- small-update on the live app: left out, the native part changed, so it cannot be sent as a small update');
+  } else report.leftOut('small-update', 'the native part differs from the app on the phones, so this commit cannot go out as a small update (npm run apk:check says what differs)');
 
   await report.check('app-update', 'a new APK from inside the app: it does not install over the old one, or loses progress (#460, #463)', async (fault) => {
     await d.sh('appops set com.kimachaapp.kimacha.app REQUEST_INSTALL_PACKAGES allow');
