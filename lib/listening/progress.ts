@@ -3,12 +3,21 @@ import { localDateString } from '@/lib/usageStats';
 
 // The pure part of the Listening player: how much was really played today, and the saved forms. No I/O.
 
-export const DAILY_GOAL_SEC = 60 * 60;
+/** The daily goal in minutes: an hour, until the learner sets another one. */
+export const GOAL_DEFAULT = 60;
+export const GOAL_STEP = 5;
+export const GOAL_MIN = 5;
+export const GOAL_MAX = 240;
+export const GOAL_CHOICES = [15, 30, 60, 90] as const;
+export const clampGoal = (minutes: number): number => Math.min(GOAL_MAX, Math.max(GOAL_MIN, Math.round(minutes)));
+export const parseGoal = (raw: unknown): number => (typeof raw === 'number' && Number.isFinite(raw) ? clampGoal(raw) : GOAL_DEFAULT);
 
 /** The resume keys (lib/resumeStore.ts), per language pair like every resume value. */
 export const DAY_KEY = 'listening-day';
 export const PLACE_KEY = 'listening-place';
 export const BOOK_PLACES_KEY = 'listening-books';
+export const GOAL_KEY = 'listening-goal';
+export const UNDERSTOOD_KEY = 'listening-understood';
 
 /** The seconds played on one local day. */
 export interface ListenDay {
@@ -86,6 +95,25 @@ export function parseBookPlaces(raw: unknown): BookPlaces {
     if (trackId !== null) places[id] = { trackId, position };
   }
   return places;
+}
+
+/** What a learner can say about how much of an audiobook's part they understood, in percent. */
+export const UNDERSTOOD_STEPS = [0, 25, 50, 75, 100] as const;
+
+/** How much was understood of every part of an audiobook (by its id), and the last one heard to its end: the question is about that one. */
+export interface Understood {
+  percents: Readonly<Record<string, number>>;
+  heard: { id: string; title: string } | null;
+}
+
+export function parseUnderstood(raw: unknown): Understood {
+  const r = (raw ?? {}) as { percents?: unknown; heard?: { id?: unknown; title?: unknown } | null };
+  const percents: Record<string, number> = {};
+  for (const [id, one] of Object.entries((r.percents ?? {}) as Record<string, unknown>)) {
+    if (typeof one === 'number' && (UNDERSTOOD_STEPS as readonly number[]).includes(one)) percents[id] = one;
+  }
+  const { id, title } = r.heard ?? {};
+  return { percents, heard: typeof id === 'string' && typeof title === 'string' ? { id, title } : null };
 }
 
 /** The place in an audiobook: a part that was heard to its end means the next one, if it is there. */

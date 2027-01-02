@@ -19,7 +19,7 @@ jest.mock('@/lib/sentenceSimilar', () => {
 jest.mock('@/lib/buildFlavor', () => ({ IS_PLAY_BUILD: false, FEEDBACK_URL: 'https://example.test/feedback' }));
 
 import { act, fireEvent, render } from '@testing-library/react-native';
-import { Keyboard, StyleSheet } from 'react-native';
+import { Keyboard, ScrollView, StyleSheet } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { pcicItemsForLevel } from '@/data/pcic';
@@ -96,6 +96,16 @@ describe('the running sentences', () => {
     const style = StyleSheet.flatten(r.getByDisplayValue(right).props.style);
     expect(style).toMatchObject({ borderColor: Colors.light.successFill, borderWidth: 2 });
     expect(style.backgroundColor).not.toBe(Colors.light.successFill);
+  });
+
+  it('a checked answer is scrolled to its end again when the bar takes its place after the keyboard', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    await answer(r, 'zzz');
+    const scroller = r.UNSAFE_getAllByType(ScrollView).find((one) => one.props.onLayout && one.props.onContentSizeChange)!;
+    const toEnd = jest.spyOn(scroller.instance, 'scrollToEnd').mockImplementation(() => {});
+    act(() => scroller.props.onLayout());
+    expect(toEnd).toHaveBeenCalled();
   });
 
   it('a mistake asks a similar sentence', async () => {

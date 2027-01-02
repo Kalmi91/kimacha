@@ -1,4 +1,4 @@
-import { addPlayed, parseBookPlaces, parseDay, parsePlace, placeIn, placeInBook, playedSince, secondsToday } from '../progress';
+import { addPlayed, parseBookPlaces, parseDay, parsePlace, parseUnderstood, placeIn, placeInBook, playedSince, secondsToday } from '../progress';
 
 const mark = { at: 1_000_000, position: 10, rate: 1 };
 
@@ -93,4 +93,9 @@ describe('the places in the audiobooks', () => {
     expect(placeInBook({ trackId: 'q/4', position: 100 }, parts)).toEqual({ index: 2, position: 0 });
     expect(placeInBook({ trackId: 'gone', position: 10 }, parts)).toEqual({ index: 0, position: 0 });
   });
+});
+
+it('reads only real answers about how much was understood', () => {
+  expect(parseUnderstood(null)).toEqual({ percents: {}, heard: null });
+  expect(parseUnderstood({ percents: { a: 75, b: 33, c: 'x' }, heard: { id: 'a' } })).toEqual({ percents: { a: 75 }, heard: null });
 });

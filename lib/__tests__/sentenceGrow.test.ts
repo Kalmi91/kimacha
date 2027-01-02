@@ -186,6 +186,14 @@ describe('the similar sentence after a mistake', () => {
     expect(similarTo({ pair: milk, typed: 'x', best: 'I drink milk.', words: ['water'], dir: 'es-en', vocab })![1]).toMatch(/water/i);
   });
 
+  it('practises a word in the shortest sentence, beside easy words', () => {
+    const wide = vocabOf(all('A2'), pcicItemsForLevel('A2'));
+    const { pairs } = sentenceSetFor('es', 'en')!;
+    const practise = (pair: SentencePair, word: string) => similarTo({ pair, typed: 'x', best: pair[0], words: [word], dir: 'en-es', vocab: wide, pairs })![0];
+    expect(sentenceTokens(practise(['¿Tienes fiebre o tos?', 'Do you have a fever or a cough?'], 'fiebre'), 'es')).toHaveLength(2);
+    expect(sentenceTokens(practise(['Necesito un ventilador más grande.', 'I need a bigger fan.'], 'grande'), 'es')).toHaveLength(2);
+  });
+
   it('the words to practise: what went wrong now, then what is still open and was not in this sentence', () => {
     expect(wordsToDrill('Gracis ya me siento bien', 'Gracias, ya me siento mejor.', 'es', false)).toEqual(['gracias', 'mejor']);
     expect(wordsToDrill('x', 'Gracias, mamá.', 'es', true, ['gracias', 'mejor'])).toEqual(['mejor']);

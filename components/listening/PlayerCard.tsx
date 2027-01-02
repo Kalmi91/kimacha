@@ -5,6 +5,7 @@ import { LineIcon } from '@/components/SpeakButton';
 import { Card } from '@/components/grammar/Brutal';
 import { themedEdgeStyle } from '@/components/grammar/Themed';
 import SeekBar from '@/components/listening/SeekBar';
+import UnderstoodRow from '@/components/listening/UnderstoodRow';
 import TroubleCat from '@/components/TroubleCat';
 import RateChips from '@/components/speech/RateChips';
 import SpeedBar from '@/components/speech/SpeedBar';
@@ -85,6 +86,7 @@ export default function PlayerCard({ player }: { player: ListeningState }) {
           }}
         />
       )}
+      {player.bookId !== null && <UnderstoodRow understood={player.understood} track={track} />}
     </Card>
   );
 }

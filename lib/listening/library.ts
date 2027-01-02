@@ -70,14 +70,3 @@ export function booksFor(target: PcicTarget, titles: Parameters<typeof listenTit
 /** The queue: every chapter of every book, one after another. */
 export const tracksOf = (books: readonly Book[]): Track[] =>
   books.flatMap((book) => book.chapters.map((chapter) => ({ ...chapter, bookId: book.id, bookTitle: book.title, level: book.level })));
-
-/** The queue cut at the level changes, for the list on the screen. */
-export function byLevel(tracks: readonly Track[]): { level: string; tracks: Track[] }[] {
-  const groups: { level: string; tracks: Track[] }[] = [];
-  for (const track of tracks) {
-    const last = groups[groups.length - 1];
-    if (last?.level === track.level) last.tracks.push(track);
-    else groups.push({ level: track.level, tracks: [track] });
-  }
-  return groups;
-}
