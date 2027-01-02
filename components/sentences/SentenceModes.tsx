@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import SpeakButton from '@/components/SpeakButton';
 import TypedSentenceCard from '@/components/TypedSentenceCard';
@@ -412,7 +413,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   if (loading || !learner) {
     return (
       <View testID="sentence-modes" style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
-        <ActivityIndicator size="large" color={colors.tint} />
+        <LoadingCat />
       </View>
     );
   }

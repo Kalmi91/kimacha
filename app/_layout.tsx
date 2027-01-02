@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useFonts } from 'expo-font';
 import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, useSegments, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import 'react-native-reanimated';
 
 import { bottomGutter } from '@/lib/bottomGutter';
-import { isDarkTheme } from '@/constants/Colors';
+import Colors, { isDarkTheme } from '@/constants/Colors';
 import { FONT_FILES } from '@/constants/Fonts';
 import { startBoardSync } from '@/lib/cloud/boardSync';
 import { getDb } from '@/lib/database';
@@ -29,6 +29,7 @@ import { applyWebTestParams, getWebTestParams } from '@/lib/webTestHooks';
 import { useAppResume } from '@/lib/useAppResume';
 import CloudGate from '@/components/cloud/CloudGate';
 import UsageToast from '@/components/UsageToast';
+import LoadingCat from '@/components/LoadingCat';
 import StatusBarStrip from '@/components/StatusBarStrip';
 import SpeechFeedback from '@/components/SpeechFeedback';
 import HuAccentIntro from '@/components/HuAccentIntro';
@@ -84,7 +85,7 @@ function RootLayout() {
   useEffect(() => startBoardSync(), []);
 
   // On a cold start it returns to the last used tab / lesson (lib/useAppResume.ts).
-  const resumeSettled = useAppResume(onboardingDone);
+  const resume = useAppResume(onboardingDone);
 
   useEffect(() => {
     async function check() {
@@ -125,7 +126,7 @@ function RootLayout() {
     <LearnerProvider store={learner}>
       <ThemeProvider onReady={() => setThemeReady(true)} newVisitor={!onboardingDone}>
         {/* `returning`: onboarded already when the app started, so someone who used it before. */}
-        <RootLayoutNav key={langVersion} returning={onboardingDone} resumeSettled={resumeSettled} />
+        <RootLayoutNav key={langVersion} returning={onboardingDone} resumeSettled={resume.settled} arrived={resume.arrived} />
       </ThemeProvider>
     </LearnerProvider>
   );
@@ -168,7 +169,7 @@ function MariaTaps() {
   return null;
 }
 
-function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resumeSettled: boolean }) {
+function RootLayoutNav({ returning, resumeSettled, arrived }: { returning: boolean; resumeSettled: boolean; arrived: boolean }) {
   // Closing the thank-you popup renders this again, so the looks sheet can follow it.
   const [, setThanksClosed] = useState(false);
   const { theme } = useTheme();
@@ -237,6 +238,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
           <Stack.Screen name="placement" options={{ headerShown: false }} />
           <Stack.Screen name="mock-exam" options={{ headerShown: false }} />
         </Stack>
+        {returning && !arrived && <LoadingCat style={[StyleSheet.absoluteFill, { backgroundColor: Colors[theme].background }]} />}
         {talkAvailable() && <MariaTaps />}
         <HuAccentIntro />
         <LearnTip />

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useRouter } from 'expo-router';
 import Colors from '@/constants/Colors';
@@ -216,7 +217,7 @@ export default function RandomRoundScreen() {
     </View>
   );
 
-  if (!data || !run) return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
+  if (!data || !run) return shell(<LoadingCat style={styles.centered} />);
 
   const titleOf = (id: string) => {
     const tp = data.topics.find((x) => x.id === id);
@@ -507,7 +508,7 @@ export default function RandomRoundScreen() {
     );
   }
 
-  if (!pendingQ || !run.pending) return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
+  if (!pendingQ || !run.pending) return shell(<LoadingCat style={styles.centered} />);
 
   // a question: check / practice / re-check / full.
   const progress = phaseProgress(run);

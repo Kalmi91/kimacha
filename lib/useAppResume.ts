@@ -6,15 +6,18 @@ import { loadResumePath, resumablePath, resumeSteps, saveResumePath } from '@/li
 import { launchedByTap } from '@/lib/speech/chat/tap';
 import { talkAvailable } from '@/lib/speech/talk/config';
 
+const ARRIVE_MS = 3000;
+
 // On cold start it steps to the saved place (only if onboarding is done and the app started on the home screen), then saves every resumable
 // screen change. Saving starts AFTER the restore has FINISHED, and the starting point of the restoring navigation
 // (the Learn home screen) is not written to the saved place before the navigation has arrived: otherwise the
 // home screen would overwrite the saved place. `onboardingDone` is null while the startup check is running.
-// Returns true once the restoring is over.
-export function useAppResume(onboardingDone: boolean | null): boolean {
+// `settled`: the restoring is over; `arrived`: the saved place is also on screen (until then the loading cat covers the Learn tab).
+export function useAppResume(onboardingDone: boolean | null): { settled: boolean; arrived: boolean } {
   const pathname = usePathname();
   const { level, tables } = useGlobalSearchParams<{ level?: string; tables?: string }>();
   const [settled, setSettled] = useState(false);
+  const [arrived, setArrived] = useState(false);
   const pathRef = useRef(pathname);
   const skipPath = useRef<string | null>(null);
 
@@ -46,12 +49,17 @@ export function useAppResume(onboardingDone: boolean | null): boolean {
   useEffect(() => {
     if (!settled) return;
     if (skipPath.current !== null) {
-      if (pathname === skipPath.current) return;
+      if (pathname === skipPath.current) {
+        // a place that never opens must not leave the learner behind the cat
+        const giveUp = setTimeout(() => setArrived(true), ARRIVE_MS);
+        return () => clearTimeout(giveUp);
+      }
       skipPath.current = null;
     }
+    setArrived(true);
     const path = resumablePath(pathname, typeof level === 'string' ? level : undefined, typeof tables === 'string' ? tables : undefined);
     if (path) void saveResumePath(getDb(), path);
   }, [pathname, level, tables, settled]);
 
-  return settled;
+  return { settled, arrived };
 }

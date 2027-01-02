@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -276,7 +277,7 @@ export default function ExamScreen() {
   }
 
   if (phase === 'loading') {
-    return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
+    return shell(<LoadingCat style={styles.centered} />);
   }
 
   if (phase === 'locked' || phase === 'empty') {
