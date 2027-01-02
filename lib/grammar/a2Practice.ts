@@ -3,6 +3,8 @@
 // The rounds, the stored rows and the progress run on the same functions as the first practice lesson (lessonPractice.ts).
 // No React here. Only types are imported from lessonPractice.ts (it imports this file for `practiceFor`).
 
+import { a2File } from '@/data/grammar/practice/a2Files';
+import { A2_TOPICS as TOPICS, type A2TopicId } from '@/data/grammar/practice/a2Topics';
 import { shuffleArray } from '@/lib/shuffle';
 import type { Letter } from './a2Markup';
 import type { ExerciseId, LessonPractice, OrderItem, PText, PracticeExercise, PracticeRound, WhyPracticeItem } from './lessonPractice';
@@ -128,36 +130,10 @@ interface RawA2File extends A2Lesson {
   exercises: { id: ExerciseId; title: PText; items: unknown[] }[];
 }
 
-const LOADERS: Record<string, () => unknown> = {
-  'combinacion-pronombres': () => require('@/data/grammar/practice/es/combinacion-pronombres.json'),
-  'comparativos-superlativos': () => require('@/data/grammar/practice/es/comparativos-superlativos.json'),
-  cuantificadores: () => require('@/data/grammar/practice/es/cuantificadores.json'),
-  diminutivos: () => require('@/data/grammar/practice/es/diminutivos.json'),
-  'futuro-simple': () => require('@/data/grammar/practice/es/futuro-simple.json'),
-  'haber-impersonal-tiempos': () => require('@/data/grammar/practice/es/haber-impersonal-tiempos.json'),
-  'imperativo-afirmativo': () => require('@/data/grammar/practice/es/imperativo-afirmativo.json'),
-  'imperativo-negativo': () => require('@/data/grammar/practice/es/imperativo-negativo.json'),
-  'imperativo-pronombres': () => require('@/data/grammar/practice/es/imperativo-pronombres.json'),
-  imperfecto: () => require('@/data/grammar/practice/es/imperfecto.json'),
-  'indefinido-irregular': () => require('@/data/grammar/practice/es/indefinido-irregular.json'),
-  'indefinido-regular': () => require('@/data/grammar/practice/es/indefinido-regular.json'),
-  indefinidos: () => require('@/data/grammar/practice/es/indefinidos.json'),
-  'llevar-traer-ir-venir': () => require('@/data/grammar/practice/es/llevar-traer-ir-venir.json'),
-  'marcadores-temporales': () => require('@/data/grammar/practice/es/marcadores-temporales.json'),
-  'numerales-ordinales': () => require('@/data/grammar/practice/es/numerales-ordinales.json'),
-  'pedir-preguntar': () => require('@/data/grammar/practice/es/pedir-preguntar.json'),
-  'perfecto-vs-indefinido': () => require('@/data/grammar/practice/es/perfecto-vs-indefinido.json'),
-  perfecto: () => require('@/data/grammar/practice/es/perfecto.json'),
-  'por-para': () => require('@/data/grammar/practice/es/por-para.json'),
-  'pronombres-preposicion': () => require('@/data/grammar/practice/es/pronombres-preposicion.json'),
-  'saber-conocer': () => require('@/data/grammar/practice/es/saber-conocer.json'),
-  'verbos-como-gustar': () => require('@/data/grammar/practice/es/verbos-como-gustar.json'),
-  'verbos-reflexivos': () => require('@/data/grammar/practice/es/verbos-reflexivos.json'),
-};
 
 /** The 24 lessons of this engine. */
-export const A2_TOPICS: readonly string[] = Object.keys(LOADERS);
-export const isA2Topic = (topicId: string): boolean => Object.prototype.hasOwnProperty.call(LOADERS, topicId);
+export const A2_TOPICS: readonly string[] = TOPICS;
+export const isA2Topic = (topicId: string): topicId is A2TopicId => A2_TOPICS.includes(topicId);
 
 /** The old stored kinds each exercise also scores (a lesson only has the kinds that have items in it). */
 const LEGACY_OF: Partial<Record<ExerciseId, readonly GrammarKind[]>> = {
@@ -176,9 +152,8 @@ export function legacyKindsOf(exercise: ExerciseId, lessonKinds: readonly Gramma
 
 /** The practice of one of the 24 lessons, `null` for any other. */
 export function resolveA2(topicId: string): LessonPractice | null {
-  const load = LOADERS[topicId];
-  if (!load) return null;
-  const raw = load() as RawA2File;
+  if (!isA2Topic(topicId)) return null;
+  const raw = a2File(topicId) as RawA2File;
   if (raw.format !== 2 || raw.topic !== topicId) throw new Error(`practice: ${topicId} is not a format 2 lesson file`);
   const { exercises, ...rawA2 } = raw;
   // FB852: the Mexican norm has no vosotros, so a table round never asks for it; the displayed table keeps its row
