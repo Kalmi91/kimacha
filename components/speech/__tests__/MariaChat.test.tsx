@@ -11,7 +11,7 @@ jest.mock('@/lib/speech/talk/config', () => ({
 }));
 jest.mock('expo-notifications', () => require('@/test-utils/notifications').notificationsMock());
 
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Alert, BackHandler, Pressable, StyleSheet, TextInput } from 'react-native';
 
 import MariaRows from '@/components/settings/MariaRows';
@@ -226,4 +226,19 @@ it('no setting stands on the chat; Settings has nothing before the notice, then 
   await toggle(true);
   expect(n.__scheduled.size).toBe(14);
   ask.mockRestore();
+});
+
+it('shows the right form of a wrong word above the field while typing, and keeps its place when there is none', async () => {
+  const view = await mount();
+  await accept(view);
+  const line = () => view.getByTestId('maria-livefix', { includeHiddenElements: true });
+  const opacity = () => StyleSheet.flatten(line().props.style).opacity;
+  expect(opacity()).toBe(0);
+  fireEvent.changeText(view.getByTestId('maria-input'), 'Yo tieno ');
+  await waitFor(() => expect(line()).toHaveTextContent('tieno → tengo'), { timeout: 20000 });
+  expect(opacity()).toBe(1);
+  // put right: the line goes at once, its place stays
+  fireEvent.changeText(view.getByTestId('maria-input'), 'Yo tengo ');
+  expect(opacity()).toBe(0);
+  expect(fetchMock).not.toHaveBeenCalled();
 });
