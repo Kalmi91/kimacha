@@ -29,7 +29,7 @@ import { loadAdapt } from '@/lib/sentenceAdapt';
 import type { SentencePair } from '@/lib/sentenceGrow';
 import { similarTo } from '@/lib/sentenceSimilar';
 import { currentLine, findTalk, type TalkRound } from '@/lib/sentenceTalk';
-import type { Stream } from '@/lib/sentenceStream';
+import { BACK_AFTER, type Stream } from '@/lib/sentenceStream';
 import { sentenceSetFor } from '@/lib/sentenceSet';
 import { sm2NewCard } from '@/lib/sm2';
 import { localDateString } from '@/lib/usageStats';
@@ -109,10 +109,31 @@ describe('the running sentences', () => {
     expect(onScreen(after)).not.toEqual(before);
     expect(after).toMatchObject({ tries: 1, right: 0, easyRun: 0 });
     expect(await loadAdapt(getDb(), 'en→es')).toEqual({ len: 2, streak: -1 });
-    // the second mistake has nothing to say: no empty line under the verdict
+    // it goes on with another similar one, not with the next sentence
     await answer(r, 'zzz');
     expect(r.getByText('Not quite')).toBeTruthy();
-    expect(r.queryByTestId('sentence-wrong-note')).toBeNull();
+    await goOn(r);
+    const third = await stream();
+    expect(third).toMatchObject({ tries: 2, task: after.task });
+    expect([before, onScreen(after)]).not.toContainEqual(onScreen(third));
+  });
+
+  it('a right similar sentence ends the practice, and the one that went wrong waits to come back', async () => {
+    const r = render(<SentencesScreen />);
+    await flush();
+    const first = (await stream()).task!;
+    // one word wrong: one word to practise
+    const right = first.pair[0].replace(/[¿?.]/g, '').split(' ');
+    await answer(r, [...right.slice(0, -1), 'zzz'].join(' '));
+    expect(r.getByTestId('sentence-wrong-note').props.children).toMatch(new RegExp(`${right[right.length - 1]}.*\\n`, 'i'));
+    await goOn(r);
+    const now = await stream();
+    expect(now.drill).toHaveLength(1);
+    await answer(r, onScreen(now)[0]);
+    await goOn(r);
+    const after = await stream();
+    expect(after).toMatchObject({ tries: 0, alt: null, drill: [], back: [{ pair: first.pair, left: BACK_AFTER }] });
+    expect(after.task!.pair).not.toEqual(first.pair);
   });
 
   it('with no similar sentence the note says the same one comes again', async () => {
@@ -122,7 +143,7 @@ describe('the running sentences', () => {
     await flush();
     const before = onScreen(await stream());
     await answer(r, 'zzz');
-    expect(r.getByTestId('sentence-wrong-note').props.children).toBe('Next comes the same sentence once more');
+    expect(r.getByTestId('sentence-wrong-note').props.children).toMatch(/Next comes the same sentence once more$/);
     await goOn(r);
     expect(onScreen(await stream())).toEqual(before);
     jest.mocked(similarTo).mockImplementation(real);

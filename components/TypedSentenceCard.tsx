@@ -72,6 +72,8 @@ interface Props {
   spoken?: { text: string; locale: string };
   // The words in the empty field; absent = "Type the sentence".
   placeholder?: string;
+  // Stands after the prompt in brackets, never spoken: who the sentence speaks to ("formal").
+  promptNote?: string;
   // A line under a wrong answer: what comes next (from the answer as typed).
   wrongNote?: (typed: string) => string;
 }
@@ -134,6 +136,7 @@ export default function TypedSentenceCard({
   hideSpeak = false,
   spoken,
   placeholder,
+  promptNote,
   wrongNote,
 }: Props) {
   const { theme } = useTheme();
@@ -226,7 +229,7 @@ export default function TypedSentenceCard({
   // With something above it the card is kept low, so that this stays in view with the keyboard and the accent keys open:
   // small padding, the speaker button beside the sentence.
   const compact = !!top;
-  const prompt = revealed && !hideSource && <HintedSentence text={sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, compact && styles.promptText, { color: colors.text }]} />;
+  const prompt = revealed && !hideSource && <HintedSentence text={promptNote ? `${sourceSentence} (${promptNote})` : sourceSentence} pieces={sourceHints} onHint={onSourceHint} style={[styles.sourceText, compact && styles.promptText, { color: colors.text }]} />;
   const speaker = speakOnPress && !listening && !hideSpeak && <SpeakButton testID="sentence-speak" onPress={speakShown} style={styles.speakBtn} iconStyle={styles.speakIcon} brutalStyle={styles.speakBrutal} />;
 
   // The input and the feedback stay in the scrollable card; Check / Next is
