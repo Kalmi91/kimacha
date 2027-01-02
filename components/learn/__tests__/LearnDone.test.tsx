@@ -1,6 +1,7 @@
 // The done screen of the Words tab: the first day shows the learned words, tomorrow's line and (to a web guest) the save; a later
 // day shows the counts.
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Platform } from 'react-native';
 
 import { setPcicTarget, pcicItemsForLevel } from '@/data/pcic';
 import { setCloudGuest, subscribeGateRequests } from '@/lib/cloud/guest';
@@ -76,4 +77,23 @@ it('a later day still offers the save to a web guest, and says the days in a row
   expect(await screen.findByText('Day 4 in a row!')).toBeTruthy();
   expect(screen.getByTestId('learn-save-words')).toBeTruthy();
   db.__setStreakForTest();
+});
+
+it('on the web the share offers the days in a row, or the words of today; with neither there is none', async () => {
+  const doc = (globalThis as { document?: unknown }).document;
+  (globalThis as { document?: unknown }).document = doc ?? {};
+  const os = jest.replaceProperty(Platform, 'OS', 'web');
+  const first = show(deck(learned(ids[0])));
+  expect(screen.getByTestId('learn-share')).toBeTruthy();
+  first.unmount();
+  const old = show(deck(learned(ids[0], '2026-12-23')));
+  expect(screen.queryByTestId('learn-share')).toBeNull();
+  old.unmount();
+  const db = getDb() as unknown as MemoryDB;
+  db.__setStreakForTest({ current_count: 4, last_date: TODAY, longest_count: 4 });
+  show(deck(learned(ids[0], '2026-12-23')));
+  expect(await screen.findByTestId('learn-share')).toBeTruthy();
+  db.__setStreakForTest();
+  os.restore();
+  if (doc === undefined) delete (globalThis as { document?: unknown }).document;
 });

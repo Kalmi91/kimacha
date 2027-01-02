@@ -1,5 +1,8 @@
 // The web sign-in screen (components/cloud/CloudLogin.tsx), the welcome / save-offer screens of the guest mode
 // (CloudWelcome.tsx, CloudGate.tsx) and the progress loading around them.
+const LANGUAGE = { es: 'Spanish', hu: 'Hungarian', de: 'German', en: 'English' } as const;
+type Learned = keyof typeof LANGUAGE;
+
 export default {
   cloud: {
     howtoTitle: 'How to start with Kimacha',
@@ -33,6 +36,13 @@ export default {
     calendarTitle: 'Kimacha: time for your words',
     calendarOther: 'Apple, Outlook or another',
     calendarNote: (time: string, days: number) => `Your own calendar reminds you, every day at ${time} for ${days} days. You can change or delete it there.`,
+    // today's result as a picture (components/learn/ShareResult.tsx, lib/shareCard.ts)
+    shareAsk: 'Share my result',
+    shareSend: 'Share the picture',
+    shareSaved: 'The picture is saved and the text with the link is copied. Paste it anywhere.',
+    shareFailed: 'The picture could not be made. Try again later.',
+    shareDays: (days: number, lang: Learned) => `I have been learning ${LANGUAGE[lang]} for ${days} days in a row!`,
+    shareWords: (n: number, lang: Learned) => `I learned ${n} ${LANGUAGE[lang]} ${n === 1 ? 'word' : 'words'} today!`,
     errorBadPin: 'Wrong PIN. Try again.',
     errorLocked: (minutes: number) => `Too many wrong PINs. Try again in ${minutes} min.`,
     errorNetwork: 'No connection. Check your internet and try again.',
