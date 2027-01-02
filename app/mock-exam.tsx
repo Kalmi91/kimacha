@@ -53,6 +53,7 @@ import {
 } from '@/lib/exam/mock/session';
 import type { MockAnswers, MockExam, MockLevel, MockTarget, MockTaskAnswer } from '@/lib/exam/mock/types';
 import { isExamLearned } from '@/lib/exam/unlock';
+import { noteAnswer, noteFinish } from '@/lib/steps';
 
 // The mock-exam screen, laid out like the official exam. Intro -> per paper: paper intro, clock,
 // tasks (no immediate feedback) -> result (per group: 30 / 50) -> review. The oral part is a paper of
@@ -186,6 +187,8 @@ export default function MockExamScreen() {
     // The answered gap words count toward "My mistakes" (recordWordAnswer never throws).
     for (const w of mockWordAnswers(ex, res, all)) await recordWordAnswer(w.itemId, w.knew, pairOf(target));
     setSaved(null);
+    noteFinish();
+    for (const a of graded) noteAnswer('exam', `mock ${level}/${a.id}`, a.ok);
     setGrammarMissed(graded.some((a) => !a.ok));
     setResult(res);
     setPhase('result');

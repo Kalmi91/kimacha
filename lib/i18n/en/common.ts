@@ -9,6 +9,19 @@ export default {
     retry: 'Try again',
     notSaved: 'The result could not be saved.',
   },
+  // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
+  steps: {
+    title: 'Help make Kimacha better?',
+    text: 'The app would send the developer, without your name, which screens you open, which tasks go wrong and where you stop. A random code ties your steps together. What you type is not sent. You can turn it off any time in Settings, under My data.',
+    yes: 'Yes',
+    no: 'No',
+    more: 'What is sent',
+    counts: 'Anonymous totals',
+    countsHint: 'Which tasks go wrong and where people stop, only added up, for everyone together.',
+    trail: 'Share my steps',
+    trailHint: 'Your steps in order, under a random code, without your name. Turning it off deletes them.',
+    code: (code: string) => `Your code: ${code}`,
+  },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
     auto: 'Automatic updates',

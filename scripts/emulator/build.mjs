@@ -34,6 +34,9 @@ function edit(root, file, change) {
 
 function prepare(root, code) {
   for (const file of ['plugins/withSelfUpdate.js', 'lib/selfUpdate.ts']) edit(root, file, (text) => swap(text, LIVE, TEST, file));
+  // the counts of lib/steps.ts must not reach the live server; an older checkout has no such file
+  const steps = 'lib/steps.ts';
+  if (fs.existsSync(path.join(root, steps))) edit(root, steps, (text) => swap(text, "(Platform.OS === 'web' ? '' : NATIVE_BASE_URL) + '/api/steps'", "'http://10.0.2.2:9/steps'", steps));
   if (code) edit(root, 'app.json', (text) => text.replace(/"versionCode": \d+/, `"versionCode": ${code}`));
 }
 

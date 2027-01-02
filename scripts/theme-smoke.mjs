@@ -104,8 +104,8 @@ const swipeUp = () => adb(['shell', 'input', 'swipe', String(screenSize.w >> 1),
 async function findNode(match, what, swipes = 0) {
   for (let i = 0; i <= swipes; i++) {
     let shown = nodes();
-    // The one-time "Four new looks" sheet (since 4.3.0) covers everything: close it when it is there.
-    const sheet = shown.find(byId('looks-sheet-close'));
+    // The one-time sheets ("Four new looks", the question about sharing the steps) cover everything: close one when it is there.
+    const sheet = shown.find(byId('looks-sheet-close')) ?? shown.find(byId('steps-no'));
     if (sheet) { tap(sheet); await sleep(800); shown = nodes(); }
     const n = shown.find(match);
     if (n) return n;

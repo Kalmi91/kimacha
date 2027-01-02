@@ -41,7 +41,7 @@ const DEFAULT_URL = 'https://app.kimacha.com';
 
 // The one-time "Four new looks" sheet (components/LooksSheet.tsx, since 4.3.0) covers a returning user's first screen:
 // set its once flag before the app loads. An older build does not know the flag.
-const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1')}catch(e){}";
+const NO_LOOKS_SHEET = "try{localStorage.setItem('kimacha.looksSheetSeen','1');localStorage.setItem('kimacha.steps.code','no');localStorage.setItem('kimacha.steps.off','1')}catch(e){}";
 // The page saves a guest's progress when it is left (lib/cloud/guestSave.ts), after the clear below: the next pair would open in the
 // course of the one before instead of the onboarding. Removed before the app loads, as in scripts/web-keyboard-smoke.mjs.
 const NO_GUEST_SAVE = "try{localStorage.removeItem('kimacha.cloud.guestProgress')}catch(e){}";

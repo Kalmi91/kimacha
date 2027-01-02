@@ -11,7 +11,7 @@ import { useLearner } from '@/lib/learner';
 import { useFocusOnNewCard } from '@/lib/learn/useFocusOnNewCard';
 import { noteCardGraded } from '@/lib/cloud/guest';
 import { pairOf, sourceFor, type Lang } from '@/lib/languagePair';
-import { exampleIn, wordIn } from '@/lib/pcicItemText';
+import { exampleIn, firstForm, wordIn } from '@/lib/pcicItemText';
 import { speechLang } from '@/lib/languages';
 import { localDateString, DEFAULT_DAILY_NEW_LIMIT } from '@/lib/usageStats';
 import { addXp, getXp, wholeXp, xpForCard, xpForHalf, type DailyXp } from '@/lib/dailyXp';
@@ -42,6 +42,8 @@ import { arrangeQueue, emptyFatigue, FATIGUE_KEY, isFatigueReview, readFatigue, 
 import { answerLog, type AnswerLogEntry } from '@/lib/answerLog';
 import { ensureSeeded, recordWordAnswer, restoreWordEntry, type MissedRow } from '@/lib/missedWords';
 import { currentRun, FATIGUE_DETECTOR, FATIGUE_OFFER_KEY, readFatigueOffer, shouldOfferFatigue, type FatigueOffer, type FatigueOfferState } from '@/lib/learn/fatigueDetector';
+import { noteAnswer, takeBackAnswer } from '@/lib/steps';
+import { typedMistake } from '@/lib/stepDetail';
 
 // How long the level picker sheet takes to close (the RN-web Modal's 250 ms exit animation, which starts about 100 ms late, plus a margin).
 const SHEET_CLOSE_MS = 500;
@@ -619,6 +621,11 @@ export function usePcicSession() {
     if (answerable && focusedRef.current && target === 'hu' && level === 'A1') noteAbcTip(learnedA1Words);
   }, [answerable, answerKey, target, level, learnedA1Words]);
 
+  const stepWord = (id: string) => {
+    const item = findPcicItem(id);
+    return `${target}: ${(item && wordIn(item, target)) ?? id}`;
+  };
+
   const captureThinkMs = () => {
     const timer = thinkRef.current;
     if (!timer) return 0;
@@ -693,6 +700,12 @@ export function usePcicSession() {
       fatigueMiss = { day, parked: !previous.parked.includes(current.itemId) && updated.parked.includes(current.itemId) };
       await persistFatigue(updated);
     }
+    const word = findPcicItem(current.itemId);
+    const forms = (word && wordIn(word, target)) ?? '';
+    noteAnswer('words', stepWord(current.itemId), g !== 'again', {
+      text: word && `${forms} (${(target !== 'hu' && wordIn(word, 'hu')) || word.en})`,
+      wrong: typedMistake(typedAnswer, [firstForm(forms, target), ...forms.split(' / ')]),
+    });
     const answer: AnswerLogEntry = { at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' };
     answerLog.append(answer);
     lastAnswersRef.current = [...lastAnswersRef.current, answer].slice(-FATIGUE_DETECTOR.MAX_RUN_ANSWERS);
@@ -878,6 +891,7 @@ export function usePcicSession() {
     // The floor is 0 because it can be pressed during a session reset (load) too.
     if (entry.counted) {
       answerLog.removeLast(entry.answerPair ?? languagePair, entry.before.itemId);
+      takeBackAnswer('words', stepWord(entry.before.itemId), entry.g !== 'again');
       if (lastAnswersRef.current.at(-1)?.itemId === entry.before.itemId) lastAnswersRef.current = lastAnswersRef.current.slice(0, -1);
       if (entry.missedBefore !== undefined) await restoreWordEntry(entry.before.itemId, entry.missedBefore);
       thinkRef.current = { key: `${entry.before.itemId}-${cardSeq}-${loadSeq}`, startedAt: Date.now(), thinkMs: entry.answerThinkMs ?? null };

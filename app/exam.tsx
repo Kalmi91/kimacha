@@ -45,6 +45,7 @@ import { EXAM_LEVELS, type ExamItem, type ExamItemResult } from '@/lib/exam/type
 import { examStatusFor } from '@/lib/exam/unlock';
 import { topicsUpTo, wholeLevelCards } from '@/lib/exam/wholeLevel';
 import type { Sm2Card } from '@/lib/sm2';
+import { noteAnswer, noteFinish } from '@/lib/steps';
 
 // The level exam screen.
 // Intro -> questions (no lives; no feedback after a correct answer, after a wrong one
@@ -217,12 +218,14 @@ export default function ExamScreen() {
       const fresh = new Map(back.map((c) => [c.itemId, c]));
       setSource({ ...source, cards: source.cards.map((c) => fresh.get(c.itemId) ?? c) });
     }
+    noteFinish();
     setScore(sc);
     setPhase('result');
   };
 
   const answered = (correct: boolean) => {
     const all = [...results, { item: exam[index], correct }];
+    noteAnswer('exam', `${level}/${exam[index].kind}`, correct);
     setResults(all);
     // A word answer counts toward "My mistakes" (a failed match item does not say which pair was wrong, so only a right one counts).
     const item = exam[index];

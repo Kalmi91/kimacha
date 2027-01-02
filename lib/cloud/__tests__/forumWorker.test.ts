@@ -27,17 +27,23 @@ const T0 = Date.UTC(2026, 11, 21, 12, 0, 0);
 const DAY = 86_400_000;
 
 let sqlJs: Promise<any> | null = null;
+let dbs: { close(): void }[] = []; // all in the one small memory of sql.js
 let now = T0;
 
 beforeEach(() => {
   now = T0;
   jest.spyOn(Date, 'now').mockImplementation(() => now);
 });
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => {
+  jest.restoreAllMocks();
+  for (const db of dbs) db.close();
+  dbs = [];
+});
 
 async function startCloud() {
   const SQL = await (sqlJs ??= initSqlJs());
   const db = new SQL.Database();
+  dbs.push(db);
   const sql = {
     exec: (query: string, ...bindings: unknown[]) => {
       const stmt = db.prepare(query);

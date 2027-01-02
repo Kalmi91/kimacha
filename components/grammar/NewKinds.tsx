@@ -26,6 +26,7 @@ import { orderDistractors } from '@/lib/grammar/orderTiles';
 import type { BankItem, ClozeItem, ContentLang, DictationItem, FixItem, LessonBlock, NounItem, OrderItem, SpotItem, WriteItem } from '@/lib/grammar/lessonTypes';
 import { isWriteAnswerRight } from '@/lib/grammar/writeAnswer';
 import { rejectedAnswerLog } from '@/lib/rejectedAnswerLog';
+import { noteHelp } from '@/lib/steps';
 import { BankDrillItem, ClozeDrillItem, FixDrillItem, NounDrillItem } from './TypedKinds';
 import { GlossRuns } from '@/components/grammar/LessonGloss';
 
@@ -237,7 +238,10 @@ export function DictationDrillItem({
         <SpeakButton
           testID="dictation-play"
           label={s.grammar.dictationPlay}
-          onPress={() => speak(item.es, locale)}
+          onPress={() => {
+            noteHelp();
+            speak(item.es, locale);
+          }}
           style={[styles.playBtn, styles.playClassic, { backgroundColor: g.a }]}
           iconStyle={[styles.playText, { color: g.onFill }]}
           labelStyle={[styles.playText, { color: g.onFill }]}
@@ -247,7 +251,10 @@ export function DictationDrillItem({
           playing={active}
           slow
           label={s.grammar.dictationSlow}
-          onPress={() => speak(item.es, locale, { rate: 0.55 })}
+          onPress={() => {
+            noteHelp();
+            speak(item.es, locale, { rate: 0.55 });
+          }}
           style={[styles.playBtn, styles.playClassic, { backgroundColor: g.paper }]}
           iconStyle={[styles.playText, { color: g.ink }]}
           labelStyle={[styles.playText, { color: g.ink }]}

@@ -22,3 +22,21 @@ export function clearFlag(key: string): void {
     // still set: the next clear tries again
   }
 }
+
+/** A small text kept the same way; null = none. */
+export function readNote(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeNote(key: string, text: string | null): void {
+  try {
+    if (text === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, text);
+  } catch {
+    // not stored: the next load reads the old one
+  }
+}

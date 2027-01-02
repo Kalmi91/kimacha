@@ -39,6 +39,7 @@ import {
   type BigTestRun,
 } from '@/lib/grammar/bigTest';
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
+import { noteTask } from '@/lib/stepDetail';
 import { Card } from '@/components/grammar/Brutal';
 import OptionTile, { answerState } from '@/components/OptionTile';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
@@ -332,6 +333,7 @@ export default function BigTestScreen() {
                     // sound; "I don't know" stays silent (it is no answer)
                     if (order[i] === item.correct) playChime();
                     else playWrongSound();
+                    noteTask(item.topic, item.id, order[i] === item.correct, { lang: 'es', question: lines.join(' '), given: option, options });
                     step(answerBigTest(run, item, order[i]));
                   })
                 }
@@ -351,7 +353,12 @@ export default function BigTestScreen() {
             accessibilityRole="button"
             accessibilityLabel={s.dontKnow}
             style={[styles.idk, { borderColor: colors.border }]}
-            onPress={() => guarded(() => step(answerBigTest(run, item, null)))}
+            onPress={() =>
+              guarded(() => {
+                noteTask(item.topic, item.id, false, { lang: 'es', question: lines.join(' '), given: '' }); // "I don't know"
+                step(answerBigTest(run, item, null));
+              })
+            }
           >
             <Text style={[styles.idkText, { color: colors.textMuted }]}>{s.dontKnow}</Text>
           </Pressable>

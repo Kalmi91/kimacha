@@ -8,7 +8,7 @@ import { Device, PKG, sleep, until } from './device.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STORIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/speech/stories.json'), 'utf8'));
 /** Windows that open over a screen once: their "OK". */
-const ONE_TIME = ['looks-sheet-close', 'hu-accent-intro-close', 'learn-tip-ok'];
+const ONE_TIME = ['looks-sheet-close', 'steps-no', 'hu-accent-intro-close', 'learn-tip-ok'];
 const CHECK = /^(learn-docked-action|speech-check|situations-check|smalltalk-check|dictation-check|exam-check|formcheck-check|grammar-check|.*-check)$/;
 /** Fields that belong to no Check button. */
 const NO_CHECK = /^(board-name|grammar-search-input)$/;

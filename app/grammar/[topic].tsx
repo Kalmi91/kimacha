@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -35,6 +35,7 @@ import PracticeRound from '@/components/grammar/practice/PracticeRound';
 import { A2_TEST_SIZE } from '@/lib/grammar/a2Practice';
 import { exercisesFinished, practiceFor } from '@/lib/grammar/lessonPractice';
 import ScreenFeedback from '@/lib/screenFeedback';
+import { nameScreen } from '@/lib/steps';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
 import { BrutalBox, Sticker, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
@@ -117,6 +118,10 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     lessonScoreOf,
     finish,
   } = topic;
+  const nameHu = lesson?.title.hu ?? lesson?.title.en;
+  useEffect(() => {
+    if (nameHu) nameScreen(nameHu);
+  }, [nameHu]);
   // the XP the last right drill answer gave (FB591), shown while that item is on screen
   const [, setEarned] = useState<{ id: string; points: number } | null>(null);
   // FB750: 0.5 XP for every active minute spent on the lesson (reading) view, only while this screen is focused

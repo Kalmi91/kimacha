@@ -50,6 +50,7 @@ import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { WhyDrillItem, TransformDrillItem } from '@/components/grammar/drill/WhyTransformItems';
 import { BrutalInkButton, DockedNext, TenseBadge } from '@/components/grammar/drill/shared';
 import { styles } from '@/components/grammar/GrammarDrill.styles';
+import { noteTask } from '@/lib/stepDetail';
 
 // The "which one is right, and why" drill, shared by the grammar course
 // (app/grammar/[topic].tsx) and the Game tab's grammar-choice screen. It was
@@ -195,6 +196,8 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
   const [startedAt] = useState(() => Date.now());
   const noteResult = (wasCorrect: boolean, miss?: GrammarMiss | null) => {
     onAnswer?.(round[index].item.id, wasCorrect);
+    const shown = round[index];
+    noteTask(topic.topic, shown.item.id, wasCorrect, { lang: learnedLang, question: miss?.prompt, given: miss?.given, correct: miss?.correct, options: isChoiceRoundItem(shown) ? shown.options : undefined });
     if (!wasCorrect && miss) missesRef.current.push(miss);
   };
   // the Settings accent-strictness switch, fetched once, only if the round needs it (transform, dictation, write, a form (German:

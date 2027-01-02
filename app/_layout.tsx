@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, useSegments, type ErrorBoundaryProps } from 'expo-router';
+import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, usePathname, useSegments, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import 'react-native-reanimated';
@@ -14,7 +14,7 @@ import { getDb } from '@/lib/database';
 import { initI18n, setLanguage, subscribeLanguage } from '@/lib/i18n';
 import { FORCED_PAIR, needsPairCorrection } from '@/lib/languages';
 import { watchDailyReminder } from '@/lib/dailyReminder';
-import { LearnerProvider, LearnerStore, useLearner } from '@/lib/learner';
+import { LearnerProvider, LearnerStore, useLearner, type LearnerState } from '@/lib/learner';
 import { wantMaria, watchMariaTaps } from '@/lib/speech/chat/tap';
 import { talkAvailable } from '@/lib/speech/talk/config';
 import { ThemeProvider, useTheme } from '@/lib/ThemeContext';
@@ -46,6 +46,8 @@ import AppErrorBoundary from '@/components/AppErrorBoundary';
 import TroubleScreen from '@/components/TroubleScreen';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
+import { noteScreen, setStepsLearner, startSteps, stepsPossible } from '@/lib/steps';
+import StepsSheet from '@/components/StepsSheet';
 
 export function ErrorBoundary(props: ErrorBoundaryProps) {
   useEffect(() => { logError('render-error', props.error); }, [props.error]);
@@ -83,6 +85,20 @@ function RootLayout() {
 
   // The weekly leaderboard push (lib/cloud/boardSync.ts); it sends nothing until the learner has joined it.
   useEffect(() => startBoardSync(), []);
+
+  // Which screens and tasks learners get stuck on (lib/steps.ts).
+  const pathname = usePathname();
+  useEffect(() => startSteps(), []);
+  useEffect(() => {
+    if (onboardingDone !== null) noteScreen(pathname);
+  }, [pathname, onboardingDone]);
+  useEffect(() => {
+    // until the level is read, the store holds a default
+    const tell = ({ source, target, level, hasLevel }: LearnerState) => hasLevel && source && setStepsLearner(source, target, level);
+    const stop = learner.subscribe(() => tell(learner.getState()));
+    if (onboardingDone && stepsPossible()) void learner.refresh(['hasLevel', 'level']).then(tell, () => {});
+    return stop;
+  }, [learner, onboardingDone]);
 
   // On a cold start it returns to the last used tab / lesson (lib/useAppResume.ts).
   const resume = useAppResume(onboardingDone);
@@ -248,6 +264,7 @@ function RootLayoutNav({ returning, resumeSettled, arrived }: { returning: boole
         )}
         {/* The one-time "Four new looks" sheet: after the thank-you popup, and only once the app is where it resumes to. */}
         <LooksSheet returning={returning} waiting={!resumeSettled || (Platform.OS === 'web' && thanksDue())} />
+        <StepsSheet returning={returning} waiting={!resumeSettled || isLooksSheetDue() || (Platform.OS === 'web' && thanksDue())} />
         {selfUpdateAvailable() && <SelfUpdateSheet waiting={!resumeSettled || (returning && isLooksSheetDue())} />}
       </View>
     </NavThemeProvider>

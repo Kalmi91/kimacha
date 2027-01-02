@@ -70,6 +70,7 @@ button {
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+#taskRows td { padding: 8px; white-space: normal; vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 th.num, td.num { text-align: right; }
 #newsForm input, textarea { flex: 1 1 100%; }
@@ -166,6 +167,46 @@ textarea {
 <tr><th>Név</th><th>Hol</th><th class="num">XP</th><th class="num">Perc</th><th class="num">Szavak</th><th class="num">Nyelvtan</th><th class="num">Mondatok</th><th class="num">Beszéd</th><th class="num">Gyakorlás</th><th class="num">Vizsga</th><th class="num">Egyéb</th><th>Utolsó küldés</th></tr>
 </thead>
 <tbody id="playerRows"></tbody>
+</table>
+<h2>Mit javítsunk először (utóbbi négy hét)</h2>
+<p id="stepStatus"></p>
+<ol id="firstList"></ol>
+<h2>Mennyire nehéz (jó válaszok, cél: 80%)</h2>
+<table>
+<thead>
+<tr><th>Rész</th><th>Szint</th><th class="num">Jó %</th><th class="num">Válasz</th><th>Ez most</th></tr>
+</thead>
+<tbody id="levelRows"></tbody>
+</table>
+<h2>Hányan használják (eszközök, név nélkül)</h2>
+<table>
+<thead>
+<tr><th>Hol</th><th class="num">Ma</th><th class="num">Ezen a héten</th><th class="num">Ebben a hónapban</th><th class="num">Eddig összesen</th><th>Verzió (e heti napok)</th></tr>
+</thead>
+<tbody id="useRows"></tbody>
+</table>
+<h2>Nehéz feladatok (utóbbi négy hét)</h2>
+<table>
+<thead>
+<tr><th>Hol</th><th>Rész</th><th>Feladat</th><th>Kinek</th><th class="num">Rossz %</th><th class="num" title="rossz % az azt megelőző négy hétben">Előtte</th><th class="num">Válasz</th><th>Fő hiba</th><th class="num" title="átlagos idő másodpercben">Mp</th><th class="num" title="segítséget kért">Segítség</th><th class="num" title="itt hagyta abba az appot">Kilépett</th></tr>
+</thead>
+<tbody id="taskRows"></tbody>
+</table>
+<h2>Meddig jutnak (képernyők)</h2>
+<table>
+<thead>
+<tr><th>Hol</th><th>Képernyő</th><th class="num">Megnyitotta</th><th class="num">Elkezdte</th><th class="num">Végigcsinálta</th><th class="num">Feladat egy kezdésre</th><th class="num">Itt lépett ki</th></tr>
+</thead>
+<tbody id="screenRows"></tbody>
+</table>
+<h2>Egy tanuló útja (aki igent mondott)</h2>
+<label for="trailCode">Kód</label>
+<select id="trailCode"></select>
+<table>
+<thead>
+<tr><th>Mikor</th><th>Rész</th><th>Hol</th><th>Mi történt</th></tr>
+</thead>
+<tbody id="trailRows"></tbody>
 </table>
 <h2>Források (megosztott linkek)</h2>
 <table>
@@ -277,6 +318,139 @@ textarea {
       cell(tr, day(f.lastDay));
       el.appendChild(tr);
     });
+  }
+  var PLACES = { screen: 'Képernyő', words: 'Szavak', grammar: 'Nyelvtan', sentences: 'Mondatok', listening: 'Hallgatás', exam: 'Vizsga' };
+  var HAPPENED = { o: 'megnyitotta', r: 'jó', w: 'rossz', h: 'segítséget kért', f: 'végigcsinálta', l: 'kilépett', b: 'hamar visszajött' };
+  // the codes of lib/stepDetail.ts
+  var MISTAKES = { '#empty': 'nem tudta, nem írt semmit', '#accent': 'csak az ékezet', '#typo': 'elgépelés', '#order': 'rossz szórend', '#missing': 'kimaradt egy szó', '#extra': 'eggyel több szó', '#word': 'egy szó rossz', '#other': 'egészen mást írt' };
+  var SCREENS = { '/': 'Szavak', '/course': 'Nyelvtan (lista)', '/sentences': 'Mondatok', '/speak': 'Beszéd', '/listening': 'Hallgatás', '/practice': 'Gyakorlás', '/board': 'Ranglista', '/mistakes/random': 'Hibáim', '/stats': 'Haladás', '/exam-tab': 'Vizsga (lista)', '/exam': 'Szintvizsga', '/mock-exam': 'Próbavizsga', '/placement': 'Szintfelmérő', '/settings': 'Beállítások', '/community': 'Közösség', '/onboarding': 'Első beállítás', '/missed-words': 'Elrontott szavak', '/mistakes': 'Hibáim', '/grammar/random': 'Nyelvtan, vegyes kör', '/grammar/level-test': 'Nyelvtan, szintteszt', '/grammar/small-test': 'Nyelvtan, kis teszt', '/grammar/big-test': 'Nyelvtan, nagy teszt', '/grammar/sounds': 'Betűk és hangok' };
+  function mistake(wrong) {
+    if (!wrong) return '-';
+    return MISTAKES[wrong] || '„' + wrong + '”';
+  }
+  function percent(part, all) {
+    return all ? Math.round((100 * part) / all) + '%' : '-';
+  }
+  function screenName(r) {
+    return SCREENS[r.item] || r.text || r.item;
+  }
+  // one line in plain words, with what the numbers point to
+  function advice(r) {
+    var all = r.good + r.bad;
+    var share = r.wrongCount / r.bad;
+    if (r.wrong === '#accent') return 'Csak az ékezet hiányzik: fogadjuk el, vagy tanítsuk külön.';
+    if (r.wrong === '#typo') return 'Főleg elgépelik: lehetne elnézőbb az ellenőrzés.';
+    if (r.wrong === '#order') return 'A szórend a gond: kell róla egy rövid magyarázat.';
+    if (r.wrong === '#empty') return 'Nem tudják: kerüljön később sorra, vagy előbb mutassuk meg.';
+    if (r.wrong && r.wrong[0] !== '#' && share >= 0.5) return 'Ugyanazt a rossz választ jelölik: nézzük meg, nem jó-e az is, vagy magyarázzuk el a különbséget.';
+    if (r.bad / all >= 0.6) return 'Többen rontják el, mint ahányan tudják: túl korán jön, vagy nem világos a kérdés.';
+    return 'Nehezebb a célnál: egy könnyebb lépés kellene elé.';
+  }
+  function platformName(p) {
+    return p === 'web' ? 'web' : 'app';
+  }
+  function fill(id, rows, write) {
+    var el = document.getElementById(id);
+    el.textContent = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      write(tr, r);
+      el.appendChild(tr);
+    });
+  }
+  function adminGet(url, key) {
+    return fetch(url, { headers: { Authorization: 'Bearer ' + key } }).then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    });
+  }
+  function stepsFailed(e) {
+    var status = document.getElementById('stepStatus');
+    status.textContent = 'Hiba: a lépések nem jöttek meg. (' + e.message + ')';
+    status.className = 'error';
+  }
+  function loadTrail(key, code) {
+    fill('trailRows', [], null);
+    if (!code) return;
+    adminGet('/api/admin/trail?code=' + code, key)
+      .then(function (data) {
+        if (document.getElementById('trailCode').value !== code) return;
+        fill('trailRows', data.steps.reverse(), function (tr, s) {
+          cell(tr, when(s[0] * 1000));
+          cell(tr, PLACES[s[1]]);
+          cell(tr, s[1] === 'screen' ? SCREENS[s[2]] || s[2] : s[2]);
+          cell(tr, HAPPENED[s[3]] + (s[4] ? ' (' + mistake(s[4]) + ')' : ''), s[3] === 'w' || s[3] === 'l' ? 'error' : '');
+        });
+      })
+      .catch(stepsFailed);
+  }
+  function loadSteps(key) {
+    document.getElementById('stepStatus').textContent = '';
+    adminGet('/api/admin/steps', key)
+      .then(function (data) {
+        var list = document.getElementById('firstList');
+        list.textContent = '';
+        data.first.forEach(function (r) {
+          var all = r.good + r.bad;
+          var li = document.createElement('li');
+          var name = document.createElement('b');
+          name.textContent = PLACES[r.place] + ', ' + (r.text || r.item);
+          li.appendChild(name);
+          li.appendChild(document.createTextNode(' (' + platformName(r.platform) + '): ' + all + ' válaszból ' + r.bad + ' rossz. ' + (r.wrong ? 'Leggyakrabban: ' + mistake(r.wrong) + ' (' + r.wrongCount + '). ' : '') + advice(r)));
+          li.title = r.item;
+          list.appendChild(li);
+        });
+        if (!data.first.length) document.getElementById('stepStatus').textContent = 'Még nincs elég válasz. Egy feladat öt választól kerül ide.';
+        fill('levelRows', data.levels, function (tr, r) {
+          var right = r.good / (r.good + r.bad);
+          cell(tr, PLACES[r.place]);
+          cell(tr, r.level);
+          cell(tr, percent(r.good, r.good + r.bad), 'num');
+          cell(tr, String(r.good + r.bad), 'num');
+          cell(tr, r.good + r.bad < 20 ? 'még kevés válasz' : right < 0.7 ? 'túl nehéz' : right > 0.9 ? 'túl könnyű' : 'jó');
+        });
+        fill('useRows', data.use, function (tr, u) {
+          cell(tr, platformName(u.platform));
+          [u.today, u.week, u.month, u.all].forEach(function (n) { cell(tr, String(n), 'num'); });
+          cell(tr, data.versions.filter(function (v) { return v.platform === u.platform; }).map(function (v) { return v.version + ': ' + v.uses; }).join(', ') || '-');
+        });
+        fill('taskRows', data.tasks, function (tr, r) {
+          var all = r.good + r.bad;
+          cell(tr, platformName(r.platform));
+          cell(tr, PLACES[r.place]);
+          cell(tr, r.text || r.item);
+          tr.lastChild.title = r.item;
+          cell(tr, r.who ? r.who.split(',').join(', ') : '-');
+          cell(tr, percent(r.bad, all), 'num');
+          cell(tr, r.before === null ? '-' : Math.round(100 * r.before) + '%', 'num');
+          cell(tr, String(all), 'num');
+          cell(tr, mistake(r.wrong));
+          cell(tr, r.timed ? String(Math.round(r.secs / r.timed)) : '-', 'num');
+          cell(tr, String(r.helped), 'num');
+          cell(tr, String(Math.max(0, r.quits)), 'num');
+        });
+        fill('screenRows', data.screens, function (tr, r) {
+          cell(tr, platformName(r.platform));
+          cell(tr, screenName(r));
+          tr.lastChild.title = r.item;
+          cell(tr, String(r.opened), 'num');
+          cell(tr, String(r.started), 'num');
+          cell(tr, r.finished ? String(r.finished) : '-', 'num');
+          cell(tr, r.started ? String(Math.round(r.answers / r.started)) : '-', 'num');
+          cell(tr, String(Math.max(0, r.quits)), 'num');
+        });
+        var select = document.getElementById('trailCode');
+        select.textContent = '';
+        data.trails.forEach(function (t) {
+          var option = document.createElement('option');
+          option.value = t.code;
+          option.textContent = t.code + ' (' + platformName(t.platform) + ', ' + when(t.last) + ')';
+          select.appendChild(option);
+        });
+        select.onchange = function () { loadTrail(key, select.value); };
+        loadTrail(key, select.value);
+      })
+      .catch(stepsFailed);
   }
   function loadCrashes(key) {
     var status = document.getElementById('crashStatus');
@@ -535,6 +709,7 @@ textarea {
           show(data.users);
           showPlayers(data.players);
           showFunnel(data.funnel);
+          loadSteps(key);
           loadCrashes(key);
           adminKey = key;
           newsEl.hidden = false;

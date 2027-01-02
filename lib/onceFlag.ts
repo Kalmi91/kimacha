@@ -25,3 +25,21 @@ export function clearFlag(key: string): void {
     // still set: the next clear tries again
   }
 }
+
+/** A small text kept the same way; null = none. */
+export function readNote(key: string): string | null {
+  try {
+    return Storage.getItemSync(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeNote(key: string, text: string | null): void {
+  try {
+    if (text === null) Storage.removeItemSync(key);
+    else Storage.setItemSync(key, text);
+  } catch {
+    // not stored: the next start reads the old one
+  }
+}

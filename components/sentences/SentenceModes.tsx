@@ -51,6 +51,8 @@ import { localDateString } from '@/lib/usageStats';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useSingleFlight } from '@/lib/useSingleFlight';
 import { awardXp, isHardSentence } from '@/lib/xpAward';
+import { noteAnswer } from '@/lib/steps';
+import { typedMistake } from '@/lib/stepDetail';
 
 // The Sentences tab of the pairs that have a sentence set (lib/sentenceSet.ts: Spanish from English, Hungarian from English or
 // Spanish, German and English from the others): two modes, both typed, both in the two directions. The running sentences
@@ -328,6 +330,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   const onResult = (correct: boolean, typed: string) =>
     void runOnce(async () => {
       if (!pair || !learner) return;
+      noteAnswer('sentences', pair[0], correct, { text: `${pair[0]} (${pair[1]})`, wrong: typedMistake(typed, [dir === 'en-es' ? pair[0] : pair[1]]) });
       const db = getDb();
       const state = adapt(length, correct, maxWordsAt(level));
       await saveAdapt(db, pairId, state);

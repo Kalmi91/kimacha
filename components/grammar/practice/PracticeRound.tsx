@@ -52,6 +52,7 @@ import type { ContentLang } from '@/lib/grammar/lessonTypes';
 import type { ProgressRow } from '@/lib/grammar/useGrammarTopic';
 import { speak } from '@/lib/speech';
 import { awardXpThen } from '@/lib/xpAward';
+import { noteTask } from '@/lib/stepDetail';
 
 // One round of one exercise of the lesson "Preterite or imperfect?": the queue (lib/grammar/lessonPractice.ts), the header with
 // the segments, the counter with AGAIN / NEW, the item's view, and the round end. Every answer is saved at once: the right
@@ -165,6 +166,7 @@ export default function PracticeRound({ practice, exerciseId, topicId, contentLa
     setRound(next);
     persist(next, id, counts);
     speak(spoken, speechLang('es'));
+    noteTask(topicId, `${exerciseId}:${id}`, counts, { lang: learnedLang, question: miss?.prompt, given: counts ? undefined : miss?.given, correct: miss?.correct, lookedUp: helped });
     if (ok) awardXpThen('grammar', xpItemId(topicId, exerciseId, id), () => undefined);
   };
   const next = () => {

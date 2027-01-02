@@ -53,6 +53,7 @@ import AnswerCompare from '@/components/grammar/AnswerCompare';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import { useDockLift } from '@/components/learn/useDockLift';
 import { useWebKeyboardOpen, WEB_TYPING_PADDING } from '@/lib/webKeyboard';
+import { noteTask } from '@/lib/stepDetail';
 
 // Practices the cells of the lesson's conjugation
 // tables on the PCIC card surface (CardShell,
@@ -213,6 +214,7 @@ export default function TableDeckScreen() {
     if (!current) return;
     const correct = deckAnswerIsRight(typed, current, { strictAccents, lang: learnedLang });
     if (!correct) rejectedAnswerLog.append({ at: Date.now(), where: 'deck', itemId: `${topicId}:${current.id}`, typed, expected: current.answer, lang: learnedLang, strictAccents });
+    noteTask(String(topicId), `deck:${current.id}`, correct, { lang: learnedLang, question: current.answer, given: typed, correct: current.answer });
     setChecked({ correct });
     setEarned(0);
     if (correct) awardXpThen('grammar', `deck:${current.id}`, setEarned);

@@ -57,6 +57,7 @@ import GrammarResult from '@/components/grammar/GrammarResult';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import ScreenFeedback from '@/lib/screenFeedback';
+import { noteQuestion } from '@/lib/stepDetail';
 
 // The grammar level test (FB571; Grammar tab, the button under a level's header): an endless stream of questions from
 // ONE level's topics, always from the topic with the lowest test percent (core topics first, lib/grammar/levelTest.ts).
@@ -228,6 +229,7 @@ export default function LevelTestScreen() {
     const practiceTasks = lesson ? buildPractice(pendingQ, lesson, { learnedLang: data.learnedLang, contentLang: data.contentLang, seed }) : [];
     setResult({ q: pendingQ, topicId, ok, given, lookedUp, practice: practiceTasks });
     setEarned(0);
+    noteQuestion(topicId, pendingQ, ok, data.learnedLang, given, lookedUp);
     if (ok) awardXpThen('levelTest', pendingQ.id, setEarned);
     // a right answer chimes first and the sentence follows; a wrong one is only read out
     const say = () => {
