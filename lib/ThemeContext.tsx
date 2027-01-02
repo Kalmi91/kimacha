@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { useColorScheme as useSystemScheme } from 'react-native';
+import { Platform, useColorScheme as useSystemScheme } from 'react-native';
 
 import Colors from '@/constants/Colors';
 import { DEFAULT_GRAMMAR_PALETTE, type GrammarPaletteId } from '@/constants/GrammarPalettes';
@@ -7,6 +7,7 @@ import {
   DEFAULT_SKIN_MIX,
   legacySkinFor,
   resolveMode,
+  SKINS,
   START_SKIN,
   type SkinMix,
   type SkinSelection,
@@ -54,12 +55,34 @@ export const ThemeContext = createContext<{
   setSkinMix: () => {},
 });
 
+// Web only: the local DB is empty until the saved progress is there, so the last look is kept beside it.
+const LAST_LOOK_KEY = 'kimacha-last-look';
+type LastLook = { skin: SkinSelection; mode: ThemeOverride };
+function readLastLook(): LastLook | null {
+  try {
+    const last = Platform.OS === 'web' ? (JSON.parse(localStorage.getItem(LAST_LOOK_KEY) ?? 'null') as LastLook | null) : null;
+    return last && last.skin in SKINS && ['light', 'dark', 'system'].includes(last.mode) ? last : null;
+  } catch {
+    return null;
+  }
+}
+function keepLastLook(last: LastLook) {
+  try {
+    if (Platform.OS === 'web') localStorage.setItem(LAST_LOOK_KEY, JSON.stringify(last));
+  } catch {
+    // only the look of the next loading screen depends on it
+  }
+}
+
 // `newVisitor`: the caller knows this is a first run (the web welcome screens, the app before its onboarding).
-// `onReady` fires once the saved Auto / Light / Dark choice is read; the app keeps its splash up until then (no wrong-scheme frame).
-export function ThemeProvider({ children, onReady, newVisitor }: { children: ReactNode; onReady?: () => void; newVisitor?: boolean }) {
+// `lastLook`: the saved progress is not here yet (the web gate loads it), so the look this browser showed last is used until then.
+// `onReady` fires once the saved look and the Auto / Light / Dark choice are read; the app keeps its splash up until then (no wrong-scheme frame).
+export function ThemeProvider({ children, onReady, newVisitor, lastLook }: { children: ReactNode; onReady?: () => void; newVisitor?: boolean; lastLook?: boolean }) {
   const raw = useSystemScheme();
   const systemScheme: Theme = raw === 'light' ? 'light' : 'dark';
-  const [ready, setReady] = useState(() => !!getWebTestParams()?.mode);
+  const [modeRead, setModeRead] = useState(() => !!getWebTestParams()?.mode);
+  const [skinRead, setSkinRead] = useState(false);
+  const ready = modeRead && skinRead;
   const [override, setOverrideState] = useState<ThemeOverride>(() => getWebTestParams()?.mode ?? 'system');
   const [grammarPalette, setPalette] = useState<GrammarPaletteId>(DEFAULT_GRAMMAR_PALETTE);
   // null = no theme chosen yet: the legacy (palette-based) behavior, see legacySkinFor.
@@ -84,7 +107,7 @@ export function ThemeProvider({ children, onReady, newVisitor }: { children: Rea
           // a failed read keeps following the device
         })
         .finally(() => {
-          if (alive) setReady(true);
+          if (alive) setModeRead(true);
         });
     }
     getDb()
@@ -98,10 +121,16 @@ export function ThemeProvider({ children, onReady, newVisitor }: { children: Rea
     getDb()
       .getSkin()
       .then(s => {
-        if (alive) setChosenSkin(s);
+        if (!alive) return;
+        const last = lastLook && !s ? readLastLook() : null;
+        setChosenSkin(last?.skin ?? s);
+        if (last) setOverrideState(last.mode);
       })
       .catch(() => {
         // a failed read keeps the default skin
+      })
+      .finally(() => {
+        if (alive) setSkinRead(true);
       });
     getDb()
       .getSkinMix()
@@ -114,7 +143,12 @@ export function ThemeProvider({ children, onReady, newVisitor }: { children: Rea
     return () => {
       alive = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read once
   }, []);
+
+  useEffect(() => {
+    if (chosenSkin && ready) keepLastLook({ skin: chosenSkin, mode: override });
+  }, [chosenSkin, override, ready]);
 
   useEffect(() => {
     if (ready) onReady?.();

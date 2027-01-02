@@ -6,6 +6,7 @@ import { Text } from '@/components/KText';
 import CloudLogin from '@/components/cloud/CloudLogin';
 import CloudWelcome from '@/components/cloud/CloudWelcome';
 import HowtoIntro from '@/components/cloud/HowtoIntro';
+import LoadingCat from '@/components/LoadingCat';
 import TroubleCat from '@/components/TroubleCat';
 import { ActionButton, TitleText } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
@@ -52,7 +53,8 @@ function Notice({ title, text, spinner = false, trouble = false, children }: { t
     <View testID="cloud-notice" style={[styles.notice, { backgroundColor: colors.background }]}>
       {title ? <TitleText variant="title" style={[styles.noticeTitle, { color: g.ink }]}>{title}</TitleText> : null}
       {trouble ? <View style={styles.trouble}><TroubleCat testID="cloud-trouble" detail={text} /></View> : <Text style={[styles.noticeText, { color: g.ink }]}>{text}</Text>}
-      {spinner ? <ActivityIndicator color={colors.tint} /> : null}
+      {/* beside the cat that repairs no second cat plays */}
+      {spinner ? (trouble ? <ActivityIndicator color={colors.tint} /> : <LoadingCat />) : null}
       {children}
     </View>
   );
@@ -284,7 +286,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
 
   const s = t().cloud;
   return (
-    <ThemeProvider newVisitor={phase === 'welcome'}>
+    <ThemeProvider newVisitor={phase === 'welcome'} lastLook>
       {waiting ? <LoadingNotice key={gateLang} slow={slow} /> : null}
       {phase === 'contentError' ? (
         <Notice text={s.contentLoadFailed} trouble>

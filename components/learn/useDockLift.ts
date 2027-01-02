@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Keyboard, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { keyboardHeight } from '@/lib/keyboardHeight';
 import { WEB_KEYBOARD_MIN_PX } from '@/lib/webKeyboard';
 
 // On the web build react-native-web fires no Keyboard events, so a phone browser's open keyboard is
@@ -33,7 +34,7 @@ import { WEB_KEYBOARD_MIN_PX } from '@/lib/webKeyboard';
 // lift the same way (it was pinned to bottom: 0, so it sat behind the open keyboard).
 export function useDockLift() {
   const [kbHeight, setKbHeight] = useState(0);
-  const insets = useSafeAreaInsets();
+  const { bottom: bottomInset } = useSafeAreaInsets();
 
   // 'Did' events, not 'Will': Android only fires those.
   useEffect(() => {
@@ -53,17 +54,17 @@ export function useDockLift() {
     }
     // Android sends no event to a screen that appears while the keyboard is already up (it stays up from one typed screen to
     // the next), so the bar stayed behind the keys: the first height is read here.
-    const read = () => setKbHeight(Keyboard.metrics()?.height ?? 0);
+    const read = () => setKbHeight(keyboardHeight(Keyboard.metrics(), bottomInset));
     read();
-    const show = Keyboard.addListener('keyboardDidShow', (e) => setKbHeight(e.endCoordinates.height));
+    const show = Keyboard.addListener('keyboardDidShow', (e) => setKbHeight(keyboardHeight(e.endCoordinates, bottomInset)));
     const hide = Keyboard.addListener('keyboardDidHide', () => setKbHeight(0));
     return () => { show.remove(); hide.remove(); };
-  }, []);
+  }, [bottomInset]);
 
   // how far the docked bar has to sit above the bottom of this screen. With the keyboard closed: nothing, the screen
   // itself already ends above the navigation bar (the tab bar or lib/bottomGutter.ts holds that room; adding it here
   // too left an empty band as high as the three buttons under the docked bar). With it open, the keys plus the bar.
-  const dockLift = kbHeight > 0 ? kbHeight + insets.bottom : 0;
+  const dockLift = kbHeight > 0 ? kbHeight + bottomInset : 0;
 
   return { dockLift, kbHeight };
 }

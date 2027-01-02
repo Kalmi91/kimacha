@@ -39,12 +39,26 @@ export function* cutSteps(pairs: readonly SentencePair[], lang: AnswerSide, sour
   }
 }
 
-/** The words of the right answer that the typed one does not have. */
-export function missedWords(typed: string, best: string, side: AnswerSide): string[] {
+const main = (words: string[]) => words.filter((w) => !SMALL.has(w));
+function notTyped(typed: string, best: string, side: AnswerSide): { all: string[]; missed: string[] } {
   const own = new Set(side !== 'en' ? sentenceTokens(typed, side) : canonicalEnglish(typed).split(' '));
   const all = [...new Set(wordsOf(best, side))];
-  const missed = all.filter((w) => !own.has(w));
-  const main = (words: string[]) => words.filter((w) => !SMALL.has(w));
+  return { all, missed: all.filter((w) => !own.has(w)) };
+}
+
+/** How many words of one mistake are practised. */
+const DRILL_MAX = 3;
+/** The words to practise after an answer: the ones that went wrong now, then the ones still open from before (`open`) that this sentence
+ *  did not have. None when only the order was wrong. */
+export function wordsToDrill(typed: string, best: string, side: AnswerSide, right: boolean, open: readonly string[] = []): string[] {
+  const { all, missed } = notTyped(right ? best : typed, best, side);
+  const now = main(missed).length > 0 ? main(missed) : missed;
+  return [...now, ...open.filter((w) => !all.includes(w))].slice(0, DRILL_MAX);
+}
+
+/** The words of the right answer that the typed one does not have. */
+export function missedWords(typed: string, best: string, side: AnswerSide): string[] {
+  const { all, missed } = notTyped(typed, best, side);
   // only the order was wrong: any word of the sentence will do
   return [main(missed), missed, main(all), all].find((list) => list.length > 0) ?? [];
 }
@@ -68,6 +82,8 @@ export interface SimilarDeps {
   best: string;
   dir: Direction;
   vocab: Vocabulary;
+  /** The words to practise; absent = what the answer lacks. */
+  words?: readonly string[];
   /** Sentences that were just on screen. */
   avoid?: readonly string[];
   pairs?: readonly SentencePair[];
@@ -76,10 +92,10 @@ export interface SimilarDeps {
 }
 
 /** The most similar other sentence with the missed word in it, or null. */
-export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = ALL_PAIRS, source = 'en' }: SimilarDeps): SentencePair | null {
+export function similarTo({ pair, typed, best, dir, vocab, words: wanted, avoid = [], pairs = ALL_PAIRS, source = 'en' }: SimilarDeps): SentencePair | null {
   const { lang } = vocab;
   const side = dir === 'en-es' ? lang : source;
-  const missed = missedWords(typed, best, side);
+  const missed = wanted?.length ? wanted : missedWords(typed, best, side);
   const own = wordsOf(pair[0], lang);
   const meanings = acceptedAnswers(pair[1]);
   const size = wordCount(pair[0]);

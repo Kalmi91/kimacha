@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -40,7 +41,7 @@ import {
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
 import { noteTask } from '@/lib/stepDetail';
 import { Card } from '@/components/grammar/Brutal';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ExamButton from '@/components/exam/ExamButton';
@@ -118,7 +119,7 @@ export default function BigTestScreen() {
   }, []);
 
   const shell = (children: ReactNode) => <View style={[styles.screen, { backgroundColor: colors.background }]}>{children}</View>;
-  if (!ctx) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!ctx) return shell(<LoadingCat style={styles.flex} />);
 
   const pair = `${ctx.contentLang}→${ctx.learnedLang}`;
   // the screen shows the stored result when there is no run (the card's "Last result" line opens it)
@@ -255,7 +256,7 @@ export default function BigTestScreen() {
     );
   }
 
-  if (!run || !level) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!run || !level) return shell(<LoadingCat style={styles.flex} />);
 
   // State C: the end of a level
   if (run.phase === 'levelEnd') {
@@ -290,7 +291,7 @@ export default function BigTestScreen() {
     );
   }
 
-  if (!item) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!item) return shell(<LoadingCat style={styles.flex} />);
 
   // States A and B: a question, then the same screen with the options locked
   const answered = run.phase === 'answered';
@@ -318,14 +319,12 @@ export default function BigTestScreen() {
         </Card>
         <View style={styles.options}>
           {options.map((option, i) => {
-            const right = answered && order[i] === item.correct;
-            const wrong = answered && picked === order[i] && order[i] !== item.correct;
             return (
               <OptionTile
                 key={`${i}-${option}`}
                 testID={`big-test-option-${i}`}
                 label={option}
-                state={right ? 'right' : wrong ? 'wrong' : 'idle'}
+                state={answerState(answered, order[i] === item.correct, picked === order[i])}
                 accessibilityLabel={s.optionLabel(i + 1, option)}
                 disabled={answered}
                 onPress={() =>

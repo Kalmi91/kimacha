@@ -24,7 +24,7 @@ import CardShell from '@/components/learn/CardShell';
 import DeckShell from '@/components/learn/DeckShell';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import { useDiffStyles } from '@/lib/useDiffStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import type { Level } from '@/data/words';
@@ -188,7 +188,7 @@ function BiologyDeckScreen() {
                   testID={`biology-option-${i}`}
                   label={opt.text}
                   accessibilityLabel={opt.text}
-                  state={answered && opt.correct ? 'right' : answered && picked === opt.text ? 'wrong' : 'idle'}
+                  state={answerState(answered, opt.correct, picked === opt.text)}
                   disabled={answered}
                   onPress={() => handlePick(opt)}
                 />

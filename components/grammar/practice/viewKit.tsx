@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { FButton, usePracticeColors } from '@/components/grammar/practice/parts';
 import { Text } from '@/components/KText';
+import { answerState } from '@/components/OptionTile';
 import { t } from '@/lib/i18n';
 import { exerciseOf, textOf, type ExerciseId, type LessonPractice, type PracticeMiss, type Tense } from '@/lib/grammar/lessonPractice';
 import type { ContentLang } from '@/lib/grammar/lessonTypes';
@@ -55,7 +56,7 @@ export function Options({ children }: { children: ReactNode }) {
 }
 
 export const stateOf = (answered: boolean, i: number, right: number, picked: number | null) =>
-  !answered ? 'idle' : i === right ? 'right' : i === picked ? 'wrong' : 'idle';
+  answerState(answered, i === right, i === picked);
 
 export const styles = StyleSheet.create({
   stack: { gap: 12 },

@@ -49,7 +49,7 @@ jest.mock('@/lib/learner', () => ({
 jest.mock('@/lib/i18n', () => ({ initI18n: jest.fn(), setLanguage: jest.fn(), subscribeLanguage: () => () => {}, t: () => ({}) }));
 jest.mock('@/lib/appDiagnostics', () => ({ collectProcessExits: async () => {}, installErrorLogging: jest.fn(), logError: jest.fn() }));
 jest.mock('@/lib/cloud/boardSync', () => ({ startBoardSync: () => () => {} }));
-jest.mock('@/lib/useAppResume', () => ({ useAppResume: jest.fn() }));
+jest.mock('@/lib/useAppResume', () => ({ useAppResume: () => ({ settled: true, arrived: true }) }));
 jest.mock('@/lib/usageTimer', () => ({ startUsageTimer: jest.fn(), stopUsageTimer: jest.fn(), noteInteraction: jest.fn() }));
 jest.mock('@/lib/speech', () => ({ noteSpeechTouch: jest.fn(), watchAppStateForSpeech: () => () => {} }));
 jest.mock('@/components/cloud/CloudGate', () => () => null);

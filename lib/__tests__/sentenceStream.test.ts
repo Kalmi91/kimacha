@@ -7,7 +7,7 @@ import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
 import { TOPICS, findTopic, mixedUp, sideOf } from '@/lib/sentenceGrammar';
 import { vocabularyOf, wordCount, type ModeLang } from '@/lib/sentenceGrow';
 import { sentenceSetFor } from '@/lib/sentenceSet';
-import { EASY_RUN, MET_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
+import { BACK_AFTER, EASY_RUN, MET_MAX, PRACTICE_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
 import { isSlip, withoutSlips } from '@/lib/sentenceTypo';
 import { mulberry32 } from '@/lib/shuffle';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
@@ -55,6 +55,44 @@ function play(who: ReturnType<typeof learner>, count: number, wrong: (n: number)
 }
 
 afterAll(() => setPcicTarget('es', 'en'));
+
+describe('after a mistake', () => {
+  const who = () => learner('es', 'en', 'A1', 200);
+  const other: [string, string] = ['Gracias, mamá.', 'Thanks, mom.'];
+  const wrong = (state: Stream, words = ['gracias', 'mejor']) => answerStream(state, { right: false, similar: other, words });
+
+  it('similar sentences come until every word went well', () => {
+    let { state, next } = wrong(play(who(), 3).state);
+    expect([next, state.alt, state.drill, state.tries]).toEqual([false, other, ['gracias', 'mejor'], 1]);
+    ({ state, next } = wrong(state));
+    expect([next, state.tries]).toEqual([false, 2]);
+    // one word went well, the other one still has to
+    ({ state, next } = answerStream(state, { right: true, similar: other, words: ['mejor'] }));
+    expect([next, state.drill]).toEqual([false, ['mejor']]);
+    ({ state, next } = answerStream(state, { right: true, words: [] }));
+    expect(next).toBe(true);
+    expect(state.back).toHaveLength(1);
+  });
+
+  it('but not without end', () => {
+    let step = wrong(play(who(), 3).state);
+    let asked = 1;
+    for (; !step.next; asked++) step = wrong(step.state);
+    expect(asked).toBe(PRACTICE_MAX);
+  });
+
+  it('the sentence comes back after four others, once when it goes well', () => {
+    const { tasks } = play(who(), 20, (n) => n === 2);
+    const same = tasks.map((task, n) => (task.pair[0] === tasks[2].pair[0] ? n : -1)).filter((n) => n >= 0);
+    expect(same).toEqual([2, 2 + BACK_AFTER + 1]);
+    expect(tasks[same[1]]).toMatchObject({ again: true, dir: tasks[2].dir });
+  });
+
+  it('a saved run from before this goes on', () => {
+    const { back: _back, drill: _drill, ...old } = play(who(), 3).state;
+    expect(parseStream(old, DAY, 'es')).toMatchObject({ back: [], drill: [], task: old.task });
+  });
+});
 
 describe('the order', () => {
   it('three well-known sentences, then a fresh word, and only then a new one', () => {

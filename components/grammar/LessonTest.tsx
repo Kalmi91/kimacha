@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import LoadingCat from '@/components/LoadingCat';
 import RoundHeader from '@/components/RoundHeader';
 import { awardXpThen } from '@/lib/xpAward';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
@@ -232,7 +233,7 @@ export default function LessonTest({
 
   if (!strictReady || questions.length === 0) {
     if (phase === 'leaving') return shell(leaveBody, 'leave');
-    return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
+    return shell(<LoadingCat style={styles.centered} />);
   }
 
   // The leave question lies over the question view, which stays mounted under it (a half-typed answer survives "Keep going").

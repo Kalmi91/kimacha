@@ -4,7 +4,8 @@
 // is left does a new word come (Kálmán 2026-12-31: older words first, work ahead for tomorrow). A mistake goes back to the easy ones.
 // Most of the easy sentences also practise a pair of forms that are easily mixed up (lib/sentenceGrammar.ts). How long the
 // sentences are follows lib/sentenceAdapt.ts. The other easy sentence is a line of the conversation that comes next, so that the
-// conversation goes better after the sentences (Kálmán 2026-12-30). Everything here is pure; the screen is components/sentences/SentenceModes.tsx.
+// conversation goes better after the sentences (Kálmán 2026-12-30). After a mistake similar sentences come until they go well, one for
+// each word that went wrong, and the sentence itself is asked again BACK_AFTER sentences later (Kálmán 2027-01-02). Everything here is pure; the screen is components/sentences/SentenceModes.tsx.
 
 import type { PcicItem, PcicLevel } from '@/data/pcic';
 import { asDeLevel } from '@/lib/deForms';
@@ -30,6 +31,11 @@ export const MET_MAX = 3;
 /** How many sentences and words are held back from coming again. */
 const RECENT_SENTENCES = 80;
 const RECENT_WORDS = 4;
+/** After so many other sentences the one that went wrong is asked again. */
+export const BACK_AFTER = 4;
+const BACK_MAX = 8;
+/** So many sentences at most are spent on one mistake: then it goes on, and the sentence still comes back. */
+export const PRACTICE_MAX = 6;
 /** How many missed words are kept. */
 export const MAX_MISSED = 10;
 /** Longer words are hard to spell, and this is not a spelling exercise: they come only when nothing else is left. */
@@ -51,15 +57,23 @@ export interface Task {
   side?: string;
   /** A line of the conversation that comes next. */
   talk?: boolean;
+  /** It went wrong a few sentences ago: does it go now? */
+  again?: boolean;
 }
+
+/** A sentence that went wrong, and how many others still come before it. */
+interface Back { pair: SentencePair; dir: Direction; left: number; topic?: string; side?: string }
 
 export interface Stream {
   v: 1;
   day: string;
   task: Task | null;
-  /** Wrong answers on the sentence on screen, and the similar sentence asked after the first one. */
+  /** Answers given since the sentence on screen went wrong (0 = not answered yet), the similar sentence asked now, and the words
+   *  that still have to go well. */
   tries: number;
   alt: SentencePair | null;
+  drill: string[];
+  back: Back[];
   /** Easy sentences in a row without a mistake. */
   easyRun: number;
   /** Every right answer in a row, and the right ones of the day. */
@@ -88,7 +102,7 @@ export interface Stream {
 }
 
 export const startStream = (day: string): Stream => ({
-  v: 1, day, task: null, tries: 0, alt: null, easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentMeanings: [], recentWords: [],
+  v: 1, day, task: null, tries: 0, alt: null, drill: [], back: [], easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentMeanings: [], recentWords: [],
   topic: null, topicLeft: 0, side: null, topics: [], weak: {}, dir: 'es-en',
 });
 
@@ -350,7 +364,9 @@ export const nextKind = (state: Stream): Kind => {
 /** The state with the next sentence in it; `task` is null when the learner has nothing to build from yet. */
 export function withNextTask(state: Stream, deps: StreamDeps): Stream {
   const wish = nextKind(state);
-  const clean: Stream = { ...state, tries: 0, alt: null };
+  const clean: Stream = { ...state, tries: 0, alt: null, drill: [] };
+  const due = state.back.find((one) => one.left <= 0);
+  if (due) return remember({ ...clean, back: state.back.filter((one) => one !== due) }, { pair: due.pair, dir: due.dir, kind: 'easy', topic: due.topic, side: due.side, again: true });
   const order: Record<Kind, Kind[]> = { easy: ['easy', 'fresh', 'new'], fresh: ['fresh', 'new', 'easy'], new: ['new', 'easy', 'fresh'] };
   const room = Object.keys(state.met).length < MET_MAX;
   // the second time around the sentences may come again
@@ -384,12 +400,15 @@ export interface Answer {
   /** Words of the sentence that went wrong, and the forms that were mixed up. */
   wrongIds?: readonly string[];
   mixed?: string;
-  /** Another sentence with the same difficulty, asked after a first mistake. */
+  /** Another sentence to practise what went wrong, and the words that still have to go well (with the ones in it). */
   similar?: SentencePair | null;
+  words?: readonly string[];
 }
 
+const withBack = (back: readonly Back[], { pair, dir, topic, side }: Task): Back[] => [...back.filter((one) => one.pair[0] !== pair[0]), { pair, dir, left: BACK_AFTER, topic, side }].slice(-BACK_MAX);
+
 /** The sentence on screen was answered. `next`: the sentence is done, `withNextTask` brings the one after it. */
-export function answerStream(state: Stream, { right, wrongIds = [], mixed, similar = null }: Answer): { state: Stream; next: boolean } {
+export function answerStream(state: Stream, { right, wrongIds = [], mixed, similar = null, words = [] }: Answer): { state: Stream; next: boolean } {
   const { task } = state;
   if (!task) return { state, next: true };
   const first = state.tries === 0;
@@ -398,17 +417,20 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
   else if (right && first && task.topic && weak[task.topic]) weak[task.topic] -= 1;
   const counted: Stream = { ...state, weak, right: state.right + (right ? 1 : 0), run: right ? state.run + 1 : 0 };
   const id = task.wordId;
+  const other = similar && state.tries < PRACTICE_MAX - 1 ? { alt: similar, drill: [...words], recent: added(state.recent, similar[0]), recentMeanings: added(state.recentMeanings, similar[1]) } : null;
+  // the sentence is done: the ones that wait to be asked again come one nearer, the one that just went wrong does not
+  const finished = (after: Stream): { state: Stream; next: boolean } => ({ state: { ...after, back: after.back.map((one) => (one.pair[0] === task.pair[0] ? one : { ...one, left: one.left - 1 })) }, next: true });
   if (!right) {
     const missed = [...new Set([...state.missed, ...(id && task.kind === 'fresh' ? [id] : []), ...wrongIds])].slice(-MAX_MISSED);
     // the same forms stay for a while
     const stay = mixed && mixed === state.topic ? { topicLeft: Math.max(2, state.topicLeft) } : {};
     const met = task.kind === 'new' && id ? { ...state.met, [id]: MET_TIMES } : state.met;
     const after: Stream = { ...counted, ...stay, missed, met, easyRun: 0 };
-    const seen = similar ? { recent: added(state.recent, similar[0]), recentMeanings: added(state.recentMeanings, similar[1]) } : {};
-    return first ? { state: { ...after, ...seen, tries: 1, alt: similar }, next: false } : { state: after, next: true };
+    if (other) return { state: { ...after, ...other, back: first ? withBack(after.back, task) : after.back, tries: state.tries + 1 }, next: false };
+    return first ? { state: { ...after, back: withBack(after.back, task), tries: 1, alt: null }, next: false } : finished(after);
   }
-  if (!first) return { state: { ...counted, easyRun: 0 }, next: true };
-  if (task.kind === 'easy') return { state: { ...counted, easyRun: state.easyRun >= EASY_RUN ? 1 : state.easyRun + 1 }, next: true };
+  if (!first) return other ? { state: { ...counted, ...other, easyRun: 0, tries: state.tries + 1 }, next: false } : finished({ ...counted, easyRun: 0 });
+  if (task.kind === 'easy') return finished({ ...counted, easyRun: state.easyRun >= EASY_RUN ? 1 : state.easyRun + 1 });
   const repeated = task.kind === 'fresh' && id ? { ...state.repeated, [id]: (state.repeated[id] ?? 0) + 1 } : state.repeated;
   const met = { ...state.met };
   let done = state.done;
@@ -422,7 +444,7 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
   }
   // after the fresh word the new one, unless enough of them are open; after the new one the easy ones again
   const goOn = task.kind === 'fresh' && Object.keys(met).length < MET_MAX;
-  return { state: { ...counted, met, done, repeated, missed: state.missed.filter((m) => m !== id), easyRun: goOn ? EASY_RUN : 0 }, next: true };
+  return finished({ ...counted, met, done, repeated, missed: state.missed.filter((m) => m !== id), easyRun: goOn ? EASY_RUN : 0 });
 }
 
 /** After a mistake in the forms: another sentence on the same side of the same topic. */
@@ -440,9 +462,10 @@ export function parseStream(raw: unknown, day: string, lang: ModeLang): Stream {
   const s = raw as Partial<Stream> | null;
   if (typeof s !== 'object' || s === null || s.v !== 1) return startStream(day);
   if (![s.missed, s.done, s.recent, s.recentMeanings ?? [], s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak) || !isCounts(s.repeated ?? {})) return startStream(day);
-  const state = { ...startStream(day), ...s } as Stream;
+  const back = (Array.isArray(s.back) ? s.back : []).filter((one) => isPair(one?.pair) && (one.dir === 'en-es' || one.dir === 'es-en') && typeof one.left === 'number');
+  const state = { ...startStream(day), ...s, back, drill: isStrings(s.drill) ? s.drill : [] } as Stream;
   const { task, alt } = state;
   const fits = task === null || (isPair(task.pair) && (task.dir === 'en-es' || task.dir === 'es-en') && ['easy', 'fresh', 'new'].includes(task.kind) && (task.topic === undefined || !!findTopic(lang, task.topic)));
-  const kept: Stream = fits && (alt === null || isPair(alt)) ? state : { ...state, task: null, tries: 0, alt: null };
+  const kept: Stream = fits && (alt === null || isPair(alt)) ? state : { ...state, task: null, tries: 0, alt: null, drill: [] };
   return s.day === day ? kept : { ...kept, day, right: 0, repeated: {} };
 }

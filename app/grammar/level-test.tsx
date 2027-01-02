@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -176,7 +177,7 @@ export default function LevelTestScreen() {
     </View>
   );
 
-  if (!data || !current) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!data || !current) return shell(<LoadingCat style={styles.flex} />);
 
   const ctx = levelTestCtx(data, seed, level, evidence);
   const ids = ctx.topics.map((tp) => tp.id);
@@ -414,7 +415,7 @@ export default function LevelTestScreen() {
     );
   }
 
-  if (!pendingQ) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!pendingQ) return shell(<LoadingCat style={styles.flex} />);
 
   return shell(
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

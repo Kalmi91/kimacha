@@ -4,7 +4,7 @@ import { Text } from '@/components/KText';
 import Colors from '@/constants/Colors';
 import { fontSize, fontWeight, radius, spacing, tapTarget } from '@/constants/Theme';
 import { Card } from '@/components/grammar/Brutal';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import GameFrame, { GameEmpty, GameSummary } from '@/components/practice/GameFrame';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import SpeakButton from '@/components/SpeakButton';
@@ -123,14 +123,13 @@ export default function OppositesGame() {
           {question.options.map((id, i) => {
             const label = oppositeText(findPcicItem(id)!, target);
             const isAnswer = id === question.answer;
-            const isWrongPick = answered && id === picked && !isAnswer;
             return (
               <OptionTile
                 key={id}
                 testID={`opposites-option-${i}`}
                 label={label}
                 accessibilityLabel={label}
-                state={answered && isAnswer ? 'right' : isWrongPick ? 'wrong' : 'idle'}
+                state={answerState(answered, isAnswer, id === picked)}
                 disabled={answered}
                 textStyle={styles.optionText}
                 onPress={() => choose(id)}

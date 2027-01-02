@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import SpeakButton from '@/components/SpeakButton';
 import TypedSentenceCard from '@/components/TypedSentenceCard';
@@ -32,13 +33,16 @@ import { acceptedAnswers, checkTranslation, type SentenceCheck } from '@/lib/sen
 import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
 import { newWordsIn, vocabularyOf, wordCount, type Direction, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
 import { mixedUp } from '@/lib/sentenceGrammar';
+import { politeness } from '@/lib/sentencePolite';
 import { MODE_LEVELS, type SentenceSet } from '@/lib/sentenceSet';
-import { cutSteps, similarTo } from '@/lib/sentenceSimilar';
-import { MAX_MISSED, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps } from '@/lib/sentenceStream';
+import { cutSteps, similarTo, wordsToDrill } from '@/lib/sentenceSimilar';
+import { MAX_MISSED, PRACTICE_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps } from '@/lib/sentenceStream';
 import { buildSentenceQueue, deckSteps, recordTypedWords, type SentenceDeck } from '@/lib/sentenceTab';
 import { answerTalk, currentLine, findTalk, meaningSteps, parseTalkRound, pickTalk, spokenLines, startTalk, type TalkRound } from '@/lib/sentenceTalk';
 import { withoutSlips } from '@/lib/sentenceTypo';
 import { gradeTypedWords } from '@/lib/sentenceTyping';
+import { whyWrong, type Reason } from '@/lib/sentenceWhy';
+import { meaningsFor } from '@/lib/sentenceWordMeaning';
 import { hashString } from '@/lib/shuffle';
 import type { Sm2Card } from '@/lib/sm2';
 import { speak, stop as stopSpeech } from '@/lib/speech';
@@ -291,17 +295,36 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   const mixedIn = (typed: string) => (pair && dir === 'en-es' ? mixedUp(target, pair[0], typed, running ? task?.topic : undefined) : undefined);
 
   // What comes after a mistake: the note under the answer says it, and Next asks it. Asked twice for one answer, it must be the same.
-  const similarMemo = useRef<{ seq: number; typed: string; pair: SentencePair | null } | null>(null);
-  const similarFor = (typed: string): SentencePair | null => {
-    if (!pair || !learner) return null;
+  // `words`: what still has to go well. In the running sentences one word after the other is practised until it does (Kálmán 2027-01-02).
+  const similarMemo = useRef<{ seq: number; typed: string; right: boolean; pair: SentencePair | null; words: string[] } | null>(null);
+  const similarFor = (typed: string, right = false): { pair: SentencePair | null; words: string[] } => {
+    if (!pair || !learner) return { pair: null, words: [] };
     const memo = similarMemo.current;
-    if (memo && memo.seq === seq && memo.typed === typed) return memo.pair;
-    const topic = running ? mixedIn(typed) : undefined;
+    if (memo && memo.seq === seq && memo.typed === typed && memo.right === right) return memo;
+    const { best } = check(typed);
+    const words = running ? wordsToDrill(typed, best, dir === 'en-es' ? target : source, right, stream?.drill) : [];
+    if (right && words.length === 0) return { pair: null, words };
+    const topic = running && !right ? mixedIn(typed) : undefined;
     const found =
       (topic && stream && task?.topic === topic.id ? similarGrammar(depsFor(learner, stream, length.len, talk), stream, topic, task.side) : null) ??
-      similarTo({ pair, typed, best: check(typed).best, dir, vocab: (running && known) || learner.vocab, avoid: running ? stream?.recent : undefined, pairs: set.pairs, source });
-    similarMemo.current = { seq, typed, pair: found };
-    return found;
+      similarTo({ pair, typed, best, words, dir, vocab: (running && known) || learner.vocab, avoid: running ? stream?.recent : undefined, pairs: set.pairs, source });
+    similarMemo.current = { seq, typed, right, pair: found, words };
+    return similarMemo.current;
+  };
+
+  // What kind of mistake it was, in a line or two.
+  const told = (reason: Reason): string => {
+    const means = (word: string, meaning?: string) => (meaning ? `${word} = ${meaning}` : word);
+    if (reason.kind === 'person') return `${reason.right}: ${s.why.persons[reason.who]}. ${reason.typed}: ${s.why.persons[reason.typedWho]}`;
+    if (reason.kind === 'missing') return s.why.missing(means(reason.right, reason.means));
+    if (reason.kind === 'word') return s.why.word(means(reason.right, reason.means), means(reason.typed, reason.typedMeans));
+    if (reason.kind === 'extra') return s.why.extra(reason.typed);
+    return s.why[reason.kind](reason.right, reason.typed);
+  };
+  const reasonsFor = (typed: string): string[] => {
+    if (!pair || !learner) return [];
+    const side = dir === 'en-es' ? target : source;
+    return whyWrong(typed, check(typed).best, { side, ...meaningsFor({ side, target, source, text: pair[0], items: learner.items, level }) }).map(told);
   };
 
   const onResult = (correct: boolean, typed: string) =>
@@ -312,13 +335,14 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
       const state = adapt(length, correct, maxWordsAt(level));
       await saveAdapt(db, pairId, state);
       setLength(state);
-      const similar = correct || tries > 0 ? null : similarFor(typed);
+      // the conversation asks one similar sentence, the running ones go on until every word went well
+      const { pair: similar, words } = (running ? !correct || tries > 0 : !correct && tries === 0) ? similarFor(typed, correct) : { pair: null, words: [] };
       // The same sentence once more copies what was just shown: it earns nothing. A similar one is a new sentence.
       const earns = tries === 0 || alt !== null;
       const credit = () => (earns && dir === 'en-es' ? creditWords(learner, set, pair, typed, correct, strictAccents, correct && (check(typed).slips?.length ?? 0) > 0) : Promise.resolve<string[]>([]));
       // The next step is saved before anything is credited: a kill in between loses a credit, it never pays one twice.
       if (running && latest.current) {
-        const answered = answerStream(latest.current, { right: correct, mixed: correct ? undefined : mixedIn(typed)?.id, similar });
+        const answered = answerStream(latest.current, { right: correct, mixed: correct ? undefined : mixedIn(typed)?.id, similar, words });
         const next = answered.next ? withNextTask(answered.state, depsFor(learner, answered.state, state.len, talk)) : answered.state;
         await saveResumeValue(db, `sentences-stream:${pairId}`, next);
         showStream(next);
@@ -392,7 +416,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   if (loading || !learner) {
     return (
       <View testID="sentence-modes" style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
-        <ActivityIndicator size="large" color={colors.tint} />
+        <LoadingCat />
       </View>
     );
   }
@@ -429,6 +453,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
   const text = pair[0];
   const shown = acceptedAnswers(pair[1])[0];
   const item = task?.wordId ? findPcicItem(task.wordId) : undefined;
+  const polite = target === 'es' && dir === 'en-es' ? politeness(text, shown) : undefined;
   // The empty field says what to do: "Answer in Spanish" in a talk, else "Type the sentence here in ...".
   const field = { en: s.typeEn, es: s.typeEs, hu: s.typeHu, de: s.typeDe };
   const answer = { en: s.answerEn, es: s.answerEs, hu: s.answerHu, de: s.answerDe };
@@ -467,6 +492,7 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
         key={`${mode}-${seq}`}
         top={top}
         sourceSentence={dir === 'en-es' ? shown : text}
+        promptNote={polite && s[polite]}
         targetSentence={dir === 'en-es' ? text : shown}
         check={check}
         placeholder={placeholder}
@@ -485,7 +511,8 @@ export default function SentenceModes({ set, level }: { set: SentenceSet; level:
         gradeButtons
         wrongNote={(typed) => {
           const topic = mixedIn(typed);
-          return [topic && s.rules[topic.id], tries === 0 && (similarFor(typed) ? s.again : s.sameAgain)].filter(Boolean).join('\n');
+          const next = running || tries === 0 ? (similarFor(typed).pair && (!running || tries < PRACTICE_MAX - 1) ? s.again : tries === 0 && s.sameAgain) : undefined;
+          return [...(topic ? [s.rules[topic.id]] : reasonsFor(typed)), next].filter(Boolean).join('\n');
         }}
         speakOnPress
         hideSpeak={!running && dir === 'es-en' && !alt}

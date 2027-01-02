@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, AppState, BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { AppState, BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -354,7 +355,7 @@ export default function MockExamScreen() {
     </Card>
   );
 
-  if (phase === 'loading') return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
+  if (phase === 'loading') return shell(<LoadingCat style={styles.centered} />);
 
   if (phase === 'unavailable' || phase === 'empty' || !exam) {
     return shell(
@@ -547,7 +548,7 @@ export default function MockExamScreen() {
     );
   }
 
-  return shell(<ActivityIndicator style={styles.centered} color={colors.tint} />);
+  return shell(<LoadingCat style={styles.centered} />);
 }
 
 const styles = StyleSheet.create({

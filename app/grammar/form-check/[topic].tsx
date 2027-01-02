@@ -1,8 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import Colors from '@/constants/Colors';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import FitText from '@/components/FitText';
 import CardShell from '@/components/learn/CardShell';
@@ -125,7 +126,7 @@ export default function FormCheckScreen() {
     </View>
   );
 
-  if (loading) return <View style={[styles.container, { backgroundColor: colors.background }]}><ActivityIndicator color={colors.tint} />{feedback}</View>;
+  if (loading) return <View style={[styles.container, { backgroundColor: colors.background }]}><LoadingCat />{feedback}</View>;
 
   if (!current) {
     return (
