@@ -130,6 +130,51 @@ The recordings in `assets/letter-sounds/` are machine-generated speech, made wit
 (github.com/supertone-inc/supertonic; code under the MIT License, model under OpenRAIL-M) by `scripts/letter-sounds.py`. The model
 itself is not part of the app. The Hungarian recordings of the website are made with the same model by `scripts/web-audio.py`.
 
+## Spanish audio stories: Storybooks Canada
+
+These stories in the audiobook list of the Listening tab come from
+[Storybooks Canada](https://www.storybookscanada.ca/stories/es/) (Global Storybooks, built on the African Storybook). Text and
+reading are under a [Creative Commons Attribution](https://creativecommons.org/licenses/by/4.0/) licence; the version that applies
+to a story is named on its page, linked below. The recordings were brought to an even loudness and encoded again.
+Stories under a non-commercial licence are not used.
+
+| Story | Text | Translation | Read by |
+| --- | --- | --- | --- |
+| [¿Qué estás haciendo?](https://www.storybookscanada.ca/stories/es/0008/) | Nina Orange | dohliam | Áurea Vericat |
+| [El cocodrilo hambriento](https://www.storybookscanada.ca/stories/es/0156/) | Christian G. | Karina Vásquez | Áurea Vericat |
+| [El fuego](https://www.storybookscanada.ca/stories/es/0302/) | Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano | Espen Stranger-Johannessen | Áurea Vericat |
+| [¡Me gusta leer!](https://www.storybookscanada.ca/stories/es/0087/) | Letta Machoga | Espen Stranger-Johannessen | Áurea Vericat |
+| [Contando animales](https://www.storybookscanada.ca/stories/es/0327/) | Zanele Buthelezi, Thembani Dladla, Clare Verbeek | Espen Stranger-Johannessen | Áurea Vericat |
+| [Un hombre muy alto](https://www.storybookscanada.ca/stories/es/0001/) | Cornelius Gulere | Karina Vásquez | Áurea Vericat |
+| [Tingi y las vacas](https://www.storybookscanada.ca/stories/es/0210/) | Ingrid Schechter | Espen Stranger-Johannessen | Áurea Vericat |
+| [La Cabra, el Perro y la Vaca](https://www.storybookscanada.ca/stories/es/0004/) | Fabian Wakholi | Karina Vásquez | Áurea Vericat |
+| [¡Zama es genial!](https://www.storybookscanada.ca/stories/es/0095/) | Michael Oguttu | Karina Vásquez | Áurea Vericat |
+| [Niños de cera](https://www.storybookscanada.ca/stories/es/0337/) | Southern African Folktale | Karina Vásquez | Áurea Vericat |
+| [Tom, el vendedor de plátanos](https://www.storybookscanada.ca/stories/es/0296/) | Humphreys Odunga | Karina Vásquez | Áurea Vericat |
+| [Castigo](https://www.storybookscanada.ca/stories/es/0342/) | Adelheid Marie Bwire | Karina Vásquez | Áurea Vericat |
+| [Khalai le habla a las plantas](https://www.storybookscanada.ca/stories/es/0089/) | Ursula Nafula | Karina Vásquez | Áurea Vericat |
+| [La decisión](https://www.storybookscanada.ca/stories/es/0027/) | Ursula Nafula | Karina Vásquez | Áurea Vericat |
+| [¿Por qué los hipopótamos no tienen pelo?](https://www.storybookscanada.ca/stories/es/0111/) | Basilio Gimo, David Ker | Karina Vásquez | Áurea Vericat |
+| [Anansi y la sabiduría](https://www.storybookscanada.ca/stories/es/0006/) | Cuento de Ghana | Felipe Bañados Schwerter | Áurea Vericat |
+| [El Niño Burro](https://www.storybookscanada.ca/stories/es/0201/) | Lindiwe Matshikiza | Karina Vásquez | Áurea Vericat |
+| [El Pollo y el Milpiés](https://www.storybookscanada.ca/stories/es/0141/) | Winny Asara | Karina Vásquez | Áurea Vericat |
+| [La Gallina y el Águila](https://www.storybookscanada.ca/stories/es/0158/) | Ann Nduku | Karina Vásquez | Áurea Vericat |
+| [Nozibele y sus tres cabellos](https://www.storybookscanada.ca/stories/es/0066/) | Tessa Welch | Karina Vásquez | Áurea Vericat |
+| [Una pequeña semilla: la historia de Wangari Maathai](https://www.storybookscanada.ca/stories/es/0110/) | Nicola Rijsdijk | Karina Vásquez | Áurea Vericat |
+| [El día que dejé mi casa para irme a la ciudad](https://www.storybookscanada.ca/stories/es/0324/) | Lesley Koyi, Ursula Nafula | Karina Vásquez | Áurea Vericat |
+| [La canción de Sakima](https://www.storybookscanada.ca/stories/es/0315/) | Ursula Nafula | Karina Vásquez | Áurea Vericat |
+| [Lo que la hermana de Vusi dijo](https://www.storybookscanada.ca/stories/es/0291/) | Nina Orange | Karina Vásquez | Áurea Vericat |
+| [Los plátanos de mi abuela](https://www.storybookscanada.ca/stories/es/0294/) | Ursula Nafula | Karina Vásquez | Áurea Vericat |
+| [De vacaciones con la abuela](https://www.storybookscanada.ca/stories/es/0243/) | Violet Otieno | Karina Vásquez | Áurea Vericat |
+| [La venganza del Pájaro Miel](https://www.storybookscanada.ca/stories/es/0072/) | Zulu folktale | Karina Vásquez | Áurea Vericat |
+| [Magozwe](https://www.storybookscanada.ca/stories/es/0262/) | Lesley Koyi | Karina Vásquez | Áurea Vericat |
+| [Simbegwire](https://www.storybookscanada.ca/stories/es/0052/) | Rukia Nantale | Karina Vásquez | Áurea Vericat |
+
+## Spanish audio story "La casa de la abuela": Supertonic 3
+
+The story was written for Kimacha. Its recordings are machine-generated speech, made with the Supertonic 3 model of Supertone Inc.
+(github.com/supertone-inc/supertonic; code under the MIT License, model under OpenRAIL-M). The model itself is not part of the app.
+
 ## Fonts
 
 The fonts in `assets/fonts/` are bundled so the app themes look the same on every device. The copyright
