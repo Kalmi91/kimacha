@@ -18,7 +18,7 @@ import { sourceFor } from '@/lib/languagePair';
 import { countLearningToday } from '@/lib/learningDay';
 import type { RoundStats } from '@/components/grammar/GrammarDrill';
 import { useDockSlot } from '@/components/learn/DockSlot';
-import { kindSeenKey } from '@/lib/grammar/kindRounds';
+import { kindSeenKey, kindWeakKey, noteWeak } from '@/lib/grammar/kindRounds';
 import { withTopicAliases } from '@/lib/grammar/topicAlias';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
@@ -34,6 +34,7 @@ export const KIND_ORDER: GrammarKind[] = ['choice', 'article', 'match', 'form', 
 
 // one object, so a kind without a row does not change identity on every saved answer
 const NONE_SEEN: Record<string, number> = {};
+const countsIn = (rows: readonly ProgressRow[], key: string) => (rows.find((r) => r.itemId === key)?.data as Record<string, number> | undefined) ?? NONE_SEEN;
 
 export function useGrammarTopic() {
   const { theme } = useTheme();
@@ -177,11 +178,22 @@ export function useGrammarTopic() {
 
   // how many times each item of the current kind has been practised (itemId -> n): the next round takes the least practised
   const kindSeen = useMemo(
-    () => (progressRows.find((r) => r.itemId === kindSeenKey(String(topicId), drillKind))?.data as Record<string, number> | undefined) ?? NONE_SEEN,
+    () => countsIn(progressRows, kindSeenKey(String(topicId), drillKind)),
     [progressRows, topicId, drillKind]
   );
+  // the items that went wrong lately: the hard ones of the next round. The answers of a round are kept until its end: the round on
+  // screen must not change its order.
+  const kindWeak = useMemo(() => countsIn(progressRows, kindWeakKey(String(topicId), drillKind)), [progressRows, topicId, drillKind]);
+  const answersRef = useRef<Record<string, boolean>>({});
+  useEffect(() => {
+    answersRef.current = {};
+  }, [phase, drillKind]);
+  const noteAnswer = (id: string, right: boolean) => {
+    answersRef.current[id] = right && answersRef.current[id] !== false;
+  };
 
   const finish = async (correct: number, total: number, roundItemIds?: string[]) => {
+    const answers = answersRef.current;
     setPrevPct(lessonScoreOf(progressRows));
     setScore({ correct, total });
     setPhase('done');
@@ -203,6 +215,8 @@ export function useGrammarTopic() {
       const updated = { ...kindSeen };
       for (const id of roundItemIds) updated[id] = (updated[id] ?? 0) + 1;
       saveRow(kindSeenKey(String(topicId), drillKind), 'seen', updated);
+      const weak = noteWeak(kindWeak, answers);
+      if (Object.keys(weak).length > 0 || Object.keys(kindWeak).length > 0) saveRow(kindWeakKey(String(topicId), drillKind), 'weak', weak);
     }
   };
 
@@ -228,6 +242,8 @@ export function useGrammarTopic() {
     scrollRef,
     speaking,
     kindSeen,
+    kindWeak,
+    noteAnswer,
     progressRows,
     roundStats,
     setRoundStats,

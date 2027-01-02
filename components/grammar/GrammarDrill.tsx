@@ -29,6 +29,7 @@ import { speechLang } from '@/lib/languages';
 import { buildGrammarRound, grammarRoundItemKind, isChoiceRoundItem, wrongExplanation } from '@/lib/games/grammarChoice';
 import { pickTransformRound, TRANSFORM_ROUND_SIZE } from '@/lib/grammar/transformRounds';
 import { kindRoundSize, pickKindRound } from '@/lib/grammar/kindRounds';
+import { spreadHard } from '@/lib/practice/difficulty';
 import type { KindRun } from '@/lib/grammar/lessonScore';
 import { useGrammarRoundProgress } from '@/lib/grammar/useGrammarRoundProgress';
 import { buildGlossMap } from '@/lib/games/gloss';
@@ -77,6 +78,7 @@ interface Props {
   /** for the feedback context: id of the item currently visible. */
   onItemChange?: (itemId: string) => void;
   onAnswer?: (itemId: string, correct: boolean) => void; // every answered item, for the XP (FB591)
+  kindWeak?: Record<string, number>; // the items that went wrong lately: the hard ones, spread out in the round (kindRounds.ts)
   /** stats of the round at its end (BEFORE onFinish): time, the first mistaken sentence. */
   onRoundStats?: (stats: RoundStats) => void;
   /** the X closing the brutalist header (same as the lesson page's ← button: back to the lesson). */
@@ -154,7 +156,7 @@ function findFormTable(topic: GrammarTopicData, tableId: string): Extract<Lesson
   return topic.body.find((b): b is Extract<LessonBlock, { kind: 'table' }> => b.kind === 'table' && b.id === tableId);
 }
 
-export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish, footer, kinds = CHOICE_ONLY, transformSeen, kindSeen, onItemChange, onAnswer, onRoundStats, onClose, feedback, resume, onProgress }: Props) {
+export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish, footer, kinds = CHOICE_ONLY, transformSeen, kindSeen, kindWeak, onItemChange, onAnswer, onRoundStats, onClose, feedback, resume, onProgress }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -172,11 +174,12 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
   const useTransformRounds = kinds.length === 1 && kinds[0] === 'transform' && transformPool.length > TRANSFORM_ROUND_SIZE;
   const round = useMemo(() => {
     if (useTransformRounds) {
-      return pickTransformRound(transformPool, transformSeen ?? {}, TRANSFORM_ROUND_SIZE, seed).map((item) => ({ item }));
+      const picked = pickTransformRound(transformPool, transformSeen ?? {}, TRANSFORM_ROUND_SIZE, seed);
+      return spreadHard(picked, (item) => (kindWeak?.[item.id] ?? 0) > 0).map((item) => ({ item }));
     }
     const pool = fullRound.filter((r) => kinds.includes(grammarRoundItemKind(r)));
-    return kindSeen && kinds.length === 1 ? pickKindRound(pool, kindSeen, kindRoundSize(kinds[0], pool.length, learnedLang), seed) : pool;
-  }, [useTransformRounds, transformPool, transformSeen, kindSeen, learnedLang, seed, fullRound, kinds]);
+    return kindSeen && kinds.length === 1 ? pickKindRound(pool, kindSeen, kindRoundSize(kinds[0], pool.length, learnedLang), seed, kinds[0] === 'write' ? undefined : kindWeak) : pool; // the writing tasks keep their written order
+  }, [useTransformRounds, transformPool, transformSeen, kindSeen, kindWeak, learnedLang, seed, fullRound, kinds]);
   // id list of the round's items (for saving an unfinished round and for validating
   // the resume) and the round's units: one item is 1 unit, matching is as many as it has
   // pairs (the partial credit is the ratio of right pairs, so the round total is in pairs too).
