@@ -11,6 +11,19 @@ const de: typeof en = {
     retry: 'Erneut versuchen',
     notSaved: 'Das Ergebnis konnte nicht gespeichert werden.',
   },
+  // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
+  steps: {
+    title: 'Hilfst du, Kimacha besser zu machen?',
+    text: 'Die App würde dem Entwickler ohne deinen Namen senden, welche Bildschirme du öffnest, was schiefgeht und wo du aufhörst. Ein zufälliger Code verbindet deine Schritte. Was du schreibst, wird nicht gesendet. Du kannst es jederzeit in den Einstellungen unter Meine Daten ausschalten.',
+    yes: 'Ja',
+    no: 'Nein',
+    more: 'Was wird gesendet?',
+    counts: 'Anonyme Summen',
+    countsHint: 'Welche Aufgaben schwer sind und wo Lernende aufhören, nur für alle zusammengezählt.',
+    trail: 'Meine Schritte teilen',
+    trailHint: 'Deine Schritte der Reihe nach, mit einem zufälligen Code und ohne Namen. Beim Ausschalten werden sie gelöscht.',
+    code: (code: string) => `Dein Code: ${code}`,
+  },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
     auto: 'Automatische Updates',

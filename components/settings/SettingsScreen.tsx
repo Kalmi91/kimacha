@@ -16,7 +16,6 @@ import ScreenFeedback from '@/lib/screenFeedback';
 import { BrutalBox, BrutalSwitch } from '@/components/grammar/Brutal';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import ThemeSwatch from '@/components/skins/ThemeSwatch';
-// version line in Settings, the same tag the feedback rows carry.
 import { exportAppLog } from '@/lib/exportAppLog';
 import { languages, pairLabel, supportedPairs } from '@/lib/languages';
 import { articleOptionsFor } from '@/lib/articlePicker';
@@ -34,10 +33,10 @@ import BetterVoiceRows from '@/components/settings/BetterVoiceRows';
 import SpeakerPickerRows from '@/components/settings/SpeakerPickerRows';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { voiceName, voicePair, type NeuralLang } from '@/lib/neuralVoices';
+import StepsRows from '@/components/settings/StepsRows';
 import { selfUpdateAvailable, versionLabel } from '@/lib/selfUpdate';
 import { reminderAvailable } from '@/lib/dailyReminder';
-import { useNeuralState } from '@/lib/neuralModels';
-import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideGrid } from '@/components/WideColumn';
+import { useNeuralState } from '@/lib/neuralModels'; import { useSpeakerChoices } from '@/lib/voicePreference'; import { useWideGrid } from '@/components/WideColumn';
 import { useWideDialog } from '@/lib/useWideLayout';
 
 const appVersionLabel = versionLabel();
@@ -378,6 +377,7 @@ export default function SettingsScreen({ section = 'home' }: { section?: Setting
         <Text style={[styles.rowArrow, { color: arrowColor }]}>→</Text>
       </Row>
 
+      <StepsRows Row={Row} />
       {/* progress reset with confirmation, per deck and for grammar. */}
       {(resetLevels.length > 0 || hasGrammarProgress) && (
         <Row onPress={() => setResetOpen((o) => !o)}>

@@ -73,16 +73,16 @@ function crashOf() {
   return why.replace(/^.*?: /, '').slice(0, 200);
 }
 
-// The one-time "Four new looks" sheet (since 4.3.0) covers the learn card after an upgrade: tap its Close when it is
+// The one-time sheets ("Four new looks", the question about sharing the steps) cover the learn card after an upgrade: tap Close or No when one is
 // there. A build without the sheet, or a dump that fails, is no error.
 function closeLooksSheet() {
   try {
     const xml = adb(['exec-out', 'uiautomator', 'dump', '/dev/tty'], 45000);
-    const node = (xml.match(/<node [^>]*>/g) || []).find(n => /resource-id="(?:[^"]*:id\/)?looks-sheet-close"/.test(n));
+    const node = (xml.match(/<node [^>]*>/g) || []).find(n => /resource-id="(?:[^"]*:id\/)?(?:looks-sheet-close|steps-no)"/.test(n));
     const b = node && /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(node);
     if (!b) return false;
     adb(['shell', 'input', 'tap', String((+b[1] + +b[3]) >> 1), String((+b[2] + +b[4]) >> 1)]);
-    console.log('closed the "Four new looks" sheet');
+    console.log('closed a one-time sheet');
     return true;
   } catch {
     return false;

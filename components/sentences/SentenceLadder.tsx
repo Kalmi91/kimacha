@@ -66,6 +66,7 @@ import { localDateString } from '@/lib/usageStats';
 import { loadSrsDay } from '@/lib/learn/srsDay';
 import { useScreenLoad } from '@/lib/useScreenLoad';
 import { useSingleFlight } from '@/lib/useSingleFlight';
+import { noteAnswer } from '@/lib/steps';
 
 // Beta tab (Settings -> Beta -> Sentences tab), spec HAROM-JATEK.md 3, FB524. A round = 5 sentences (lib/sentencePick.ts picks
 // them), each on ONE rung of the ladder (lib/sentenceLadder.ts, FB569/FB570) and run through that rung's steps (lib/sentenceSteps.ts):
@@ -307,6 +308,7 @@ export default function SentenceLadder() {
     const entry = currentEntry(round);
     if (!stepNow || !entry) return;
     await runOnce(async () => {
+      noteAnswer('sentences', entry.target, correct);
       // XP: a right sentence earns once per sentence per day, a hard one (8+ words, or above the learner's level) more.
       setEarned(0);
       if (correct && stepNow.kind !== 'newword') {

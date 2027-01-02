@@ -65,7 +65,7 @@ const SPEECH_MUTE =
 // set its once flag before the app loads. An older build does not know the flag.
 // The thank-you popup of a version (components/ThanksPopup.tsx) covered every page the same way from 4.2.34 on, and the check
 // measured the popup instead of the app: every entry of data/thanks.json counts as closed.
-const SEEN_FLAGS = ['kimacha.looksSheetSeen', ...Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'thanks.json'), 'utf8'))).map((v) => `kimacha.thanksSeen.${v}`)];
+const SEEN_FLAGS = ['kimacha.looksSheetSeen', 'kimacha.steps.code', 'kimacha.steps.off', ...Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'thanks.json'), 'utf8'))).map((v) => `kimacha.thanksSeen.${v}`)];
 const NO_ONE_TIME_SHEETS = `try{for(const k of ${JSON.stringify(SEEN_FLAGS)})localStorage.setItem(k,'1')}catch(e){}`;
 // A guest's progress is kept for the next visit (lib/cloud/guestSave.ts), also while the page is being left: removed before the
 // app loads, or a combination would start with the cards and the finished onboarding of the one before it.

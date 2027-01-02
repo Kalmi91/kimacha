@@ -167,6 +167,37 @@ textarea {
 </thead>
 <tbody id="playerRows"></tbody>
 </table>
+<h2>Hányan használják (eszközök, név nélkül)</h2>
+<p id="stepStatus"></p>
+<table>
+<thead>
+<tr><th>Hol</th><th class="num">Ma</th><th class="num">Ezen a héten</th><th class="num">Ebben a hónapban</th><th class="num">Eddig összesen</th></tr>
+</thead>
+<tbody id="useRows"></tbody>
+</table>
+<h2>Hol akadnak el: feladatok (ez és az előző hónap)</h2>
+<table>
+<thead>
+<tr><th>Hol</th><th>Rész</th><th>Feladat</th><th class="num">Rossz</th><th class="num">Jó</th><th class="num">Rossz %</th><th class="num">Itt hagyta abba</th></tr>
+</thead>
+<tbody id="taskRows"></tbody>
+</table>
+<h2>Hol lépnek ki: képernyők</h2>
+<table>
+<thead>
+<tr><th>Hol</th><th>Képernyő</th><th class="num">Megnyitás</th><th class="num">Itt lépett ki</th></tr>
+</thead>
+<tbody id="screenRows"></tbody>
+</table>
+<h2>Egy tanuló útja (aki igent mondott)</h2>
+<label for="trailCode">Kód</label>
+<select id="trailCode"></select>
+<table>
+<thead>
+<tr><th>Mikor</th><th>Rész</th><th>Hol</th><th>Mi történt</th></tr>
+</thead>
+<tbody id="trailRows"></tbody>
+</table>
 <h2>Források (megosztott linkek)</h2>
 <table>
 <thead>
@@ -277,6 +308,83 @@ textarea {
       cell(tr, day(f.lastDay));
       el.appendChild(tr);
     });
+  }
+  var PLACES = { screen: 'Képernyő', words: 'Szavak', grammar: 'Nyelvtan', sentences: 'Mondatok', listening: 'Hallgatás', exam: 'Vizsga' };
+  var HAPPENED = { o: 'megnyitotta', r: 'jó', w: 'rossz', l: 'kilépett', b: 'hamar visszajött' };
+  function platformName(p) {
+    return p === 'web' ? 'web' : 'app';
+  }
+  function fill(id, rows, write) {
+    var el = document.getElementById(id);
+    el.textContent = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      write(tr, r);
+      el.appendChild(tr);
+    });
+  }
+  function adminGet(url, key) {
+    return fetch(url, { headers: { Authorization: 'Bearer ' + key } }).then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    });
+  }
+  function stepsFailed(e) {
+    var status = document.getElementById('stepStatus');
+    status.textContent = 'Hiba: a lépések nem jöttek meg. (' + e.message + ')';
+    status.className = 'error';
+  }
+  function loadTrail(key, code) {
+    fill('trailRows', [], null);
+    if (!code) return;
+    adminGet('/api/admin/trail?code=' + code, key)
+      .then(function (data) {
+        if (document.getElementById('trailCode').value !== code) return;
+        fill('trailRows', data.steps.reverse(), function (tr, s) {
+          cell(tr, when(s[0] * 1000));
+          cell(tr, PLACES[s[1]]);
+          cell(tr, s[2]);
+          cell(tr, HAPPENED[s[3]], s[3] === 'w' || s[3] === 'l' ? 'error' : '');
+        });
+      })
+      .catch(stepsFailed);
+  }
+  function loadSteps(key) {
+    document.getElementById('stepStatus').textContent = '';
+    adminGet('/api/admin/steps', key)
+      .then(function (data) {
+        fill('useRows', data.use, function (tr, u) {
+          cell(tr, platformName(u.platform));
+          [u.today, u.week, u.month, u.all].forEach(function (n) { cell(tr, String(n), 'num'); });
+        });
+        fill('taskRows', data.tasks, function (tr, r) {
+          var all = r.good + r.bad;
+          cell(tr, platformName(r.platform));
+          cell(tr, PLACES[r.place]);
+          cell(tr, r.item);
+          cell(tr, String(r.bad), 'num');
+          cell(tr, String(r.good), 'num');
+          cell(tr, all ? Math.round((100 * r.bad) / all) + '%' : '-', 'num');
+          cell(tr, String(Math.max(0, r.quits)), 'num');
+        });
+        fill('screenRows', data.screens, function (tr, r) {
+          cell(tr, platformName(r.platform));
+          cell(tr, r.item);
+          cell(tr, String(r.good), 'num');
+          cell(tr, String(Math.max(0, r.quits)), 'num');
+        });
+        var select = document.getElementById('trailCode');
+        select.textContent = '';
+        data.trails.forEach(function (t) {
+          var option = document.createElement('option');
+          option.value = t.code;
+          option.textContent = t.code + ' (' + platformName(t.platform) + ', ' + when(t.last) + ')';
+          select.appendChild(option);
+        });
+        select.onchange = function () { loadTrail(key, select.value); };
+        loadTrail(key, select.value);
+      })
+      .catch(stepsFailed);
   }
   function loadCrashes(key) {
     var status = document.getElementById('crashStatus');
@@ -535,6 +643,7 @@ textarea {
           show(data.users);
           showPlayers(data.players);
           showFunnel(data.funnel);
+          loadSteps(key);
           loadCrashes(key);
           adminKey = key;
           newsEl.hidden = false;

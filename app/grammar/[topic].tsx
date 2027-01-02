@@ -35,6 +35,7 @@ import PracticeRound from '@/components/grammar/practice/PracticeRound';
 import { A2_TEST_SIZE } from '@/lib/grammar/a2Practice';
 import { exercisesFinished, practiceFor } from '@/lib/grammar/lessonPractice';
 import ScreenFeedback from '@/lib/screenFeedback';
+import { noteAnswer } from '@/lib/steps';
 import FitText from '@/components/FitText';
 import SpeakButton from '@/components/SpeakButton';
 import { BrutalBox, Sticker, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
@@ -321,7 +322,10 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             transformSeen={kindSeen}
             kindSeen={kindSeen}
             onItemChange={setDrillItemId}
-            onAnswer={(id, ok) => ok && awardXpThen('grammar', id, (points) => setEarned({ id, points }))}
+            onAnswer={(id, ok) => {
+              noteAnswer('grammar', `${topicId}/${id}`, ok);
+              if (ok) awardXpThen('grammar', id, (points) => setEarned({ id, points }));
+            }}
             onRoundStats={setRoundStats}
             onClose={() => setPhase('lesson')}
             feedback={{ level, languagePair: `${contentLang}→${learnedLang}`, currentCard: `grammar:${topicId}:drill${drillItemId ? `:${drillItemId}` : ''}` }}

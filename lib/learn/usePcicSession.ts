@@ -41,6 +41,7 @@ import { arrangeQueue, emptyFatigue, FATIGUE_KEY, isFatigueReview, readFatigue, 
 import { answerLog } from '@/lib/answerLog';
 import { ensureSeeded, recordWordAnswer, restoreWordEntry, type MissedRow } from '@/lib/missedWords';
 import { currentRun, FATIGUE_DETECTOR, FATIGUE_OFFER_KEY, readFatigueOffer, shouldOfferFatigue, type FatigueOffer, type FatigueOfferState } from '@/lib/learn/fatigueDetector';
+import { noteAnswer, takeBackAnswer } from '@/lib/steps';
 
 // How long the level picker sheet takes to close (the RN-web Modal's 250 ms exit animation, which starts about 100 ms late, plus a margin).
 const SHEET_CLOSE_MS = 500;
@@ -608,6 +609,11 @@ export function usePcicSession() {
     if (answerable && focusedRef.current && target === 'hu' && level === 'A1') noteAbcTip(learnedA1Words);
   }, [answerable, answerKey, target, level, learnedA1Words]);
 
+  const stepWord = (id: string) => {
+    const item = findPcicItem(id);
+    return `${target}: ${(item && wordIn(item, target)) ?? id}`;
+  };
+
   const captureThinkMs = () => {
     const timer = thinkRef.current;
     if (!timer) return 0;
@@ -683,6 +689,7 @@ export function usePcicSession() {
       await persistFatigue(updated);
     }
     answerLog.append({ at: answeredAt, pair: languagePair, itemId: current.itemId, thinkMs, knew: g !== 'again' });
+    noteAnswer('words', stepWord(current.itemId), g !== 'again');
     const missedBefore = await recordWordAnswer(current.itemId, g !== 'again', languagePair);
     setLastGraded({ before, after: next, typed: typedAnswer, grade, wasNew, g, counted: true, xp: earned ? { date: earned.date, points } : undefined, fatigueMiss, answerPair: languagePair, answerThinkMs: thinkMs, missedBefore, typeDone: graduates, countedNew });
     setSessionAnswered((n) => n + 1);
@@ -862,6 +869,7 @@ export function usePcicSession() {
     // The floor is 0 because it can be pressed during a session reset (load) too.
     if (entry.counted) {
       answerLog.removeLast(entry.answerPair ?? languagePair, entry.before.itemId);
+      takeBackAnswer('words', stepWord(entry.before.itemId), entry.g !== 'again');
       if (entry.missedBefore !== undefined) await restoreWordEntry(entry.before.itemId, entry.missedBefore);
       thinkRef.current = { key: `${entry.before.itemId}-${cardSeq}-${loadSeq}`, startedAt: Date.now(), thinkMs: entry.answerThinkMs ?? null };
       setSessionAnswered((n) => Math.max(0, n - 1));

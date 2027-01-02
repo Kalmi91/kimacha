@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, useSegments, type ErrorBoundaryProps } from 'expo-router';
+import { Stack, ThemeProvider as NavThemeProvider, DarkTheme, DefaultTheme, router, usePathname, useSegments, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import 'react-native-reanimated';
@@ -45,6 +45,8 @@ import AppErrorBoundary from '@/components/AppErrorBoundary';
 import TroubleScreen from '@/components/TroubleScreen';
 import { collectProcessExits, installErrorLogging, logError } from '@/lib/appDiagnostics';
 import { sendCrashReports } from '@/lib/crashReport';
+import { noteScreen, startSteps } from '@/lib/steps';
+import StepsSheet from '@/components/StepsSheet';
 
 export function ErrorBoundary(props: ErrorBoundaryProps) {
   useEffect(() => { logError('render-error', props.error); }, [props.error]);
@@ -82,6 +84,13 @@ function RootLayout() {
 
   // The weekly leaderboard push (lib/cloud/boardSync.ts); it sends nothing until the learner has joined it.
   useEffect(() => startBoardSync(), []);
+
+  // Which screens and tasks learners get stuck on (lib/steps.ts).
+  const pathname = usePathname();
+  useEffect(() => startSteps(), []);
+  useEffect(() => {
+    if (onboardingDone !== null) noteScreen(pathname);
+  }, [pathname, onboardingDone]);
 
   // On a cold start it returns to the last used tab / lesson (lib/useAppResume.ts).
   const resumeSettled = useAppResume(onboardingDone);
@@ -246,6 +255,7 @@ function RootLayoutNav({ returning, resumeSettled }: { returning: boolean; resum
         )}
         {/* The one-time "Four new looks" sheet: after the thank-you popup, and only once the app is where it resumes to. */}
         <LooksSheet returning={returning} waiting={!resumeSettled || (Platform.OS === 'web' && thanksDue())} />
+        <StepsSheet returning={returning} waiting={!resumeSettled || isLooksSheetDue() || (Platform.OS === 'web' && thanksDue())} />
         {selfUpdateAvailable() && <SelfUpdateSheet waiting={!resumeSettled || (returning && isLooksSheetDue())} />}
       </View>
     </NavThemeProvider>

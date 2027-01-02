@@ -11,6 +11,19 @@ const hu: typeof en = {
     retry: 'Újra',
     notSaved: 'Az eredményt nem sikerült menteni.',
   },
+  // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
+  steps: {
+    title: 'Segítesz jobbá tenni a Kimachát?',
+    text: 'Az app név nélkül elküldené a fejlesztőnek, melyik képernyőt nyitod meg, mit rontasz el, és hol hagyod abba. A lépéseidet egy véletlen kód köti össze. Amit beírsz, azt nem küldi el. Bármikor kikapcsolhatod a Beállításokban, az Adataim alatt.',
+    yes: 'Igen',
+    no: 'Nem',
+    more: 'Mit küld el?',
+    counts: 'Névtelen összesítés',
+    countsHint: 'Melyik feladat nehéz, és hol hagyják abba a tanulók. Csak mindenkié összeadva.',
+    trail: 'A lépéseim megosztása',
+    trailHint: 'A lépéseid sorban, véletlen kóddal, név nélkül. Ha kikapcsolod, töröljük őket.',
+    code: (code: string) => `A kódod: ${code}`,
+  },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
     auto: 'Automatikus frissítés',

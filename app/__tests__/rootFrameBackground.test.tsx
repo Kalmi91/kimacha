@@ -29,6 +29,7 @@ jest.mock('expo-router', () => {
     },
     router: { replace: jest.fn() },
     useSegments: () => ['themes'],
+    usePathname: () => '/themes',
     ErrorBoundary: () => null,
   };
 });

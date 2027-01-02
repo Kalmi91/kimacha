@@ -13,6 +13,7 @@ import { FORGET_SEC, MAX_NAME_FAILS, BOARD_JOINS_PER_DAY, BOARD_RETENTION_DAYS, 
 import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
+import { monthBefore, parseCode, parseSteps, STEP_PLATFORMS, STEPS_BODY_MAX_BYTES, STEPS_KEEP_MONTHS, STEPS_MAX_WRITES_PER_DAY, toStepUse, TRAIL_KEEP_DAYS, type StepUseRow } from './steps';
 import { handleUpdates } from './updates';
 import { handleWordArt } from './wordArt';
 
@@ -156,6 +157,19 @@ export class KimachaUsers extends DurableObject<Env> {
         sig TEXT PRIMARY KEY, version TEXT NOT NULL, platform TEXT NOT NULL, event TEXT NOT NULL, message TEXT NOT NULL, stack TEXT NOT NULL,
         count INTEGER NOT NULL, day_count INTEGER NOT NULL, first_day TEXT NOT NULL, last_day TEXT NOT NULL, notified_day TEXT)`,
     );
+    // Where learners get stuck (steps.ts). `steps` and `step_use` hold sums only; `trails` holds the steps in order of who said yes.
+    // `writes`: the rows written that day, for the daily limit. No rowid: one written row per task, not two.
+    sql.exec(
+      `CREATE TABLE IF NOT EXISTS steps (
+        month TEXT NOT NULL, platform TEXT NOT NULL, place TEXT NOT NULL, item TEXT NOT NULL,
+        good INTEGER NOT NULL, bad INTEGER NOT NULL, quits INTEGER NOT NULL, PRIMARY KEY (month, platform, place, item)) WITHOUT ROWID`,
+    );
+    sql.exec(
+      `CREATE TABLE IF NOT EXISTS step_use (
+        day TEXT NOT NULL, platform TEXT NOT NULL, people INTEGER NOT NULL, week INTEGER NOT NULL, month INTEGER NOT NULL, first_seen INTEGER NOT NULL,
+        writes INTEGER NOT NULL, PRIMARY KEY (day, platform)) WITHOUT ROWID`,
+    );
+    sql.exec('CREATE TABLE IF NOT EXISTS trails (code TEXT NOT NULL, at INTEGER NOT NULL, n INTEGER NOT NULL, platform TEXT NOT NULL, steps TEXT NOT NULL, PRIMARY KEY (code, at, n)) WITHOUT ROWID');
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -192,6 +206,13 @@ export class KimachaUsers extends DurableObject<Env> {
       if (pathname === '/api/admin/stats') return req.method === 'GET' ? this.adminStats(req) : this.wrongMethod();
       if (pathname === '/api/event') return req.method === 'POST' ? this.funnelEvent(await readJson(req)) : this.wrongMethod();
       if (pathname === '/api/crash') return req.method === 'POST' ? await this.crashReport(req) : this.wrongMethod();
+      if (pathname === '/api/steps') {
+        if (req.method === 'POST') return this.addSteps(await readJson(req, STEPS_BODY_MAX_BYTES));
+        if (req.method === 'DELETE') return this.deleteTrail(await readJson(req));
+        return this.wrongMethod();
+      }
+      if (pathname === '/api/admin/steps') return req.method === 'GET' ? this.adminSteps(req) : this.wrongMethod();
+      if (pathname === '/api/admin/trail') return req.method === 'GET' ? this.adminTrail(req) : this.wrongMethod();
       if (pathname === '/api/admin/crashes') return req.method === 'GET' ? this.adminCrashes(req) : this.wrongMethod();
       if (pathname === '/api/news') return req.method === 'GET' ? this.getNews() : this.wrongMethod();
       if (pathname === '/api/admin/news') {
@@ -663,6 +684,80 @@ export class KimachaUsers extends DurableObject<Env> {
       () => false,
     );
     if (!ok) sql.exec('UPDATE crashes SET notified_day = NULL WHERE sig = ?', sig);
+  }
+
+  // Reads and stores nothing about the caller (no address, no header), and does not log.
+  private addSteps(body: unknown): Response {
+    const now = Date.now();
+    const report = parseSteps(body, now);
+    if (!report) return json({ error: 'bad_input' }, 400);
+    const sql = this.ctx.storage.sql;
+    const { platform, use, counts, trail } = report;
+    const day = new Date(now).toISOString().slice(0, 10);
+    const today = sql.exec<{ writes: number }>('SELECT writes FROM step_use WHERE day = ?', day).toArray();
+    const writes = counts.length + (trail ? 1 : 0) + 1;
+    if (today.reduce((sum, r) => sum + r.writes, 0) + writes > STEPS_MAX_WRITES_PER_DAY) return json({ error: 'busy' }, 503);
+    if (today.length === 0) {
+      sql.exec('DELETE FROM steps WHERE month <= ?', monthBefore(day, STEPS_KEEP_MONTHS));
+      sql.exec('DELETE FROM trails WHERE at < ?', now - TRAIL_KEEP_DAYS * 86_400_000);
+    }
+    const flag = (on: boolean | undefined) => (on ? 1 : 0);
+    sql.exec(
+      `INSERT INTO step_use (day, platform, people, week, month, first_seen, writes) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (day, platform) DO UPDATE SET people = people + excluded.people, week = week + excluded.week, month = month + excluded.month,
+        first_seen = first_seen + excluded.first_seen, writes = writes + excluded.writes`,
+      day, platform, flag(use !== null), flag(use?.week), flag(use?.month), flag(use?.first), writes,
+    );
+    for (const c of counts) {
+      sql.exec(
+        `INSERT INTO steps (month, platform, place, item, good, bad, quits) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (month, platform, place, item) DO UPDATE SET good = good + excluded.good, bad = bad + excluded.bad, quits = quits + excluded.quits`,
+        day.slice(0, 7), platform, c.place, c.item, c.good, c.bad, c.left,
+      );
+    }
+    if (trail) {
+      const { n } = sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM trails WHERE code = ? AND at = ?', trail.code, now).toArray()[0];
+      sql.exec('INSERT INTO trails (code, at, n, platform, steps) VALUES (?, ?, ?, ?, ?)', trail.code, now, n, platform, JSON.stringify(trail.steps));
+    }
+    return json({});
+  }
+
+  private deleteTrail(body: unknown): Response {
+    const code = parseCode((body as { code?: unknown } | null)?.code);
+    if (!code) return json({ error: 'bad_input' }, 400);
+    this.ctx.storage.sql.exec('DELETE FROM trails WHERE code = ?', code);
+    return json({});
+  }
+
+  // This month and the one before: the tasks that go wrong or are left the most, the screens that are left the most, and who said yes.
+  private adminSteps(req: Request): Response {
+    if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
+    const sql = this.ctx.storage.sql;
+    const day = new Date().toISOString().slice(0, 10);
+    const top = (platform: string, where: string, order: string, limit: number) =>
+      sql
+        .exec(
+          `SELECT platform, place, item, SUM(good) AS good, SUM(bad) AS bad, SUM(quits) AS quits FROM steps WHERE month >= ? AND platform = ? AND ${where}
+          GROUP BY place, item HAVING SUM(bad) > 0 OR SUM(quits) > 0 ORDER BY ${order} LIMIT ${limit}`,
+          monthBefore(day, 1),
+          platform,
+        )
+        .toArray();
+    return json({
+      use: toStepUse(sql.exec<StepUseRow>('SELECT day, platform, people, week, month, first_seen AS first FROM step_use').toArray(), day),
+      tasks: STEP_PLATFORMS.flatMap((p) => top(p, "place != 'screen'", 'bad DESC, quits DESC, item', 50)),
+      screens: STEP_PLATFORMS.flatMap((p) => top(p, "place = 'screen'", 'quits DESC, item', 25)),
+      trails: sql.exec('SELECT code, MAX(platform) AS platform, MAX(at) AS last FROM trails GROUP BY code ORDER BY last DESC LIMIT 200').toArray(),
+    });
+  }
+
+  // The latest steps of one code, oldest first.
+  private adminTrail(req: Request): Response {
+    if (!adminAuthorized(req.headers.get('Authorization'), this.env.ADMIN_KEY)) return json({ error: 'bad_token' }, 401);
+    const code = parseCode(new URL(req.url).searchParams.get('code'));
+    if (!code) return json({ error: 'bad_input' }, 400);
+    const rows = this.ctx.storage.sql.exec<{ steps: string }>('SELECT steps FROM trails WHERE code = ? ORDER BY at DESC, n DESC LIMIT 30', code).toArray();
+    return json({ steps: rows.reverse().flatMap((r) => JSON.parse(r.steps) as unknown[]) });
   }
 
   private adminCrashes(req: Request): Response {

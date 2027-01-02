@@ -11,6 +11,19 @@ const es: typeof en = {
     retry: 'Reintentar',
     notSaved: 'No se pudo guardar el resultado.',
   },
+  // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
+  steps: {
+    title: '¿Nos ayudas a mejorar Kimacha?',
+    text: 'La app enviaría al desarrollador, sin tu nombre, qué pantallas abres, en qué fallas y dónde lo dejas. Un código al azar une tus pasos. Lo que escribes no se envía. Puedes desactivarlo cuando quieras en Ajustes, en Mis datos.',
+    yes: 'Sí',
+    no: 'No',
+    more: 'Qué se envía',
+    counts: 'Totales anónimos',
+    countsHint: 'Qué ejercicios cuestan y dónde se deja la app, solo sumado entre todos.',
+    trail: 'Compartir mis pasos',
+    trailHint: 'Tus pasos en orden, con un código al azar y sin tu nombre. Si lo desactivas, se borran.',
+    code: (code: string) => `Tu código: ${code}`,
+  },
   // the sideload app that updates itself (components/SelfUpdateSheet.tsx, SelfUpdateRow.tsx)
   selfUpdate: {
     auto: 'Actualización automática',

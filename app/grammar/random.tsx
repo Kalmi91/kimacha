@@ -20,9 +20,7 @@ import type { LessonTestQuestion } from '@/lib/grammar/lessonTest';
 import { hasLesson, syllabusForLevel, syllabusLevels } from '@/lib/grammar/syllabus';
 import {
   GRAMMAR_RANDOM_KEY,
-  META_ITEM_ID,
-  PRACTICE_SIZE,
-  RUN_ITEM_ID,
+  META_ITEM_ID, PRACTICE_SIZE, RUN_ITEM_ID,
   appendEvidence,
   currentPhase,
   evidenceFromRows,
@@ -60,6 +58,7 @@ import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { FEEDBACK_CORNER_BELOW } from '@/components/learn/pcicStyles';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useBackAsksBeforeLeave } from '@/lib/useBackAsksBeforeLeave';
+import { noteAnswer } from '@/lib/steps';
 
 // The random grammar round (Grammar tab): a mixed round (10 check questions on a level ladder -> the
 // check result with the weak topics -> 8 practice questions with an explanation after each -> one re-check
@@ -273,6 +272,7 @@ export default function RandomRoundScreen() {
     setEvidence(nextEvidence);
     setRun(next);
     setEarned(0);
+    noteAnswer('grammar', `${topicId}/${pendingQ.id}`, ok);
     if (ok) awardXpThen(phase === 'practice' ? 'levelPractice' : 'grammar', pendingQ.id, setEarned);
     if (phase === 'practice') setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of });
     else setFeedback({ q: pendingQ, ok, topicId, index: before.index + 1, of: before.of, exam: { phase, given, lookedUp } });

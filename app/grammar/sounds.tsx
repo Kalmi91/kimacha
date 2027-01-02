@@ -27,6 +27,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useLoadOnMount } from '@/lib/useLoadOnMount';
 import { useSessionProgress } from '@/lib/useSessionProgress';
 import { awardXp } from '@/lib/xpAward';
+import { noteAnswer } from '@/lib/steps';
 
 const LANGS: readonly string[] = ['hu', 'es', 'de', 'en'] satisfies Lang[];
 
@@ -114,6 +115,7 @@ function LessonRound({ lesson, contentLang, onClose }: PartProps & { lesson: Sou
       const word = step.kind === 'pair' ? step.said : step.kind === 'build' ? soundWord(step.parts) : '';
       awardXp('grammar', `sounds-${lang}-${lesson.id}:${word}`).catch(() => undefined);
     }
+    if (wrong) noteAnswer('grammar', `sounds-${lang}/${lesson.id}`, wrong.length === 0);
     setRight(nowRight);
     setMixed(nowMixed);
     setAt(at + 1);

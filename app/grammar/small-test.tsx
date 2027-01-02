@@ -16,8 +16,7 @@ import { syllabusForLevel, syllabusLevels, hasLesson } from '@/lib/grammar/sylla
 import { GRAMMAR_RANDOM_KEY, evidenceFromRows, type TopicEvidence } from '@/lib/grammar/randomRound';
 import type { RoundData } from '@/lib/grammar/randomRoundView';
 import {
-  MINI_CHECK_SIZE,
-  LONG_TEST_SIZE,
+  MINI_CHECK_SIZE, LONG_TEST_SIZE,
   abandonRound,
   beginRound,
   closeRound,
@@ -61,6 +60,7 @@ import ExamButton from '@/components/exam/ExamButton';
 import { missOfItem, type GrammarMiss } from '@/lib/grammar/roundMiss';
 import { huPairMap, huPairTexts } from '@/lib/grammar/huPairs';
 import { isMatchItem } from '@/lib/games/content';
+import { noteAnswer } from '@/lib/steps';
 import GrammarResult from '@/components/grammar/GrammarResult';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { DockSlotProvider, useDockSlot } from '@/components/learn/DockSlot';
@@ -289,6 +289,7 @@ function SmallTestLevel() {
     const cur = stRef.current?.run?.current;
     const v = viewRef.current;
     if (!cur || !v || !stRef.current) return;
+    noteAnswer('grammar', `${cur.topic}/${cur.qid}`, ok);
     const written = evidenceOf(data, seedRef.current, v, evRef.current, cur, ok);
     if (written) {
       evRef.current = written.map;

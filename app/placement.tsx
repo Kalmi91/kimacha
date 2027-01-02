@@ -32,6 +32,7 @@ import { isRightTranslation } from '@/lib/learn/otherCardWord';
 import { placementAnswer, placementAnyCorrect, placementBreakdown, placementFinish, placementStart, type PlacementState } from '@/lib/exam/placement';
 import { saveKnownWords } from '@/lib/exam/placementKnown';
 import { buildTypingQuestions, needsTypingRound, suggestedLevel, type PlacementTypingQuestion } from '@/lib/exam/placementTyping';
+import { noteAnswer } from '@/lib/steps';
 import {
   buildPlacementQuestion,
   placementLevels,
@@ -121,6 +122,7 @@ export default function PlacementScreen() {
 
   const answered = (correct: boolean) => {
     if (!run || !run.question || run.placement.done) return;
+    noteAnswer('exam', `placement ${run.placement.current}/${run.question.kind}`, correct);
     const used = [...run.used, placementQuestionKey(run.question)];
     const correctWords = correct && run.question.kind === 'word' ? [...run.correctWords, run.question.itemId] : run.correctWords;
     let placement = placementAnswer(run.placement, correct);
