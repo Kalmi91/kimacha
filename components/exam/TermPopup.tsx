@@ -16,8 +16,9 @@ export default function TermPopup({ definition, shown, onShow, onClose }: { defi
   const s = t().grammar;
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose}>
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }, modalInsets.overlay(spacing.lg)]}>
-        <View testID="exam-term-popup" accessibilityViewIsModal style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      {/* a tap outside closes it */}
+      <Pressable testID="exam-term-outside" accessible={false} onPress={onClose} style={[styles.backdrop, { backgroundColor: colors.overlay }, modalInsets.overlay(spacing.lg)]}>
+        <View testID="exam-term-popup" accessibilityViewIsModal onStartShouldSetResponder={() => true} style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           {shown ? (
             <>
               <Text testID="exam-term-definition" style={[styles.text, { color: colors.text }]}>{definition}</Text>
@@ -40,7 +41,7 @@ export default function TermPopup({ definition, shown, onShow, onClose }: { defi
             </>
           )}
         </View>
-      </View>
+      </Pressable>
     </Modal>
   );
 }

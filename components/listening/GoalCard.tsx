@@ -62,8 +62,9 @@ function GoalPopup({ goal, onClose }: { goal: number; onClose: () => void }) {
   );
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose}>
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }, modalInsets.overlay(spacing.lg)]}>
-        <View testID="listening-goal-popup" accessibilityViewIsModal style={[styles.popup, themedEdgeStyle(g), { backgroundColor: colors.card, borderColor: colors.border }]}>
+      {/* a tap outside closes it */}
+      <Pressable testID="listening-goal-outside" accessible={false} onPress={onClose} style={[styles.backdrop, { backgroundColor: colors.overlay }, modalInsets.overlay(spacing.lg)]}>
+        <View testID="listening-goal-popup" accessibilityViewIsModal onStartShouldSetResponder={() => true} style={[styles.popup, themedEdgeStyle(g), { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{s.goalSet}</Text>
           <View style={styles.stepper}>
             {button('less', `−${GOAL_STEP}`, s.goalMinutes(goal - GOAL_STEP), false, goal <= GOAL_MIN, () => setGoal(goal - GOAL_STEP))}
@@ -75,7 +76,7 @@ function GoalPopup({ goal, onClose }: { goal: number; onClose: () => void }) {
             <Text style={[styles.face, { color: colors.onTint }]}>{s.goalOk}</Text>
           </Pressable>
         </View>
-      </View>
+      </Pressable>
     </Modal>
   );
 }
