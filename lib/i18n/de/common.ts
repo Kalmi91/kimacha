@@ -14,7 +14,7 @@ const de: typeof en = {
   // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
   steps: {
     title: 'Hilfst du, Kimacha besser zu machen?',
-    text: 'Die App würde dem Entwickler ohne deinen Namen senden, welche Bildschirme du öffnest, was schiefgeht und wo du aufhörst. Ein zufälliger Code verbindet deine Schritte. Was du schreibst, wird nicht gesendet. Du kannst es jederzeit in den Einstellungen unter Meine Daten ausschalten.',
+    text: 'Die App würde dem Entwickler deine Schritte der Reihe nach senden, ohne deinen Namen und unter einem zufälligen Code: welche Bildschirme du öffnest, was schiefgeht und wo du aufhörst. Was du schreibst, wird nicht gesendet. Wenn du Nein sagst, läuft nur die anonyme Zählung aller zusammen weiter. Beides kannst du in den Einstellungen unter Meine Daten ausschalten.',
     yes: 'Ja',
     no: 'Nein',
     more: 'Was wird gesendet?',

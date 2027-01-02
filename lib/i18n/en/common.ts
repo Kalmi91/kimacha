@@ -12,7 +12,7 @@ export default {
   // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
   steps: {
     title: 'Help make Kimacha better?',
-    text: 'The app would send the developer, without your name, which screens you open, which tasks go wrong and where you stop. A random code ties your steps together. What you type is not sent. You can turn it off any time in Settings, under My data.',
+    text: 'The app would send the developer your steps in order, without your name, under a random code: which screens you open, what goes wrong and where you stop. What you type is not sent. If you say no, only anonymous totals of all learners together are still counted. You can turn both off in Settings, under My data.',
     yes: 'Yes',
     no: 'No',
     more: 'What is sent',
