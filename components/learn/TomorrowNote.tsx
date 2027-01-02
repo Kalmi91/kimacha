@@ -5,7 +5,7 @@ import { Text } from '@/components/KText';
 import { ActionButton } from '@/components/grammar/Themed';
 import Colors from '@/constants/Colors';
 import { fontSize, spacing } from '@/constants/Theme';
-import { reminderAvailable, useDailyReminder } from '@/lib/dailyReminder';
+import { phoneReminder, useDailyReminder } from '@/lib/dailyReminder';
 import { t } from '@/lib/i18n';
 import { recallDue, type FlowRow } from '@/lib/learn/a1Flow';
 import { addDays, type Sm2Card } from '@/lib/sm2';
@@ -42,7 +42,7 @@ export default function TomorrowNote({ cards, srsDay, parked, flowRows, today, c
   const colors = Colors[theme];
   const s = t().pcic;
   const reminder = useDailyReminder();
-  const [offered] = useState(() => reminderAvailable() && !reminder.on);
+  const [offered] = useState(() => phoneReminder() && !reminder.on);
   const n = dueTomorrow(cards.values(), srsDay, parked, flowRows, today);
   if (n === 0 && !offered) return null;
   return (

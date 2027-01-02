@@ -26,7 +26,7 @@ Contact: <a href="https://github.com/Kalmi91/kimacha/issues">https://github.com/
 Last updated: 2 January 2027</p>
 
 <p>Kimacha is a language-learning app. In short: apart from an optional weekly leaderboard,
-the forum of the web version, the anonymous visit counters of the web version, anonymous totals of how the app is used, your own steps if you agree to share them, and anonymous crash reports (all in section 2), the app collects no personal data and makes no network requests of its own, and the Android app
+the forum of the web version, the optional daily reminder of the web version, the anonymous visit counters of the web version, anonymous totals of how the app is used, your own steps if you agree to share them, and anonymous crash reports (all in section 2), the app collects no personal data and makes no network requests of its own, and the Android app
 has no accounts. The app has no ads, no advertising identifiers and no analytics or tracking SDKs from other companies. This policy
 describes exactly what that means.</p>
 
@@ -75,6 +75,14 @@ your nickname, removed, write to the contact address above. Deleting a message a
 The developer can block an account from writing. To enforce daily limits, the server counts messages and nickname tries per account
 and per IP address, and reports per account, for the current day (UTC); these counts, and the address with them,
 are deleted at the first forum write after that day. The Android app has no forum. Please do not write personal information in the forum.</p>
+
+<p><strong>Daily reminder in the browser (web version only, optional).</strong> It is off until you turn it on and your
+browser asks for your permission. The server then keeps the address your browser's own notification service (of Google, Apple, Mozilla or Microsoft)
+gave for this browser, the time of the next reminder and how many are left. It is not connected to your account or your
+name. The reminder itself carries no text; the browser shows a text stored on your device. The address is deleted when you turn the reminder off in
+Settings, when you take the permission back, or after seven reminders without a visit. To limit abuse, the server counts new
+reminders per IP address for the current day (UTC); the counts are deleted at the first new reminder after that day. The reminder in your own calendar sends nothing to the
+server.</p>
 
 <p><strong>Anonymous visit counters (website and web version only).</strong> The Kimacha website and the web version of the app count how many visitors arrive from each link the developer has shared, and how many of them reach these steps: visiting the website, opening the app, starting to use it, answering five cards, creating an account, and coming back on a later day. When you reach a step, your browser sends the Kimacha server only the name of the step and the short label of the link you arrived from (for example the label of one post), or the word <em>direct</em> if there was none. The server adds one to that label's total for the day. It stores no identifier, no IP address and nothing else about you or your device with these totals, so they cannot be linked to a person. To send each step only once, your browser keeps the label and a few markers in its own local storage; clearing the site data removes them. Cloudflare, which hosts the website and the web version, also counts page views there with its own Web Analytics script: it records the address of the page, the site you came from, your country, browser, operating system and device type, and how fast the page loaded; according to Cloudflare it uses no cookies or local storage, does not store your IP address and does not track individual visitors. The Android app sends none of this.</p>
 

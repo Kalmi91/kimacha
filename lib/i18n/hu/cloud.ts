@@ -27,6 +27,9 @@ const hu: typeof en = {
     welcomeCancel: 'Mégse',
     saveWords: 'Mentem a szavaimat',
     saveNote: 'Fiókkal bármelyik eszközön folytathatod. Nélküle a szavaid csak ebben a böngészőben maradnak meg.',
+    // the daily reminder as a browser notification (lib/webPush.ts)
+    pushAsk: 'Értesítés ebben a böngészőben',
+    pushDenied: 'Az értesítést nem sikerült bekapcsolni. Engedélyezd az oldal értesítéseit a böngészőben, aztán próbáld újra.',
     // the daily event in the learner's own calendar (components/learn/CalendarReminder.tsx)
     calendarAsk: 'Emlékeztess minden nap',
     calendarNever: 'Nem kérem, többet ne jelenjen meg',

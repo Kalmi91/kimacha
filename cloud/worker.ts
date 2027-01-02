@@ -14,6 +14,7 @@ import type { AdminPlayerRow, AdminUserRow, FunnelRow } from './logic';
 import { CRASH_MAX_BODY_BYTES, CRASH_MAX_NEW_PER_DAY, CRASH_MAX_NOTICES_PER_DAY, CRASH_MAX_REPORTS_PER_DAY, CRASH_MAX_ROWS, CRASH_RETENTION_DAYS, crashNotice, crashSig, isAppDown, parseCrash } from './crash';
 import type { Crash } from './crash';
 import { fixFirst, parseCode, parseSteps, SCREEN_FIELDS, STEP_PLATFORMS, STEPS_BODY_MAX_BYTES, STEPS_KEEP_WEEKS, STEPS_MAX_WRITES_PER_DAY, TASK_FIELDS, toStepUse, TRAIL_KEEP_DAYS, weekStart, type StepUseRow, type TaskRow } from './steps';
+import * as push from './push';
 import { handleUpdates } from './updates';
 import { handleWordArt } from './wordArt';
 
@@ -214,6 +215,8 @@ export class KimachaUsers extends DurableObject<Env> {
       if (pathname === '/api/admin/trail') return req.method === 'GET' ? this.adminTrail(req) : this.wrongMethod();
       if (pathname === '/api/admin/crashes') return req.method === 'GET' ? this.adminCrashes(req) : this.wrongMethod();
       if (pathname === '/api/news') return req.method === 'GET' ? this.getNews() : this.wrongMethod();
+      if (pathname === '/api/push/key') return req.method === 'GET' ? json({ key: (await this.serial(() => push.pushKey(this.pushSql()))).publicKey }) : this.wrongMethod();
+      if (pathname === '/api/push') return req.method === 'POST' || req.method === 'DELETE' ? await this.pushReminder(req, await readJson(req)) : this.wrongMethod();
       if (pathname === '/api/admin/news') {
         if (req.method === 'POST') return this.postNews(req, await readJson(req));
         if (req.method === 'DELETE') return this.deleteNews(req);
@@ -252,6 +255,35 @@ export class KimachaUsers extends DurableObject<Env> {
     } catch (e) {
       if (e instanceof BodyTooLarge) return json({ error: 'too_large' }, 413);
       return json({ error: 'server_error' }, 500);
+    }
+  }
+
+  // The daily reminder of one browser (push.ts): set or moved (POST), or taken back (DELETE).
+  private async pushReminder(req: Request, body: unknown): Promise<Response> {
+    const sql = this.pushSql();
+    const reply = req.method === 'POST' ? push.subscribe(sql, this.address(req), body, Date.now()) : push.unsubscribe(sql, body);
+    await this.planPush();
+    return this.send(reply);
+  }
+
+  // The tables of push.ts are made at the first use of it.
+  private pushSql(): SqlStorage {
+    push.createPushTables(this.ctx.storage.sql);
+    return this.ctx.storage.sql;
+  }
+
+  /** The alarm goes off when the next reminder is due. */
+  private async planPush(): Promise<void> {
+    const at = push.nextDue(this.ctx.storage.sql);
+    if (at === null) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(Math.max(at, Date.now() + 1000));
+  }
+
+  async alarm(): Promise<void> {
+    try {
+      await push.sendDue(this.pushSql(), Date.now());
+    } finally {
+      await this.planPush();
     }
   }
 

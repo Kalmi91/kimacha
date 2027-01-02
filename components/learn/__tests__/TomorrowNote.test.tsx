@@ -6,7 +6,7 @@ import type { Sm2Card } from '@/lib/sm2';
 let mockAvailable = false;
 const mockSet = jest.fn(async (_on: boolean) => {});
 jest.mock('@/lib/dailyReminder', () => ({
-  reminderAvailable: () => mockAvailable,
+  phoneReminder: () => mockAvailable,
   useDailyReminder: () => ({ on: false, denied: false, set: mockSet }),
 }));
 
