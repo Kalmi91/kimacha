@@ -8,7 +8,7 @@ import { TOPICS, findTopic, mixedUp, sideOf } from '@/lib/sentenceGrammar';
 import { vocabularyOf, wordCount, type ModeLang } from '@/lib/sentenceGrow';
 import { sentenceSetFor } from '@/lib/sentenceSet';
 import { EASY_BEFORE_HARD } from '@/lib/practice/difficulty';
-import { MET_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, nextKind, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
+import { BACK_AFTER, MET_MAX, PRACTICE_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, nextKind, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
 import { isSlip, withoutSlips } from '@/lib/sentenceTypo';
 import { mulberry32 } from '@/lib/shuffle';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
@@ -57,6 +57,46 @@ function play(who: ReturnType<typeof learner>, count: number, wrong: (n: number)
 
 afterAll(() => setPcicTarget('es', 'en'));
 
+describe('after a mistake', () => {
+  const who = () => learner('es', 'en', 'A1', 200);
+  const other: [string, string] = ['Gracias, mamá.', 'Thanks, mom.'];
+  const wrong = (state: Stream, words = ['gracias', 'mejor']) => answerStream(state, { right: false, similar: other, words });
+
+  it('similar sentences come until every word went well', () => {
+    let { state, next } = wrong(play(who(), 3).state);
+    expect([next, state.alt, state.drill, state.tries]).toEqual([false, other, ['gracias', 'mejor'], 1]);
+    ({ state, next } = wrong(state));
+    expect([next, state.tries]).toEqual([false, 2]);
+    // one word went well, the other one still has to
+    ({ state, next } = answerStream(state, { right: true, similar: other, words: ['mejor'] }));
+    expect([next, state.drill]).toEqual([false, ['mejor']]);
+    ({ state, next } = answerStream(state, { right: true, words: [] }));
+    expect(next).toBe(true);
+    expect(state.back).toHaveLength(1);
+  });
+
+  it('but not without end', () => {
+    let step = wrong(play(who(), 3).state);
+    let asked = 1;
+    for (; !step.next; asked++) step = wrong(step.state);
+    expect(asked).toBe(PRACTICE_MAX);
+  });
+
+  it('the sentence comes back after four others, once when it goes well', () => {
+    const { tasks } = play(who(), 20, (n) => n === 2);
+    const same = tasks.map((task, n) => (task.pair[0] === tasks[2].pair[0] ? n : -1)).filter((n) => n >= 0);
+    expect(same).toEqual([2, 2 + BACK_AFTER + 1]);
+    expect(tasks[same[1]]).toMatchObject({ again: true, dir: tasks[2].dir });
+    // it is the hard one of its run: easy ones follow, no second hard one
+    expect(tasks.slice(same[1] + 1, same[1] + 3).map((task) => task.kind)).toEqual(['easy', 'easy']);
+  });
+
+  it('a saved run from before this goes on', () => {
+    const { back: _back, drill: _drill, ...old } = play(who(), 3).state;
+    expect(parseStream(old, DAY, 'es')).toMatchObject({ back: [], drill: [], task: old.task });
+  });
+});
+
 describe('the order', () => {
   it('four well-known sentences, then one hard one: a fresh word and a new one in turn; who gets all right meets them sooner', () => {
     const who = learner('es', 'en', 'A1', 300);
@@ -71,9 +111,10 @@ describe('the order', () => {
     expect(tasks[9].dir).toBe('es-en');
   });
 
-  it('a mistake goes back to the well-known ones', () => {
-    const { tasks } = play(learner('es', 'en', 'A1', 300), 9, (n) => n === 2 || n === 7);
-    expect(tasks.map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'fresh', 'easy']);
+  it('a mistake goes back to the well-known ones, and the sentence that comes back is the hard one after them', () => {
+    const { tasks } = play(learner('es', 'en', 'A1', 300), 13, (n) => n === 2);
+    expect(tasks.slice(0, 12).map((t) => (t.again ? 'again' : t.kind))).toEqual([...Array(7).fill('easy'), 'again', ...Array(3).fill('easy'), tasks[11].kind]);
+    expect(tasks.slice(8).some((t) => t.kind !== 'easy')).toBe(true);
   });
 
   it('someone who makes many mistakes gets more easy ones before a hard one', () => {

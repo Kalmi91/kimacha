@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -117,7 +118,7 @@ export default function BigTestScreen() {
   }, []);
 
   const shell = (children: ReactNode) => <View style={[styles.screen, { backgroundColor: colors.background }]}>{children}</View>;
-  if (!ctx) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!ctx) return shell(<LoadingCat style={styles.flex} />);
 
   const pair = `${ctx.contentLang}→${ctx.learnedLang}`;
   // the screen shows the stored result when there is no run (the card's "Last result" line opens it)
@@ -254,7 +255,7 @@ export default function BigTestScreen() {
     );
   }
 
-  if (!run || !level) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!run || !level) return shell(<LoadingCat style={styles.flex} />);
 
   // State C: the end of a level
   if (run.phase === 'levelEnd') {
@@ -289,7 +290,7 @@ export default function BigTestScreen() {
     );
   }
 
-  if (!item) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!item) return shell(<LoadingCat style={styles.flex} />);
 
   // States A and B: a question, then the same screen with the options locked
   const answered = run.phase === 'answered';

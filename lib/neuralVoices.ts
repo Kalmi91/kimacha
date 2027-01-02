@@ -133,10 +133,10 @@ export const LEGACY_SENTENCES_KEY = 'legacy-sentences';
 // is { version, engine, files: { es: { "<g>|<key>": "es/<g>/<hash>.mp3" }, en: { ... } } }, g = f | m, key = packKey(text).
 // An empty URL keeps today's behavior: the item is not required and nothing is downloaded.
 // v3 (2026-11-17) re-records v2 with the deck sentences changed since v2; v2 and v1 stay readable
-// (LEGACY_SENTENCE_PACK_DIRS). The size is the v6 archive's (v5 with the sentences corrected in the word check re-recorded), packed 2026-12-27.
+// (LEGACY_SENTENCE_PACK_DIRS). The size is the v7 archive's (v6 with the sentence of "el cepillo" re-recorded), packed 2027-01-02.
 export const SENTENCES_KEY = 'sentences';
-export const SENTENCE_PACK_BYTES = 543425491;
-export const SENTENCE_PACK_URL = 'https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v6/kimacha-tts-sentences-v6.tar.bz2';
+export const SENTENCE_PACK_BYTES = 543407220;
+export const SENTENCE_PACK_URL = 'https://github.com/Kalmi91/kimacha/releases/download/tts-sentences-v7/kimacha-tts-sentences-v7.tar.bz2';
 export const SENTENCE_PACK_DIR = 'kimacha-tts-sentences-v3';
 export const LEGACY_SENTENCE_PACK_DIRS = ['kimacha-tts-sentences-v2', 'kimacha-tts-sentences-v1'] as const;
 

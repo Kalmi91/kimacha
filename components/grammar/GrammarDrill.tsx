@@ -39,6 +39,7 @@ import GlossText from '@/components/games/GlossText';
 import { GlossRuns, useLessonGloss } from '@/components/grammar/LessonGloss';
 import RoundHeader from '@/components/RoundHeader';
 import SpeakButton from '@/components/SpeakButton';
+import WebSoundHint from '@/components/learn/WebSoundHint';
 import OptionTile, { answerState } from '@/components/OptionTile';
 import { BrutalBox, mutedColor, themedDockPad, softTitleStyle, softCaseStyle } from '@/components/grammar/Brutal';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
@@ -375,10 +376,10 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
 
   // replay of the sentence the automatic play speaks (gap item, correct option filled in); only after the answer,
   // before it the spoken sentence would give the answer away.
-  const replay =
-    answered && !marking
-      ? () => say(current.item.sentence.replace('___', current.options[current.correctIndex]), learnedLang)
-      : undefined;
+  const spoken = answered && !marking ? current.item.sentence.replace('___', current.options[current.correctIndex]) : undefined;
+  const replay = spoken !== undefined ? () => say(spoken, learnedLang) : undefined;
+  // "No sound?" (feedback row 923): when the browser cannot speak it, the reason stands by the speaker
+  const soundHint = spoken !== undefined && <WebSoundHint texts={{ [learnedLang]: spoken }} color={colors.warning} ground={g.brutal ? g.bg : undefined} />;
 
   // the badge only shows on the gap branch (choice); the mark item
   // has no `tense` field (lessonTypes.ts).
@@ -487,6 +488,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
             ))}
           </AnswerFeedbackBox>
           {replay ? <SpeakButton testID="choice-speak" onPress={replay} brutalStyle={styles.formSpeakBrutal} /> : null}
+          {soundHint}
           </>
         ) : null}
         {answered ? (
@@ -585,6 +587,7 @@ export default function GrammarDrill({ topic, learnedLang, contentLang, onFinish
             />
           ))}
           {replay ? <SpeakButton testID="choice-speak" onPress={replay} style={styles.formSpeak} iconStyle={styles.formSpeakIcon} /> : null}
+          {soundHint}
           {footer}
         </AnswerFeedbackBox>
       ) : null}

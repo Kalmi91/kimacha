@@ -3,6 +3,8 @@ import { Platform } from 'react-native';
 import type { DB } from '@/lib/database';
 import { hasLesson } from '@/lib/grammar/syllabus';
 import { hasSmallTest } from '@/lib/grammar/levelTestRoute';
+import type { Lang } from '@/lib/languagePair';
+import { hasSpeaking } from '@/lib/speech/stories';
 
 // The app saves the last resumable place (tab, grammar lesson and its table exercise), and on cold start
 // (also when returning from the background, if Android killed the process) steps back to it, so that quitting
@@ -15,14 +17,18 @@ const RESUME_ITEM_ID = 'route';
 // The web DB lives in memory (lost on reload), so the web build keeps the place in localStorage.
 const WEB_KEY = 'kimacha-resume';
 
-const TAB_PATHS = new Set(['/course', '/stats', '/settings']);
+// Every tab but Learn ('/'). Sentences, Listening, Speaking, Practice and Community were missing until 2027-01-02: who left the app on one
+// of them was put back on another tab.
+const TAB_PATHS = new Set(['/course', '/sentences', '/listening', '/speak', '/practice', '/stats', '/community', '/settings']);
+/** A tab that is not in the tab bar here (app/(tabs)/_layout.tsx) is not opened. */
+const tabHere = (path: string, lang: string): boolean => (path === '/speak' ? hasSpeaking(lang as Lang) : path !== '/community' || Platform.OS === 'web');
 // A table group's practice is the deck with its tables (`?tables=a,b`, app/grammar/[topic].tsx); without them it is the whole lesson deck.
 const DECK_RE = /^\/grammar\/deck\/([^/?]+)(?:\?tables=(.*))?$/;
 const TABLES_RE = /^[^,?&#/\s]+(,[^,?&#/\s]+)*$/;
 const LESSON_RE = /^\/grammar\/([^/]+)$/;
 const SMALL_TEST_RE = /^\/grammar\/small-test\?level=([a-z0-9]+)$/;
 
-/** The place to save, from the expo-router pathname: the Learn tab ('/'), the three other tabs, the grammar lesson and its
+/** The place to save, from the expo-router pathname: the Learn tab ('/'), the other tabs, the grammar lesson and its
  *  table exercise. Every other screen is not resumable: null (the previously saved place stays). */
 export function resumablePath(pathname: string, level?: string, tables?: string): string | null {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
@@ -46,7 +52,7 @@ export function resumablePath(pathname: string, level?: string, tables?: string)
 export function resumeSteps(saved: string | null, lang: string): string[] {
   const path = saved ? resumablePath(saved) : null;
   if (!path || path === '/') return [];
-  if (TAB_PATHS.has(path)) return [`/(tabs)${path}`];
+  if (TAB_PATHS.has(path)) return tabHere(path, lang) ? [`/(tabs)${path}`] : [];
   if (SMALL_TEST_RE.test(path)) return ['/(tabs)/course', path];
   const deck = DECK_RE.exec(path);
   const topicId = (deck ?? LESSON_RE.exec(path))?.[1];
