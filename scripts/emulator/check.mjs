@@ -107,9 +107,9 @@ async function typingRun({ d, app, report, apps }) {
       if (!(await app.shown())) return fault(`start ${i}: the app showed nothing`);
       for (const f of await app.typing({ hold: 500 })) await fault(`start ${i}: ${f}`);
     }
-    // how often Android told a wrong height (lib/keyboardHeight.ts): with none the race did not come up in this run
-    const early = (await d.sh('logcat -d -b main -s ReactNativeJS:W')).split('\n').filter((l) => l.includes('keyboard: reported height'));
-    console.log(`  wrong keyboard heights from Android so far: ${early.length}${early.length ? `, the last: ${early.at(-1).replace(/^.*keyboard: /, '')}` : ''}`);
+    // how often Android told a wrong height (lib/keyboardHeight.ts) or nothing (lib/learn/useReaskOnTap.ts): with none the race did not come up in this run
+    const early = (await d.sh('logcat -d -b main -s ReactNativeJS:W')).split('\n').filter((l) => l.includes('keyboard: '));
+    console.log(`  missing or wrong keyboard events so far: ${early.length}${early.length ? `, the last: ${early.at(-1).replace(/^.*keyboard: /, '')}` : ''}`);
     await learn('es');
   });
 
