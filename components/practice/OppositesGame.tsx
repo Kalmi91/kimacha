@@ -123,7 +123,6 @@ export default function OppositesGame() {
           {question.options.map((id, i) => {
             const label = oppositeText(findPcicItem(id)!, target);
             const isAnswer = id === question.answer;
-            const isWrongPick = answered && id === picked && !isAnswer;
             return (
               <OptionTile
                 key={id}
