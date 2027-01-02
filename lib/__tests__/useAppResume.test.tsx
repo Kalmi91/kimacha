@@ -12,7 +12,7 @@ jest.mock('expo-router', () => ({
   useGlobalSearchParams: () => mockParams,
 }));
 
-import { renderHook } from '@testing-library/react-native';
+import { act, renderHook } from '@testing-library/react-native';
 
 import { getDb } from '@/lib/database';
 import { hasLesson, syllabusForLevel } from '@/lib/grammar/syllabus';
@@ -102,6 +102,36 @@ describe('useAppResume', () => {
     rerender({});
     await flush();
     expect(await loadResumePath(getDb())).toBe(`/grammar/${lessonId}`);
+  });
+
+  // Kálmán 2027-01-02: a loading picture until the app is exactly where it has to be
+  it('has arrived only when the saved place is on screen', async () => {
+    await saveResumePath(getDb(), '/sentences');
+    const { result, rerender } = renderHook(() => useAppResume(true));
+    await flush();
+    expect(mockReplace).toHaveBeenCalledWith('/(tabs)/sentences');
+    expect(result.current).toEqual({ settled: true, arrived: false });
+    mockPathname = '/sentences';
+    rerender({});
+    expect(result.current.arrived).toBe(true);
+  });
+
+  it('with nothing to come back to it has arrived at once, and a place that never opens does not keep it waiting', async () => {
+    const home = renderHook(() => useAppResume(true));
+    await flush();
+    expect(home.result.current.arrived).toBe(true);
+    home.unmount();
+    await saveResumePath(getDb(), '/stats');
+    jest.useFakeTimers();
+    try {
+      const { result } = renderHook(() => useAppResume(true));
+      await act(async () => { await jest.advanceTimersByTimeAsync(100); });
+      expect(result.current).toEqual({ settled: true, arrived: false });
+      await act(async () => { await jest.advanceTimersByTimeAsync(3000); });
+      expect(result.current.arrived).toBe(true);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('returning to the Learn tab, Learn is the last place: the next launch stays on the home screen', async () => {

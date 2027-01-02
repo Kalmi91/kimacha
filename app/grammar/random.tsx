@@ -20,8 +20,7 @@ import { localDateString } from '@/lib/usageStats';
 import type { LessonTestQuestion } from '@/lib/grammar/lessonTest';
 import { hasLesson, syllabusForLevel, syllabusLevels } from '@/lib/grammar/syllabus';
 import {
-  GRAMMAR_RANDOM_KEY,
-  META_ITEM_ID,
+  GRAMMAR_RANDOM_KEY, META_ITEM_ID,
   PRACTICE_SIZE,
   RUN_ITEM_ID,
   appendEvidence,
