@@ -54,6 +54,9 @@ const open = async () => {
   await getDb().setOnboarding('hu', 'es');
   setLanguage('hu');
   const view = await renderScreen(<ListeningScreen />, 30);
+  await view.findByTestId('listening-goal');
+  fireEvent.press(view.getByTestId('listening-choice-long'));
+  fireEvent.press(view.getByTestId('speech-level-C1'));
   await view.findByTestId('audiobook-quijote');
   return view;
 };
@@ -81,6 +84,14 @@ it('shows the book closed with its size, warns about the space, and hides other 
   expect(view.queryByTestId('audiobook-english')).toBeNull();
   expect(view.queryAllByTestId(/^audiobook-part-/)).toHaveLength(0);
   expect(mockWaiting).toHaveLength(0);
+});
+
+it('a book stands at its own level, and a level without one says so', async () => {
+  const view = await open();
+  expect(view.queryByTestId('audiobooks-none')).toBeNull();
+  fireEvent.press(view.getByTestId('speech-level-A1'));
+  expect(view.queryByTestId('audiobook-quijote')).toBeNull();
+  expect(view.getByTestId('audiobooks-none')).toHaveTextContent('Ezen a szinten még nincs hangoskönyv.');
 });
 
 it('an open book draws only the parts near the sight', async () => {

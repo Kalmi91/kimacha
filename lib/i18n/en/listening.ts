@@ -11,8 +11,15 @@ export default {
     back: (n: number) => `Back ${n} seconds`,
     forward: (n: number) => `Forward ${n} seconds`,
     failed: 'This recording could not be played.',
+    choices: {
+      questionsText: 'Short recordings, then you answer questions about them',
+      long: 'Audiobooks and long listening',
+      longText: 'Stories by level: put them on and just listen',
+      goOn: 'Carry on listening',
+    },
     books: {
-      title: 'Audiobooks',
+      noneAtLevel: 'There is no audiobook at this level yet.',
+      short: 'Short recordings',
       note: 'Audiobooks take up a lot of space on the phone, about 30 MB for every hour. Once downloaded they play without internet, and you can delete them at any time.',
       webNote: 'Here the audiobooks play from the internet. In the phone app you can download them.',
       used: (size: string) => `Audiobooks on this phone: ${size}`,

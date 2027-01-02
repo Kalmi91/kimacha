@@ -12,8 +12,15 @@ const de: typeof en = {
     back: (n: number) => `${n} Sekunden zurück`,
     forward: (n: number) => `${n} Sekunden vor`,
     failed: 'Diese Aufnahme konnte nicht abgespielt werden.',
+    choices: {
+      questionsText: 'Kurze Aufnahmen, danach beantwortest du Fragen',
+      long: 'Hörbücher und langes Hören',
+      longText: 'Geschichten nach Niveau: einschalten und nur zuhören',
+      goOn: 'Weiterhören',
+    },
     books: {
-      title: 'Hörbücher',
+      noneAtLevel: 'Auf diesem Niveau gibt es noch kein Hörbuch.',
+      short: 'Kurze Aufnahmen',
       note: 'Hörbücher brauchen viel Platz auf dem Handy, etwa 30 MB pro Stunde. Nach dem Herunterladen laufen sie ohne Internet, und du kannst sie jederzeit löschen.',
       webNote: 'Hier laufen die Hörbücher aus dem Internet. In der Handy-App kannst du sie herunterladen.',
       used: (size: string) => `Hörbücher auf diesem Handy: ${size}`,

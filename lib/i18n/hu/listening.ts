@@ -12,8 +12,15 @@ const hu: typeof en = {
     back: (n: number) => `Vissza ${n} másodpercet`,
     forward: (n: number) => `Előre ${n} másodpercet`,
     failed: 'Ezt a felvételt nem sikerült lejátszani.',
+    choices: {
+      questionsText: 'Rövid felvételek, utána kérdésekre válaszolsz',
+      long: 'Hangoskönyvek, hosszú hallgatnivalók',
+      longText: 'Történetek szintenként: elindítod, és csak hallgatod',
+      goOn: 'Folytatás',
+    },
     books: {
-      title: 'Hangoskönyvek',
+      noneAtLevel: 'Ezen a szinten még nincs hangoskönyv.',
+      short: 'Rövid felvételek',
       note: 'A hangoskönyvek sok helyet foglalnak a telefonon, óránként kb. 30 MB-ot. Letöltés után internet nélkül is szólnak, és bármikor törölheted őket.',
       webNote: 'Itt a hangoskönyvek az internetről szólnak. A telefonos appban le is töltheted őket.',
       used: (size: string) => `Hangoskönyvek ezen a telefonon: ${size}`,
