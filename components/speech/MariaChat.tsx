@@ -17,6 +17,7 @@ import { sayLines } from '@/lib/speech/chat/level';
 import { unanswered } from '@/lib/speech/chat/session';
 import { loadChatConsent, saveChatConsent } from '@/lib/speech/chat/store';
 import type { ChatTurn } from '@/lib/speech/chat/types';
+import { useLiveFix } from '@/lib/speech/chat/useLiveFix';
 import { useMariaChat } from '@/lib/speech/chat/useMariaChat';
 import ScreenFeedback from '@/lib/screenFeedback';
 import { useTheme } from '@/lib/ThemeContext';
@@ -59,6 +60,18 @@ function marked(turn: ChatTurn, lines: string[], k: number, green: string, onWor
   }
   out.push(text.slice(done));
   return out;
+}
+
+// One line with the right form of a word that is surely wrong ("tieno → tengo"), worked out on the phone. Its place is always kept, so the
+// field and the chat never move when it comes or goes.
+function FixLine({ typed, color }: { typed: string; color: string }) {
+  const fix = useLiveFix(typed);
+  // the arrow alone, unseen, keeps the exact height: a blank one has none in a browser, and the arrow may come from a taller font
+  return (
+    <Text testID="maria-livefix" numberOfLines={1} accessibilityLiveRegion="polite" accessibilityElementsHidden={!fix} importantForAccessibility={fix ? 'auto' : 'no'} style={[styles.liveFix, { color, opacity: fix ? 1 : 0 }]}>
+      {fix ? `${fix.wrong} → ${fix.right}` : '→'}
+    </Text>
+  );
 }
 
 export default function MariaChat({ source, onBack, onTalk }: Props) {
@@ -142,6 +155,7 @@ export default function MariaChat({ source, onBack, onTalk }: Props) {
           {button('maria-retry', sx.retry, () => void chat.retry())}
         </View>
       )}
+      <FixLine typed={typed} color={colors.successText} />
       <View style={styles.row}>
         {/* one field for the whole chat: a new one for every message closed the keyboard and opened it again, twice per message */}
         <View style={styles.field}>
@@ -202,6 +216,7 @@ const styles = StyleSheet.create({
   toolIcon: { fontSize: fontSize.lg },
   note: { fontSize: fontSize.sm },
   footer: { gap: spacing.sm },
+  liveFix: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, paddingHorizontal: spacing.xs, marginBottom: -spacing.xs },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   field: { flex: 1 },
   // from the left: in a centred field every new letter moves the whole line
