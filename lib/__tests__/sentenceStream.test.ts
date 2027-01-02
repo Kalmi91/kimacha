@@ -82,13 +82,19 @@ describe('after a mistake', () => {
     expect(asked).toBe(PRACTICE_MAX);
   });
 
-  it('the sentence comes back after four others, once when it goes well', () => {
-    const { tasks } = play(who(), 20, (n) => n === 2);
+  it('the sentence comes back after 4, 8 and 16 others while it goes well', () => {
+    const { tasks, state } = play(who(), 40, (n) => n === 2);
     const same = tasks.map((task, n) => (task.pair[0] === tasks[2].pair[0] ? n : -1)).filter((n) => n >= 0);
-    expect(same).toEqual([2, 2 + BACK_AFTER + 1]);
+    expect(same).toEqual([2, 7, 16, 33]);
+    expect(state.back).toEqual([]);
     expect(tasks[same[1]]).toMatchObject({ again: true, dir: tasks[2].dir });
     // it is the hard one of its run: easy ones follow, no second hard one
     expect(tasks.slice(same[1] + 1, same[1] + 3).map((task) => task.kind)).toEqual(['easy', 'easy']);
+  });
+
+  it('a sentence that goes wrong again starts over', () => {
+    const { tasks } = play(who(), 14, (n) => n === 2 || n === 7);
+    expect(tasks.map((task, n) => (task.pair[0] === tasks[2].pair[0] ? n : -1)).filter((n) => n >= 0)).toEqual([2, 7, 7 + BACK_AFTER + 1]);
   });
 
   it('a saved run from before this goes on', () => {
