@@ -10,7 +10,7 @@ import { loadTalkMaterial } from '@/lib/speech/talk/focus';
 import { loadTalkMemory } from '@/lib/speech/talk/store';
 import { sendTranscriptPart, talkLogOn } from '@/lib/speech/talk/transcript';
 
-import { tooChatty, tooHard } from './level';
+import { CHATTY_WORDS, TELL_WORDS, tooChatty, tooHard } from './level';
 import { askNotify, cancelMaria, scheduleMaria } from './notify';
 import { firstOpener, openerGroup } from './openers';
 import { buildChatMessages, buildChatSystem } from './prompt';
@@ -22,7 +22,7 @@ import type { ChatContext, ChatReply, ChatState } from './types';
 // The hook of the chat screen: it orders the side effects (call, store, notifications, voice); the decisions are session.ts's.
 
 /** The model of the written chat, its own setting (not the spoken talk's). */
-const CHAT_MODEL: JsonRequest<ChatReply>['model'] = 'strong';
+const CHAT_MODEL: JsonRequest<ChatReply>['model'] = 'fast';
 const CHAT_MAX_TOKENS = 600;
 
 // a few items, a different start each day
@@ -129,7 +129,8 @@ export function useMariaChat(source: Lang) {
     }
     let reply = first.reply;
     // Too hard for the level, or too long for a chat: one more try; a failed one is silent and the first answer stays.
-    const check = (say: string) => [...tooHard(say, ctx.level), ...tooChatty(say)];
+    const limit = reply.tell ? TELL_WORDS : CHATTY_WORDS;
+    const check = (say: string) => [...tooHard(say, ctx.level), ...tooChatty(say, limit)];
     const reasons = check(reply.say);
     if (reasons.length) {
       const again = `(Not from the learner.) Say the same, shorter, with easier words, as 1 to 3 separate messages, one per line: ${reasons.join('; ')}. A serious safety message keeps its meaning.`;
