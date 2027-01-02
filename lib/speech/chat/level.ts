@@ -21,7 +21,10 @@ export function tooHard(say: string, level: PcicLevel): string[] {
 /** A whole answer longer than this does not read like a chat any more. */
 export const CHATTY_WORDS = 18;
 
-export function tooChatty(say: string): string[] {
+/** When she tells something the learner asked about, the answer may be this long. */
+export const TELL_WORDS = 45;
+
+export function tooChatty(say: string, limit: number = CHATTY_WORDS): string[] {
   const n = say.match(/[0-9A-Za-zÀ-ɏ]+/g)?.length ?? 0;
-  return n > CHATTY_WORDS ? ['at most 12 words in the whole answer'] : [];
+  return n > limit ? [`at most ${limit === CHATTY_WORDS ? 12 : limit - 10} words in the whole answer`] : [];
 }

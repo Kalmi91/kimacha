@@ -7,6 +7,7 @@ const obj = <P extends Record<string, unknown>>(properties: P) => ({ type: 'obje
 // The JSON schema of her answer (no length limits here: parseChatReply trims them).
 export const CHAT_REPLY_SCHEMA = obj({
   say: str,
+  tell: { type: 'boolean' },
   fix: { anyOf: [obj({ wrong: str, right: str, why: str }), { type: 'null' }] },
   words: { type: 'array', items: obj({ word: str, gloss: str }) },
   facts: { type: 'array', items: str },
@@ -47,6 +48,7 @@ export function parseChatReply(raw: unknown): ChatReply | null {
     memo: typeof o.memo === 'string' ? cut(o.memo, CHAT_CAPS.memo) : '',
     ahead: texts(o.ahead, CHAT_CAPS.ahead, CHAT_CAPS.aheadChars),
   };
+  if (o.tell === true) reply.tell = true;
   const f = o.fix as Record<string, unknown> | null | undefined;
   if (f && filled(f.wrong) && filled(f.right)) {
     const fix: ChatFix = { wrong: cut(f.wrong, CHAT_CAPS.field), right: cut(f.right, CHAT_CAPS.field), why: typeof f.why === 'string' ? cut(f.why, CHAT_CAPS.field) : '' };
