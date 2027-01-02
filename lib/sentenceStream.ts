@@ -60,7 +60,7 @@ export interface Task {
   talk?: boolean;
   /** It went wrong a few sentences ago: does it go now? */
   again?: boolean;
-  /** The how manieth time that is, from 0. */
+  /** Which return this is, from 0. */
   round?: number;
 }
 
