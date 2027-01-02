@@ -8,6 +8,8 @@
  * The topic id is the lesson's `topic` field (file name if it has none); a sidecar takes the id of the lesson with the same file name.
  * Rewrite tasks that an older open tab would crash on go into `itemsNew` (scripts/lib/late-items.mjs).
  * content/sentences-de-en.json holds the sentences of data/sentences/modesDeEn.ts, for its web twin.
+ * content/sentences-hu.json, chunks-de.json and practice-es.json: the same for data/sentences/hungarian.ts, data/sentences/chunksDe.ts and
+ * data/grammar/practice/a2Files.ts.
  * content/word-diff-<direction>.json: the texts of data/wordDifferences, for its web twin.
  * It also writes the looks' word pictures: <dist>/word-art-packs/ and content/word-art.json (scripts/lib/word-art-packs.mjs).
  * More than 20,000 files in <dist> fail the build too: Cloudflare takes no more in one version.
@@ -63,6 +65,14 @@ for (const { name, dir } of packs) {
 const sentences = (file) => JSON.parse(readFileSync(join(root, 'data', 'sentences', file), 'utf8'));
 const modes = sentences('modes-de-en.json');
 writeFileSync(join(outDir, 'sentences-de-en.json'), JSON.stringify({ grow: [...modes.grow, ...sentences('modes-de-en-words.json').grow], talks: modes.talks }));
+
+const write = (name, pack) => writeFileSync(join(outDir, `${name}.json`), JSON.stringify(pack));
+write('sentences-hu', { grow: { ...sentences('grow-hu.json'), ...sentences('grow-hu-b1.json') }, talks: [...sentences('talks-hu.json'), ...sentences('talks-hu-b1.json')] });
+write('chunks-de', { steps: Object.assign({}, ...['', '-a2', '-b1', '-b2c1'].map((level) => sentences(`chunks-de${level}.json`))) });
+const practice = join(root, 'data', 'grammar', 'practice', 'es');
+const lessonFiles = readdirSync(practice).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(practice, f), 'utf8')));
+// indefinido-imperfecto.json has the older format and is still in the bundle (lib/grammar/lessonPractice.ts)
+write('practice-es', Object.fromEntries(lessonFiles.filter((file) => file.format === 2).map((file) => [file.topic, file])));
 
 const differences = join(root, 'data', 'wordDifferences');
 for (const f of readdirSync(differences).filter((x) => x.endsWith('.json'))) {

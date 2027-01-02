@@ -4,9 +4,10 @@
 import { WEB_PACKS } from './webPacks.generated';
 
 // the list of the looks' word pictures (data/wordArtLooks.web.ts) comes the same way
-// and so do the sentences for learners of German and English (data/sentences/modesDeEn.web.ts)
+// and so do the sentences for learners of German, English and Hungarian (data/sentences/*.web.ts) and the practice of the Spanish A2
+// lessons (data/grammar/practice/a2Files.web.ts)
 const LESSONS = WEB_PACKS.map((p) => p.name);
-const NAMES = [...LESSONS, 'word-art', 'sentences-de-en'];
+const NAMES = [...LESSONS, 'word-art', 'sentences-de-en', 'sentences-hu', 'chunks-de', 'practice-es'];
 
 const cache = new Map<string, Record<string, unknown>>();
 let inflight: Promise<void> | null = null;

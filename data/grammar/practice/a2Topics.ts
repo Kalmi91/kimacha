@@ -1,0 +1,28 @@
+// The 24 Spanish A2 lessons with a practice file (data/grammar/practice/es/<topic>.json, "format": 2).
+export const A2_TOPICS = [
+  'combinacion-pronombres',
+  'comparativos-superlativos',
+  'cuantificadores',
+  'diminutivos',
+  'futuro-simple',
+  'haber-impersonal-tiempos',
+  'imperativo-afirmativo',
+  'imperativo-negativo',
+  'imperativo-pronombres',
+  'imperfecto',
+  'indefinido-irregular',
+  'indefinido-regular',
+  'indefinidos',
+  'llevar-traer-ir-venir',
+  'marcadores-temporales',
+  'numerales-ordinales',
+  'pedir-preguntar',
+  'perfecto-vs-indefinido',
+  'perfecto',
+  'por-para',
+  'pronombres-preposicion',
+  'saber-conocer',
+  'verbos-como-gustar',
+  'verbos-reflexivos',
+] as const;
+export type A2TopicId = (typeof A2_TOPICS)[number];

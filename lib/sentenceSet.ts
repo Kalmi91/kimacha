@@ -7,12 +7,9 @@ import type { Lang } from '@/lib/languagePair';
 import { PCIC_LEVELS, getPcicTarget, pcicItemsForLevel, type PcicLevel } from '@/data/pcic';
 import grammarEs from '@/data/sentences/grammar-es.json';
 import growB1 from '@/data/sentences/grow-b1.json';
-import growHu from '@/data/sentences/grow-hu.json';
-import growHuB1 from '@/data/sentences/grow-hu-b1.json';
+import { hungarianData, type HuRow } from '@/data/sentences/hungarian';
 import { modesDeEn, type SharedRow } from '@/data/sentences/modesDeEn';
 import talksB1 from '@/data/sentences/talks-b1.json';
-import talksHu from '@/data/sentences/talks-hu.json';
-import talksHuB1 from '@/data/sentences/talks-hu-b1.json';
 import { exampleIn } from '@/lib/pcicItemText';
 import { MAX_WORDS, MIN_WORDS } from '@/lib/sentenceAdapt';
 import { acceptedAnswers, hungarianOrders, shownHungarian, withArticle } from '@/lib/sentenceAnswers';
@@ -86,14 +83,6 @@ function spanish(): SentenceSet {
   return { target: 'es', source: 'en', partner: 'Ana', grow: { ...GROW, ...grow }, talks: [...TALKS, ...talks], grammar: (topic) => written[topic.id], pairs, accepted: acceptedIn(pairs, orders) };
 }
 
-type HuRow = [hu: string, en: string, es: string];
-interface HuTalk {
-  id: string;
-  level: string;
-  title: [en: string, es: string];
-  turns: { who: 'ana' | 'me'; lines: HuRow[] }[];
-}
-
 function hungarianFrom(source: 'en' | 'es'): SentenceSet {
   // The other correct word orders of a sentence stand after it in the data, or its parts are marked; only the first one is shown.
   const orders: Orders = new Map();
@@ -104,8 +93,9 @@ function hungarianFrom(source: 'en' | 'es'): SentenceSet {
     orders.set(text, [...(orders.get(text) ?? []), ...others]);
     return [text, source === 'en' ? en : es, acceptedAnswers(en)[0]];
   };
-  const grow = Object.fromEntries(Object.entries({ ...growHu, ...growHuB1 } as unknown as Record<string, HuRow[]>).map(([id, rows]) => [id, rows.map(pairOfRow)]));
-  const talks = ([...talksHu, ...talksHuB1] as unknown as HuTalk[]).map((talk) => ({
+  const data = hungarianData();
+  const grow = Object.fromEntries(Object.entries(data.grow).map(([id, rows]) => [id, rows.map(pairOfRow)]));
+  const talks = data.talks.map((talk) => ({
     ...talk,
     title: talk.title[source === 'en' ? 0 : 1],
     turns: talk.turns.map((turn) => ({ ...turn, lines: turn.lines.map(pairOfRow) })),
