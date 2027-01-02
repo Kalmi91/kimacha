@@ -519,7 +519,10 @@ export function checkTranslation(typed: string, accepted: string, side: AnswerSi
     return { ok: false, best: answers.reduce((a, b) => (shared(b) > shared(a) ? b : a)) };
   }
   if (side === 'en') {
-    const hit = englishRight(typed, answers, wide !== undefined);
+    // A missing apostrophe is spelling ("Its OK"), not the sentence: only who learns English has to write it ("were" / "we're").
+    const letters = (text: string) => stripSentencePunct(text.replace(/['’‘ʼ´`′]/g, '')).toLowerCase();
+    const learnsEnglish = wide !== undefined && !wide.own;
+    const hit = englishRight(typed, answers, wide !== undefined) ?? (learnsEnglish ? undefined : answers.find((answer) => letters(answer) === letters(typed)));
     if (hit) return { ok: true, best: hit };
     const own = new Set(canonicalEnglish(typed).split(' '));
     const shared = (answer: string) => {
