@@ -10,11 +10,20 @@ import { themedEdgeStyle } from '@/components/grammar/Themed';
 import { useRightFill } from '@/components/rightFill';
 import { useGrammarColors } from '@/lib/grammarColors';
 import { useTheme } from '@/lib/ThemeContext';
+import { useSkin } from '@/lib/useSkin';
 
 // The one answer-option tile of every round and exam: brutal skin = a BrutalBox (square), classic and Night = a
 // Pressable with the skin's edge. `right` shows a check mark and `wrong` a cross in front of the label, so the state
-// is never colour only. The mock exam only ever passes `idle` / `selected` (no feedback before the exam is finished).
-export type OptionTileState = 'idle' | 'selected' | 'right' | 'wrong';
+// is never colour only. `missed` = the right option after a wrong pick: only framed in green (Kálmán 2027-01-01), so the
+// full fill always means "you got it". The mock exam only ever passes `idle` / `selected` (no feedback before the exam is finished).
+export type OptionTileState = 'idle' | 'selected' | 'right' | 'missed' | 'wrong';
+
+/** The state of an option once the question is answered (`right`: this is the good one, `picked`: the learner chose it). */
+export function answerState(answered: boolean, right: boolean, picked: boolean): OptionTileState {
+  if (!answered) return 'idle';
+  if (right) return picked ? 'right' : 'missed';
+  return picked ? 'wrong' : 'idle';
+}
 
 type Props = {
   label: string;
@@ -34,7 +43,8 @@ type Props = {
   textStyle?: StyleProp<TextStyle>;
 };
 
-const BRUTAL_FILL: Record<OptionTileState, BrutalFill> = { idle: 'paper', selected: 'a', right: 'paper', wrong: 'ink' };
+const FRAME = 2;
+const BRUTAL_FILL: Record<OptionTileState, BrutalFill> = { idle: 'paper', selected: 'a', right: 'paper', missed: 'paper', wrong: 'ink' };
 
 export default function OptionTile({
   label,
@@ -53,10 +63,11 @@ export default function OptionTile({
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
+  const { shape } = useSkin().skin;
   // The four looks: the right tile wears the fill and text colour of the "Correct" label.
   const rightFill = useRightFill();
   const right = state === 'right' ? rightFill : null;
-  const mark = state === 'right' ? '✓ ' : state === 'wrong' ? '✗ ' : '';
+  const mark = state === 'right' || state === 'missed' ? '✓ ' : state === 'wrong' ? '✗ ' : '';
   const accessibilityState = { selected: state === 'selected' || state === 'wrong', disabled: !!disabled };
 
   let ink: string;
@@ -67,7 +78,7 @@ export default function OptionTile({
   if (g.brutal && !g.soft) {
     const bf = BRUTAL_FILL[state];
     ink = state === 'right' ? legibleOn(colors.text, colors.successFill) : textOnFill(g, bf);
-    hintInk = state === 'idle' ? g.mu : ink;
+    hintInk = state === 'idle' || state === 'missed' ? g.mu : ink;
     letterInk = ink;
     fill = '';
     border = '';
@@ -87,12 +98,27 @@ export default function OptionTile({
     hintInk = letterInk = colors.textMuted;
   }
 
+  // The frame is thicker than the tile's own edge: the padding gives the difference back, so nothing moves.
+  const brutalBox = g.brutal && !g.soft;
+  const edge = brutalBox ? shape.borderWidth : 1;
+  const frame: ViewStyle | null =
+    state === 'missed'
+      ? {
+          borderWidth: Math.max(FRAME, edge),
+          borderStyle: 'solid',
+          borderColor: colors.successText,
+          ...(brutalBox && shape.bevel ? { borderTopColor: colors.successText, borderLeftColor: colors.successText, borderBottomColor: colors.successText, borderRightColor: colors.successText } : null),
+          paddingHorizontal: spacing.lg - Math.max(0, FRAME - edge),
+          paddingVertical: spacing.md - Math.max(0, FRAME - edge),
+        }
+      : null;
+
   const content = (
     <>
       {letter ? <Text style={[styles.letter, { color: letterInk }]}>{letter}</Text> : null}
       <View style={styles.body}>
         <Text style={[styles.text, { color: ink }, textStyle]}>
-          {mark}
+          {state === 'missed' ? <Text style={{ color: colors.successText }}>{mark}</Text> : mark}
           {label}
         </Text>
         {after}
@@ -105,13 +131,13 @@ export default function OptionTile({
     </>
   );
 
-  if (g.brutal && !g.soft) {
+  if (brutalBox) {
     return (
       <BrutalBox
         testID={testID}
         fill={BRUTAL_FILL[state]}
         style={style}
-        boxStyle={[styles.tile, styles.fillShell, state === 'right' ? { backgroundColor: colors.successFill } : null]}
+        boxStyle={[styles.tile, styles.fillShell, state === 'right' ? { backgroundColor: colors.successFill } : null, frame]}
         onPress={onPress}
         disabled={disabled}
         accessibilityLabel={accessibilityLabel}
@@ -129,7 +155,7 @@ export default function OptionTile({
       accessibilityState={accessibilityState}
       disabled={disabled}
       onPress={onPress}
-      style={[styles.tile, styles.edge, themedEdgeStyle(g), { backgroundColor: fill, borderColor: border }, right?.style, style]}
+      style={[styles.tile, styles.edge, themedEdgeStyle(g), { backgroundColor: fill, borderColor: border }, right?.style, frame, style]}
     >
       {right?.gradient}
       {content}

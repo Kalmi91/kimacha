@@ -7,7 +7,7 @@ import { fontSize, fontWeight, lineHeight, radius, spacing } from '@/constants/T
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
 import { useDockedAction } from '@/components/learn/DockSlot';
 import { Card } from '@/components/grammar/Brutal';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import ResultBadge from '@/components/ResultBadge';
 import { t } from '@/lib/i18n';
 import { useTheme } from '@/lib/ThemeContext';
@@ -65,9 +65,7 @@ export default function ExamChoiceCard({ heading, text, tr, options, correctInde
       </Card>
       <View style={styles.options}>
         {options.map((option, i) => {
-          const wrong = picked === i;
-          const right = picked !== null && i === correctIndex;
-          return <OptionTile key={`${i}-${option}`} testID={`exam-option-${i}`} label={option} state={right ? 'right' : wrong ? 'wrong' : 'idle'} onPress={() => choose(i)} />;
+          return <OptionTile key={`${i}-${option}`} testID={`exam-option-${i}`} label={option} state={answerState(picked !== null, i === correctIndex, picked === i)} onPress={() => choose(i)} />;
         })}
       </View>
       {picked !== null && !docked && <InlineAction tone="next" testID="exam-next" onPress={() => onDone(false, picked !== null ? options[picked] : undefined)} />}

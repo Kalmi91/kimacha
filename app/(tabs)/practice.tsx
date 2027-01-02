@@ -8,7 +8,7 @@ import { fontSize, fontWeight, lineHeight, radius, spacing, tapTarget } from '@/
 import { useTheme } from '@/lib/ThemeContext';
 import { SkinBackdrop } from '@/components/skins/Slots';
 import { Card } from '@/components/grammar/Brutal';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import DockedAction, { DOCK_RESERVE } from '@/components/learn/DockedAction';
 import { useDockLift } from '@/components/learn/useDockLift';
 import ScreenFeedback from '@/lib/screenFeedback';
@@ -303,7 +303,7 @@ function ReadingMode() {
                 testID={`practice-option-${i}`}
                 label={option}
                 accessibilityLabel={state ? `${option}, ${state}` : option}
-                state={right ? 'right' : chosenWrong ? 'wrong' : 'idle'}
+                state={answerState(answered, i === question.correct, pick === i)}
                 onPress={() => choose(i)}
               />
             );

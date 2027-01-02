@@ -39,7 +39,7 @@ import {
 } from '@/lib/grammar/bigTest';
 import { hasLesson, syllabusTopic } from '@/lib/grammar/syllabus';
 import { Card } from '@/components/grammar/Brutal';
-import OptionTile from '@/components/OptionTile';
+import OptionTile, { answerState } from '@/components/OptionTile';
 import { ProgressBar, themedEdgeStyle } from '@/components/grammar/Themed';
 import AnswerFeedbackBox from '@/components/grammar/AnswerFeedbackBox';
 import ExamButton from '@/components/exam/ExamButton';
@@ -317,14 +317,12 @@ export default function BigTestScreen() {
         </Card>
         <View style={styles.options}>
           {options.map((option, i) => {
-            const right = answered && order[i] === item.correct;
-            const wrong = answered && picked === order[i] && order[i] !== item.correct;
             return (
               <OptionTile
                 key={`${i}-${option}`}
                 testID={`big-test-option-${i}`}
                 label={option}
-                state={right ? 'right' : wrong ? 'wrong' : 'idle'}
+                state={answerState(answered, order[i] === item.correct, picked === order[i])}
                 accessibilityLabel={s.optionLabel(i + 1, option)}
                 disabled={answered}
                 onPress={() =>
