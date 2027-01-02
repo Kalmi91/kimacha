@@ -14,7 +14,7 @@ const hu: typeof en = {
   // where learners get stuck (components/StepsSheet.tsx, components/settings/StepsRows.tsx)
   steps: {
     title: 'Segítesz jobbá tenni a Kimachát?',
-    text: 'Az app név nélkül elküldené a fejlesztőnek, melyik képernyőt nyitod meg, mit rontasz el, és hol hagyod abba. A lépéseidet egy véletlen kód köti össze. Amit beírsz, azt nem küldi el. Bármikor kikapcsolhatod a Beállításokban, az Adataim alatt.',
+    text: 'Az app név nélkül, egy véletlen kóddal elküldené a fejlesztőnek a lépéseidet sorban: melyik képernyőt nyitod meg, mit rontasz el, és hol hagyod abba. Amit beírsz, azt nem küldi el. Ha nemet mondasz, csak a névtelen, mindenkiével összeadott számolás megy tovább. Mindkettőt kikapcsolhatod a Beállításokban, az Adataim alatt.',
     yes: 'Igen',
     no: 'Nem',
     more: 'Mit küld el?',
