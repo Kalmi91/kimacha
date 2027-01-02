@@ -34,6 +34,11 @@ test('a changed package counts when it has Android code or can no longer be look
   assert.deepEqual(findNative(['package-lock.json'], (rev) => (rev === 'base' ? before : after), (dir) => native[dir]).map((f) => f.path), ['node_modules/a', 'node_modules/gone']);
 });
 
+test('a package for one computer system does not count, it is never in the app', () => {
+  const before = lock({ 'node_modules/fsevents': { version: '2.3.3', optional: true, os: ['darwin'] } });
+  assert.deepEqual(changedPackages(before, lock({})), []);
+});
+
 test('the reason must say something', () => {
   assert.deepEqual(reasonsIn('fix: x\n\nNeeds-new-apk: silent install\nNeeds-new-apk:  \n'), ['silent install']);
 });
