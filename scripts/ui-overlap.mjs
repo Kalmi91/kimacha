@@ -315,6 +315,7 @@ async function launchChrome() {
       '--remote-allow-origins=*',
       `--user-data-dir=${userDir}`,
       '--no-first-run',
+      '--disable-component-update', // a new certificate list in the middle of a run cuts the open downloads (ERR_CERT_VERIFIER_CHANGED)
       '--no-default-browser-check',
       '--disable-gpu',
       '--disable-extensions',
