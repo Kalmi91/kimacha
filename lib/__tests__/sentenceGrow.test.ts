@@ -3,7 +3,7 @@ import { MAX_WORDS, START, adapt, maxWordsAt, parseAdapt, type Adapt } from '@/l
 import { GROW, newWordsIn, vocabularyOf, wordCount, type SentencePair } from '@/lib/sentenceGrow';
 import { TALKS, answerTalk, currentLine, findTalk, lineFor, parseTalkRound, pickTalk, sameMeaning, spokenLines, startTalk } from '@/lib/sentenceTalk';
 import similarData from '@/data/sentences/similar.json';
-import { missedWords, similarTo } from '@/lib/sentenceSimilar';
+import { missedWords, similarTo, wordsToDrill } from '@/lib/sentenceSimilar';
 import { isSentenceKnownIn, sentenceTokens } from '@/lib/knownSentence';
 import { acceptedAnswers, checkTranslation } from '@/lib/sentenceAnswers';
 import { tensesAt } from '@/lib/sentenceBelow';
@@ -179,6 +179,17 @@ describe('the similar sentence after a mistake', () => {
     const other = similarTo({ pair: milk, typed: 'como leche', best: milk[0], dir: 'en-es', vocab })!;
     expect(other[0]).toMatch(/bebo/i);
     expect(similarTo({ pair: milk, typed: 'I drink water', best: 'I drink milk.', dir: 'es-en', vocab })![1]).toMatch(/milk/);
+  });
+
+  it('practises the words it is given, a word of the own language too', () => {
+    expect(similarTo({ pair: milk, typed: milk[0], best: milk[0], words: ['agua'], dir: 'en-es', vocab })![0]).toMatch(/agua/i);
+    expect(similarTo({ pair: milk, typed: 'x', best: 'I drink milk.', words: ['water'], dir: 'es-en', vocab })![1]).toMatch(/water/i);
+  });
+
+  it('the words to practise: what went wrong now, then what is still open and was not in this sentence', () => {
+    expect(wordsToDrill('Gracis ya me siento bien', 'Gracias, ya me siento mejor.', 'es', false)).toEqual(['gracias', 'mejor']);
+    expect(wordsToDrill('x', 'Gracias, mamá.', 'es', true, ['gracias', 'mejor'])).toEqual(['mejor']);
+    expect(wordsToDrill('Do you have fiver', 'Do you have a fever?', 'en', false)).toContain('fever');
   });
 
   it('never asks the same words with other punctuation', () => {

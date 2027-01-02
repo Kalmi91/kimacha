@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
+import LoadingCat from '@/components/LoadingCat';
 import SentenceLadder from '@/components/sentences/SentenceLadder';
 import SentenceModes from '@/components/sentences/SentenceModes';
 import Colors from '@/constants/Colors';
@@ -34,7 +35,7 @@ export default function SentencesScreen() {
   if (modes === undefined) {
     return (
       <View testID="sentences-screen" style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
-        <ActivityIndicator size="large" color={colors.tint} />
+        <LoadingCat />
       </View>
     );
   }

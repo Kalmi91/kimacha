@@ -1,5 +1,7 @@
 // the app saves the last resumable place and returns to it on a cold start.
 
+import { readdirSync } from 'fs';
+import { join } from 'path';
 
 import { getDb } from '@/lib/database';
 import { hasLesson, syllabusForLevel } from '@/lib/grammar/syllabus';
@@ -8,7 +10,7 @@ import { loadResumePath, resumablePath, resumeSteps, saveResumePath, RESUME_GAME
 const lessonId = syllabusForLevel('A1', 'es').find((t) => hasLesson('es', t.id))!.id;
 
 describe('resumablePath', () => {
-  it('the Learn tab, the three other tabs, the lesson and its table drill can be resumed', () => {
+  it('the Learn tab, the other tabs, the lesson and its table drill can be resumed', () => {
     expect(resumablePath('/')).toBe('/');
     expect(resumablePath('/course')).toBe('/course');
     expect(resumablePath('/stats')).toBe('/stats');
@@ -29,6 +31,21 @@ describe('resumeSteps', () => {
     expect(resumeSteps('/course', 'es')).toEqual(['/(tabs)/course']);
     expect(resumeSteps('/stats', 'es')).toEqual(['/(tabs)/stats']);
     expect(resumeSteps('/settings', 'es')).toEqual(['/(tabs)/settings']);
+  });
+
+  // Kálmán 2027-01-02: "I left from Sentences and it did not put me back there"
+  it('every tab of the tab bar is come back to', () => {
+    const tabs = readdirSync(join(__dirname, '../../app/(tabs)')).filter((f) => f.endsWith('.tsx') && !['_layout.tsx', 'index.tsx', 'exam-tab.tsx', 'community.tsx'].includes(f)).map((f) => `/${f.replace('.tsx', '')}`);
+    expect(tabs).toContain('/sentences');
+    for (const tab of tabs) {
+      expect(resumablePath(tab)).toBe(tab);
+      expect(resumeSteps(tab, 'es')).toEqual([`/(tabs)${tab}`]);
+    }
+  });
+
+  it('a tab that is not there is not opened', () => {
+    expect(resumeSteps('/community', 'es')).toEqual([]); // the web only
+    expect(resumeSteps('/speak', 'es')).toEqual(['/(tabs)/speak']);
   });
 
   it('saved lesson: goes to the Grammar list, puts the lesson on it (Back leads to the list)', () => {

@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
-import { Alert, Platform, ScrollView, StyleSheet, View, Pressable, ActivityIndicator } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, View, Pressable } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { themedInkEdgeStyle, ActionButton } from '@/components/grammar/Themed';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -111,7 +112,7 @@ export default function MistakesReportScreen() {
   if (loading) {
     return (
       <View style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
-        <ActivityIndicator size="large" color={colors.tint} />
+        <LoadingCat />
       </View>
     );
   }

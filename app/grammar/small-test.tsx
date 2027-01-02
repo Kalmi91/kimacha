@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -222,7 +223,7 @@ function SmallTestLevel() {
     shell(
       <View style={styles.flex}>
         <RoundHeader onExit={() => closeOrCourse(router)} exitTestID="small-test-close" exitLabel={s.leave} xp={false} />
-        <ActivityIndicator style={styles.flex} color={colors.tint} />
+        <LoadingCat style={styles.flex} />
       </View>,
     );
 

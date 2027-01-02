@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import LoadingCat from '@/components/LoadingCat';
 import { Text } from '@/components/KText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
@@ -170,7 +171,7 @@ export default function ExamRoundScreen() {
       </View>,
     );
   }
-  if (!loaded || !run || !text || !task) return shell(<ActivityIndicator style={styles.flex} color={colors.tint} />);
+  if (!loaded || !run || !text || !task) return shell(<LoadingCat style={styles.flex} />);
 
   const pair = `${loaded.contentLang}→${loaded.learnedLang}`;
   const saveRun = (r: ExamRun) => enqueue(async () => void (await saveResumeValue(getDb(), examRunKey(pair, loaded.level), r)));
