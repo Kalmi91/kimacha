@@ -20,6 +20,8 @@ export function useReaskOnTap(inputRef: RefObject<TextInput | null>, editable: b
     const ask = () => {
       const input = inputRef.current;
       if (!input?.isFocused() || AppState.currentState !== 'active') { stop(); return; }
+      // in the log of an emulator run: was no keyboard there, or did Android only not tell of it (then Check is behind the keys)
+      console.warn('keyboard: no event after a tap on the field, asking again');
       forgetFocusedInput(input);
       input.focus();
     };
