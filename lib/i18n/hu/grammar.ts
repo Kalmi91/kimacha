@@ -56,7 +56,6 @@ const hu: typeof en = {
     doneTag: 'kész',
     knownFromTestTag: 'A tesztből tudod',
     continueTag: 'folytatás →',
-    comboLabel: (n: number) => `kombó x${n}`,
     perfect: 'Helyes',
     nextArrow: 'Tovább →',
     mistakesTitle: 'Rontott:',
@@ -88,6 +87,13 @@ const hu: typeof en = {
     matchExtraHint: 'Mindkét oldalon van egy elem, aminek nincs párja.',
     formHint: 'Írd be a helyes alakot',
     termHint: 'Koppints, hogy lásd, mit jelent ez a fogalom',
+    termAsk: 'Ha megmutatjuk, mit jelent, a mondat hibásnak számít.',
+    termAskSure: 'Így is meg akarod nézni?',
+    termYes: 'Igen',
+    termNo: 'Nem',
+    termOk: 'Értem',
+    termWrong: 'Hibásnak számít',
+    termRight: 'Jó a válaszod, de megnézted a szó jelentését.',
     showTable: 'Táblázat',
     check: 'Ellenőrzés',
     startTransform: (n: number | string) => `Átírás (${n})`,
@@ -105,8 +111,6 @@ const hu: typeof en = {
     practiceWords: (n: number) => `Szavak gyakorlása · ${n} kártya`,
     // the learner's own answer above the correct one for a wrong conjugation (AnswerCompare).
     yourAnswer: 'A válaszod',
-    // the line of an abandoned task under the button, e.g. "3/10 · 30%".
-    runProgress: (done: number, total: number, pct: number) => `${done}/${total} · ${pct}%`,
     // button of the el / la article-chooser task (only where such a set exists).
     startArticle: (n: number) => `El vagy la? (${n})`,
     startArticleDe: (n: number) => `Der, die vagy das? (${n})`,

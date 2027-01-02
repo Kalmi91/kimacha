@@ -956,6 +956,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He said “tengo hambre”. Told later after dijo, tengo becomes tenía.",
+        "es": "Dijo «tengo hambre». Contado después con dijo, tengo pasa a tenía."
+      },
       "correctIndex": 0
     },
     {
@@ -995,6 +999,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The question was “do you have time?”, answered yes or no, so si.",
+        "es": "La pregunta se contesta con sí o no, por eso si."
+      },
       "correctIndex": 0
     },
     {
@@ -1034,6 +1042,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The question word stays, with its accent: dónde.",
+        "es": "La palabra de la pregunta se queda, con su tilde: dónde."
+      },
       "correctIndex": 0
     },
     {
@@ -1073,6 +1085,10 @@
           }
         }
       ],
+      "because": {
+        "en": "She said “cierra la puerta”. A request told later takes que + cerrara.",
+        "es": "Dijo «cierra la puerta». Una petición contada después lleva que + cerrara."
+      },
       "correctIndex": 0
     },
     {
@@ -1112,6 +1128,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He said “vendré mañana”. Told later, vendré becomes vendría.",
+        "es": "Dijo «vendré mañana». Contado después, vendré pasa a vendría."
+      },
       "correctIndex": 0
     },
     {
@@ -1151,6 +1171,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The Earth is still round, so es can stay.",
+        "es": "La Tierra sigue siendo redonda, por eso es puede quedarse."
+      },
       "correctIndex": 0
     },
     {
@@ -1190,6 +1214,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He is saying it now, so nothing changes: viene.",
+        "es": "Lo dice ahora, por eso no cambia nada: viene."
+      },
       "correctIndex": 0
     },
     {

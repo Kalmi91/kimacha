@@ -1020,6 +1020,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In a “don't”, hablar swaps a for e: no hables.",
+        "es": "En una prohibición, hablar cambia a por e: no hables."
+      },
       "correctIndex": 0
     },
     {
@@ -1059,6 +1063,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Go” is ve, but “don't go” is no vayas.",
+        "es": "La orden es ve, pero la prohibición es no vayas."
+      },
       "correctIndex": 1
     },
     {
@@ -1098,6 +1106,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After no the short words come first, then the verb: no se lo digas.",
+        "es": "Después de no van primero las palabras cortas y luego el verbo: no se lo digas."
+      },
       "correctIndex": 0
     },
     {
@@ -1137,6 +1149,10 @@
           }
         }
       ],
+      "because": {
+        "en": "For usted “speak” and “don't speak” have the same form: hable, no hable.",
+        "es": "Con usted la orden y la prohibición son iguales: hable, no hable."
+      },
       "correctIndex": 1
     },
     {
@@ -1176,6 +1192,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Let's go” is vamos, but “let's not go” is no vayamos.",
+        "es": "Para proponer es vamos, pero para no ir es no vayamos."
+      },
       "correctIndex": 0
     },
     {
@@ -1215,6 +1235,10 @@
           }
         }
       ],
+      "because": {
+        "en": "This is not a command, it only tells what she does.",
+        "es": "No es una orden, solo cuenta lo que ella hace."
+      },
       "correctIndex": 1
     },
     {
@@ -1254,6 +1278,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Before e a c would sound like s, so buscar is written with qu: busques.",
+        "es": "Delante de e la c suena como s, por eso buscar se escribe con qu: busques."
+      },
       "correctIndex": 0
     }
   ]

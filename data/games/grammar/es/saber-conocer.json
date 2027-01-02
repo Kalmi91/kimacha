@@ -871,6 +871,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It is a fact you can say: the address. Facts take saber.",
+        "es": "Es un dato que se puede decir: la dirección. Los datos van con saber."
+      },
       "correctIndex": 0
     },
     {
@@ -910,6 +914,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Cooking is something she learned. “Can” is saber here, with no word between.",
+        "es": "Cocinar es algo que aprendió. Se dice saber + infinitivo, sin nada en medio."
+      },
       "correctIndex": 1
     },
     {
@@ -949,6 +957,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You have met her. People take conocer, with a.",
+        "es": "La has visto y tratado. Las personas van con conocer y a."
+      },
       "correctIndex": 2
     },
     {
@@ -988,6 +1000,10 @@
           }
         }
       ],
+      "because": {
+        "en": "They have been there. Places take conocer.",
+        "es": "Ya han estado allí. Los lugares van con conocer."
+      },
       "correctIndex": 1
     },
     {
@@ -1027,6 +1043,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The time is a fact, so saber.",
+        "es": "La hora es un dato, por eso saber."
+      },
       "correctIndex": 1
     },
     {
@@ -1066,6 +1086,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Swimming is learned, so saber.",
+        "es": "Nadar se aprende, por eso saber."
+      },
       "correctIndex": 0
     },
     {
@@ -1105,6 +1129,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Meeting people for the first time is also conocer.",
+        "es": "Ver a alguien por primera vez también es conocer."
+      },
       "correctIndex": 2
     }
   ]

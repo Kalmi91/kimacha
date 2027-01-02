@@ -1001,6 +1001,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I am telling you about a bank you did not know of. New things come with hay and un.",
+        "es": "Te hablo de un banco que no conocías. Lo nuevo va con hay y un."
+      },
       "correctIndex": 0
     },
     {
@@ -1040,6 +1044,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mucha gente says how many. With words like mucho, poco or a number use hay.",
+        "es": "«Mucha gente» dice cuánta. Con mucho, poco o un número se usa hay."
+      },
       "correctIndex": 1
     },
     {
@@ -1079,6 +1087,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Milk cannot be counted, and there is no article before it. We only say that there is some: hay leche.",
+        "es": "La leche no se cuenta y no lleva artículo. Solo decimos que existe: hay leche."
+      },
       "correctIndex": 1
     },
     {
@@ -1118,6 +1130,10 @@
           }
         }
       ],
+      "because": {
+        "en": "El banco is a bank we both know. We only say where it is, so está.",
+        "es": "«El banco» es un banco que los dos conocemos. Solo decimos dónde queda, por eso está."
+      },
       "correctIndex": 1
     },
     {
@@ -1157,6 +1173,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mi teléfono is one certain phone: mine. After mi, tu or su use está, never hay.",
+        "es": "«Mi teléfono» es un teléfono concreto: el mío. Con mi, tu o su se usa está, nunca hay."
+      },
       "correctIndex": 1
     },
     {
@@ -1196,6 +1216,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Ana is a certain person with a name. To say where someone is, use está.",
+        "es": "Ana es una persona concreta con nombre. Para decir dónde está alguien se usa está."
+      },
       "correctIndex": 2
     },
     {
@@ -1235,6 +1259,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You ask for the bathroom of this place, a certain one: el baño. Where it is: está.",
+        "es": "Preguntas por el baño de este lugar, uno concreto: el baño. Dónde queda: está."
+      },
       "correctIndex": 0
     },
     {

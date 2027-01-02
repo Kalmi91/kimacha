@@ -17,6 +17,7 @@ import InlineAction from '@/components/learn/InlineAction';
 import SpeakButton from '@/components/SpeakButton';
 import MistypedButton from '@/components/grammar/MistypedButton';
 import { FAB_CLEARANCE } from '@/components/learn/DockedAction';
+import type { LookedUp } from '@/components/exam/ExamTypeCard';
 import { useDockedAction } from '@/components/learn/DockSlot';
 
 // The card after EVERY answer in the level test (FB571, FB578-580, FB588, FB589): the test no longer moves on by itself.
@@ -27,13 +28,14 @@ import { useDockedAction } from '@/components/learn/DockSlot';
 export default function LevelTestFeedback({
   q,
   topicTitle,
-  ok,
+  ok: counted,
   given,
   onNext,
   onRule,
   practiceCount = 0,
   onPractice,
   onAccept,
+  lookedUp,
   acceptTestID = 'level-test-accept',
   replay,
 }: {
@@ -51,6 +53,8 @@ export default function LevelTestFeedback({
   onPractice?: () => void;
   /** "I mistyped" under the answer box after a wrong answer: the learner owns up to a typo, the answer counts as right. */
   onAccept?: () => void;
+  /** A grammar word of the question was looked up before the answer: it counts as wrong (`ok` is false), and what the answer itself was. */
+  lookedUp?: LookedUp;
   acceptTestID?: string;
   /** Speaks again what the screen read aloud at answer time (same text, same language); absent where the screen speaks nothing. */
   replay?: () => void;
@@ -65,6 +69,8 @@ export default function LevelTestFeedback({
   const { docked, padBottom } = useDockedAction({ tone: 'next', testID: 'level-test-next', onPress: onNext });
   const d = q.detail;
   const card = q.view.card;
+  // a right answer after a look at the word: it counts as wrong, but nothing in it is marked as a mistake
+  const ok = counted || lookedUp === 'right';
   const marks = card === 'type' || card === 'tiles';
   const diff = !ok && marks && given !== undefined && q.review.answer !== '' ? diffWords(given, q.review.answer) : null;
   // a typed answer: the wrong letters are marked, as under a word card (a tiles answer keeps the word marks)
@@ -72,7 +78,7 @@ export default function LevelTestFeedback({
   const givenLabel =card === 'type' ? l.youTyped : card === 'tiles' ? l.youBuilt : l.youChose;
   // FB914: after the answer stands ONE reason, only as much as needed: why the right one is right. The texts of the wrong
   // options wait behind "Why not the others?" (the chosen one first). A task with no reason of its own shows the chosen option's.
-  const hasReason = !!q.review.why && q.review.why !== d?.tr;
+  const hasReason = (!!q.review.why && q.review.why !== d?.tr) || !!d?.because;
   const lead = !ok && !hasReason ? d?.whyNot?.find((w) => w.option === given) : undefined;
   const others = (d?.whyNot ?? []).filter((w) => w !== lead);
   const hasWhyNot = others.length > 0;
@@ -118,7 +124,10 @@ export default function LevelTestFeedback({
             {topicTitle}
           </Text>
         ) : null}
-        <AnswerFeedbackBox correct={ok} testID="level-test-feedback-box" badgeLabel={ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
+        <AnswerFeedbackBox correct={counted} testID="level-test-feedback-box" badgeLabel={lookedUp ? t().grammar.termWrong : ok ? s.correct : s.wrong} badgeTestID="level-test-feedback-badge" style={styles.brutalCard}>
+          {lookedUp === 'right' ? (
+            <Text testID="level-test-feedback-looked-up" style={[styles.line, { color: colors.text }]}>{t().grammar.termRight}</Text>
+          ) : null}
           {ok && d?.filled ? (
             <Text testID="level-test-feedback-sentence" style={[styles.question, { color: colors.text }]}>
               {d.filled.before}
@@ -141,7 +150,7 @@ export default function LevelTestFeedback({
           ) : null}
           {!letterDiff && q.review.answer !== '' && (ok ? !d?.filled : true) ? (
             <>
-              <Text style={[styles.label, { color: colors.textMuted, textAlign: 'center' }]}>{t().exam.correctAnswer}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }]}>{t().exam.correctAnswer}</Text>
               <Text testID="level-test-feedback-answer" style={[styles.answer, { color: colors.successText }]}>
                 {diff ? words(diff.right, false) : q.review.answer}
               </Text>
@@ -155,6 +164,11 @@ export default function LevelTestFeedback({
           {q.review.why && q.review.why !== d?.tr ? (
             <Text testID="level-test-feedback-why" style={[styles.why, { color: colors.successText }]}>
               {q.review.why}
+            </Text>
+          ) : null}
+          {d?.because ? (
+            <Text testID="level-test-feedback-because" style={[styles.because, { color: colors.text }]}>
+              {d.because}
             </Text>
           ) : null}
           {typedText ? (
@@ -181,7 +195,7 @@ export default function LevelTestFeedback({
           {replay && !g.brutal ? <SpeakButton testID="level-test-speak" onPress={replay} style={styles.speak} iconStyle={styles.speakIcon} /> : null}
         </AnswerFeedbackBox>
         {replay && g.brutal ? <SpeakButton testID="level-test-speak" onPress={replay} brutalStyle={styles.speakBrutal} /> : null}
-        {!ok && onAccept ? <MistypedButton testID={acceptTestID} onPress={onAccept} /> : null}
+        {!ok && !lookedUp && onAccept ? <MistypedButton testID={acceptTestID} onPress={onAccept} /> : null}
         {!ok && onPractice && practiceCount > 0 ? (
           <ExamButton testID="level-test-practice" secondary label={l.practiceButton(practiceCount)} onPress={onPractice} />
         ) : null}
@@ -262,13 +276,14 @@ const styles = StyleSheet.create({
   body: { padding: spacing.lg, gap: spacing.md },
   brutalCard: { padding: spacing.lg, gap: spacing.md },
   topicTitle: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center', marginTop: spacing.sm },
-  question: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
-  line: { fontSize: fontSize.md },
-  label: { fontSize: fontSize.sm },
+  question: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
+  line: { fontSize: fontSize.md, textAlign: 'center' },
+  label: { fontSize: fontSize.sm, textAlign: 'center' },
   answer: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
-  tr: { fontSize: fontSize.sm, fontStyle: 'italic' },
-  why: { fontSize: fontSize.sm },
-  link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
+  tr: { fontSize: fontSize.sm, fontStyle: 'italic', textAlign: 'center' },
+  why: { fontSize: fontSize.sm, textAlign: 'center' },
+  because: { fontSize: fontSize.md, textAlign: 'center' },
+  link: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, textAlign: 'center' },
   group: { gap: spacing.xs },
   table: { borderWidth: 1, borderRadius: radius.sm, overflow: 'hidden' },
   row: { flexDirection: 'row' },

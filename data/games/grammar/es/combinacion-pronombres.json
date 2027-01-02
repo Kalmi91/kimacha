@@ -962,6 +962,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Perro names an animal, and el stands before it. Words that name someone or something are nouns.",
+        "es": "«Perro» nombra un animal y lleva el delante. Las palabras que nombran a alguien o algo son sustantivos."
+      },
       "correctIndex": 1
     },
     {
@@ -1001,6 +1005,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Mucho says how much they work, so it goes with the verb trabaja. Next to a verb it always stays mucho.",
+        "es": "«Mucho» dice cuánto trabaja, así que acompaña al verbo. Junto a un verbo siempre se queda en mucho."
+      },
       "correctIndex": 0
     },
     {
@@ -1040,6 +1048,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Frío says what the coffee is like. It follows the noun: el café está frío, la sopa está fría.",
+        "es": "«Frío» dice cómo está el café. Sigue al sustantivo: el café está frío, la sopa está fría."
+      },
       "correctIndex": 2
     },
     {
@@ -1079,6 +1091,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Take the feminine form rápida and add -mente: rápidamente. It says how she speaks.",
+        "es": "Toma la forma femenina rápida y añade -mente: rápidamente. Dice cómo habla."
+      },
       "correctIndex": 2
     },
     {
@@ -1118,6 +1134,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Comer is the thing we say something about: eating is good. Here the verb does the job of a noun.",
+        "es": "«Comer» es la cosa de la que hablamos: es bueno. Aquí el verbo hace el trabajo de un sustantivo."
+      },
       "correctIndex": 1
     },
     {
@@ -1157,6 +1177,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Blanca says what the house is like, and it takes -a because casa is feminine.",
+        "es": "«Blanca» dice cómo es la casa, y lleva -a porque casa es femenina."
+      },
       "correctIndex": 1
     },
     {
@@ -1196,6 +1220,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Comen says what the children do. Its ending -en shows that it is “they”.",
+        "es": "«Comen» dice qué hacen los niños. La terminación -en muestra que son ellos."
+      },
       "correctIndex": 0
     }
   ]

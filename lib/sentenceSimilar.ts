@@ -89,7 +89,7 @@ export function similarTo({ pair, typed, best, dir, vocab, avoid = [], pairs = A
     // first the question that most sentences fail, there are thousands of them
     const answer = wordsOf(side === lang ? one[0] : acceptedAnswers(one[1])[0], side);
     const covers = missed.filter((w) => answer.includes(w)).length;
-    if (covers === 0 || one[0] === pair[0] || one[0] === best || avoid.includes(one[0])) return;
+    if (covers === 0 || one[0] === pair[0] || one[1] === pair[1] || one[0] === best || avoid.includes(one[0])) return;
     const longer = wordCount(one[0]) - Math.max(size, SHORT);
     if (longer > 1) return;
     const words = wordsOf(one[0], lang);

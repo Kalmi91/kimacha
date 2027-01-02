@@ -1456,6 +1456,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You left once, on that Monday, and it is over: salí.",
+        "es": "Saliste una vez, ese lunes, y ya terminó: salí."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "imperfecto",
@@ -1499,6 +1503,10 @@
           }
         }
       ],
+      "because": {
+        "en": "De repente, suddenly, always brings something new: empezó.",
+        "es": "«De repente» siempre trae algo nuevo: empezó."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "imperfecto",
@@ -1542,6 +1550,10 @@
           }
         }
       ],
+      "because": {
+        "en": "As a child you played again and again: jugaba.",
+        "es": "De niño jugabas una y otra vez: jugaba."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "imperfecto",
@@ -1585,6 +1597,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Nothing happens here, you only paint the picture: estaba.",
+        "es": "Aquí no pasa nada, solo pintas la escena: estaba."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "imperfecto",
@@ -1628,6 +1644,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Age in the past always takes tenía.",
+        "es": "La edad en el pasado siempre va con tenía."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "imperfecto",
@@ -1671,6 +1691,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The change happened once, in 2020: cambié.",
+        "es": "El cambio pasó una vez, en 2020: cambié."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "imperfecto",
@@ -1714,6 +1738,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Every summer means again and again: íbamos.",
+        "es": "Todos los veranos es una y otra vez: íbamos."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "imperfecto",
@@ -1757,6 +1785,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Yesterday you arrived once, and it is over: llegué.",
+        "es": "Ayer llegaste una vez, y ya terminó: llegué."
+      },
       "correctIndex": 1,
       "tense": {
         "from": "imperfecto",
@@ -1800,6 +1832,10 @@
           }
         }
       ],
+      "because": {
+        "en": "She called every week, so it was a habit: llamaba.",
+        "es": "Llamaba cada semana, era una costumbre."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "imperfecto",
@@ -1843,6 +1879,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The heat is the background of the story: hacía.",
+        "es": "El calor es el fondo de la historia: hacía."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "imperfecto",
@@ -1886,6 +1926,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Sleeping went on, then the phone rang once: sonó.",
+        "es": "El sueño duraba, y el teléfono sonó una vez: sonó."
+      },
       "correctIndex": 2,
       "tense": {
         "from": "imperfecto",
@@ -1929,6 +1973,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Clock time in the past always takes era or eran.",
+        "es": "La hora en el pasado siempre va con era o eran."
+      },
       "correctIndex": 0,
       "tense": {
         "from": "imperfecto",

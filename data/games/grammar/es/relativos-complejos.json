@@ -1048,6 +1048,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Whose” looks at what is owned: empleados, so cuyos.",
+        "es": "«Cuyo» concuerda con lo que se tiene: empleados, por eso cuyos."
+      },
       "correctIndex": 0
     },
     {
@@ -1087,6 +1091,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The phone did not worry me, but that he did not answer: lo cual.",
+        "es": "No me preocupó el teléfono, sino que no contestara: lo cual."
+      },
       "correctIndex": 1
     },
     {
@@ -1126,6 +1134,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You study en a school, and escuela is feminine: en la que.",
+        "es": "Se estudia en una escuela, y escuela es femenino: en la que."
+      },
       "correctIndex": 2
     },
     {
@@ -1165,6 +1177,10 @@
           }
         }
       ],
+      "because": {
+        "en": "No noun stands before it. Lo que means “what”.",
+        "es": "No hay ningún sustantivo delante. «Lo que» es la cosa que."
+      },
       "correctIndex": 1
     },
     {
@@ -1204,6 +1220,10 @@
           }
         }
       ],
+      "because": {
+        "en": "La cual is a formal la que. Empresa is feminine, so la.",
+        "es": "«La cual» es una forma más formal de la que. «Empresa» es femenino: la."
+      },
       "correctIndex": 0
     },
     {
@@ -1243,6 +1263,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The summer is a time, so cuando, “when”.",
+        "es": "El verano es un tiempo, por eso cuando."
+      },
       "correctIndex": 1
     },
     {
@@ -1282,6 +1306,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Two out of the three: dos de, then los cuales for hermanos.",
+        "es": "Dos de los tres: dos de, y luego los cuales por hermanos."
+      },
       "correctIndex": 2
     },
     {

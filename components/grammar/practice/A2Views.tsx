@@ -415,7 +415,7 @@ export function A2TransformView({ item, ctx }: { item: A2TransformItem; ctx: Vie
     <View style={styles.stack}>
       <SentenceCard>
         <View style={styles.trRow}>
-          <Text style={[styles.sentence, styles.left, { color: g.text }]}>{item.sentence}</Text>
+          <Text style={[styles.sentence, styles.besideF, { color: g.text }]}>{item.sentence}</Text>
           <FButton on={showTr} onPress={() => setShowTr((v) => !v)} />
         </View>
         {showTr ? (

@@ -896,6 +896,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You want to get the bill, so pedir.",
+        "es": "Quieres recibir la cuenta, por eso pedir."
+      },
       "correctIndex": 0
     },
     {
@@ -935,6 +939,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You want to know something, so preguntar.",
+        "es": "Quieres saber algo, por eso preguntar."
+      },
       "correctIndex": 1
     },
     {
@@ -974,6 +982,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Preguntar por is “to ask about someone”.",
+        "es": "«Preguntar por» alguien es querer saber cómo está."
+      },
       "correctIndex": 2
     },
     {
@@ -1013,6 +1025,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You want to get help, so pedir.",
+        "es": "Quieres recibir ayuda, por eso pedir."
+      },
       "correctIndex": 2
     },
     {
@@ -1052,6 +1068,10 @@
           }
         }
       ],
+      "because": {
+        "en": "They want to know something, so preguntar. Si means “whether” here.",
+        "es": "Quieren saber algo, por eso preguntar."
+      },
       "correctIndex": 2
     },
     {
@@ -1091,6 +1111,10 @@
           }
         }
       ],
+      "because": {
+        "en": "You are looking for the boss, so preguntar por.",
+        "es": "Buscas al jefe, por eso preguntar por."
+      },
       "correctIndex": 0
     },
     {
@@ -1130,6 +1154,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He wants to get permission, so pedir.",
+        "es": "Quiere recibir permiso, por eso pedir."
+      },
       "correctIndex": 1
     }
   ]

@@ -973,6 +973,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I have not found it yet, maybe there is none: tenga.",
+        "es": "Todavía no lo encuentro, quizá no exista: tenga."
+      },
       "correctIndex": 1
     },
     {
@@ -1012,6 +1016,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I know this friend, he is real: habla.",
+        "es": "Conozco a este amigo, existe: habla."
+      },
       "correctIndex": 2
     },
     {
@@ -1051,6 +1059,10 @@
           }
         }
       ],
+      "because": {
+        "en": "There is no such person, so sepa.",
+        "es": "Esa persona no existe, por eso sepa."
+      },
       "correctIndex": 0
     },
     {
@@ -1090,6 +1102,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I do not know if there is such a person, so hable.",
+        "es": "No sé si existe esa persona, por eso hable."
+      },
       "correctIndex": 1
     },
     {
@@ -1129,6 +1145,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I know exactly which boy I mean, so vive.",
+        "es": "Sé exactamente a qué chico me refiero, por eso vive."
+      },
       "correctIndex": 1
     },
     {
@@ -1168,6 +1188,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The café is there and I know it: abre.",
+        "es": "El café existe y lo conozco: abre."
+      },
       "correctIndex": 0
     },
     {
@@ -1207,6 +1231,10 @@
           }
         }
       ],
+      "because": {
+        "en": "It could be anyone, I have nobody yet: ayude.",
+        "es": "Puede ser cualquiera, todavía no tengo a nadie: ayude."
+      },
       "correctIndex": 2
     },
     {

@@ -123,6 +123,20 @@ describe('the order', () => {
     expect(play(who, 5).tasks.map((t) => t.kind)[3]).toBe('new');
   });
 
+  it('two sentences with the same translation do not come one after the other', () => {
+    const who = learner('es', 'en', 'A1', 300);
+    const twins: [string, string][] = [['No estoy bien.', "I'm not well."], ['Yo no estoy bien.', "I'm not well."]];
+    const other: [string, string] = ['Ella no está bien aquí.', "She's not well here."];
+    const deps = (state: Stream): StreamDeps => ({ ...who.deps(state), grammar: () => ({}), steps: () => [...twins, other] });
+    let state = withNextTask(startStream(DAY), deps(startStream(DAY)));
+    for (let n = 0; n < 12; n++) {
+      const last = state.task!.pair[1];
+      const after = answerStream(state, { right: true }).state;
+      state = withNextTask(after, deps(after));
+      expect(state.task!.pair[1]).not.toBe(last);
+    }
+  });
+
   it('uses the lines of the conversation that comes next', () => {
     const who = learner('es', 'en', 'A1', 300);
     const state: Stream = { ...startStream(DAY), easyRun: 2 };

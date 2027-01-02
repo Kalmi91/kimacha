@@ -1084,6 +1084,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Before the masculine piso, tercero is cut to tercer. So is primero: primer.",
+        "es": "Delante de piso, masculino, tercero se acorta a tercer. Igual primero: primer."
+      },
       "correctIndex": 1
     },
     {
@@ -1123,6 +1127,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Calle is feminine, so segunda.",
+        "es": "«Calle» es femenino, por eso segunda."
+      },
       "correctIndex": 0
     },
     {
@@ -1162,6 +1170,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Only the first day of a month is “first”. Then it is el dos, el tres.",
+        "es": "Solo el día uno se dice primero. Después es el dos, el tres."
+      },
       "correctIndex": 2
     },
     {
@@ -1201,6 +1213,10 @@
           }
         }
       ],
+      "because": {
+        "en": "After ten people use plain numbers, behind the noun: piso quince.",
+        "es": "Después del diez se usan números normales, detrás del sustantivo: piso quince."
+      },
       "correctIndex": 1
     },
     {
@@ -1240,6 +1256,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Primero means “first of all” here, so it never changes.",
+        "es": "«Primero» quiere decir aquí «antes que nada», por eso no cambia."
+      },
       "correctIndex": 0
     },
     {
@@ -1279,6 +1299,10 @@
           }
         }
       ],
+      "because": {
+        "en": "No noun follows, so primero stays whole.",
+        "es": "No sigue ningún sustantivo, por eso primero queda entero."
+      },
       "correctIndex": 2
     },
     {
@@ -1318,6 +1342,10 @@
           }
         }
       ],
+      "because": {
+        "en": "From the second day on, dates use plain numbers: el dos.",
+        "es": "Desde el día dos, las fechas llevan números normales: el dos."
+      },
       "correctIndex": 1
     }
   ]

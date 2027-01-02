@@ -75,7 +75,7 @@ export function LessonBar({ pct }: { pct: number }) {
   );
 }
 
-export function ExerciseButton({ id, label, share, first, onPress }: { id: ExerciseId; label: string; share: number; first: boolean; onPress: () => void }) {
+export function ExerciseButton({ id, label, share, first, onPress }: { id: string; label: string; share: number; first: boolean; onPress: () => void }) {
   const { colors } = usePracticeColors();
   const { from, to, track, ink } = useMeterColors();
   const [w, setW] = useState(0);

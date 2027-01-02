@@ -56,7 +56,6 @@ const es: typeof en = {
     doneTag: 'listo',
     knownFromTestTag: 'Lo sabes por el test',
     continueTag: 'continuar →',
-    comboLabel: (n: number) => `combo x${n}`,
     perfect: 'Correcto',
     nextArrow: 'Siguiente →',
     mistakesTitle: 'Errores:',
@@ -88,6 +87,13 @@ const es: typeof en = {
     matchExtraHint: 'En cada lado hay un elemento sin pareja.',
     formHint: 'Escribe la forma correcta',
     termHint: 'Toca para ver qué significa este término',
+    termAsk: 'Si te mostramos qué significa, esta frase cuenta como error.',
+    termAskSure: '¿Quieres verlo de todos modos?',
+    termYes: 'Sí',
+    termNo: 'No',
+    termOk: 'Entendido',
+    termWrong: 'Cuenta como error',
+    termRight: 'Tu respuesta es correcta, pero miraste la palabra.',
     showTable: 'Tabla',
     check: 'Comprobar',
     startTransform: (n: number | string) => `Reescribir (${n})`,
@@ -105,8 +111,6 @@ const es: typeof en = {
     practiceWords: (n: number) => `Practicar las palabras · ${n} tarjetas`,
     // the learner's own answer above the correct one for a wrong conjugation (AnswerCompare).
     yourAnswer: 'Tu respuesta',
-    // the line of an abandoned task under the button, e.g. "3/10 · 30%".
-    runProgress: (done: number, total: number, pct: number) => `${done}/${total} · ${pct}%`,
     // button of the el / la article-chooser task (only where such a set exists).
     startArticle: (n: number) => `¿El o la? (${n})`,
     startArticleDe: (n: number) => `¿Der, die o das? (${n})`,

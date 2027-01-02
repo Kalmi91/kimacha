@@ -79,7 +79,6 @@ import {
   lessonScore,
   lessonScoresByTopic,
   NO_KIND_PROGRESS,
-  runSummary,
   type KindProgress,
 } from '../lessonScore';
 
@@ -143,12 +142,6 @@ describe('betterBest', () => {
   });
   it('a weaker new result does not overwrite', () => {
     expect(betterBest({ correct: 9, total: 10 }, { correct: 4, total: 10 })).toEqual({ correct: 9, total: 10 });
-  });
-});
-
-describe('runSummary', () => {
-  it('data for "3/10 · 30%"', () => {
-    expect(runSummary(withRun(3, 10).run!)).toEqual({ answered: 3, of: 10, percent: 30 });
   });
 });
 

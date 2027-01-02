@@ -201,7 +201,8 @@ describe('lesson "Preterite or imperfect?": its own practice', () => {
       view = await openLesson();
       expect(screen.getByTestId('grammar-start-choice')).toBeTruthy();
       expect(screen.queryByTestId('grammar-start-pick')).toBeNull();
-      expect(screen.queryByTestId('practice-bar')).toBeNull();
+      // the progress bar on top is the same in every lesson (feedback 2027-01-01)
+      expect(screen.getByTestId('practice-bar')).toBeTruthy();
       expect(screen.queryByTestId('grammar-start-tabledeck') ?? screen.queryByTestId('grammar-start-worddeck') ?? screen.queryByTestId('grammar-start-bank')).toBeTruthy();
       view.unmount();
     });

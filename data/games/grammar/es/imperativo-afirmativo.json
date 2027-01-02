@@ -795,6 +795,10 @@
           }
         }
       ],
+      "because": {
+        "en": "With tú, venir is cut short: ven. So are di, haz, pon, sal, ten.",
+        "es": "Con tú, venir se acorta: ven. Igual que di, haz, pon, sal, ten."
+      },
       "correctIndex": 0
     },
     {
@@ -822,6 +826,10 @@
           }
         }
       ],
+      "because": {
+        "en": "For usted an -ar verb ends in -e: hable.",
+        "es": "Con usted, un verbo en -ar termina en -e: hable."
+      },
       "correctIndex": 1
     },
     {
@@ -861,6 +869,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Take hago, then hagan for several people.",
+        "es": "De hago sale hagan, para varias personas."
+      },
       "correctIndex": 0
     },
     {
@@ -888,6 +900,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Let's go” is simply vamos, the same as “we go”.",
+        "es": "Para proponer ir se dice vamos, igual que en presente."
+      },
       "correctIndex": 0
     },
     {
@@ -927,6 +943,10 @@
           }
         }
       ],
+      "because": {
+        "en": "For ustedes add -n to hable: hablen.",
+        "es": "Con ustedes se añade -n a hable: hablen."
+      },
       "correctIndex": 1
     },
     {
@@ -954,6 +974,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Sentarse needs te, and in a command te joins the end: siéntate.",
+        "es": "«Sentarse» lleva te, y en una orden te va pegado al final: siéntate."
+      },
       "correctIndex": 0
     },
     {
@@ -993,6 +1017,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Di plus me plus lo make one word: dímelo.",
+        "es": "«Di» + me + lo forman una palabra: dímelo."
+      },
       "correctIndex": 0
     },
     {

@@ -41,6 +41,20 @@ describe('ExamChoiceCard tiles', () => {
   });
 });
 
+describe('ExamChoiceCard translation', () => {
+  it('is shown only after a tap on its link', () => {
+    const view = render(
+      <ThemeProvider>
+        <ExamChoiceCard heading="h" text="Hola" tr="Hi there" options={['uno', 'dos']} correctIndex={1} onDone={jest.fn()} />
+      </ThemeProvider>
+    );
+    expect(view.queryByText('Hi there')).toBeNull();
+    fireEvent.press(view.getByTestId('exam-text-tr-link'));
+    expect(view.getByText('Hi there')).toBeTruthy();
+    expect(view.queryByTestId('exam-text-tr-link')).toBeNull();
+  });
+});
+
 describe('PlacementQuestionCard tiles', () => {
   it('a tap answers at once and no tile shows a check or a cross', () => {
     const onDone = jest.fn();

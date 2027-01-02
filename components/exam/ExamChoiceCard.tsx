@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/KText';
 
 import Colors from '@/constants/Colors';
@@ -20,6 +20,8 @@ type Props = {
   heading: string;
   /** The gap sentence or the text to read. */
   text: string;
+  /** The translation of the text: a link under it shows the translation, only when asked for (FB913). */
+  tr?: string;
   options: string[];
   correctIndex: number;
   /** The result is handed over at once (`onDone(correct)`), without the card's own reveal and Next: for a screen that shows the answer itself. */
@@ -28,11 +30,13 @@ type Props = {
   onDone: (correct: boolean, given?: string) => void;
 };
 
-export default function ExamChoiceCard({ heading, text, options, correctIndex, instant = false, onDone }: Props) {
+export default function ExamChoiceCard({ heading, text, tr, options, correctIndex, instant = false, onDone }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const s = t();
   const [picked, setPicked] = useState<number | null>(null);
+
+  const [trOpen, setTrOpen] = useState(false);
 
   const choose = (i: number) => {
     if (picked !== null) return;
@@ -51,6 +55,12 @@ export default function ExamChoiceCard({ heading, text, options, correctIndex, i
       <Card classicStyle={styles.card} boxStyle={styles.brutalCard}>
         <Text style={[styles.heading, { color: colors.textMuted }]}>{heading}</Text>
         <Text testID="exam-text" style={[styles.text, { color: colors.text }]}>{text}</Text>
+        {tr && trOpen ? <Text testID="exam-text-tr" style={[styles.tr, { color: colors.textMuted }]}>{tr}</Text> : null}
+        {tr && !trOpen ? (
+          <Pressable testID="exam-text-tr-link" accessibilityRole="button" hitSlop={spacing.sm} onPress={() => setTrOpen(true)}>
+            <Text style={[styles.tr, styles.trLink, { color: colors.tintText }]}>{s.grammar.showTranslation}</Text>
+          </Pressable>
+        ) : null}
         {picked !== null && <ResultBadge correct={false} label={s.games.wrongFeedback} />}
       </Card>
       <View style={styles.options}>
@@ -71,5 +81,7 @@ const styles = StyleSheet.create({
   brutalCard: { padding: spacing.lg, gap: spacing.md },
   heading: { fontSize: fontSize.sm, textAlign: 'center' },
   text: { fontSize: fontSize.lg, fontWeight: fontWeight.semibold, textAlign: 'center', lineHeight: lineHeight.lg },
+  tr: { fontSize: fontSize.md, textAlign: 'center' },
+  trLink: { fontWeight: fontWeight.semibold },
   options: { gap: spacing.sm },
 });

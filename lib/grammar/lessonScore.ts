@@ -147,11 +147,6 @@ export function betterBest(old: KindBest | null, next: KindBest): KindBest {
   return b > a ? next : old;
 }
 
-/** The "3/10 · 30%" form of the line under a kind button on the lesson screen (only for an abandoned round). */
-export function runSummary(run: KindRun): { answered: number; of: number; percent: number } {
-  return { answered: run.index, of: run.ids.length, percent: ratioPercent(run.correct, run.total) ?? 0 };
-}
-
 interface Row {
   itemId: string;
   state: string;

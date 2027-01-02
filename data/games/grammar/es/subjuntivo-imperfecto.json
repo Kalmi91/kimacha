@@ -1088,6 +1088,10 @@
           }
         }
       ],
+      "because": {
+        "en": "The wish is in the past, quería, so vengas becomes vinieras.",
+        "es": "El deseo está en pasado, quería, por eso vengas pasa a vinieras."
+      },
       "correctIndex": 0
     },
     {
@@ -1127,6 +1131,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He does not know everything. Como si always takes this form: supiera.",
+        "es": "No lo sabe todo. «Como si» siempre lleva esta forma: supiera."
+      },
       "correctIndex": 1
     },
     {
@@ -1166,6 +1174,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Quisiera is a softer quiero, good in a café.",
+        "es": "«Quisiera» es un quiero más suave, bueno para un café."
+      },
       "correctIndex": 2
     },
     {
@@ -1205,6 +1217,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He asked in the past, pidió, so ayudara.",
+        "es": "Lo pidió en el pasado, por eso ayudara."
+      },
       "correctIndex": 0
     },
     {
@@ -1244,6 +1260,10 @@
           }
         }
       ],
+      "because": {
+        "en": "He is in no hurry, it only looks so: como si + tuviera.",
+        "es": "No tiene prisa, solo lo parece: como si + tuviera."
+      },
       "correctIndex": 1
     },
     {
@@ -1283,6 +1303,10 @@
           }
         }
       ],
+      "because": {
+        "en": "I probably cannot go. A wish with little hope takes pudiera.",
+        "es": "Seguramente no puedo ir. Un deseo con poca esperanza lleva pudiera."
+      },
       "correctIndex": 2
     },
     {

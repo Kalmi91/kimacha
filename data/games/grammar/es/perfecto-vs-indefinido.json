@@ -899,6 +899,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Yesterday is over: comí.",
+        "es": "Ayer ya terminó: comí."
+      },
       "correctIndex": 1
     },
     {
@@ -938,6 +942,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“So far” includes today: he trabajado.",
+        "es": "«Hasta ahora» incluye el día de hoy: he trabajado."
+      },
       "correctIndex": 0
     },
     {
@@ -977,6 +985,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In Latin America “have you ever” is asked in the simple past: estuviste. In Spain: has estado.",
+        "es": "En Latinoamérica esto se pregunta en pretérito: estuviste. En España: has estado."
+      },
       "correctIndex": 0
     },
     {
@@ -1016,6 +1028,10 @@
           }
         }
       ],
+      "because": {
+        "en": "2020 is over: fuimos.",
+        "es": "El año 2020 ya terminó: fuimos."
+      },
       "correctIndex": 2
     },
     {
@@ -1055,6 +1071,10 @@
           }
         }
       ],
+      "because": {
+        "en": "In Latin America “not yet” goes with the simple past: no comí. In Spain: no he comido.",
+        "es": "En Latinoamérica todavía no va con pretérito: no comí. En España: no he comido."
+      },
       "correctIndex": 2
     },
     {
@@ -1094,6 +1114,10 @@
           }
         }
       ],
+      "because": {
+        "en": "Last night is over: vi.",
+        "es": "Anoche ya terminó: vi."
+      },
       "correctIndex": 0
     },
     {
@@ -1133,6 +1157,10 @@
           }
         }
       ],
+      "because": {
+        "en": "“Lately” reaches up to now: he comido.",
+        "es": "«Últimamente» llega hasta hoy: he comido."
+      },
       "correctIndex": 2
     },
     {

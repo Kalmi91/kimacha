@@ -31,7 +31,7 @@ describe('GrammarDrill, neo-brutalist', () => {
     buildGrammarRound(lesson, hashString(`${lesson.topic}:${now}`)).filter(isChoiceRoundItem);
   const pick = (idx: number) => fireEvent.press(screen.getAllByTestId('grammar-option')[idx]);
 
-  it('the combo shows from x2, resets on a mistake; the correct answer gets the fill and the check mark', async () => {
+  it('no combo sticker after right answers in a row (feedback 2027-01-01); the correct answer gets the fill and the check mark', async () => {
     const items = roundItems();
     const view = render(
       <ThemeProvider>
@@ -41,7 +41,6 @@ describe('GrammarDrill, neo-brutalist', () => {
     await flush();
 
     expect(screen.queryByTestId('grammar-drill-segments')).toBeTruthy();
-    expect(screen.queryByTestId('grammar-combo')).toBeNull();
 
     pick(items[0].correctIndex);
     // correct = the fill + a check mark, feedback box + next button
@@ -50,16 +49,14 @@ describe('GrammarDrill, neo-brutalist', () => {
     expect(screen.queryByText('Correct')).toBeTruthy();
     // the shared "right" badge (ResultBadge) also shows a ✓, so we look inside the correct option.
     expect(within(options[items[0].correctIndex]).queryByText(/✓/)).toBeTruthy();
-    expect(screen.queryByTestId('grammar-combo')).toBeNull();
     fireEvent.press(screen.getByTestId('grammar-next'));
 
     pick(items[1].correctIndex);
-    expect(screen.queryByText('combo x2')).toBeTruthy();
+    expect(screen.queryByText(/combo/i)).toBeNull();
     fireEvent.press(screen.getByTestId('grammar-next'));
 
     const wrong = (items[2].correctIndex + 1) % items[2].options.length;
     pick(wrong);
-    expect(screen.queryByTestId('grammar-combo')).toBeNull();
     expect(screen.queryByText('Not quite')).toBeTruthy();
     view.unmount();
   });
