@@ -231,11 +231,9 @@ describe('ladder', () => {
     expect(ladderIndex(runWith({ startLevel: 'C2' }), LEVELS)).toBe(0);
   });
 
-  it('goes up after 2 correct in a row, not after 1', () => {
-    expect(ladderIndex(runWith({ startLevel: 'A1', steps: checkSteps([true]) }), LEVELS)).toBe(0);
-    expect(ladderIndex(runWith({ startLevel: 'A1', steps: checkSteps([true, true]) }), LEVELS)).toBe(1);
-    expect(ladderIndex(runWith({ startLevel: 'A1', steps: checkSteps([true, true, true]) }), LEVELS)).toBe(1);
-    expect(ladderIndex(runWith({ startLevel: 'A1', steps: checkSteps([true, true, true, true]) }), LEVELS)).toBe(2);
+  it('goes up after 3 correct in a row, not after 2', () => {
+    const after = (n: number) => ladderIndex(runWith({ startLevel: 'A1', steps: checkSteps(Array(n).fill(true)) }), LEVELS);
+    expect([1, 2, 3, 5, 6].map(after)).toEqual([0, 0, 1, 1, 2]);
   });
 
   it('goes down on a wrong answer and the streak starts again', () => {
@@ -250,7 +248,7 @@ describe('ladder', () => {
   });
 
   it('counts only the check steps', () => {
-    const steps = [...checkSteps([true, true]), step({ phase: 'practice', ok: false, qid: 'p1' }), step({ phase: 'recheck', ok: false, qid: 'r1' })];
+    const steps = [...checkSteps([true, true, true]), step({ phase: 'practice', ok: false, qid: 'p1' }), step({ phase: 'recheck', ok: false, qid: 'r1' })];
     expect(ladderLevel(runWith({ startLevel: 'A1', steps }), LEVELS)).toBe('A2');
   });
 });
@@ -412,7 +410,7 @@ describe('pickNext: check', () => {
     const ctx = makeCtx();
     const a1 = pickNext(runWith({ startLevel: 'A1' }), ctx)!;
     expect(ctx.topics.find((t) => t.id === a1.topicId)!.level).toBe('A1');
-    const b1 = pickNext(runWith({ startLevel: 'A1', steps: checkSteps([true, true, true, true], ['a1-x', 'a1-y']) }), ctx)!;
+    const b1 = pickNext(runWith({ startLevel: 'A1', steps: checkSteps([true, true, true, true, true, true], ['a1-x', 'a1-y']) }), ctx)!;
     expect(ctx.topics.find((t) => t.id === b1.topicId)!.level).toBe('B1');
     const down = pickNext(runWith({ startLevel: 'B1', steps: checkSteps([false], ['b1-x']) }), ctx)!;
     expect(ctx.topics.find((t) => t.id === down.topicId)!.level).toBe('A2');

@@ -7,7 +7,8 @@ import { tensesAt, withGrammarWords } from '@/lib/sentenceBelow';
 import { TOPICS, findTopic, mixedUp, sideOf } from '@/lib/sentenceGrammar';
 import { vocabularyOf, wordCount, type ModeLang } from '@/lib/sentenceGrow';
 import { sentenceSetFor } from '@/lib/sentenceSet';
-import { BACK_AFTER, EASY_RUN, MET_MAX, PRACTICE_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
+import { EASY_BEFORE_HARD } from '@/lib/practice/difficulty';
+import { BACK_AFTER, MET_MAX, PRACTICE_MAX, answerStream, cardsWithBelow, cardsWithMet, firstSmallWords, hasEnough, isEasyCard, nextKind, parseStream, similarGrammar, startStream, withNextTask, type Stream, type StreamDeps, type Task } from '@/lib/sentenceStream';
 import { isSlip, withoutSlips } from '@/lib/sentenceTypo';
 import { mulberry32 } from '@/lib/shuffle';
 import { sm2NewCard, type Sm2Card } from '@/lib/sm2';
@@ -86,6 +87,8 @@ describe('after a mistake', () => {
     const same = tasks.map((task, n) => (task.pair[0] === tasks[2].pair[0] ? n : -1)).filter((n) => n >= 0);
     expect(same).toEqual([2, 2 + BACK_AFTER + 1]);
     expect(tasks[same[1]]).toMatchObject({ again: true, dir: tasks[2].dir });
+    // it is the hard one of its run: easy ones follow, no second hard one
+    expect(tasks.slice(same[1] + 1, same[1] + 3).map((task) => task.kind)).toEqual(['easy', 'easy']);
   });
 
   it('a saved run from before this goes on', () => {
@@ -95,25 +98,40 @@ describe('after a mistake', () => {
 });
 
 describe('the order', () => {
-  it('three well-known sentences, then a fresh word, and only then a new one', () => {
+  it('four well-known sentences, then one hard one: a fresh word and a new one in turn; who gets all right meets them sooner', () => {
     const who = learner('es', 'en', 'A1', 300);
-    const { tasks } = play(who, 10);
-    expect(tasks.map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'fresh', 'new', 'easy', 'easy', 'easy', 'fresh', 'new']);
+    const { tasks } = play(who, 16);
+    const kinds = tasks.map((t) => t.kind);
+    expect(kinds.slice(0, 10)).toEqual(['easy', 'easy', 'easy', 'easy', 'fresh', 'easy', 'easy', 'easy', 'easy', 'new']);
+    expect(kinds.slice(10)).toEqual(['easy', 'easy', 'fresh', 'easy', 'easy', 'new']);
     const deps = who.deps(startStream(DAY));
-    expect(tasks[3].wordId && deps.cards.find((c) => c.itemId === tasks[3].wordId)?.interval).toBe(2);
-    expect(deps.cards.some((c) => c.itemId === tasks[4].wordId)).toBe(false);
+    expect(tasks[4].wordId && deps.cards.find((c) => c.itemId === tasks[4].wordId)?.interval).toBe(2);
+    expect(deps.cards.some((c) => c.itemId === tasks[9].wordId)).toBe(false);
     // the new word is read first, not written
-    expect(tasks[4].dir).toBe('es-en');
+    expect(tasks[9].dir).toBe('es-en');
   });
 
-  it('a mistake goes back to the well-known ones', () => {
-    const { tasks } = play(learner('es', 'en', 'A1', 300), 8, (n) => n === 2 || n === 6);
-    expect(tasks.map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'fresh', 'easy']);
+  it('a mistake goes back to the well-known ones, and the sentence that comes back is the hard one after them', () => {
+    const { tasks } = play(learner('es', 'en', 'A1', 300), 13, (n) => n === 2);
+    expect(tasks.slice(0, 12).map((t) => (t.again ? 'again' : t.kind))).toEqual([...Array(7).fill('easy'), 'again', ...Array(3).fill('easy'), tasks[11].kind]);
+    expect(tasks.slice(8).some((t) => t.kind !== 'easy')).toBe(true);
+  });
+
+  it('someone who makes many mistakes gets more easy ones before a hard one', () => {
+    const state: Stream = { ...startStream(DAY), easyRun: 4, firsts: Array.from({ length: 30 }, (_, n) => n % 2 === 0) };
+    expect(nextKind(state)).toBe('easy');
+    expect(nextKind({ ...state, easyRun: 6 })).toBe('fresh');
+    expect(nextKind({ ...state, easyRun: 6, lastHard: 'fresh' })).toBe('new');
+  });
+
+  it('a state saved by an older version goes on', () => {
+    const { firsts: _f, lastHard: _l, ...old } = { ...startStream(DAY), right: 7 };
+    expect(parseStream(old, DAY, 'es')).toEqual({ ...startStream(DAY), right: 7 });
   });
 
   it('a missed word comes first among the fresh ones', () => {
     const who = learner('es', 'en', 'A1', 300);
-    const state: Stream = { ...startStream(DAY), easyRun: EASY_RUN, missed: ['o30'] };
+    const state: Stream = { ...startStream(DAY), easyRun: EASY_BEFORE_HARD, missed: ['o30'] };
     const next = withNextTask(state, who.deps(state));
     expect(next.task).toMatchObject({ kind: 'fresh', wordId: 'o30', dir: 'en-es' });
     const right = answerStream(next, { right: true }).state;
@@ -146,7 +164,7 @@ describe('the order', () => {
   it('what is due today comes first, then what is due tomorrow, and a new word only when both had their two turns', () => {
     const day = (id: string): Sm2Card | undefined => (['o30', 'o31'].includes(id) ? { ...learned(id, 20), due: '2026-12-29', lastReview: '2026-12-01' } : ['o33', 'o34'].includes(id) ? { ...learned(id, 20), due: '2026-12-31', lastReview: '2026-12-01' } : undefined);
     const who = learner('es', 'en', 'A1', 300, START.len, (id) => day(id) ?? learned(id, 20));
-    const { tasks } = play(who, 30);
+    const { tasks } = play(who, 40);
     const order = tasks.filter((t) => t.kind !== 'easy').map((t) => t.wordId!);
     const firstNew = tasks.findIndex((t) => t.kind === 'new');
     const repeated = order.slice(0, 8);
@@ -158,7 +176,7 @@ describe('the order', () => {
 
   it('a word learned today is not hurried on for tomorrow', () => {
     const who = learner('es', 'en', 'A1', 300, START.len, (id) => ({ ...learned(id, 20), due: id === 'o30' ? '2026-12-31' : '2099-01-01' }));
-    expect(play(who, 5).tasks.map((t) => t.kind)[3]).toBe('new');
+    expect(play(who, 5).tasks.map((t) => t.kind)[4]).toBe('new');
   });
 
   it('two sentences with the same translation do not come one after the other', () => {
@@ -186,10 +204,10 @@ describe('the order', () => {
 });
 
 describe('a beginner', () => {
-  it.each([['met', met, 'new'], ['missed', missed, 'fresh']] as const)('with ten words only %s today starts with them, and gets grammar too', (_, card, fifth) => {
+  it.each([['met', met], ['missed', missed]] as const)('with ten words only %s today starts with them, and gets grammar too', (_, card) => {
     const who = learner('es', 'en', 'A1', 10, START.len, card);
     const { tasks } = play(who, 20);
-    expect(tasks.slice(0, 5).map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'fresh', fifth]);
+    expect(tasks.slice(0, 5).map((t) => t.kind)).toEqual(['easy', 'easy', 'easy', 'easy', 'fresh']);
     expect(tasks.some((t) => t.topic === 'ser-estar')).toBe(true);
     expect(new Set(tasks.map((t) => t.pair[0])).size).toBe(20);
   });

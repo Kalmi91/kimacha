@@ -1,6 +1,6 @@
 // The running sentences (Sentences tab, Kálmán 2026-12-30): no rounds, no levels, one sentence after the other for as long as the learner
-// likes. It starts with words that are well known, so that it goes well; after EASY_RUN such sentences in a row without a mistake
-// come the words to repeat: what went wrong, what is due today, and when that is done what is due tomorrow. Only when nothing of these
+// likes. It starts with words that are well known, so that it goes well; after about four such sentences in a row without a mistake
+// (the learner's own answers decide, lib/practice/difficulty.ts, Kálmán 2027-01-02) comes one hard sentence, a word to repeat or a new one in turn: what went wrong, what is due today, and when that is done what is due tomorrow. Only when nothing of these
 // is left does a new word come (Kálmán 2026-12-31: older words first, work ahead for tomorrow). A mistake goes back to the easy ones.
 // Most of the easy sentences also practise a pair of forms that are easily mixed up (lib/sentenceGrammar.ts). How long the
 // sentences are follows lib/sentenceAdapt.ts. The other easy sentence is a line of the conversation that comes next, so that the
@@ -12,14 +12,13 @@ import { asDeLevel } from '@/lib/deForms';
 import { isLearnedCard, isSentenceKnownIn, sentenceTokens, unknownTokensIn } from '@/lib/knownSentence';
 import { TOPICS, findTopic, type GrammarTopic } from '@/lib/sentenceGrammar';
 import { isPair, nextWords, SOON_WORDS, vocabularyOf, wordCount, type Direction, type ModeLang, type SentencePair, type Vocabulary } from '@/lib/sentenceGrow';
+import { FIRSTS_WINDOW, easyBeforeHard } from '@/lib/practice/difficulty';
 import { HALVES_PER_STEP } from '@/lib/practice/halfStep';
 import { firstForm, wordIn } from '@/lib/pcicItemText';
 import { KNOWN_INTERVAL_DAYS, addDays, sm2NewCard, type Sm2Card } from '@/lib/sm2';
 
-/** So many easy sentences in a row without a mistake bring a fresh word. */
-export const EASY_RUN = 3;
-/** Of an easy run, so many sentences practise grammar; the last one is any sentence. */
-const GRAMMAR_RUN = 2;
+/** Of three easy sentences two practise grammar; the third is any sentence. */
+const isGrammarTurn = (easyRun: number): boolean => easyRun % 3 < 2;
 /** A pair of forms is practised for so many sentences before the next pair. */
 const TOPIC_RUN = 4;
 const TOPIC_MIN = 3;
@@ -76,6 +75,10 @@ export interface Stream {
   back: Back[];
   /** Easy sentences in a row without a mistake. */
   easyRun: number;
+  /** Whether the last sentences were right at the first try (the newest last): how many easy ones come before a hard one follows them. */
+  firsts: boolean[];
+  /** The last hard sentence: a word to repeat and a new word take turns. */
+  lastHard: 'fresh' | 'new' | null;
   /** Every right answer in a row, and the right ones of the day. */
   run: number;
   right: number;
@@ -102,7 +105,7 @@ export interface Stream {
 }
 
 export const startStream = (day: string): Stream => ({
-  v: 1, day, task: null, tries: 0, alt: null, drill: [], back: [], easyRun: 0, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentMeanings: [], recentWords: [],
+  v: 1, day, task: null, tries: 0, alt: null, drill: [], back: [], easyRun: 0, firsts: [], lastHard: null, run: 0, right: 0, missed: [], met: {}, done: [], repeated: {}, recent: [], recentMeanings: [], recentWords: [],
   topic: null, topicLeft: 0, side: null, topics: [], weak: {}, dir: 'es-en',
 });
 
@@ -357,8 +360,8 @@ function taskOf(kind: Kind, deps: StreamDeps, state: Stream, recent: ReadonlySet
 
 /** What comes after the sentences so far. */
 export const nextKind = (state: Stream): Kind => {
-  if (state.easyRun < EASY_RUN) return 'easy';
-  return state.task?.kind === 'fresh' && Object.keys(state.met).length < MET_MAX ? 'new' : 'fresh';
+  if (state.easyRun < easyBeforeHard(state.firsts)) return 'easy';
+  return state.lastHard === 'fresh' && Object.keys(state.met).length < MET_MAX ? 'new' : 'fresh';
 };
 
 /** The state with the next sentence in it; `task` is null when the learner has nothing to build from yet. */
@@ -371,7 +374,7 @@ export function withNextTask(state: Stream, deps: StreamDeps): Stream {
   const room = Object.keys(state.met).length < MET_MAX;
   // the second time around the sentences may come again
   for (const recent of [held(state), held(state, 3), held(state, 1)]) {
-    if (wish === 'easy' && state.easyRun < GRAMMAR_RUN) {
+    if (wish === 'easy' && isGrammarTurn(state.easyRun)) {
       const grammar = grammarTask(deps, state, recent);
       if (grammar) return remember({ ...clean, topic: grammar.topic, topicLeft: grammar.left, side: grammar.task.side ?? null, topics: [...state.topics.filter((t) => t !== grammar.topic), grammar.topic] }, grammar.task);
     }
@@ -415,7 +418,9 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
   const weak = { ...state.weak };
   if (mixed) weak[mixed] = Math.min(6, (weak[mixed] ?? 0) + 3);
   else if (right && first && task.topic && weak[task.topic]) weak[task.topic] -= 1;
-  const counted: Stream = { ...state, weak, right: state.right + (right ? 1 : 0), run: right ? state.run + 1 : 0 };
+  const firsts = first ? [...state.firsts, right].slice(-FIRSTS_WINDOW) : state.firsts;
+  const lastHard = task.kind === 'easy' ? state.lastHard : task.kind;
+  const counted: Stream = { ...state, firsts, lastHard, weak, right: state.right + (right ? 1 : 0), run: right ? state.run + 1 : 0 };
   const id = task.wordId;
   const other = similar && state.tries < PRACTICE_MAX - 1 ? { alt: similar, drill: [...words], recent: added(state.recent, similar[0]), recentMeanings: added(state.recentMeanings, similar[1]) } : null;
   // the sentence is done: the ones that wait to be asked again come one nearer, the one that just went wrong does not
@@ -430,7 +435,9 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
     return first ? { state: { ...after, back: withBack(after.back, task), tries: 1, alt: null }, next: false } : finished(after);
   }
   if (!first) return other ? { state: { ...counted, ...other, easyRun: 0, tries: state.tries + 1 }, next: false } : finished({ ...counted, easyRun: 0 });
-  if (task.kind === 'easy') return finished({ ...counted, easyRun: state.easyRun >= EASY_RUN ? 1 : state.easyRun + 1 });
+  // a sentence that is asked again after a mistake is the hard one of its run
+  if (task.again) return finished({ ...counted, easyRun: 0 });
+  if (task.kind === 'easy') return finished({ ...counted, easyRun: state.easyRun >= easyBeforeHard(state.firsts) ? 1 : state.easyRun + 1 });
   const repeated = task.kind === 'fresh' && id ? { ...state.repeated, [id]: (state.repeated[id] ?? 0) + 1 } : state.repeated;
   const met = { ...state.met };
   let done = state.done;
@@ -442,9 +449,8 @@ export function answerStream(state: Stream, { right, wrongIds = [], mixed, simil
       done = [...done, id];
     }
   }
-  // after the fresh word the new one, unless enough of them are open; after the new one the easy ones again
-  const goOn = task.kind === 'fresh' && Object.keys(met).length < MET_MAX;
-  return finished({ ...counted, met, done, repeated, missed: state.missed.filter((m) => m !== id), easyRun: goOn ? EASY_RUN : 0 });
+  // one hard sentence at a time: after it the easy ones again
+  return finished({ ...counted, met, done, repeated, missed: state.missed.filter((m) => m !== id), easyRun: 0 });
 }
 
 /** After a mistake in the forms: another sentence on the same side of the same topic. */
@@ -457,11 +463,13 @@ export function similarGrammar(deps: StreamDeps, state: Stream, topic: GrammarTo
 const isStrings = (x: unknown): x is string[] => Array.isArray(x) && x.every((one) => typeof one === 'string');
 const isCounts = (x: unknown): x is Record<string, number> => typeof x === 'object' && x !== null && !Array.isArray(x) && Object.values(x).every((n) => typeof n === 'number');
 
+const isFlags = (x: unknown): boolean => Array.isArray(x) && x.every((one) => typeof one === 'boolean');
+
 /** The saved state, or a fresh one; on another day the counters of the day start again. */
 export function parseStream(raw: unknown, day: string, lang: ModeLang): Stream {
   const s = raw as Partial<Stream> | null;
   if (typeof s !== 'object' || s === null || s.v !== 1) return startStream(day);
-  if (![s.missed, s.done, s.recent, s.recentMeanings ?? [], s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak) || !isCounts(s.repeated ?? {})) return startStream(day);
+  if (![s.missed, s.done, s.recent, s.recentMeanings ?? [], s.recentWords, s.topics].every(isStrings) || !isCounts(s.met) || !isCounts(s.weak) || !isCounts(s.repeated ?? {}) || !isFlags(s.firsts ?? [])) return startStream(day);
   const back = (Array.isArray(s.back) ? s.back : []).filter((one) => isPair(one?.pair) && (one.dir === 'en-es' || one.dir === 'es-en') && typeof one.left === 'number');
   const state = { ...startStream(day), ...s, back, drill: isStrings(s.drill) ? s.drill : [] } as Stream;
   const { task, alt } = state;

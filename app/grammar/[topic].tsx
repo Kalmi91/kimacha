@@ -107,6 +107,8 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
     scrollRef,
     speaking,
     kindSeen,
+    kindWeak,
+    noteAnswer,
     progressRows,
     roundStats,
     setRoundStats,
@@ -325,8 +327,12 @@ function GrammarLessonPhases({ topic }: { topic: ReturnType<typeof useGrammarTop
             kinds={drillKinds}
             transformSeen={kindSeen}
             kindSeen={kindSeen}
+            kindWeak={kindWeak}
             onItemChange={setDrillItemId}
-            onAnswer={(id, ok) => ok && awardXpThen('grammar', id, (points) => setEarned({ id, points }))}
+            onAnswer={(id, ok) => {
+              noteAnswer(id, ok);
+              if (ok) awardXpThen('grammar', id, (points) => setEarned({ id, points }));
+            }}
             onRoundStats={setRoundStats}
             onClose={() => setPhase('lesson')}
             feedback={{ level, languagePair: `${contentLang}→${learnedLang}`, currentCard: `grammar:${topicId}:drill${drillItemId ? `:${drillItemId}` : ''}` }}
