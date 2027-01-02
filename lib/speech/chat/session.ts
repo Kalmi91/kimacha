@@ -1,5 +1,5 @@
 import { sayLines } from './level';
-import { firstOpener, planAhead } from './openers';
+import { firstOpener, planAhead, type OpenerSet } from './openers';
 import { NEW_CHAT_GAP_MS } from './prompt';
 import type { ChatAhead, ChatFix, ChatReply, ChatState, ChatTurn, OpenerGroup } from './types';
 
@@ -30,20 +30,27 @@ export function firstMessage(state: ChatState, opener: ChatAhead, now: number): 
 }
 
 // Back after a pause, and none of her messages came since: she opens a new topic, so an old chat never goes on by itself.
-export function freshTopic(state: ChatState, group: OpenerGroup, now: number): ChatState {
+export function freshTopic(state: ChatState, group: OpenerGroup, now: number, set?: OpenerSet): ChatState {
   const n = state.turns.length;
   const last = state.turns[n - 1];
   if (!last || last.who !== 'ai' || now - last.at <= NEW_CHAT_GAP_MS) return state;
   const before = state.turns[n - 2];
   if (!before || (before.who === 'ai' && last.at - before.at > NEW_CHAT_GAP_MS)) return state; // her own message still waits for an answer
-  const opener = firstOpener(group, state.used, now);
+  const opener = firstOpener(group, state.used, now, set);
   return { ...state, turns: keep([...state.turns, { who: 'ai', text: opener.text, at: now }]), used: addUsed(state.used, opener.opener) };
 }
 
+// Something new happened to the person: they say it themselves, unless the learner's own line still waits for an answer.
+export function tellNews(state: ChatState, text: string, now: number): ChatState {
+  const last = state.turns[state.turns.length - 1];
+  if (last?.who === 'me') return state;
+  return { ...state, turns: keep([...state.turns, { who: 'ai', text, at: Math.max(now, (last?.at ?? 0) + 1) }]) };
+}
+
 // The next 14 days: the model's messages first (by default the ones still waiting), openers after them.
-export function replan(state: ChatState, group: OpenerGroup, now: number, texts?: string[]): ChatState {
+export function replan(state: ChatState, group: OpenerGroup, now: number, texts?: string[], set?: OpenerSet): ChatState {
   const mine = texts ?? state.ahead.filter((a) => !a.opener && a.at > now).map((a) => a.text);
-  const plan = planAhead(mine, group, state.used, now);
+  const plan = planAhead(mine, group, state.used, now, set);
   return { ...state, ahead: plan.ahead, used: plan.used };
 }
 
@@ -61,7 +68,7 @@ function addMistake(list: ChatFix[], fix?: ChatFix): ChatFix[] {
   return [...list.filter((m) => fold(m.right) !== fold(fix.right)), fix].slice(-CHAT_LIMITS.mistakes);
 }
 
-export function applyChatReply(state: ChatState, reply: ChatReply, group: OpenerGroup, now: number): ChatState {
+export function applyChatReply(state: ChatState, reply: ChatReply, group: OpenerGroup, now: number, set?: OpenerSet): ChatState {
   const last = state.turns[state.turns.length - 1];
   const turn: ChatTurn = {
     who: 'ai',
@@ -77,7 +84,7 @@ export function applyChatReply(state: ChatState, reply: ChatReply, group: Opener
     memo: reply.memo.slice(0, CHAT_LIMITS.memo) || state.memo,
     seenAt: turn.at,
   };
-  return replan(next, group, now, reply.ahead);
+  return replan(next, group, now, reply.ahead, set);
 }
 
 function fold(s: string): string {

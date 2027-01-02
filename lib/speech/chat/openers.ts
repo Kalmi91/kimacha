@@ -4,7 +4,8 @@ import type { ChatAhead, OpenerGroup } from './types';
 
 // Handwritten first messages, typed as she types: short, small letters, no ¿, each a new topic out of nothing. A test checks
 // that they use words the app teaches at the level.
-export const OPENERS: Record<OpenerGroup, readonly string[]> = {
+export type OpenerSet = Record<OpenerGroup, readonly string[]>;
+export const OPENERS: OpenerSet = {
   A1: [
     'mi gato duerme en mi cama... yo no',
     'no hay café en mi casa, día malo',
@@ -60,7 +61,7 @@ export const AHEAD_HOUR = 10;
 
 export const openerGroup = (level: PcicLevel): OpenerGroup => (level === 'A1' ? 'A1' : level === 'A2' ? 'A2' : 'B1');
 
-const openerText = (key: string): string => OPENERS[key.split(':')[0] as OpenerGroup][Number(key.split(':')[1])];
+const openerText = (key: string, set: OpenerSet): string => set[key.split(':')[0] as OpenerGroup][Number(key.split(':')[1])];
 
 /** `day` days after `now`, 10:00 local time. */
 export function dayAt(now: number, day: number): number {
@@ -69,22 +70,22 @@ export function dayAt(now: number, day: number): number {
 }
 
 // `n` openers: first those not used yet; the used ones come back only after all 14 were used.
-function pick(group: OpenerGroup, used: string[], n: number): { keys: string[]; used: string[] } {
-  const all = OPENERS[group].map((_, i) => `${group}:${i}`);
+function pick(group: OpenerGroup, used: string[], n: number, set: OpenerSet): { keys: string[]; used: string[] } {
+  const all = set[group].map((_, i) => `${group}:${i}`);
   const kept = all.every((k) => used.includes(k)) ? used.filter((k) => !all.includes(k)) : used;
   const fresh = all.filter((k) => !kept.includes(k));
   return { keys: [...fresh, ...all.filter((k) => kept.includes(k))].slice(0, n), used: kept };
 }
 
-export function firstOpener(group: OpenerGroup, used: string[], now: number): ChatAhead {
-  const key = pick(group, used, 1).keys[0];
-  return { at: now, text: openerText(key), opener: key };
+export function firstOpener(group: OpenerGroup, used: string[], now: number, set: OpenerSet = OPENERS): ChatAhead {
+  const key = pick(group, used, 1, set).keys[0];
+  return { at: now, text: openerText(key, set), opener: key };
 }
 
 // From the next day on, 14 days: her own messages first, an opener on every other day.
-export function planAhead(mine: string[], group: OpenerGroup, used: string[], now: number): { ahead: ChatAhead[]; used: string[] } {
+export function planAhead(mine: string[], group: OpenerGroup, used: string[], now: number, set: OpenerSet = OPENERS): { ahead: ChatAhead[]; used: string[] } {
   const own = mine.slice(0, AHEAD_DAYS);
-  const picked = pick(group, used, AHEAD_DAYS - own.length);
-  const items = [...own.map((text) => ({ text })), ...picked.keys.map((key) => ({ text: openerText(key), opener: key }))];
+  const picked = pick(group, used, AHEAD_DAYS - own.length, set);
+  const items = [...own.map((text) => ({ text })), ...picked.keys.map((key) => ({ text: openerText(key, set), opener: key }))];
   return { ahead: items.map((x, i) => ({ at: dayAt(now, i + 1), ...x })), used: picked.used };
 }

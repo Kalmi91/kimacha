@@ -35,11 +35,13 @@ interface Props {
   onDrill: () => void;
   /** Opens María's page (her card shows only where `talkAvailable()` and the target is Spanish). */
   onMaria: () => void;
+  onArnold: () => void;
   /** Her last message the learner has not seen. */
   mariaLine: string | null;
+  arnoldLine: string | null;
 }
 
-export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, onDrill, onMaria, mariaLine }: Props) {
+export default function SpeechList({ target, source, hasStories, level, onLevel, progress, openId, onOpen, onDrill, onMaria, onArnold, mariaLine, arnoldLine }: Props) {
   const { theme } = useTheme();
   const colors = Colors[theme];
   const g = useGrammarColors();
@@ -57,7 +59,12 @@ export default function SpeechList({ target, source, hasStories, level, onLevel,
       </Card>
     </Pressable>
   );
-  const mariaCard = target === 'es' && talkAvailable() && <MariaCard line={mariaLine} onPress={onMaria} style={grid.wholeRow} />;
+  const mariaCard = target === 'es' && talkAvailable() && (
+    <>
+      <MariaCard line={mariaLine} onPress={onMaria} style={grid.wholeRow} />
+      <MariaCard who="arnold" line={arnoldLine} onPress={onArnold} style={grid.wholeRow} />
+    </>
+  );
   const frame = { testID: 'speech-screen', target, currentCard: 'speech-list', hideLevelCounter: true } as const;
 
   if (!hasStories) {
