@@ -323,7 +323,16 @@ async function main() {
     // allSettled: a browser that could not start must not leave the others running
     const settled = await Promise.allSettled(
       Array.from({ length: Math.min(JOBS, queue.length) }, async () => {
-        for (let n = queue.shift(); n; n = queue.shift()) if (!(await runScenario(n, site.url, !!opt.url))) failed++;
+        for (let n = queue.shift(); n; n = queue.shift()) {
+          let ok = await runScenario(n, site.url, !!opt.url);
+          // while a deploy spreads, an edge can answer a script it does not have yet with the home page: a broken site stays broken
+          if (!ok && opt.url) {
+            console.log('once more in a minute: the deploy may still be spreading');
+            await sleep(60_000);
+            ok = await runScenario(n, site.url, true);
+          }
+          if (!ok) failed++;
+        }
       }),
     );
     const broken = settled.find((s) => s.status === 'rejected');
